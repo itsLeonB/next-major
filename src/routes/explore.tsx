@@ -1,9 +1,11 @@
 import { createFileRoute } from '@tanstack/react-router';
-import { opportunityQuery } from '../features/catalog/catalog.queries';
+import { catalogQuery } from '../features/catalog/catalog.queries';
+import { catalogSearch } from '../features/catalog/source';
 import { CatalogPage, CatalogLoading, CatalogError } from '../features/catalog/catalog-page';
 export const Route = createFileRoute('/explore')({
-  loaderDeps: ({ search }) => ({ language: search.lang }),
-  loader: ({ context, deps }) => context.queryClient.fetchQuery(opportunityQuery(deps.language)),
+  validateSearch: catalogSearch,
+  loaderDeps: ({ search: { lang, q, country, degree, type, sort, page } }) => ({ language: lang, filters: { q, country, degree, type, sort, page } }),
+  loader: ({ context, deps }) => context.queryClient.fetchQuery(catalogQuery(deps.language, deps.filters)),
   pendingComponent: CatalogLoading,
   errorComponent: CatalogError,
   component: CatalogPage,

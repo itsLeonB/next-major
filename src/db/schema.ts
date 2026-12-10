@@ -2,6 +2,11 @@ import { sqliteTable, text, check } from 'drizzle-orm/sqlite-core';
 import { sql } from 'drizzle-orm';
 import type { OpportunitySource, CountrySource } from '../features/catalog/source';
 
+export const catalogDocuments = sqliteTable('catalog_documents', {
+  id: text('id').primaryKey(),
+  source: text('source', { mode: 'json' }).$type<unknown>().notNull(),
+});
+
 export const opportunities = sqliteTable('catalog_opportunities', {
   id: text('id').primaryKey(),
   source: text('source', { mode: 'json' }).$type<OpportunitySource>().notNull(),

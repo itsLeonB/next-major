@@ -14,6 +14,13 @@ const paths = {
   bookmark: <path d="M6 3h12v18l-6-4-6 4V3Z"/>,
   sparkles: <path d="m12 3 2.5 6.5L21 12l-6.5 2.5L12 21l-2.5-6.5L3 12l6.5-2.5L12 3ZM20 2v4m-2-2h4"/>,
   school: <path d="m2 8 10-5 10 5-10 5L2 8Zm4 3v7c4 3 8 3 12 0v-7M22 8v8"/>,
+  check: <path d="m5 12 4 4L19 6"/>,
+  location: <><path d="M20 10c0 6-8 11-8 11S4 16 4 10a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="2.5"/></>,
+  close: <path d="m6 6 12 12M6 18 18 6"/>,
+  plus: <path d="M12 4v16M4 12h16"/>,
+  info: <><circle cx="12" cy="12" r="9"/><path d="M12 11v6m0-10h.01"/></>,
+  compare: <path d="M8 3v18m8-18v18M3 7h10m-10 10h10M12 11h9M12 6h9M12 17h9"/>,
+  up: <path d="M12 19V5m-6 6 6-6 6 6"/>,
   external: <path d="M14 3h7v7m0-7L11 13M10 3H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-5"/>,
 } satisfies Record<string, ReactNode>;
 export function Icon({ name }: { name: keyof typeof paths }) {

@@ -8,7 +8,7 @@ for (const [size, viewport] of Object.entries({ desktop: { width: 1440, height: 
       await page.goto('/explore?lang=' + lang);
       await expect(page.getByRole('heading', { name: 'MEXT Scholarship', exact: true })).toBeVisible();
       await page.evaluate(async () => { await document.fonts.ready; await Promise.all(Array.from(document.images).filter(image => image.getBoundingClientRect().top < innerHeight).map(image => image.decode().catch(() => {}))); });
-      for (const [name, locator] of Object.entries({ sidebar: page.locator('.sidebar'), topbar: page.locator('.topbar'), card: page.getByRole('article') })) {
+      for (const [name, locator] of Object.entries({ sidebar: page.locator('.sidebar'), topbar: page.locator('.topbar'), card: page.getByRole('article', { name: 'MEXT Scholarship', exact: true }) })) {
         if (name === 'card') {
           await locator.evaluate(element => element.setAttribute('data-reference-card', ''));
           await page.addStyleTag({ content: 'body * { visibility:hidden !important } [data-reference-card], [data-reference-card] * { visibility:visible !important }' });
