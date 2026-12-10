@@ -1,6 +1,6 @@
 # Run NextMajor locally
 
-This preview implements [ticket #2](https://github.com/itsLeonB/next-major/issues/2): one public, bilingual Opportunity from Cloudflare D1. It does not replace the live site. See the [release design](docs/fullstack-design.md) for the full scope.
+This preview includes the public Catalog from [ticket #2](https://github.com/itsLeonB/next-major/issues/2) and the Clerk/private Plan code for [ticket #4](https://github.com/itsLeonB/next-major/issues/4). Real authentication checks need development service access. It does not replace the live site. See the [release design](docs/fullstack-design.md) for the full scope.
 
 ## Start the local app
 
@@ -12,7 +12,18 @@ bun run db:setup
 bun run dev
 ```
 
-Open `/explore` at the address Vite prints. Use the account button for language and reduced-motion controls. Preferences stay in the URL; this slice stores no personal records. Controls for later tickets remain unavailable.
+Open `/explore` at the address Vite prints. Use the account button for language and reduced-motion controls. Preferences stay in the URL. `/plans` requires login for private records. Controls for later tickets remain unavailable.
+
+## Configure development login
+
+Use an existing Clerk development instance on the free plan. Without keys, the public Catalog works, but the login dialog reports that sign-in is not configured. No local session replaces Clerk.
+
+1. Enable required email addresses, verification at sign-up, and email-code sign-in in the [Clerk Dashboard](https://dashboard.clerk.com/~/user-authentication/user-and-authentication). Disable passwords, email links, phone login, social providers, and other sign-in methods. Require no extra sign-up fields.
+2. Set `VITE_CLERK_PUBLISHABLE_KEY` in `.env.local`. Set `CLERK_SECRET_KEY` in `.dev.vars` for the local Worker. Use development keys only. Never prefix the secret key with `VITE_`. Rebuild after changing the publishable key.
+3. For browser auth checks, supply both keys to the test process. Set `CLERK_TEST_STUDENT_A` and `CLERK_TEST_STUDENT_B` to two distinct, registered, controlled `+clerk_test` email accounts. The tests use Clerk testing tokens and the supported test code. They clear only this worktree’s local `plans` test table.
+4. Run `bun run build` and `bun run test:e2e`. Missing test access skips the real-auth suite and blocks ticket acceptance; passing public tests does not prove private service checks.
+
+Keep production setup separate. The owner must confirm the existing domain, free-plan settings, email-code delivery, and deployed login/read/write flow. Do not change DNS, production users, remote D1, or paid settings to run local tests.
 
 ## Check the app
 
@@ -29,8 +40,8 @@ bun run test:e2e
 | Command | Check |
 | --- | --- |
 | `typecheck` | Generate Workers types; check maintained TypeScript, configs, scripts, and both test suites |
-| `bun test` | Apply Drizzle migrations to temporary local D1; check source preservation and repeat imports |
-| `check:imports` | Inject a browser import of server-only code; require the production build to reject it; remove the probe |
+| `bun test` | Apply generated migrations to temporary local D1; check import preservation and Plan uniqueness across states |
+| `check:imports` | Require the build to reject browser imports of Catalog, auth, and Plan server-only modules; remove each probe |
 | `build` | Generate routes and build the Start client and Worker in `.output/` |
 | `test:e2e` | Run Playwright against a local production Workers preview and real local D1 |
 
