@@ -1,5 +1,14 @@
 import { test, expect } from 'bun:test';
-import { isValidDate, localDay, canSubmit, lifecycleInput } from '../src/features/plans/lifecycle';
+import { isValidDate, localDay, canSubmit, lifecycleInput, displayPlanDate } from '../src/features/plans/lifecycle';
+
+test('date display matches source missing-date text without normalizing invalid dates', () => {
+  for (const date of ['', '2026-02-30', 'not-a-date']) {
+    expect(displayPlanDate(date, 'id')).toBe('Belum ditentukan');
+    expect(displayPlanDate(date, 'en')).toBe('Not set');
+  }
+  expect(displayPlanDate('2028-02-29', 'id')).toBe('29 Feb 2028');
+  expect(displayPlanDate('2028-02-29', 'en')).toBe('29 Feb 2028');
+});
 
 // Port of legacy model.test.cjs date/target/submission cases; no browser storage model.
 test('date-only planning accepts leap days and the 1900–2200 range, never overflow or timestamps', () => {
@@ -24,7 +33,7 @@ test('the RPC boundary requires a valid zone and explicit provider-submission co
   const base = { initiatingSessionId: 'session', planId: '00000000-0000-4000-8000-000000000001' };
   const submit = { ...base, action: 'submit', submittedAt: '2026-06-30', timeZone: 'Asia/Jakarta', confirmed: true };
   expect(lifecycleInput.safeParse(submit).success).toBe(true);
-  for (const input of [{ ...submit, confirmed: false }, { ...submit, timeZone: 'Invalid/Zone' }, { ...submit, timeZone: '+24:00' }, { ...submit, submittedAt: '2026-02-30' }, { ...submit, today: '2200-12-31' }, { ...submit, studentId: 'foreign' }]) expect(lifecycleInput.safeParse(input).success).toBe(false);
+  for (const input of [{ ...submit, confirmed: false }, { ...submit, timeZone: 'Invalid/Zone' }, { ...submit, timeZone: '+24:00' }, { ...submit, submittedAt: '' }, { ...submit, submittedAt: '2026-02-30' }, { ...submit, today: '2200-12-31' }, { ...submit, studentId: 'foreign' }]) expect(lifecycleInput.safeParse(input).success).toBe(false);
   expect(lifecycleInput.safeParse({ ...base, action: 'target', targetDate: '' }).success).toBe(true);
   expect(lifecycleInput.safeParse({ ...base, action: 'target', targetDate: '2026-02-30' }).success).toBe(false);
   expect(lifecycleInput.safeParse({ ...base, action: 'undo' }).success).toBe(true);

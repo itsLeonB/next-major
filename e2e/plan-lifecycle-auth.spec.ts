@@ -41,6 +41,28 @@ test.describe('Plan lifecycle with real Clerk sessions and local D1', () => {
     await page.getByRole('link', { name: lang === 'en' ? 'Open plan' : 'Buka rencana', exact: true }).click();
     await expect(page.getByRole('dialog', { name: 'MEXT Scholarship', exact: true })).toBeVisible();
   }
+  test('retained unknown submission date renders in cards, archive and preparation in ID/EN', async ({ page }) => {
+    await login(page, studentA!); await createPlan(page);
+    // Reproduce the retained pre-0004 row, not a new submission through the strict write API.
+    execFileSync('bunx', ['wrangler', 'd1', 'execute', 'nextmajor-local', '--local', '--command', "UPDATE plans SET state = 'submitted', submitted_at = ''"], { stdio: 'pipe' });
+    const errors: string[] = [];
+    page.on('pageerror', error => errors.push(error.message));
+    for (const lang of ['id', 'en']) {
+      await page.goto('/plans?lang=' + lang);
+      const card = page.getByRole('article').filter({ hasText: 'MEXT Scholarship' });
+      await expect(card).toContainText(lang === 'en' ? 'Submitted Not set' : 'Dikirim Belum ditentukan');
+      await card.getByRole('link', { name: lang === 'en' ? 'Open plan' : 'Buka rencana', exact: true }).click();
+      await expect(page.getByRole('status').filter({ hasText: lang === 'en' ? 'Submission recorded on Not set' : 'Pengiriman dicatat pada Belum ditentukan' })).toBeVisible();
+    }
+    execFileSync('bunx', ['wrangler', 'd1', 'execute', 'nextmajor-local', '--local', '--command', 'UPDATE plans SET archived = 1'], { stdio: 'pipe' });
+    for (const lang of ['id', 'en']) {
+      await page.goto('/plans?lang=' + lang);
+      await page.locator('[data-plan-filter="archived"]').click();
+      await expect(page.getByRole('article').filter({ hasText: 'MEXT Scholarship' })).toContainText(lang === 'en' ? 'Submitted Not set' : 'Dikirim Belum ditentukan');
+    }
+    expect(errors).toEqual([]);
+  });
+
   async function openSubmit(page: Page, lang = 'en') {
     await page.getByRole('button', { name: lang === 'en' ? 'Record submission' : 'Catat pengiriman', exact: true }).click();
     return page.getByRole('dialog', { name: lang === 'en' ? 'Record your big step.' : 'Catat langkah besarmu.', exact: true });
