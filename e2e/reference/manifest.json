@@ -1,0 +1,11 @@
+{
+  "source": "dist/index.html",
+  "sha256": "c2e12ba68dc45a2b2ac76270b1392850955cbbe287344a4401cd429db874325f",
+  "commit": "2d723d9dcc869c702434346d8adef870a8d1ca38220bea23f107ab2df73f2b07",
+  "browser": "159.0.8154.6",
+  "clock": "2026-07-01T05:00:00Z",
+  "locale": "en-GB",
+  "timezoneId": "Asia/Jakarta",
+  "deviceScaleFactor": 1,
+  "reducedMotion": "reduce"
+}

@@ -1,0 +1,58 @@
+import { type ReactNode } from 'react';
+import { Link, useLocation, useNavigate } from '@tanstack/react-router';
+import { Route } from '../routes/__root';
+import { Icon } from './icon';
+import { Button } from './ui/button';
+import { Dialog, DialogTrigger, DialogContent, DialogHeader, DialogTitle, DialogDescription, DialogClose } from './ui/dialog';
+import { cn } from '../lib/utils';
+
+function Brand({ mobile = false }: { mobile?: boolean }) {
+  const search = Route.useSearch();
+  return <Link to="/" search={search} className={cn('brand flex min-h-11 items-center gap-2 text-[23px] leading-[1.55] font-[850] tracking-[-1px] text-foreground no-underline', mobile ? 'topbar-brand text-[21px] min-[761px]:hidden' : 'ml-[5px] max-[760px]:hidden')} aria-label={search.lang === 'en' ? 'NextMajor, home' : 'NextMajor, beranda'}><span className="brand-mark grid size-[39px] shrink-0 place-items-center rounded-xl bg-[linear-gradient(135deg,#f97316,#c2410c)] max-[760px]:size-9 max-[760px]:rounded-[11px]"><img src="/assets/brand.svg" alt="" width="35" height="35" className="max-[760px]:size-[33px]" /></span><span>Next<em className="not-italic text-[#e75310]">Major</em></span></Link>;
+}
+export function Shell({ children }: { children: ReactNode }) {
+  const search = Route.useSearch();
+  const navigate = useNavigate();
+  const { lang } = search;
+  const pathname = useLocation({ select: location => location.pathname });
+  const t = (id: string, en: string) => lang === 'en' ? en : id;
+  const unavailable = t('Belum tersedia di pratinjau lokal ini.', 'Not available in this local preview.');
+  const navClass = 'flex min-h-[46px] items-center gap-3 rounded-xl px-[13px] py-[11px] text-[15px] leading-[1.55] font-semibold text-muted-foreground no-underline aria-[current=page]:bg-[#b84218] aria-[current=page]:text-white max-[760px]:h-full max-[760px]:min-h-0 max-[760px]:min-w-0 max-[760px]:flex-col max-[760px]:justify-center max-[760px]:gap-[3px]  max-[760px]:rounded-[20px] max-[760px]:px-px max-[760px]:py-[5px] max-[760px]:text-[11px] max-[760px]:leading-[1.4] max-[760px]:aria-[current=page]:bg-[#ffeadb] max-[760px]:aria-[current=page]:text-[#a43b16] max-[760px]:[&>span:last-child]:leading-[1.2] max-[760px]:aria-[current=page]:shadow-[inset_0_0_0_1px_#e2ad8b,0_2px_5px_#6e401e12]';
+  const support = <><span><Icon name="coffee"/></span><span>Traktir</span></>;
+  return <>
+    <a href="#main" className="sr-only focus:not-sr-only focus:fixed focus:top-0 focus:z-50 focus:bg-white focus:p-3">{t('Lewati ke konten utama', 'Skip to main content')}</a>
+    <aside className="sidebar fixed inset-y-3 left-3 z-40 flex w-[216px] flex-col gap-7 rounded-[22px] border border-white bg-white/[.92] px-3 pt-5 pb-3 shadow-shell backdrop-blur-[18px] max-[760px]:inset-x-[10px] max-[760px]:top-auto max-[760px]:bottom-[calc(10px+env(safe-area-inset-bottom,0px))] max-[760px]:h-[72px] max-[760px]:w-auto max-[760px]:rounded-[26px] max-[760px]:border-white/[.96] max-[760px]:p-0 max-[760px]:shadow-dock" aria-label={t('Navigasi utama', 'Main navigation')}>
+      <Brand />
+      <nav className="nav-list flex flex-col gap-[5px] max-[760px]:grid max-[760px]:h-full max-[760px]:grid-cols-[repeat(5,minmax(3.25rem,1fr))] max-[760px]:gap-[3px] max-[760px]:overflow-x-auto max-[760px]:rounded-[inherit] max-[760px]:p-[5px]" aria-label={t('Navigasi utama', 'Main navigation')}>
+        <Link to="/" search={search} className={cn('nav-item', navClass, pathname === '/' && 'active')} aria-label={t('Perjalananku','My journey')} aria-current={pathname === '/' ? 'page' : undefined}><span><Icon name="route"/></span><span><span className="max-[760px]:hidden">{t('Perjalanan','Journey')}</span><span className="min-[761px]:hidden">{t('Beranda','Journey')}</span></span></Link>
+        <Link to="/explore" search={search} className={cn('nav-item', navClass, pathname === '/explore' && 'active')} aria-label={t('Jelajahi','Explore')} aria-current={pathname === '/explore' ? 'page' : undefined}><span><Icon name="compass"/></span><span>{t('Jelajahi','Explore')}</span></Link>
+        <a role="link" aria-disabled="true" title={unavailable} className={cn("nav-item", navClass)}><span><Icon name="calendar"/></span><span>{t('Kalender','Calendar')}</span></a>
+        <a role="link" aria-disabled="true" title={unavailable} className={cn("nav-item", navClass)}><span><Icon name="folder"/></span><span>{t('Rencana','Plans')}</span></a>
+        <a role="link" aria-disabled="true" title={unavailable} className={cn("nav-item mobile-support min-[761px]:hidden", navClass)}>{support}</a>
+      </nav>
+      <nav className="sidebar-bottom mt-auto flex flex-col gap-[6px] border-t border-border pt-[14px] max-[760px]:hidden" aria-label={t('Dukungan dan panduan','Support and guide')}>
+        <a role="link" aria-disabled="true" title={unavailable} className={cn("nav-item support-nav border border-[#e9cfbc] bg-[#fff8f0]", navClass, "text-[#5d5149]")}>{support}<span className="ml-auto [&_.icon]:size-[17px]"><Icon name="heart"/></span></a>
+        <button aria-disabled="true" title={unavailable} className="sidebar-utility flex min-h-11 items-center gap-[10px] rounded-lg px-3 py-2 text-left text-[14px] text-muted-foreground [&_.icon]:size-[19px]"><Icon name="help"/><span>{t('Panduan','Guide')}</span></button>
+      </nav>
+    </aside>
+    <div className="workspace ml-[240px] max-[760px]:ml-0">
+      <header className="topbar sticky top-3 z-40 mt-3 mr-7 ml-auto flex min-h-[60px] w-max max-w-[calc(100%-56px)] flex-wrap items-center gap-2 overflow-visible rounded-[22px] border border-white bg-[#fffdfa]/[.92] px-[9px] py-[7px] shadow-topbar backdrop-blur-[18px] backdrop-saturate-[115%] max-[760px]:top-[calc(8px+env(safe-area-inset-top,0px))] max-[760px]:mx-[10px] max-[760px]:mt-[calc(8px+env(safe-area-inset-top,0px))] max-[760px]:w-auto max-[760px]:max-w-none max-[760px]:justify-between max-[760px]:gap-[6px] max-[760px]:px-[10px]"><Brand mobile />
+        <div className="topbar-right flex items-center gap-2 max-[760px]:ml-auto max-[760px]:gap-[6px]">
+          <Button aria-disabled="true" title={unavailable}>{t('Mulai','Get started')}</Button>
+          <Dialog>
+            <DialogTrigger render={<Button variant="profile" aria-label={t('Menu akun','Account menu')} />}><Icon name="user"/></DialogTrigger>
+            <DialogContent showCloseButton={false}>
+              <DialogHeader><DialogTitle>{t('Pengaturan','Settings')}</DialogTitle><DialogDescription>{t('Bahasa dan animasi','Language and motion')}</DialogDescription></DialogHeader>
+              <div className="flex flex-col gap-4">
+                <Link to="." search={{ ...search, lang: lang === 'en' ? 'id' : 'en' }}>{t('Switch to English','Ganti ke Bahasa Indonesia')}</Link>
+                <Button variant="outline" onClick={() => void navigate({ to: '.', search: { ...search, motion: search.motion === 'on' ? 'off' : 'on' } })} aria-pressed={search.motion === 'off'}>{t('Kurangi animasi','Reduce motion')}</Button>
+              </div>
+              <DialogClose render={<Button variant="outline" />}>{t('Tutup','Close')}</DialogClose>
+            </DialogContent>
+          </Dialog>
+        </div>
+      </header>
+      <main className="main mx-auto max-w-[1344px] px-7 pt-2 pb-12 max-[760px]:px-4 max-[760px]:pt-[14px] max-[760px]:pb-[calc(114px+env(safe-area-inset-bottom,0px))]" id="main" tabIndex={-1}>{children}</main>
+    </div>
+  </>;
+}

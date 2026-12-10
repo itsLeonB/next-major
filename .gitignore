@@ -1,1 +1,9 @@
 node_modules/
+.output/
+.wrangler/
+.tanstack/
+public/assets/
+test-results/
+playwright-report/
+.dev.vars*
+.env*
