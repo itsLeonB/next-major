@@ -32,6 +32,10 @@
   --animate-selection: selection 180ms var(--ease-nextmajor) both;
   @keyframes selection { from { opacity:.8; transform:scale(.97); } to { opacity:1; transform:none; } }
   --animate-explore: explore 3.2s ease-in-out 1 both;
+  --animate-calendar: calendar 3.2s ease-in-out 1 both;
+  --animate-calendar-filter: calendar-filter 220ms var(--ease-nextmajor) both;
+  @keyframes calendar { 0%,100% { transform:none; } 22% { transform:translateY(-6px) rotate(-2deg); } 44% { transform:translateY(2px) rotate(2deg); } 66% { transform:translateY(-3px); } 82% { transform:none; } }
+  @keyframes calendar-filter { from { opacity:.7; transform:translateY(-4px); } to { opacity:1; transform:none; } }
   @keyframes reveal { from { opacity:.65; transform:translateY(6px); } to { opacity:1; transform:none; } }
   @keyframes dialog-in { from { opacity:.6; transform:translateY(8px) scale(.99); } to { opacity:1; transform:none; } }
   @keyframes explore { 0%,100% { transform:none; } 24% { transform:translateX(-4px) rotate(-5deg); } 48% { transform:translateX(3px) rotate(3deg); } 72% { transform:none; } }

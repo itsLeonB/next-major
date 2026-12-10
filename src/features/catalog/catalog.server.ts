@@ -7,7 +7,7 @@ import { opportunitySource, countrySource, sourceID, type Language, type Catalog
 import { z } from 'zod';
 
 type Row = typeof opportunities.$inferSelect;
-function localize(row: Row, language: Language) {
+export function localize(row: Row, language: Language) {
   const source = opportunitySource.parse(row.source);
   const country = countrySource.parse(row.countrySource);
   const text = language === 'en' ? { ...source, ...source.en } : source;

@@ -14,19 +14,12 @@ import universities from '../assets/universities.json' with { type: 'json' };
 import findings from '../assets/scholarship_calendar_findings.json' with { type: 'json' };
 import research from '../assets/programs_research.json' with { type: 'json' };
 import { staticLogo } from './catalog-assets';
+import { calendarSource } from '../src/features/calendar/calendar-source';
 
 export const reviewedCatalog = { programs, countries, calendar, catalogMeta, scholarshipSources, universitySources, universities, findings, research };
-const bilingual = z.object({ id: z.string(), en: z.string() });
 const dataset = z.object({
   programs: z.array(opportunitySource).min(1), countries: z.record(sourceID, countrySource),
-  calendar: z.array(z.looseObject({ id: sourceID, programId: sourceID, kind: z.enum(['official', 'reference']), title: bilingual,
-    sourceUrl: httpsURL.or(z.literal('')), sourcePage: z.number().int().positive().optional(), sourceLabel: bilingual, checkedAt: z.iso.date(), note: bilingual,
-    year: z.number().int(), datePrecision: z.enum(['day', 'month']), start: z.iso.date().optional(), end: z.iso.date().optional(),
-    months: z.array(z.number().int().min(1).max(12)).optional(),
-  }).superRefine((event, context) => {
-    if (event.kind === 'official' && (!event.sourceUrl || !event.start || event.datePrecision !== 'day')) context.addIssue({ code: 'custom', message: 'Official date requires a source URL and day' });
-    if (event.kind === 'reference' && !event.sourceUrl && !event.sourcePage) context.addIssue({ code: 'custom', message: 'Reference requires its source URL or document page' });
-  })),
+  calendar: z.array(calendarSource),
   catalogMeta: z.record(z.string(), z.unknown()),
   scholarshipSources: z.array(z.looseObject({ programId: sourceID, urls: z.array(httpsURL), checkedAt: z.iso.date() })),
   universitySources: z.looseObject({ sources: z.array(z.looseObject({ id: sourceID, officialUrl: httpsURL, checkedAt: z.iso.date() })) }),

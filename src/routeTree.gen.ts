@@ -10,6 +10,7 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as CalendarRouteImport } from './routes/calendar'
 import { Route as ExploreRouteImport } from './routes/explore'
 import { Route as PlansRouteImport } from './routes/plans'
 import { Route as PlansIndexRouteImport } from './routes/plans.index'
@@ -18,6 +19,11 @@ import { Route as PlansPlanIdRouteImport } from './routes/plans.$planId'
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const CalendarRoute = CalendarRouteImport.update({
+  id: '/calendar',
+  path: '/calendar',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ExploreRoute = ExploreRouteImport.update({
@@ -43,6 +49,7 @@ const PlansPlanIdRoute = PlansPlanIdRouteImport.update({
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/calendar': typeof CalendarRoute
   '/explore': typeof ExploreRoute
   '/plans': typeof PlansRouteWithChildren
   '/plans/$planId': typeof PlansPlanIdRoute
@@ -50,6 +57,7 @@ export interface FileRoutesByFullPath {
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/calendar': typeof CalendarRoute
   '/explore': typeof ExploreRoute
   '/plans/$planId': typeof PlansPlanIdRoute
   '/plans': typeof PlansIndexRoute
@@ -57,6 +65,7 @@ export interface FileRoutesByTo {
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/calendar': typeof CalendarRoute
   '/explore': typeof ExploreRoute
   '/plans': typeof PlansRouteWithChildren
   '/plans/$planId': typeof PlansPlanIdRoute
@@ -64,14 +73,23 @@ export interface FileRoutesById {
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/explore' | '/plans' | '/plans/$planId' | '/plans/'
+  fullPaths:
+    '/' | '/calendar' | '/explore' | '/plans' | '/plans/$planId' | '/plans/'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/explore' | '/plans/$planId' | '/plans'
-  id: '__root__' | '/' | '/explore' | '/plans' | '/plans/$planId' | '/plans/'
+  to: '/' | '/calendar' | '/explore' | '/plans/$planId' | '/plans'
+  id:
+    | '__root__'
+    | '/'
+    | '/calendar'
+    | '/explore'
+    | '/plans'
+    | '/plans/$planId'
+    | '/plans/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  CalendarRoute: typeof CalendarRoute
   ExploreRoute: typeof ExploreRoute
   PlansRoute: typeof PlansRouteWithChildren
 }
@@ -83,6 +101,13 @@ declare module '@tanstack/react-router' {
       path: '/'
       fullPath: '/'
       preLoaderRoute: typeof IndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/calendar': {
+      id: '/calendar'
+      path: '/calendar'
+      fullPath: '/calendar'
+      preLoaderRoute: typeof CalendarRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/explore': {
@@ -130,6 +155,7 @@ const PlansRouteWithChildren = PlansRoute._addFileChildren(PlansRouteChildren)
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  CalendarRoute: CalendarRoute,
   ExploreRoute: ExploreRoute,
   PlansRoute: PlansRouteWithChildren,
 }
