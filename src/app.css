@@ -1,0 +1,52 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+
+@theme inline {
+  --font-sans: "Segoe UI", system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-heading: var(--font-sans);
+  --color-background: #f0f2f2;
+  --color-foreground: #302d32;
+  --color-card: rgba(255,255,255,.86);
+  --color-card-foreground: #302d32;
+  --color-popover: #fffdfa;
+  --color-popover-foreground: #302d32;
+  --color-primary: #bd461b;
+  --color-primary-foreground: #fff;
+  --color-muted: #f4eee7;
+  --color-muted-foreground: #625a54;
+  --color-border: #ddd5cd;
+  --color-ring: #a9360f;
+  --color-destructive: #b42318;
+  --color-study: #526276;
+  --radius: 12px;
+  --shadow-shell: 0 9px 30px rgba(56,60,65,.07), inset 0 1px 0 #fff;
+  --shadow-dock: 0 8px 26px rgba(51,48,46,.13), inset 0 1px 0 #fff;
+  --shadow-topbar: 0 7px 22px rgba(51,48,46,.10), inset 0 1px 0 #fff;
+  --shadow-card: 0 7px 20px rgba(65,62,59,.055), 0 1px 3px rgba(65,62,59,.035), inset 0 1px 0 #fff;
+  --shadow-control: 0 3px 9px rgba(65,62,59,.05), inset 0 1px 0 #fff;
+  --shadow-primary: 0 3px 8px rgba(126,52,24,.13), inset 0 1px 0 rgba(255,255,255,.24);
+  --ease-nextmajor: cubic-bezier(.2,.75,.25,1);
+  --animate-reveal: reveal 220ms var(--ease-nextmajor) both;
+  --animate-dialog: dialog-in 220ms var(--ease-nextmajor) both;
+  --animate-selection: selection 180ms var(--ease-nextmajor) both;
+  @keyframes selection { from { opacity:.8; transform:scale(.97); } to { opacity:1; transform:none; } }
+  --animate-explore: explore 3.2s ease-in-out 1 both;
+  @keyframes reveal { from { opacity:.65; transform:translateY(6px); } to { opacity:1; transform:none; } }
+  @keyframes dialog-in { from { opacity:.6; transform:translateY(8px) scale(.99); } to { opacity:1; transform:none; } }
+  @keyframes explore { 0%,100% { transform:none; } 24% { transform:translateX(-4px) rotate(-5deg); } 48% { transform:translateX(3px) rotate(3deg); } 72% { transform:none; } }
+  @keyframes fade-in { from { opacity:0; } to { opacity:1; } }
+}
+@layer base {
+  html { font-family:var(--font-sans); line-height:1.55; scroll-padding-top:92px; }
+  body {
+    color:var(--color-foreground);
+    background:radial-gradient(ellipse at 96% 8%,#f8d8bf 0,transparent 65%) center top / 100% 1060px no-repeat,radial-gradient(ellipse at 0% 22%,#dce5eb 0,transparent 64%) center top / 100% 1240px no-repeat,#f0f2f2;
+  }
+  button, a, input { -webkit-tap-highlight-color:transparent; }
+  button:not(:disabled), a[href] { cursor:pointer; }
+  :focus-visible { outline:3px solid var(--color-ring); outline-offset:3px; }
+  [aria-disabled="true"] { cursor:not-allowed; }
+}
+[data-motion="off"] .motion-element { animation:none; transition:none; }
+@media (prefers-reduced-motion:reduce) { .motion-element { animation:none; transition:none; } }
