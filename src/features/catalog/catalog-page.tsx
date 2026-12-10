@@ -11,6 +11,7 @@ import { Dialog, DialogTrigger, DialogContent, DialogHeader, DialogTitle, Dialog
 import { Icon } from '../../components/icon';
 import { Input } from '../../components/ui/input';
 import { ToggleGroup, ToggleGroupItem } from '../../components/ui/toggle-group';
+import { SavePlanButton } from '../plans/save-button';
 
 export function CatalogPage() {
   const { lang } = Route.useSearch();
@@ -48,7 +49,7 @@ export function CatalogPage() {
           <CardHeader>
             <div className="flex items-center justify-between gap-3 px-5 pt-5">
               <div className="flex h-12 w-[116px] items-center rounded-lg bg-white p-[7px]"><img src={opportunity.logoPath} alt={opportunity.logoLabel} width="126" height="64" className="max-h-full w-full object-contain" /></div>
-              <Button variant="save" size="icon" className="[&_svg]:size-[19px]" aria-disabled="true" title={unavailable} aria-label={t('Simpan ','Save ') + opportunity.name}><Icon name="bookmark"/></Button>
+              <SavePlanButton opportunityId={opportunity.id} name={opportunity.name} />
             </div>
             <div className="mx-5 mt-[15px] mb-[5px] flex items-start gap-[6px] text-[13px] text-muted-foreground [&_.icon]:size-[15px]"><Icon name="sparkles"/><span>{t('BEASISWA','SCHOLARSHIP')} · {opportunity.country}</span></div>
             <CardTitle id="opportunity-name"><DialogTrigger render={<Button variant="title" />}>{opportunity.name}</DialogTrigger></CardTitle>
