@@ -29,6 +29,6 @@ export async function readCalendar(language: Language) {
       opportunity: { id: p.id, name: p.name, provider: p.provider, countryID: p.countryID, country: p.country,
         logoPath: p.logoPath, logoLabel: p.logoLabel, logoDark: p.logoDark } };
   });
-  return { events: items, countries: Object.entries(countries).filter(([id]) => items.some(event => event.opportunity.countryID === id)).map(([id, country]) => ({ id, name: language === 'en' ? country.en : country.name })) };
+  return { events: items, opportunities: rows.map(row => { const p = localize(row, language); return { id: p.id, name: p.name }; }), countries: Object.entries(countries).filter(([id]) => items.some(event => event.opportunity.countryID === id)).map(([id, country]) => ({ id, name: language === 'en' ? country.en : country.name })) };
 }
 export type PublicCalendarEvent = Awaited<ReturnType<typeof readCalendar>>['events'][number];

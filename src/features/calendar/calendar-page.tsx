@@ -19,7 +19,7 @@ import { OpportunityDetail } from '../catalog/catalog-dialogs';
 
 export function CalendarPage() {
   const search = Route.useSearch(), navigate = Route.useNavigate();
-  const { lang, motion, q, country, kind, day, opportunity } = search;
+  const { lang, motion, q, country, kind, day: routeDay, opportunity } = search;
   const { data } = useSuspenseQuery(calendarQuery(lang));
   const [mounted, setMounted] = useState(false);
   useEffect(() => { setMounted(true); }, []);
@@ -32,11 +32,13 @@ export function CalendarPage() {
   const previous = useRef<Map<string, { x: number; y: number }> | null>(null);
   const emptyPanel = useRef<HTMLDivElement>(null);
   const linked = data.events.filter(event => event.programId === opportunity);
-  const linkedDate = nextDate(linked, today) || (linked[0]?.kind === 'reference' ? `${linked[0].year}-${String(linked[0].months[0]).padStart(2, '0')}-01` : linked[0]?.start) || today;
+  const next = nextDate(linked, today);
+  const day = routeDay || (search.year === undefined && search.month === undefined && opportunity ? next : '');
+  const linkedDate = next || (linked[0]?.kind === 'reference' ? `${linked[0].year}-${String(linked[0].months[0]).padStart(2, '0')}-01` : linked[0]?.start) || today;
   const anchor = day || (opportunity ? linkedDate : today);
   const year = day ? Number(day.slice(0, 4)) : search.year ?? Number(anchor.slice(0, 4));
   const month = day ? Number(day.slice(5, 7)) : search.month ?? Number(anchor.slice(5, 7));
-  const query = q || (opportunity ? linked[0]?.opportunity.name || '' : '');
+  const query = q || (opportunity ? data.opportunities.find(item => item.id === opportunity)?.name || '' : '');
   const term = query.trim().toLocaleLowerCase(lang === 'en' ? 'en-GB' : 'id-ID');
   const filtered = data.events.filter(event => (!country || event.opportunity.countryID === country) && (!term || `${event.opportunity.name} ${event.opportunity.provider} ${event.title} ${event.note}`.toLocaleLowerCase(lang === 'en' ? 'en-GB' : 'id-ID').includes(term)));
   const visible = filtered.filter(event => inMonth(event, year, month));
@@ -70,7 +72,7 @@ export function CalendarPage() {
   }, [data, q, country, kind, day, year, month, filtersOpen, motion, today]);
   const update = async (changes: Partial<CalendarSearch>) => {
     remember();
-    await navigate({ search: { ...search, ...changes }, replace: true, resetScroll: false });
+    await navigate({ search: { ...search, year, month, q: query, day, ...changes }, replace: true, resetScroll: false });
   };
   const changeMonth = (year: number, month: number) => void update({ ...shiftMonth(year, month, 0), day: '' });
   const selectDay = (date: string) => {
