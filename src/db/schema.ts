@@ -2,6 +2,7 @@ import { sqliteTable, text, integer, check, uniqueIndex } from 'drizzle-orm/sqli
 import { sql } from 'drizzle-orm';
 import type { OpportunitySource, CountrySource } from '../features/catalog/source';
 import { emptyChecks, type Checks } from '../features/plans/preparation';
+import type { Profile } from '../features/goals/goals';
 
 export const catalogDocuments = sqliteTable('catalog_documents', {
   id: text('id').primaryKey(),
@@ -35,6 +36,30 @@ export const plans = sqliteTable('plans', {
   check('plans_state', sql`${table.state} IN ('saved', 'preparing', 'submitted')`),
   check('plans_notes_length', sql`length(${table.notes}) <= 5000`),
   check('plans_notes_version', sql`${table.notesVersion} >= 0`),
+]);
+
+export const studyProfiles = sqliteTable('study_profiles', {
+  studentId: text('student_id').primaryKey(),
+  name: text('name').notNull(),
+  degree: text('degree', { enum: ['', 'S1', 'S2', 'S3'] }).notNull(),
+  field: text('field').notNull(),
+  countries: text('countries', { mode: 'json' }).$type<Profile['countries']>().notNull(),
+  version: integer('version').notNull(),
+}, table => [
+  check('profile_name_length', sql`length(${table.name}) BETWEEN 1 AND 60`),
+  check('profile_degree', sql`${table.degree} IN ('', 'S1', 'S2', 'S3')`),
+  check('profile_field_length', sql`length(${table.field}) <= 100`),
+  check('profile_version', sql`${table.version} > 0`),
+]);
+export const studentPreferences = sqliteTable('student_preferences', {
+  studentId: text('student_id').primaryKey(),
+  language: text('language', { enum: ['id', 'en'] }).notNull(),
+  reducedMotion: integer('reduced_motion', { mode: 'boolean' }).notNull(),
+  version: integer('version').notNull(),
+}, table => [
+  check('preferences_language', sql`${table.language} IN ('id', 'en')`),
+  check('preferences_motion', sql`${table.reducedMotion} IN (0, 1)`),
+  check('preferences_version', sql`${table.version} > 0`),
 ]);
 
 export const awards = sqliteTable('awards', {

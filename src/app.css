@@ -83,6 +83,20 @@
   .sidebar-bottom { grid-template-columns:minmax(0,1fr); }
 }
 @media (height <= 420px) { .topbar { position:relative; top:auto; } }
+.home-bubble::after { box-sizing:content-box; content:""; position:absolute; right:-6px; top:calc(50% - 6px); width:11px; height:11px; background:inherit; border-right:1px solid #fff; border-top:1px solid #fff; transform:rotate(45deg); }
+.home-bubble { animation:majo-bubble-arrive 220ms ease-out 1 both; }
+.majo-companion.is-reacting .home-bubble { animation:majo-bubble-reply .65s ease-out 1 both; }
+.majo-companion.is-reacting .home-mascot { animation:majo-happy .9s ease-in-out 1 both; }
+.majo-rest .majo-head { transform:rotate(-5deg); transform-origin:100px 120px; }
+.pose-button[aria-pressed="true"] .majo-figure { transform-origin:100px 172px; animation:majo-hop .7s ease-out 1; }
+@keyframes majo-hop { 0%,100% { transform:translateY(0); } 45% { transform:translateY(-7px); } }
+@keyframes majo-account { 0%,100% { transform:none; } 18% { transform:rotate(-4deg); } 36% { transform:rotate(3deg) translateY(-3px); } 54% { transform:rotate(-2deg); } 72% { transform:none; } }
+@keyframes majo-greeting { 0%,100% { transform:none; } 18% { transform:rotate(-4deg); } 36% { transform:rotate(3deg) translateY(-3px); } 54% { transform:rotate(-2deg); } 72% { transform:none; } }
+@keyframes majo-happy { 0%,100% { transform:none; } 20% { transform:translateY(-7px) rotate(-2deg); } 40% { transform:translateY(0) rotate(2deg); } 60% { transform:translateY(-4px); } 80% { transform:none; } }
+@keyframes majo-bubble-arrive { from { opacity:.65; transform:translateY(5px) scale(.97); } to { opacity:1; transform:none; } }
+@keyframes majo-bubble-reply { 0%,100% { transform:none; } 40% { transform:translateY(-3px) rotate(-1deg); } 70% { transform:translateY(1px); } }
+[data-motion="off"] *,[data-motion="off"] *::before,[data-motion="off"] *::after { animation:none!important; transition:none!important; scroll-behavior:auto!important; }
+@media(prefers-reduced-motion:reduce) { *,*::before,*::after { animation:none!important; transition:none!important; scroll-behavior:auto!important; } }
 .plan-confetti { position:fixed; left:var(--left); top:45%; width:8px; height:10px; background:var(--color); pointer-events:none; animation:plan-confetti 1s ease-out forwards; }
 @keyframes plan-confetti { to { transform:translate(var(--x),var(--y)) rotate(400deg); opacity:0; } }
 [data-motion="off"] .plan-confetti { display:none; }

@@ -1,11 +1,12 @@
 import { type ReactNode } from 'react';
-import { Link, useLocation, useNavigate } from '@tanstack/react-router';
+import { Link, useLocation } from '@tanstack/react-router';
 import { Route } from '../routes/__root';
 import { Icon } from './icon';
 import { Button } from './ui/button';
 import { Dialog, DialogTrigger, DialogContent, DialogHeader, DialogTitle, DialogDescription, DialogClose } from './ui/dialog';
 import { cn } from '../lib/utils';
-import { LoginDialog, SignOutButton } from '../features/auth/login-dialog';
+import { LoginDialog } from '../features/auth/login-dialog';
+import { AccountMenu, SavedPreferences } from '../features/goals/goals-pages';
 import { useStudent } from '../features/auth/auth-provider';
 
 function Brand({ mobile = false }: { mobile?: boolean }) {
@@ -15,7 +16,6 @@ function Brand({ mobile = false }: { mobile?: boolean }) {
 export function Shell({ children }: { children: ReactNode }) {
   const search = Route.useSearch();
   const { sessionId } = useStudent();
-  const navigate = useNavigate();
   const { lang } = search;
   const pathname = useLocation({ select: location => location.pathname });
   const t = (id: string, en: string) => lang === 'en' ? en : id;
@@ -23,6 +23,7 @@ export function Shell({ children }: { children: ReactNode }) {
   const navClass = 'flex min-h-[46px] items-center gap-3 rounded-xl px-[13px] py-[11px] text-[15px] leading-[1.55] font-semibold text-muted-foreground no-underline aria-[current=page]:bg-[#b84218] aria-[current=page]:text-white [@media(width<=760px)]:h-full [@media(width<=760px)]:min-h-0 [@media(width<=760px)]:min-w-0 [@media(width<=760px)]:flex-col [@media(width<=760px)]:justify-center [@media(width<=760px)]:gap-[3px]  [@media(width<=760px)]:rounded-[20px] [@media(width<=760px)]:px-px [@media(width<=760px)]:py-[5px] [@media(width<=760px)]:text-[11px] [@media(width<=760px)]:leading-[1.4] [@media(width<=760px)]:aria-[current=page]:bg-[#ffeadb] [@media(width<=760px)]:aria-[current=page]:text-[#a43b16] [@media(width<=760px)]:[&>span:last-child]:leading-[1.2] [@media(width<=760px)]:aria-[current=page]:shadow-[inset_0_0_0_1px_#e2ad8b,0_2px_5px_#6e401e12]';
   const support = <><span><Icon name="coffee"/></span><span>Traktir</span></>;
   return <>
+    <SavedPreferences/>
     <a href="#main" className="sr-only focus:not-sr-only focus:fixed focus:top-0 focus:z-50 focus:bg-white focus:p-3">{t('Lewati ke konten utama', 'Skip to main content')}</a>
     <aside className="sidebar fixed inset-y-3 left-3 z-40 flex w-[calc(var(--rail)-24px)] flex-col gap-7 rounded-[22px] border border-white bg-white/[.92] px-3 pt-5 pb-3 shadow-shell backdrop-blur-[18px] [@media(width<=760px)]:inset-x-[10px] [@media(width<=760px)]:top-auto [@media(width<=760px)]:bottom-[calc(10px+env(safe-area-inset-bottom,0px))] [@media(width<=760px)]:h-[72px] [@media(width<=760px)]:w-auto [@media(width<=760px)]:rounded-[26px] [@media(width<=760px)]:border-white/[.96] [@media(width<=760px)]:p-0 [@media(width<=760px)]:shadow-dock" aria-label={t('Navigasi utama', 'Main navigation')}>
       <Brand />
@@ -46,11 +47,7 @@ export function Shell({ children }: { children: ReactNode }) {
             <DialogTrigger render={<Button variant="profile" aria-label={t('Menu akun','Account menu')} />}><Icon name="user"/></DialogTrigger>
             <DialogContent showCloseButton={false}>
               <DialogHeader><DialogTitle>{t('Pengaturan','Settings')}</DialogTitle><DialogDescription>{t('Bahasa dan animasi','Language and motion')}</DialogDescription></DialogHeader>
-              <div className="flex flex-col gap-4">
-                {sessionId && <SignOutButton />}
-                <Link to="." search={{ ...search, lang: lang === 'en' ? 'id' : 'en' }}>{t('Switch to English','Ganti ke Bahasa Indonesia')}</Link>
-                <Button variant="outline" onClick={() => void navigate({ to: '.', search: { ...search, motion: search.motion === 'on' ? 'off' : 'on' } })} aria-pressed={search.motion === 'off'}>{t('Kurangi animasi','Reduce motion')}</Button>
-              </div>
+              <AccountMenu/>
               <DialogClose render={<Button variant="outline" />}>{t('Tutup','Close')}</DialogClose>
             </DialogContent>
           </Dialog>

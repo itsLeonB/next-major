@@ -5,6 +5,7 @@ import { eq, inArray } from 'drizzle-orm';
 import { opportunities, catalogDocuments } from '../../db/schema';
 import { opportunitySource, countrySource, sourceID, type Language, type CatalogSearch } from './source';
 import { z } from 'zod';
+import { preferenceScore, type Profile } from '../goals/goals';
 
 type Row = typeof opportunities.$inferSelect;
 function localize(row: Row, language: Language) {
@@ -25,7 +26,7 @@ function localize(row: Row, language: Language) {
 }
 export type PublicOpportunity = ReturnType<typeof localize>;
 
-export async function readCatalog(language: Language, filters: CatalogSearch) {
+export async function readCatalog(language: Language, filters: CatalogSearch, profile?: Profile) {
   const db = drizzle(env.DB);
   const [rows, documents] = await Promise.all([
     db.select().from(opportunities),
@@ -43,7 +44,7 @@ export async function readCatalog(language: Language, filters: CatalogSearch) {
     (!query || [p.name, p.provider, p.rankingAliases?.join(' ') || '', p.country, p.countryEnglish, p.summary, p.englishSummary].join(' ').toLocaleLowerCase(locale).includes(query)) &&
     (!filters.country || p.countryID === filters.country) && (!filters.degree || p.levels.includes(filters.degree)) &&
     (filters.type === 'all' || p.type === filters.type)
-  ).sort((a, b) => filters.sort === 'name' ? a.name.localeCompare(b.name, locale) : key ? (a[key] ?? Infinity) - (b[key] ?? Infinity) || a.name.localeCompare(b.name, locale) : 0);
+  ).sort((a, b) => filters.sort === 'name' ? a.name.localeCompare(b.name, locale) : key ? (a[key] ?? Infinity) - (b[key] ?? Infinity) || a.name.localeCompare(b.name, locale) : profile ? preferenceScore(b, profile) - preferenceScore(a, profile) : 0);
   const pages = Math.max(1, Math.ceil(matched.length / 12));
   const page = Math.min(filters.page, pages);
   const activeCountries = Object.entries(countries).filter(([id]) => all.some(p => p.countryID === id)).map(([id, source]) => ({

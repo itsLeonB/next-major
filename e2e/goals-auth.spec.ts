@@ -1,0 +1,217 @@
+import { test, expect, type Page, type Request } from '@playwright/test';
+import { clerkSetup, setupClerkTestingToken } from '@clerk/testing/playwright';
+import { execFileSync } from 'node:child_process';
+
+const { VITE_CLERK_PUBLISHABLE_KEY: publishableKey, CLERK_SECRET_KEY: secretKey, CLERK_TEST_STUDENT_A: studentA, CLERK_TEST_STUDENT_B: studentB } = process.env;
+const available = Boolean(publishableKey && secretKey && studentA && studentB);
+const profileWrite = (request: Request) => request.method() === 'POST' && request.url().includes('/_serverFn/') && Boolean(request.postData()?.includes('"countries"'));
+const preferencesWrite = (request: Request) => request.method() === 'POST' && request.url().includes('/_serverFn/') && Boolean(request.postData()?.includes('"reducedMotion"'));
+
+test.use({ trace: 'off' });
+test.describe('owner-deferred real-session study goals with local D1', () => {
+  test.skip(!available, 'OWNER-DEFERRED: real development Clerk keys and two controlled email-code test Students are required. No fake sessions or auth bypass.');
+  test.beforeAll(async () => {
+    expect(publishableKey?.startsWith('pk_test_')).toBe(true);
+    expect(secretKey?.startsWith('sk_test_')).toBe(true);
+    expect(studentA).not.toBe(studentB);
+    for (const email of [studentA!, studentB!]) expect(/\+clerk_test[^@]*@/.test(email)).toBe(true);
+    await clerkSetup({ publishableKey, secretKey });
+  });
+  test.beforeEach(() => {
+    execFileSync('bunx', ['wrangler','d1','execute','nextmajor-local','--local','--command','DELETE FROM study_profiles; DELETE FROM student_preferences; DELETE FROM plans; DELETE FROM awards'], { stdio: 'pipe' });
+  });
+  async function login(page: Page, email: string) {
+    await setupClerkTestingToken({ page });
+    await page.goto('/explore?lang=en');
+    await page.getByRole('button', { name: 'Get started', exact: true }).click();
+    await page.getByRole('textbox', { name: 'Email', exact: true }).fill(email);
+    await page.getByRole('button', { name: 'Send email code', exact: true }).click();
+    await page.getByRole('textbox', { name: 'Verification code', exact: true }).fill('424242');
+    await page.getByRole('button', { name: 'Verify code', exact: true }).click();
+    await expect(page.getByRole('dialog')).toHaveCount(0);
+    await expect(page.getByRole('link', { name: 'My plans', exact: true })).toBeVisible();
+  }
+  async function signOut(page: Page) {
+    await page.getByRole('button', { name: 'Account menu', exact: true }).click();
+    await page.getByRole('button', { name: 'Sign out', exact: true }).click();
+    await expect(page.getByRole('button', { name: 'Get started', exact: true })).toBeVisible();
+  }
+  async function fillProfile(page: Page, name = 'Maya') {
+    await page.goto('/profile?lang=en');
+    await page.getByRole('textbox', { name: 'Preferred name', exact: true }).fill(name);
+    await page.getByRole('combobox', { name: 'Degree level', exact: true }).selectOption('S2');
+    await page.getByRole('combobox', { name: 'Field of interest', exact: true }).selectOption('Teknologi & data');
+    await page.getByText('Choose destinations', { exact: false }).click();
+    await page.getByRole('checkbox', { name: 'Japan', exact: true }).check();
+    await page.getByRole('checkbox', { name: 'Canada', exact: true }).check();
+  }
+  const confirmed = (page: Page) => expect(page.getByRole('status').filter({ hasText: 'Profile saved on the server.' })).toBeVisible();
+  for (const lang of ['id','en']) for (const width of [390,1440]) test('profile, Home hero, language and app/device motion: ' + width + '-' + lang, async ({ page }) => {
+    await page.setViewportSize({ width, height: 900 });
+    await page.emulateMedia({ reducedMotion: 'reduce' });
+    await page.clock.setFixedTime(new Date('2026-07-01T05:00:00Z'));
+    await login(page, studentA!); await fillProfile(page);
+    await page.getByRole('button', { name: 'Save profile', exact: true }).focus(); await page.keyboard.press('Enter');
+    await confirmed(page);
+    await expect(page.getByRole('button', { name: 'Save profile', exact: true })).toBeFocused();
+    await page.goto('/settings?lang=en');
+    await page.getByRole('combobox', { name: 'Display language', exact: true }).selectOption(lang);
+    await page.getByRole('checkbox', { name: 'Reduce motion', exact: true }).check();
+    await page.getByRole('button', { name: 'Save preferences', exact: true }).click();
+    await expect(page.locator('html')).toHaveAttribute('lang', lang);
+    await expect(page.locator('body')).toHaveAttribute('data-motion', 'off');
+    await expect(page.getByRole('status').filter({ hasText: lang === 'en' ? 'Preferences saved on the server.' : 'Pengaturan tersimpan di server.' })).toBeVisible();
+    await page.goto('/profile?lang=' + lang);
+    await expect(page.getByRole('combobox', { name: lang === 'en' ? 'Degree level' : 'Jenjang tujuan', exact: true }).locator('../..')).toHaveScreenshot(['home', `${width}-${lang}-profile-controls.png`]);
+    await page.goto('/settings?lang=' + lang);
+    await expect(page.getByRole('checkbox', { name: lang === 'en' ? 'Reduce motion' : 'Kurangi animasi', exact: true }).locator('..')).toHaveScreenshot(['home', `${width}-${lang}-settings-controls.png`]);
+    await page.goto('/?lang=' + lang);
+    await expect(page.getByText('Welcome, Maya.', { exact: true }).or(page.getByText('Selamat datang, Maya.', { exact: true }))).toBeVisible();
+    await expect(page.getByRole('region', { name: lang === 'en' ? 'Journey passport' : 'Paspor perjalanan', exact: true })).toContainText('30 XP');
+    await expect(page.locator('.home-hero')).toHaveScreenshot(['home', `${width}-${lang}-goals-hero.png`]);
+    await page.reload();
+    await expect(page.locator('html')).toHaveAttribute('lang', lang);
+    await expect(page.locator('body')).toHaveAttribute('data-motion', 'off');
+    await page.emulateMedia({ reducedMotion: 'no-preference' });
+    const greet = page.getByRole('button', { name: lang === 'en' ? 'Say hello to Majo' : 'Sapa Majo', exact: true });
+    await greet.click();
+    expect(await greet.evaluate(el => el.getAnimations({ subtree: true }).length)).toBe(0);
+    expect(await page.evaluate(() => localStorage.getItem('nextmajor_journey_v7'))).toBeNull();
+  });
+  test('duplicate saves and stale edits keep one award; another real session loads confirmed goals', async ({ page, browser }) => {
+    await login(page, studentA!); await fillProfile(page);
+    const requestPromise = page.waitForRequest(profileWrite);
+    const responsePromise = page.waitForResponse(response => profileWrite(response.request()));
+    await page.getByRole('button', { name: 'Save profile', exact: true }).click(); await confirmed(page);
+    const request = await requestPromise;
+    const response = await responsePromise;
+    expect(response.headers()['cache-control']).toContain('private'); expect(response.headers()['cache-control']).toContain('no-store');
+    for (const duplicate of await Promise.all([1,2].map(() => page.request.post(request.url(), { data: request.postData()!, headers: request.headers() })))) expect(duplicate.ok()).toBe(true);
+    const context = await browser.newContext();
+    try {
+      const other = await context.newPage(); await login(other, studentA!); await other.goto('/profile?lang=en');
+      await expect(other.getByRole('textbox', { name: 'Preferred name', exact: true })).toHaveValue('Maya');
+      await other.getByRole('textbox', { name: 'Preferred name', exact: true }).fill('Confirmed newer');
+      await other.getByRole('button', { name: 'Save profile', exact: true }).click(); await confirmed(other);
+      await page.getByRole('textbox', { name: 'Preferred name', exact: true }).fill('Older local draft');
+      await page.getByRole('button', { name: 'Save profile', exact: true }).click();
+      await expect(page.getByRole('alert')).toContainText('changed in another session');
+      await expect(page.getByRole('textbox', { name: 'Preferred name', exact: true })).toHaveValue('Older local draft');
+      await page.getByRole('button', { name: 'Discard changes', exact: true }).click();
+      await expect(page.getByRole('textbox', { name: 'Preferred name', exact: true })).toHaveValue('Confirmed newer');
+      await page.goto('/?lang=en'); await expect(page.getByRole('region', { name: 'Journey passport', exact: true })).toContainText('30 XP');
+    } finally { await context.close(); }
+  });
+  test('Home follows the current Plan and shared preparation awards after confirmation', async ({ page }) => {
+    await page.setViewportSize({ width: 1440, height: 900 });
+    await page.emulateMedia({ reducedMotion: 'reduce' });
+    await page.clock.setFixedTime(new Date('2026-07-01T05:00:00Z'));
+    await login(page, studentA!); await fillProfile(page);
+    await page.getByRole('button', { name: 'Save profile', exact: true }).click(); await confirmed(page);
+    await page.goto('/explore?lang=en');
+    await expect(page.getByRole('article').first()).toContainText('Your preferred destination');
+    await page.getByRole('button', { name: 'Save MEXT Scholarship', exact: true }).click();
+    await expect(page.getByRole('status').filter({ hasText: 'Saved.' })).toBeVisible();
+    await page.goto('/?lang=en');
+    await expect(page.getByRole('heading', { name: 'Understand the requirements. Make an informed choice.', exact: true })).toBeVisible();
+    await expect(page.locator('.home-hero')).toHaveScreenshot(['home', '1440-en-saved-hero.png']);
+    await page.getByRole('link', { name: 'Review requirements', exact: true }).click();
+    const planPath = new URL(page.url()).pathname;
+    await page.getByRole('checkbox', { name: 'Review official requirements', exact: true }).check();
+    await expect(page.getByRole('checkbox', { name: 'Review official requirements', exact: true })).toBeEnabled();
+    await page.goto('/?lang=en');
+    await expect(page.getByRole('heading', { name: 'A little more prepared, every day.', exact: true })).toBeVisible();
+    await expect(page.getByRole('region', { name: 'Journey passport', exact: true })).toContainText('55 XP');
+    await expect(page.locator('.home-hero')).toHaveScreenshot(['home', '1440-en-reviewed-hero.png']);
+    await page.goto(planPath + '?lang=en');
+    for (const name of ['CV or activity record ready','Academic documents ready','Essay or study plan ready','Additional documents reviewed']) {
+      const checkbox = page.getByRole('checkbox', { name, exact: true });
+      await checkbox.check(); await expect(checkbox).toBeEnabled();
+    }
+    await page.goto('/?lang=en');
+    await expect(page.getByRole('heading', { name: 'Your preparation is ready for a date.', exact: true })).toBeVisible();
+    await expect(page.getByRole('region', { name: 'Journey passport', exact: true })).toContainText('95 XP');
+    await expect(page.locator('.home-hero')).toHaveScreenshot(['home', '1440-en-ready-hero.png']);
+  });
+  test('failed profile save retains the draft and leaves Home and D1 on the confirmed values', async ({ page }) => {
+    await login(page, studentA!); await fillProfile(page);
+    await page.getByRole('button', { name: 'Save profile', exact: true }).click(); await confirmed(page);
+    await page.getByRole('textbox', { name: 'Preferred name', exact: true }).fill('Keep unsaved');
+    await page.route('**/_serverFn/**', route => profileWrite(route.request()) ? route.abort('failed') : route.continue());
+    await page.getByRole('button', { name: 'Save profile', exact: true }).click();
+    await expect(page.getByRole('alert')).toContainText('Your draft is kept');
+    await expect(page.getByRole('textbox', { name: 'Preferred name', exact: true })).toHaveValue('Keep unsaved');
+    await page.unrouteAll({ behavior: 'wait' });
+    await page.goto('/?lang=en'); await expect(page.getByText('Welcome, Maya.', { exact: true })).toBeVisible();
+  });
+  test('anonymous and B cannot replay A goals or inject an owner; account changes remove A from the page', async ({ page, browser }) => {
+    await login(page, studentA!); await fillProfile(page, 'Private A');
+    const captured = page.waitForRequest(profileWrite); await page.getByRole('button', { name: 'Save profile', exact: true }).click(); await confirmed(page);
+    const request = await captured;
+    const b = await browser.newContext(); const guest = await browser.newContext();
+    try {
+      expect((await guest.request.post(request.url(), { data: request.postData()!, headers: { 'content-type': 'application/json', 'x-tsr-serverfn': 'true', origin: new URL(page.url()).origin } })).ok()).toBe(false);
+      const other = await b.newPage(); await login(other, studentB!);
+      await other.goto('/profile?lang=en');
+      await expect(other.getByRole('textbox', { name: 'Preferred name', exact: true })).toHaveValue('');
+      const headers = Object.fromEntries(Object.entries(request.headers()).filter(([name]) => name !== 'cookie' && name !== 'authorization'));
+      const replay = await b.request.post(request.url(), { data: request.postData()!, headers });
+      expect(replay.ok()).toBe(false); expect(await replay.text()).not.toContain('Private A');
+      const body = JSON.parse(request.postData()!);
+      body.data.initiatingSessionId = await other.evaluate(() => window.Clerk.session?.id);
+      body.data.studentId = 'forged-owner';
+      expect((await b.request.post(request.url(), { data: JSON.stringify(body), headers })).ok()).toBe(false);
+      await signOut(page); await login(page, studentB!); await page.goto('/profile?lang=en');
+      await expect(page.getByRole('textbox', { name: 'Preferred name', exact: true })).toHaveValue('');
+      await expect(page.getByRole('main')).not.toContainText('Private A');
+    } finally { await b.close(); await guest.close(); }
+  });
+  for (const kind of ['profile','preferences']) for (const phase of ['before-send','after-response']) test('pending ' + kind + ' stays bound to A across B sign-in: ' + phase, async ({ page }) => {
+    await login(page, studentA!);
+    if (kind === 'profile') await fillProfile(page, 'Pending A');
+    else {
+      await page.goto('/settings?lang=en');
+      await page.getByRole('combobox', { name: 'Display language', exact: true }).selectOption('id');
+      await page.getByRole('checkbox', { name: 'Reduce motion', exact: true }).check();
+    }
+    const write = kind === 'profile' ? profileWrite : preferencesWrite;
+    let release!: () => void; const gate = new Promise<void>(resolve => { release = resolve; });
+    let reached!: () => void; const started = new Promise<void>(resolve => { reached = resolve; });
+    await page.route('**/_serverFn/**', async route => {
+      if (!write(route.request())) { await route.continue(); return; }
+      const response = phase === 'after-response' ? await route.fetch() : null;
+      reached(); await gate;
+      if (response) await route.fulfill({ response }); else await route.continue();
+    });
+    try {
+      await page.getByRole('button', { name: kind === 'profile' ? 'Save profile' : 'Save preferences', exact: true }).click(); await started;
+      await signOut(page); await login(page, studentB!); release();
+      await page.unrouteAll({ behavior: 'wait' }); await page.goto('/profile?lang=en');
+      await expect(page.getByRole('textbox', { name: 'Preferred name', exact: true })).toHaveValue('');
+      await expect(page.getByRole('main')).not.toContainText('Pending A');
+      await expect(page.getByRole('status').filter({ hasText: 'Profile saved on the server.' })).toHaveCount(0);
+      await page.reload(); await expect(page.getByRole('textbox', { name: 'Preferred name', exact: true })).toHaveValue('');
+      await page.goto('/settings?lang=en');
+      await expect(page.getByRole('combobox', { name: 'Display language', exact: true })).toHaveValue('en');
+      await expect(page.getByRole('checkbox', { name: 'Reduce motion', exact: true })).not.toBeChecked();
+      await expect(page.locator('html')).toHaveAttribute('lang','en'); await expect(page.locator('body')).toHaveAttribute('data-motion','on');
+    } finally { release(); await page.unrouteAll({ behavior: 'wait' }); }
+  });
+  test('failed preference saves keep choices without applying them or replaying writes on reconnect', async ({ page, context }) => {
+    await login(page, studentA!); await page.goto('/settings?lang=en');
+    await page.getByRole('combobox', { name: 'Display language', exact: true }).selectOption('id');
+    await page.getByRole('checkbox', { name: 'Reduce motion', exact: true }).check();
+    let writes = 0;
+    await page.route('**/_serverFn/**', route => { if (preferencesWrite(route.request())) { writes++; return route.abort('failed'); } return route.continue(); });
+    await page.getByRole('button', { name: 'Save preferences', exact: true }).click();
+    await expect(page.getByRole('alert')).toContainText('Your choices are kept');
+    await expect(page.getByRole('combobox', { name: 'Display language', exact: true })).toHaveValue('id');
+    await expect(page.getByRole('checkbox', { name: 'Reduce motion', exact: true })).toBeChecked();
+    await expect(page.locator('html')).toHaveAttribute('lang','en'); await expect(page.locator('body')).toHaveAttribute('data-motion','on');
+    await context.setOffline(true); await context.setOffline(false);
+    await page.getByRole('combobox', { name: 'Display language', exact: true }).focus();
+    expect(writes).toBe(1);
+    await page.unrouteAll({ behavior: 'wait' }); await page.reload();
+    await expect(page.getByRole('combobox', { name: 'Display language', exact: true })).toHaveValue('en');
+  });
+});

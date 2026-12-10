@@ -1,5 +1,5 @@
 import { useEffect, useLayoutEffect, useRef, useState } from 'react';
-import { useSuspenseQuery, useQueryErrorResetBoundary } from '@tanstack/react-query';
+import { useQuery, useSuspenseQuery, useQueryErrorResetBoundary } from '@tanstack/react-query';
 import { useRouter } from '@tanstack/react-router';
 import { Route } from '../../routes/explore';
 import { catalogQuery } from './catalog.queries';
@@ -15,6 +15,8 @@ import { Input } from '../../components/ui/input';
 import { ToggleGroup, ToggleGroupItem } from '../../components/ui/toggle-group';
 import { LoginDialog } from '../auth/login-dialog';
 import { useStudent } from '../auth/auth-provider';
+import { goalsQuery } from '../goals/goals.queries';
+import { emptyProfile, preferenceReasons } from '../goals/goals';
 
 const countryArtwork = Object.fromEntries(Object.keys(import.meta.glob('/assets/countries/*')).map(path => [path.split('/').pop()!.split('.')[0], path]));
 const labelClass = 'mb-[7px] block text-[14px] font-[650]';
@@ -22,11 +24,12 @@ const selectClass = 'h-[48.8px] min-h-[46px] w-full min-w-0 max-w-full rounded-x
 
 export function CatalogPage() {
   const { sessionId } = useStudent();
+  const goals = useQuery({ ...goalsQuery(sessionId ?? ''), enabled: Boolean(sessionId) });
   const search = Route.useSearch();
   const { lang, motion, q, country, degree, type, sort, page } = search;
   const filters = { q, country, degree, type, sort, page };
   const navigate = Route.useNavigate();
-  const { data } = useSuspenseQuery(catalogQuery(lang, filters));
+  const { data } = useSuspenseQuery(catalogQuery(lang, filters, sessionId));
   const t = (id: string, en: string) => lang === 'en' ? en : id;
   const [query, setQuery] = useState(q);
   const [filtersOpen, setFiltersOpen] = useState(false);
@@ -116,7 +119,7 @@ export function CatalogPage() {
       <span role="status" className="text-[13px] text-muted-foreground">{countText}</span>
     </div>
     <section ref={grid} tabIndex={-1} className="catalog-grid grid grid-cols-3 gap-4 outline-none max-[1100px]:grid-cols-2 max-[760px]:grid-cols-1" aria-label={t('Peluang studi','Study opportunities')}>
-      {data.items.length ? data.items.map(opportunity => <CatalogCard key={opportunity.id} opportunity={opportunity} language={lang} compared={comparing.includes(opportunity.id)} onCompare={() => compare(opportunity.id)} onDetail={event => { focusReturn.current = event.currentTarget; setDetailID(opportunity.id); }}/>) : <div className="col-span-full rounded-[14px] border border-dashed border-[#d2c3b6] bg-[#fcfaf7] px-6 py-8 text-center"><img src="/assets/discovery/majo-rest.svg" alt="" width="100" height="92" className="mx-auto mb-3 w-[100px]"/><h2 className="mb-[10px] text-[22px] leading-[1.25] font-bold tracking-[-.025em]">{t('Belum ada pilihan di filter ini.','No opportunities match these filters.')}</h2><p className="mx-auto mb-[18px] max-w-[500px] text-muted-foreground">{t('Coba negara atau jenjang lain. Kamu juga bisa mencari dengan nama program yang lebih singkat.','Try another destination or degree level. You can also search with a shorter program name.')}</p><Button variant="outline" onClick={() => void reset()}>{t('Reset filter','Reset filters')}</Button></div>}
+      {data.items.length ? data.items.map(opportunity => <CatalogCard key={opportunity.id} opportunity={opportunity} language={lang} reasons={preferenceReasons(opportunity, goals.data?.profile ?? emptyProfile, lang)} compared={comparing.includes(opportunity.id)} onCompare={() => compare(opportunity.id)} onDetail={event => { focusReturn.current = event.currentTarget; setDetailID(opportunity.id); }}/>) : <div className="col-span-full rounded-[14px] border border-dashed border-[#d2c3b6] bg-[#fcfaf7] px-6 py-8 text-center"><img src="/assets/discovery/majo-rest.svg" alt="" width="100" height="92" className="mx-auto mb-3 w-[100px]"/><h2 className="mb-[10px] text-[22px] leading-[1.25] font-bold tracking-[-.025em]">{t('Belum ada pilihan di filter ini.','No opportunities match these filters.')}</h2><p className="mx-auto mb-[18px] max-w-[500px] text-muted-foreground">{t('Coba negara atau jenjang lain. Kamu juga bisa mencari dengan nama program yang lebih singkat.','Try another destination or degree level. You can also search with a shorter program name.')}</p><Button variant="outline" onClick={() => void reset()}>{t('Reset filter','Reset filters')}</Button></div>}
     </section>
     {data.pages > 1 && <nav aria-label={t('Halaman katalog','Catalog pages')} className="mt-5 flex flex-wrap items-center justify-center gap-4">{[-1, 0, 1].map(direction => direction === 0 ? <span key="count" className="text-[14px] text-muted-foreground">{t(`Menampilkan ${(data.page - 1) * 12 + 1}–${Math.min(data.page * 12, data.total)} dari ${data.total} peluang`,`Showing ${(data.page - 1) * 12 + 1}–${Math.min(data.page * 12, data.total)} of ${data.total} opportunities`)}</span> : <Button key={direction} variant="outline" className="disabled:opacity-55" disabled={direction < 0 ? data.page === 1 : data.page === data.pages} onClick={() => void update({ page: data.page + direction }).then(() => { grid.current?.scrollIntoView({ block: 'start', behavior: 'instant' }); grid.current?.focus({ preventScroll: true }); })}>{direction < 0 ? t('Sebelumnya','Previous') : t('Berikutnya','Next')}</Button>)}</nav>}
     <div className="mt-6 flex flex-wrap items-center gap-[9px] rounded-[11px] border border-[#e0d1c0] bg-[#f4eee7] px-[18px] py-4 text-[14px] text-[#594638] [@media(width<=540px)]:px-4 [@media(width<=540px)]:py-[14px] [&>.icon]:size-[18px]"><Icon name="plus"/><span>{t('Belum menemukan pilihanmu?','Can’t find your opportunity?')}</span>{sessionId ? <button aria-disabled="true" title={t('Peluang pribadi belum tersedia di pratinjau ini.','Private Opportunities are not available in this preview.')} className="min-h-11 py-2 font-[650] text-[#9a3717] [@media(width<=540px)]:ml-[26px]">{t('Tambahkan sendiri ke Rencanaku','Add it to My plans')}</button> : <LoginDialog trigger={<button className="min-h-11 py-2 font-[650] text-[#9a3717] [@media(width<=540px)]:ml-[26px]"/>}>{t('Tambahkan sendiri ke Rencanaku','Add it to My plans')}</LoginDialog>}</div>

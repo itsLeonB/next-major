@@ -16,6 +16,7 @@ const paths = {
   sprout: <path d="M12 21v-9M12 13C5 14 3 10 3 5c6 0 9 3 9 8ZM12 17c0-7 3-10 9-10 0 6-3 10-9 10Z"/>,
   book: <path d="M12 5C8 2 4 3 2 4v15c3-1 6-1 10 1 4-2 7-2 10-1V4c-2-1-6-2-10 1Zm0 0v15"/>,
   document: <path d="M14 2H5v20h14V7l-5-5Zm0 0v6h5M8 12h8m-8 4h8"/>,
+  flag: <path d="M5 22V3m0 0c5-4 9 4 14 0v10c-5 4-9-4-14 0"/>,
   bookmark: <path d="M6 3h12v18l-6-4-6 4V3Z"/>,
   check: <path d="m5 12 4 4L19 6"/>,
   sparkles: <path d="m12 3 2.5 6.5L21 12l-6.5 2.5L12 21l-2.5-6.5L3 12l6.5-2.5L12 3ZM20 2v4m-2-2h4"/>,
