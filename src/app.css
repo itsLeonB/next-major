@@ -83,5 +83,8 @@
   .sidebar-bottom { grid-template-columns:minmax(0,1fr); }
 }
 @media (height <= 420px) { .topbar { position:relative; top:auto; } }
+.plan-confetti { position:fixed; left:var(--left); top:45%; width:8px; height:10px; background:var(--color); pointer-events:none; animation:plan-confetti 1s ease-out forwards; }
+@keyframes plan-confetti { to { transform:translate(var(--x),var(--y)) rotate(400deg); opacity:0; } }
+[data-motion="off"] .plan-confetti { display:none; }
 [data-motion="off"] .motion-element { animation:none; transition:none; }
-@media (prefers-reduced-motion:reduce) { .motion-element { animation:none; transition:none; } }
+@media (prefers-reduced-motion:reduce) { .motion-element { animation:none; transition:none; } .plan-confetti { display:none; } }
