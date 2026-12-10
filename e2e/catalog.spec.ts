@@ -8,7 +8,7 @@ for (const language of ['id', 'en'] as const) {
     const text = language === 'en' ? source.en : source;
     await expect(page.getByText(text.cardSummary, { exact: true })).toBeVisible();
     await expect(page.getByRole('img', { name: source.logoLabel, exact: true })).toBeVisible();
-    await page.getByRole('button', { name: language === 'en' ? 'View details' : 'Lihat detail', exact: true }).click();
+    await page.getByRole('article', { name: source.name, exact: true }).getByRole('button', { name: language === 'en' ? 'View details' : 'Lihat detail', exact: true }).click();
     const dialog = page.getByRole('dialog');
     await expect(dialog.getByText(text.summary, { exact: true })).toBeVisible();
     await expect(dialog.getByRole('link', { name: language === 'en' ? 'Official website' : 'Situs resmi' })).toHaveAttribute('href', source.url);

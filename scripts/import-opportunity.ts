@@ -1,25 +1,80 @@
 import { drizzle } from 'drizzle-orm/d1';
+import { sql } from 'drizzle-orm';
 import { getPlatformProxy } from 'wrangler';
-import { opportunities } from '../src/db/schema';
-import { opportunitySource, countrySource } from '../src/features/catalog/source';
+import { z } from 'zod';
+import { opportunities, catalogDocuments } from '../src/db/schema';
+import { opportunitySource, countrySource, sourceID, httpsURL } from '../src/features/catalog/source';
 import programs from '../assets/programs.json' with { type: 'json' };
 import countries from '../assets/countries.json' with { type: 'json' };
 import calendar from '../assets/calendar_events.json' with { type: 'json' };
 import catalogMeta from '../assets/catalog_meta.json' with { type: 'json' };
-import sources from '../assets/scholarship_sources.json' with { type: 'json' };
+import scholarshipSources from '../assets/scholarship_sources.json' with { type: 'json' };
+import universitySources from '../assets/university_sources.json' with { type: 'json' };
+import universities from '../assets/universities.json' with { type: 'json' };
+import findings from '../assets/scholarship_calendar_findings.json' with { type: 'json' };
+import research from '../assets/programs_research.json' with { type: 'json' };
+import { staticLogo } from './catalog-assets';
 
-// This first slice publishes MEXT only; the complete Catalog import is ticket #3.
-export async function importOpportunity(binding: D1Database) {
-  const source = opportunitySource.parse(programs.find(program => program.id === 'mext'));
-  const country = countrySource.parse(countries[source.country as keyof typeof countries]);
-  const row = { id: source.id, source, countrySource: country,
-    calendarSource: calendar.filter(event => event.programId === source.id),
-    catalogMeta, sources: sources.filter(item => item.programId === source.id), logoPath: '/assets/logos/mext.png' };
-  await drizzle(binding).insert(opportunities).values(row).onConflictDoUpdate({ target: opportunities.id, set: row });
+export const reviewedCatalog = { programs, countries, calendar, catalogMeta, scholarshipSources, universitySources, universities, findings, research };
+const bilingual = z.object({ id: z.string(), en: z.string() });
+const dataset = z.object({
+  programs: z.array(opportunitySource).min(1), countries: z.record(sourceID, countrySource),
+  calendar: z.array(z.looseObject({ id: sourceID, programId: sourceID, kind: z.enum(['official', 'reference']), title: bilingual,
+    sourceUrl: httpsURL.or(z.literal('')), sourcePage: z.number().int().positive().optional(), sourceLabel: bilingual, checkedAt: z.iso.date(), note: bilingual,
+    year: z.number().int(), datePrecision: z.enum(['day', 'month']), start: z.iso.date().optional(), end: z.iso.date().optional(),
+    months: z.array(z.number().int().min(1).max(12)).optional(),
+  }).superRefine((event, context) => {
+    if (event.kind === 'official' && (!event.sourceUrl || !event.start || event.datePrecision !== 'day')) context.addIssue({ code: 'custom', message: 'Official date requires a source URL and day' });
+    if (event.kind === 'reference' && !event.sourceUrl && !event.sourcePage) context.addIssue({ code: 'custom', message: 'Reference requires its source URL or document page' });
+  })),
+  catalogMeta: z.record(z.string(), z.unknown()),
+  scholarshipSources: z.array(z.looseObject({ programId: sourceID, urls: z.array(httpsURL), checkedAt: z.iso.date() })),
+  universitySources: z.looseObject({ sources: z.array(z.looseObject({ id: sourceID, officialUrl: httpsURL, checkedAt: z.iso.date() })) }),
+  universities: z.array(opportunitySource), findings: z.record(z.string(), z.unknown()),
+  research: z.looseObject({ checked_on: z.iso.date(), programs: z.array(z.looseObject({ id: sourceID, official_url: httpsURL, source_url: httpsURL })) }),
+});
+function unique(ids: string[], label: string) {
+  if (new Set(ids).size !== ids.length) throw new Error(`Duplicate ${label} ID`);
+}
+
+// Validate the complete publication before issuing any D1 write.
+export async function importOpportunity(binding: D1Database, input: unknown = reviewedCatalog) {
+  const data = dataset.parse(input);
+  unique(data.programs.map(p => p.id), 'Opportunity');
+  unique(data.calendar.map(p => p.id), 'calendar');
+  unique(data.scholarshipSources.map(p => p.programId), 'scholarship source');
+  unique(data.universitySources.sources.map(p => p.id), 'university source');
+  unique(data.universities.map(p => p.id), 'university');
+  unique(data.research.programs.map(p => p.id), 'research');
+  const ids = new Set(data.programs.map(p => p.id));
+  // Research is source history: its NUS record is not part of the current Catalog.
+  for (const id of [...data.calendar.map(e => e.programId), ...data.scholarshipSources.map(s => s.programId), ...data.universitySources.sources.map(s => s.id), ...data.universities.map(p => p.id)]) {
+    if (!ids.has(id)) throw new Error(`Missing Opportunity reference: ${id}`);
+  }
+  const rows = data.programs.map(source => {
+    const country = data.countries[source.country];
+    if (!country) throw new Error(`Missing country reference: ${source.country}`);
+    const logo = staticLogo(source.logo);
+    return { id: source.id, source, countrySource: country, calendarSource: data.calendar.filter(event => event.programId === source.id),
+      catalogMeta: data.catalogMeta, sources: [...data.scholarshipSources.filter(item => item.programId === source.id), ...data.universitySources.sources.filter(item => item.id === source.id)],
+      logoPath: logo.path };
+  });
+  const db = drizzle(binding);
+  const writes = [];
+  // Ten rows stay below D1's 100 bound-parameter limit. One batch commits all statements atomically.
+  for (let offset = 0; offset < rows.length; offset += 10) {
+    writes.push(db.insert(opportunities).values(rows.slice(offset, offset + 10)).onConflictDoUpdate({ target: opportunities.id, set: {
+      source: sql`excluded.source`, countrySource: sql`excluded.country_source`, calendarSource: sql`excluded.calendar_source`,
+      catalogMeta: sql`excluded.catalog_meta`, sources: sql`excluded.sources`, logoPath: sql`excluded.logo_path`,
+    } }));
+  }
+  const { programs: _programs, ...documents } = data;
+  writes.push(db.insert(catalogDocuments).values(Object.entries({ ...documents, opportunityOrder: data.programs.map(p => p.id) }).map(([id, source]) => ({ id, source }))).onConflictDoUpdate({ target: catalogDocuments.id, set: { source: sql`excluded.source` } }));
+  await db.batch([writes[0]!, ...writes.slice(1)]);
 }
 
 if (import.meta.main) {
   const proxy = await getPlatformProxy<Env>({ persist: { path: '.wrangler/state/v3' } });
-  try { await importOpportunity(proxy.env.DB); console.log('Imported MEXT into local D1.'); }
+  try { await importOpportunity(proxy.env.DB); console.log(`Imported ${programs.length} reviewed Opportunities into local D1.`); }
   finally { await proxy.dispose(); }
 }

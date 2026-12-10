@@ -35,7 +35,7 @@ for (const lang of ['en', 'id']) {
     }
     await page.keyboard.press('Escape');
     await expect(save).toBeFocused();
-    await expect(page.getByRole('article')).toBeVisible();
+    await expect(page.getByRole('article', { name: 'MEXT Scholarship', exact: true })).toBeVisible();
   });
 
   test('Plans entry point stays private and has no-store HTML: ' + lang, async ({ page }) => {
