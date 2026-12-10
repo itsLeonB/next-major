@@ -22,3 +22,7 @@ node --test tests/*.test.cjs
 ```
 
 The build embeds the source, catalog, and artwork in `dist/index.html`.
+
+## Fullstack design
+
+See the [fullstack release design](docs/fullstack-design.md) for the target stack and scope.
