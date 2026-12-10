@@ -10,8 +10,7 @@ import { degreeText, Logo, rankings } from './catalog-display';
 import type { Language } from './source';
 import type { PublicOpportunity } from './catalog.server';
 import { SavePlanButton } from '../plans/save-button';
-import { LoginDialog } from '../auth/login-dialog';
-import { useStudent } from '../auth/auth-provider';
+import { ComparisonSave } from '../plans/comparison-save';
 
 export function CatalogModal({ title, description, language, children, footer, wide = false, finalFocus }: { title: string; description: string; language: Language; children: ReactNode; footer?: ReactNode; wide?: boolean; finalFocus: RefObject<HTMLElement | null> }) {
   const titleRef = useRef<HTMLHeadingElement>(null);
@@ -26,11 +25,6 @@ export function CatalogModal({ title, description, language, children, footer, w
 }
 const sectionClass = 'mt-[22px] [&>h3]:mb-[10px] [&>h3]:text-[17px] [&>h3]:leading-[1.25] [&>h3]:font-bold [&>h3]:tracking-[-.015em] [&>p]:text-[15px] [&>p]:text-muted-foreground';
 const infoClass = 'flex items-start gap-[10px] rounded-[10px] border border-[#d8e0e4] bg-[#f0f4f6] px-4 py-[14px] text-[14px] text-[#435c6a] [&>.icon]:mt-[2px] [&>.icon]:shrink-0';
-function ComparisonSave({ language, children }: { language: Language; children: ReactNode }) {
-  const { sessionId } = useStudent();
-  if (!sessionId) return <LoginDialog trigger={<Button/>}>{children}</LoginDialog>;
-  return <Button aria-disabled="true" title={language === 'en' ? 'Comparison saves will be available with preparation rewards.' : 'Penyimpanan perbandingan akan tersedia bersama hadiah persiapan.'}>{children}</Button>;
-}
 function QueryFeedback({ language, error, retry }: { language: Language; error: boolean; retry: () => void }) {
   return error ? <div role="alert"><p>{language === 'en' ? 'Could not load opportunities.' : 'Peluang tidak dapat dimuat.'}</p><Button variant="outline" onClick={retry}>{language === 'en' ? 'Try again' : 'Coba lagi'}</Button></div> : <p role="status">{language === 'en' ? 'Loading opportunities…' : 'Memuat peluang…'}</p>;
 }
@@ -64,7 +58,7 @@ export function ComparisonDetail({ ids, language, finalFocus }: { ids: string[];
     [t('Jadwal','Schedule'), () => t('Mengikuti jalur dan program resmi','Depends on the official program and application route')],
     [t('Preferensi kamu','Your preferences'), () => t('Belum ada preferensi yang cocok','No matching preferences yet')],
   ];
-  return <CatalogModal wide language={language} finalFocus={finalFocus} title={t('Pilihan yang lebih matang.','More informed choices.')} description={t(`Bandingkan ${ids.length} peluang, lalu simpan pilihanmu untuk diperiksa lebih lanjut.`,`Compare ${ids.length} opportunities, then save your choices for a closer look.`)} footer={<><DialogClose render={<Button variant="outline"/>}>{t('Tinjau lagi','Review again')}</DialogClose><ComparisonSave language={language}>{t('Simpan pilihan & lanjutkan','Save choices & continue')}</ComparisonSave></>}>
+  return <CatalogModal wide language={language} finalFocus={finalFocus} title={t('Pilihan yang lebih matang.','More informed choices.')} description={t(`Bandingkan ${ids.length} peluang, lalu simpan pilihanmu untuk diperiksa lebih lanjut.`,`Compare ${ids.length} opportunities, then save your choices for a closer look.`)} footer={<><DialogClose render={<Button variant="outline"/>}>{t('Tinjau lagi','Review again')}</DialogClose><ComparisonSave ids={ids}/></>}>
     {!list ? <QueryFeedback language={language} error={query.isError} retry={() => void query.refetch()}/> : <>
       <p className="mb-[10px] hidden text-[13px] text-muted-foreground [@media(width<=760px)]:block">{t('Geser tabel ke samping untuk melihat setiap pilihan.','Swipe the table sideways to see each choice.')}</p>
       <div role="region" aria-label={t('Tabel perbandingan, geser ke samping untuk melihat semua pilihan','Comparison table, scroll horizontally to see every choice')} tabIndex={0} className="overflow-x-auto rounded-xl border border-border"><table className="w-full min-w-[560px] border-collapse text-[14px] [&_th]:bg-muted [&_th]:font-bold [&_th]:first:w-[140px] [&_th]:first:min-w-[110px] [&_td]:min-w-[175px] [&_td]:bg-white [&_th:not(:first-child)]:min-w-[175px] [&_th]:border-r [&_th]:border-b [&_th]:border-border [&_th]:p-[14px] [&_th]:text-left [&_th]:align-top [&_td]:border-r [&_td]:border-b [&_td]:border-border [&_td]:p-[14px] [&_td]:align-top"><caption className="sr-only">{t('Perbandingan peluang pilihanmu','Comparison of your selected opportunities')}</caption><thead><tr><th scope="col">{t('Aspek','Aspect')}</th>{list.map(p => <th scope="col" key={p.id}><div className="mb-[10px]"><Logo opportunity={p}/></div><h3 className="leading-[1.25] font-bold tracking-[-.015em]">{p.name}</h3></th>)}</tr></thead><tbody>{rows.map(([label, read]) => <tr key={label}><th scope="row">{label}</th>{list.map(p => <td key={p.id}>{read(p)}</td>)}</tr>)}<tr><th scope="row">{t('Sumber','Source')}</th>{list.map(p => <td key={p.id}><a className="text-[#9a3717] underline underline-offset-[3px]" href={p.url} target="_blank" rel="noopener noreferrer">{t('Situs resmi','Official website')}<span className="sr-only"> {p.name} {t('(tab baru)','(new tab)')}</span></a></td>)}</tr></tbody></table></div>

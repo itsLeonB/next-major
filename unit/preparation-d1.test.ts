@@ -1,0 +1,120 @@
+import { test, expect, beforeAll, afterAll } from 'bun:test';
+import { mkdir, mkdtemp, cp, readFile, writeFile } from 'node:fs/promises';
+import { join } from 'node:path';
+import { getPlatformProxy } from 'wrangler';
+import { saveCatalogPlans, selectPlans, recordCheck, writeNotes, readProgress } from '../src/features/plans/plans.store.server';
+import { importOpportunity } from '../scripts/import-opportunity';
+
+let proxy: Awaited<ReturnType<typeof getPlatformProxy<Env>>>;
+let db: D1Database;
+beforeAll(async () => {
+  await mkdir('/tmp/next-major-spec-1', { recursive: true });
+  const path = await mkdtemp('/tmp/next-major-spec-1/issue-5-d1-');
+  const baseline = join(path, 'baseline');
+  await mkdir(baseline);
+  for (const file of ['0000_catalog-opportunity.sql', '0001_loud_mongu.sql', '0002_awesome_slipstream.sql']) await cp('drizzle/' + file, join(baseline, file));
+  const config = JSON.parse(await readFile('wrangler.jsonc', 'utf8'));
+  config.d1_databases[0].migrations_dir = baseline;
+  const configPath = join(path, 'wrangler.json');
+  await writeFile(configPath, JSON.stringify(config));
+  const migrate = (extra: string[] = []) => Bun.spawnSync(['bunx', 'wrangler', 'd1', 'migrations', 'apply', 'nextmajor-local', '--local', '--persist-to', path, '--force', ...extra]);
+  expect(migrate(['--config', configPath]).exitCode).toBe(0);
+  proxy = await getPlatformProxy<Env>({ persist: { path: join(path, 'v3') } });
+  db = proxy.env.DB;
+  await importOpportunity(db);
+  await db.prepare("INSERT INTO plans (id, student_id, opportunity_id, last_source, logo_path, created_at) SELECT 'preparation-migration', 'migration-owner', id, source, logo_path, '2026-07-01' FROM catalog_opportunities WHERE id = 'mext'").run();
+  expect(migrate().exitCode).toBe(0);
+  expect((await selectPlans(db, 'migration-owner'))[0]).toMatchObject({ id: 'preparation-migration', notes: '', notesVersion: 0, checks: { eligibility: false, cv: false, academic: false, statement: false, reference: false } });
+  expect(migrate().exitCode).toBe(0);
+}, 60_000);
+afterAll(async () => { await proxy?.dispose(); });
+
+test('compared choices reopen unique owner Plans and award comparison once under retries', async () => {
+  const first = await saveCatalogPlans(db, 'student-a', ['mext', 'tokyo-university'], true);
+  expect(first?.plans).toHaveLength(2);
+  expect(first?.gained).toBe(20);
+  const duplicates = await Promise.all([1, 2, 3].map(() => saveCatalogPlans(db, 'student-a', ['mext', 'tokyo-university'], true)));
+  for (const result of duplicates) {
+    expect(result?.plans.map(plan => plan.id)).toEqual(first?.plans.map(plan => plan.id));
+    expect(result?.gained).toBe(0);
+  }
+  expect(await readProgress(db, 'student-a')).toMatchObject({ xp: 20, level: 0, compared: true });
+  expect(await selectPlans(db, 'student-a')).toHaveLength(2);
+  expect(await selectPlans(db, 'student-b')).toHaveLength(0);
+  await saveCatalogPlans(db, 'student-b', ['mext', 'tokyo-university'], true);
+  expect(await readProgress(db, 'student-b')).toMatchObject({ xp: 20, compared: true });
+});
+
+test('checks commit state and one-time XP together, including concurrent checks and toggles', async () => {
+  const [plan] = (await saveCatalogPlans(db, 'checks', ['mext']))!.plans;
+  expect(plan.progress).toMatchObject({ completed: 0, state: 'saved' });
+  const awarded = await Promise.all([1, 2, 3].map(() => recordCheck(db, 'checks', plan.id, 'eligibility', true)));
+  expect(awarded.reduce((sum, result) => sum + result.gained, 0)).toBe(25);
+  await Promise.all(['cv', 'academic', 'statement', 'reference'].map(key => recordCheck(db, 'checks', plan.id, key as 'cv' | 'academic' | 'statement' | 'reference', true)));
+  expect((await selectPlans(db, 'checks', plan.id))[0]).toMatchObject({ state: 'preparing', progress: { completed: 5, ready: true } });
+  expect(await readProgress(db, 'checks')).toMatchObject({ xp: 65, level: 1, percent: 70 });
+  for (const key of ['eligibility', 'cv', 'academic', 'statement', 'reference'] as const) await recordCheck(db, 'checks', plan.id, key, false);
+  expect((await selectPlans(db, 'checks', plan.id))[0]).toMatchObject({ state: 'saved', progress: { completed: 0 }, awardedChecks: { eligibility: true } });
+  expect(await recordCheck(db, 'checks', plan.id, 'eligibility', true)).toEqual({ found: true, gained: 0 });
+  expect(await readProgress(db, 'checks')).toMatchObject({ xp: 65 });
+  await db.prepare("UPDATE plans SET state = 'submitted', archived = 1 WHERE id = ?").bind(plan.id).run();
+  await recordCheck(db, 'checks', plan.id, 'eligibility', false);
+  const [reopened] = (await saveCatalogPlans(db, 'checks', ['mext']))!.plans;
+  expect(reopened).toMatchObject({ id: plan.id, state: 'submitted', archived: true });
+});
+
+test('reversed note writes report a conflict and never erase a confirmed newer note', async () => {
+  const [plan] = (await saveCatalogPlans(db, 'notes', ['mext']))!.plans;
+  expect(await writeNotes(db, 'notes', plan.id, 'Newer 日本語 <b>literal</b>', 0)).toEqual({ status: 'saved', notes: 'Newer 日本語 <b>literal</b>', version: 1 });
+  expect(await writeNotes(db, 'notes', plan.id, 'Older delayed edit', 0)).toEqual({ status: 'conflict', notes: 'Newer 日本語 <b>literal</b>', version: 1 });
+  const race = await Promise.all([writeNotes(db, 'notes', plan.id, 'Tab one', 1), writeNotes(db, 'notes', plan.id, 'Tab two', 1)]);
+  expect(race.filter(result => result?.status === 'saved')).toHaveLength(1);
+  expect(race.filter(result => result?.status === 'conflict')).toHaveLength(1);
+  const [stored] = await selectPlans(db, 'notes', plan.id);
+  expect(stored.notesVersion).toBe(2);
+  expect(stored.notes).toBe(race.find(result => result?.status === 'saved')?.notes!);
+  expect(await writeNotes(db, 'stranger', plan.id, 'Foreign write', 2)).toBeNull();
+  expect(await recordCheck(db, 'stranger', plan.id, 'eligibility', true)).toEqual({ found: false, gained: 0 });
+  expect(await selectPlans(db, 'stranger', plan.id)).toHaveLength(0);
+  expect(await readProgress(db, 'stranger')).toMatchObject({ xp: 0 });
+});
+
+test('award failures roll back comparison Plans and preparation state; failed notes preserve data', async () => {
+  const [plan] = (await saveCatalogPlans(db, 'failure', ['mext']))!.plans;
+  await db.prepare("CREATE TRIGGER fail_award BEFORE INSERT ON awards WHEN NEW.student_id = 'failure' BEGIN SELECT RAISE(ABORT, 'controlled award failure'); END").run();
+  try {
+    await expect(recordCheck(db, 'failure', plan.id, 'eligibility', true)).rejects.toThrow(/controlled award failure/);
+    expect((await selectPlans(db, 'failure', plan.id))[0]).toMatchObject({ state: 'saved', checks: { eligibility: false } });
+    await expect(saveCatalogPlans(db, 'failure', ['mext', 'tokyo-university'], true)).rejects.toThrow(/controlled award failure/);
+    expect(await selectPlans(db, 'failure')).toHaveLength(1);
+    expect(await readProgress(db, 'failure')).toMatchObject({ xp: 0, compared: false });
+  } finally { await db.prepare('DROP TRIGGER fail_award').run(); }
+  await db.prepare("CREATE TRIGGER fail_plan BEFORE INSERT ON plans WHEN NEW.student_id = 'failure' AND NEW.opportunity_id = 'tokyo-university' BEGIN SELECT RAISE(ABORT, 'controlled plan failure'); END").run();
+  try {
+    // The comparison award executes before this failure, so this checks rollback, not prevalidation.
+    await expect(saveCatalogPlans(db, 'failure', ['mext', 'tokyo-university'], true)).rejects.toThrow(/controlled plan failure/);
+    expect(await readProgress(db, 'failure')).toMatchObject({ xp: 0, compared: false });
+    expect(await selectPlans(db, 'failure')).toHaveLength(1);
+  } finally { await db.prepare('DROP TRIGGER fail_plan').run(); }
+  await writeNotes(db, 'failure', plan.id, 'Keep this note', 0);
+  await db.prepare("CREATE TRIGGER fail_note BEFORE UPDATE OF notes ON plans WHEN NEW.student_id = 'failure' BEGIN SELECT RAISE(ABORT, 'controlled note failure'); END").run();
+  try {
+    await expect(writeNotes(db, 'failure', plan.id, 'Must not persist', 1)).rejects.toThrow();
+    expect((await selectPlans(db, 'failure', plan.id))[0]).toMatchObject({ notes: 'Keep this note', notesVersion: 1 });
+  } finally { await db.prepare('DROP TRIGGER fail_note').run(); }
+});
+
+test('invalid comparison cannot partly write; Catalog update and retirement retain personal preparation', async () => {
+  expect(await saveCatalogPlans(db, 'catalog', ['mext', 'not-in-catalog'], true)).toBeNull();
+  expect(await selectPlans(db, 'catalog')).toHaveLength(0);
+  expect(await readProgress(db, 'catalog')).toMatchObject({ xp: 0 });
+  const [plan] = (await saveCatalogPlans(db, 'catalog', ['mext']))!.plans;
+  await writeNotes(db, 'catalog', plan.id, 'Retain my work', 0);
+  await recordCheck(db, 'catalog', plan.id, 'eligibility', true);
+  await db.prepare("UPDATE catalog_opportunities SET source = json_set(source, '$.name', 'Updated MEXT') WHERE id = 'mext'").run();
+  expect((await selectPlans(db, 'catalog', plan.id))[0]).toMatchObject({ source: { name: 'Updated MEXT' }, notes: 'Retain my work', progress: { completed: 1 } });
+  await db.prepare("DELETE FROM catalog_opportunities WHERE id = 'mext'").run();
+  expect((await saveCatalogPlans(db, 'catalog', ['mext']))!.plans[0]).toMatchObject({ id: plan.id, source: { name: 'MEXT Scholarship' }, notes: 'Retain my work', progress: { completed: 1 } });
+  expect(await readProgress(db, 'catalog')).toMatchObject({ xp: 25 });
+  await importOpportunity(db);
+});
