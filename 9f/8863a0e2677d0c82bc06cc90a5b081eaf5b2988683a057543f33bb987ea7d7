@@ -1,0 +1,19 @@
+e2e/motion.spec.ts
+  s_348661c4e9b65d::t_bec3719e6a5c59 47-53
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.3",
+  "base_commit_sha": "9f8863a0e2677d0c82bc06cc90a5b081eaf5b2988683a057543f33bb987ea7d7",
+  "prompts": {},
+  "sessions": {
+    "s_348661c4e9b65d": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "d5e0e1ae-c49c-4c19-a192-f04a9dd65061",
+        "model": "claude-sonnet-5-5"
+      },
+      "human_author": "itsLeonB <ellionblessan@gmail.com>"
+    }
+  }
+}
