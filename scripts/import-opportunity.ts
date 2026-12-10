@@ -47,7 +47,8 @@ export async function importOpportunity(binding: D1Database, input: unknown = re
   unique(data.universities.map(p => p.id), 'university');
   unique(data.research.programs.map(p => p.id), 'research');
   const ids = new Set(data.programs.map(p => p.id));
-  for (const id of [...data.calendar.map(e => e.programId), ...data.scholarshipSources.map(s => s.programId), ...data.universitySources.sources.map(s => s.id), ...data.universities.map(p => p.id), ...data.research.programs.map(p => p.id)]) {
+  // Research is source history: its NUS record is not part of the current Catalog.
+  for (const id of [...data.calendar.map(e => e.programId), ...data.scholarshipSources.map(s => s.programId), ...data.universitySources.sources.map(s => s.id), ...data.universities.map(p => p.id)]) {
     if (!ids.has(id)) throw new Error(`Missing Opportunity reference: ${id}`);
   }
   const rows = data.programs.map(source => {

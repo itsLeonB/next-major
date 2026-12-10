@@ -44,6 +44,13 @@ for (const preference of ['device', 'app'] as const) {
     await page.getByRole('article', { name: 'MEXT Scholarship', exact: true }).getByRole('button', { name: 'View details', exact: true }).click();
     await expect(page.getByRole('dialog')).toHaveCSS('animation-name', 'none');
     await expect(page.getByRole('link', { name: 'Official website', exact: true })).toBeVisible();
+    await page.keyboard.press('Escape');
+    await page.getByRole('button', { name: 'Filters', exact: true }).click();
+    await expect(page.getByRole('form', { name: 'Opportunity filters' })).toHaveCSS('animation-name', 'none');
+    const runningMotion = await page.getByRole('article').first().evaluate(element => element.getAnimations().filter(animation => animation.playState === 'running').length);
+    expect(runningMotion).toBe(0);
+    await page.getByRole('button', { name: 'Apply filters', exact: true }).click();
+    await expect(page.locator('[aria-live=polite]').last()).toContainText('Filters applied.');
   });
 }
 

@@ -54,7 +54,7 @@ test('the maintainer import preserves the full reviewed Catalog and is safe to r
       { ...reviewedCatalog, calendar: [...calendar, calendar[0]] },
       { ...reviewedCatalog, calendar: [{ ...calendar[0], programId: 'missing-opportunity' }] },
       { ...reviewedCatalog, scholarshipSources: [{ ...sources[0], programId: 'missing-opportunity' }] },
-      { ...reviewedCatalog, research: { ...reviewedCatalog.research, programs: [{ ...reviewedCatalog.research.programs[0], id: 'missing-opportunity' }] } },
+      { ...reviewedCatalog, research: { ...reviewedCatalog.research, programs: [...reviewedCatalog.research.programs, reviewedCatalog.research.programs[0]] } },
       { ...reviewedCatalog, universitySources: { ...universitySources, sources: [{ ...universitySources.sources[0], id: 'missing-opportunity' }] } },
     ];
     for (const invalid of invalidInputs) {
