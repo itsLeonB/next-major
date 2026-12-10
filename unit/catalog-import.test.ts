@@ -21,6 +21,9 @@ test('the maintainer import preserves the full reviewed Catalog and is safe to r
   migrate();
   const proxy = await getPlatformProxy<Env>({ persist: { path: join(path, 'v3') } });
   try {
+    await expect(importOpportunity(proxy.env.DB, { ...reviewedCatalog, calendar: [...calendar, calendar[0]] })).rejects.toThrow('Duplicate calendar ID');
+    expect((await proxy.env.DB.prepare('SELECT id FROM catalog_opportunities').all()).results).toEqual([]);
+    expect((await proxy.env.DB.prepare('SELECT id FROM catalog_documents').all()).results).toEqual([]);
     await importOpportunity(proxy.env.DB);
     migrate();
     await importOpportunity(proxy.env.DB);
@@ -51,6 +54,12 @@ test('the maintainer import preserves the full reviewed Catalog and is safe to r
       { ...reviewedCatalog, programs: programs.map((p, i) => i ? p : { ...p, url: 'javascript:alert(1)' }) },
       { ...reviewedCatalog, programs: programs.map((p, i) => i ? p : { ...p, en: { ...p.en, requirements: [] } }) },
       { ...reviewedCatalog, programs: programs.map((p, i) => i ? p : { ...p, levels: [] }) },
+      ...[
+        { end: '2026-01-01' }, { start: '2026-02-30' }, { year: 2027 }, { datePrecision: 'month' },
+        { kind: 'reference', months: [] }, { kind: 'reference', months: [0, 13] },
+        { kind: 'reference', months: [4, 4] }, { kind: 'reference', months: [4], datePrecision: 'day' },
+        { year: 2201 }, { sourceUrl: 'https://user:password@example.com/' },
+      ].map(patch => ({ ...reviewedCatalog, calendar: [{ ...calendar[0], ...patch }] })),
       { ...reviewedCatalog, calendar: [...calendar, calendar[0]] },
       { ...reviewedCatalog, calendar: [{ ...calendar[0], programId: 'missing-opportunity' }] },
       { ...reviewedCatalog, scholarshipSources: [{ ...sources[0], programId: 'missing-opportunity' }] },
@@ -60,6 +69,7 @@ test('the maintainer import preserves the full reviewed Catalog and is safe to r
     for (const invalid of invalidInputs) {
       await expect(importOpportunity(proxy.env.DB, invalid)).rejects.toThrow();
       expect((await proxy.env.DB.prepare('SELECT * FROM catalog_opportunities ORDER BY id').all()).results).toEqual(before);
+      expect((await proxy.env.DB.prepare('SELECT * FROM catalog_documents ORDER BY id').all()).results).toEqual([...documents.results].sort((a, b) => a.id.localeCompare(b.id)));
     }
   } finally {
     await proxy.dispose();
