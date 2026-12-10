@@ -1,0 +1,269 @@
+import { test, expect, type Page, type Request } from '@playwright/test';
+import { clerkSetup, setupClerkTestingToken } from '@clerk/testing/playwright';
+import { execFileSync } from 'node:child_process';
+
+const publishableKey = process.env.VITE_CLERK_PUBLISHABLE_KEY;
+const secretKey = process.env.CLERK_SECRET_KEY;
+const studentA = process.env.CLERK_TEST_STUDENT_A;
+const studentB = process.env.CLERK_TEST_STUDENT_B;
+const available = Boolean(publishableKey && secretKey && studentA && studentB);
+const isLifecycle = (request: Request) => request.method() === 'POST' && request.url().includes('/_serverFn/') && Boolean(request.postData()?.includes('"action"'));
+
+test.use({ trace: 'off' });
+test.describe('Plan lifecycle with real Clerk sessions and local D1', () => {
+  test.skip(!available, 'OWNER-DEFERRED: needs development Clerk keys and two controlled Students. No fake sessions. These checks are NOT RUN, not passed.');
+  test.beforeAll(async () => {
+    expect(publishableKey?.startsWith('pk_test_')).toBe(true);
+    expect(secretKey?.startsWith('sk_test_')).toBe(true);
+    expect(/\+clerk_test[^@]*@/.test(studentA!)).toBe(true);
+    expect(/\+clerk_test[^@]*@/.test(studentB!)).toBe(true);
+    expect(studentA).not.toBe(studentB);
+    await clerkSetup({ publishableKey, secretKey });
+  });
+  test.beforeEach(() => {
+    execFileSync('bunx', ['wrangler', 'd1', 'execute', 'nextmajor-local', '--local', '--command', 'DELETE FROM plans; DELETE FROM awards'], { stdio: 'pipe' });
+  });
+  async function login(page: Page, email: string, lang = 'en') {
+    await setupClerkTestingToken({ page });
+    await page.goto('/explore?lang=' + lang);
+    await page.getByRole('button', { name: lang === 'en' ? 'Get started' : 'Mulai', exact: true }).click();
+    const dialog = page.getByRole('dialog');
+    await dialog.getByRole('textbox', { name: 'Email', exact: true }).fill(email);
+    await dialog.getByRole('button', { name: lang === 'en' ? 'Send email code' : 'Kirim kode email', exact: true }).click();
+    await dialog.getByRole('textbox', { name: lang === 'en' ? 'Verification code' : 'Kode verifikasi', exact: true }).fill('424242');
+    await dialog.getByRole('button', { name: lang === 'en' ? 'Verify code' : 'Verifikasi kode', exact: true }).click();
+    await expect(page.getByRole('dialog')).toHaveCount(0);
+  }
+  async function createPlan(page: Page, lang = 'en') {
+    await page.getByRole('button', { name: (lang === 'en' ? 'Save ' : 'Simpan ') + 'MEXT Scholarship', exact: true }).click();
+    await expect(page.getByRole('status').filter({ hasText: lang === 'en' ? 'Saved.' : 'Tersimpan.' })).toBeVisible();
+    await page.getByRole('link', { name: lang === 'en' ? 'Plans' : 'Rencana', exact: true }).click();
+    await page.getByRole('link', { name: lang === 'en' ? 'Open plan' : 'Buka rencana', exact: true }).click();
+    await expect(page.getByRole('dialog', { name: 'MEXT Scholarship', exact: true })).toBeVisible();
+  }
+  async function openSubmit(page: Page, lang = 'en') {
+    await page.getByRole('button', { name: lang === 'en' ? 'Record submission' : 'Catat pengiriman', exact: true }).click();
+    return page.getByRole('dialog', { name: lang === 'en' ? 'Record your big step.' : 'Catat langkah besarmu.', exact: true });
+  }
+  async function submit(page: Page) {
+    const dialog = await openSubmit(page);
+    await dialog.getByLabel('Date you submitted the application', { exact: true }).fill('2020-01-01');
+    await dialog.getByRole('checkbox').check();
+    await dialog.getByRole('button', { name: 'Save submission', exact: true }).click();
+    await expect(dialog).toHaveCount(0);
+    await expect(page.getByRole('status').filter({ hasText: 'Submission recorded on' })).toBeVisible();
+  }
+
+  for (const lang of ['id', 'en'] as const) for (const width of [390, 1440]) {
+    test(`targets, submission/undo, archive/restore, focus and original visuals: ${lang} ${width}`, async ({ page }) => {
+      await page.setViewportSize({ width, height: 900 });
+      await page.emulateMedia({ reducedMotion: 'reduce' });
+      await page.clock.setFixedTime(new Date('2026-07-01T05:00:00Z'));
+      await login(page, studentA!, lang); await createPlan(page, lang);
+      const plan = page.getByRole('dialog', { name: 'MEXT Scholarship', exact: true });
+      await plan.locator('input[name="cv"]').check();
+      await expect(plan.locator('input[name="cv"]')).toBeEnabled();
+      await plan.getByRole('textbox', { name: lang === 'en' ? 'Notes to yourself' : 'Catatan untuk dirimu', exact: true }).fill('Keep this note.');
+      await plan.getByRole('button', { name: lang === 'en' ? 'Save notes' : 'Simpan catatan', exact: true }).click();
+      await expect(plan.getByRole('button', { name: lang === 'en' ? 'Save notes' : 'Simpan catatan', exact: true })).toBeDisabled();
+      const target = plan.getByLabel(lang === 'en' ? 'Personal preparation target' : 'Target persiapan pribadi', { exact: true });
+      const saved = page.waitForResponse(response => isLifecycle(response.request()));
+      await target.fill('2026-07-10');
+      const response = await saved;
+      expect(response.ok()).toBe(true); expect(response.headers()['cache-control']).toContain('private'); expect(response.headers()['cache-control']).toContain('no-store');
+      await expect(target).toBeEnabled();
+      await page.reload();
+      const currentPlan = page.getByRole('dialog', { name: 'MEXT Scholarship', exact: true });
+      await expect(currentPlan.getByLabel(lang === 'en' ? 'Personal preparation target' : 'Target persiapan pribadi', { exact: true })).toHaveValue('2026-07-10');
+      await expect(currentPlan.getByRole('group', { name: lang === 'en' ? 'Personal preparation target' : 'Target persiapan pribadi', exact: true })).toHaveScreenshot(`lifecycle/${width}-${lang}-target-target.png`);
+      await expect(currentPlan.getByRole('region', { name: lang === 'en' ? 'Application submission' : 'Pengiriman aplikasi', exact: true })).toHaveScreenshot(`lifecycle/${width}-${lang}-target-submission-box.png`);
+      const submission = await openSubmit(page, lang);
+      await expect(submission.locator('.catalog-modal-body')).toHaveScreenshot(`lifecycle/${width}-${lang}-submission-content.png`);
+      await submission.getByRole('button', { name: lang === 'en' ? 'Save submission' : 'Simpan pengiriman', exact: true }).click();
+      await expect(submission.getByRole('alert')).toContainText(lang === 'en' ? 'Confirm' : 'Konfirmasikan');
+      await expect(submission.getByRole('checkbox')).toBeFocused();
+      await submission.getByRole('checkbox').check();
+      await submission.getByRole('button', { name: lang === 'en' ? 'Save submission' : 'Simpan pengiriman', exact: true }).click();
+      await expect(submission).toHaveCount(0);
+      const banner = currentPlan.getByRole('status').filter({ hasText: lang === 'en' ? 'Submission recorded on' : 'Pengiriman dicatat pada' });
+      await expect(banner).toHaveScreenshot(`lifecycle/${width}-${lang}-submitted-banner.png`);
+      await expect(currentPlan.getByRole('region', { name: lang === 'en' ? 'Application submission' : 'Pengiriman aplikasi', exact: true })).toHaveScreenshot(`lifecycle/${width}-${lang}-submitted-submission-box.png`);
+      const undo = currentPlan.getByRole('button', { name: lang === 'en' ? 'Correct submission status' : 'Koreksi status pengiriman', exact: true });
+      await expect(undo).toBeFocused();
+      await undo.press('Enter');
+      await expect(currentPlan.getByLabel(lang === 'en' ? 'Personal preparation target' : 'Target persiapan pribadi', { exact: true })).toBeEnabled();
+      await expect(currentPlan.locator('input[name="cv"]')).toBeChecked();
+      const repeated = await openSubmit(page, lang);
+      await repeated.getByRole('checkbox').check();
+      await repeated.getByRole('button', { name: lang === 'en' ? 'Save submission' : 'Simpan pengiriman', exact: true }).click();
+      await expect(repeated).toHaveCount(0);
+      await currentPlan.getByRole('button', { name: lang === 'en' ? 'Correct submission status' : 'Koreksi status pengiriman', exact: true }).click();
+      await expect(currentPlan.getByLabel(lang === 'en' ? 'Personal preparation target' : 'Target persiapan pribadi', { exact: true })).toBeEnabled();
+      await currentPlan.getByRole('button', { name: lang === 'en' ? 'Archive' : 'Arsipkan', exact: true }).click();
+      const archive = page.getByRole('dialog', { name: lang === 'en' ? 'Save this for later?' : 'Simpan dulu untuk nanti?', exact: true });
+      await expect(archive.locator('.catalog-modal-body')).toHaveScreenshot(`lifecycle/${width}-${lang}-archive-content.png`);
+      await archive.getByRole('button', { name: lang === 'en' ? 'Archive plan' : 'Arsipkan rencana', exact: true }).click();
+      await expect(page.getByRole('dialog')).toHaveCount(0);
+      const filters = page.getByRole('group', { name: lang === 'en' ? 'Plan status' : 'Status rencana' });
+      await expect(filters.getByRole('button', { name: lang === 'en' ? 'All' : 'Semua', exact: true })).toBeFocused();
+      await filters.getByRole('button', { name: lang === 'en' ? 'Archive' : 'Arsip', exact: true }).click();
+      await expect(page.getByRole('article')).toHaveCount(1);
+      await page.getByRole('button', { name: lang === 'en' ? 'Restore' : 'Pulihkan', exact: true }).click();
+      const open = page.getByRole('link', { name: lang === 'en' ? 'Open plan' : 'Buka rencana', exact: true });
+      await expect(open).toBeFocused();
+      await open.press('Enter');
+      await expect(page.getByRole('textbox', { name: lang === 'en' ? 'Notes to yourself' : 'Catatan untuk dirimu', exact: true })).toHaveValue('Keep this note.');
+      await expect(page.locator('input[name="cv"]')).toBeChecked();
+      await page.getByRole('button', { name: lang === 'en' ? 'Done for now' : 'Selesai untuk sekarang', exact: true }).click();
+      await expect(page.getByRole('button', { name: /75 XP/ })).toBeVisible();
+      await expect(page.locator('.plan-confetti')).toHaveCount(0);
+      expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
+      await page.goto('/plans?lang=' + lang + '&motion=off');
+      await filters.getByRole('button', { name: lang === 'en' ? 'Submitted' : 'Terkirim', exact: true }).click();
+      expect(await page.locator('main').evaluate(element => element.getAnimations({ subtree: true }).filter(animation => animation.playState === 'running').length)).toBe(0);
+    });
+  }
+
+  test('confirmed lifecycle rewards and dialog/filter motion retain legacy timing; app motion-off keeps text', async ({ page }) => {
+    await page.emulateMedia({ reducedMotion: 'no-preference' });
+    await login(page, studentA!); await createPlan(page);
+    const submitted = await openSubmit(page);
+    const animation = await submitted.locator('.catalog-modal-body').evaluate(element => {
+      const style = getComputedStyle(element);
+      return { name: style.animationName, duration: style.animationDuration, easing: style.animationTimingFunction };
+    });
+    expect(animation).toEqual({ name: 'plan-panel', duration: '0.22s', easing: 'cubic-bezier(0.2, 0.75, 0.25, 1)' });
+    await submitted.getByRole('button', { name: 'Back to plan', exact: true }).click();
+    const record = page.getByRole('button', { name: 'Record submission', exact: true });
+    await expect(record).toBeFocused();
+    const target = page.getByLabel('Personal preparation target', { exact: true });
+    await target.fill('2027-01-10');
+    await expect(page.getByRole('status').filter({ hasText: 'Target updated · +15 XP' })).toBeVisible();
+    const pieces = page.locator('.plan-confetti');
+    await expect(pieces).toHaveCount(18);
+    expect(await pieces.first().evaluate(element => getComputedStyle(element).animationDuration)).toBe('1s');
+    await page.getByRole('button', { name: 'Done for now', exact: true }).click();
+    const filters = page.getByRole('group', { name: 'Plan status' });
+    await filters.getByRole('button', { name: 'Preparation', exact: true }).click();
+    const selection = await filters.getByRole('button', { name: 'Preparation', exact: true }).evaluate(element => {
+      const style = getComputedStyle(element); return { duration: style.animationDuration, easing: style.animationTimingFunction };
+    });
+    expect(selection).toEqual({ duration: '0.18s', easing: 'cubic-bezier(0.2, 0.75, 0.25, 1)' });
+    await page.goto('/plans?lang=en&motion=off');
+    await page.getByRole('link', { name: 'Open plan', exact: true }).click();
+    await target.fill('2028-02-29');
+    await expect(page.getByRole('status').filter({ hasText: 'Target updated' })).toBeVisible();
+    expect(await page.getByRole('dialog').evaluate(element => element.getAnimations({ subtree: true }).filter(animation => animation.playState === 'running').length)).toBe(0);
+  });
+
+  for (const action of ['target', 'submit', 'undo', 'archive']) {
+    test('failed ' + action + ' retains confirmed data and unsaved input, without offline replay', async ({ page, context }) => {
+      await login(page, studentA!); await createPlan(page);
+      if (action === 'undo') await submit(page);
+      await page.route('**/_serverFn/**', route => isLifecycle(route.request()) ? route.abort('failed') : route.continue());
+      let form = page.getByRole('dialog', { name: 'MEXT Scholarship', exact: true });
+      if (action === 'target') await form.getByLabel('Personal preparation target', { exact: true }).fill('2027-01-10');
+      if (action === 'submit') { form = await openSubmit(page); await form.getByLabel('Date you submitted the application', { exact: true }).fill('2020-01-01'); await form.getByRole('checkbox').check(); await form.getByRole('button', { name: 'Save submission', exact: true }).click(); }
+      if (action === 'undo') await form.getByRole('button', { name: 'Correct submission status', exact: true }).click();
+      if (action === 'archive') { await form.getByRole('button', { name: 'Archive', exact: true }).click(); form = page.getByRole('dialog', { name: 'Save this for later?', exact: true }); await form.getByRole('button', { name: 'Archive plan', exact: true }).click(); }
+      await expect(form.getByRole('alert')).toContainText('Changes not saved');
+      if (action === 'target') await expect(form.getByLabel('Personal preparation target', { exact: true })).toHaveValue('2027-01-10');
+      if (action === 'submit') { await expect(form.getByLabel('Date you submitted the application', { exact: true })).toHaveValue('2020-01-01'); await expect(form.getByRole('checkbox')).toBeChecked(); }
+      if (action === 'undo') await expect(form.getByRole('status').filter({ hasText: 'Submission recorded on' })).toBeVisible();
+      await page.unrouteAll();
+      let replayed = 0;
+      page.on('request', request => { if (isLifecycle(request)) replayed++; });
+      await context.setOffline(true); await context.setOffline(false);
+      await page.reload();
+      await expect(page.getByRole('dialog', { name: 'MEXT Scholarship', exact: true })).toBeVisible();
+      expect(replayed).toBe(0);
+      if (action === 'target') await expect(page.getByLabel('Personal preparation target', { exact: true })).toHaveValue('');
+    });
+  }
+
+  test('duplicate submission requests award once; direct foreign-owner, anonymous and forged-date writes fail', async ({ page, browser }) => {
+    await login(page, studentA!); await createPlan(page);
+    const requestPromise = page.waitForRequest(isLifecycle);
+    await submit(page);
+    const request = await requestPromise;
+    for (const duplicate of await Promise.all([1, 2, 3].map(() => page.request.post(request.url(), { headers: request.headers(), data: request.postData()! })))) expect(duplicate.ok()).toBe(true);
+    const body = JSON.parse(request.postData()!);
+    for (const data of [{ ...body.data, submittedAt: '2200-12-31' }, { ...body.data, submittedAt: '2026-02-30' }, { ...body.data, today: '2200-12-31' }, { ...body.data, confirmed: false }]) {
+      const response = await page.request.post(request.url(), { headers: request.headers(), data: JSON.stringify({ ...body, data }) });
+      expect(response.ok()).toBe(false);
+    }
+    await page.reload();
+    await page.getByRole('button', { name: 'Done for now', exact: true }).click();
+    await expect(page.getByRole('button', { name: /50 XP/ })).toBeVisible();
+    const other = await browser.newContext();
+    const anonymous = await browser.newContext();
+    try {
+      const b = await other.newPage(); await login(b, studentB!);
+      const initiatingSessionId = await b.evaluate(() => window.Clerk.session?.id);
+      expect(initiatingSessionId).toBeTruthy();
+      for (const change of [{ action: 'target', targetDate: '2027-01-10' }, { action: 'submit', submittedAt: '2020-01-01', timeZone: 'UTC', confirmed: true }, { action: 'undo' }, { action: 'archive', archived: true }, { action: 'archive', archived: false }]) {
+        const response = await other.request.post(request.url(), { headers: { 'x-tsr-serverfn': 'true', 'content-type': 'application/json' }, data: JSON.stringify({ ...body, data: { initiatingSessionId, planId: body.data.planId, ...change } }) });
+        expect(response.status()).toBe(404); expect(response.headers()['cache-control']).toContain('no-store'); expect(await response.text()).not.toContain('MEXT');
+      }
+      const guest = await anonymous.request.post(request.url(), { headers: { 'x-tsr-serverfn': 'true', 'content-type': 'application/json' }, data: request.postData()! });
+      expect(guest.status()).toBe(401);
+    } finally { await other.close(); await anonymous.close(); }
+  });
+
+  for (const phase of ['before-send', 'after-response']) {
+    test('late lifecycle result cannot enter another account: ' + phase, async ({ page, context }) => {
+      await login(page, studentA!); await createPlan(page);
+      let release!: () => void; const gate = new Promise<void>(resolve => { release = resolve; });
+      let reached!: () => void; const intercepted = new Promise<void>(resolve => { reached = resolve; });
+      await page.route('**/_serverFn/**', async route => {
+        if (!isLifecycle(route.request())) return route.continue();
+        if (phase === 'before-send') { reached(); await gate; return route.continue(); }
+        const response = await route.fetch(); reached(); await gate; await route.fulfill({ response });
+      });
+      await page.getByLabel('Personal preparation target', { exact: true }).fill('2027-01-10');
+      await intercepted;
+      const switcher = await context.newPage();
+      await switcher.goto('/plans?lang=en');
+      await switcher.getByRole('button', { name: 'Account menu', exact: true }).click();
+      await switcher.getByRole('button', { name: 'Sign out', exact: true }).click();
+      await expect(switcher.getByRole('button', { name: 'Get started', exact: true })).toBeVisible();
+      await login(switcher, studentB!);
+      await expect(page.getByRole('dialog')).toHaveCount(0);
+      release();
+      await page.goto('/plans?lang=en');
+      await expect(page.getByText('No saved plans yet.', { exact: true })).toBeVisible();
+      await expect(page.getByText('2027-01-10')).toHaveCount(0);
+      await expect(page.getByRole('button', { name: /0 XP/ })).toBeVisible();
+      await switcher.close();
+    });
+  }
+
+  test('real browser local midnight differs from UTC: today saves, tomorrow fails at the server boundary', async ({ browser }) => {
+    const now = new Date();
+    const timeZone = now.getUTCHours() >= 10 ? 'Pacific/Kiritimati' : 'Etc/GMT+12';
+    const context = await browser.newContext({ timezoneId: timeZone });
+    try {
+      const page = await context.newPage(); await login(page, studentA!); await createPlan(page);
+      const local = await page.evaluate(() => {
+        const now = new Date();
+        const day = (value: Date) => `${value.getFullYear()}-${String(value.getMonth() + 1).padStart(2, '0')}-${String(value.getDate()).padStart(2, '0')}`;
+        const tomorrow = new Date(now); tomorrow.setDate(tomorrow.getDate() + 1);
+        return { today: day(now), tomorrow: day(tomorrow), utc: now.toISOString().slice(0, 10) };
+      });
+      expect(local.today).not.toBe(local.utc);
+      const dialog = await openSubmit(page);
+      await expect(dialog.getByLabel('Date you submitted the application', { exact: true })).toHaveValue(local.today);
+      await dialog.getByRole('checkbox').check();
+      const requestPromise = page.waitForRequest(isLifecycle);
+      await dialog.getByRole('button', { name: 'Save submission', exact: true }).click();
+      await expect(dialog).toHaveCount(0);
+      const request = await requestPromise;
+      const body = JSON.parse(request.postData()!);
+      expect(body.data.timeZone).toBe(timeZone);
+      const future = await page.request.post(request.url(), { headers: request.headers(), data: JSON.stringify({ ...body, data: { ...body.data, submittedAt: local.tomorrow } }) });
+      expect(future.ok()).toBe(false);
+      await page.reload();
+      await expect(page.getByLabel('Personal preparation target', { exact: true })).toBeDisabled();
+    } finally { await context.close(); }
+  });
+});
