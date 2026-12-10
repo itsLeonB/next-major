@@ -35,13 +35,6 @@
       "source": "mattpocock/skills",
       "sourceType": "github"
     },
-    "frontend-design": {
-      "commit": "c82f95bc9d46711013adb11f692bcd915f559ce0",
-      "computedHash": "83485963700bcf11d5bf78118facb301676b69d918fee2e45a95e7f1a2840f6c",
-      "skillPath": "skills/frontend-design/SKILL.md",
-      "source": "anthropics/skills",
-      "sourceType": "github"
-    },
     "grill-with-docs": {
       "commit": "de544d8daf3a6da0c6e55fee8b0c136bef0b1b8e",
       "computedHash": "02e258f41d210f9b2e7cce9faf62b3c59e8fcebe5d2736369c3cd07d471324f8",
@@ -84,6 +77,13 @@
       "source": "GoogleChrome/modern-web-guidance",
       "sourceType": "github"
     },
+    "playwright-best-practices": {
+      "commit": "0b75b5835a87de1fdd202ba965f3bc5a27738fdf",
+      "computedHash": "111e9d3e9d63dea34814120fb6583c0b28ee45371662801d8e8d8bdf4b05dcb0",
+      "skillPath": "playwright-best-practices/SKILL.md",
+      "source": "currents-dev/playwright-best-practices-skill",
+      "sourceType": "github"
+    },
     "pr": {
       "commit": "de544d8daf3a6da0c6e55fee8b0c136bef0b1b8e",
       "computedHash": "a66195583d0f9323004cdd4da169f93449071f29023671f3e31a916e740f6861",
@@ -103,27 +103,6 @@
       "computedHash": "837ecde5b9364a0fd9b8c422c00476e7b3e962d94d6380d6a203d5b6913463ed",
       "skillPath": "skills/shadcn/SKILL.md",
       "source": "shadcn-ui/ui",
-      "sourceType": "github"
-    },
-    "tanstack-query": {
-      "commit": "6f5521ecbdfbfa3d54d335eba6c8b4df0b804c03",
-      "computedHash": "b27696896a18acff7cb9099d753effb74bdf4b4339881f941fea4cca56abb1fa",
-      "skillPath": "plugins/tanstack-query/skills/tanstack-query/SKILL.md",
-      "source": "tanstack-skills/tanstack-skills",
-      "sourceType": "github"
-    },
-    "tanstack-router": {
-      "commit": "6f5521ecbdfbfa3d54d335eba6c8b4df0b804c03",
-      "computedHash": "0dc04f63713e7f4eb62add3aa2188abc5c5e2652b246e3e839197fa27a196dbb",
-      "skillPath": "plugins/tanstack-router/skills/tanstack-router/SKILL.md",
-      "source": "tanstack-skills/tanstack-skills",
-      "sourceType": "github"
-    },
-    "tanstack-start": {
-      "commit": "6f5521ecbdfbfa3d54d335eba6c8b4df0b804c03",
-      "computedHash": "639fa82b4266c720b0b8927cac9d3d22248c354ad36fffdbdcf5675b9d94f32a",
-      "skillPath": "plugins/tanstack-start/skills/tanstack-start/SKILL.md",
-      "source": "tanstack-skills/tanstack-skills",
       "sourceType": "github"
     },
     "tdd": {
@@ -154,13 +133,6 @@
       "source": "mattpocock/skills",
       "sourceType": "github"
     },
-    "ui-ux-pro-max": {
-      "commit": "95b29e8302d486bb41278b3e0d3602637d7e059a",
-      "computedHash": "5f678a8c5dc6cd73668cb1b69631dd0fd5b3d34570019d835bc60315f128ecaf",
-      "skillPath": ".claude/skills/ui-ux-pro-max/SKILL.md",
-      "source": "nextlevelbuilder/ui-ux-pro-max-skill",
-      "sourceType": "github"
-    },
     "wayfinder": {
       "commit": "de544d8daf3a6da0c6e55fee8b0c136bef0b1b8e",
       "computedHash": "1759f6f809537f973152b04fef4f4391fae0cf488051426af68c247e1a7f3e11",
@@ -173,6 +145,13 @@
       "computedHash": "08ebb4c1058bfc03cf75cce43c11291868d73c2b2371eaebed219d8ce45acd57",
       "skillPath": "skills/engineering/wizard/SKILL.md",
       "source": "mattpocock/skills",
+      "sourceType": "github"
+    },
+    "wrangler": {
+      "commit": "a1a43d22585ad23bc4e51dc45dd70be030315939",
+      "computedHash": "182e370d8c26e6bcb896a57a63e6cab006b253b9278cc3515f7b9db2c4d07661",
+      "skillPath": "skills/wrangler/SKILL.md",
+      "source": "cloudflare/skills",
       "sourceType": "github"
     }
   },
