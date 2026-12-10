@@ -33,6 +33,11 @@ try {
         })));
         await writeFile(`${output}/${size}-${language}-${state}.json`, JSON.stringify(styles, null, 2));
       };
+      const closeDialog = async () => {
+        await page.locator('#modal [data-action=close]').first().click();
+        // The legacy close handler restores focus asynchronously; do not race the next fill's Delete key.
+        await expect(page.locator('body')).not.toHaveCSS('overflow', 'hidden');
+      };
       await page.goto(`http://localhost:${server.port}/#explore`);
       await page.getByRole('heading', { name: 'MEXT Scholarship', exact: true }).waitFor();
       await capture('initial');
@@ -44,19 +49,19 @@ try {
       await page.locator('[data-action=reset-filters]').first().click();
       await page.locator('#searchInput').fill('MEXT');
       await page.locator('[data-program=mext] [data-action=detail]').first().click(); await capture('scholarship-detail');
-      await page.locator('#modal [data-action=close]').first().click();
+      await closeDialog();
       await page.locator('#searchInput').fill('Massachusetts Institute');
       await page.locator('#catalog [data-action=detail]').first().click(); await capture('university-detail');
-      await page.locator('#modal [data-action=close]').first().click();
+      await closeDialog();
       await page.locator('#searchInput').fill('');
       await expect(page.locator('#catalog input[type=checkbox]')).toHaveCount(12);
       await page.locator('#catalog input[type=checkbox]').nth(0).check();
       await page.locator('#catalog input[type=checkbox]').nth(1).check();
       await page.locator('#compareTray [data-action=compare]').click(); await capture('comparison');
-      await page.locator('#modal [data-action=close]').first().click();
+      await closeDialog();
       await page.locator('#searchInput').fill('no-such-opportunity-2026'); await expect(page.locator('.empty-state')).toBeVisible(); await capture('empty');
       await page.locator('[data-action=countries]').first().click(); await capture('destinations');
-      await page.locator('#modal [data-action=close]').first().click();
+      await closeDialog();
       await page.locator('#compareTray [data-action=clear-compare]').click(); await capture('empty-clean');
       await page.locator('.empty-state svg').screenshot({ path: `${output}/${size}-${language}-empty-art.png`, animations: 'disabled' });
       await page.close();

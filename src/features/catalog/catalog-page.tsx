@@ -79,8 +79,11 @@ export function CatalogPage() {
     }));
   };
   const update = async (changes: Partial<CatalogSearch>) => {
+    const focused = document.activeElement;
     rememberRows();
     await navigate({ search: { ...search, ...changes }, replace: true, resetScroll: false });
+    // The pending screen hides the controls; restore focus only if the user has not moved it.
+    if (focused instanceof HTMLElement && focused.isConnected && document.activeElement === document.body) focused.focus({ preventScroll: true });
   };
   const reset = async () => { setQuery(''); await update(catalogSearch.parse({})); searchInput.current?.focus(); };
   const applied = [country && { key: 'country' as const, label: data.countries.find(c => c.id === country)?.name || country }, degree && { key: 'degree' as const, label: lang === 'en' ? ({ S1: 'Bachelor’s', S2: 'Master’s', S3: 'PhD' }[degree]) : degree }].filter(item => !!item);
