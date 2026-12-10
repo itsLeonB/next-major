@@ -6,6 +6,7 @@ import { Card, CardHeader, CardTitle, CardDescription, CardContent, CardFooter }
 import { Badge } from '../../components/ui/badge';
 import { Icon } from '../../components/icon';
 import { Logo, degreeText, RankingBadges } from './catalog-display';
+import { SavePlanButton } from '../plans/save-button';
 
 export function CatalogCard({ opportunity: p, language, compared, onCompare, onDetail }: { opportunity: PublicOpportunity; language: Language; compared: boolean; onCompare: () => void; onDetail: (event: MouseEvent<HTMLButtonElement>) => void }) {
   const t = (id: string, en: string) => language === 'en' ? en : id;
@@ -13,7 +14,7 @@ export function CatalogCard({ opportunity: p, language, compared, onCompare, onD
   const provider = !university && p.provider.trim().toLowerCase() !== p.name.trim().toLowerCase();
   return <Card role="article" aria-labelledby={'name-' + p.id} data-opportunity={p.id} className="motion-element min-w-0 [&_.institution-logo]:max-w-[calc(100%-52px)] backdrop-blur-[10px] backdrop-saturate-[104%] [@media(width<=760px)]:[backdrop-filter:blur(6px)] motion-safe:animate-reveal">
     <CardHeader>
-      <div className="flex items-center justify-between gap-3 px-5 pt-5"><Logo opportunity={p}/><Button variant="save" size="icon" className="[&_svg]:size-[19px]" aria-disabled="true" title={t('Masuk untuk menyimpan rencana.','Sign in to save a Plan.')} aria-label={t('Simpan ','Save ') + p.name}><Icon name="bookmark"/></Button></div>
+      <div className="flex items-center justify-between gap-3 px-5 pt-5"><Logo opportunity={p}/><SavePlanButton opportunityId={p.id} name={p.name}/></div>
       <div className="mx-5 mt-[15px] mb-[5px] flex items-start gap-[6px] text-[13px] text-muted-foreground [&_.icon]:size-[15px]"><Icon name={university ? 'school' : 'sparkles'}/><span>{university ? t('KAMPUS','UNIVERSITY') : t('BEASISWA','SCHOLARSHIP')} · {p.country}</span></div>
       <CardTitle id={'name-' + p.id}><Button variant="title" onClick={onDetail}>{p.name}</Button></CardTitle>
       {provider && <CardDescription>{p.provider}</CardDescription>}

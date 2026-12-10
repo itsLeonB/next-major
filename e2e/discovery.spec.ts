@@ -105,7 +105,8 @@ for (const lang of ['id', 'en'] as const) {
         await expect(page.getByRole('article').first()).toHaveAccessibleName(ordered[0]!.name);
         for (const source of ordered.slice(0,12)) await expect(page.getByRole('article', { name: source.name, exact: true })).toBeVisible();
       }
-      await expect(page.getByRole('article').first().getByRole('button', { name: /^(Simpan|Save) / })).toBeDisabled();
+      await page.getByRole('article').first().getByRole('button', { name: /^(Simpan|Save) / }).click();
+      await expect(page.getByRole('dialog')).toContainText(lang === 'en' ? 'Sign in with an email code' : 'Masuk dengan kode email');
       expect(writes).toEqual([]);
       expect(await page.evaluate(() => Object.keys(localStorage))).toEqual([]);
     });
@@ -129,6 +130,28 @@ for (const lang of ['id', 'en'] as const) {
       if ('theSource' in source) await expect(dialog.getByRole('link', { name: /Times Higher Education World University Rankings/ })).toHaveAttribute('href', source.theSource!);
     });
   }
+}
+
+for (const lang of ['id','en']) {
+  test('detail and comparison save entries require login without anonymous records: ' + lang, async ({ page }) => {
+    const writes: string[] = [];
+    page.on('request', request => { if (request.url().includes('/_serverFn/') && request.method() !== 'GET') writes.push(request.url()); });
+    await page.goto('/explore?lang=' + lang);
+    await page.getByRole('article', { name: 'MEXT Scholarship', exact: true }).getByRole('button', { name: lang === 'en' ? 'View details' : 'Lihat detail', exact: true }).click();
+    const save = page.getByRole('button', { name: lang === 'en' ? 'Save & start a plan' : 'Simpan & mulai rencana', exact: true });
+    await save.click();
+    await expect(page.getByRole('dialog').last()).toContainText(lang === 'en' ? 'Sign in with an email code' : 'Masuk dengan kode email');
+    await page.keyboard.press('Escape'); await expect(save).toBeFocused();
+    await page.keyboard.press('Escape');
+    await page.getByRole('article').nth(0).getByRole('checkbox').check();
+    await page.getByRole('article').nth(1).getByRole('checkbox').check();
+    await page.getByRole('button', { name: lang === 'en' ? 'Compare (2)' : 'Bandingkan (2)', exact: true }).click();
+    const saveChoices = page.getByRole('button', { name: lang === 'en' ? 'Save choices & continue' : 'Simpan pilihan & lanjutkan', exact: true });
+    await saveChoices.click();
+    await expect(page.getByRole('dialog').last()).toContainText(lang === 'en' ? 'Sign in with an email code' : 'Masuk dengan kode email');
+    await page.keyboard.press('Escape'); await expect(saveChoices).toBeFocused();
+    expect(writes).toEqual([]);
+  });
 }
 
 test('route validation handles malformed inputs, unknown countries, page limits and empty search safely', async ({ page }) => {

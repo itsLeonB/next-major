@@ -30,7 +30,8 @@ const dataset = z.object({
   catalogMeta: z.record(z.string(), z.unknown()),
   scholarshipSources: z.array(z.looseObject({ programId: sourceID, urls: z.array(httpsURL), checkedAt: z.iso.date() })),
   universitySources: z.looseObject({ sources: z.array(z.looseObject({ id: sourceID, officialUrl: httpsURL, checkedAt: z.iso.date() })) }),
-  universities: z.array(opportunitySource), findings: z.unknown(), research: z.unknown(),
+  universities: z.array(opportunitySource), findings: z.record(z.string(), z.unknown()),
+  research: z.looseObject({ checked_on: z.iso.date(), programs: z.array(z.looseObject({ id: sourceID, official_url: httpsURL, source_url: httpsURL })) }),
 });
 function unique(ids: string[], label: string) {
   if (new Set(ids).size !== ids.length) throw new Error(`Duplicate ${label} ID`);
@@ -44,8 +45,9 @@ export async function importOpportunity(binding: D1Database, input: unknown = re
   unique(data.scholarshipSources.map(p => p.programId), 'scholarship source');
   unique(data.universitySources.sources.map(p => p.id), 'university source');
   unique(data.universities.map(p => p.id), 'university');
+  unique(data.research.programs.map(p => p.id), 'research');
   const ids = new Set(data.programs.map(p => p.id));
-  for (const id of [...data.calendar.map(e => e.programId), ...data.scholarshipSources.map(s => s.programId), ...data.universitySources.sources.map(s => s.id), ...data.universities.map(p => p.id)]) {
+  for (const id of [...data.calendar.map(e => e.programId), ...data.scholarshipSources.map(s => s.programId), ...data.universitySources.sources.map(s => s.id), ...data.universities.map(p => p.id), ...data.research.programs.map(p => p.id)]) {
     if (!ids.has(id)) throw new Error(`Missing Opportunity reference: ${id}`);
   }
   const rows = data.programs.map(source => {

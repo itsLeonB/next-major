@@ -2,6 +2,7 @@ import { createRootRouteWithContext, HeadContent, Outlet, Scripts } from '@tanst
 import type { QueryClient } from '@tanstack/react-query';
 import { z } from 'zod';
 import { Shell } from '../components/shell';
+import { StudentProvider } from '../features/auth/auth-provider';
 import stylesheet from '../app.css?url';
 
 const preferences = z.object({ lang: z.enum(['id', 'en']).catch('en'), motion: z.enum(['on', 'off']).catch('on') });
@@ -12,5 +13,5 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
 });
 function Root() {
   const { lang, motion } = Route.useSearch();
-  return <html lang={lang}><head><HeadContent /></head><body data-motion={motion}><Shell><Outlet /></Shell><Scripts /></body></html>;
+  return <html lang={lang}><head><HeadContent /></head><body data-motion={motion}><StudentProvider><Shell><Outlet /></Shell></StudentProvider><Scripts /></body></html>;
 }

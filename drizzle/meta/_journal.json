@@ -12,8 +12,15 @@
     {
       "idx": 1,
       "version": "6",
-      "when": 1796917224788,
-      "tag": "0001_empty_anita_blake",
+      "when": 1796917350648,
+      "tag": "0001_loud_mongu",
+      "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "6",
+      "when": 1796922523811,
+      "tag": "0002_awesome_slipstream",
       "breakpoints": true
     }
   ]

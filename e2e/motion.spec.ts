@@ -52,7 +52,8 @@ test('existing cards move from their live positions with the pre-port duration a
   await page.clock.install();
   await page.goto('/explore?lang=en');
   const card = page.getByRole('article', { name: 'MEXT Scholarship', exact: true });
-  await expect(card).toBeVisible(); await page.clock.fastForward(1000);
+  await expect(card).toBeVisible();
+  await card.evaluate(element => element.getAnimations().forEach(animation => animation.finish()));
   const before = await card.boundingBox();
   await page.getByRole('button', { name: 'Filters', exact: true }).click();
   const movement = await card.evaluate(element => {

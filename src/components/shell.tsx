@@ -5,6 +5,8 @@ import { Icon } from './icon';
 import { Button } from './ui/button';
 import { Dialog, DialogTrigger, DialogContent, DialogHeader, DialogTitle, DialogDescription, DialogClose } from './ui/dialog';
 import { cn } from '../lib/utils';
+import { LoginDialog, SignOutButton } from '../features/auth/login-dialog';
+import { useStudent } from '../features/auth/auth-provider';
 
 function Brand({ mobile = false }: { mobile?: boolean }) {
   const search = Route.useSearch();
@@ -12,6 +14,7 @@ function Brand({ mobile = false }: { mobile?: boolean }) {
 }
 export function Shell({ children }: { children: ReactNode }) {
   const search = Route.useSearch();
+  const { sessionId } = useStudent();
   const navigate = useNavigate();
   const { lang } = search;
   const pathname = useLocation({ select: location => location.pathname });
@@ -27,7 +30,7 @@ export function Shell({ children }: { children: ReactNode }) {
         <Link to="/" search={search} className={cn('nav-item', navClass, pathname === '/' && 'active')} aria-label={t('Perjalananku','My journey')} aria-current={pathname === '/' ? 'page' : undefined}><span><Icon name="route"/></span><span><span className="[@media(width<=760px)]:hidden">{t('Perjalanan','Journey')}</span><span className="min-[761px]:hidden">{t('Beranda','Journey')}</span></span></Link>
         <Link to="/explore" search={search} className={cn('nav-item', navClass, pathname === '/explore' && 'active')} aria-label={t('Jelajahi','Explore')} aria-current={pathname === '/explore' ? 'page' : undefined}><span><Icon name="compass"/></span><span>{t('Jelajahi','Explore')}</span></Link>
         <a role="link" aria-disabled="true" title={unavailable} className={cn("nav-item", navClass)}><span><Icon name="calendar"/></span><span>{t('Kalender','Calendar')}</span></a>
-        <a role="link" aria-disabled="true" title={unavailable} className={cn("nav-item", navClass)}><span><Icon name="folder"/></span><span>{t('Rencana','Plans')}</span></a>
+        <Link to="/plans" search={search} className={cn("nav-item", navClass)} aria-current={pathname === '/plans' ? 'page' : undefined}><span><Icon name="folder"/></span><span>{t('Rencana','Plans')}</span></Link>
         <a role="link" aria-disabled="true" title={unavailable} className={cn("nav-item mobile-support min-[761px]:hidden", navClass)}>{support}</a>
       </nav>
       <nav className="sidebar-bottom mt-auto flex flex-col gap-[6px] border-t border-border pt-[14px] [@media(width<=760px)]:hidden" aria-label={t('Dukungan dan panduan','Support and guide')}>
@@ -38,12 +41,13 @@ export function Shell({ children }: { children: ReactNode }) {
     <div className="workspace ml-[var(--rail)] [@media(width<=760px)]:ml-0">
       <header className="topbar sticky top-3 z-40 mt-3 mr-[var(--space)] ml-auto flex min-h-[60px] w-max max-w-[calc(100%-2*var(--space))] flex-wrap items-center gap-2 overflow-visible rounded-[22px] border border-white bg-[#fffdfa]/[.92] px-[9px] py-[7px] shadow-topbar backdrop-blur-[18px] backdrop-saturate-[115%] [@media(width<=760px)]:top-[calc(8px+env(safe-area-inset-top,0px))] [@media(width<=760px)]:mx-[10px] [@media(width<=760px)]:mt-[calc(8px+env(safe-area-inset-top,0px))] [@media(width<=760px)]:w-auto [@media(width<=760px)]:max-w-none [@media(width<=760px)]:justify-between [@media(width<=760px)]:gap-[6px] [@media(360px<width<=760px)]:px-[10px] [@media(width<=360px)]:px-2 [@media(width<=360px)]:py-[6px]"><Brand mobile />
         <div className="topbar-right flex items-center gap-2 [@media(width<=760px)]:ml-auto [@media(width<=760px)]:min-w-0 [@media(width<=760px)]:flex-wrap [@media(width<=760px)]:justify-end [@media(width<=760px)]:gap-[6px]">
-          <Button aria-disabled="true" title={unavailable} className="[@media(360px<width<=760px)]:px-3 [@media(width<=760px)]:py-[9px] [@media(width<=360px)]:px-2">{t('Mulai','Get started')}</Button>
+          {sessionId ? <Link to="/plans" search={search} className="px-3 py-[10px] font-semibold">{t('Rencanaku', 'My plans')}</Link> : <LoginDialog trigger={<Button className="[@media(360px<width<=760px)]:px-3 [@media(width<=760px)]:py-[9px] [@media(width<=360px)]:px-2" />}>{t('Mulai','Get started')}</LoginDialog>}
           <Dialog>
             <DialogTrigger render={<Button variant="profile" aria-label={t('Menu akun','Account menu')} />}><Icon name="user"/></DialogTrigger>
             <DialogContent showCloseButton={false}>
               <DialogHeader><DialogTitle>{t('Pengaturan','Settings')}</DialogTitle><DialogDescription>{t('Bahasa dan animasi','Language and motion')}</DialogDescription></DialogHeader>
               <div className="flex flex-col gap-4">
+                {sessionId && <SignOutButton />}
                 <Link to="." search={{ ...search, lang: lang === 'en' ? 'id' : 'en' }}>{t('Switch to English','Ganti ke Bahasa Indonesia')}</Link>
                 <Button variant="outline" onClick={() => void navigate({ to: '.', search: { ...search, motion: search.motion === 'on' ? 'off' : 'on' } })} aria-pressed={search.motion === 'off'}>{t('Kurangi animasi','Reduce motion')}</Button>
               </div>

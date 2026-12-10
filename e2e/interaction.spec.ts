@@ -12,6 +12,7 @@ for (const lang of ['id', 'en']) {
     await expect(university).toBeFocused();
     await expect(page.getByRole('status')).toHaveText(lang === 'en' ? `${universities.length} opportunities` : `${universities.length} peluang`);
     await page.keyboard.press('ArrowLeft');
+    await expect(page.getByRole('button', { name: lang === 'en' ? 'Scholarship' : 'Beasiswa', exact: true })).toBeFocused();
     await page.keyboard.press('Space');
     const scholarships = programs.filter(p => p.type === 'scholarship');
     await expect(page.getByRole('article')).toHaveCount(Math.min(12, scholarships.length));
