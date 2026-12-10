@@ -20,5 +20,5 @@ A **Student**’s private collection of study goals, **Plans**, tasks, and perso
 _Avoid_: Workspace, team
 
 **Plan**:
-A **Student**’s preparation record for an **Opportunity**, including progress, notes, and submission status. A plan does not submit an application to the provider.
+A **Student**’s single preparation record for an **Opportunity**, including progress, notes, and submission status. A plan does not submit an application to the provider.
 _Avoid_: Application, when referring to the preparation record rather than an application sent to a provider
