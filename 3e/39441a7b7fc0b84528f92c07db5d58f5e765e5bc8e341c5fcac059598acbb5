@@ -1,0 +1,19 @@
+src/features/catalog/catalog-page.tsx
+  s_ca560affab3134::t_04e876b416d9ee 82,85-86
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.3",
+  "base_commit_sha": "3e39441a7b7fc0b84528f92c07db5d58f5e765e5bc8e341c5fcac059598acbb5",
+  "prompts": {},
+  "sessions": {
+    "s_ca560affab3134": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "5af0ad80-f6b1-4725-b0a1-e9b5e997946f",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "itsLeonB <ellionblessan@gmail.com>"
+    }
+  }
+}
