@@ -18,6 +18,7 @@ import { PlanPreparation, PreparationBar, type Plan } from './plan-preparation';
 import { CHECK_TEXT } from './preparation-copy';
 import { ProgressDialog } from './progress-dialog';
 import { RewardFeedback } from './reward-feedback';
+import { TasksSection } from '../tasks/tasks-section';
 
 export function PlansError() {
   const { lang } = Route.useSearch();
@@ -54,6 +55,7 @@ function SavedPlans({ sessionId, selectedPlanId }: { sessionId: string; selected
     <div className="self-start"><ProgressDialog sessionId={sessionId}/></div>
     {query.isError && <p role="alert">{t('Pembaruan belum dapat dimuat. Data terakhir tetap ditampilkan.', 'Could not refresh. Showing the last confirmed data.')}</p>}
     {!query.data!.length ? <><p>{t('Belum ada rencana tersimpan.', 'No saved plans yet.')}</p><div className="flex flex-col items-center rounded-[14px] border border-dashed border-[#d2c3b6] bg-[#fcfaf7] px-6 py-8 text-center"><img src="/assets/discovery/majo-plan.svg" alt="Majo" width="100" height="92" className="mb-3"/><h2 className="mb-[10px] text-[22px] font-bold">{t('Simpan satu peluang. Mulai satu rencana.', 'Save an opportunity. Start a plan.')}</h2><p className="mb-[18px] max-w-[500px] text-muted-foreground">{t('Temukan beasiswa atau kampus, lalu simpan. Majo akan membantumu menyiapkan langkah berikutnya.', 'Find a scholarship or university, then save it. Majo will help you prepare your next step.')}</p><Link to="/explore" search={search} className="underline">{t('Jelajahi peluang', 'Explore opportunities')}</Link></div></> : <div className="grid grid-cols-2 gap-4 [@media(width<=760px)]:grid-cols-1">{query.data!.map(plan => <PlanCard key={plan.id} plan={plan}/>)}</div>}
+    <TasksSection sessionId={sessionId}/>
     <p className="flex items-start gap-2 text-[13px] text-muted-foreground"><Icon name="info"/>{t('Rencana ini membantu persiapanmu. Berkas dan formulir pendaftaran tetap dikirim melalui portal resmi penyelenggara.', 'This plan helps with your preparation. Application documents and forms must still be submitted through the provider’s official portal.')}</p>
     <Dialog open={openId !== null} onOpenChange={isOpen => {
       if (!isOpen) setOpenId(null);
@@ -86,6 +88,6 @@ function PlanRecord({ sessionId, planId, finalFocus }: { sessionId: string; plan
   const t = (id: string, en: string) => lang === 'en' ? en : id;
   const plan = query.data;
   return <CatalogModal wide language={lang} finalFocus={finalFocus} title={plan?.source.name ?? t('Memuat rencana…', 'Loading plan…')} description={plan ? `${plan.country[lang]} · ${t('Perubahan tersimpan setelah konfirmasi server.', 'Changes are saved after server confirmation.')}` : ''} footer={<DialogClose render={<Button variant="outline"/>}>{t('Selesai untuk sekarang', 'Done for now')}</DialogClose>}>
-    {!plan ? query.isError ? <div role="alert"><p>{t('Rencana tidak tersedia. Masuk ke akun yang sesuai lalu coba lagi.', 'Plan unavailable. Sign in to the correct account and try again.')}</p><Button variant="outline" onClick={() => void query.refetch()}>{t('Coba lagi', 'Try again')}</Button></div> : <p role="status">{t('Memuat rencana…', 'Loading plan…')}</p> : <>{query.isError && <p role="alert">{t('Pembaruan belum dapat dimuat. Drafmu tetap di sini.', 'Could not refresh. Your draft is still here.')}</p>}<PlanPreparation plan={plan}/></>}
+    {!plan ? query.isError ? <div role="alert"><p>{t('Rencana tidak tersedia. Masuk ke akun yang sesuai lalu coba lagi.', 'Plan unavailable. Sign in to the correct account and try again.')}</p><Button variant="outline" onClick={() => void query.refetch()}>{t('Coba lagi', 'Try again')}</Button></div> : <p role="status">{t('Memuat rencana…', 'Loading plan…')}</p> : <>{query.isError && <p role="alert">{t('Pembaruan belum dapat dimuat. Drafmu tetap di sini.', 'Could not refresh. Your draft is still here.')}</p>}<PlanPreparation plan={plan}><TasksSection key={sessionId + plan.id} sessionId={sessionId} planId={plan.id}/></PlanPreparation></>}
   </CatalogModal>;
 }

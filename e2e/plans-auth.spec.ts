@@ -21,7 +21,7 @@ test.describe('real Clerk email-code sessions with local D1', () => {
   });
   test.beforeEach(() => {
     // This worktree's local test database only; never a remote D1 database.
-    execFileSync('bunx', ['wrangler', 'd1', 'execute', 'nextmajor-local', '--local', '--command', 'DELETE FROM plans; DELETE FROM awards'], { stdio: 'pipe' });
+    execFileSync('bunx', ['wrangler', 'd1', 'execute', 'nextmajor-local', '--local', '--command', 'DELETE FROM tasks; DELETE FROM plans; DELETE FROM awards'], { stdio: 'pipe' });
   });
 
   async function login(page: Page, email: string, lang = 'en') {
