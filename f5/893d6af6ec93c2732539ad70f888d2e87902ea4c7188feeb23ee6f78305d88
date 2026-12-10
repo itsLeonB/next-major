@@ -1,0 +1,47 @@
+.env.example
+  s_05b8b551c5a066::t_0839b2b6ca7681 1-9
+README.md
+  s_05b8b551c5a066::t_dbf40a2dc5a279 3,15-26,43-44
+e2e/plans-auth.spec.ts
+  s_88e19d82fc9cf5::t_ab87762f8702cd 1-179
+e2e/plans-public.spec.ts
+  s_88e19d82fc9cf5::t_bc664a5260ca33 1-49
+scripts/check-import-protection.ts
+  s_88e19d82fc9cf5::t_0cbd89695a62ab 7-14,16-22
+src/components/icon.tsx
+  s_88e19d82fc9cf5::t_5777ffd70d37fc 15
+src/features/plans/plans-page.tsx
+  s_88e19d82fc9cf5::t_8baef11a1749e2 1-48
+src/features/plans/save-button.tsx
+  s_88e19d82fc9cf5::t_5dee2d61de4bd8 1-41
+src/routeTree.gen.ts
+  s_88e19d82fc9cf5::t_5b4c15fef52faf 14-16,28-42,47-49,54-55,61-63,67,69-70,76,95-115,119-130,134,141,146
+src/routes/plans.tsx
+  s_88e19d82fc9cf5::t_362af42001dcf7 1-12
+src/start.ts
+  s_88e19d82fc9cf5::t_72f769bcf4e99c 1-18
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.3",
+  "base_commit_sha": "f5893d6af6ec93c2732539ad70f888d2e87902ea4c7188feeb23ee6f78305d88",
+  "prompts": {},
+  "sessions": {
+    "s_05b8b551c5a066": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "2f1b68b0-0a8e-47c1-a2c1-553d5f11b48e",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "itsLeonB <ellionblessan@gmail.com>"
+    },
+    "s_88e19d82fc9cf5": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "85c10e7d-80b7-4bd3-9d27-45a5df655804",
+        "model": "claude-sonnet-5-5"
+      },
+      "human_author": "itsLeonB <ellionblessan@gmail.com>"
+    }
+  }
+}
