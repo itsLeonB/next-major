@@ -5,6 +5,7 @@ import { Route } from '../../routes/__root';
 import { Button, buttonVariants } from '../../components/ui/button';
 import { Dialog, DialogTrigger, DialogClose } from '../../components/ui/dialog';
 import { Icon } from '../../components/icon';
+import { Footer } from '../../components/footer';
 import { cn } from '../../lib/utils';
 import { useStudent } from '../auth/auth-provider';
 import type { getCatalog } from '../catalog/catalog.functions';
@@ -17,7 +18,7 @@ import { goalsQuery, homeCatalogQuery } from './goals.queries';
 import { emptyProfile, nextStep, profileComplete, degreeName, type Profile, type JourneyPlan } from './goals';
 import { stepCopy } from './home-copy';
 import { majoSVG, type MascotPose } from './mascot';
-import { countryName, fieldName, GoalsFooter } from './goals-pages';
+import { countryName, fieldName } from './goals-pages';
 
 export function Mascot({ pose }: { pose: MascotPose }) {
   const id = useId();
@@ -130,7 +131,7 @@ function HomeContent({ profile, plans, progress, sessionId, catalog }: { profile
       </section>
     </div>
     {agenda.length > 0 && <section className="mt-6 rounded-[18px] border border-white bg-card p-[22px] shadow-card"><h2 className="text-[18px] font-bold">{t('Target terdekatmu', 'Your nearest targets')}</h2><p className="text-[14px] text-muted-foreground">{t('Target pribadi yang kamu tentukan sendiri.', 'Personal targets you set yourself.')}</p>{agenda.map(plan => <div key={plan.id} className="mt-4 flex flex-wrap items-center justify-between gap-3 border-t border-border pt-4"><div><h3 className="font-bold">{plan.source.name}</h3><p>{plan.targetDate}</p></div><Link to="/plans/$planId" params={{ planId: plan.id }} search={search} className={buttonVariants({ variant: 'outline' })}>{plan.targetDate! < today ? t('Tinjau target', 'Review target') : t('Lanjutkan', 'Continue')}</Link></div>)}</section>}
-    <GoalsFooter/>
+    <Footer language={lang} guideClassName="px-4 py-[10px]"/>
   </div>;
 }
 function PublicPassport({ gallery }: { gallery: ReactNode }) {

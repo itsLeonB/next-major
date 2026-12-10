@@ -1,5 +1,7 @@
 import { useRef, type ReactNode, type RefObject } from 'react';
 import { useQuery } from '@tanstack/react-query';
+import { Link } from '@tanstack/react-router';
+import { Route as RootRoute } from '../../routes/__root';
 import { DialogContent, DialogHeader, DialogTitle, DialogDescription, DialogClose } from '../../components/ui/dialog';
 import { Button } from '../../components/ui/button';
 import { Badge } from '../../components/ui/badge';
@@ -31,9 +33,10 @@ const infoClass = 'flex items-start gap-[10px] rounded-[10px] border border-[#d8
 function QueryFeedback({ language, error, retry }: { language: Language; error: boolean; retry: () => void }) {
   return error ? <div role="alert"><p>{language === 'en' ? 'Could not load opportunities.' : 'Peluang tidak dapat dimuat.'}</p><Button variant="outline" onClick={retry}>{language === 'en' ? 'Try again' : 'Coba lagi'}</Button></div> : <p role="status">{language === 'en' ? 'Loading opportunities…' : 'Memuat peluang…'}</p>;
 }
-export function OpportunityDetail({ id, language, finalFocus }: { id: string; language: Language; finalFocus: RefObject<HTMLElement | null> }) {
+export function OpportunityDetail({ id, language, finalFocus, onCalendar }: { id: string; language: Language; finalFocus: RefObject<HTMLElement | null>; onCalendar?: () => void }) {
   const { sessionId } = useStudent();
   const goals = useQuery({ ...goalsQuery(sessionId ?? ''), enabled: Boolean(sessionId) });
+  const { motion } = RootRoute.useSearch();
   const query = useQuery(opportunityQuery(language, id));
   const p = query.data;
   const reasons = p ? preferenceReasons(p, goals.data?.profile ?? emptyProfile, language) : [];
@@ -47,7 +50,7 @@ export function OpportunityDetail({ id, language, finalFocus }: { id: string; la
       {reasons.length > 0 && <div className={cn(infoClass, 'mt-[17px] border-[#d9cbbd] bg-[#f4eee7] text-[#5d5149]')}><Icon name="check"/><p>{reasons.join(' · ')}. {t('Ini kesesuaian preferensi, bukan konfirmasi kelayakan.', 'These match your preferences; they do not confirm eligibility.')}</p></div>}
       <section className={sectionClass}><h3>{p.type === 'university' ? t('Kenali sebelum memilih','What to know before choosing') : t('Hal penting untuk diperiksa','Important points to check')}</h3><ul className="list-disc pl-[22px] text-[15px] text-muted-foreground [&>li]:my-[9px]">{p.requirements.map(r => <li key={r}>{r}</li>)}</ul></section>
       <section className={sectionClass}><h3>{t('Mulai dari sumber yang tepat','Start with the right source')}</h3><a href={p.url} target="_blank" rel="noopener noreferrer" aria-label={t('Situs resmi','Official website')} className="flex items-center justify-between gap-[15px] rounded-[10px] border border-[#b9a18c] bg-[#f7efe5] p-[15px] text-[15px] font-semibold text-[#594638] no-underline hover:border-[#977c65] hover:bg-[#eee1d2]"><span>{t('Buka ','Open ')}{p.type === 'university' ? t('informasi program resmi','official program information') : t('situs resmi program','official program website')}<small className="mt-[5px] block text-[13px] font-normal text-muted-foreground">{new URL(p.url).hostname} · {t('Dibuka di tab baru','Opens in a new tab')}</small></span><Icon name="external"/></a><p className="mt-[10px] text-[13px]!">{p.verifiedAt ? t('Ditinjau ','Reviewed ') + new Intl.DateTimeFormat(language === 'en' ? 'en-GB' : 'id-ID', { day: 'numeric', month: 'short', year: 'numeric' }).format(new Date(p.verifiedAt + 'T12:00:00')) + '. ' : ''}{t('Periksa pengumuman terbaru dan tenggat untuk jalur yang kamu pilih.','Check the latest announcements and deadlines for your chosen route.')}</p></section>
-      {p.type === 'scholarship' && <section className={sectionClass}><h3>{t('Lihat jadwal beasiswa','View scholarship dates')}</h3><p>{t('Jadwal resmi yang terkonfirmasi, referensi 2026, dan target pribadimu tersedia di kalender.','Confirmed official dates, 2026 references, and your personal targets are available in the calendar.')}</p><Button variant="outline" aria-disabled="true" title={t('Kalender belum tersedia di pratinjau ini.','Calendar is not available in this preview.')} className="mt-3"><Icon name="calendar"/>{t('Buka kalender beasiswa','Open scholarship calendar')}</Button></section>}
+      {p.type === 'scholarship' && <section className={sectionClass}><h3>{t('Lihat jadwal beasiswa','View scholarship dates')}</h3><p>{t('Jadwal resmi yang terkonfirmasi, referensi 2026, dan target pribadimu tersedia di kalender.','Confirmed official dates, 2026 references, and your personal targets are available in the calendar.')}</p><Link to="/calendar" search={{ lang: language, motion, opportunity: id }} onClick={onCalendar} className="mt-3 inline-flex min-h-11 items-center justify-center gap-2 rounded-[9px] border border-[#baaa9e] bg-[#fffdfa] px-4 py-[10px] text-[14px] font-semibold text-[#5d5149] no-underline shadow-control hover:bg-[#f4eee7]"><Icon name="calendar"/>{t('Buka kalender beasiswa','Open scholarship calendar')}</Link></section>}
       {p.note && <div className={cn(infoClass, 'mt-[18px] border-[#edd1b0] bg-[#fff3e4] text-[#795235]')}><Icon name="info"/><p>{p.note}</p></div>}
     </>}
   </CatalogModal>;

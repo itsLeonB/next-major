@@ -31,6 +31,8 @@ export const plans = sqliteTable('plans', {
   checks: text('checks', { mode: 'json' }).$type<Checks>().notNull().default(emptyChecks),
   notes: text('notes').notNull().default(''),
   notesVersion: integer('notes_version').notNull().default(0),
+  targetDate: text('target_date').notNull().default(''),
+  submittedAt: text('submitted_at').notNull().default(''),
 }, table => [
   uniqueIndex('plans_student_opportunity').on(table.studentId, table.opportunityId),
   check('plans_state', sql`${table.state} IN ('saved', 'preparing', 'submitted')`),

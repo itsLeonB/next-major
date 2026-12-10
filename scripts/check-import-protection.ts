@@ -6,6 +6,7 @@ const tree = await readFile('src/routeTree.gen.ts', 'utf8');
 try {
   for (const [module, name, call] of [
     ['catalog/catalog.server', 'readOpportunity', "readOpportunity('en')"],
+    ['calendar/calendar.server', 'readCalendar', "readCalendar('en')"],
     ['auth/session.server', 'readSession', 'readSession()'],
     ['plans/plans.server', 'listPlans', "listPlans('not-a-session')"],
   ]) {

@@ -5,6 +5,7 @@ import { Route } from '../../routes/__root';
 import { Button, buttonVariants } from '../../components/ui/button';
 import { Input } from '../../components/ui/input';
 import { Icon } from '../../components/icon';
+import { Footer } from '../../components/footer';
 import { cn } from '../../lib/utils';
 import { DialogClose } from '../../components/ui/dialog';
 import { LoginDialog, SignOutButton } from '../auth/login-dialog';
@@ -30,10 +31,6 @@ export function GoalsHeader({ title, description, children }: { title: string; d
     <div className="min-w-0"><h1 className="text-[clamp(1.5rem,2.5vw,2rem)] leading-[1.25] font-bold tracking-[-.035em]">{title}</h1><p className="mt-[7px] text-muted-foreground">{description}</p>{children && <div className="mt-4">{children}</div>}</div>
     <img src="/assets/majo-v12/account.webp" alt="" width="144" height="144" className="motion-element w-full origin-[50%_85%] motion-safe:animate-[majo-account_3.2s_ease-in-out_1_both]"/>
   </section>;
-}
-export function GoalsFooter() {
-  const { lang } = Route.useSearch();
-  return <footer className="mt-8 grid grid-cols-[minmax(0,1fr)_auto] items-center gap-4 rounded-[18px] border border-border bg-[#fffdfb] px-[22px] py-[18px] text-[13px] text-muted-foreground [@media(width<=760px)]:grid-cols-1 [@media(width<=760px)]:gap-[10px] [@media(width<=760px)]:p-4"><div className="flex min-w-0 items-center justify-between gap-3"><div className="grid min-w-0 gap-1"><strong className="text-[18px] text-foreground">Next<em className="not-italic text-[#e75310]">Major</em></strong><p>{lang === 'en' ? 'Your next chapter starts here.' : 'Langkah berikutnya dimulai di sini.'}</p></div><Button variant="outline" aria-disabled="true" className="hidden px-4 py-[10px] [@media(width<=760px)]:inline-flex"><Icon name="help"/>{lang === 'en' ? 'Guide' : 'Panduan'}</Button></div><p className="flex items-center gap-2 [@media(width<=760px)]:border-t [@media(width<=760px)]:border-border [@media(width<=760px)]:pt-[10px] [@media(width<=760px)]:pr-9 [&>.icon]:size-4 [&>.icon]:text-[#9a3717]"><Icon name="external"/>{lang === 'en' ? 'Applications are submitted through official portals.' : 'Pendaftaran dilakukan di portal resmi.'}</p></footer>;
 }
 export function StorageCopy() {
   const { lang } = Route.useSearch();
@@ -93,7 +90,7 @@ export function ProfilePage() {
   return <>
     <GoalsHeader title={t('Akun saya', 'My account')} description={t('Kenalkan dirimu dan tentukan arah studimu.', 'Make this space yours and set your study goals.')}><Link to="/settings" search={search} className={buttonVariants({ variant: 'outline' })}>{t('Pengaturan', 'Settings')}</Link></GoalsHeader>
     {!ready ? <p role="status">{t('Memuat akun…', 'Loading account…')}</p> : sessionId ? <GoalsLoad sessionId={sessionId}>{data => <ProfileForm key={sessionId} initial={data.profile}/>}</GoalsLoad> : <section className={panel}><h2 className="mb-3 text-xl font-bold">{t('Masuk untuk menyimpan tujuan studimu.', 'Sign in to save your study goals.')}</h2><StorageCopy/><div className="mt-5"><LoginDialog trigger={<Button/>}>{t('Masuk', 'Sign in')}</LoginDialog></div></section>}
-    <GoalsFooter/>
+    <Footer language={search.lang} guideClassName="px-4 py-[10px]"/>
   </>;
 }
 function ProfileForm({ initial }: { initial: Profile }) {
@@ -166,7 +163,7 @@ export function SettingsPage() {
     <div className="mx-auto grid max-w-[1120px] grid-cols-[minmax(260px,.85fr)_minmax(0,1.2fr)] items-start gap-6 [@media(width<=960px)]:grid-cols-1 [@media(width<=960px)]:gap-5 [@media(width<=700px)]:gap-[18px]">
       <section className={cn(panel, 'p-[23px]')}><h2 className="mb-3 text-xl font-bold">{t('Kenyamanan', 'Preferences')}</h2>{sessionId ? <GoalsLoad sessionId={sessionId}>{data => <PreferencesForm key={sessionId} initial={data.preferences}/>}</GoalsLoad> : <><PublicPreferences/><p className="mt-3 text-[12px] text-muted-foreground">{t('Pengaturan publik berlaku untuk halaman ini. Masuk untuk menyimpannya di akun.', 'Public preferences apply to this page. Sign in to save them in your account.')}</p></>}</section>
       <section className={cn(panel, 'p-[23px]')}><h2 className="mb-3 text-xl font-bold">{t('Data & penyimpanan', 'Data & storage')}</h2><StorageCopy/><h3 className="mt-5 font-bold">{t('Tentang informasi peluang', 'About opportunity information')}</h3><p className="mt-2 text-[13px] leading-[1.8] text-muted-foreground">{t('Sumber resmi dan tanggal peninjauan tercantum pada setiap peluang. Periksa persyaratan dan pengumuman terbaru sebelum mendaftar. Logo milik institusi masing-masing; NextMajor tidak menyiratkan kemitraan.', 'Official sources and review dates appear on each opportunity. Check the latest requirements and announcements before applying. Logos belong to their institutions; NextMajor does not imply a partnership.')}</p></section>
-    </div><GoalsFooter/></>;
+    </div><Footer language={search.lang} guideClassName="px-4 py-[10px]"/></>;
 }
 function PreferencesForm({ initial }: { initial: Preferences }) {
   const { lang } = Route.useSearch();

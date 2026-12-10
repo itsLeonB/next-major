@@ -9,6 +9,7 @@ import { CHECKS, type CheckKey } from './preparation';
 import { CHECK_TEXT } from './preparation-copy';
 import { usePlanAccount, usePendingFocus } from './use-plan-account';
 import { RewardFeedback } from './reward-feedback';
+import { PlanTarget, PlanSubmission } from './plan-lifecycle';
 
 export type Plan = Awaited<ReturnType<typeof getPlan>>;
 export function PreparationBar({ completed, label }: { completed: number; label: string }) {
@@ -58,7 +59,9 @@ export function PlanPreparation({ plan }: { plan: Plan }) {
       </section>
       <aside className="min-w-0 self-start rounded-xl bg-[#f7f3ee] p-[18px]">
         <h3 className="mb-2 text-[16px] leading-[1.25] font-bold">{t('Ritmemu, rencanamu.', 'Your pace, your plan.')}</h3>
+        <PlanTarget key={'target-' + plan.id} plan={plan}/>
         <PlanNotes key={plan.id} plan={plan}/>
+        <PlanSubmission key={'submission-' + plan.id} plan={plan}/>
       </aside>
     </div>
   </>;

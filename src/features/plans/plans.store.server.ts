@@ -19,7 +19,7 @@ export async function selectPlans(binding: D1Database, studentId: string, planId
   return rows.map(({ plan, current, currentLogo, country }) => {
     const source = opportunitySource.parse(current ?? plan.lastSource);
     return {
-      id: plan.id, opportunityId: plan.opportunityId, state: plan.state, archived: plan.archived,
+      id: plan.id, opportunityId: plan.opportunityId, state: plan.state, archived: plan.archived, targetDate: plan.targetDate, submittedAt: plan.submittedAt,
       source: { name: source.name, provider: source.provider, summary: source.summary, country: source.country, type: source.type, levels: source.levels, url: source.url, en: { provider: source.en.provider, summary: source.en.summary } },
       country: { id: country?.name ?? source.country, en: country?.en ?? source.country },
       logoPath: currentLogo ?? plan.logoPath, checks: plan.checks, notes: plan.notes, notesVersion: plan.notesVersion,
@@ -32,11 +32,11 @@ export async function readProgress(binding: D1Database, studentId: string) {
   const db = drizzle(binding);
   const [rows, active] = await db.batch([
     db.select({ key: awards.key, points: awards.points }).from(awards).where(eq(awards.studentId, studentId)),
-    db.select({ checks: plans.checks }).from(plans).where(and(eq(plans.studentId, studentId), eq(plans.archived, false))),
+    db.select({ checks: plans.checks, state: plans.state }).from(plans).where(and(eq(plans.studentId, studentId), eq(plans.archived, false))),
   ]);
   return {
     ...levelInfo(rows.reduce((sum, award) => sum + award.points, 0)), compared: rows.some(award => award.key === 'comparison'),
-    requirementsReviewed: active.some(plan => plan.checks.eligibility), preparationReady: active.some(plan => preparationProgress(plan.checks, 'saved').ready),
+    requirementsReviewed: active.some(plan => plan.checks.eligibility), preparationReady: active.some(plan => preparationProgress(plan.checks, 'saved').ready), submissionRecorded: active.some(plan => plan.state === 'submitted'),
   };
 }
 export async function saveCatalogPlans(binding: D1Database, studentId: string, opportunityIds: string[], comparison = false) {

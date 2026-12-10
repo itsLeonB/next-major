@@ -1,7 +1,7 @@
 {
   "version": "6",
   "dialect": "sqlite",
-  "id": "148d71a8-f55c-4e35-88c1-e9c0a8f00aaf",
+  "id": "54f2f7b5-b087-4f82-8923-6ffe1475f30d",
   "prevId": "c47e3985-74f6-48f3-94ed-f1057f901001",
   "tables": {
     "awards": {
@@ -228,6 +228,22 @@
           "notNull": true,
           "autoincrement": false,
           "default": 0
+        },
+        "target_date": {
+          "name": "target_date",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false,
+          "default": "''"
+        },
+        "submitted_at": {
+          "name": "submitted_at",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false,
+          "default": "''"
         }
       },
       "indexes": {
@@ -255,126 +271,6 @@
         "plans_notes_version": {
           "name": "plans_notes_version",
           "value": "\"plans\".\"notes_version\" >= 0"
-        }
-      }
-    },
-    "student_preferences": {
-      "name": "student_preferences",
-      "columns": {
-        "student_id": {
-          "name": "student_id",
-          "type": "text",
-          "primaryKey": true,
-          "notNull": true,
-          "autoincrement": false
-        },
-        "language": {
-          "name": "language",
-          "type": "text",
-          "primaryKey": false,
-          "notNull": true,
-          "autoincrement": false
-        },
-        "reduced_motion": {
-          "name": "reduced_motion",
-          "type": "integer",
-          "primaryKey": false,
-          "notNull": true,
-          "autoincrement": false
-        },
-        "version": {
-          "name": "version",
-          "type": "integer",
-          "primaryKey": false,
-          "notNull": true,
-          "autoincrement": false
-        }
-      },
-      "indexes": {},
-      "foreignKeys": {},
-      "compositePrimaryKeys": {},
-      "uniqueConstraints": {},
-      "checkConstraints": {
-        "preferences_language": {
-          "name": "preferences_language",
-          "value": "\"student_preferences\".\"language\" IN ('id', 'en')"
-        },
-        "preferences_motion": {
-          "name": "preferences_motion",
-          "value": "\"student_preferences\".\"reduced_motion\" IN (0, 1)"
-        },
-        "preferences_version": {
-          "name": "preferences_version",
-          "value": "\"student_preferences\".\"version\" > 0"
-        }
-      }
-    },
-    "study_profiles": {
-      "name": "study_profiles",
-      "columns": {
-        "student_id": {
-          "name": "student_id",
-          "type": "text",
-          "primaryKey": true,
-          "notNull": true,
-          "autoincrement": false
-        },
-        "name": {
-          "name": "name",
-          "type": "text",
-          "primaryKey": false,
-          "notNull": true,
-          "autoincrement": false
-        },
-        "degree": {
-          "name": "degree",
-          "type": "text",
-          "primaryKey": false,
-          "notNull": true,
-          "autoincrement": false
-        },
-        "field": {
-          "name": "field",
-          "type": "text",
-          "primaryKey": false,
-          "notNull": true,
-          "autoincrement": false
-        },
-        "countries": {
-          "name": "countries",
-          "type": "text",
-          "primaryKey": false,
-          "notNull": true,
-          "autoincrement": false
-        },
-        "version": {
-          "name": "version",
-          "type": "integer",
-          "primaryKey": false,
-          "notNull": true,
-          "autoincrement": false
-        }
-      },
-      "indexes": {},
-      "foreignKeys": {},
-      "compositePrimaryKeys": {},
-      "uniqueConstraints": {},
-      "checkConstraints": {
-        "profile_name_length": {
-          "name": "profile_name_length",
-          "value": "length(\"study_profiles\".\"name\") BETWEEN 1 AND 60"
-        },
-        "profile_degree": {
-          "name": "profile_degree",
-          "value": "\"study_profiles\".\"degree\" IN ('', 'S1', 'S2', 'S3')"
-        },
-        "profile_field_length": {
-          "name": "profile_field_length",
-          "value": "length(\"study_profiles\".\"field\") <= 100"
-        },
-        "profile_version": {
-          "name": "profile_version",
-          "value": "\"study_profiles\".\"version\" > 0"
         }
       }
     }
