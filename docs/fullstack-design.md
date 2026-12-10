@@ -28,6 +28,32 @@ Bun does not replace the deployed Workers runtime. Keep a supported Node.js vers
 
 Generate SQL migrations with Drizzle Kit and apply them through Cloudflare tooling. Use one migration history, not separate Drizzle and Cloudflare histories.
 
+## Project structure
+
+Start from the current [official Start structure](https://tanstack.com/start/latest/docs/framework/react/build-from-scratch) and [Cloudflare Vite integration](https://developers.cloudflare.com/workers/framework-guides/web-apps/tanstack-start/). Do not inherit the legacy directory layout or module boundaries. Port behavior and data into framework modules rather than wrap the old application.
+
+Use the framework’s default file locations:
+
+| Path | Purpose |
+| --- | --- |
+| `src/router.tsx` | Router creation and integration setup |
+| `src/routes/__root.tsx` | Root layout |
+| `src/routes/` | File-based routes |
+| `src/routeTree.gen.ts` | Generated route tree; do not hand-edit |
+| `vite.config.ts` | Start, React, and Cloudflare Vite plugins |
+
+Use the default Start server entry. Add custom client or server entry files only when a concrete need requires them. Do not introduce legacy Vinxi or `app.config.ts` configuration.
+
+Organize supporting code by responsibility. These placements are project choices, not framework requirements:
+
+- Keep route files focused on routing, loading, and page composition. Group supporting components, query options, schemas, and server functions by feature outside `src/routes/`. Avoid mixed client/server re-export files.
+- Put shadcn controls in `src/components/ui/`, with matching [component aliases](https://ui.shadcn.com/docs/components-json). Share other components only where actual reuse needs them.
+- Keep Drizzle schema and database access under `src/db/`. Protect database and auth helpers with [server-only file names or markers](https://tanstack.com/start/latest/docs/framework/react/guide/import-protection); directory names alone do not enforce that boundary.
+- Separate Bun unit/model tests in `tests/unit/` from Playwright tests in `tests/e2e/`. Keep fixtures with the suite that owns them.
+- Serve static assets from `public/`. Keep Catalog source/history files and import scripts outside routes, with one configured SQL migration directory.
+
+Create only directories and modules that have an owner and a current use. Do not add empty layers or preserve legacy file boundaries for compatibility.
+
 ## Access and planner behavior
 
 Keep the Catalog public and each Student’s Planner private:
@@ -85,6 +111,7 @@ Verify the TypeScript conversion and toolchain:
 - Type-check maintained app code, scripts, supported configs, tests, and Playwright fixtures. Check that no maintained `.js` or `.cjs` implementation remains outside this check.
 - Run retained and replacement unit/model cases with Bun; keep Playwright test discovery separate. Verify email-code login and server-storage wording in both languages, with no obsolete auth, JSON-backup, or public-share controls.
 - Apply the single migration history to empty and populated local D1. Verify the local build and deployed login/read/write flow.
+- Verify framework route generation and entrypoints. Keep import protection enabled; the production build must reject server-only imports that survive into client code.
 
 ### Data and privacy checks
 
