@@ -1,0 +1,47 @@
+{
+  "createdAt": "2026-12-03",
+  "newScholarships": 27,
+  "scholarshipsAfterMerge": 35,
+  "calendarEvents": 38,
+  "officialEvents": 13,
+  "referenceEvents": 25,
+  "pdf": {
+    "path": "/workspace/scratch/84fc8cee26dd/upload/Kalender Beasiswa 2026.pdf",
+    "physicalPages": 24,
+    "creator": "Canva",
+    "creationDate": "2025-10-17",
+    "source": "Schoters",
+    "important": "Cover explicitly says timing based on prior-year information/estimates. Many specific dates marked based on2025. Preserve2026 reference month only. Never repeat into2027 or render as official day deadlines. Physicalpage numbering includescover.",
+    "calendarPages": {
+      "1": 2,
+      "2": 3,
+      "3": 5,
+      "4": 6,
+      "5": 8,
+      "6": 10,
+      "7": 11,
+      "8": 13,
+      "9": 14,
+      "10": 16,
+      "11": 17,
+      "12": 18
+    }
+  },
+  "factualCorrections": [
+    "LPDP2026 schemes include StrategicIndustrySTEM andSHARE; do not label current2026 route asBeasiswaReguler automatically.",
+    "StipendiumHungaricum2027/28 stillopeningsoon onofficialsite, noexactdate fabricated.",
+    "SIJanuarydeadline isuniversityadmission, SIawardwindow is8–24February2027, closes14:59CET. Preserve twoevents.",
+    "Eiffel6January2027 isCampusFranceinstitutionaldeadline, studentnominationscancloseearlier. Do notlabeldirectstudentdeadline.",
+    "TaiwanICDFofficial2027window spans1December2026 to15March2027; preserveinteryearrange.",
+    "Manaakiofficialpagepublished1–31March2027; do notapplyPDFoldFebruaryreference tocurrentround.",
+    "KIPaccountregistrationtablecurrentlyends1November2026; earlierthirdparties say31October, useofficialtable.",
+    "ETHESOP2027entrywindowwas1–30November2026 andisclosedasof3December.",
+    "Gatesofficialsite410; programmecontentverifiedusingCambridgefundingdatabase. Noofficialdayeventscreated.",
+    "Djarumprovider503; participantuniversitiesprovideprimaryrulesbutconflictinglocalschedules, sonodayevent.",
+    "SINGAofficialAstarpageverificationwall; programmeexistence/PhDrouteverifiedonNTU. Noofficialdayevent.",
+    "Swiss2027/28postdoctoralawardsended; datasetfocusesdoctoralroute, notgeneralmaster.",
+    "JardineOxfordCambridgeundergraduateschemewaschanged; deliberatelynotaddedfromoldPDFasacurrentscheme."
+  ],
+  "validation": "27 IDsunique, URLsHTTPS, everynewrecordbilingualwith3requirements ineachlanguage. AlleventprogramIDsresolveagainstexisting12+new27. PDFreferenceshavnodaystart/end. All12referencemonthspresent.",
+  "sourceVerification": "Websourcesrecordedin scholarship_sources.json. SwedishInstituteofficialpagewasfetchedsuccessfullythroughurllibafterwebreaderfailed; HTMLcachedbylogoextractorifavailable."
+}

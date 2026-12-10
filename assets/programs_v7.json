@@ -1,0 +1,307 @@
+[
+  {
+    "id": "mext",
+    "name": "MEXT Scholarship",
+    "provider": "MEXT · Pemerintah Jepang",
+    "type": "scholarship",
+    "country": "japan",
+    "levels": [
+      "S1",
+      "S2",
+      "S3"
+    ],
+    "funding": "Biaya studi, tunjangan, dan perjalanan sesuai skema",
+    "fundingTag": "Dukungan studi",
+    "summary": "Beasiswa pemerintah Jepang melalui jalur kedutaan atau rekomendasi universitas. Pilih kategori studi dan periksa panduan tahun pendaftaran.",
+    "cardSummary": "Jelajahi jalur beasiswa pemerintah Jepang untuk studi dan riset.",
+    "requirements": [
+      "Pilih kategori Undergraduate atau Research Students sesuai jenjang.",
+      "Periksa syarat akademik, usia, bahasa, dan kewarganegaraan di panduan terbaru.",
+      "Ikuti jalur pendaftaran yang ditetapkan kedutaan atau universitas."
+    ],
+    "url": "https://www.studyinjapan.go.jp/en/planning/scholarships/mext-scholarships/",
+    "logo": "mext.png",
+    "logoLabel": "MEXT",
+    "studyType": "",
+    "note": ""
+  },
+  {
+    "id": "australia-awards",
+    "name": "Australia Awards",
+    "provider": "Pemerintah Australia",
+    "type": "scholarship",
+    "country": "australia",
+    "levels": [
+      "S2",
+      "S3"
+    ],
+    "funding": "Biaya kuliah dan dukungan studi sesuai ketentuan",
+    "fundingTag": "Dukungan studi",
+    "summary": "Program pascasarjana bagi calon pemimpin Indonesia dengan fokus kontribusi pada pembangunan setelah studi.",
+    "cardSummary": "Studi pascasarjana dan rencana kontribusi bagi Indonesia.",
+    "requirements": [
+      "Periksa kriteria pelamar Indonesia dan bidang prioritas.",
+      "Siapkan bukti akademik dan bahasa sesuai ketentuan program.",
+      "Tunjukkan rencana kontribusi pembangunan setelah kembali."
+    ],
+    "url": "https://www.australiaawardsindonesia.org/content/12/masters-phd-awards?lang=en",
+    "logo": "australia_awards_indonesia.png",
+    "logoLabel": "Australia Awards in Indonesia",
+    "studyType": "",
+    "note": ""
+  },
+  {
+    "id": "melbourne-research",
+    "name": "Melbourne Graduate Research",
+    "provider": "The University of Melbourne",
+    "type": "scholarship",
+    "country": "australia",
+    "levels": [
+      "S2",
+      "S3"
+    ],
+    "funding": "Pembebasan biaya; tunjangan untuk penerima terpilih",
+    "fundingTag": "Biaya & riset",
+    "summary": "Dukungan untuk Master by Research dan PhD. Pelamar baru dipertimbangkan otomatis saat mendaftar program riset sebelum tenggat program.",
+    "cardSummary": "Dukungan untuk Master by Research dan PhD di Melbourne.",
+    "requirements": [
+      "Mendaftar dan memenuhi syarat program graduate research.",
+      "Ajukan sebelum tenggat program riset yang dipilih.",
+      "Paket tunjangan dipilih berdasarkan prestasi dan potensi riset."
+    ],
+    "url": "https://scholarships.unimelb.edu.au/awards/graduate-research-scholarships",
+    "logo": "melbourne.svg",
+    "logoLabel": "The University of Melbourne",
+    "studyType": "Riset",
+    "note": "Jenis dukungan berbeda: sebagian berupa pembebasan biaya, sebagian mencakup tunjangan. Periksa skema yang sesuai."
+  },
+  {
+    "id": "chevening",
+    "name": "Chevening Scholarship",
+    "provider": "Chevening · Pemerintah Inggris",
+    "type": "scholarship",
+    "country": "uk",
+    "levels": [
+      "S2"
+    ],
+    "funding": "Pendanaan penuh sesuai ketentuan Chevening",
+    "fundingTag": "Pendanaan penuh",
+    "summary": "Beasiswa pemerintah Inggris untuk studi master satu tahun, dengan fokus kepemimpinan dan dampak.",
+    "cardSummary": "Studi master satu tahun di Inggris dengan fokus kepemimpinan.",
+    "requirements": [
+      "Cek kewarganegaraan, pengalaman kerja, dan kriteria terbaru.",
+      "Pilih program master yang memenuhi syarat Chevening.",
+      "Siapkan contoh kepemimpinan, jejaring, dan rencana karier."
+    ],
+    "url": "https://www.chevening.org/scholarship/indonesia/",
+    "logo": "chevening.png",
+    "logoLabel": "Chevening",
+    "studyType": "",
+    "note": "Saat ringkasan ditinjau, aplikasi Chevening Indonesia tercantum ditutup. Cek situs resmi untuk siklus berikutnya."
+  },
+  {
+    "id": "clarendon",
+    "name": "Oxford Clarendon",
+    "provider": "University of Oxford",
+    "type": "scholarship",
+    "country": "uk",
+    "levels": [
+      "S2",
+      "S3"
+    ],
+    "funding": "Biaya kuliah dan dukungan biaya hidup",
+    "fundingTag": "Biaya & tunjangan",
+    "summary": "Beasiswa graduate Oxford di berbagai bidang. Dipertimbangkan otomatis melalui aplikasi studi yang masuk sebelum tenggat pendanaan program.",
+    "cardSummary": "Dukungan studi graduate di berbagai bidang di Oxford.",
+    "requirements": [
+      "Mendaftar program Master atau DPhil baru di Oxford.",
+      "Ajukan sebelum tenggat pendanaan Desember atau Januari program terkait.",
+      "Tidak memerlukan formulir terpisah untuk Clarendon."
+    ],
+    "url": "https://www.ox.ac.uk/admissions/graduate/fees-and-funding/funding/clarendon/applicants",
+    "logo": "oxford.png",
+    "logoLabel": "University of Oxford",
+    "studyType": "",
+    "note": ""
+  },
+  {
+    "id": "gks",
+    "name": "Global Korea Scholarship",
+    "provider": "NIIED · Pemerintah Korea Selatan",
+    "type": "scholarship",
+    "country": "korea",
+    "levels": [
+      "S1",
+      "S2",
+      "S3"
+    ],
+    "funding": "Biaya kuliah, tunjangan, bahasa, dan perjalanan",
+    "fundingTag": "Dukungan studi",
+    "summary": "Program pemerintah Korea untuk studi gelar melalui jalur kedutaan atau universitas peserta.",
+    "cardSummary": "Mulai perjalanan studi di Korea melalui jalur yang tepat.",
+    "requirements": [
+      "Pilih jalur dan universitas yang tersedia dalam panduan terbaru.",
+      "Periksa kewarganegaraan, usia, jenjang terakhir, dan nilai akademik.",
+      "Periksa apakah pelatihan bahasa Korea termasuk dalam skema."
+    ],
+    "url": "https://www.studyinkorea.go.kr/en/plan/scholarship.do",
+    "logo": "gks.svg",
+    "logoLabel": "Global Korea Scholarship",
+    "studyType": "",
+    "note": ""
+  },
+  {
+    "id": "daad-epos",
+    "name": "DAAD EPOS",
+    "provider": "DAAD",
+    "type": "scholarship",
+    "country": "germany",
+    "levels": [
+      "S2",
+      "S3"
+    ],
+    "funding": "Tunjangan, asuransi, dan dukungan perjalanan",
+    "fundingTag": "Dukungan studi",
+    "summary": "Beasiswa untuk program pascasarjana terkait pembangunan yang tercantum dalam daftar EPOS.",
+    "cardSummary": "Program pascasarjana terkait pembangunan untuk profesional.",
+    "requirements": [
+      "Memilih program yang terdaftar dalam skema EPOS.",
+      "Memiliki pengalaman profesional sekurangnya dua tahun.",
+      "Periksa kriteria negara asal, akademik, dan bahasa program."
+    ],
+    "url": "https://www2.daad.de/deutschland/stipendium/datenbank/en/21148-scholarship-database?detail=50076777",
+    "logo": "daad_full.svg",
+    "logoLabel": "DAAD — German Academic Exchange Service",
+    "studyType": "",
+    "note": "Jalur S3 terbatas pada program tertentu dalam daftar EPOS. Jadwal dan kriteria berbeda per program."
+  },
+  {
+    "id": "tokyo-fellowship",
+    "name": "UTokyo Fellowship",
+    "provider": "The University of Tokyo",
+    "type": "scholarship",
+    "country": "japan",
+    "levels": [
+      "S2",
+      "S3"
+    ],
+    "funding": "Tunjangan riset sesuai ketentuan program",
+    "fundingTag": "Tunjangan riset",
+    "summary": "Dukungan riset bagi mahasiswa internasional berprestasi yang membiayai studinya sendiri. Aplikasi melalui Graduate School terkait.",
+    "cardSummary": "Tunjangan riset bagi mahasiswa internasional di Graduate School.",
+    "requirements": [
+      "Memenuhi kriteria mahasiswa internasional dengan pembiayaan mandiri.",
+      "Periksa syarat jenjang dan seleksi di Graduate School yang dituju.",
+      "Hubungi kantor Graduate School untuk prosedur serta batas waktu."
+    ],
+    "url": "https://www.u-tokyo.ac.jp/en/prospective-students/fellowship.html",
+    "logo": "tokyo.svg",
+    "logoLabel": "The University of Tokyo",
+    "studyType": "Riset",
+    "note": "Kelayakan jenjang bergantung pada Graduate School. Tunjangan ini bukan jaminan pembebasan seluruh biaya studi."
+  },
+  {
+    "id": "tokyo-university",
+    "name": "The University of Tokyo",
+    "provider": "The University of Tokyo",
+    "country": "japan",
+    "logo": "tokyo.svg",
+    "url": "https://www.u-tokyo.ac.jp/en/prospective-students/prospective_students.html",
+    "summary": "Kenali jalur penerimaan internasional, program berbahasa Inggris, dan Graduate School di The University of Tokyo. Persyaratan mengikuti program yang dipilih.",
+    "cardSummary": "Jelajahi jalur studi internasional dan program riset di Tokyo.",
+    "type": "university",
+    "levels": [
+      "S1",
+      "S2",
+      "S3"
+    ],
+    "funding": "Biaya dan pilihan beasiswa mengikuti program studi.",
+    "fundingTag": "Info penerimaan",
+    "logoLabel": "The University of Tokyo",
+    "studyType": "",
+    "note": "Penerimaan kampus dan pendaftaran beasiswa dapat memiliki proses terpisah. Menyimpan kampus tidak otomatis mendaftarkan beasiswa.",
+    "requirements": [
+      "Pilih program dan jenjang yang sesuai dengan latar belakangmu.",
+      "Periksa syarat akademik, bahasa, biaya, serta jadwal program.",
+      "Cari pendanaan yang berlaku untuk program dan kewarganegaraanmu."
+    ]
+  },
+  {
+    "id": "melbourne-university",
+    "name": "The University of Melbourne",
+    "provider": "The University of Melbourne",
+    "country": "australia",
+    "logo": "melbourne.svg",
+    "url": "https://study.unimelb.edu.au/",
+    "summary": "Jelajahi pilihan studi sarjana, pascasarjana, dan riset. Periksa persyaratan masuk, biaya, serta kesempatan pendanaan untuk program yang kamu tuju.",
+    "cardSummary": "Pilihan studi sarjana, pascasarjana, dan riset di Melbourne.",
+    "type": "university",
+    "levels": [
+      "S1",
+      "S2",
+      "S3"
+    ],
+    "funding": "Biaya dan pilihan beasiswa mengikuti program studi.",
+    "fundingTag": "Info penerimaan",
+    "logoLabel": "The University of Melbourne",
+    "studyType": "",
+    "note": "Penerimaan kampus dan pendaftaran beasiswa dapat memiliki proses terpisah. Menyimpan kampus tidak otomatis mendaftarkan beasiswa.",
+    "requirements": [
+      "Pilih program dan jenjang yang sesuai dengan latar belakangmu.",
+      "Periksa syarat akademik, bahasa, biaya, serta jadwal program.",
+      "Cari pendanaan yang berlaku untuk program dan kewarganegaraanmu."
+    ]
+  },
+  {
+    "id": "oxford-university",
+    "name": "University of Oxford",
+    "provider": "University of Oxford",
+    "country": "uk",
+    "logo": "oxford.png",
+    "url": "https://www.ox.ac.uk/admissions",
+    "summary": "Kenali jalur penerimaan sarjana dan graduate di Oxford. Mulailah dari program studi yang sesuai, lalu periksa persyaratan akademik, seleksi, dan pendanaannya.",
+    "cardSummary": "Temukan program studi dan jalur penerimaan yang sesuai di Oxford.",
+    "type": "university",
+    "levels": [
+      "S1",
+      "S2",
+      "S3"
+    ],
+    "funding": "Biaya dan pilihan beasiswa mengikuti program studi.",
+    "fundingTag": "Info penerimaan",
+    "logoLabel": "University of Oxford",
+    "studyType": "",
+    "note": "Penerimaan kampus dan pendaftaran beasiswa dapat memiliki proses terpisah. Menyimpan kampus tidak otomatis mendaftarkan beasiswa.",
+    "requirements": [
+      "Pilih program dan jenjang yang sesuai dengan latar belakangmu.",
+      "Periksa syarat akademik, bahasa, biaya, serta jadwal program.",
+      "Cari pendanaan yang berlaku untuk program dan kewarganegaraanmu."
+    ]
+  },
+  {
+    "id": "ntu-university",
+    "name": "Nanyang Technological University",
+    "provider": "NTU Singapore",
+    "country": "singapore",
+    "logo": "ntu.jpeg",
+    "url": "https://www.ntu.edu.sg/education/degree-programmes",
+    "summary": "Jelajahi program studi sarjana, pascasarjana, dan riset di NTU Singapore. Periksa jalur penerimaan dan persyaratan khusus program pilihanmu.",
+    "cardSummary": "Jelajahi beragam program studi dan riset di NTU Singapore.",
+    "type": "university",
+    "levels": [
+      "S1",
+      "S2",
+      "S3"
+    ],
+    "funding": "Biaya dan pilihan beasiswa mengikuti program studi.",
+    "fundingTag": "Info penerimaan",
+    "logoLabel": "Nanyang Technological University",
+    "studyType": "",
+    "note": "Penerimaan kampus dan pendaftaran beasiswa dapat memiliki proses terpisah. Menyimpan kampus tidak otomatis mendaftarkan beasiswa.",
+    "requirements": [
+      "Pilih program dan jenjang yang sesuai dengan latar belakangmu.",
+      "Periksa syarat akademik, bahasa, biaya, serta jadwal program.",
+      "Cari pendanaan yang berlaku untuk program dan kewarganegaraanmu."
+    ]
+  }
+]

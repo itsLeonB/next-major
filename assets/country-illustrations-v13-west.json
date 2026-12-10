@@ -1,0 +1,178 @@
+{
+  "version": 13,
+  "created": "2026-12-08",
+  "style": "Reference-led flat geometric landmarks. Pale cream, peach or sage skies; muted salmon/apricot sun; sage and teal landscape/water; tan architecture. Matches the six original user-supplied scenes rather than V12's vibrant palette.",
+  "reference": "/workspace/scratch/1ea1a69eeddf/upload/image(8).webp",
+  "images": [
+    {
+      "country": "usa",
+      "generated_source": "/workspace/scratch/1ea1a69eeddf/generated_images/exec-0ace12fe-a0df-4120-b0f3-9861c5094db1.png",
+      "prompt": "Use case: style-transfer. Reference image 1 is the exact art direction: copy ONLY the illustration style and palette from its six landmark pictures, excluding the surrounding dark UI, labels, card borders and all text. Create one full-bleed 3:2 landscape destination illustration of New York Harbor, USA. The Statue of Liberty stands left of center, a compact Manhattan skyline including One World Trade Center is on the right, teal harbor in foreground with one tiny ivory ferry. Match the reference's flat cut-paper geometric silhouettes, sparse architectural detail, large clean filled shapes, pale warm-cream sky, soft apricot/salmon disc sun, cream clouds, sage and muted teal skyline and water, beige/gold plinth. Use only the restrained pastel shades seen in the six scenes: cream #F7E8CD, peach #F0CEAD, sage #A9BCA6, teal #729C94, deep green #3C6A58, tan #B89B6C, salmon #EFAE92. Gentle barely visible grain if any. Keep all key subjects within middle 80 percent height for a 16:9 crop. No vivid cobalt or blue, no purple, no neon, no gradients or realistic lighting, no painterly detail, no outlines, no people, no words, no logos, no border, no cards. A sibling of the Japan, Singapore and Australia illustrations, not a different illustration style. Output one scene only.",
+      "path": "assets/countries/usa.webp",
+      "original_copy": "/workspace/scratch/1ea1a69eeddf/v13-art-west/usa.png",
+      "width": 900,
+      "height": 600,
+      "bytes": 16316,
+      "sha256": "78cbd98a9ce2d02c4717e390c5cd24ec7c2f2be60792399d04b94d914b5a6ef6",
+      "references": [
+        "/workspace/scratch/1ea1a69eeddf/upload/image(8).webp"
+      ],
+      "generation_tool": "image_gen.imagegen",
+      "postprocess": "Packaging only: original 1536x1024 PNG resized to 900x600 WebP quality88. No creative recoloring or compositing.",
+      "review": "Visually inspected native output: recognizable assigned landmark, flat simplified geometric shapes, restrained reference palette, no text or UI. All focal landmarks and foreground identifiers remain in expected 16:9 crop."
+    },
+    {
+      "country": "canada",
+      "generated_source": "/workspace/scratch/1ea1a69eeddf/generated_images/exec-fc27e528-fefa-4a0f-91ce-a225ae6ef167.png",
+      "prompt": "Use case: style-transfer. The supplied image is the exact style AND palette reference: its six landmark illustrations only, not the dark UI, cards, or text. Generate one 3:2 landscape full-bleed travel scene. Match flat cut-paper geometry, large clean shapes, restrained architectural details, pale creamy/sage/peach sky, cream clouds, soft apricot or salmon disc sun, muted sage and teal landscape/water, beige gold architecture, a trace of fine grain. Palette only cream #F7E8CD, peach #F0CEAD, sage #A9BCA6, teal #729C94, deep green #3C6A58, tan #B89B6C, salmon #EFAE92. Keep important subjects in central80% height for a16:9crop. No bright blue/purple/neon, no realism, no painterly detail, no gradients or 3D lighting, no thick outlines, no people, no text, no flags, no border, no UI. Sibling of original Japan, Australia, Singapore scenes. Scene: Canadian Rockies alpine lake. Three broad geometric angular peaks, center peak snowcapped in ivory; mountains in layered muted sage and blue-green, tiny simple darkgreen pine silhouettes along shoreline, one tan canoe at lower right (not too near bottom), horizontal ripples in muted teal lake, peach/cream sky and apricot sun. Broad simple landforms with very few facets, not realistic jagged mountain detail.",
+      "path": "assets/countries/canada.webp",
+      "original_copy": "/workspace/scratch/1ea1a69eeddf/v13-art-west/canada.png",
+      "width": 900,
+      "height": 600,
+      "bytes": 17332,
+      "sha256": "53ce6a6a7f669527e7920deaae6ac7a39ec3a71498efc2954f216d306bcc5549",
+      "references": [
+        "/workspace/scratch/1ea1a69eeddf/upload/image(8).webp"
+      ],
+      "generation_tool": "image_gen.imagegen",
+      "postprocess": "Packaging only: original 1536x1024 PNG resized to 900x600 WebP quality88. No creative recoloring or compositing.",
+      "review": "Visually inspected native output: recognizable assigned landmark, flat simplified geometric shapes, restrained reference palette, no text or UI. All focal landmarks and foreground identifiers remain in expected 16:9 crop."
+    },
+    {
+      "country": "china",
+      "generated_source": "/workspace/scratch/1ea1a69eeddf/generated_images/exec-68f155c4-fdc9-4e03-9873-3a52a0c955f5.png",
+      "prompt": "Use case: style-transfer. The supplied image is the exact style AND palette reference: its six landmark illustrations only, not the dark UI, cards, or text. Generate one 3:2 landscape full-bleed travel scene. Match flat cut-paper geometry, large clean shapes, restrained architectural details, pale creamy/sage/peach sky, cream clouds, soft apricot or salmon disc sun, muted sage and teal landscape/water, beige gold architecture, a trace of fine grain. Palette only cream #F7E8CD, peach #F0CEAD, sage #A9BCA6, teal #729C94, deep green #3C6A58, tan #B89B6C, salmon #EFAE92. Keep important subjects in central80% height for a16:9crop. No bright blue/purple/neon, no realism, no painterly detail, no gradients or 3D lighting, no thick outlines, no people, no text, no flags, no border, no UI. Sibling of original Japan, Australia, Singapore scenes. Scene: China Great Wall. A golden-beige wall winds in two broad sweeps over sage-green rolling hills from lower left toward middle right. Three simple square watchtowers with crenellations and few tiny dark windows. Angular muted teal mountains in distance. Pale warm cream sky, salmon/apricot sun, small cream clouds. Gentle landscape, not dramatic steep rock detail. Wall and towers centered comfortably within frame.",
+      "path": "assets/countries/china.webp",
+      "original_copy": "/workspace/scratch/1ea1a69eeddf/v13-art-west/china.png",
+      "width": 900,
+      "height": 600,
+      "bytes": 25700,
+      "sha256": "5e2eaf2a194fbb89f894a9de4e7d24c06b3ce7dbc5d0194531e30d6ce3eaadae",
+      "references": [
+        "/workspace/scratch/1ea1a69eeddf/upload/image(8).webp"
+      ],
+      "generation_tool": "image_gen.imagegen",
+      "postprocess": "Packaging only: original 1536x1024 PNG resized to 900x600 WebP quality88. No creative recoloring or compositing.",
+      "review": "Visually inspected native output: recognizable assigned landmark, flat simplified geometric shapes, restrained reference palette, no text or UI. All focal landmarks and foreground identifiers remain in expected 16:9 crop."
+    },
+    {
+      "country": "france",
+      "generated_source": "/workspace/scratch/1ea1a69eeddf/generated_images/exec-d9952748-8351-423c-989b-d854e3d85440.png",
+      "prompt": "Use case: style-transfer. Reference is the exact six-illustration STYLE and COLOR PALETTE. Borrow only those landmark scenes, excluding dark background, text, labels, and cards. Make one full-bleed 3:2 landscape country scene in same flat geometric cut-paper art family. Broad simplified silhouettes, very sparse details, clean flat color planes, subtle fine grain only, pale cream or sage sky, muted salmon/apricot sun, warm cream clouds. Restrained palette from reference: cream #F7E8CD, peach #F0CEAD, sage #A9BCA6, teal #729C94, deepgreen #3C6A58, tan #B89B6C, salmon #EFAE92. NOT vibrant blue/purple/rainbow, no realistic light, no photorealism, no painterly detail, no outlines. One single sun, two simple cloud shapes. Important landmarks inside middle80% height and central85% width for16:9crop. No people, no text, no logos, no frame, no UI. Paris: simplified recognizable Eiffel Tower just left of center, about55% image height, in warm tan/ochre. Small row of cream Paris mansard buildings with muted green roofs across middle-right. One simple low arched bridge over a broad calm teal Seine foreground. Muted sage bushes at frame edges. Pale peach cream sky and salmon sun. Sparse windows, minimal tower lattice, no tiny detailed masonry.",
+      "path": "assets/countries/france.webp",
+      "original_copy": "/workspace/scratch/1ea1a69eeddf/v13-art-west/france.png",
+      "width": 900,
+      "height": 600,
+      "bytes": 19016,
+      "sha256": "133db152e3f95351f5079958f9f78d04500da7affeff5f4325e3f54266c20d50",
+      "references": [
+        "/workspace/scratch/1ea1a69eeddf/upload/image(8).webp"
+      ],
+      "generation_tool": "image_gen.imagegen",
+      "postprocess": "Packaging only: original 1536x1024 PNG resized to 900x600 WebP quality88. No creative recoloring or compositing.",
+      "review": "Visually inspected native output: recognizable assigned landmark, flat simplified geometric shapes, restrained reference palette, no text or UI. All focal landmarks and foreground identifiers remain in expected 16:9 crop."
+    },
+    {
+      "country": "netherlands",
+      "generated_source": "/workspace/scratch/1ea1a69eeddf/generated_images/exec-7ca96798-8e14-48a0-9be8-2a931bf3118c.png",
+      "prompt": "Use case: style-transfer. Reference is the exact six-illustration STYLE and COLOR PALETTE. Borrow only those landmark scenes, excluding dark background, text, labels, and cards. Make one full-bleed 3:2 landscape country scene in same flat geometric cut-paper art family. Broad simplified silhouettes, very sparse details, clean flat color planes, subtle fine grain only, pale cream or sage sky, muted salmon/apricot sun, warm cream clouds. Restrained palette from reference: cream #F7E8CD, peach #F0CEAD, sage #A9BCA6, teal #729C94, deepgreen #3C6A58, tan #B89B6C, salmon #EFAE92. NOT vibrant blue/purple/rainbow, no realistic light, no photorealism, no painterly detail, no outlines. One single sun, two simple cloud shapes. Important landmarks inside middle80% height and central85% width for16:9crop. No people, no text, no logos, no frame, no UI. Netherlands: traditional Dutch windmill left of center with four broad ivory sails and a tan body with deepgreen roof. Three stepped-gable canal houses on right in muted salmon, ochre, cream with sparse windows. A small low arched footbridge and muted teal canal foreground, a handful of tiny restrained salmon tulips in sage grass. Pale sage/cream sky and apricot sun. Keep full windmill sail silhouette safely away from edges.",
+      "path": "assets/countries/netherlands.webp",
+      "original_copy": "/workspace/scratch/1ea1a69eeddf/v13-art-west/netherlands.png",
+      "width": 900,
+      "height": 600,
+      "bytes": 20844,
+      "sha256": "6075e03618e1f3376b2dba1752f6bdff1e270985436a0abf6f5e7bdf812380f1",
+      "references": [
+        "/workspace/scratch/1ea1a69eeddf/upload/image(8).webp"
+      ],
+      "generation_tool": "image_gen.imagegen",
+      "postprocess": "Packaging only: original 1536x1024 PNG resized to 900x600 WebP quality88. No creative recoloring or compositing.",
+      "review": "Visually inspected native output: recognizable assigned landmark, flat simplified geometric shapes, restrained reference palette, no text or UI. All focal landmarks and foreground identifiers remain in expected 16:9 crop."
+    },
+    {
+      "country": "switzerland",
+      "generated_source": "/workspace/scratch/1ea1a69eeddf/generated_images/exec-47598c69-fb6e-4055-91ea-0f93b81e5a57.png",
+      "prompt": "Use case: style-transfer. Reference is the exact six-illustration STYLE and COLOR PALETTE. Borrow only those landmark scenes, excluding dark background, text, labels, and cards. Make one full-bleed 3:2 landscape country scene in same flat geometric cut-paper art family. Broad simplified silhouettes, very sparse details, clean flat color planes, subtle fine grain only, pale cream or sage sky, muted salmon/apricot sun, warm cream clouds. Restrained palette from reference: cream #F7E8CD, peach #F0CEAD, sage #A9BCA6, teal #729C94, deepgreen #3C6A58, tan #B89B6C, salmon #EFAE92. NOT vibrant blue/purple/rainbow, no realistic light, no photorealism, no painterly detail, no outlines. One single sun, two simple cloud shapes. Important landmarks inside middle80% height and central85% width for16:9crop. No people, no text, no logos, no frame, no UI. Switzerland: Matterhorn's recognizable sharply peaked asymmetric mountain silhouette in broad muted teal/sage planes and ivory snowcap, with a small tan timber chalet at lower left on sage rolling meadow and a calm muted teal alpine lake at right. A few simple darkgreen pine silhouettes. Pale creamy peach sky with apricot disc sun. Simple geometric mountain, avoid many jagged facets. Keep summit and cabin safely away from top/bottom crop margins.",
+      "path": "assets/countries/switzerland.webp",
+      "original_copy": "/workspace/scratch/1ea1a69eeddf/v13-art-west/switzerland.png",
+      "width": 900,
+      "height": 600,
+      "bytes": 17718,
+      "sha256": "28048daaeda3ce80c0078a4ce1ccd8901edf995d69a7ef80f1f10ef9c2c10699",
+      "references": [
+        "/workspace/scratch/1ea1a69eeddf/upload/image(8).webp"
+      ],
+      "generation_tool": "image_gen.imagegen",
+      "postprocess": "Packaging only: original 1536x1024 PNG resized to 900x600 WebP quality88. No creative recoloring or compositing.",
+      "review": "Visually inspected native output: recognizable assigned landmark, flat simplified geometric shapes, restrained reference palette, no text or UI. All focal landmarks and foreground identifiers remain in expected 16:9 crop."
+    },
+    {
+      "country": "italy",
+      "generated_source": "/workspace/scratch/1ea1a69eeddf/generated_images/exec-b8a24a72-8c36-42b6-befe-9e7cb4770595.png",
+      "prompt": "Use case: style-transfer. Copy only the six provided landmark illustrations' exact style and restrained COLOR PALETTE, excluding dark card UI and all labels. Create one3:2 landscape full-bleed scene, in the same flat geometric cut-paper travel family. Pale peach, warmcream or sage sky; salmon/apricot disc sun; cream clouds; muted sage/teal landscape and water; beige-gold architecture; subtle fine grain only. Broad flat filled shapes, minimal details, crisp edges, not realistic, not painterly, no gradients/3Dlight/outlines. Palette cream #F7E8CD, peach #F0CEAD, sage #A9BCA6, teal #729C94, deepgreen #3C6A58, tan #B89B6C, salmon #EFAE92. No vividblue, no purple, no neon. No people, no words, no logos, no borders, no UI. Major landmarks safely in middle80%height for16:9crop, one discsun and two creamclouds only. Rome, Italy. Colosseum in warm tan and cream at center, its elliptical arena silhouette and broken higher outer wall at left clearly recognizable, only two simplified rows of large darkgreen arch openings. Simple slender cypress tree at either edge, low layered sage hills and distant cream rooftops. Warm pale peach sky and salmon sun. Broad pale stone piazza foreground, NO river or sea beside Colosseum. Architecture simple like Brandenburg Gate in reference.",
+      "path": "assets/countries/italy.webp",
+      "original_copy": "/workspace/scratch/1ea1a69eeddf/v13-art-west/italy.png",
+      "width": 900,
+      "height": 600,
+      "bytes": 21208,
+      "sha256": "afb8acbed43ba37a7ecdfe9f3c34339e1b5fca6ca92b3411d0cf978ed47c627f",
+      "references": [
+        "/workspace/scratch/1ea1a69eeddf/upload/image(8).webp"
+      ],
+      "generation_tool": "image_gen.imagegen",
+      "postprocess": "Packaging only: original 1536x1024 PNG resized to 900x600 WebP quality88. No creative recoloring or compositing.",
+      "review": "Visually inspected native output: recognizable assigned landmark, flat simplified geometric shapes, restrained reference palette, no text or UI. All focal landmarks and foreground identifiers remain in expected 16:9 crop."
+    },
+    {
+      "country": "sweden",
+      "generated_source": "/workspace/scratch/1ea1a69eeddf/generated_images/exec-364960ae-a13d-4976-bcc6-ba416a239d3d.png",
+      "prompt": "Use case: style-transfer. Copy only the six provided landmark illustrations' exact style and restrained COLOR PALETTE, excluding dark card UI and all labels. Create one3:2 landscape full-bleed scene, in the same flat geometric cut-paper travel family. Pale peach, warmcream or sage sky; salmon/apricot disc sun; cream clouds; muted sage/teal landscape and water; beige-gold architecture; subtle fine grain only. Broad flat filled shapes, minimal details, crisp edges, not realistic, not painterly, no gradients/3Dlight/outlines. Palette cream #F7E8CD, peach #F0CEAD, sage #A9BCA6, teal #729C94, deepgreen #3C6A58, tan #B89B6C, salmon #EFAE92. No vividblue, no purple, no neon. No people, no words, no logos, no borders, no UI. Major landmarks safely in middle80%height for16:9crop, one discsun and two creamclouds only. Stockholm, Sweden. Riddarholmen Church slender recognizable spire left of center and compact old-town waterfront row of tall narrow buildings in warm ochre, muted salmon and cream with deep sage roofs. Broad muted teal water foreground with one small ivory boat. Pale sage sky with apricot sun. Buildings broad simple geometry, few window marks, spire tip kept below top15% and roofline within centralframe. Soft green shrubs frame low corners.",
+      "path": "assets/countries/sweden.webp",
+      "original_copy": "/workspace/scratch/1ea1a69eeddf/v13-art-west/sweden.png",
+      "width": 900,
+      "height": 600,
+      "bytes": 21478,
+      "sha256": "727ff9e582d85248176f659f29e11afc07d7cd3620090c61eb02238aa1d817b3",
+      "references": [
+        "/workspace/scratch/1ea1a69eeddf/upload/image(8).webp"
+      ],
+      "generation_tool": "image_gen.imagegen",
+      "postprocess": "Packaging only: original 1536x1024 PNG resized to 900x600 WebP quality88. No creative recoloring or compositing.",
+      "review": "Visually inspected native output: recognizable assigned landmark, flat simplified geometric shapes, restrained reference palette, no text or UI. All focal landmarks and foreground identifiers remain in expected 16:9 crop."
+    },
+    {
+      "country": "denmark",
+      "generated_source": "/workspace/scratch/1ea1a69eeddf/generated_images/exec-60d074e1-2a27-487d-b168-bcd612730bdd.png",
+      "prompt": "Use case: style-transfer. Reference image: exact palette and style of its six flat landmark illustrations only. Exclude dark UI/text/card borders. Create one3:2 full-bleed landscape country scene. Flat geometric cut-paper shapes, clean edges, broad filledplanes, minimal architecture marks, subtle fine grain. The SAME restrained pastel palette: cream #F7E8CD, peach #F0CEAD, sage #A9BCA6, muted teal #729C94, deepgreen #3C6A58, tan #B89B6C, salmon #EFAE92. One simple apricot/salmon sun disc, two creamclouds. No vivid blue/purple, no neon, no painterly or photographicdetail, no3Dlighting, nooutlines, nopeople, noflags, notext, noborder, nologo, nocards. Major landmarks safely inside central80%height for16:9crop. Copenhagen Denmark, Nyhavn harbor. A single charming row of narrow stepped-gable houses across middle, in alternating muted ochre, cream, sage, and soft salmon, deepgreen simplified roofs, just a few window marks. Two small classic wooden boats moored in muted teal harbor water, sparse thin masts with one ivory furled sail. Pale peach/cream sky and apricot sun. Keep masts entirely within frame. Calm flat destination scene matching reference Singapore and Germany artwork.",
+      "path": "assets/countries/denmark.webp",
+      "original_copy": "/workspace/scratch/1ea1a69eeddf/v13-art-west/denmark.png",
+      "width": 900,
+      "height": 600,
+      "bytes": 25028,
+      "sha256": "3e4c1362160a2307de4b9d519153b51dd04ac974721f312cf93dcb8c7abd0770",
+      "references": [
+        "/workspace/scratch/1ea1a69eeddf/upload/image(8).webp"
+      ],
+      "generation_tool": "image_gen.imagegen",
+      "postprocess": "Packaging only: original 1536x1024 PNG resized to 900x600 WebP quality88. No creative recoloring or compositing.",
+      "review": "Visually inspected native output: recognizable assigned landmark, flat simplified geometric shapes, restrained reference palette, no text or UI. All focal landmarks and foreground identifiers remain in expected 16:9 crop."
+    },
+    {
+      "country": "belgium",
+      "generated_source": "/workspace/scratch/1ea1a69eeddf/generated_images/exec-5c1c79b0-190d-45b1-88c5-0d0e0d0035c8.png",
+      "prompt": "Use case: style-transfer. Reference image: exact palette and style of its six flat landmark illustrations only. Exclude dark UI/text/card borders. Create one3:2 full-bleed landscape country scene. Flat geometric cut-paper shapes, clean edges, broad filledplanes, minimal architecture marks, subtle fine grain. The SAME restrained pastel palette: cream #F7E8CD, peach #F0CEAD, sage #A9BCA6, muted teal #729C94, deepgreen #3C6A58, tan #B89B6C, salmon #EFAE92. One simple apricot/salmon sun disc, two creamclouds. No vivid blue/purple, no neon, no painterly or photographicdetail, no3Dlighting, nooutlines, nopeople, noflags, notext, noborder, nologo, nocards. Major landmarks safely inside central80%height for16:9crop. Brussels Belgium, Grand Place. Main landmark centered Gothic Brussels Town Hall, its slim tall spire with pointed top, steep roof and central front. Neighboring simple historic guildhall gables tan, cream, muted salmon. Broad warm cream stone square foreground, darkgreen rounded shrubs framing low corners. Pale sage sky and salmon sun. Minimal window repetitions, recognizable broad building silhouette without tiny ornamental Gothic details. Spire tip below top15% and safely away from crop edge.",
+      "path": "assets/countries/belgium.webp",
+      "original_copy": "/workspace/scratch/1ea1a69eeddf/v13-art-west/belgium.png",
+      "width": 900,
+      "height": 600,
+      "bytes": 23488,
+      "sha256": "2cfca9097203f63927886ea2f835d208bfdaa5a1937b0d10109050b0af91e1ce",
+      "references": [
+        "/workspace/scratch/1ea1a69eeddf/upload/image(8).webp"
+      ],
+      "generation_tool": "image_gen.imagegen",
+      "postprocess": "Packaging only: original 1536x1024 PNG resized to 900x600 WebP quality88. No creative recoloring or compositing.",
+      "review": "Visually inspected native output: recognizable assigned landmark, flat simplified geometric shapes, restrained reference palette, no text or UI. All focal landmarks and foreground identifiers remain in expected 16:9 crop."
+    }
+  ]
+}

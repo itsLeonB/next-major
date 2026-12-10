@@ -1,0 +1,79 @@
+/* A brief study-passport summary. Detailed rewards live in Achievements.
+   Blue identifies account navigation and earned stamps; orange marks XP and
+   the login action. Two-column actions shorten the popup without small targets. */
+.profile-dropdown {
+  width: 346px;
+  max-width: calc(100vw - 44px);
+  max-height: calc(100dvh - 88px);
+  padding: 12px;
+  border-color: #d3dce8;
+  border-radius: 16px;
+  background: #fff;
+  box-shadow: 0 14px 38px #24344924, 0 2px 5px #2434490a;
+  overflow: auto;
+  overscroll-behavior: contain;
+}
+.profile-menu-header { gap: 9px; padding: 0 0 10px; }
+.profile-menu-avatar {
+  width: 36px;
+  height: 36px;
+  border: 0;
+  border-radius: 10px;
+  color: var(--secondary, #355c8a);
+  background: var(--secondary-light, #edf3fa);
+}
+.profile-menu-identity strong { font-size: .9375rem; line-height: 1.3; }
+.profile-menu-identity > span { margin-top: 2px; font-size: .75rem; line-height: 1.4; }
+.profile-menu-close { width: 44px; min-height: 44px; }
+.profile-menu-close:hover { color: var(--secondary, #355c8a); background: var(--secondary-light, #edf3fa); }
+.profile-menu-close:active { background: #dfe9f5; }
+.profile-passport { padding: 10px 12px 0; border-color: #eed6c4; background: #fff5eb; border-radius: 12px; }
+.profile-passport-top { flex-wrap: wrap; align-items: center; gap: 7px; }
+.profile-passport-copy { flex: 1 1 8rem; min-width: 0; }
+.profile-xp-heading { display: flex; flex-wrap: wrap; align-items: center; gap: 7px; }
+.profile-level-label { padding: 3px 7px; margin: 0; font-size: .75rem; line-height: 1.5; background: #f6dfc8; color: #824319; }
+.profile-xp-heading > #xpLabel { font-size: 1.375rem; line-height: 1.3; font-weight: 750; letter-spacing: -.03em; color: var(--ink); }
+.profile-xp-heading > #xpLabel > span { font-size: .8125rem; letter-spacing: 0; }
+.profile-passport-copy > #accountMenuLevel { margin-top: 3px; font-size: .8125rem; line-height: 1.4; color: #72503b; }
+.profile-passport-majo { width: 52px; height: 52px; flex: none; }
+.profile-passport-fallback .icon { width: 28px; height: 28px; }
+.profile-xp-progress { height: 7px; margin: 7px 0 5px; }
+.profile-xp-caption { margin-top: 0; font-size: .75rem; line-height: 1.5; color: #72503b; gap: 4px; }
+.profile-xp-caption > .icon { width: 16px; height: 16px; }
+.profile-stamps { grid-template-columns: repeat(auto-fit, minmax(min(100%, 3.2rem), 1fr)); gap: 5px; margin: 9px 0 5px; }
+.profile-stamp { min-height: 36px; padding: 4px 2px; gap: 1px; border-radius: 7px; font-size: .75rem; line-height: 1.25; }
+.profile-stamp .icon { width: 16px; height: 16px; }
+.profile-stamp-check .icon { width: 10px; height: 10px; }
+.profile-stamp.is-earned { border-color: #a8bbd2; color: var(--secondary, #355c8a); background: var(--secondary-light, #edf3fa); }
+.profile-achievements { min-height: 44px; gap: 7px; padding: 8px 0; border-color: #eed6c4; font-size: .8125rem; line-height: 1.4; flex-wrap: wrap; }
+#accountMenuProgress { flex: 1 1 7em; }
+.profile-achievements > .icon { width: 18px; height: 18px; flex: none; }
+.profile-earned-count { margin-left: auto; color: #72503b; font-size: .75rem; font-weight: 500; white-space: nowrap; }
+.profile-achievements:active { background: #fbe9d9; }
+.profile-dropdown #accountMenuNav { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; margin-top: 8px; }
+.profile-dropdown #accountMenuNav > a { display: flex; align-items: center; gap: 7px; min-width: 0; min-height: 44px; padding: 8px; color: var(--secondary, #355c8a); font-size: .875rem; line-height: 1.4; overflow-wrap: anywhere; }
+.profile-dropdown #accountMenuNav > a > .icon { width: 18px; height: 18px; flex: none; }
+.profile-dropdown #accountMenuNav > a:hover { background: var(--secondary-light, #edf3fa); }
+.profile-dropdown #accountMenuNav > a:active { background: #dfe9f5; }
+.profile-dropdown #accountMenuNav > a[aria-current="page"] { font-weight: 750; background: var(--secondary-light, #edf3fa); }
+.profile-menu-access { margin-top: 7px; padding-top: 9px; border-color: #d3dce8; }
+.profile-auth-actions { display: flex; flex-wrap: wrap; gap: 7px; }
+.profile-auth-actions a { min-width: 0; flex: 1 1 6.5rem; gap: 6px; padding: 8px; min-height: 44px; font-size: .875rem; line-height: 1.35; }
+.profile-auth-actions a > .icon { width: 18px; height: 18px; flex: none; }
+.profile-auth-actions a > span:not(.sr-only) { overflow-wrap: anywhere; }
+.profile-auth-actions .profile-logout { border-color: #b7c7d9; color: var(--secondary, #355c8a); }
+.profile-auth-actions .profile-logout:hover { color: #243449; background: var(--secondary-light, #edf3fa); border-color: #7a97b8; }
+.profile-auth-actions .profile-logout:active { background: #dfe9f5; }
+.profile-auth-actions .profile-login:active { background: #813013; }
+.profile-auth-note { margin-top: 7px; font-size: .75rem; line-height: 1.45; color: #526172; }
+@media (max-width: 540px) {
+  .profile-dropdown { max-height: calc(100dvh - 90px); padding: 10px; }
+  .profile-passport { padding: 10px 10px 0; }
+  .profile-passport-majo { width: 48px; height: 48px; }
+}
+@media (max-width: 360px) {
+  .profile-menu-header { gap: 6px; }
+  .profile-menu-avatar { width: 32px; height: 32px; border-radius: 9px; }
+  .profile-dropdown #accountMenuNav { grid-template-columns: repeat(auto-fit, minmax(min(100%, 6rem), 1fr)); }
+  .profile-dropdown #accountMenuNav > a { padding: 7px 5px; gap: 5px; }
+}

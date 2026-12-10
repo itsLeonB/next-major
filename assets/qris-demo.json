@@ -1,0 +1,10 @@
+{
+  "purpose": "Explicitly requested QRIS visual demo, not payment",
+  "payload": "NEXTMAJOR DEMO - NO PAYMENT",
+  "payload_type": "plain text",
+  "recipient": null,
+  "amount_encoded": false,
+  "generator": "python-qrcode 8.2",
+  "error_correction": "H",
+  "matrix_size_with_quiet_zone": 37
+}

@@ -1,0 +1,31 @@
+{
+  "revision": "NextMajor V14",
+  "retrieved_on": "2026-12-08",
+  "logo_key": "australia_awards_indonesia.png",
+  "program_id": "australia-awards",
+  "display_name": "Australia Awards",
+  "purpose": "Identify the scholarship provider in existing catalog, plan and comparison UI.",
+  "diagnosis": "The previous PNG was a white reversed-out Australia Awards mark on transparency, which disappeared on white surfaces.",
+  "authority": "Australia Awards official resource portal, linked by the Australian Government Department of Foreign Affairs and Trade.",
+  "authority_page": "https://www.dfat.gov.au/people-to-people/australia-awards/australia-awards-resources",
+  "resource_page": "https://www.resources.australiaawards.com.au/resources/scholarships-brand-assets/",
+  "download_url": "https://www.resources.australiaawards.com.au/uploads/2022/06/AA-Scholarships-Logos.zip",
+  "archive_member": "Small with transparent background (313x209)/web_quality_navy.png",
+  "archive_sha256": "2742a47965531062159ed2dfdf1ba28c3795d49653239cf79b77baba15245d6e",
+  "asset_sha256": "3f330041f06e65ae4e89f043fd1122dea8b1d787ef9b64c8d60f8d248d5372c4",
+  "mime": "image/png",
+  "width": 291,
+  "height": 216,
+  "bytes": 15526,
+  "variant": "Official navy positive mark, transparent RGBA PNG",
+  "processing": "Extracted the original PNG from the official ZIP and embedded its exact bytes. No redraw, recoloring, filter, crop, stretching or image generation.",
+  "guidelines_url": "https://resources.australiaawards.com.au/uploads/2022/06/australia-awards-technical-brand-guidelines-sml.pdf",
+  "verification": {
+    "visual_inspection": "Confirmed official coat of arms and Australia Awards wordmark are visible in navy; native clear space retained.",
+    "data_uri_exact_match": true,
+    "changed_logo_keys": ["australia_awards_indonesia.png"],
+    "logo_count_before": 145,
+    "logo_count_after": 145,
+    "remaining_browser_check": "Check the Australia Awards card and comparison at phone and desktop size after final build."
+  }
+}

@@ -1,0 +1,340 @@
+{
+  "checked_on": "2026-12-03",
+  "programs": [
+    {
+      "id": "mext",
+      "name": "Japanese Government (MEXT) Scholarship",
+      "short_name": "MEXT Scholarship",
+      "provider": "MEXT · Pemerintah Jepang",
+      "country": "Jepang",
+      "country_code": "JP",
+      "levels": [
+        "S1",
+        "S2",
+        "S3"
+      ],
+      "funding": "Biaya studi, tunjangan, dan perjalanan sesuai skema",
+      "summary": "Beasiswa pemerintah Jepang melalui jalur kedutaan atau rekomendasi universitas. Pilih kategori studi dan periksa panduan tahun pendaftaran.",
+      "official_url": "https://www.studyinjapan.go.jp/en/planning/scholarships/mext-scholarships/",
+      "source_url": "https://www.studyinjapan.go.jp/en/planning/scholarships/mext-scholarships/",
+      "logo_file": "mext.png",
+      "logo_url": "https://www.mext.go.jp/en/mod/img/logo.png",
+      "logo_label": "MEXT",
+      "source_ref": "turn557669420view1",
+      "requirements": [
+        "Pilih kategori Undergraduate atau Research Students sesuai jenjang.",
+        "Periksa syarat akademik, usia, bahasa, dan kewarganegaraan di panduan terbaru.",
+        "Ikuti jalur pendaftaran yang ditetapkan kedutaan atau universitas."
+      ],
+      "verification_notes": "Do not imply a chosen undergraduate university is guaranteed. UTokyo specifically notes MEXT General Category University Recommendation is not expected from AY2026 onward. Dates vary by country and graduate school.",
+      "logo_path": "/workspace/scratch/84fc8cee26dd/assets/logos/mext.png",
+      "verified_on": "2026-12-03",
+      "deadline": null,
+      "deadline_label": "Cek jadwal resmi",
+      "source_is_official": true
+    },
+    {
+      "id": "australia-awards",
+      "name": "Australia Awards Scholarships — Indonesia",
+      "short_name": "Australia Awards",
+      "provider": "Pemerintah Australia",
+      "country": "Australia",
+      "country_code": "AU",
+      "levels": [
+        "S2",
+        "S3"
+      ],
+      "funding": "Biaya kuliah dan dukungan studi sesuai ketentuan",
+      "summary": "Program pascasarjana bagi calon pemimpin Indonesia dengan fokus kontribusi pada pembangunan setelah studi.",
+      "official_url": "https://www.australiaawardsindonesia.org/content/12/masters-phd-awards?lang=en",
+      "source_url": "https://www.australiaawardsindonesia.org/content/12/masters-phd-awards?lang=en",
+      "logo_file": "australia_awards_indonesia.png",
+      "logo_url": "https://www.australiaawardsindonesia.org/assets/front/images/ausaward_logo.png",
+      "logo_label": "Australia Awards in Indonesia",
+      "source_ref": "turn605112649view2",
+      "requirements": [
+        "Periksa kriteria pelamar Indonesia dan bidang prioritas.",
+        "Siapkan bukti akademik dan bahasa sesuai ketentuan program.",
+        "Tunjukkan rencana kontribusi pembangunan setelah kembali."
+      ],
+      "verification_notes": "Indonesian long-term awards are Masters/PhD, not general undergraduate awards. Do not infer all degree fields are eligible. See current Indonesian application dates separately.",
+      "logo_path": "/workspace/scratch/84fc8cee26dd/assets/logos/australia_awards_indonesia.png",
+      "verified_on": "2026-12-03",
+      "deadline": null,
+      "deadline_label": "Cek jadwal resmi",
+      "source_is_official": true
+    },
+    {
+      "id": "melbourne-research",
+      "name": "Graduate Research Scholarships",
+      "short_name": "Melbourne Graduate Research",
+      "provider": "The University of Melbourne",
+      "country": "Australia",
+      "country_code": "AU",
+      "levels": [
+        "S2",
+        "S3"
+      ],
+      "study_type": "Riset",
+      "funding": "Pembebasan biaya; tunjangan untuk penerima terpilih",
+      "summary": "Dukungan untuk Master by Research dan PhD. Pelamar baru dipertimbangkan otomatis saat mendaftar program riset sebelum tenggat program.",
+      "official_url": "https://scholarships.unimelb.edu.au/awards/graduate-research-scholarships",
+      "source_url": "https://scholarships.unimelb.edu.au/awards/graduate-research-scholarships",
+      "logo_file": "melbourne.svg",
+      "logo_url": "https://designsystem.web.unimelb.edu.au/static/img/logo-icon.svg",
+      "logo_label": "The University of Melbourne",
+      "source_ref": "turn557669420view2",
+      "requirements": [
+        "Mendaftar dan memenuhi syarat program graduate research.",
+        "Ajukan sebelum tenggat program riset yang dipilih.",
+        "Paket tunjangan dipilih berdasarkan prestasi dan potensi riset."
+      ],
+      "verification_notes": "There are fee-offset-only and stipend-plus-fee-offset awards; do not label every award fully funded. Dates depend on course. Official page currently says open for automatic consideration.",
+      "logo_path": "/workspace/scratch/84fc8cee26dd/assets/logos/melbourne.svg",
+      "verified_on": "2026-12-03",
+      "deadline": null,
+      "deadline_label": "Cek jadwal resmi",
+      "source_is_official": true
+    },
+    {
+      "id": "chevening",
+      "name": "Chevening Scholarship — Indonesia",
+      "short_name": "Chevening Scholarship",
+      "provider": "Chevening · Pemerintah Inggris",
+      "country": "Inggris",
+      "country_code": "GB",
+      "levels": [
+        "S2"
+      ],
+      "funding": "Pendanaan penuh sesuai ketentuan Chevening",
+      "summary": "Beasiswa pemerintah Inggris untuk studi master satu tahun, dengan fokus kepemimpinan dan dampak.",
+      "official_url": "https://www.chevening.org/scholarship/indonesia/",
+      "source_url": "https://www.chevening.org/scholarship/indonesia/",
+      "logo_file": "chevening.png",
+      "logo_url": "https://www.chevening.org/wp-content/themes/chevening/assets/images/logo@2x.png",
+      "logo_label": "Chevening",
+      "source_ref": "turn557669420view0",
+      "requirements": [
+        "Cek kewarganegaraan, pengalaman kerja, dan kriteria terbaru.",
+        "Pilih program master yang memenuhi syarat Chevening.",
+        "Siapkan contoh kepemimpinan, jejaring, dan rencana karier."
+      ],
+      "verification_notes": "Official Indonesia page explicitly said applications are closed when checked 2026-12-03. Never show invented future deadline or active status. Scholarship overview at https://www.chevening.org/scholarships/ verifies fully funded scope.",
+      "logo_path": "/workspace/scratch/84fc8cee26dd/assets/logos/chevening.png",
+      "verified_on": "2026-12-03",
+      "deadline": null,
+      "deadline_label": "Cek jadwal resmi",
+      "source_is_official": true
+    },
+    {
+      "id": "clarendon",
+      "name": "Clarendon Scholarships",
+      "short_name": "Oxford Clarendon",
+      "provider": "University of Oxford",
+      "country": "Inggris",
+      "country_code": "GB",
+      "levels": [
+        "S2",
+        "S3"
+      ],
+      "funding": "Biaya kuliah dan dukungan biaya hidup",
+      "summary": "Beasiswa graduate Oxford di berbagai bidang. Dipertimbangkan otomatis melalui aplikasi studi yang masuk sebelum tenggat pendanaan program.",
+      "official_url": "https://www.ox.ac.uk/admissions/graduate/fees-and-funding/funding/clarendon/applicants",
+      "source_url": "https://www.ox.ac.uk/admissions/graduate/fees-and-funding/funding/clarendon/applicants",
+      "logo_file": "oxford.png",
+      "logo_label": "University of Oxford",
+      "source_ref": "turn287511200search3",
+      "requirements": [
+        "Mendaftar program Master atau DPhil baru di Oxford.",
+        "Ajukan sebelum tenggat pendanaan Desember atau Januari program terkait.",
+        "Tidak memerlukan formulir terpisah untuk Clarendon."
+      ],
+      "verification_notes": "Deadline depends on exact course, not one universal date. Open to all nationality/ordinary residence; academic selection competitive.",
+      "logo_path": "/workspace/scratch/84fc8cee26dd/assets/logos/oxford.png",
+      "verified_on": "2026-12-03",
+      "deadline": null,
+      "deadline_label": "Cek jadwal resmi",
+      "source_is_official": true,
+      "logo_url": "https://consorts.mml.ox.ac.uk/files/university-of-oxford-logo.png"
+    },
+    {
+      "id": "gks",
+      "name": "Global Korea Scholarship",
+      "short_name": "Global Korea Scholarship",
+      "provider": "NIIED · Pemerintah Korea Selatan",
+      "country": "Korea Selatan",
+      "country_code": "KR",
+      "levels": [
+        "S1",
+        "S2",
+        "S3"
+      ],
+      "funding": "Biaya kuliah, tunjangan, bahasa, dan perjalanan",
+      "summary": "Program pemerintah Korea untuk studi gelar melalui jalur kedutaan atau universitas peserta.",
+      "official_url": "https://www.studyinkorea.go.kr/en/plan/scholarship.do",
+      "source_url": "https://www.studyinkorea.go.kr/en/plan/scholarship.do",
+      "logo_file": "gks.svg",
+      "logo_url": "https://www.studyinkorea.go.kr/public/v3/images/plan/logo-gks-blue.svg",
+      "logo_label": "Global Korea Scholarship",
+      "source_ref": "turn287511200search0",
+      "requirements": [
+        "Pilih jalur dan universitas yang tersedia dalam panduan terbaru.",
+        "Periksa kewarganegaraan, usia, jenjang terakhir, dan nilai akademik.",
+        "Periksa apakah pelatihan bahasa Korea termasuk dalam skema."
+      ],
+      "verification_notes": "Undergraduate and graduate tracks have different eligibility and calendars. Do not infer automatic eligibility from one GPA threshold; latest guideline governs.",
+      "logo_path": "/workspace/scratch/84fc8cee26dd/assets/logos/gks.svg",
+      "verified_on": "2026-12-03",
+      "deadline": null,
+      "deadline_label": "Cek jadwal resmi",
+      "source_is_official": true
+    },
+    {
+      "id": "daad-epos",
+      "name": "Development-Related Postgraduate Courses (EPOS)",
+      "short_name": "DAAD EPOS",
+      "provider": "DAAD",
+      "country": "Jerman",
+      "country_code": "DE",
+      "levels": [
+        "S2",
+        "S3"
+      ],
+      "funding": "Tunjangan, asuransi, dan dukungan perjalanan",
+      "summary": "Beasiswa untuk program pascasarjana terkait pembangunan yang tercantum dalam daftar EPOS.",
+      "official_url": "https://www2.daad.de/deutschland/stipendium/datenbank/en/21148-scholarship-database?detail=50076777",
+      "source_url": "https://www.daad-indonesia.org/en/find-funding/daad-scholarships-for-indonesia/",
+      "logo_file": "daad_full.svg",
+      "logo_url": "https://www.daad.de/_nuxt/logo-light.1I6xeyd5.svg",
+      "logo_label": "DAAD — German Academic Exchange Service",
+      "source_ref": "turn605112649view1",
+      "requirements": [
+        "Memilih program yang terdaftar dalam skema EPOS.",
+        "Memiliki pengalaman profesional sekurangnya dua tahun.",
+        "Periksa kriteria negara asal, akademik, dan bahasa program."
+      ],
+      "verification_notes": "Master broadly; selected doctoral programs only. Deadlines and application process vary by course. Not a full undergraduate scholarship.",
+      "logo_path": "/workspace/scratch/84fc8cee26dd/assets/logos/daad_full.svg",
+      "verified_on": "2026-12-03",
+      "deadline": null,
+      "deadline_label": "Cek jadwal resmi",
+      "source_is_official": true
+    },
+    {
+      "id": "nus-international",
+      "name": "NUS International Undergraduate Scholarship",
+      "short_name": "NUS International Scholarship",
+      "provider": "National University of Singapore",
+      "country": "Singapura",
+      "country_code": "SG",
+      "levels": [
+        "S1"
+      ],
+      "funding": "Biaya kuliah bersubsidi dan tunjangan",
+      "summary": "Beasiswa bagi mahasiswa internasional baru dengan prestasi akademik, kegiatan, dan kepemimpinan yang kuat.",
+      "official_url": "https://www.nus.edu.sg/oam/scholarships/scholarships-for-freshmen-international-students/nus-international-undergraduate-scholarship",
+      "source_url": "https://www.nus.edu.sg/oam/scholarships/scholarships-for-freshmen-international-students/nus-international-undergraduate-scholarship",
+      "logo_file": null,
+      "logo_label": "National University of Singapore",
+      "source_ref": "turn605112649view0",
+      "requirements": [
+        "Pelamar baru nonwarga negara Singapura untuk S1 penuh waktu.",
+        "Dipertimbangkan melalui aplikasi penerimaan NUS.",
+        "Wajib menerima MOE Tuition Grant; ada kewajiban kerja tiga tahun."
+      ],
+      "verification_notes": "Coverage is subsidised tuition after MOE Tuition Grant, not unconditional all-cost funding. MOE grant carries three-year Singapore-registered-company work obligation; Medicine/Dentistry have separate service bonds. Transfer applicants not eligible.",
+      "logo_path": null,
+      "verified_on": "2026-12-03",
+      "deadline": null,
+      "deadline_label": "Cek jadwal resmi",
+      "source_is_official": true,
+      "logo_url": "https://nus.edu.sg/images/default-source/base/logo.png",
+      "logo_status": "Remote official asset verified via web; direct download blocked by bot-protection. Do not embed any local nus.svg (NUS News wordmark)."
+    }
+  ],
+  "institution_logos": {
+    "tokyo": {
+      "name": "The University of Tokyo",
+      "path": "/workspace/scratch/84fc8cee26dd/assets/logos/tokyo.svg",
+      "url": "https://www.u-tokyo.ac.jp/content/400244322.svg",
+      "official_url": "https://www.u-tokyo.ac.jp/en/prospective-students/prospective_students.html"
+    },
+    "ntu": {
+      "name": "Nanyang Technological University",
+      "path": "/workspace/scratch/84fc8cee26dd/assets/logos/ntu.jpeg",
+      "url": "https://www3.ntu.edu.sg/cao3/jobinfair/eventbrochure.pdf",
+      "official_url": "https://www.ntu.edu.sg/education/degree-programmes"
+    }
+  },
+  "alternative_programs": [
+    {
+      "id": "tokyo-fellowship",
+      "name": "The University of Tokyo Fellowship",
+      "short_name": "UTokyo Fellowship",
+      "provider": "The University of Tokyo",
+      "country": "Jepang",
+      "country_code": "JP",
+      "levels": [
+        "S2",
+        "S3"
+      ],
+      "study_type": "Riset",
+      "funding": "Tunjangan riset sesuai ketentuan program",
+      "summary": "Dukungan riset bagi mahasiswa internasional berprestasi yang membiayai studinya sendiri. Aplikasi melalui Graduate School terkait.",
+      "official_url": "https://www.u-tokyo.ac.jp/en/prospective-students/fellowship.html",
+      "source_url": "https://www.u-tokyo.ac.jp/en/prospective-students/fellowship.html",
+      "logo_file": "tokyo.svg",
+      "logo_path": "/workspace/scratch/84fc8cee26dd/assets/logos/tokyo.svg",
+      "logo_url": "https://www.u-tokyo.ac.jp/content/400244322.svg",
+      "logo_label": "The University of Tokyo",
+      "source_ref": "turn793425565search0",
+      "requirements": [
+        "Memenuhi kriteria mahasiswa internasional dengan pembiayaan mandiri.",
+        "Periksa syarat jenjang dan seleksi di Graduate School yang dituju.",
+        "Hubungi kantor Graduate School untuk prosedur serta batas waktu."
+      ],
+      "verification_notes": "Grant, not automatic full fee waiver. Specific graduate schools may limit eligibility to doctoral students. Do not promise every Masters program supports the fellowship. Some named sub-fellowships have nationality restrictions.",
+      "verified_on": "2026-12-03",
+      "deadline": null,
+      "deadline_label": "Cek jadwal resmi",
+      "source_is_official": true
+    }
+  ],
+  "extra_universities": [
+    {
+      "id": "ntu",
+      "type": "university",
+      "name": "Nanyang Technological University",
+      "short_name": "NTU Singapore",
+      "provider": "NTU Singapore",
+      "country": "Singapura",
+      "country_code": "SG",
+      "levels": [
+        "S1",
+        "S2",
+        "S3"
+      ],
+      "summary": "Jelajahi program teknik, komputasi, sains, bisnis, serta humaniora di NTU Singapore. Periksa jalur masuk sesuai kualifikasi dan program pilihan.",
+      "official_url": "https://www.ntu.edu.sg/education/degree-programmes",
+      "admissions_url": "https://www.ntu.edu.sg/admissions/undergraduate",
+      "graduate_admissions_url": "https://www.ntu.edu.sg/admissions/graduate",
+      "source_url": "https://www.ntu.edu.sg/education/degree-programmes",
+      "source_ref": "turn514646061search1",
+      "verified_on": "2026-12-03",
+      "logo_path": "/workspace/scratch/84fc8cee26dd/assets/logos/ntu.jpeg",
+      "logo_file": "ntu.jpeg",
+      "logo_key": "ntu.jpeg",
+      "logo_label": "Nanyang Technological University Singapore",
+      "logo_source_url": "https://www3.ntu.edu.sg/cao3/jobinfair/eventbrochure.pdf",
+      "logo_source_note": "Official NTU Career & Attachment Office brochure, first-page original embedded logo extracted without modification.",
+      "deadline": null,
+      "deadline_label": "Cek jadwal program",
+      "requirements": [
+        "Pilih jenjang dan program terlebih dahulu.",
+        "Gunakan panduan masuk sesuai kualifikasi pendidikan.",
+        "Tenggat dan syarat berbeda menurut program serta jenis kualifikasi."
+      ],
+      "verification_notes": "University discovery entry, not a promise of scholarship or admission. Contains no inferred rankings or universal deadlines."
+    }
+  ]
+}

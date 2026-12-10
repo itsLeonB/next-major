@@ -1,0 +1,8 @@
+.majo-motion{width:100%;height:auto;overflow:visible;display:block}
+.majo-rest .majo-head{transform:rotate(-5deg);transform-origin:100px 120px}
+/* Majo stays still while users read. A short response only follows a greeting. */
+.mascot-button .majo-celebrate .majo-figure{transform-origin:100px 172px;animation:majo-hop .7s ease-out 1}
+.pose-button.active .majo-figure{transform-origin:100px 172px;animation:majo-hop .7s ease-out 1}
+@keyframes majo-hop{0%,100%{transform:translateY(0)}45%{transform:translateY(-7px)}}
+@media(prefers-reduced-motion:reduce){.majo-motion *{animation:none!important;transition:none!important}}
+[data-motion="off"] .majo-motion *{animation:none!important;transition:none!important}

@@ -1,0 +1,24 @@
+{
+  "version": 8,
+  "checkedAt": "2026-12-03",
+  "qsEdition": 2027,
+  "qsSource": "https://www.topuniversities.com/world-university-rankings",
+  "qsListSource": "https://www.topuniversities.com/student-info/choosing-university/worlds-top-100-universities",
+  "qsCorrectionSource": "https://www.topuniversities.com/rankings-release-summaries/world-university-rankings-2027-release-summary",
+  "universityCount": 378,
+  "indonesianUniversityCount": 14,
+  "globalTop100Count": 102,
+  "newUniversityCount": 374,
+  "scholarshipCount": 35,
+  "newScholarshipCount": 27,
+  "calendarReference": {
+    "fileName": "Kalender Beasiswa 2026.pdf",
+    "year": 2026,
+    "basis": "User-provided reference; some entries explicitly based on 2025 application cycles. Never rolled forward automatically."
+  },
+  "rankingsCheckedAt": "2026-12-10",
+  "qsRanks101To300": 199,
+  "theEdition": 2027,
+  "theSource": "https://www.timeshighereducation.com/world-university-rankings/2027/world-ranking",
+  "theRanks1To300": 302
+}

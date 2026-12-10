@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 39 39" width="39" height="39" role="img" aria-label="NextMajor">
+  <defs><linearGradient id="v6-brand-orange" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#F97316"/><stop offset="1" stop-color="#C2410C"/></linearGradient></defs>
+  <rect width="39" height="39" rx="12" fill="url(#v6-brand-orange)"/>
+  <svg x="2" y="2" width="35" height="35" viewBox="0 0 64 64" aria-hidden="true">
+      <circle cx="16" cy="19" r="10" fill="#7C2D12"/><circle cx="16" cy="19" r="5.5" fill="#FFF7ED"/>
+      <circle cx="48" cy="19" r="10" fill="#7C2D12"/><circle cx="48" cy="19" r="5.5" fill="#FFF7ED"/>
+      <ellipse cx="32" cy="36" rx="22" ry="19" fill="#EA580C"/>
+      <ellipse cx="22" cy="39" rx="7" ry="5.5" fill="#FFF7ED"/><ellipse cx="42" cy="39" rx="7" ry="5.5" fill="#FFF7ED"/>
+      <ellipse cx="32" cy="43" rx="9" ry="6.5" fill="#FFF7ED"/>
+      <ellipse cx="23" cy="28" rx="3.5" ry="2.2" fill="#FFF7ED"/><ellipse cx="41" cy="28" rx="3.5" ry="2.2" fill="#FFF7ED"/>
+      <circle cx="23" cy="35" r="2.8" fill="#1E1B18"/><circle cx="41" cy="35" r="2.8" fill="#1E1B18"/>
+      <ellipse cx="32" cy="40" rx="3.2" ry="2.2" fill="#1E1B18"/>
+    </svg>
+</svg>

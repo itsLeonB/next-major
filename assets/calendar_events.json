@@ -1,0 +1,925 @@
+[
+  {
+    "id": "lpdp-round2-2026",
+    "programId": "lpdp",
+    "kind": "official",
+    "title": {
+      "id": "LPDP — pendaftaran tahap 2",
+      "en": "LPDP — second-round applications"
+    },
+    "start": "2026-06-30",
+    "year": 2026,
+    "datePrecision": "day",
+    "sourceUrl": "https://lpdp.kemenkeu.go.id/beasiswa/kebijakan-umum/",
+    "sourceLabel": {
+      "id": "LPDP",
+      "en": "LPDP"
+    },
+    "checkedAt": "2026-12-03",
+    "note": {
+      "id": "Jadwal seleksi tahap 2 yang dipublikasikan pada kebijakan 2026. Siklus ini telah berakhir.",
+      "en": "Second-round schedule published in the 2026 policy. This application cycle has ended."
+    },
+    "end": "2026-07-31"
+  },
+  {
+    "id": "kip-account-2026",
+    "programId": "kip-kuliah",
+    "kind": "official",
+    "title": {
+      "id": "KIP Kuliah — pendaftaran akun",
+      "en": "KIP Kuliah — account registration"
+    },
+    "start": "2026-02-03",
+    "year": 2026,
+    "datePrecision": "day",
+    "sourceUrl": "https://kip-kuliah.kemdiktisaintek.go.id/",
+    "sourceLabel": {
+      "id": "KIP Kuliah",
+      "en": "KIP Kuliah"
+    },
+    "checkedAt": "2026-12-03",
+    "note": {
+      "id": "Ini jadwal akun, bukan tenggat semua jalur seleksi kampus. Tabel resmi saat ditinjau menyebut 1 November.",
+      "en": "This is the account-registration window, not every university admission deadline. The reviewed official table states 1 November."
+    },
+    "end": "2026-11-01"
+  },
+  {
+    "id": "kip-snbp-2026",
+    "programId": "kip-kuliah",
+    "kind": "official",
+    "title": {
+      "id": "KIP Kuliah — pilihan jalur SNBP",
+      "en": "KIP Kuliah — SNBP route selection"
+    },
+    "start": "2026-02-10",
+    "year": 2026,
+    "datePrecision": "day",
+    "sourceUrl": "https://kip-kuliah.kemdiktisaintek.go.id/",
+    "sourceLabel": {
+      "id": "KIP Kuliah",
+      "en": "KIP Kuliah"
+    },
+    "checkedAt": "2026-12-03",
+    "note": {
+      "id": "Jadwal memilih jalur SNBP pada sistem KIP Kuliah, bukan pengumuman hasil.",
+      "en": "Window to select the SNBP route in KIP Kuliah; not an admissions-results date."
+    },
+    "end": "2026-02-18"
+  },
+  {
+    "id": "kip-snbt-2026",
+    "programId": "kip-kuliah",
+    "kind": "official",
+    "title": {
+      "id": "KIP Kuliah — pilihan jalur UTBK-SNBT",
+      "en": "KIP Kuliah — UTBK-SNBT route selection"
+    },
+    "start": "2026-03-25",
+    "year": 2026,
+    "datePrecision": "day",
+    "sourceUrl": "https://kip-kuliah.kemdiktisaintek.go.id/",
+    "sourceLabel": {
+      "id": "KIP Kuliah",
+      "en": "KIP Kuliah"
+    },
+    "checkedAt": "2026-12-03",
+    "note": {
+      "id": "Sumber mencantumkan mulai 15.30 WIB dan tutup 14.30 WIB pada tanggal terakhir.",
+      "en": "The source states a 15:30 WIB opening and 14:30 WIB closing time on the final day."
+    },
+    "end": "2026-04-07"
+  },
+  {
+    "id": "unggulan-2026",
+    "programId": "beasiswa-unggulan",
+    "kind": "official",
+    "title": {
+      "id": "Beasiswa Unggulan — pendaftaran 2026",
+      "en": "Beasiswa Unggulan — 2026 applications"
+    },
+    "start": "2026-08-20",
+    "year": 2026,
+    "datePrecision": "day",
+    "sourceUrl": "https://beasiswaunggulan.kemendikdasmen.go.id/",
+    "sourceLabel": {
+      "id": "Beasiswa Unggulan",
+      "en": "Beasiswa Unggulan"
+    },
+    "checkedAt": "2026-12-03",
+    "note": {
+      "id": "Tabel 2026 untuk kategori Masyarakat Berprestasi dan Pegawai Kemendikdasmen.",
+      "en": "The 2026 table covers the high-achieving public and ministry-employee categories."
+    },
+    "end": "2026-08-24"
+  },
+  {
+    "id": "baznas-2026",
+    "programId": "baznas-cendekia",
+    "kind": "official",
+    "title": {
+      "id": "Cendekia BAZNAS — pendaftaran 2026",
+      "en": "Cendekia BAZNAS — 2026 applications"
+    },
+    "start": "2026-09-09",
+    "year": 2026,
+    "datePrecision": "day",
+    "sourceUrl": "https://baznas.go.id/news-show/BAZNAS_RI_Bersama_Kemendiktisaintek_Resmi_Buka_Beasiswa_Cendekia_2026_di_246_Perguruan_Tinggi/4303",
+    "sourceLabel": {
+      "id": "BAZNAS RI",
+      "en": "BAZNAS RI"
+    },
+    "checkedAt": "2026-12-03",
+    "note": {
+      "id": "Pengumuman BAZNAS untuk mahasiswa aktif di perguruan tinggi peserta.",
+      "en": "BAZNAS announcement for current students at participating universities."
+    },
+    "end": "2026-09-27"
+  },
+  {
+    "id": "teladan-2027",
+    "programId": "tanoto-teladan",
+    "kind": "official",
+    "title": {
+      "id": "TELADAN 2027 — pendaftaran",
+      "en": "TELADAN 2027 — applications"
+    },
+    "start": "2026-07-01",
+    "year": 2026,
+    "datePrecision": "day",
+    "sourceUrl": "https://www.tanotofoundation.org/teladan-2027/",
+    "sourceLabel": {
+      "id": "Tanoto Foundation",
+      "en": "Tanoto Foundation"
+    },
+    "checkedAt": "2026-12-03",
+    "note": {
+      "id": "Nama kohor 2027; periode pendaftarannya berlangsung pada 2026.",
+      "en": "The cohort is named 2027; its application window took place in 2026."
+    },
+    "end": "2026-09-07"
+  },
+  {
+    "id": "eth-esop-hs27",
+    "programId": "eth-esop",
+    "kind": "official",
+    "title": {
+      "id": "ETH ESOP — aplikasi untuk masuk 2027",
+      "en": "ETH ESOP — applications for 2027 entry"
+    },
+    "start": "2026-11-01",
+    "year": 2026,
+    "datePrecision": "day",
+    "sourceUrl": "https://ethz.ch/students/en/studies/financial/scholarships/excellencescholarship.html",
+    "sourceLabel": {
+      "id": "ETH Zurich",
+      "en": "ETH Zurich"
+    },
+    "checkedAt": "2026-12-03",
+    "note": {
+      "id": "Diajukan melalui aplikasi master pada jendela pertama. Periksa ketentuan waktu di sumber resmi.",
+      "en": "Apply through the first master’s application window. Check the official source for its time-of-day wording."
+    },
+    "end": "2026-11-30"
+  },
+  {
+    "id": "eiffel-2027-institution",
+    "programId": "eiffel",
+    "kind": "official",
+    "title": {
+      "id": "Eiffel 2027 — batas pengajuan institusi",
+      "en": "Eiffel 2027 — institutional submission deadline"
+    },
+    "start": "2027-01-06",
+    "year": 2027,
+    "datePrecision": "day",
+    "sourceUrl": "https://www.campusfrance.org/en/france-excellence-eiffel-scholarship-program",
+    "sourceLabel": {
+      "id": "Campus France",
+      "en": "Campus France"
+    },
+    "checkedAt": "2026-12-03",
+    "note": {
+      "id": "Kampus mengirim nominasi ke Campus France. Tenggat mahasiswa di kampus biasanya lebih awal; hubungi kampus tujuan.",
+      "en": "Institutions submit nominations to Campus France. Student deadlines at the host institution are usually earlier; contact your institution."
+    }
+  },
+  {
+    "id": "si-masters-2027",
+    "programId": "si-global-professionals",
+    "kind": "official",
+    "title": {
+      "id": "SI — aplikasi master sebelum beasiswa",
+      "en": "SI — master’s application before scholarship"
+    },
+    "start": "2026-10-16",
+    "year": 2026,
+    "datePrecision": "day",
+    "sourceUrl": "https://si.se/en/apply/scholarships/swedish-institute-scholarships-for-global-professionals/",
+    "sourceLabel": {
+      "id": "Swedish Institute",
+      "en": "Swedish Institute"
+    },
+    "checkedAt": "2026-12-03",
+    "note": {
+      "id": "Daftar ke program master eligible melalui University Admissions terlebih dahulu. Ini bukan periode pengajuan beasiswa SI.",
+      "en": "Apply to eligible master’s programmes through University Admissions first. This is not the SI scholarship application window."
+    },
+    "end": "2027-01-15"
+  },
+  {
+    "id": "si-scholarship-2027",
+    "programId": "si-global-professionals",
+    "kind": "official",
+    "title": {
+      "id": "SI Global Professionals — aplikasi beasiswa",
+      "en": "SI Global Professionals — scholarship applications"
+    },
+    "start": "2027-02-08",
+    "year": 2027,
+    "datePrecision": "day",
+    "sourceUrl": "https://si.se/en/apply/scholarships/swedish-institute-scholarships-for-global-professionals/",
+    "sourceLabel": {
+      "id": "Swedish Institute",
+      "en": "Swedish Institute"
+    },
+    "checkedAt": "2026-12-03",
+    "note": {
+      "id": "Portal beasiswa tutup 14.59 CET pada 24 Februari 2027. Aplikasi master memiliki jadwal terpisah.",
+      "en": "The scholarship portal closes at 14:59 CET on 24 February 2027. Master’s applications have a separate schedule."
+    },
+    "end": "2027-02-24"
+  },
+  {
+    "id": "manaaki-2027",
+    "programId": "manaaki",
+    "kind": "official",
+    "title": {
+      "id": "Manaaki — periode portal 2027",
+      "en": "Manaaki — 2027 portal window"
+    },
+    "start": "2027-03-01",
+    "year": 2027,
+    "datePrecision": "day",
+    "sourceUrl": "https://www.nzscholarships.govt.nz/international-tertiary-students/",
+    "sourceLabel": {
+      "id": "Education New Zealand",
+      "en": "Education New Zealand"
+    },
+    "checkedAt": "2026-12-03",
+    "note": {
+      "id": "Jendela portal tersurat pada sumber resmi. Konfirmasi kelayakan negara, jenjang, dan tahun mulai studi di panduan.",
+      "en": "The official source explicitly states this portal window. Confirm country eligibility, degree level and study-start year in the guide."
+    },
+    "end": "2027-03-31"
+  },
+  {
+    "id": "taiwan-icdf-2027",
+    "programId": "taiwan-icdf",
+    "kind": "official",
+    "title": {
+      "id": "TaiwanICDF 2027 — aplikasi",
+      "en": "TaiwanICDF 2027 — applications"
+    },
+    "start": "2026-12-01",
+    "year": 2026,
+    "datePrecision": "day",
+    "sourceUrl": "https://www.icdf.org.tw/wSite/ct?ctNode=31562&mp=3&xItem=12505",
+    "sourceLabel": {
+      "id": "TaiwanICDF",
+      "en": "TaiwanICDF"
+    },
+    "checkedAt": "2026-12-03",
+    "note": {
+      "id": "Aplikasi kampus mitra dan daftar program/negara eligible tetap harus diperiksa terpisah.",
+      "en": "Partner-university applications and eligible country/programme lists must still be checked separately."
+    },
+    "end": "2027-03-15"
+  },
+  {
+    "id": "pdf-kaist-fall-jan",
+    "programId": "kaist-undergraduate",
+    "kind": "reference",
+    "title": {
+      "id": "KAIST — referensi intake musim gugur",
+      "en": "KAIST — autumn-intake reference"
+    },
+    "months": [
+      1
+    ],
+    "year": 2026,
+    "datePrecision": "month",
+    "sourceUrl": "",
+    "sourceLabel": {
+      "id": "Kalender Beasiswa 2026 · dokumen unggahan",
+      "en": "2026 Scholarship Calendar · uploaded document"
+    },
+    "sourcePage": 2,
+    "checkedAt": "2026-12-03",
+    "note": {
+      "id": "Referensi bulan dari PDF, bukan jadwal resmi terverifikasi. Dokumen menggunakan informasi/estimasi tahun sebelumnya; jangan dipakai sebagai tenggat pendaftaran. ",
+      "en": "Month reference from the PDF, not a verified official schedule. The document uses prior-year information/estimates; do not treat it as an application deadline. "
+    }
+  },
+  {
+    "id": "pdf-stipendium-jan",
+    "programId": "stipendium-hungaricum",
+    "kind": "reference",
+    "title": {
+      "id": "Stipendium Hungaricum — referensi bulan",
+      "en": "Stipendium Hungaricum — month reference"
+    },
+    "months": [
+      1
+    ],
+    "year": 2026,
+    "datePrecision": "month",
+    "sourceUrl": "",
+    "sourceLabel": {
+      "id": "Kalender Beasiswa 2026 · dokumen unggahan",
+      "en": "2026 Scholarship Calendar · uploaded document"
+    },
+    "sourcePage": 2,
+    "checkedAt": "2026-12-03",
+    "note": {
+      "id": "Referensi bulan dari PDF, bukan jadwal resmi terverifikasi. Dokumen menggunakan informasi/estimasi tahun sebelumnya; jangan dipakai sebagai tenggat pendaftaran. ",
+      "en": "Month reference from the PDF, not a verified official schedule. The document uses prior-year information/estimates; do not treat it as an application deadline. "
+    }
+  },
+  {
+    "id": "pdf-si-jan",
+    "programId": "si-global-professionals",
+    "kind": "reference",
+    "title": {
+      "id": "Swedish Institute — referensi Januari",
+      "en": "Swedish Institute — January reference"
+    },
+    "months": [
+      1
+    ],
+    "year": 2026,
+    "datePrecision": "month",
+    "sourceUrl": "",
+    "sourceLabel": {
+      "id": "Kalender Beasiswa 2026 · dokumen unggahan",
+      "en": "2026 Scholarship Calendar · uploaded document"
+    },
+    "sourcePage": 2,
+    "checkedAt": "2026-12-03",
+    "note": {
+      "id": "Referensi bulan dari PDF, bukan jadwal resmi terverifikasi. Dokumen menggunakan informasi/estimasi tahun sebelumnya; jangan dipakai sebagai tenggat pendaftaran. Jadwal aplikasi master dan beasiswa SI berbeda.",
+      "en": "Month reference from the PDF, not a verified official schedule. The document uses prior-year information/estimates; do not treat it as an application deadline. Master’s and SI scholarship application schedules differ."
+    }
+  },
+  {
+    "id": "pdf-fulbright-masters-feb",
+    "programId": "fulbright-masters",
+    "kind": "reference",
+    "title": {
+      "id": "Fulbright Master — referensi bulan",
+      "en": "Fulbright Master’s — month reference"
+    },
+    "months": [
+      2
+    ],
+    "year": 2026,
+    "datePrecision": "month",
+    "sourceUrl": "",
+    "sourceLabel": {
+      "id": "Kalender Beasiswa 2026 · dokumen unggahan",
+      "en": "2026 Scholarship Calendar · uploaded document"
+    },
+    "sourcePage": 3,
+    "checkedAt": "2026-12-03",
+    "note": {
+      "id": "Referensi bulan dari PDF, bukan jadwal resmi terverifikasi. Dokumen menggunakan informasi/estimasi tahun sebelumnya; jangan dipakai sebagai tenggat pendaftaran. ",
+      "en": "Month reference from the PDF, not a verified official schedule. The document uses prior-year information/estimates; do not treat it as an application deadline. "
+    }
+  },
+  {
+    "id": "pdf-fulbright-phd-feb",
+    "programId": "fulbright-phd",
+    "kind": "reference",
+    "title": {
+      "id": "Fulbright PhD — referensi bulan",
+      "en": "Fulbright PhD — month reference"
+    },
+    "months": [
+      2
+    ],
+    "year": 2026,
+    "datePrecision": "month",
+    "sourceUrl": "",
+    "sourceLabel": {
+      "id": "Kalender Beasiswa 2026 · dokumen unggahan",
+      "en": "2026 Scholarship Calendar · uploaded document"
+    },
+    "sourcePage": 3,
+    "checkedAt": "2026-12-03",
+    "note": {
+      "id": "Referensi bulan dari PDF, bukan jadwal resmi terverifikasi. Dokumen menggunakan informasi/estimasi tahun sebelumnya; jangan dipakai sebagai tenggat pendaftaran. ",
+      "en": "Month reference from the PDF, not a verified official schedule. The document uses prior-year information/estimates; do not treat it as an application deadline. "
+    }
+  },
+  {
+    "id": "pdf-lpdp-first-feb",
+    "programId": "lpdp",
+    "kind": "reference",
+    "title": {
+      "id": "LPDP tahap 1 — referensi bulan",
+      "en": "LPDP round 1 — month reference"
+    },
+    "months": [
+      2
+    ],
+    "year": 2026,
+    "datePrecision": "month",
+    "sourceUrl": "",
+    "sourceLabel": {
+      "id": "Kalender Beasiswa 2026 · dokumen unggahan",
+      "en": "2026 Scholarship Calendar · uploaded document"
+    },
+    "sourcePage": 3,
+    "checkedAt": "2026-12-03",
+    "note": {
+      "id": "Referensi bulan dari PDF, bukan jadwal resmi terverifikasi. Dokumen menggunakan informasi/estimasi tahun sebelumnya; jangan dipakai sebagai tenggat pendaftaran. ",
+      "en": "Month reference from the PDF, not a verified official schedule. The document uses prior-year information/estimates; do not treat it as an application deadline. "
+    }
+  },
+  {
+    "id": "pdf-turkiye-feb",
+    "programId": "turkiye",
+    "kind": "reference",
+    "title": {
+      "id": "Türkiye Scholarships — referensi bulan",
+      "en": "Türkiye Scholarships — month reference"
+    },
+    "months": [
+      2
+    ],
+    "year": 2026,
+    "datePrecision": "month",
+    "sourceUrl": "",
+    "sourceLabel": {
+      "id": "Kalender Beasiswa 2026 · dokumen unggahan",
+      "en": "2026 Scholarship Calendar · uploaded document"
+    },
+    "sourcePage": 3,
+    "checkedAt": "2026-12-03",
+    "note": {
+      "id": "Referensi bulan dari PDF, bukan jadwal resmi terverifikasi. Dokumen menggunakan informasi/estimasi tahun sebelumnya; jangan dipakai sebagai tenggat pendaftaran. ",
+      "en": "Month reference from the PDF, not a verified official schedule. The document uses prior-year information/estimates; do not treat it as an application deadline. "
+    }
+  },
+  {
+    "id": "pdf-csc-feb",
+    "programId": "csc",
+    "kind": "reference",
+    "title": {
+      "id": "Chinese Government Scholarship — referensi bulan",
+      "en": "Chinese Government Scholarship — month reference"
+    },
+    "months": [
+      2
+    ],
+    "year": 2026,
+    "datePrecision": "month",
+    "sourceUrl": "",
+    "sourceLabel": {
+      "id": "Kalender Beasiswa 2026 · dokumen unggahan",
+      "en": "2026 Scholarship Calendar · uploaded document"
+    },
+    "sourcePage": 3,
+    "checkedAt": "2026-12-03",
+    "note": {
+      "id": "Referensi bulan dari PDF, bukan jadwal resmi terverifikasi. Dokumen menggunakan informasi/estimasi tahun sebelumnya; jangan dipakai sebagai tenggat pendaftaran. Jalur kedutaan dan universitas memiliki jadwal berbeda.",
+      "en": "Month reference from the PDF, not a verified official schedule. The document uses prior-year information/estimates; do not treat it as an application deadline. Embassy and university routes have different schedules."
+    }
+  },
+  {
+    "id": "pdf-manaaki-feb",
+    "programId": "manaaki",
+    "kind": "reference",
+    "title": {
+      "id": "Manaaki — referensi Februari dari PDF",
+      "en": "Manaaki — PDF February reference"
+    },
+    "months": [
+      2
+    ],
+    "year": 2026,
+    "datePrecision": "month",
+    "sourceUrl": "",
+    "sourceLabel": {
+      "id": "Kalender Beasiswa 2026 · dokumen unggahan",
+      "en": "2026 Scholarship Calendar · uploaded document"
+    },
+    "sourcePage": 3,
+    "checkedAt": "2026-12-03",
+    "note": {
+      "id": "Referensi bulan dari PDF, bukan jadwal resmi terverifikasi. Dokumen menggunakan informasi/estimasi tahun sebelumnya; jangan dipakai sebagai tenggat pendaftaran. Referensi lama ini tidak menggantikan jadwal resmi 2027.",
+      "en": "Month reference from the PDF, not a verified official schedule. The document uses prior-year information/estimates; do not treat it as an application deadline. This old reference does not replace the official 2027 schedule."
+    }
+  },
+  {
+    "id": "pdf-gks-graduate-feb",
+    "programId": "gks",
+    "kind": "reference",
+    "title": {
+      "id": "GKS graduate — referensi jalur kedutaan",
+      "en": "GKS graduate — embassy-track reference"
+    },
+    "months": [
+      2
+    ],
+    "year": 2026,
+    "datePrecision": "month",
+    "sourceUrl": "",
+    "sourceLabel": {
+      "id": "Kalender Beasiswa 2026 · dokumen unggahan",
+      "en": "2026 Scholarship Calendar · uploaded document"
+    },
+    "sourcePage": 3,
+    "checkedAt": "2026-12-03",
+    "note": {
+      "id": "Referensi bulan dari PDF, bukan jadwal resmi terverifikasi. Dokumen menggunakan informasi/estimasi tahun sebelumnya; jangan dipakai sebagai tenggat pendaftaran. PDF menyebut jalur kedutaan GKS-G 2025.",
+      "en": "Month reference from the PDF, not a verified official schedule. The document uses prior-year information/estimates; do not treat it as an application deadline. The PDF explicitly refers to the 2025 GKS graduate embassy track."
+    }
+  },
+  {
+    "id": "pdf-goi-march",
+    "programId": "goi-ies",
+    "kind": "reference",
+    "title": {
+      "id": "Government of Ireland — referensi bulan",
+      "en": "Government of Ireland — month reference"
+    },
+    "months": [
+      3
+    ],
+    "year": 2026,
+    "datePrecision": "month",
+    "sourceUrl": "",
+    "sourceLabel": {
+      "id": "Kalender Beasiswa 2026 · dokumen unggahan",
+      "en": "2026 Scholarship Calendar · uploaded document"
+    },
+    "sourcePage": 5,
+    "checkedAt": "2026-12-03",
+    "note": {
+      "id": "Referensi bulan dari PDF, bukan jadwal resmi terverifikasi. Dokumen menggunakan informasi/estimasi tahun sebelumnya; jangan dipakai sebagai tenggat pendaftaran. ",
+      "en": "Month reference from the PDF, not a verified official schedule. The document uses prior-year information/estimates; do not treat it as an application deadline. "
+    }
+  },
+  {
+    "id": "pdf-taiwan-icdf-march",
+    "programId": "taiwan-icdf",
+    "kind": "reference",
+    "title": {
+      "id": "TaiwanICDF — referensi bulan",
+      "en": "TaiwanICDF — month reference"
+    },
+    "months": [
+      3
+    ],
+    "year": 2026,
+    "datePrecision": "month",
+    "sourceUrl": "",
+    "sourceLabel": {
+      "id": "Kalender Beasiswa 2026 · dokumen unggahan",
+      "en": "2026 Scholarship Calendar · uploaded document"
+    },
+    "sourcePage": 5,
+    "checkedAt": "2026-12-03",
+    "note": {
+      "id": "Referensi bulan dari PDF, bukan jadwal resmi terverifikasi. Dokumen menggunakan informasi/estimasi tahun sebelumnya; jangan dipakai sebagai tenggat pendaftaran. ",
+      "en": "Month reference from the PDF, not a verified official schedule. The document uses prior-year information/estimates; do not treat it as an application deadline. "
+    }
+  },
+  {
+    "id": "pdf-taiwan-moe-march",
+    "programId": "taiwan-moe",
+    "kind": "reference",
+    "title": {
+      "id": "MOE Taiwan — referensi bulan",
+      "en": "MOE Taiwan — month reference"
+    },
+    "months": [
+      3
+    ],
+    "year": 2026,
+    "datePrecision": "month",
+    "sourceUrl": "",
+    "sourceLabel": {
+      "id": "Kalender Beasiswa 2026 · dokumen unggahan",
+      "en": "2026 Scholarship Calendar · uploaded document"
+    },
+    "sourcePage": 5,
+    "checkedAt": "2026-12-03",
+    "note": {
+      "id": "Referensi bulan dari PDF, bukan jadwal resmi terverifikasi. Dokumen menggunakan informasi/estimasi tahun sebelumnya; jangan dipakai sebagai tenggat pendaftaran. ",
+      "en": "Month reference from the PDF, not a verified official schedule. The document uses prior-year information/estimates; do not treat it as an application deadline. "
+    }
+  },
+  {
+    "id": "pdf-australia-awards-april",
+    "programId": "australia-awards",
+    "kind": "reference",
+    "title": {
+      "id": "Australia Awards — referensi bulan",
+      "en": "Australia Awards — month reference"
+    },
+    "months": [
+      4
+    ],
+    "year": 2026,
+    "datePrecision": "month",
+    "sourceUrl": "",
+    "sourceLabel": {
+      "id": "Kalender Beasiswa 2026 · dokumen unggahan",
+      "en": "2026 Scholarship Calendar · uploaded document"
+    },
+    "sourcePage": 6,
+    "checkedAt": "2026-12-03",
+    "note": {
+      "id": "Referensi bulan dari PDF, bukan jadwal resmi terverifikasi. Dokumen menggunakan informasi/estimasi tahun sebelumnya; jangan dipakai sebagai tenggat pendaftaran. ",
+      "en": "Month reference from the PDF, not a verified official schedule. The document uses prior-year information/estimates; do not treat it as an application deadline. "
+    }
+  },
+  {
+    "id": "pdf-mext-may",
+    "programId": "mext",
+    "kind": "reference",
+    "title": {
+      "id": "MEXT — referensi bulan Mei",
+      "en": "MEXT — May reference"
+    },
+    "months": [
+      5
+    ],
+    "year": 2026,
+    "datePrecision": "month",
+    "sourceUrl": "",
+    "sourceLabel": {
+      "id": "Kalender Beasiswa 2026 · dokumen unggahan",
+      "en": "2026 Scholarship Calendar · uploaded document"
+    },
+    "sourcePage": 8,
+    "checkedAt": "2026-12-03",
+    "note": {
+      "id": "Referensi bulan dari PDF, bukan jadwal resmi terverifikasi. Dokumen menggunakan informasi/estimasi tahun sebelumnya; jangan dipakai sebagai tenggat pendaftaran. ",
+      "en": "Month reference from the PDF, not a verified official schedule. The document uses prior-year information/estimates; do not treat it as an application deadline. "
+    }
+  },
+  {
+    "id": "pdf-singa-june",
+    "programId": "singa",
+    "kind": "reference",
+    "title": {
+      "id": "SINGA — referensi bulan Juni",
+      "en": "SINGA — June reference"
+    },
+    "months": [
+      6
+    ],
+    "year": 2026,
+    "datePrecision": "month",
+    "sourceUrl": "",
+    "sourceLabel": {
+      "id": "Kalender Beasiswa 2026 · dokumen unggahan",
+      "en": "2026 Scholarship Calendar · uploaded document"
+    },
+    "sourcePage": 10,
+    "checkedAt": "2026-12-03",
+    "note": {
+      "id": "Referensi bulan dari PDF, bukan jadwal resmi terverifikasi. Dokumen menggunakan informasi/estimasi tahun sebelumnya; jangan dipakai sebagai tenggat pendaftaran. ",
+      "en": "Month reference from the PDF, not a verified official schedule. The document uses prior-year information/estimates; do not treat it as an application deadline. "
+    }
+  },
+  {
+    "id": "pdf-lpdp-second-july",
+    "programId": "lpdp",
+    "kind": "reference",
+    "title": {
+      "id": "LPDP tahap 2 — referensi bulan",
+      "en": "LPDP round 2 — month reference"
+    },
+    "months": [
+      7
+    ],
+    "year": 2026,
+    "datePrecision": "month",
+    "sourceUrl": "",
+    "sourceLabel": {
+      "id": "Kalender Beasiswa 2026 · dokumen unggahan",
+      "en": "2026 Scholarship Calendar · uploaded document"
+    },
+    "sourcePage": 11,
+    "checkedAt": "2026-12-03",
+    "note": {
+      "id": "Referensi bulan dari PDF, bukan jadwal resmi terverifikasi. Dokumen menggunakan informasi/estimasi tahun sebelumnya; jangan dipakai sebagai tenggat pendaftaran. ",
+      "en": "Month reference from the PDF, not a verified official schedule. The document uses prior-year information/estimates; do not treat it as an application deadline. "
+    }
+  },
+  {
+    "id": "pdf-mext-tokyo-august",
+    "programId": "mext",
+    "kind": "reference",
+    "title": {
+      "id": "MEXT UTokyo Engineering — referensi bulan",
+      "en": "MEXT UTokyo Engineering — month reference"
+    },
+    "months": [
+      8
+    ],
+    "year": 2026,
+    "datePrecision": "month",
+    "sourceUrl": "",
+    "sourceLabel": {
+      "id": "Kalender Beasiswa 2026 · dokumen unggahan",
+      "en": "2026 Scholarship Calendar · uploaded document"
+    },
+    "sourcePage": 13,
+    "checkedAt": "2026-12-03",
+    "note": {
+      "id": "Referensi bulan dari PDF, bukan jadwal resmi terverifikasi. Dokumen menggunakan informasi/estimasi tahun sebelumnya; jangan dipakai sebagai tenggat pendaftaran. Entri khusus University of Tokyo, Multidisciplinary Engineering; bukan jadwal semua jalur MEXT.",
+      "en": "Month reference from the PDF, not a verified official schedule. The document uses prior-year information/estimates; do not treat it as an application deadline. Specific to University of Tokyo Multidisciplinary Engineering; not a schedule for every MEXT route."
+    }
+  },
+  {
+    "id": "pdf-kaist-spring-sept",
+    "programId": "kaist-undergraduate",
+    "kind": "reference",
+    "title": {
+      "id": "KAIST — referensi intake musim semi",
+      "en": "KAIST — spring-intake reference"
+    },
+    "months": [
+      9
+    ],
+    "year": 2026,
+    "datePrecision": "month",
+    "sourceUrl": "",
+    "sourceLabel": {
+      "id": "Kalender Beasiswa 2026 · dokumen unggahan",
+      "en": "2026 Scholarship Calendar · uploaded document"
+    },
+    "sourcePage": 14,
+    "checkedAt": "2026-12-03",
+    "note": {
+      "id": "Referensi bulan dari PDF, bukan jadwal resmi terverifikasi. Dokumen menggunakan informasi/estimasi tahun sebelumnya; jangan dipakai sebagai tenggat pendaftaran. ",
+      "en": "Month reference from the PDF, not a verified official schedule. The document uses prior-year information/estimates; do not treat it as an application deadline. "
+    }
+  },
+  {
+    "id": "pdf-gks-sept",
+    "programId": "gks",
+    "kind": "reference",
+    "title": {
+      "id": "GKS — referensi September",
+      "en": "GKS — September reference"
+    },
+    "months": [
+      9
+    ],
+    "year": 2026,
+    "datePrecision": "month",
+    "sourceUrl": "",
+    "sourceLabel": {
+      "id": "Kalender Beasiswa 2026 · dokumen unggahan",
+      "en": "2026 Scholarship Calendar · uploaded document"
+    },
+    "sourcePage": 14,
+    "checkedAt": "2026-12-03",
+    "note": {
+      "id": "Referensi bulan dari PDF, bukan jadwal resmi terverifikasi. Dokumen menggunakan informasi/estimasi tahun sebelumnya; jangan dipakai sebagai tenggat pendaftaran. Periksa apakah jalur dan jenjang yang dituju sesuai.",
+      "en": "Month reference from the PDF, not a verified official schedule. The document uses prior-year information/estimates; do not treat it as an application deadline. Check that the referenced route and degree level match your plans."
+    }
+  },
+  {
+    "id": "pdf-melbourne-oct",
+    "programId": "melbourne-research",
+    "kind": "reference",
+    "title": {
+      "id": "Melbourne Graduate Research — referensi bulan",
+      "en": "Melbourne Graduate Research — month reference"
+    },
+    "months": [
+      10
+    ],
+    "year": 2026,
+    "datePrecision": "month",
+    "sourceUrl": "",
+    "sourceLabel": {
+      "id": "Kalender Beasiswa 2026 · dokumen unggahan",
+      "en": "2026 Scholarship Calendar · uploaded document"
+    },
+    "sourcePage": 16,
+    "checkedAt": "2026-12-03",
+    "note": {
+      "id": "Referensi bulan dari PDF, bukan jadwal resmi terverifikasi. Dokumen menggunakan informasi/estimasi tahun sebelumnya; jangan dipakai sebagai tenggat pendaftaran. Tenggat berbeda menurut program riset.",
+      "en": "Month reference from the PDF, not a verified official schedule. The document uses prior-year information/estimates; do not treat it as an application deadline. Deadlines vary by research programme."
+    }
+  },
+  {
+    "id": "pdf-chevening-oct",
+    "programId": "chevening",
+    "kind": "reference",
+    "title": {
+      "id": "Chevening — referensi bulan",
+      "en": "Chevening — month reference"
+    },
+    "months": [
+      10
+    ],
+    "year": 2026,
+    "datePrecision": "month",
+    "sourceUrl": "",
+    "sourceLabel": {
+      "id": "Kalender Beasiswa 2026 · dokumen unggahan",
+      "en": "2026 Scholarship Calendar · uploaded document"
+    },
+    "sourcePage": 16,
+    "checkedAt": "2026-12-03",
+    "note": {
+      "id": "Referensi bulan dari PDF, bukan jadwal resmi terverifikasi. Dokumen menggunakan informasi/estimasi tahun sebelumnya; jangan dipakai sebagai tenggat pendaftaran. ",
+      "en": "Month reference from the PDF, not a verified official schedule. The document uses prior-year information/estimates; do not treat it as an application deadline. "
+    }
+  },
+  {
+    "id": "pdf-khs-oct",
+    "programId": "knight-hennessy",
+    "kind": "reference",
+    "title": {
+      "id": "Knight-Hennessy — referensi bulan",
+      "en": "Knight-Hennessy — month reference"
+    },
+    "months": [
+      10
+    ],
+    "year": 2026,
+    "datePrecision": "month",
+    "sourceUrl": "",
+    "sourceLabel": {
+      "id": "Kalender Beasiswa 2026 · dokumen unggahan",
+      "en": "2026 Scholarship Calendar · uploaded document"
+    },
+    "sourcePage": 16,
+    "checkedAt": "2026-12-03",
+    "note": {
+      "id": "Referensi bulan dari PDF, bukan jadwal resmi terverifikasi. Dokumen menggunakan informasi/estimasi tahun sebelumnya; jangan dipakai sebagai tenggat pendaftaran. ",
+      "en": "Month reference from the PDF, not a verified official schedule. The document uses prior-year information/estimates; do not treat it as an application deadline. "
+    }
+  },
+  {
+    "id": "pdf-eth-nov",
+    "programId": "eth-esop",
+    "kind": "reference",
+    "title": {
+      "id": "ETH ESOP — referensi bulan",
+      "en": "ETH ESOP — month reference"
+    },
+    "months": [
+      11
+    ],
+    "year": 2026,
+    "datePrecision": "month",
+    "sourceUrl": "",
+    "sourceLabel": {
+      "id": "Kalender Beasiswa 2026 · dokumen unggahan",
+      "en": "2026 Scholarship Calendar · uploaded document"
+    },
+    "sourcePage": 17,
+    "checkedAt": "2026-12-03",
+    "note": {
+      "id": "Referensi bulan dari PDF, bukan jadwal resmi terverifikasi. Dokumen menggunakan informasi/estimasi tahun sebelumnya; jangan dipakai sebagai tenggat pendaftaran. ",
+      "en": "Month reference from the PDF, not a verified official schedule. The document uses prior-year information/estimates; do not treat it as an application deadline. "
+    }
+  },
+  {
+    "id": "pdf-swiss-dec",
+    "programId": "swiss-excellence",
+    "kind": "reference",
+    "title": {
+      "id": "Swiss Excellence PhD — referensi Indonesia",
+      "en": "Swiss Excellence PhD — Indonesia reference"
+    },
+    "months": [
+      12
+    ],
+    "year": 2026,
+    "datePrecision": "month",
+    "sourceUrl": "",
+    "sourceLabel": {
+      "id": "Kalender Beasiswa 2026 · dokumen unggahan",
+      "en": "2026 Scholarship Calendar · uploaded document"
+    },
+    "sourcePage": 18,
+    "checkedAt": "2026-12-03",
+    "note": {
+      "id": "Referensi bulan dari PDF, bukan jadwal resmi terverifikasi. Dokumen menggunakan informasi/estimasi tahun sebelumnya; jangan dipakai sebagai tenggat pendaftaran. ",
+      "en": "Month reference from the PDF, not a verified official schedule. The document uses prior-year information/estimates; do not treat it as an application deadline. "
+    }
+  }
+]

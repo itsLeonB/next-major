@@ -1,0 +1,461 @@
+{
+  "japan": {
+    "name": "Jepang",
+    "en": "Japan",
+    "english": "Japan",
+    "tagline": "Temukan tempat untuk langkah berikutnya",
+    "taglineEn": "Find a place for your next chapter",
+    "alt": "Gunung Fuji, bunga sakura, dan danau di Jepang",
+    "altEn": "Mount Fuji, cherry blossoms, and a lake in Japan"
+  },
+  "australia": {
+    "name": "Australia",
+    "en": "Australia",
+    "english": "Australia",
+    "tagline": "Temukan tempat untuk langkah berikutnya",
+    "taglineEn": "Find a place for your next chapter",
+    "alt": "Sydney Opera House dan Harbour Bridge",
+    "altEn": "Sydney Opera House and Harbour Bridge"
+  },
+  "uk": {
+    "name": "Britania Raya",
+    "en": "United Kingdom",
+    "english": "United Kingdom",
+    "tagline": "Temukan tempat untuk langkah berikutnya",
+    "taglineEn": "Find a place for your next chapter",
+    "alt": "Westminster, Elizabeth Tower, dan London Eye",
+    "altEn": "Westminster, Elizabeth Tower, and London Eye"
+  },
+  "germany": {
+    "name": "Jerman",
+    "en": "Germany",
+    "english": "Germany",
+    "tagline": "Temukan tempat untuk langkah berikutnya",
+    "taglineEn": "Find a place for your next chapter",
+    "alt": "Gerbang Brandenburg dan menara televisi Berlin",
+    "altEn": "Brandenburg Gate and Berlin TV Tower"
+  },
+  "korea": {
+    "name": "Korea Selatan",
+    "en": "South Korea",
+    "english": "South Korea",
+    "tagline": "Temukan tempat untuk langkah berikutnya",
+    "taglineEn": "Find a place for your next chapter",
+    "alt": "Istana Gyeongbokgung dan pegunungan",
+    "altEn": "Gyeongbokgung Palace and mountains"
+  },
+  "singapore": {
+    "name": "Singapura",
+    "en": "Singapore",
+    "english": "Singapore",
+    "tagline": "Temukan tempat untuk langkah berikutnya",
+    "taglineEn": "Find a place for your next chapter",
+    "alt": "Marina Bay Sands, Supertrees, dan Merlion",
+    "altEn": "Marina Bay Sands, Supertrees, and Merlion"
+  },
+  "indonesia": {
+    "name": "Indonesia",
+    "en": "Indonesia",
+    "english": "Indonesia",
+    "tagline": "Temukan tempat untuk langkah berikutnya",
+    "taglineEn": "Find a place for your next chapter",
+    "alt": "Candi Borobudur, Monas, dan gunung di Indonesia",
+    "altEn": "Borobudur, the National Monument, and an Indonesian mountain"
+  },
+  "usa": {
+    "name": "Amerika Serikat",
+    "en": "United States",
+    "english": "United States",
+    "tagline": "Temukan tempat untuk langkah berikutnya",
+    "taglineEn": "Find a place for your next chapter",
+    "alt": "Patung Liberty dan Manhattan di seberang Pelabuhan New York.",
+    "altEn": "The Statue of Liberty and Manhattan across New York Harbor."
+  },
+  "canada": {
+    "name": "Kanada",
+    "en": "Canada",
+    "english": "Canada",
+    "tagline": "Temukan tempat untuk langkah berikutnya",
+    "taglineEn": "Find a place for your next chapter",
+    "alt": "Danau toska dan kano di Pegunungan Rocky Kanada.",
+    "altEn": "A turquoise lake and canoe in the Canadian Rockies."
+  },
+  "china": {
+    "name": "Tiongkok",
+    "en": "China",
+    "english": "China",
+    "tagline": "Temukan tempat untuk langkah berikutnya",
+    "taglineEn": "Find a place for your next chapter",
+    "alt": "Tembok Besar yang berkelok di punggung pegunungan hijau.",
+    "altEn": "The Great Wall winding through green mountain ridges."
+  },
+  "hongkong": {
+    "name": "Hong Kong SAR",
+    "en": "Hong Kong SAR",
+    "english": "Hong Kong SAR",
+    "tagline": "Temukan tempat untuk langkah berikutnya",
+    "taglineEn": "Find a place for your next chapter",
+    "alt": "Pelabuhan Victoria dan kapal layar tradisional dengan latar cakrawala kota.",
+    "altEn": "Victoria Harbour and a traditional junk boat beneath the skyline."
+  },
+  "switzerland": {
+    "name": "Swiss",
+    "en": "Switzerland",
+    "english": "Switzerland",
+    "tagline": "Temukan tempat untuk langkah berikutnya",
+    "taglineEn": "Find a place for your next chapter",
+    "alt": "Gunung Matterhorn di atas danau Alpen dan chalet Swiss.",
+    "altEn": "The Matterhorn above an alpine lake and a Swiss chalet."
+  },
+  "france": {
+    "name": "Prancis",
+    "en": "France",
+    "english": "France",
+    "tagline": "Temukan tempat untuk langkah berikutnya",
+    "taglineEn": "Find a place for your next chapter",
+    "alt": "Menara Eiffel di tepi Sungai Seine, Paris.",
+    "altEn": "The Eiffel Tower above the River Seine in Paris."
+  },
+  "netherlands": {
+    "name": "Belanda",
+    "en": "Netherlands",
+    "english": "Netherlands",
+    "tagline": "Temukan tempat untuk langkah berikutnya",
+    "taglineEn": "Find a place for your next chapter",
+    "alt": "Kincir angin, rumah kanal, dan bunga tulip di Belanda.",
+    "altEn": "A windmill, canal houses, and tulips in the Netherlands."
+  },
+  "sweden": {
+    "name": "Swedia",
+    "en": "Sweden",
+    "english": "Sweden",
+    "tagline": "Temukan tempat untuk langkah berikutnya",
+    "taglineEn": "Find a place for your next chapter",
+    "alt": "Tepi kota tua Stockholm dan menara Gereja Riddarholmen.",
+    "altEn": "Stockholm old-town waterfront and Riddarholmen Church spire."
+  },
+  "belgium": {
+    "name": "Belgia",
+    "en": "Belgium",
+    "english": "Belgium",
+    "tagline": "Temukan tempat untuk langkah berikutnya",
+    "taglineEn": "Find a place for your next chapter",
+    "alt": "Grand Place Brussel dengan menara balai kota bergaya Gotik.",
+    "altEn": "Brussels Grand Place with the Gothic Town Hall tower."
+  },
+  "denmark": {
+    "name": "Denmark",
+    "en": "Denmark",
+    "english": "Denmark",
+    "tagline": "Temukan tempat untuk langkah berikutnya",
+    "taglineEn": "Find a place for your next chapter",
+    "alt": "Rumah warna-warni dan perahu layar di Nyhavn, Kopenhagen.",
+    "altEn": "Colorful Nyhavn waterfront houses and sailboats in Copenhagen."
+  },
+  "finland": {
+    "name": "Finlandia",
+    "en": "Finland",
+    "english": "Finland",
+    "tagline": "Temukan tempat untuk langkah berikutnya",
+    "taglineEn": "Find a place for your next chapter",
+    "alt": "Ilustrasi perjalanan studi dunia",
+    "altEn": "An illustration of a worldwide study journey"
+  },
+  "norway": {
+    "name": "Norwegia",
+    "en": "Norway",
+    "english": "Norway",
+    "tagline": "Temukan tempat untuk langkah berikutnya",
+    "taglineEn": "Find a place for your next chapter",
+    "alt": "Ilustrasi perjalanan studi dunia",
+    "altEn": "An illustration of a worldwide study journey"
+  },
+  "ireland": {
+    "name": "Irlandia",
+    "en": "Ireland",
+    "english": "Ireland",
+    "tagline": "Temukan tempat untuk langkah berikutnya",
+    "taglineEn": "Find a place for your next chapter",
+    "alt": "Tebing Moher di atas Samudra Atlantik.",
+    "altEn": "The Cliffs of Moher above the Atlantic Ocean."
+  },
+  "newzealand": {
+    "name": "Selandia Baru",
+    "en": "New Zealand",
+    "english": "New Zealand",
+    "tagline": "Temukan tempat untuk langkah berikutnya",
+    "taglineEn": "Find a place for your next chapter",
+    "alt": "Mitre Peak dan air terjun di Milford Sound.",
+    "altEn": "Mitre Peak and a waterfall above Milford Sound."
+  },
+  "malaysia": {
+    "name": "Malaysia",
+    "en": "Malaysia",
+    "english": "Malaysia",
+    "tagline": "Temukan tempat untuk langkah berikutnya",
+    "taglineEn": "Find a place for your next chapter",
+    "alt": "Menara Kembar Petronas dengan taman tropis di Kuala Lumpur.",
+    "altEn": "The Petronas Twin Towers above a tropical park in Kuala Lumpur."
+  },
+  "taiwan": {
+    "name": "Taiwan",
+    "en": "Taiwan",
+    "english": "Taiwan",
+    "tagline": "Temukan tempat untuk langkah berikutnya",
+    "taglineEn": "Find a place for your next chapter",
+    "alt": "Taipei 101 dengan taman dan paviliun yang tenang.",
+    "altEn": "Taipei 101 rising beyond a quiet park and pavilion."
+  },
+  "brazil": {
+    "name": "Brasil",
+    "en": "Brazil",
+    "english": "Brazil",
+    "tagline": "Temukan tempat untuk langkah berikutnya",
+    "taglineEn": "Find a place for your next chapter",
+    "alt": "Ilustrasi perjalanan studi dunia",
+    "altEn": "An illustration of a worldwide study journey"
+  },
+  "argentina": {
+    "name": "Argentina",
+    "en": "Argentina",
+    "english": "Argentina",
+    "tagline": "Temukan tempat untuk langkah berikutnya",
+    "taglineEn": "Find a place for your next chapter",
+    "alt": "Obelisk dan bangunan warna-warni di Buenos Aires.",
+    "altEn": "The Obelisk and colorful architecture in Buenos Aires."
+  },
+  "chile": {
+    "name": "Cile",
+    "en": "Chile",
+    "english": "Chile",
+    "tagline": "Temukan tempat untuk langkah berikutnya",
+    "taglineEn": "Find a place for your next chapter",
+    "alt": "Ilustrasi perjalanan studi dunia",
+    "altEn": "An illustration of a worldwide study journey"
+  },
+  "india": {
+    "name": "India",
+    "en": "India",
+    "english": "India",
+    "tagline": "Temukan tempat untuk langkah berikutnya",
+    "taglineEn": "Find a place for your next chapter",
+    "alt": "Ilustrasi perjalanan studi dunia",
+    "altEn": "An illustration of a worldwide study journey"
+  },
+  "russia": {
+    "name": "Rusia",
+    "en": "Russia",
+    "english": "Russia",
+    "tagline": "Temukan tempat untuk langkah berikutnya",
+    "taglineEn": "Find a place for your next chapter",
+    "alt": "Ilustrasi perjalanan studi dunia",
+    "altEn": "An illustration of a worldwide study journey"
+  },
+  "italy": {
+    "name": "Italia",
+    "en": "Italy",
+    "english": "Italy",
+    "tagline": "Temukan tempat untuk langkah berikutnya",
+    "taglineEn": "Find a place for your next chapter",
+    "alt": "Colosseum dan pohon cemara di Roma.",
+    "altEn": "The Colosseum framed by cypress trees in Rome."
+  },
+  "spain": {
+    "name": "Spanyol",
+    "en": "Spain",
+    "english": "Spain",
+    "tagline": "Temukan tempat untuk langkah berikutnya",
+    "taglineEn": "Find a place for your next chapter",
+    "alt": "Ilustrasi perjalanan studi dunia",
+    "altEn": "An illustration of a worldwide study journey"
+  },
+  "saudiarabia": {
+    "name": "Arab Saudi",
+    "en": "Saudi Arabia",
+    "english": "Saudi Arabia",
+    "tagline": "Temukan tempat untuk langkah berikutnya",
+    "taglineEn": "Find a place for your next chapter",
+    "alt": "Makam batu pasir berukir Qasr al-Farid di Hegra.",
+    "altEn": "The carved sandstone tomb of Qasr al-Farid at Hegra."
+  },
+  "southafrica": {
+    "name": "Afrika Selatan",
+    "en": "South Africa",
+    "english": "South Africa",
+    "tagline": "Temukan tempat untuk langkah berikutnya",
+    "taglineEn": "Find a place for your next chapter",
+    "alt": "Ilustrasi perjalanan studi dunia",
+    "altEn": "An illustration of a worldwide study journey"
+  },
+  "hungary": {
+    "name": "Hungaria",
+    "en": "Hungary",
+    "english": "Hungary",
+    "tagline": "Temukan tempat untuk langkah berikutnya",
+    "taglineEn": "Find a place for your next chapter",
+    "alt": "Gedung Parlemen Hungaria di tepi Sungai Donau, Budapest.",
+    "altEn": "The Hungarian Parliament Building beside the Danube in Budapest."
+  },
+  "turkey": {
+    "name": "Turki",
+    "en": "Türkiye",
+    "english": "Türkiye",
+    "tagline": "Temukan tempat untuk langkah berikutnya",
+    "taglineEn": "Find a place for your next chapter",
+    "alt": "Hagia Sophia dan kapal feri di Selat Bosporus, Istanbul.",
+    "altEn": "Hagia Sophia and a ferry on the Bosphorus in Istanbul."
+  },
+  "international": {
+    "name": "Berbagai negara",
+    "en": "Multiple destinations",
+    "english": "Multiple destinations",
+    "tagline": "Temukan tempat untuk langkah berikutnya",
+    "taglineEn": "Find a place for your next chapter",
+    "alt": "Ilustrasi perjalanan studi dunia",
+    "altEn": "An illustration of a worldwide study journey"
+  },
+  "austria": {
+    "name": "Austria",
+    "en": "Austria",
+    "english": "Austria",
+    "tagline": "Temukan tempat untuk langkah berikutnya",
+    "taglineEn": "Find a place for your next chapter",
+    "alt": "Ilustrasi perjalanan studi dunia",
+    "altEn": "An illustration of a worldwide study journey"
+  },
+  "mexico": {
+    "name": "Meksiko",
+    "en": "Mexico",
+    "english": "Mexico",
+    "tagline": "Temukan tempat untuk langkah berikutnya",
+    "taglineEn": "Find a place for your next chapter",
+    "alt": "Ilustrasi perjalanan studi dunia",
+    "altEn": "An illustration of a worldwide study journey"
+  },
+  "kazakhstan": {
+    "name": "Kazakhstan",
+    "en": "Kazakhstan",
+    "english": "Kazakhstan",
+    "tagline": "Temukan tempat untuk langkah berikutnya",
+    "taglineEn": "Find a place for your next chapter",
+    "alt": "Ilustrasi perjalanan studi dunia",
+    "altEn": "An illustration of a worldwide study journey"
+  },
+  "uae": {
+    "name": "Uni Emirat Arab",
+    "en": "United Arab Emirates",
+    "english": "United Arab Emirates",
+    "tagline": "Temukan tempat untuk langkah berikutnya",
+    "taglineEn": "Find a place for your next chapter",
+    "alt": "Ilustrasi perjalanan studi dunia",
+    "altEn": "An illustration of a worldwide study journey"
+  },
+  "qatar": {
+    "name": "Qatar",
+    "en": "Qatar",
+    "english": "Qatar",
+    "tagline": "Temukan tempat untuk langkah berikutnya",
+    "taglineEn": "Find a place for your next chapter",
+    "alt": "Ilustrasi perjalanan studi dunia",
+    "altEn": "An illustration of a worldwide study journey"
+  },
+  "thailand": {
+    "name": "Thailand",
+    "en": "Thailand",
+    "english": "Thailand",
+    "tagline": "Temukan tempat untuk langkah berikutnya",
+    "taglineEn": "Find a place for your next chapter",
+    "alt": "Ilustrasi perjalanan studi dunia",
+    "altEn": "An illustration of a worldwide study journey"
+  },
+  "philippines": {
+    "name": "Filipina",
+    "en": "Philippines",
+    "english": "Philippines",
+    "tagline": "Temukan tempat untuk langkah berikutnya",
+    "taglineEn": "Find a place for your next chapter",
+    "alt": "Ilustrasi perjalanan studi dunia",
+    "altEn": "An illustration of a worldwide study journey"
+  },
+  "bahrain": {
+    "name": "Bahrain",
+    "en": "Bahrain",
+    "english": "Bahrain",
+    "tagline": "Temukan tempat untuk langkah berikutnya",
+    "taglineEn": "Find a place for your next chapter",
+    "alt": "Ilustrasi perjalanan studi dunia",
+    "altEn": "An illustration of a worldwide study journey"
+  },
+  "colombia": {
+    "name": "Kolombia",
+    "en": "Colombia",
+    "english": "Colombia",
+    "tagline": "Temukan tempat untuk langkah berikutnya",
+    "taglineEn": "Find a place for your next chapter",
+    "alt": "Ilustrasi perjalanan studi dunia",
+    "altEn": "An illustration of a worldwide study journey"
+  },
+  "czechia": {
+    "name": "Ceko",
+    "en": "Czechia",
+    "english": "Czechia",
+    "tagline": "Temukan tempat untuk langkah berikutnya",
+    "taglineEn": "Find a place for your next chapter",
+    "alt": "Ilustrasi perjalanan studi dunia",
+    "altEn": "An illustration of a worldwide study journey"
+  },
+  "israel": {
+    "name": "Israel",
+    "en": "Israel",
+    "english": "Israel",
+    "tagline": "Temukan tempat untuk langkah berikutnya",
+    "taglineEn": "Find a place for your next chapter",
+    "alt": "Ilustrasi perjalanan studi dunia",
+    "altEn": "An illustration of a worldwide study journey"
+  },
+  "lebanon": {
+    "name": "Lebanon",
+    "en": "Lebanon",
+    "english": "Lebanon",
+    "tagline": "Temukan tempat untuk langkah berikutnya",
+    "taglineEn": "Find a place for your next chapter",
+    "alt": "Ilustrasi perjalanan studi dunia",
+    "altEn": "An illustration of a worldwide study journey"
+  },
+  "luxembourg": {
+    "name": "Luksemburg",
+    "en": "Luxembourg",
+    "english": "Luxembourg",
+    "tagline": "Temukan tempat untuk langkah berikutnya",
+    "taglineEn": "Find a place for your next chapter",
+    "alt": "Ilustrasi perjalanan studi dunia",
+    "altEn": "An illustration of a worldwide study journey"
+  },
+  "macao": {
+    "name": "Makau",
+    "en": "Macao",
+    "english": "Macao",
+    "tagline": "Temukan tempat untuk langkah berikutnya",
+    "taglineEn": "Find a place for your next chapter",
+    "alt": "Ilustrasi perjalanan studi dunia",
+    "altEn": "An illustration of a worldwide study journey"
+  },
+  "poland": {
+    "name": "Polandia",
+    "en": "Poland",
+    "english": "Poland",
+    "tagline": "Temukan tempat untuk langkah berikutnya",
+    "taglineEn": "Find a place for your next chapter",
+    "alt": "Ilustrasi perjalanan studi dunia",
+    "altEn": "An illustration of a worldwide study journey"
+  },
+  "portugal": {
+    "name": "Portugal",
+    "en": "Portugal",
+    "english": "Portugal",
+    "tagline": "Temukan tempat untuk langkah berikutnya",
+    "taglineEn": "Find a place for your next chapter",
+    "alt": "Ilustrasi perjalanan studi dunia",
+    "altEn": "An illustration of a worldwide study journey"
+  }
+}

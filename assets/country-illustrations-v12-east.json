@@ -1,0 +1,175 @@
+{
+  "version": 12,
+  "batch": "east",
+  "date": "2026-12-08",
+  "visual_direction": "Brighter varied country palettes in the original simple flat geometric NextMajor family.",
+  "source_commit": "c7d96fdd5b7bc1c7be1fd668003ef30b24fb5e26",
+  "assets": [
+    {
+      "id": "argentina",
+      "path": "assets/countries/argentina.webp",
+      "width": 900,
+      "height": 600,
+      "bytes": 34370,
+      "sha256": "b47f06e13c1f5d9d348c07a97dc4e14739f030d87ffabae1e8e3d08dea22dab5",
+      "generator": "image_gen.imagegen",
+      "prompt": "Create one wide landscape illustration for Argentina for a student destination card. Match the exact simple flat geometric vector travel-poster visual language of the two attached style-reference illustrations: broad angular shapes, flat color blocks, simple small cream clouds, simple round sun, minimal clean line accents. For ARGENTINA show Buenos Aires: tall cream Obelisk slightly left of center, rows of simple colorful coral, ochre and pale-blue architecture around a spacious avenue, lush dark-teal trees as foreground accents. Main palette distinctly SKY BLUE (#9FDCEC), coral (#F18B7A), ochre (#E5B054), teal (#287D80), cream (#FFF4DC). Much brighter and more colorful than the reference without neon. Do not use beige sky or uniform sage green. Keep the composition very simple and friendly, crisp vector geometry rather than detailed painting; no photorealism, no watercolor, no granular texture, no text, labels, borders, rounded frame or card UI. Fill entire 3:2 landscape canvas, at least900x600. Landmark fits within central 80% width and 65% height so a wide 15:8 card crop remains legible.",
+      "generated_source": "/workspace/scratch/1ea1a69eeddf/generated_images/exec-fbc00f72-4de4-49a1-8b97-8eb54a45297d.png",
+      "archived_source": "/workspace/scratch/1ea1a69eeddf/v12-art-east/argentina.png",
+      "reference_paths": [
+        "/workspace/scratch/1ea1a69eeddf/v11-countries/references/indonesia.png",
+        "/workspace/scratch/1ea1a69eeddf/v11-countries/references/singapore.png"
+      ],
+      "processing": "Generated 1536x1024 PNG, converted RGB and resized to900x600 with LANCZOS, encoded WebP quality88/method6. No creative recoloring or compositing in post-processing.",
+      "visual_review": "Inspected generated output individually: broad geometric shapes, distinctive requested palette, recognizable landmark silhouette, no letters/frame/UI. Subtle generated tonal variation remains in large color regions; no painterly detail.",
+      "suggested_alt": {
+        "id": "Obelisk dan bangunan warna-warni di Buenos Aires.",
+        "en": "The Obelisk and colorful architecture in Buenos Aires."
+      }
+    },
+    {
+      "id": "hongkong",
+      "path": "assets/countries/hongkong.webp",
+      "width": 900,
+      "height": 600,
+      "bytes": 17156,
+      "sha256": "f067099c4e640b93a1f4884f522cb33d6b55a1495477895ce7bccb86255d47a4",
+      "generator": "image_gen.imagegen",
+      "prompt": "Recreate the first attached Hong Kong destination illustration in the simple flat geometric vector visual style of the second attached original Singapore scene, but with a distinctly colorful BLUE-HOUR DUSK palette. One uncluttered wide landscape travel-poster scene: Victoria Harbour, simplified Hong Kong skyline featuring the angular Bank of China Tower and tall rounded IFC, low distant hill, a traditional three-sail coral red junk boat in the foreground. Flat deep navy (#263658) silhouettes, lavender/periwinkle sky (#A7ADE4), teal/turquoise harbor (#31959F), coral/orange sail accents (#F2816B), cream crescent moon and just a few warm-lit windows. No pale yellow sky, no monochrome sage. Friendly crisp shapes, broad planar color, few restrained line details, much simpler than a painting. No text, letters, card UI, frame, border, gradients, painterly texture, photorealism. Full-bleed 3:2 landscape, at least900x600; skyline and boat centered within safe wide-card crop.",
+      "generated_source": "/workspace/scratch/1ea1a69eeddf/generated_images/exec-c20eb55e-3354-461b-b3ea-85354b797c1d.png",
+      "archived_source": "/workspace/scratch/1ea1a69eeddf/v12-art-east/hongkong.png",
+      "reference_paths": [
+        "assets/countries/hongkong.webp at source commit c7d96fdd5b7bc1c7be1fd668003ef30b24fb5e26",
+        "/workspace/scratch/1ea1a69eeddf/v11-countries/references/singapore.png"
+      ],
+      "processing": "Generated 1536x1024 PNG, converted RGB and resized to900x600 with LANCZOS, encoded WebP quality88/method6. No creative recoloring or compositing in post-processing.",
+      "visual_review": "Inspected generated output individually: broad geometric shapes, distinctive requested palette, recognizable landmark silhouette, no letters/frame/UI. Subtle generated tonal variation remains in large color regions; no painterly detail."
+    },
+    {
+      "id": "hungary",
+      "path": "assets/countries/hungary.webp",
+      "width": 900,
+      "height": 600,
+      "bytes": 20044,
+      "sha256": "9d65f4fa13d4a1833cde597d9f8f3fa631e9a69717877f95d07ed04203579301",
+      "generator": "image_gen.imagegen",
+      "prompt": "Edit the attached Hungary travel illustration into a brighter colorful edition while preserving its simple original geometric vector structure. Keep the Hungarian Parliament Building recognizable: long symmetrical pale-ochre palace with pointed spires and central domed tower across the Danube, a small cream ferry in front. Change palette decisively: rose-pink sky (#F3B9C8), salmon circle sun (#F18480), pale coral clouds, warm ivory and ochre facade (#F8D58C), deep terracotta roofs, cobalt/periwinkle blue river (#416FA8), distant hills in dusty violet. Friendly flat vector geometry, very few architectural details, large clear color blocks, clean silhouettes. Match the broad simple shapes of attached original Singapore style reference. No beige sky or all-sage palette, no realism, painterly marks, grain, text, borders, frame or UI. Full-bleed 3:2 landscape at least900x600. Keep central dome and ferry safe within a wide15:8 card crop.",
+      "generated_source": "/workspace/scratch/1ea1a69eeddf/generated_images/exec-e5ac1b45-4e50-466a-8bfa-84964fe61cd1.png",
+      "archived_source": "/workspace/scratch/1ea1a69eeddf/v12-art-east/hungary.png",
+      "reference_paths": [
+        "assets/countries/hungary.webp at source commit c7d96fdd5b7bc1c7be1fd668003ef30b24fb5e26",
+        "/workspace/scratch/1ea1a69eeddf/v11-countries/references/singapore.png"
+      ],
+      "processing": "Generated 1536x1024 PNG, converted RGB and resized to900x600 with LANCZOS, encoded WebP quality88/method6. No creative recoloring or compositing in post-processing.",
+      "visual_review": "Inspected generated output individually: broad geometric shapes, distinctive requested palette, recognizable landmark silhouette, no letters/frame/UI. Subtle generated tonal variation remains in large color regions; no painterly detail."
+    },
+    {
+      "id": "ireland",
+      "path": "assets/countries/ireland.webp",
+      "width": 900,
+      "height": 600,
+      "bytes": 13422,
+      "sha256": "3b7cedd47e3019d6657138eb8f9d699f3c688a4d24fa424346ea45960eb369dd",
+      "generator": "image_gen.imagegen",
+      "prompt": "Regenerate the attached Ireland destination scene in the same very simple flat geometric vector style, now with a distinctly brighter fresh emerald and turquoise palette. Show the Cliffs of Moher receding rightward into the Atlantic; one tiny stone lookout tower on the left cliff top. Huge clean angular emerald/forest-green cliff faces with a few flat lighter strata, vivid lush green grassy tops, turquoise ocean with only five short cream wave lines, bright airy turquoise-blue sky, a coral-orange round sun and two simple cream cloud shapes. Broad crisp planar polygons, minimal detail, warm optimistic travel-card illustration. Keep the simplicity of the original reference, not a detailed painting. No text, border, frame, UI, photographic lighting, watercolor, grain or tiny vegetation detail. Full-bleed3:2 landscape at least900x600 with major silhouettes safely inside wide-card crop. Palette #B9EAE7 sky, #288D78 grass, #145F5D cliff, #26AFC0 sea, #FF9870 sun, #FFF6DB clouds.",
+      "generated_source": "/workspace/scratch/1ea1a69eeddf/generated_images/exec-6a86dd31-8203-4d13-9edc-4172248664ed.png",
+      "archived_source": "/workspace/scratch/1ea1a69eeddf/v12-art-east/ireland.png",
+      "reference_paths": [
+        "assets/countries/ireland.webp at source commit c7d96fdd5b7bc1c7be1fd668003ef30b24fb5e26",
+        "/workspace/scratch/1ea1a69eeddf/v11-countries/references/indonesia.png"
+      ],
+      "processing": "Generated 1536x1024 PNG, converted RGB and resized to900x600 with LANCZOS, encoded WebP quality88/method6. No creative recoloring or compositing in post-processing.",
+      "visual_review": "Inspected generated output individually: broad geometric shapes, distinctive requested palette, recognizable landmark silhouette, no letters/frame/UI. Subtle generated tonal variation remains in large color regions; no painterly detail."
+    },
+    {
+      "id": "malaysia",
+      "path": "assets/countries/malaysia.webp",
+      "width": 900,
+      "height": 600,
+      "bytes": 23640,
+      "sha256": "c2d321c8dbf0aec196254cceda31de0900c730124df7144a20be3f517a391c44",
+      "generator": "image_gen.imagegen",
+      "prompt": "Regenerate attached Malaysia travel illustration in the same simple broad geometric vector style as original Singapore reference. Kuala Lumpur: Petronas Twin Towers with recognizable stepped twin pinnacles and connecting skybridge, KL Tower to the right in distance, small simplified skyline and tropical park/palm silhouettes. A distinctly COLORFUL TROPICAL palette: deep blue-teal towers (#246A83), bright powder-blue sky (#B5E2ED), large coral-orange sun (#F58062), mint/jade park (#62B59A), dark-teal palms (#175B5B), warm ivory highlights (#FFF1D0). High enough chroma to feel lively without neon. Keep structures simple flat color blocks with only a few straight vertical highlights; no detailed rendering, photo lighting, grain, painterly texture, text, labels, card UI, border or frame. Full-bleed3:2 landscape at least900x600, reserve skyline central80% width and towers within central70%height for wide-card crop.",
+      "generated_source": "/workspace/scratch/1ea1a69eeddf/generated_images/exec-7a5560ac-4d9f-4471-ab86-039670331faa.png",
+      "archived_source": "/workspace/scratch/1ea1a69eeddf/v12-art-east/malaysia.png",
+      "reference_paths": [
+        "assets/countries/malaysia.webp at source commit c7d96fdd5b7bc1c7be1fd668003ef30b24fb5e26",
+        "/workspace/scratch/1ea1a69eeddf/v11-countries/references/singapore.png"
+      ],
+      "processing": "Generated 1536x1024 PNG, converted RGB and resized to900x600 with LANCZOS, encoded WebP quality88/method6. No creative recoloring or compositing in post-processing.",
+      "visual_review": "Inspected generated output individually: broad geometric shapes, distinctive requested palette, recognizable landmark silhouette, no letters/frame/UI. Subtle generated tonal variation remains in large color regions; no painterly detail."
+    },
+    {
+      "id": "newzealand",
+      "path": "assets/countries/newzealand.webp",
+      "width": 900,
+      "height": 600,
+      "bytes": 16114,
+      "sha256": "c92a39f1880b018e793293ced8c361bde01859ac042135d853ed79eaf7669e2f",
+      "generator": "image_gen.imagegen",
+      "prompt": "Edit the attached New Zealand destination scene, preserving the SIMPLE flat geometric vector illustration family. Show Milford Sound: angular Mitre Peak left of center, pale snowcap, layered mountain ridges, a narrow white waterfall on a right cliff, a little cream boat on water. Transform the sleepy beige/sage palette into clear sunny color: glacier blue sky (#B8E5F6), brilliant turquoise/azure water (#379FBD), mountain shaded faces in deep oceanblue (#225E83), fresh forestgreen sunny faces (#4F9C77), warm golden round sun (#F8C260), cream clouds and snow. Large flat triangles and clean sweeping hill shapes, minimal details and only a few straight water reflection lines. Keep broad two-dimensional color blocks with no photo rendering, painterly texture or grain, no letters, border, frame or card UI. Full3:2landscape at least900x600; mountain summit safely below15%top and boat above85%height for wide-card cropping.",
+      "generated_source": "/workspace/scratch/1ea1a69eeddf/generated_images/exec-e54d27f5-f524-4dd6-95d7-8eb61c99890c.png",
+      "archived_source": "/workspace/scratch/1ea1a69eeddf/v12-art-east/newzealand.png",
+      "reference_paths": [
+        "assets/countries/newzealand.webp at source commit c7d96fdd5b7bc1c7be1fd668003ef30b24fb5e26",
+        "/workspace/scratch/1ea1a69eeddf/v11-countries/references/indonesia.png"
+      ],
+      "processing": "Generated 1536x1024 PNG, converted RGB and resized to900x600 with LANCZOS, encoded WebP quality88/method6. No creative recoloring or compositing in post-processing.",
+      "visual_review": "Inspected generated output individually: broad geometric shapes, distinctive requested palette, recognizable landmark silhouette, no letters/frame/UI. Subtle generated tonal variation remains in large color regions; no painterly detail."
+    },
+    {
+      "id": "saudiarabia",
+      "path": "assets/countries/saudiarabia.webp",
+      "width": 900,
+      "height": 600,
+      "bytes": 20402,
+      "sha256": "0c8e7dff998b2ccd6ea0b23e4aeae61ab26aa3f99374e95cbbe3a3cf2b344280",
+      "generator": "image_gen.imagegen",
+      "prompt": "Regenerate this Saudi Arabia Hegra destination illustration in the original very simple geometric flat vector style, with a vivid distinctive desert palette. Central recognizable Qasr al-Farid standalone carved sandstone tomb, large blocky stone mass, stepped carved crown, two simple columns and dark rectangular entrance. Sweeping sand dunes with just three layers, a few dark teal palms at the sides. CLEAR BLUE sky (#92D3EB), large warm golden sun (#FFC875), rock in burnt terracotta/coral (#CF6748) with golden sandstone/cream carved details (#F3BC73), dunes in warm rust and peach. No yellow-beige sky, no uniform sage, no photorealism, detailed stone texture, watercolor, tiny patterns or grain. Crisp broad two-dimensional shapes, just enough simple details to recognize landmark. No letters/text/UI/frame/border. Fullbleed3:2landscape at least900x600. Main tomb stayscentral and fits15:8cropping without losing crown/base.",
+      "generated_source": "/workspace/scratch/1ea1a69eeddf/generated_images/exec-48c03872-503f-4f70-b03c-f95e652291a9.png",
+      "archived_source": "/workspace/scratch/1ea1a69eeddf/v12-art-east/saudiarabia.png",
+      "reference_paths": [
+        "assets/countries/saudiarabia.webp at source commit c7d96fdd5b7bc1c7be1fd668003ef30b24fb5e26",
+        "/workspace/scratch/1ea1a69eeddf/v11-countries/references/indonesia.png"
+      ],
+      "processing": "Generated 1536x1024 PNG, converted RGB and resized to900x600 with LANCZOS, encoded WebP quality88/method6. No creative recoloring or compositing in post-processing.",
+      "visual_review": "Inspected generated output individually: broad geometric shapes, distinctive requested palette, recognizable landmark silhouette, no letters/frame/UI. Subtle generated tonal variation remains in large color regions; no painterly detail."
+    },
+    {
+      "id": "taiwan",
+      "path": "assets/countries/taiwan.webp",
+      "width": 900,
+      "height": 600,
+      "bytes": 22248,
+      "sha256": "5aafa7dc1d129aeb8fed67e602be1a50107af29d964710725701b6be5d7ca3df",
+      "generator": "image_gen.imagegen",
+      "prompt": "Regenerate attached Taiwan destination scene, preserving original simple flat geometric vector style and composition: recognizable Taipei101 stepped green-blue tower, a small traditional pavilion lower-left in a quiet park, layered broad mountains, one or two simplified trees. Make it distinctly colorful with ROSE/SALMON sunset sky (#F6C0B7), a round deepcoral sun (#F18972), fresh jade hillside (#5FA892), deep teal Taipei101 (#247D84), distant blueviolet mountains (#8999BB), orange-red pavilion roof (#C85F4D), cream accents. Keep high contrast but soft pleasant travel-illustration color. Broad planar polygons with very few line accents, exactly the simplicity of supplied Indonesia/Singapore family. No beige/sage monochrome palette, no tiny windows, detailed foliage, painterly grain, photographic lighting, gradients, text, frame/border or card UI. Full3:2landscape at least900x600, tower tip below14%top so entire landmark survives15:8center crop.",
+      "generated_source": "/workspace/scratch/1ea1a69eeddf/generated_images/exec-cb184887-0c8c-46de-9ef6-0ede55cc1528.png",
+      "archived_source": "/workspace/scratch/1ea1a69eeddf/v12-art-east/taiwan.png",
+      "reference_paths": [
+        "assets/countries/taiwan.webp at source commit c7d96fdd5b7bc1c7be1fd668003ef30b24fb5e26",
+        "/workspace/scratch/1ea1a69eeddf/v11-countries/references/singapore.png"
+      ],
+      "processing": "Generated 1536x1024 PNG, converted RGB and resized to900x600 with LANCZOS, encoded WebP quality88/method6. No creative recoloring or compositing in post-processing.",
+      "visual_review": "Inspected generated output individually: broad geometric shapes, distinctive requested palette, recognizable landmark silhouette, no letters/frame/UI. Subtle generated tonal variation remains in large color regions; no painterly detail."
+    },
+    {
+      "id": "turkey",
+      "path": "assets/countries/turkey.webp",
+      "width": 900,
+      "height": 600,
+      "bytes": 18398,
+      "sha256": "0e5a38f0acb78177ff455d6101c264c3fb636b4d625fc7e7c0c73715af0035eb",
+      "generator": "image_gen.imagegen",
+      "prompt": "Regenerate attached Türkiye/Istanbul travel illustration with brighter varied colors while preserving the original simple FLAT geometric vector family. Composition: simplified recognizable Hagia Sophia on the shore with broad central dome, four minarets, gentle low skyline, a little white ferry on the Bosphorus, one dark cypress. Palette: coral-peach sky (#F5B8A1), cream small clouds and golden round sun, warm ochre/terracotta landmark (#D98A53) with cream dome highlights, turquoise water (#249EA7), darkteal roofs and shoreline (#22676B), blue-grey distant buildings. Bold clear silhouette, generous simple shapes and only minimal arches/water line accents. Keep simplicity, no highly detailed architectural rendering, photorealism, painterly texture, gradients, grain, words, UI, frame or border. Fullbleed3:2landscape at least900x600. All four minaret tips and the ferry within central75%vertical region for wide15:8card crop.",
+      "generated_source": "/workspace/scratch/1ea1a69eeddf/generated_images/exec-f8f6e602-e703-4a57-ab55-3ac46ec938eb.png",
+      "archived_source": "/workspace/scratch/1ea1a69eeddf/v12-art-east/turkey.png",
+      "reference_paths": [
+        "assets/countries/turkey.webp at source commit c7d96fdd5b7bc1c7be1fd668003ef30b24fb5e26",
+        "/workspace/scratch/1ea1a69eeddf/v11-countries/references/singapore.png"
+      ],
+      "processing": "Generated 1536x1024 PNG, converted RGB and resized to900x600 with LANCZOS, encoded WebP quality88/method6. No creative recoloring or compositing in post-processing.",
+      "visual_review": "Inspected generated output individually: broad geometric shapes, distinctive requested palette, recognizable landmark silhouette, no letters/frame/UI. Subtle generated tonal variation remains in large color regions; no painterly detail."
+    }
+  ]
+}

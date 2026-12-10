@@ -1,0 +1,154 @@
+{
+  "version": "V14",
+  "date": "2026-12-08",
+  "timezone": "Asia/Jakarta",
+  "generator": "Built-in image_gen.imagegen",
+  "authorization": "Product Lead explicitly requested a regenerated seamless hero and price-specific animated Traktir scenes. Existing Majo identity preserved.",
+  "purpose": "Continuous panoramic art removes the visible Journey hero seam. Separate transparent food poses let the selected contribution change the mascot scene without embedding UI text or pretending to process a payment.",
+  "processing": "Native PNG generated with references, visually reviewed, then proportionally downscaled and encoded as WebP quality 88, method 6. No compositing, color replacement or background removal after generation.",
+  "assets": [
+    {
+      "id": "hero",
+      "source": "/workspace/scratch/1ea1a69eeddf/generated_images/exec-140a4425-65e7-4fe2-98bb-236611761a56.png",
+      "source_size": [
+        2172,
+        724
+      ],
+      "asset": "assets/journey-hero-v14.webp",
+      "size": [
+        1800,
+        600
+      ],
+      "mode": "RGB",
+      "bytes": 20188,
+      "sha256": "ad45068f01207dac29b16712a121252415bb2019e2beb94037479bcf5d127389",
+      "prompt": "Use case: illustration-story. Asset type: wide seamless website Journey hero backdrop, about 3:1 landscape ratio. Use attached six-country image only as a reference for the flat geometric travel-poster illustration style and pastel palette, not the dark UI frame or labels. Draw a single continuous illustrated Japan landscape: softly peach-cream open sky across the FULL width, a coral sun, Mount Fuji and a small vermilion torii gate concentrated in the RIGHTMOST 35%, muted blue-grey/teal lake and low pastel hills along the bottom edge. The left 60% must be very calm plain warm cream with only the faintest low landscape at the bottom, because real HTML heading and buttons go there. All scenery merges naturally across width; no hard vertical seam, no split panels or card, no overlaid rectangular scrim, no border. Use simple crisp polygonal shapes and soft restrained print texture, pale salmon cloud accents, quiet slate-blue and teal terrain. Nothing photographic. No panda, no characters, no words, no lettering, no logo, no watermark. Leave the middle-right foreground free for a separate existing red-panda mascot overlay. Entire artwork is a full-bleed panorama, not a screenshot.",
+      "reference": "/workspace/scratch/1ea1a69eeddf/upload/image(8).webp",
+      "transparent_background": false,
+      "visual_review": "Continuous 3:1 panorama, left 60% pale cream/peach reading area, Mt Fuji and torii on right, no vertical panel seam, no baked-in text or mascot."
+    },
+    {
+      "id": "noodles",
+      "source": "/workspace/scratch/1ea1a69eeddf/generated_images/exec-b969c721-f58b-4a9b-a666-568b98eedc6e.png",
+      "source_size": [
+        1254,
+        1254
+      ],
+      "asset": "assets/majo-v14/noodles.webp",
+      "size": [
+        600,
+        600
+      ],
+      "mode": "RGBA",
+      "bytes": 46092,
+      "sha256": "646d69df0f38609eeeb9679eeba50a0b5bfeb6f89f8a1d2a93862675af6fbd01",
+      "alpha_extrema": [
+        0,
+        255
+      ],
+      "alpha_bbox": [
+        0,
+        4,
+        583,
+        580
+      ],
+      "transparent_pixel_count": 204210,
+      "prompt": "Use case: identity-preserve. Asset type: isolated NextMajor Majo mascot variant for a Traktir support selector. Reference image is the existing Majo coffee illustration; preserve this EXACT recognizable red panda: saturated warm orange head, cream brow/cheek/muzzle patches, pink round cheeks, dark chocolate ears/paws and nose, big striped orange tail, navy graduation cap with small golden tassel, navy outfit, rounded soft illustration shading. Change the action to Majo cheerfully eating a bowl of Indonesian instant fried noodles topped with one clearly visible fried egg. One paw holds the small blue-ivory bowl on lap, other paw raises a fork with a few noodles; smiling face, eyes open or joyful. Food must read as noodles and fried egg at thumbnail size; no packaging or words. Full seated body, both feet and complete tail visible, simple centered composition with 8% transparent margin all around, balanced weight, no ground plane. Same friendly character quality as reference, not realistic, not a different fox or bear. True transparent alpha background, no solid background, no shadow rectangle, no text, no logo, no watermark.",
+      "reference": "assets/majo-v12/support.webp",
+      "transparent_background": true,
+      "visual_review": "Majo identity and outfit matched; complete body, feet, tail and cap; requested food visible; no clipped anatomy or text. Native transparent alpha preserved.",
+      "price_idr": 15000,
+      "food": "Instant noodles with fried egg",
+      "opaque_bbox": [
+        107,
+        47,
+        516,
+        562
+      ]
+    },
+    {
+      "id": "coffee",
+      "source": "/workspace/scratch/1ea1a69eeddf/generated_images/exec-69d1e692-8758-484a-8902-2df6e759b88e.png",
+      "source_size": [
+        1254,
+        1254
+      ],
+      "asset": "assets/majo-v14/coffee.webp",
+      "size": [
+        600,
+        600
+      ],
+      "mode": "RGBA",
+      "bytes": 42460,
+      "sha256": "fed66fb9fba0eca46c848ea2512d8860ad1ee7ca76d6b1cc1d06af9d4e60056d",
+      "alpha_extrema": [
+        0,
+        255
+      ],
+      "alpha_bbox": [
+        66,
+        25,
+        557,
+        588
+      ],
+      "transparent_pixel_count": 206902,
+      "prompt": "Use case: identity-preserve. Asset type: isolated NextMajor Majo mascot variant for a Traktir support selector. Reference is the official existing Majo coffee pose. Preserve this EXACT recognizable red panda identity and drawing style: warm orange head, cream brow/cheek/muzzle patches, pink round cheeks, chocolate ears/paws and nose, large striped orange tail, navy graduation cap with small golden tassel, navy outfit, softly shaded rounded illustration. Majo sits contentedly holding a warm orange ceramic cup of coffee in both paws, heart-shaped latte foam and two small visible curls of cream steam, delighted relaxed smile. The coffee cup is clear at thumbnail size. Complete seated body with both feet, complete tail, cap and tassel inside frame with 8% transparent margin. No scene or ground plane. True transparent alpha background, no solid color, no background rectangle, no text, no lettering or logo, no watermark. Match the reference closely; do not redesign the character.",
+      "reference": "assets/majo-v12/support.webp",
+      "transparent_background": true,
+      "visual_review": "Majo identity and outfit matched; complete body, feet, tail and cap; requested food visible; no clipped anatomy or text. Native transparent alpha preserved.",
+      "price_idr": 25000,
+      "food": "Coffee",
+      "opaque_bbox": [
+        107,
+        47,
+        515,
+        561
+      ]
+    },
+    {
+      "id": "rendang",
+      "source": "/workspace/scratch/1ea1a69eeddf/generated_images/exec-181a8fe8-2794-477d-abe3-bdd9f7e6d205.png",
+      "source_size": [
+        1254,
+        1254
+      ],
+      "asset": "assets/majo-v14/rendang.webp",
+      "size": [
+        600,
+        600
+      ],
+      "mode": "RGBA",
+      "bytes": 45992,
+      "sha256": "a6d71a7936b7f79555f0543f6b550ad60019a61fe1de9d0e663f01e204bb30e9",
+      "alpha_extrema": [
+        0,
+        255
+      ],
+      "alpha_bbox": [
+        103,
+        18,
+        545,
+        589
+      ],
+      "transparent_pixel_count": 205110,
+      "prompt": "Use case: identity-preserve. Asset type: isolated NextMajor Majo mascot variant for a Traktir support selector. Reference is the existing official Majo coffee illustration. Preserve EXACT recognizable red panda identity and illustrated rendering: warm orange head, cream brow/cheek/muzzle patches, rosy cheeks, chocolate ears/paws and nose, big striped orange tail, navy graduation cap with golden tassel, navy outfit, warm soft rounded shading. Change the action to Majo happily eating Indonesian nasi rendang: a small ivory plate on lap with a mound of white rice, clearly dark-brown pieces of beef rendang, a small green vegetable garnish and red sambal. One paw supports plate, other holds a spoon beside it, enthusiastic smile. Make rice and dark rendang recognisable even small. Entire seated body, both feet, full tail and cap inside frame, 8% transparent margin on every side. No table or background scene, no ground plane. True transparent alpha background; no solid color or shadow rectangle. No text, no logo or packaging, no watermark. Match the existing character, not a different animal.",
+      "reference": "assets/majo-v12/support.webp",
+      "transparent_background": true,
+      "visual_review": "Majo identity and outfit matched; complete body, feet, tail and cap; requested food visible; no clipped anatomy or text. Native transparent alpha preserved.",
+      "price_idr": 50000,
+      "food": "Nasi rendang",
+      "opaque_bbox": [
+        106,
+        46,
+        514,
+        562
+      ]
+    }
+  ],
+  "integration_notes": [
+    "Hero should be a single full-bleed img under HTML copy; fetchpriority high and intrinsic 1800x600 dimensions.",
+    "Mascots are 600x600 RGBA and intended to use object-fit contain. Use separate real text for food, price and contribution status.",
+    "Assets are static images. Parent implements and verifies finite animation, replay control and reduced-motion behavior.",
+    "No existing assets were overwritten and no payment destination or QR payload changed."
+  ]
+}

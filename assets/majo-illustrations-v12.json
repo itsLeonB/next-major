@@ -1,0 +1,85 @@
+{
+  "version": 12,
+  "generatedAt": "2026-12-08",
+  "method": "Native image_gen tool, one call per asset",
+  "identityReference": "Existing assets/mascot.js, majoSVG('wave'), rendered to PNG for image generation.",
+  "style": "Polished 2.5D sticker, exact Majo red-panda face, orange/cream/brown fur and navy graduation cap.",
+  "processing": "Resized to 600x600 WebP with alpha preserved. No creative recoloring or generative editing outside image_gen.",
+  "assets": [
+    {
+      "key": "explore",
+      "file": "assets/majo-v12/explore.webp",
+      "originalGeneratedFile": "/workspace/scratch/1ea1a69eeddf/generated_images/exec-1f6852d3-23de-4117-9180-6a9fcf545b4d.png",
+      "prompt": "Use case: stylized-concept. Create one transparent-background mascot asset for the NextMajor study-planning app. Reference image is Majo's exact established identity, not a UI screenshot to reproduce. Retain Majo's large rounded orange red-panda head, cream white cheeks/muzzle and two cream eyebrow patches, dark brown paws and ears, orange/brown striped bushy tail, navy graduation mortarboard with gold tassel and little navy neck scarf. Reinterpret as a polished friendly 2.5D sticker illustration, clean smooth shapes, soft cel shading and restrained highlights, no fuzzy realistic fur. Full body, cute compact proportions, front three-quarter angle, warm curious smile. Pose: explorer holding a small unfolded turquoise and cream map in one paw and a small blue-and-mint globe in the other. Props simple and recognizable at 120 pixels. Keep face unobstructed. Center the complete character on a square transparent canvas, generous 10 percent empty space around ears, feet and tail, no backdrop, no floor plane, no sticker outline, no lettering, no words, no extra characters. Deliver a genuine alpha-transparent cutout.",
+      "review": "Full character and props visible; consistent identity; transparent alpha requested.",
+      "width": 600,
+      "height": 600,
+      "bytes": 47168,
+      "sha256": "6b381882a696b396b62d9b9b2811dd922bf3b23e09c90bb5f5298dc3984d3c7b",
+      "alphaExtrema": [
+        0,
+        255
+      ]
+    },
+    {
+      "key": "calendar",
+      "file": "assets/majo-v12/calendar.webp",
+      "originalGeneratedFile": "/workspace/scratch/1ea1a69eeddf/generated_images/exec-7af395dc-fd2c-46a4-bc3f-774e5dbfccd8.png",
+      "prompt": "Use case: stylized-concept. Generate one new transparent mascot pose for NextMajor. Image 1 establishes Majo's identity; image 2 establishes the polished 2.5D illustration style and exact face/proportions to match across the set. Keep this same orange and brown red panda, cream cheek/muzzle and eyebrow patches, navy graduation cap with gold tassel, dark paws, navy neck scarf, striped bushy tail. Pose for a calendar page: full-body Majo standing proudly, holding a coral-red and cream ring-bound monthly date planner against its torso in the left paw, a golden pencil in the right paw ready to mark the planner. Planner shows a simple neat grid with one coral circle, but no numerals, letters, or words. Face unobstructed, open friendly smile. Smooth cel-shaded rounded 2.5D sticker illustration, clean color transitions, restrained highlights, no fur texture. Center complete character on a square genuinely transparent alpha canvas with 10 percent padding, feet and tail fully visible. No background, no floor, no sticker outline, no text, no watermark, no extra characters.",
+      "review": "Full character and props visible; consistent identity; transparent alpha requested.",
+      "width": 600,
+      "height": 600,
+      "bytes": 44058,
+      "sha256": "e457aae2669d4895e30a4a8eded0fe7901a39c17f5b9e878e02a5ae48993d1a6",
+      "alphaExtrema": [
+        0,
+        255
+      ]
+    },
+    {
+      "key": "plans",
+      "file": "assets/majo-v12/plans.webp",
+      "originalGeneratedFile": "/workspace/scratch/1ea1a69eeddf/generated_images/exec-4d1b9c30-a8cd-48dd-9ad3-cb54f185a227.png",
+      "prompt": "Use case: stylized-concept. Create one transparent mascot illustration for the My plans page of NextMajor. Reference1 is the established Majo identity; reference2 defines the new polished 2.5D sticker style, match its head/face, proportions, finish and palette exactly. Same orange and brown red panda, cream muzzle/cheeks/eyebrows, navy graduation mortarboard with gold tassel, navy neckscarf, brown paws and orange/brown striped tail. Pose: full-body Majo stepping slightly forward with a confident happy closed-mouth smile, carrying a turquoise document folder against the body. Three simple cream paper sheets peek from the folder, top sheet shows two teal check marks and blank lines, no letters or numerals. One paw holds the folder and the other paw gives a modest thumbs-up. Character is organized and proud, face unobstructed. Clean rounded forms with soft cel shading and restrained depth, no photographic fur. Square true alpha-transparent canvas, 10 percent clear padding around whole character, cap and tail and feet entirely visible. No background/floor/sticker outline/words/watermark/extra characters.",
+      "review": "Full character and props visible; consistent identity; transparent alpha requested.",
+      "width": 600,
+      "height": 600,
+      "bytes": 44888,
+      "sha256": "6f2b6bb9b9790ea80d46825f4c1c22b6de52711a99db67bbca9930171f32d0ff",
+      "alphaExtrema": [
+        0,
+        255
+      ]
+    },
+    {
+      "key": "support",
+      "file": "assets/majo-v12/support.webp",
+      "originalGeneratedFile": "/workspace/scratch/1ea1a69eeddf/generated_images/exec-306f9d29-5fd3-43ed-bec3-022aa0a5722e.png",
+      "prompt": "Use case: stylized-concept. Create a transparent illustration of Majo hosting a small coffee counter for the Traktir support page in NextMajor. Reference1 is exact established character identity and reference2 is the new polished 2.5D sticker finish to match. Keep this same compact orange and brown red panda with cream cheeks/muzzle/eyebrows, dark paws, striped bushy tail and navy graduation mortarboard with gold tassel. Dress Majo in a simple dark navy barista apron with a tiny cream coffee-cup pictogram, no lettering. Pose full-body, seated comfortably with both paws holding a large orange ceramic mug forward as an invitation, smiling warmly with delighted softly curved eyes. Two small cream steam curls above the mug, contained inside the canvas. Rounded smooth shapes, soft cel shading, restrained highlights and depth, no realistic fur. Entire character centered in square true alpha-transparent canvas with 10 percent breathing room around ears, feet, tail and steam. No counter, background, floor, sticker outline, text, watermark or additional characters.",
+      "review": "Full character and props visible; consistent identity; transparent alpha requested.",
+      "width": 600,
+      "height": 600,
+      "bytes": 42078,
+      "sha256": "503b9b60138ba404fc8092b58350c2e4a82af54dad272701351f9bf124dacb4d",
+      "alphaExtrema": [
+        0,
+        255
+      ]
+    },
+    {
+      "key": "account",
+      "file": "assets/majo-v12/account.webp",
+      "originalGeneratedFile": "/workspace/scratch/1ea1a69eeddf/generated_images/exec-19ec3bd4-2fb5-418d-b283-33cc2590e04c.png",
+      "prompt": "Use case: stylized-concept. Create one transparent Majo illustration for account/profile and settings pages of NextMajor. Reference1 establishes the original identity and reference2 the new polished 2.5D sticker rendering; match its face, orange/brown/cream palette, body proportions and navy graduation cap exactly. Character has cream eyebrows and cheek/muzzle patches, dark brown paws, navy mortarboard with gold tassel, navy neck scarf, orange/brown striped tail. Pose: full body Majo stands in a friendly welcoming posture, one paw lifted in a wave with visible paw pads, other paw holds a small coral-orange student-card holder with a cream card. The card carries only a simple navy graduation-cap pictogram and two short neutral lines, absolutely no personal name, portrait, number or lettering. Happy open eyes and relaxed smile, face clearly visible. Soft cel shading, smooth rounded shapes, restrained 2.5D depth, not plush or photorealistic. Square genuinely alpha-transparent background, complete cap/ears/feet/tail within frame, about10 percent clear margins. No floor/background/sticker outline/text/watermark/extra characters.",
+      "review": "Full character and props visible; consistent identity; transparent alpha requested.",
+      "width": 600,
+      "height": 600,
+      "bytes": 42636,
+      "sha256": "4a4e2403841013e5ab23cc4133cf880e2edce1f3577ddc45247f00d19d678c35",
+      "alphaExtrema": [
+        0,
+        255
+      ]
+    }
+  ]
+}

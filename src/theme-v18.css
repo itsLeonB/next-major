@@ -1,0 +1,133 @@
+/* V18: a clear start action, a connected Majo reply and an inset mobile dock. */
+.topbar { flex-wrap:wrap; gap:8px; }
+.topbar-right { max-width:100%; gap:8px; }
+.header-start { min-height:44px; padding:10px 16px; font-size:.875rem; white-space:nowrap; }
+.topbar .profile-button { width:44px; min-width:44px; height:44px; min-height:44px; padding:10px; gap:0; border-radius:14px; }
+.topbar .profile-button::after { display:none; }
+.profile-menu-tools { display:flex; align-items:center; gap:4px; flex:none; }
+.profile-menu-tools .language-switch { min-width:44px; min-height:44px; padding:8px; font-size:.8125rem; }
+.profile-menu-tools .profile-menu-close { flex:none; }
+
+/* A single speaker and reply sit together in normal flow. */
+.hero-continuous .hero-art { display:flex; align-items:center; justify-content:center; padding:22px 20px; }
+.majo-companion { display:flex; flex-direction:column; align-items:center; width:min(100%,280px); gap:0; }
+.hero-continuous .hero-art .mascot-button { margin:0; border-radius:24px; }
+.hero-continuous .hero-art .majo-holder { width:210px; }
+.hero-majo-image { display:block; width:100%; height:auto; aspect-ratio:1; object-fit:contain; }
+.hero-continuous .hero-bubble {
+  display:block;
+  position:relative;
+  inset:auto;
+  width:100%;
+  max-width:244px;
+  margin:0;
+  padding:10px 14px;
+  border:1px solid #fff;
+  border-radius:18px;
+  background:#fffaf6;
+  color:var(--ink);
+  box-shadow:0 5px 16px rgba(97,62,38,.09),inset 0 1px 0 #fff;
+  text-align:left;
+  animation:majo-bubble-arrive .45s ease-out 1 both;
+}
+.hero-continuous .hero-bubble::after {
+  content:"";
+  position:absolute;
+  left:calc(50% - 6px);
+  bottom:-6px;
+  width:11px;
+  height:11px;
+  background:inherit;
+  border-right:1px solid #fff;
+  border-bottom:1px solid #fff;
+  transform:rotate(45deg);
+}
+.hero-speaker { display:block; margin-bottom:2px; color:var(--orange-dark); font-size:.75rem; font-weight:750; line-height:1.4; }
+.hero-message { display:block; min-height:3em; font-size:.875rem; line-height:1.5; }
+.majo-companion.is-reacting .hero-bubble { animation:majo-bubble-reply .65s ease-out 1 both; }
+.majo-companion.is-reacting .majo-animated { animation:majo-happy .9s ease-in-out 1 both; }
+@keyframes majo-bubble-arrive { from { opacity:.65; transform:translateY(5px) scale(.97); } to { opacity:1; transform:none; } }
+@keyframes majo-bubble-reply { 0%,100% { transform:none; } 40% { transform:translateY(-3px) rotate(-1deg); } 70% { transform:translateY(1px); } }
+@supports ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))) {
+  .hero-continuous .hero-bubble { background:rgba(255,253,250,.95); }
+}
+
+@media(max-width:760px) {
+  :root {
+    --dock-height:calc(3rem + 24px);
+    --dock-bottom:calc(10px + env(safe-area-inset-bottom,0px));
+    --dock-clearance:calc(var(--dock-height) + var(--dock-bottom) + 16px);
+  }
+  .sidebar {
+    inset:auto 10px var(--dock-bottom);
+    width:auto;
+    height:var(--dock-height);
+    min-height:72px;
+    padding:0;
+    border:1px solid rgba(255,255,255,.96);
+    border-radius:26px;
+    box-shadow:0 8px 26px rgba(51,48,46,.13),inset 0 1px 0 #fff;
+  }
+  .nav-list { height:100%; padding:5px; gap:3px; border-radius:inherit; grid-template-columns:repeat(5,minmax(3.25rem,1fr)); overflow-x:auto; overscroll-behavior-x:contain; scrollbar-width:none; }
+  .nav-list::-webkit-scrollbar { display:none; }
+  .nav-list .nav-item { min-height:0; height:100%; min-width:0; padding:5px 1px; gap:3px; border-radius:20px; font-size:.6875rem; white-space:nowrap; }
+  .nav-list .nav-item.active,.nav-list .nav-item.active:hover,.nav-list .support-nav.active {
+    color:var(--orange-dark);
+    background:#ffeadb;
+    box-shadow:inset 0 0 0 1px #e2ad8b,0 2px 5px rgba(110,64,30,.07);
+  }
+  .nav-list .nav-item:focus-visible { outline-offset:-3px; }
+  .nav-item .icon { width:20px; height:20px; }
+  .nav-count { top:1px; }
+  .main { padding-bottom:calc(var(--dock-clearance) + 16px); }
+  .compare-tray { bottom:var(--dock-clearance); }
+  .toast-container { bottom:var(--dock-clearance); }
+  .topbar-right { margin-left:auto; gap:6px; }
+  .header-start { padding:10px 12px; }
+}
+
+@media(max-width:540px) {
+  .hero-continuous .hero-copy { padding-bottom:8px; }
+  .hero-continuous .hero-caption { display:none; }
+  .hero-continuous .hero-art {
+    position:relative;
+    inset:auto;
+    width:auto;
+    height:auto;
+    min-height:0;
+    padding:0 20px 16px;
+    display:block;
+  }
+  .majo-companion { display:grid; grid-template-columns:minmax(0,1fr) 76px; gap:10px; align-items:center; width:100%; }
+  .hero-continuous .hero-art .majo-holder { width:76px; }
+  .hero-continuous .hero-bubble { display:block; width:100%; max-width:none; margin:0; padding:8px 11px; border-radius:16px; }
+  .hero-continuous .hero-bubble::after { left:auto; right:-6px; top:calc(50% - 6px); bottom:auto; border-bottom:0; border-top:1px solid #fff; }
+  .hero-speaker { font-size:.75rem; }
+  .hero-message { font-size:.8125rem; line-height:1.4; min-height:2.8em; }
+}
+
+@media(max-width:360px) {
+  .topbar-brand { font-size:1.03125rem; gap:5px; }
+  .topbar-brand .brand-mark { width:30px; height:30px; }
+  .topbar-brand .brand-mark img { width:28px; height:28px; }
+  .header-start { padding:10px; }
+  .hero-continuous .hero-art { padding:0 16px 14px; }
+  .majo-companion { grid-template-columns:minmax(0,1fr) 72px; gap:8px; }
+  .hero-continuous .hero-art .majo-holder { width:72px; }
+}
+
+@media(prefers-reduced-motion:reduce) {
+  .hero-bubble,.majo-companion.is-reacting .hero-bubble,.majo-companion.is-reacting .majo-animated { animation:none!important; transition:none!important; }
+}
+[data-motion="off"] .hero-bubble,[data-motion="off"] .majo-companion.is-reacting .hero-bubble,[data-motion="off"] .majo-companion.is-reacting .majo-animated { animation:none!important; transition:none!important; }
+@media(prefers-reduced-transparency:reduce) {
+  .hero-continuous .hero-bubble { background:#fff!important; }
+}
+@media(forced-colors:active) {
+  .hero-continuous .hero-bubble { background:Canvas; color:CanvasText; border-color:CanvasText; box-shadow:none; }
+  .hero-continuous .hero-bubble::after { border-color:CanvasText; }
+  .hero-speaker { color:CanvasText; }
+  .sidebar { background:Canvas; border-color:CanvasText; box-shadow:none; }
+  .nav-list .nav-item.active,.nav-list .nav-item.active:hover,.nav-list .support-nav.active { background:Highlight; color:HighlightText; border:1px solid HighlightText; box-shadow:none; }
+}
+

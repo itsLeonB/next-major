@@ -1,0 +1,130 @@
+{
+  "version": 13,
+  "batch": "east",
+  "date": "2026-12-08",
+  "visual_direction": "Regenerated from the user's original six country illustrations: pale cream, peach and sage skies; apricot sun; muted sage/teal landscapes; sandy ochre architecture; broad flat geometric forms.",
+  "source_commit": "cd45fa9a4c5e6fd3b49255330f87fdbb5f8263a0",
+  "generator": "image_gen.imagegen",
+  "reference_paths": [
+    "/workspace/scratch/1ea1a69eeddf/upload/image(8).webp"
+  ],
+  "assets": [
+    {
+      "id": "argentina",
+      "path": "assets/countries/argentina.webp",
+      "generated_source": "/workspace/scratch/1ea1a69eeddf/generated_images/exec-24076296-0933-4760-98f8-79f66a8036aa.png",
+      "archived_source": "/workspace/scratch/1ea1a69eeddf/v13-art-east/argentina.png",
+      "prompt": "Create one full-bleed 3:2 landscape destination illustration for NextMajor. The supplied six-scene image is STYLE AND COLOR REFERENCE ONLY: study the actual illustrations and discard every dark UI panel, card frame, label and typography. Match the same simple flat geometric vector travel-poster family: broad cut-paper planar shapes, almost no outlines, simple circles for sun, few cream rounded clouds, few horizontal cream water strokes, subtle paper softness but no painterly brushwork. Palette MUST stay restrained and pastel like reference: pale cream/peach or pale sage sky, salmon/apricot sun, muted sage and teal landscapes/water, sandy ochre and cream architecture. No saturated cobalt/royal blue, violet, neon, rainbow or dark sky. No text, letters, watermark, border, rounded frame, UI or people. Scene fills canvas; landmark within central 80% width and middle 70% height to survive 16:9 crop. One landscape only, NOT a grid. ARGENTINA, Buenos Aires: cream Obelisk in a simple paved city plaza, pastel ochre and muted dusty-pink civic buildings around it, rounded sage-green trees, soft cream sky and muted apricot circle sun. PAVED AVENUE is beige/sand, angular perspective sidewalks and a thin dividing line, NO WATER, NO LAKE, NO WAVE LINES anywhere in this scene. Obelisk fits fully with its top at least 16% below top edge, skyline small/low around it. Same calm flat geometry and palette as Germany reference.",
+      "processing": "Native 1536x1024 image converted to RGB, resized to900x600 using LANCZOS, WebP quality88/method6. No recoloring or creative compositing.",
+      "visual_review": "Inspected native output: recognizable assigned landmark, restrained reference-family pastel palette and flat geometric forms, no text/frame/UI. Subject stays within visible16:9card crop.",
+      "width": 900,
+      "height": 600,
+      "bytes": 15858,
+      "sha256": "f7acc28fbf956013db3a44e0bfad06e3143b35df5e57c0f94378cd90f49b8804"
+    },
+    {
+      "id": "hongkong",
+      "path": "assets/countries/hongkong.webp",
+      "generated_source": "/workspace/scratch/1ea1a69eeddf/generated_images/exec-4b82e5b9-eab2-43fe-8977-3d3462ca9af0.png",
+      "archived_source": "/workspace/scratch/1ea1a69eeddf/v13-art-east/hongkong.png",
+      "prompt": "Create one full-bleed 3:2 landscape destination illustration for NextMajor. The supplied six-scene image is STYLE AND COLOR REFERENCE ONLY: study the actual illustrations and discard every dark UI panel, card frame, label and typography. Match the same simple flat geometric vector travel-poster family: broad cut-paper planar shapes, almost no outlines, simple circles for sun, few cream rounded clouds, few horizontal cream water strokes, subtle paper softness but no painterly brushwork. Palette MUST stay restrained and pastel like reference: pale cream/peach or pale sage sky, salmon/apricot sun, muted sage and teal landscapes/water, sandy ochre and cream architecture. No saturated cobalt/royal blue, violet, neon, rainbow or dark sky. No text, letters, watermark, border, rounded frame, UI or people. Scene fills canvas; landmark within central 80% width and middle 70% height to survive 16:9 crop. One landscape only, NOT a grid. HONG KONG: Victoria Harbour with simple Bank of China Tower and tall rounded IFC among a sparse sage/teal skyline, smooth sage hill behind, a traditional small ochre junk boat with three muted terracotta sails on the teal foreground harbor. Pale cream-peach sky, apricot sun, cream clouds and water glints. The simplicity and same colors as the Singapore reference, no night scene.",
+      "processing": "Native 1536x1024 image converted to RGB, resized to900x600 using LANCZOS, WebP quality88/method6. No recoloring or creative compositing.",
+      "visual_review": "Inspected native output: recognizable assigned landmark, restrained reference-family pastel palette and flat geometric forms, no text/frame/UI. Subject stays within visible16:9card crop.",
+      "width": 900,
+      "height": 600,
+      "bytes": 17918,
+      "sha256": "af0f6daf5e121b00852dee30f49c3e7873454e9575be36d4676f4bd60092d474"
+    },
+    {
+      "id": "hungary",
+      "path": "assets/countries/hungary.webp",
+      "generated_source": "/workspace/scratch/1ea1a69eeddf/generated_images/exec-7a1429e7-c86f-40ab-83c7-baeeb2fa5f3d.png",
+      "archived_source": "/workspace/scratch/1ea1a69eeddf/v13-art-east/hungary.png",
+      "prompt": "Create one full-bleed 3:2 landscape destination illustration for NextMajor. The supplied six-scene image is STYLE AND COLOR REFERENCE ONLY: study the actual illustrations and discard every dark UI panel, card frame, label and typography. Match the same simple flat geometric vector travel-poster family: broad cut-paper planar shapes, almost no outlines, simple circles for sun, few cream rounded clouds, few horizontal cream water strokes, subtle paper softness but no painterly brushwork. Palette MUST stay restrained and pastel like reference: pale cream/peach or pale sage sky, salmon/apricot sun, muted sage and teal landscapes/water, sandy ochre and cream architecture. No saturated cobalt/royal blue, violet, neon, rainbow or dark sky. No text, letters, watermark, border, rounded frame, UI or people. Scene fills canvas; landmark within central 80% width and middle 70% height to survive 16:9 crop. One landscape only, NOT a grid. HUNGARY: recognizable Budapest Parliament across the Danube, long symmetrical sandy-ochre building with cream arches and central salmon/terracotta dome, simplified pointed spires, teal Danube and a tiny cream boat. Pale sage-cream sky with muted peach sun, low flat sage background trees. Same architectural simplification and muted colors as the London reference. Use very few window details, calm broad shapes.",
+      "processing": "Native 1536x1024 image converted to RGB, resized to900x600 using LANCZOS, WebP quality88/method6. No recoloring or creative compositing.",
+      "visual_review": "Inspected native output: recognizable assigned landmark, restrained reference-family pastel palette and flat geometric forms, no text/frame/UI. Subject stays within visible16:9card crop.",
+      "width": 900,
+      "height": 600,
+      "bytes": 16978,
+      "sha256": "52ed61364a883fe2f2fa36699c1feb063640085852dc6b8261f4cb64796a088e"
+    },
+    {
+      "id": "ireland",
+      "path": "assets/countries/ireland.webp",
+      "generated_source": "/workspace/scratch/1ea1a69eeddf/generated_images/exec-aa12d62e-506f-44e0-aadf-4578a7389d67.png",
+      "archived_source": "/workspace/scratch/1ea1a69eeddf/v13-art-east/ireland.png",
+      "prompt": "Create one full-bleed 3:2 landscape destination illustration for NextMajor. The supplied six-scene image is STYLE AND COLOR REFERENCE ONLY: study the actual illustrations and discard every dark UI panel, card frame, label and typography. Match the same simple flat geometric vector travel-poster family: broad cut-paper planar shapes, almost no outlines, simple circles for sun, few cream rounded clouds, few horizontal cream water strokes, subtle paper softness but no painterly brushwork. Palette MUST stay restrained and pastel like reference: pale cream/peach or pale sage sky, salmon/apricot sun, muted sage and teal landscapes/water, sandy ochre and cream architecture. No saturated cobalt/royal blue, violet, neon, rainbow or dark sky. No text, letters, watermark, border, rounded frame, UI or people. Scene fills canvas; landmark within central 80% width and middle 70% height to survive 16:9 crop. One landscape only, NOT a grid. IRELAND: Cliffs of Moher as three broad angular muted sage-green grassy headlands receding into a calm teal Atlantic sea. Dark muted pine/teal cliff faces with one or two vertical planar facets, tiny simple ochre lookout tower on the nearest cliff. Pale sage-cream sky, soft apricot circular sun and two small cream clouds. Crisp broad geometric shapes, no realistic grass or stone texture. Same calm restrained colors as the Japan/Singapore references.",
+      "processing": "Native 1536x1024 image converted to RGB, resized to900x600 using LANCZOS, WebP quality88/method6. No recoloring or creative compositing.",
+      "visual_review": "Inspected native output: recognizable assigned landmark, restrained reference-family pastel palette and flat geometric forms, no text/frame/UI. Subject stays within visible16:9card crop.",
+      "width": 900,
+      "height": 600,
+      "bytes": 12200,
+      "sha256": "598012b13bf62176cd1595f8594b6515ed1a1f42238d28171207218aece67d71"
+    },
+    {
+      "id": "malaysia",
+      "path": "assets/countries/malaysia.webp",
+      "generated_source": "/workspace/scratch/1ea1a69eeddf/generated_images/exec-251c667e-bbf5-4693-b86a-34de3436c476.png",
+      "archived_source": "/workspace/scratch/1ea1a69eeddf/v13-art-east/malaysia.png",
+      "prompt": "Create one full-bleed 3:2 landscape destination illustration for NextMajor. The supplied six-scene image is STYLE AND COLOR REFERENCE ONLY: study the actual illustrations and discard every dark UI panel, card frame, label and typography. Match the same simple flat geometric vector travel-poster family: broad cut-paper planar shapes, almost no outlines, simple circles for sun, few cream rounded clouds, few horizontal cream water strokes, subtle paper softness but no painterly brushwork. Palette MUST stay restrained and pastel like reference: pale cream/peach or pale sage sky, salmon/apricot sun, muted sage and teal landscapes/water, sandy ochre and cream architecture. No saturated cobalt/royal blue, violet, neon, rainbow or dark sky. No text, letters, watermark, border, rounded frame, UI or people. Scene fills canvas; landmark within central 80% width and middle 70% height to survive 16:9 crop. One landscape only, NOT a grid. MALAYSIA: Kuala Lumpur Petronas Twin Towers, modestly sized central skyline with very generous sky ABOVE the antenna tips; the tips must be at least 18% below the top canvas edge and whole towers fit above 75% vertical. Paired tapering stepped pale sage-grey silhouettes with skybridge and cream highlight strips, simple secondary skyline blocks, muted teal palms at sides and calm park lake/sage lawns foreground. Pale peach-cream sky, apricot sun, cream cloud. Flat planar style and quiet muted palette matching Singapore reference. No metallic rendering or busy tiny window detail.",
+      "processing": "Native 1536x1024 image converted to RGB, resized to900x600 using LANCZOS, WebP quality88/method6. No recoloring or creative compositing.",
+      "visual_review": "Inspected native output: recognizable assigned landmark, restrained reference-family pastel palette and flat geometric forms, no text/frame/UI. Subject stays within visible16:9card crop.",
+      "width": 900,
+      "height": 600,
+      "bytes": 20288,
+      "sha256": "161bbcc9aaecf5b867086e16cc31a6261795b0670a9b106bd76d130ed83826d5"
+    },
+    {
+      "id": "newzealand",
+      "path": "assets/countries/newzealand.webp",
+      "generated_source": "/workspace/scratch/1ea1a69eeddf/generated_images/exec-84d643e7-91ec-4cfd-a55d-4c099599e081.png",
+      "archived_source": "/workspace/scratch/1ea1a69eeddf/v13-art-east/newzealand.png",
+      "prompt": "Create one full-bleed 3:2 landscape destination illustration for NextMajor. The supplied six-scene image is STYLE AND COLOR REFERENCE ONLY: study the actual illustrations and discard every dark UI panel, card frame, label and typography. Match the same simple flat geometric vector travel-poster family: broad cut-paper planar shapes, almost no outlines, simple circles for sun, few cream rounded clouds, few horizontal cream water strokes, subtle paper softness but no painterly brushwork. Palette MUST stay restrained and pastel like reference: pale cream/peach or pale sage sky, salmon/apricot sun, muted sage and teal landscapes/water, sandy ochre and cream architecture. No saturated cobalt/royal blue, violet, neon, rainbow or dark sky. No text, letters, watermark, border, rounded frame, UI or people. Scene fills canvas; landmark within central 80% width and middle 70% height to survive 16:9 crop. One landscape only, NOT a grid. NEW ZEALAND: Milford Sound, distinctive sharp triangular Mitre Peak left of center, soft cream snowcap, two receding angular sage ridges, a slender cream waterfall down a dark-teal cliff on the right, very small cream tourist boat on muted teal water. Pale sage sky, apricot circle sun and two cream clouds. Mountains are planar simple polygon shapes like the Japan reference; calm illustration not painterly or realistic.",
+      "processing": "Native 1536x1024 image converted to RGB, resized to900x600 using LANCZOS, WebP quality88/method6. No recoloring or creative compositing.",
+      "visual_review": "Inspected native output: recognizable assigned landmark, restrained reference-family pastel palette and flat geometric forms, no text/frame/UI. Subject stays within visible16:9card crop.",
+      "width": 900,
+      "height": 600,
+      "bytes": 12352,
+      "sha256": "c9a8cd378f6afe37a2752c31a85fa94747e7d638355b490d854592c13b875e98"
+    },
+    {
+      "id": "saudiarabia",
+      "path": "assets/countries/saudiarabia.webp",
+      "generated_source": "/workspace/scratch/1ea1a69eeddf/generated_images/exec-1d86bd3d-0c36-4a0b-a269-5c79c765dc42.png",
+      "archived_source": "/workspace/scratch/1ea1a69eeddf/v13-art-east/saudiarabia.png",
+      "prompt": "Create one full-bleed 3:2 landscape destination illustration for NextMajor. The supplied six-scene image is STYLE AND COLOR REFERENCE ONLY: study the actual illustrations and discard every dark UI panel, card frame, label and typography. Match the same simple flat geometric vector travel-poster family: broad cut-paper planar shapes, almost no outlines, simple circles for sun, few cream rounded clouds, few horizontal cream water strokes, subtle paper softness but no painterly brushwork. Palette MUST stay restrained and pastel like reference: pale cream/peach or pale sage sky, salmon/apricot sun, muted sage and teal landscapes/water, sandy ochre and cream architecture. No saturated cobalt/royal blue, violet, neon, rainbow or dark sky. No text, letters, watermark, border, rounded frame, UI or people. Scene fills canvas; landmark within central 80% width and middle 70% height to survive 16:9 crop. One landscape only, NOT a grid. SAUDI ARABIA: Hegra's Qasr al-Farid isolated monumental sandstone tomb, simple squared sandy-ochre rock mass with stepped carved crown, short clean geometric column details and a dark small doorway; sweeping pale sand dunes, tiny dark muted sage palms to one side. Pale cream sky and muted apricot sun. Rock mostly broad ochre/cream shapes, minimal detail. Gentle golden/beige colors like the Germany architecture reference with sage accents. Main tomb safely below 16% top.",
+      "processing": "Native 1536x1024 image converted to RGB, resized to900x600 using LANCZOS, WebP quality88/method6. No recoloring or creative compositing.",
+      "visual_review": "Inspected native output: recognizable assigned landmark, restrained reference-family pastel palette and flat geometric forms, no text/frame/UI. Subject stays within visible16:9card crop.",
+      "width": 900,
+      "height": 600,
+      "bytes": 17748,
+      "sha256": "d1be1e6f6640fdf43b325af885cbf6dcd74598af547ba68e8f83211a037e198f"
+    },
+    {
+      "id": "taiwan",
+      "path": "assets/countries/taiwan.webp",
+      "generated_source": "/workspace/scratch/1ea1a69eeddf/generated_images/exec-e4882a4a-b108-41db-bd54-3a67523b5d32.png",
+      "archived_source": "/workspace/scratch/1ea1a69eeddf/v13-art-east/taiwan.png",
+      "prompt": "Create one full-bleed 3:2 landscape destination illustration for NextMajor. The supplied six-scene image is STYLE AND COLOR REFERENCE ONLY: study the actual illustrations and discard every dark UI panel, card frame, label and typography. Match the same simple flat geometric vector travel-poster family: broad cut-paper planar shapes, almost no outlines, simple circles for sun, few cream rounded clouds, few horizontal cream water strokes, subtle paper softness but no painterly brushwork. Palette MUST stay restrained and pastel like reference: pale cream/peach or pale sage sky, salmon/apricot sun, muted sage and teal landscapes/water, sandy ochre and cream architecture. No saturated cobalt/royal blue, violet, neon, rainbow or dark sky. No text, letters, watermark, border, rounded frame, UI or people. Scene fills canvas; landmark within central 80% width and middle 70% height to survive 16:9 crop. One landscape only, NOT a grid. TAIWAN: Taipei101 recognizable stacked stepped tower in muted teal, a small cream pavilion with terracotta roof lower-left in a quiet park; layered sage mountains and muted trees. Pale cream-peach sky with small apricot circular sun and cream clouds. Same broad flat geometric simplicity and muted palette as Singapore/Japan references. TOWER MUST be modest size with its very top at least 16% below canvas top, full base visible and generous sky above. No little window textures.",
+      "processing": "Native 1536x1024 image converted to RGB, resized to900x600 using LANCZOS, WebP quality88/method6. No recoloring or creative compositing.",
+      "visual_review": "Inspected native output: recognizable assigned landmark, restrained reference-family pastel palette and flat geometric forms, no text/frame/UI. Subject stays within visible16:9card crop.",
+      "width": 900,
+      "height": 600,
+      "bytes": 18560,
+      "sha256": "202f66151bf1e086cc7486483fa5ca427bafadac673f294f0b694ed8b2fb149d"
+    },
+    {
+      "id": "turkey",
+      "path": "assets/countries/turkey.webp",
+      "generated_source": "/workspace/scratch/1ea1a69eeddf/generated_images/exec-ae1f4228-3ca3-456a-a698-32e39ad1c1ed.png",
+      "archived_source": "/workspace/scratch/1ea1a69eeddf/v13-art-east/turkey.png",
+      "prompt": "Create one full-bleed 3:2 landscape destination illustration for NextMajor. The supplied six-scene image is STYLE AND COLOR REFERENCE ONLY: study the actual illustrations and discard every dark UI panel, card frame, label and typography. Match the same simple flat geometric vector travel-poster family: broad cut-paper planar shapes, almost no outlines, simple circles for sun, few cream rounded clouds, few horizontal cream water strokes, subtle paper softness but no painterly brushwork. Palette MUST stay restrained and pastel like reference: pale cream/peach or pale sage sky, salmon/apricot sun, muted sage and teal landscapes/water, sandy ochre and cream architecture. No saturated cobalt/royal blue, violet, neon, rainbow or dark sky. No text, letters, watermark, border, rounded frame, UI or people. Scene fills canvas; landmark within central 80% width and middle 70% height to survive 16:9 crop. One landscape only, NOT a grid. T\u00dcRKIYE: recognizable Hagia Sophia with broad shallow main dome, tiered half-domes, warm ochre/cream facade and exactly four slender minarets, on the shore of muted teal Bosphorus; a tiny cream ferry and dark sage cypress at side, simple pale sage skyline behind. Pale peach-cream sky, muted apricot sun and two cream clouds. Broad flat shapes like the London reference, minimal architectural details. Every minaret tip at least 16% below top edge for wide crop.",
+      "processing": "Native 1536x1024 image converted to RGB, resized to900x600 using LANCZOS, WebP quality88/method6. No recoloring or creative compositing.",
+      "visual_review": "Inspected native output: recognizable assigned landmark, restrained reference-family pastel palette and flat geometric forms, no text/frame/UI. Subject stays within visible16:9card crop.",
+      "width": 900,
+      "height": 600,
+      "bytes": 19324,
+      "sha256": "7a74987d0e42817b1c590319fe6a529c7cd7ab65a3961411e78ec88448ad9baf"
+    }
+  ]
+}

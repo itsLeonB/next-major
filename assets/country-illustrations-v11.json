@@ -1,0 +1,389 @@
+{
+  "release": "NextMajor V11",
+  "created_on": "2026-12-04",
+  "generator": "Built-in image_gen.imagegen",
+  "style": "Original NextMajor flat geometric destination scenes",
+  "reference_assets": [
+    "assets/countries/indonesia.svg",
+    "assets/countries/singapore.svg"
+  ],
+  "preserved_originals": [
+    "australia",
+    "germany",
+    "indonesia",
+    "japan",
+    "korea",
+    "singapore",
+    "uk",
+    "global"
+  ],
+  "total_bytes": 291560,
+  "assets": [
+    {
+      "countryId": "argentina",
+      "asset": "assets/countries/argentina.webp",
+      "alt": "Gunung Fitz Roy dan danau glasial di Patagonia.",
+      "altEn": "Mount Fitz Roy and a glacial lake in Patagonia.",
+      "width": 900,
+      "height": 600,
+      "bytes": 16132,
+      "sha256": "8d41bfd9c6a9c0eae7b0f3a487d38b146a1b0b82df00618988660a62be2d1121",
+      "generation": {
+        "tool": "built-in image_gen",
+        "prompt": "Use case: illustration-story. Create one NEW country destination illustration for a NextMajor study-planning card. The two attached images are STYLE REFERENCES ONLY: match their simple flat geometric illustration language very closely. Primary subject: ARGENTINA, a recognizable stylized Mount Fitz Roy in Patagonia. A few broad pointed granite peaks made of large polygons, simple cream snowcaps, a quiet teal glacial lake, smooth sage-green foothills. Only a handful of large triangular trees on one edge. No detailed mountain crevices. Exactly one coherent wide scenic landscape, 3:2 aspect ratio, 1536x1024 composition. Match the references' large rectangles, polygons, arcs and circles, simple silhouettes, flat color areas, limited muted sage/teal/cream/clay palette, small orange sun and simple cream clouds. The landmark occupies the middle or lower half, with breathing room. Architecture should be simplified to its essential shape, with only a few large windows or lines. Use no painterly texture, no grain/noise, no brushwork, no sketch, no photographic detail, no realistic light/shadow, no 3D, no gradients, no busy foliage, no complex water reflection, no text, lettering, label, logo, border, flag, or watermark. Every shape is clean, economical and readable at 320px width. Preserve the handcrafted geometric simplicity of the Indonesia and Singapore reference illustrations; do NOT turn this into a vintage travel poster painting.",
+        "styleReferences": [
+          "assets/countries/indonesia.svg",
+          "assets/countries/singapore.svg"
+        ],
+        "referenceRasterization": "Sharp rendered existing SVG artwork; no creative edits.",
+        "originalWidth": 1536,
+        "originalHeight": 1024,
+        "originalSha256": "3dd3dfa25fc46144c75ffe0f3be9747d2f80b194ffb9b7461ff5146163b20d7b"
+      },
+      "transformations": "Proportional resize to 900×600; WebP quality88. No crop or semantic edits.",
+      "visualReview": "Inspected individually. Broad geometric silhouettes and limited muted colors match original destination style. Landmark recognizable; no visible labels, logos, flags or borders. Slight generated tonal shading remains."
+    },
+    {
+      "key": "belgium",
+      "name": "Belgium",
+      "asset": "assets/countries/belgium.webp",
+      "width": 900,
+      "height": 600,
+      "bytes": 16300,
+      "sha256": "0e61c1dcf89065ab00c9ee1aca71a33ef3a10fc110e1158ebad0f378ac0bcfcf",
+      "alt": "Grand Place Brussel dengan menara balai kota bergaya Gotik.",
+      "altEn": "Brussels Grand Place with the Gothic Town Hall tower.",
+      "generation_id": "exec-c7c7ed35-f05c-4017-abed-d40b025cbec0",
+      "prompt": "Use case: style-transfer. Create ONE simple flat 2D country illustration for the NextMajor destination cards. Images 1 (Indonesia) and 2 (Singapore) are REQUIRED visual style references. Match their broad geometric shapes, restrained detail, matte muted colors, cream semicircle clouds, orange circular sun, a few clean landmark outlines. Entire scene should be composed from elementary polygons, rectangles, arcs and circles, in the SAME simple vector style as the references. Color family: cream #fff6df, peach #f5d7b2, muted orange #e7a76e, sage #adc0a1, muted teal #739c93, forest green #3e6750, brown #726a54. No more than about 12 color values. Wide 3:2 landscape, full bleed with no border; horizon around two thirds down, recognizable landmarks kept within central 85% for cropping. Broad calm sky. NO text, lettering, labels, logo, watermark, people, photographic realism, fine detail, painterly texture, brushwork, stippling, grain, 3D, elaborate shading, dramatic perspective, decorative stars. Do not make a painterly vintage travel poster; make the sparse geometric artwork seen in the references. Subject: Belgium: Brussels Grand Place, simplified Town Hall with a tall central Gothic pointed spire and broad sandstone facade. Flanking low stepped-gable guild houses in muted sage and tan, a broad cream stone square in foreground with just three horizontal seam strokes, distant sage land shapes. Restrained geometric landmarks, only one row of simple arch openings and rectangular windows, no intricate Gothic tracery or tiny ornamental details. Cream sky with orange circular sun and rounded cream clouds. Same elementary shape language as reference Singapore Marina Bay Sands.",
+      "visual_review": "Inspected generated image: broad flat geometric landmark and landscape shapes, cream/sage/teal palette, simple orange sun, no text or borders. Subtle generated tonal variation remains; painterly fine detail removed.",
+      "countryId": "belgium"
+    },
+    {
+      "key": "canada",
+      "name": "Canada",
+      "asset": "assets/countries/canada.webp",
+      "width": 900,
+      "height": 600,
+      "bytes": 12608,
+      "sha256": "bf7e8fc5b58345565dc6e4a18105a9cec36d98e2362f861b8e6b10543bf1157e",
+      "alt": "Danau toska dan kano di Pegunungan Rocky Kanada.",
+      "altEn": "A turquoise lake and canoe in the Canadian Rockies.",
+      "generation_id": "exec-8717c3fe-83d5-486d-a448-7509407c79ff",
+      "prompt": "Use case: style-transfer. Create ONE simple flat 2D country illustration for the NextMajor destination cards. Images 1 (Indonesia) and 2 (Singapore) are REQUIRED visual style references. Match their broad geometric shapes, restrained detail, matte muted colors, cream semicircle clouds, orange circular sun, a few clean landmark outlines. Entire scene should be composed from elementary polygons, rectangles, arcs and circles, in the SAME simple vector style as the references. Color family: cream #fff6df, peach #f5d7b2, muted orange #e7a76e, sage #adc0a1, muted teal #739c93, forest green #3e6750, brown #726a54. No more than about 12 color values. Wide 3:2 landscape, full bleed with no border; horizon around two thirds down, recognizable landmarks kept within central 85% for cropping. Broad calm sky. NO text, lettering, labels, logo, watermark, people, photographic realism, fine detail, painterly texture, brushwork, stippling, grain, 3D, elaborate shading, dramatic perspective, decorative stars. Do not make a painterly vintage travel poster; make the sparse geometric artwork seen in the references. Subject: Canada: simplified turquoise lake in foreground between broad forest-green shores, a few triangular pine trees on edges, three large angular mountain triangles in the background with simple cream snowcap polygons. One tiny geometric canoe on right water with no person. Orange sun, cream clouds. Mountains have only two flat faces and one snowcap each, no rock texture or lots of ridges; pine trees use 2–3 triangles each. Calm sparse scene, matching Indonesia's volcano silhouette simplicity.",
+      "visual_review": "Inspected generated image: broad flat geometric landmark and landscape shapes, cream/sage/teal palette, simple orange sun, no text or borders. Subtle generated tonal variation remains; painterly fine detail removed.",
+      "countryId": "canada"
+    },
+    {
+      "key": "china",
+      "name": "China",
+      "asset": "assets/countries/china.webp",
+      "width": 900,
+      "height": 600,
+      "bytes": 13282,
+      "sha256": "6432564d7732796f4f9c3e6ff51ba9410fa5f65a8fae753fd00010fc131859b9",
+      "alt": "Tembok Besar yang berkelok di punggung pegunungan hijau.",
+      "altEn": "The Great Wall winding through green mountain ridges.",
+      "generation_id": "exec-e945d24f-9a12-4c4b-9047-890bc3fcdb9c",
+      "prompt": "Use case: style-transfer. Create ONE simple flat 2D country illustration for the NextMajor destination cards. Images 1 (Indonesia) and 2 (Singapore) are REQUIRED visual style references. Match their broad geometric shapes, restrained detail, matte muted colors, cream semicircle clouds, orange circular sun, a few clean landmark outlines. Entire scene should be composed from elementary polygons, rectangles, arcs and circles, in the SAME simple vector style as the references. Color family: cream #fff6df, peach #f5d7b2, muted orange #e7a76e, sage #adc0a1, muted teal #739c93, forest green #3e6750, brown #726a54. No more than about 12 color values. Wide 3:2 landscape, full bleed with no border; horizon around two thirds down, recognizable landmarks kept within central 85% for cropping. Broad calm sky. NO text, lettering, labels, logo, watermark, people, photographic realism, fine detail, painterly texture, brushwork, stippling, grain, 3D, elaborate shading, dramatic perspective, decorative stars. Do not make a painterly vintage travel poster; make the sparse geometric artwork seen in the references. Subject: China: simplified Great Wall of China gently stepping over two broad sage-green curved hills, three square ochre watchtowers with plain crenellated tops and a handful of rectangular door openings. Distant angular mountain silhouettes, cream sky with orange sun and two simple cream clouds. Wall comprises broad tan strips and very few vertical seam lines, not individual bricks. Landmark should feel as simple as Indonesia Borobudur blocks.",
+      "visual_review": "Inspected generated image: broad flat geometric landmark and landscape shapes, cream/sage/teal palette, simple orange sun, no text or borders. Subtle generated tonal variation remains; painterly fine detail removed.",
+      "countryId": "china"
+    },
+    {
+      "key": "denmark",
+      "name": "Denmark",
+      "asset": "assets/countries/denmark.webp",
+      "width": 900,
+      "height": 600,
+      "bytes": 14398,
+      "sha256": "606a6b82933b83ceff25ebc33f0352d1603cfd9a3b57b84fc346c2bb08d334e7",
+      "alt": "Rumah warna-warni dan perahu layar di Nyhavn, Kopenhagen.",
+      "altEn": "Colorful Nyhavn waterfront houses and sailboats in Copenhagen.",
+      "generation_id": "exec-3049e3c0-1fe1-4674-a341-1af204b052df",
+      "prompt": "Use case: style-transfer. Create ONE simple flat 2D country illustration for the NextMajor destination cards. Images 1 (Indonesia) and 2 (Singapore) are REQUIRED visual style references. Match their broad geometric shapes, restrained detail, matte muted colors, cream semicircle clouds, orange circular sun, a few clean landmark outlines. Entire scene should be composed from elementary polygons, rectangles, arcs and circles, in the SAME simple vector style as the references. Color family: cream #fff6df, peach #f5d7b2, muted orange #e7a76e, sage #adc0a1, muted teal #739c93, forest green #3e6750, brown #726a54. No more than about 12 color values. Wide 3:2 landscape, full bleed with no border; horizon around two thirds down, recognizable landmarks kept within central 85% for cropping. Broad calm sky. NO text, lettering, labels, logo, watermark, people, photographic realism, fine detail, painterly texture, brushwork, stippling, grain, 3D, elaborate shading, dramatic perspective, decorative stars. Do not make a painterly vintage travel poster; make the sparse geometric artwork seen in the references. Subject: Denmark: Copenhagen Nyhavn waterfront with a row of six simple narrow gabled townhouses in muted ochre, clay, sage and teal beside a calm teal canal. Two very simple cream sailboats with triangle sails and brown trapezoid hulls in foreground, plain rectangular windows on houses, broad cream sky with muted orange sun and two simple clouds. No elaborate rigging or rope detail. Quiet original-Singapore-scale architecture, few flat shapes.",
+      "visual_review": "Inspected generated image: broad flat geometric landmark and landscape shapes, cream/sage/teal palette, simple orange sun, no text or borders. Subtle generated tonal variation remains; painterly fine detail removed.",
+      "countryId": "denmark"
+    },
+    {
+      "key": "france",
+      "name": "France",
+      "asset": "assets/countries/france.webp",
+      "width": 900,
+      "height": 600,
+      "bytes": 15864,
+      "sha256": "5e64ea88a3b831155e8aa3f37db613af2b2a06f0c6afdf005d6758ae4b80e144",
+      "alt": "Menara Eiffel di tepi Sungai Seine, Paris.",
+      "altEn": "The Eiffel Tower above the River Seine in Paris.",
+      "generation_id": "exec-df5ac029-3db2-4aa0-ac97-97658ff322ad",
+      "prompt": "Use case: style-transfer. Create ONE simple flat 2D country illustration for the NextMajor destination cards. Images 1 (Indonesia) and 2 (Singapore) are REQUIRED visual style references. Match their broad geometric shapes, restrained detail, matte muted colors, cream semicircle clouds, orange circular sun, a few clean landmark outlines. Entire scene should be composed from elementary polygons, rectangles, arcs and circles, in the SAME simple vector style as the references. Color family: cream #fff6df, peach #f5d7b2, muted orange #e7a76e, sage #adc0a1, muted teal #739c93, forest green #3e6750, brown #726a54. No more than about 12 color values. Wide 3:2 landscape, full bleed with no border; horizon around two thirds down, recognizable landmarks kept within central 85% for cropping. Broad calm sky. NO text, lettering, labels, logo, watermark, people, photographic realism, fine detail, painterly texture, brushwork, stippling, grain, 3D, elaborate shading, dramatic perspective, decorative stars. Do not make a painterly vintage travel poster; make the sparse geometric artwork seen in the references. Subject: France: simplified Eiffel Tower silhouette centered-left, a few flat Paris roof blocks at right with one simple domed roof, calm Seine river in foreground with two thin cream ripple lines and a low three-arch bridge. Tower composed of clean tapering teal shapes, three horizontal decks, only six diagonal supports total, no dense lattice. Cream sky, orange sun, rounded cream clouds, sage riverbank. Sparse geometry like the Singapore reference.",
+      "visual_review": "Inspected generated image: broad flat geometric landmark and landscape shapes, cream/sage/teal palette, simple orange sun, no text or borders. Subtle generated tonal variation remains; painterly fine detail removed.",
+      "countryId": "france"
+    },
+    {
+      "countryId": "hongkong",
+      "asset": "assets/countries/hongkong.webp",
+      "alt": "Pelabuhan Victoria dan kapal layar tradisional dengan latar cakrawala kota.",
+      "altEn": "Victoria Harbour and a traditional junk boat beneath the skyline.",
+      "width": 900,
+      "height": 600,
+      "bytes": 13862,
+      "sha256": "e255f4174ebd7b52aba5003b11e2172bf7808f767fa77d80a78b7e0dc6f415b6",
+      "generation": {
+        "tool": "built-in image_gen",
+        "prompt": "Use case: illustration-story. Create one NEW country destination illustration for a NextMajor study-planning card. The two attached images are STYLE REFERENCES ONLY: match their simple flat geometric illustration language very closely. Primary subject: HONG KONG, Victoria Harbour. A simple row of geometric tower silhouettes in front of broad smooth sage Victoria Peak slopes, a traditional Chinese junk boat with three terracotta battened sails on quiet muted teal water. Skyline uses only about twelve plain rectangular blocks, one recognizable angular Bank of China tower, no intricate windows. Exactly one coherent wide scenic landscape, 3:2 aspect ratio, 1536x1024 composition. Match the references' large rectangles, polygons, arcs and circles, simple silhouettes, flat color areas, limited muted sage/teal/cream/clay palette, small orange sun and simple cream clouds. The landmark occupies the middle or lower half, with breathing room. Architecture should be simplified to its essential shape, with only a few large windows or lines. Use no painterly texture, no grain/noise, no brushwork, no sketch, no photographic detail, no realistic light/shadow, no 3D, no gradients, no busy foliage, no complex water reflection, no text, lettering, label, logo, border, flag, or watermark. Every shape is clean, economical and readable at 320px width. Preserve the handcrafted geometric simplicity of the Indonesia and Singapore reference illustrations; do NOT turn this into a vintage travel poster painting.",
+        "styleReferences": [
+          "assets/countries/indonesia.svg",
+          "assets/countries/singapore.svg"
+        ],
+        "referenceRasterization": "Sharp rendered existing SVG artwork; no creative edits.",
+        "originalWidth": 1536,
+        "originalHeight": 1024,
+        "originalSha256": "4148f8a2b95e811898770cbe0718484f89ceb336e0ab29dc1df28b9a506447af"
+      },
+      "transformations": "Proportional resize to 900×600; WebP quality88. No crop or semantic edits.",
+      "visualReview": "Inspected individually. Broad geometric silhouettes and limited muted colors match original destination style. Landmark recognizable; no visible labels, logos, flags or borders. Slight generated tonal shading remains."
+    },
+    {
+      "countryId": "hungary",
+      "asset": "assets/countries/hungary.webp",
+      "alt": "Gedung Parlemen Hungaria di tepi Sungai Donau, Budapest.",
+      "altEn": "The Hungarian Parliament Building beside the Danube in Budapest.",
+      "width": 900,
+      "height": 600,
+      "bytes": 17448,
+      "sha256": "a77f58475d6718d81612ce265ecd40f1b695c1abdc54b93692c8a22252aa321d",
+      "generation": {
+        "tool": "built-in image_gen",
+        "prompt": "Use case: illustration-story. Create one NEW country destination illustration for a NextMajor study-planning card. The two attached images are STYLE REFERENCES ONLY: match their simple flat geometric illustration language very closely. Primary subject: HUNGARY, Budapest. The recognizable Hungarian Parliament Building with a terracotta central dome and symmetrical pointed spires, represented as very simple flat geometric cream architecture beside quiet teal Danube water. Broad sage hills behind. One tiny cream river boat. No fine facade ornament or detailed window grids. Exactly one coherent wide scenic landscape, 3:2 aspect ratio, 1536x1024 composition. Match the references' large rectangles, polygons, arcs and circles, simple silhouettes, flat color areas, limited muted sage/teal/cream/clay palette, small orange sun and simple cream clouds. The landmark occupies the middle or lower half, with breathing room. Architecture should be simplified to its essential shape, with only a few large windows or lines. Use no painterly texture, no grain/noise, no brushwork, no sketch, no photographic detail, no realistic light/shadow, no 3D, no gradients, no busy foliage, no complex water reflection, no text, lettering, label, logo, border, flag, or watermark. Every shape is clean, economical and readable at 320px width. Preserve the handcrafted geometric simplicity of the Indonesia and Singapore reference illustrations; do NOT turn this into a vintage travel poster painting.",
+        "styleReferences": [
+          "assets/countries/indonesia.svg",
+          "assets/countries/singapore.svg"
+        ],
+        "referenceRasterization": "Sharp rendered existing SVG artwork; no creative edits.",
+        "originalWidth": 1536,
+        "originalHeight": 1024,
+        "originalSha256": "2a5bb51daa62f1e202d4a8905f095e8a9dc8fe922201871572614115e420d03b"
+      },
+      "transformations": "Proportional resize to 900×600; WebP quality88. No crop or semantic edits.",
+      "visualReview": "Inspected individually. Broad geometric silhouettes and limited muted colors match original destination style. Landmark recognizable; no visible labels, logos, flags or borders. Slight generated tonal shading remains."
+    },
+    {
+      "countryId": "ireland",
+      "asset": "assets/countries/ireland.webp",
+      "alt": "Tebing Moher di atas Samudra Atlantik.",
+      "altEn": "The Cliffs of Moher above the Atlantic Ocean.",
+      "width": 900,
+      "height": 600,
+      "bytes": 12006,
+      "sha256": "e30e57e7e63ab15424a908cc9c1762eebbde441c8f5cba6460dc5ba557132e68",
+      "generation": {
+        "tool": "built-in image_gen",
+        "prompt": "Use case: illustration-story. Create one NEW country destination illustration for a NextMajor study-planning card. The two attached images are STYLE REFERENCES ONLY: match their simple flat geometric illustration language very closely. Primary subject: IRELAND, the Cliffs of Moher, recognizable tall flat-faced coastal cliffs topped by smooth green grass and a small simple distant stone lookout tower, beside calm muted teal Atlantic sea. Exactly one coherent wide scenic landscape, 3:2 aspect ratio, 1536x1024 composition. Match the references' large rectangles, polygons, arcs and circles, simple silhouettes, flat color areas, limited muted sage/teal/cream/clay palette, small orange sun and simple cream clouds. Main cliff silhouette occupies lower half. At most a few broad cliff strata lines, two calm horizontal water strokes, no detailed rocks. Use no painterly texture, no grain/noise, no brushwork, no sketch, no photographic detail, no realistic light/shadow, no 3D, no gradients, no busy foliage, no complex water reflection, no text, lettering, label, logo, border, flag, or watermark. Every shape is clean, economical and readable at 320px width. Preserve the handcrafted geometric simplicity of the Indonesia and Singapore reference illustrations; do NOT turn this into a vintage travel poster painting.",
+        "styleReferences": [
+          "assets/countries/indonesia.svg",
+          "assets/countries/singapore.svg"
+        ],
+        "referenceRasterization": "Sharp rendered existing SVG artwork; no creative edits.",
+        "originalWidth": 1536,
+        "originalHeight": 1024,
+        "originalSha256": "4509fd835e14e4494a8056fdd3f10a09677b545c50aba21f799de581f6b1c80a"
+      },
+      "transformations": "Proportional resize to 900×600; WebP quality88. No crop or semantic edits.",
+      "visualReview": "Inspected individually. Broad geometric silhouettes and limited muted colors match original destination style. Landmark recognizable; no visible labels, logos, flags or borders. Slight generated tonal shading remains."
+    },
+    {
+      "key": "italy",
+      "name": "Italy",
+      "asset": "assets/countries/italy.webp",
+      "width": 900,
+      "height": 600,
+      "bytes": 16890,
+      "sha256": "66c8e2226b989c981fbd2649b808a4bca7565b6414acf154d38a1c157e3eec17",
+      "alt": "Colosseum dan pohon cemara di Roma.",
+      "altEn": "The Colosseum and cypress trees in Rome.",
+      "generation_id": "exec-fe7c43e8-549e-4cab-a781-fd2cc10ae401",
+      "prompt": "Use case: style-transfer. Create ONE simple flat 2D country illustration for the NextMajor destination cards. Images 1 (Indonesia) and 2 (Singapore) are REQUIRED visual style references. Match their broad geometric shapes, restrained detail, matte muted colors, cream semicircle clouds, orange circular sun, a few clean landmark outlines. Entire scene should be composed from elementary polygons, rectangles, arcs and circles, in the SAME simple vector style as the references. Color family: cream #fff6df, peach #f5d7b2, muted orange #e7a76e, sage #adc0a1, muted teal #739c93, forest green #3e6750, brown #726a54. No more than about 12 color values. Wide 3:2 landscape, full bleed with no border; horizon around two thirds down, recognizable landmarks kept within central 85% for cropping. Broad calm sky. NO text, lettering, labels, logo, watermark, people, photographic realism, fine detail, painterly texture, brushwork, stippling, grain, 3D, elaborate shading, dramatic perspective, decorative stars. Do not make a painterly vintage travel poster; make the sparse geometric artwork seen in the references. Subject: Italy: simplified warm sandstone Colosseum at center-left, broad curved ellipse facade with only two rows of 6 simple dark arch openings. Low terracotta/tan Rome roof blocks to right, two flat dark-green narrow cypress trees, gentle sage hills and a cream path in front. Muted orange circular sun and cream clouds in broad warm cream sky. Keep landmark small-detail count restrained, no stone texture, no intricate architecture, no perspective realism, as simple as Indonesia's Borobudur blocks.",
+      "visual_review": "Inspected generated image: broad flat geometric landmark and landscape shapes, cream/sage/teal palette, simple orange sun, no text or borders. Subtle generated tonal variation remains; painterly fine detail removed.",
+      "countryId": "italy"
+    },
+    {
+      "countryId": "malaysia",
+      "asset": "assets/countries/malaysia.webp",
+      "alt": "Menara Kembar Petronas dengan taman tropis di Kuala Lumpur.",
+      "altEn": "The Petronas Twin Towers above a tropical park in Kuala Lumpur.",
+      "width": 900,
+      "height": 600,
+      "bytes": 22474,
+      "sha256": "307fffebf5f8bfcf13ed6685a53ae7371358790e7ee73eeed346cb465d1693a3",
+      "generation": {
+        "tool": "built-in image_gen",
+        "prompt": "Use case: illustration-story. Create one NEW country destination illustration for a NextMajor study-planning card. The two attached images are STYLE REFERENCES ONLY: match their simple flat geometric illustration language very closely. Primary subject: MALAYSIA, Kuala Lumpur. Recognizable Petronas Twin Towers as two simple tiered geometric teal towers connected by the skybridge, above smooth sage tropical park hills. A few simple dark green palm silhouettes. Small plain geometric background buildings, no intricate glasswork. Exactly one coherent wide scenic landscape, 3:2 aspect ratio, 1536x1024 composition. Match the references' large rectangles, polygons, arcs and circles, simple silhouettes, flat color areas, limited muted sage/teal/cream/clay palette, small orange sun and simple cream clouds. The landmark occupies the middle or lower half, with breathing room. Architecture should be simplified to its essential shape, with only a few large windows or lines. Use no painterly texture, no grain/noise, no brushwork, no sketch, no photographic detail, no realistic light/shadow, no 3D, no gradients, no busy foliage, no complex water reflection, no text, lettering, label, logo, border, flag, or watermark. Every shape is clean, economical and readable at 320px width. Preserve the handcrafted geometric simplicity of the Indonesia and Singapore reference illustrations; do NOT turn this into a vintage travel poster painting.",
+        "styleReferences": [
+          "assets/countries/indonesia.svg",
+          "assets/countries/singapore.svg"
+        ],
+        "referenceRasterization": "Sharp rendered existing SVG artwork; no creative edits.",
+        "originalWidth": 1536,
+        "originalHeight": 1024,
+        "originalSha256": "18081ae671889db7f77762694756d2823456bb3b51b45fc2b0cbdf4719fc828d"
+      },
+      "transformations": "Proportional resize to 900×600; WebP quality88. No crop or semantic edits.",
+      "visualReview": "Inspected individually. Broad geometric silhouettes and limited muted colors match original destination style. Landmark recognizable; no visible labels, logos, flags or borders. Slight generated tonal shading remains."
+    },
+    {
+      "key": "netherlands",
+      "name": "Netherlands",
+      "asset": "assets/countries/netherlands.webp",
+      "width": 900,
+      "height": 600,
+      "bytes": 13896,
+      "sha256": "ce28c67f11cbb55fcdda7713f118eb284bb5f0c68cc8385d3039efbe98cf7b55",
+      "alt": "Kincir angin, rumah kanal, dan bunga tulip di Belanda.",
+      "altEn": "A windmill, canal houses, and tulips in the Netherlands.",
+      "generation_id": "exec-0479d6ba-275b-4b3a-9440-dbc632280eb1",
+      "prompt": "Use case: style-transfer. Create ONE simple flat 2D country illustration for the NextMajor destination cards. Images 1 (Indonesia) and 2 (Singapore) are REQUIRED visual style references. Match their broad geometric shapes, restrained detail, matte muted colors, cream semicircle clouds, orange circular sun, a few clean landmark outlines. Entire scene should be composed from elementary polygons, rectangles, arcs and circles, in the SAME simple vector style as the references. Color family: cream #fff6df, peach #f5d7b2, muted orange #e7a76e, sage #adc0a1, muted teal #739c93, forest green #3e6750, brown #726a54. No more than about 12 color values. Wide 3:2 landscape, full bleed with no border; horizon around two thirds down, recognizable landmarks kept within central 85% for cropping. Broad calm sky. NO text, lettering, labels, logo, watermark, people, photographic realism, fine detail, painterly texture, brushwork, stippling, grain, 3D, elaborate shading, dramatic perspective, decorative stars. Do not make a painterly vintage travel poster; make the sparse geometric artwork seen in the references. Subject: Netherlands: one large simple Dutch windmill left of center, sage-green tapered body with a dark roof and four cream rectangular sails, one narrow canal across foreground, a short group of three flat gabled houses right. Simple tulip shapes near the very bottom corner with only a few muted-orange petals. Sage lowlands, cream sky, orange sun and two cream clouds. Minimal broad shapes, no rows of fine flower detail, no realistic bricks.",
+      "visual_review": "Inspected generated image: broad flat geometric landmark and landscape shapes, cream/sage/teal palette, simple orange sun, no text or borders. Subtle generated tonal variation remains; painterly fine detail removed.",
+      "countryId": "netherlands"
+    },
+    {
+      "countryId": "newzealand",
+      "asset": "assets/countries/newzealand.webp",
+      "alt": "Mitre Peak dan air terjun di Milford Sound.",
+      "altEn": "Mitre Peak and a waterfall above Milford Sound.",
+      "width": 900,
+      "height": 600,
+      "bytes": 14792,
+      "sha256": "b80a7d41bf71ec2d88a19ede81630784695930cb95e35d6bd169691f23b74707",
+      "generation": {
+        "tool": "built-in image_gen",
+        "prompt": "Use case: illustration-story. Create one NEW country destination illustration for a NextMajor study-planning card. The two attached images are STYLE REFERENCES ONLY: match their simple flat geometric illustration language very closely. Primary subject: NEW ZEALAND, Milford Sound. Recognizable steep triangular Mitre Peak as broad green and dark-teal polygons, still teal fjord water, a single narrow cream waterfall on a flat cliff face, and a tiny cream sightseeing boat. Smooth green foreground shore, no fern detail, no realistic mountain crevices. Exactly one coherent wide scenic landscape, 3:2 aspect ratio, 1536x1024 composition. Match the references' large rectangles, polygons, arcs and circles, simple silhouettes, flat color areas, limited muted sage/teal/cream/clay palette, small orange sun and simple cream clouds. The landmark occupies the middle or lower half, with breathing room. Architecture should be simplified to its essential shape, with only a few large windows or lines. Use no painterly texture, no grain/noise, no brushwork, no sketch, no photographic detail, no realistic light/shadow, no 3D, no gradients, no busy foliage, no complex water reflection, no text, lettering, label, logo, border, flag, or watermark. Every shape is clean, economical and readable at 320px width. Preserve the handcrafted geometric simplicity of the Indonesia and Singapore reference illustrations; do NOT turn this into a vintage travel poster painting.",
+        "styleReferences": [
+          "assets/countries/indonesia.svg",
+          "assets/countries/singapore.svg"
+        ],
+        "referenceRasterization": "Sharp rendered existing SVG artwork; no creative edits.",
+        "originalWidth": 1536,
+        "originalHeight": 1024,
+        "originalSha256": "b84e6e0df9dad82910c3b94df991208cde197f0d378312e82fd4a7231ef9cf20"
+      },
+      "transformations": "Proportional resize to 900×600; WebP quality88. No crop or semantic edits.",
+      "visualReview": "Inspected individually. Broad geometric silhouettes and limited muted colors match original destination style. Landmark recognizable; no visible labels, logos, flags or borders. Slight generated tonal shading remains."
+    },
+    {
+      "countryId": "saudiarabia",
+      "asset": "assets/countries/saudiarabia.webp",
+      "alt": "Makam batu pasir berukir Qasr al-Farid di Hegra.",
+      "altEn": "The carved sandstone tomb of Qasr al-Farid at Hegra.",
+      "width": 900,
+      "height": 600,
+      "bytes": 16808,
+      "sha256": "49360aaea126739372e4b7542d74a948be150d95d1e94604a857e633b423af1a",
+      "generation": {
+        "tool": "built-in image_gen",
+        "prompt": "Use case: illustration-story. Create one NEW country destination illustration for a NextMajor study-planning card. The two attached images are STYLE REFERENCES ONLY: match their simple flat geometric illustration language very closely. Primary subject: SAUDI ARABIA, Hegra near AlUla. Recognizable isolated Qasr al-Farid sandstone tomb as one broad ochre polygon monolith with a simple stepped crown, flat triangular pediment, rectangular carved doorway and just four plain column lines. Broad warm sand dunes, a few simplified date palms at edges, mute sage sky. No realistic stone texture. Exactly one coherent wide scenic landscape, 3:2 aspect ratio, 1536x1024 composition. Match the references' large rectangles, polygons, arcs and circles, simple silhouettes, flat color areas, limited muted sage/teal/cream/clay palette, small orange sun and simple cream clouds. The landmark occupies the middle or lower half, with breathing room. Architecture should be simplified to its essential shape, with only a few large windows or lines. Use no painterly texture, no grain/noise, no brushwork, no sketch, no photographic detail, no realistic light/shadow, no 3D, no gradients, no busy foliage, no complex water reflection, no text, lettering, label, logo, border, flag, or watermark. Every shape is clean, economical and readable at 320px width. Preserve the handcrafted geometric simplicity of the Indonesia and Singapore reference illustrations; do NOT turn this into a vintage travel poster painting.",
+        "styleReferences": [
+          "assets/countries/indonesia.svg",
+          "assets/countries/singapore.svg"
+        ],
+        "referenceRasterization": "Sharp rendered existing SVG artwork; no creative edits.",
+        "originalWidth": 1536,
+        "originalHeight": 1024,
+        "originalSha256": "62c6c2deaea3d02d3db55f4968cc16667189d58a3a449d3eb52706b8858340ff"
+      },
+      "transformations": "Proportional resize to 900×600; WebP quality88. No crop or semantic edits.",
+      "visualReview": "Inspected individually. Broad geometric silhouettes and limited muted colors match original destination style. Landmark recognizable; no visible labels, logos, flags or borders. Slight generated tonal shading remains."
+    },
+    {
+      "key": "sweden",
+      "name": "Sweden",
+      "asset": "assets/countries/sweden.webp",
+      "width": 900,
+      "height": 600,
+      "bytes": 12730,
+      "sha256": "c93d5143c471721c04df3b427b2f9f29a12fe6fdf559aef421d9a4928485deea",
+      "alt": "Tepi kota tua Stockholm dan menara Gereja Riddarholmen.",
+      "altEn": "Stockholm old-town waterfront and Riddarholmen Church spire.",
+      "generation_id": "exec-0f4988a2-231b-4e80-9c8d-52cf8a4e0f92",
+      "prompt": "Use case: style-transfer. Create ONE simple flat 2D country illustration for the NextMajor destination cards. Images 1 (Indonesia) and 2 (Singapore) are REQUIRED visual style references. Match their broad geometric shapes, restrained detail, matte muted colors, cream semicircle clouds, orange circular sun, a few clean landmark outlines. Entire scene should be composed from elementary polygons, rectangles, arcs and circles, in the SAME simple vector style as the references. Color family: cream #fff6df, peach #f5d7b2, muted orange #e7a76e, sage #adc0a1, muted teal #739c93, forest green #3e6750, brown #726a54. No more than about 12 color values. Wide 3:2 landscape, full bleed with no border; horizon around two thirds down, recognizable landmarks kept within central 85% for cropping. Broad calm sky. NO text, lettering, labels, logo, watermark, people, photographic realism, fine detail, painterly texture, brushwork, stippling, grain, 3D, elaborate shading, dramatic perspective, decorative stars. Do not make a painterly vintage travel poster; make the sparse geometric artwork seen in the references. Subject: Sweden: Stockholm old town waterfront with a row of five simple ochre, muted terracotta and sage buildings with stepped and triangle roofs, Riddarholmen Church tall teal pointed spire rising from the left-center behind them, calm broad teal harbor in foreground with a handful of cream straight ripple marks. Buildings only a few neat rectangular windows, no ornate detail. The spire simple and solid, not realistic scaffolding. Broad cream sky with muted orange circular sun and two cream semicircle clouds. No boats needed.",
+      "visual_review": "Inspected generated image: broad flat geometric landmark and landscape shapes, cream/sage/teal palette, simple orange sun, no text or borders. Subtle generated tonal variation remains; painterly fine detail removed.",
+      "countryId": "sweden"
+    },
+    {
+      "key": "switzerland",
+      "name": "Switzerland",
+      "asset": "assets/countries/switzerland.webp",
+      "width": 900,
+      "height": 600,
+      "bytes": 13112,
+      "sha256": "c9f31a1ce1fee97a34a1be98d305084b18f2bf41950a441ae4585c754ad89ca4",
+      "alt": "Gunung Matterhorn, danau Alpen, dan chalet Swiss.",
+      "altEn": "The Matterhorn, an alpine lake, and a Swiss chalet.",
+      "generation_id": "exec-8ef34151-aec2-4d65-b8eb-6bdf7cb97119",
+      "prompt": "Use case: style-transfer. Create ONE simple flat 2D country illustration for the NextMajor destination cards. Images 1 (Indonesia) and 2 (Singapore) are REQUIRED visual style references. Match their broad geometric shapes, restrained detail, matte muted colors, cream semicircle clouds, orange circular sun, a few clean landmark outlines. Entire scene should be composed from elementary polygons, rectangles, arcs and circles, in the SAME simple vector style as the references. Color family: cream #fff6df, peach #f5d7b2, muted orange #e7a76e, sage #adc0a1, muted teal #739c93, forest green #3e6750, brown #726a54. No more than about 12 color values. Wide 3:2 landscape, full bleed with no border; horizon around two thirds down, recognizable landmarks kept within central 85% for cropping. Broad calm sky. NO text, lettering, labels, logo, watermark, people, photographic realism, fine detail, painterly texture, brushwork, stippling, grain, 3D, elaborate shading, dramatic perspective, decorative stars. Do not make a painterly vintage travel poster; make the sparse geometric artwork seen in the references. Subject: Switzerland: a clearly pointed simplified Matterhorn peak in background center, constructed from two broad sage/teal triangular planes and one cream snowcap. A little dark timber chalet at lower left with a simple triangular roof and 3 rectangular windows, green meadow hills and calm teal lake at lower right, one or two triangular pines at edge. Cream sky with muted orange sun and rounded cream clouds. No rocky texture or realistic snow; keep geometry very simple like Indonesia's volcano.",
+      "visual_review": "Inspected generated image: broad flat geometric landmark and landscape shapes, cream/sage/teal palette, simple orange sun, no text or borders. Subtle generated tonal variation remains; painterly fine detail removed.",
+      "countryId": "switzerland"
+    },
+    {
+      "countryId": "taiwan",
+      "asset": "assets/countries/taiwan.webp",
+      "alt": "Taipei 101 dengan taman dan paviliun yang tenang.",
+      "altEn": "Taipei 101 rising beyond a quiet park and pavilion.",
+      "width": 900,
+      "height": 600,
+      "bytes": 18556,
+      "sha256": "e438ffb96be4f407a310c8c3f90f7d40a1e64af56ab832963b4baf81c5b59205",
+      "generation": {
+        "tool": "built-in image_gen",
+        "prompt": "Use case: illustration-story. Create one NEW country destination illustration for a NextMajor study-planning card. The two attached images are STYLE REFERENCES ONLY: match their simple flat geometric illustration language very closely. Primary subject: TAIWAN, Taipei. Recognizable Taipei 101 tower as one simple stacked tiered teal silhouette, with smooth sage hills behind and a small traditional curved-roof pavilion in a quiet park in the foreground. Broad shapes, only a few window lines, no detailed foliage or dense skyline. Exactly one coherent wide scenic landscape, 3:2 aspect ratio, 1536x1024 composition. Match the references' large rectangles, polygons, arcs and circles, simple silhouettes, flat color areas, limited muted sage/teal/cream/clay palette, small orange sun and simple cream clouds. The landmark occupies the middle or lower half, with breathing room. Architecture should be simplified to its essential shape, with only a few large windows or lines. Use no painterly texture, no grain/noise, no brushwork, no sketch, no photographic detail, no realistic light/shadow, no 3D, no gradients, no busy foliage, no complex water reflection, no text, lettering, label, logo, border, flag, or watermark. Every shape is clean, economical and readable at 320px width. Preserve the handcrafted geometric simplicity of the Indonesia and Singapore reference illustrations; do NOT turn this into a vintage travel poster painting.",
+        "styleReferences": [
+          "assets/countries/indonesia.svg",
+          "assets/countries/singapore.svg"
+        ],
+        "referenceRasterization": "Sharp rendered existing SVG artwork; no creative edits.",
+        "originalWidth": 1536,
+        "originalHeight": 1024,
+        "originalSha256": "739674aa0656a851ce0b9b0767c9ead516cfd9c8b0f4910a8b4728c519f38e85"
+      },
+      "transformations": "Proportional resize to 900×600; WebP quality88. No crop or semantic edits.",
+      "visualReview": "Inspected individually. Broad geometric silhouettes and limited muted colors match original destination style. Landmark recognizable; no visible labels, logos, flags or borders. Slight generated tonal shading remains."
+    },
+    {
+      "countryId": "turkey",
+      "asset": "assets/countries/turkey.webp",
+      "alt": "Hagia Sophia dan kapal feri di Selat Bosporus, Istanbul.",
+      "altEn": "Hagia Sophia and a ferry on the Bosphorus in Istanbul.",
+      "width": 900,
+      "height": 600,
+      "bytes": 15918,
+      "sha256": "87d8edf026ca6b47602ff001c51109191c85296da85a87cfc1fb946a2b097657",
+      "generation": {
+        "tool": "built-in image_gen",
+        "prompt": "Use case: illustration-story. Create one NEW country destination illustration for a NextMajor study-planning card. The two attached images are STYLE REFERENCES ONLY: match their simple flat geometric illustration language very closely. Primary subject: TÜRKIYE, Istanbul. Recognizable Hagia Sophia broad dome, half domes and four slender simple minarets on the shore of the Bosphorus, represented as flat cream and terracotta geometric shapes. Quiet muted teal water and one small cream ferry. A pair of simple cypress silhouettes, no detailed ornament or window grids. Exactly one coherent wide scenic landscape, 3:2 aspect ratio, 1536x1024 composition. Match the references' large rectangles, polygons, arcs and circles, simple silhouettes, flat color areas, limited muted sage/teal/cream/clay palette, small orange sun and simple cream clouds. The landmark occupies the middle or lower half, with breathing room. Architecture should be simplified to its essential shape, with only a few large windows or lines. Use no painterly texture, no grain/noise, no brushwork, no sketch, no photographic detail, no realistic light/shadow, no 3D, no gradients, no busy foliage, no complex water reflection, no text, lettering, label, logo, border, flag, or watermark. Every shape is clean, economical and readable at 320px width. Preserve the handcrafted geometric simplicity of the Indonesia and Singapore reference illustrations; do NOT turn this into a vintage travel poster painting.",
+        "styleReferences": [
+          "assets/countries/indonesia.svg",
+          "assets/countries/singapore.svg"
+        ],
+        "referenceRasterization": "Sharp rendered existing SVG artwork; no creative edits.",
+        "originalWidth": 1536,
+        "originalHeight": 1024,
+        "originalSha256": "966719ddcb4e9f14c0ef15b74d80cec93648815c9e4bda5d8a030e41b630c1c1"
+      },
+      "transformations": "Proportional resize to 900×600; WebP quality88. No crop or semantic edits.",
+      "visualReview": "Inspected individually. Broad geometric silhouettes and limited muted colors match original destination style. Landmark recognizable; no visible labels, logos, flags or borders. Slight generated tonal shading remains."
+    },
+    {
+      "key": "usa",
+      "name": "United States",
+      "asset": "assets/countries/usa.webp",
+      "width": 900,
+      "height": 600,
+      "bytes": 14484,
+      "sha256": "91ffdab733e18104ff5e13fabeb48dea9136fceeb1e36c361e3bec8832fc7aec",
+      "alt": "Patung Liberty dan Manhattan di seberang Pelabuhan New York.",
+      "altEn": "The Statue of Liberty and Manhattan across New York Harbor.",
+      "generation_id": "exec-93929c18-50da-46d6-bff3-01479c9a2bc8",
+      "prompt": "Use case: style-transfer. Create one flat 2D country destination illustration for the NextMajor study planner, United States. Input references 1 Indonesia and 2 Singapore are the REQUIRED visual style, not subjects to copy. Reproduce their very simple vector-like geometry: broad solid color planes, circles for a soft orange sun, a few rounded cream clouds, restrained clean landmark outlines, almost no small detail. Scene: simplified muted-teal Statue of Liberty on a stepped sandstone pedestal at left, low-block Manhattan skyline in distance at right across calm teal harbor, tiny simple cream ferry. A few flat sage land shapes. Shapes must be as elementary and sparse as the Singapore reference: skyline buildings only plain rectangles with a handful of vertical window lines, Statue silhouette clean with only a few clear folds and no sculptural shading. Composition: wide 3:2 landscape, full-bleed, strong silhouette, horizon around 2/3 down, landmark comfortably inside frame. Palette restricted cream #fff6df, warm peach #f5d7b2, muted orange #e7a76e, sage #adc0a1, muted teal #739c93, forest green #3e6750 and brown #726a54. Flat matte colors. NO painterly texture, brushwork, photorealism, realistic lighting, oil paint, 3D, gradients within landmarks, fine detail, dramatic perspective, decorative borders, lettering, words, logos, watermarks, people. The result must look made by the same illustrator as the reference images, not a realistic travel poster.",
+      "visual_review": "Inspected generated image: broad flat geometric landmark and landscape shapes, cream/sage/teal palette, simple orange sun, no text or borders. Subtle generated tonal variation remains; painterly fine detail removed.",
+      "countryId": "usa"
+    }
+  ]
+}
