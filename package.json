@@ -1,0 +1,9 @@
+{
+  "private": true,
+  "intent": {
+    "skills": ["@tanstack/*"]
+  },
+  "devDependencies": {
+    "@tanstack/intent": "0.5.7"
+  }
+}
