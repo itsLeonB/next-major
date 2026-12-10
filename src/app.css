@@ -57,8 +57,10 @@
   :focus-visible { outline:3px solid var(--color-ring); outline-offset:3px; }
   [aria-disabled="true"] { cursor:not-allowed; }
 }
-/* Hide through the filled opening animation without blurring the child's trigger. */
+/* Keep the parent's layout visible for focus return; its popup owns native inertness. */
 .catalog-modal[data-nested-dialog-open] { opacity:0 !important; pointer-events:none; }
+/* A nested backdrop catches outside clicks above the parent's backdrop without adding dimming. */
+[data-slot="dialog-portal"] [data-slot="dialog-portal"] > [data-slot="dialog-overlay"] { background:transparent; animation:none; }
 .catalog-modal[data-nested] { animation:none; }
 @keyframes plan-panel { from { opacity:.65; transform:translateY(4px); } to { opacity:1; transform:none; } }
 @media (prefers-reduced-motion:no-preference) {

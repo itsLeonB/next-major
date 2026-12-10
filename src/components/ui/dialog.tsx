@@ -29,7 +29,7 @@ function DialogOverlay({
     <DialogPrimitive.Backdrop
       data-slot="dialog-overlay"
       className={cn(
-        "motion-element fixed inset-0 isolate z-50 bg-[#302d32]/[.38] motion-safe:data-open:animate-[fade-in_220ms_ease-out_both]",
+        "motion-element fixed inset-0 isolate z-50 bg-[#302d32]/[.38] data-closed:pointer-events-none motion-safe:data-open:animate-[fade-in_220ms_ease-out_both]",
         className
       )}
       {...props}
@@ -41,13 +41,30 @@ function DialogContent({
   className,
   children,
   showCloseButton = true,
+  ref,
+  initialFocus,
+  finalFocus,
   ...props
 }: DialogPrimitive.Popup.Props & {
   showCloseButton?: boolean
 }) {
+  const popupRef = React.useRef<HTMLDivElement | null>(null)
+  const portalRef = React.useRef<HTMLDivElement | null>(null)
+  const nestedRef = React.useRef(false)
+  const setPopupRef = React.useCallback((node: HTMLDivElement | null) => {
+    popupRef.current = node
+    const cleanup = typeof ref === "function" ? ref(node) : undefined
+    if (ref && typeof ref !== "function") ref.current = node
+    return () => {
+      popupRef.current = null
+      if (typeof cleanup === "function") cleanup()
+      else if (typeof ref === "function") ref(null)
+      else if (ref) ref.current = null
+    }
+  }, [ref])
   return (
-    <DialogPortal>
-      <DialogOverlay />
+    <DialogPortal ref={portalRef}>
+      <DialogOverlay forceRender />
       <DialogPrimitive.Popup
         data-slot="dialog-content"
         className={cn(
@@ -55,6 +72,28 @@ function DialogContent({
           className
         )}
         {...props}
+        ref={setPopupRef}
+        initialFocus={openType => {
+          const popup = popupRef.current
+          const target = typeof initialFocus === "function" ? initialFocus(openType)
+            : typeof initialFocus === "object" ? initialFocus.current
+            : initialFocus ?? (openType === "touch" ? popup : true)
+          nestedRef.current = popup?.hasAttribute("data-nested") ?? false
+          if (!nestedRef.current) return target
+          if (!popup?.isConnected || !popup.hasAttribute("data-open") || popup.hasAttribute("data-nested-dialog-open") || popup.contains(popup.ownerDocument.activeElement)) return false
+          // Nested entry must finish before the first frame; false prevents a second library focus.
+          if (target instanceof HTMLElement && target.isConnected && popup.contains(target)) target.focus({ preventScroll: true })
+          return false
+        }}
+        finalFocus={typeof finalFocus === "object" ? () => {
+          if (!nestedRef.current) return finalFocus.current
+          const target = finalFocus.current
+          const parent = target?.closest('[role="dialog"]')
+          const active = target?.ownerDocument.activeElement ?? null
+          if (!target?.isConnected || !parent?.matches('[data-open]:not([data-nested-dialog-open])') || target.closest('[inert], [hidden]') || target.matches(':disabled, [aria-disabled="true"]') || !target.checkVisibility()) return false
+          if (active === target || (active !== target.ownerDocument.body && !portalRef.current?.contains(active))) return false
+          return target
+        } : finalFocus}
       >
         {children}
         {showCloseButton && (
