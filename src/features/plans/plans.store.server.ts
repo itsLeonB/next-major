@@ -3,6 +3,7 @@ import { drizzle } from 'drizzle-orm/d1';
 import { and, eq, desc, sql, inArray } from 'drizzle-orm';
 import { opportunities, plans, awards } from '../../db/schema';
 import { opportunitySource } from '../catalog/source';
+import { storedPrivateSource, countryChoices } from '../private-opportunities/private-opportunity';
 import { preparationProgress, levelInfo, type CheckKey } from './preparation';
 
 // The caller must derive studentId from requireSession, never from RPC input.
@@ -17,12 +18,15 @@ export async function selectPlans(binding: D1Database, studentId: string, planId
   ]);
   const keys = new Set(earned.map(award => award.key));
   return rows.map(({ plan, current, currentLogo, country }) => {
-    const source = opportunitySource.parse(current ?? plan.lastSource);
+    const isPrivate = plan.opportunityId.startsWith('manual-');
+    const source = isPrivate ? storedPrivateSource.parse(plan.lastSource) : opportunitySource.parse(current ?? plan.lastSource);
+    const privateCountry = isPrivate ? countryChoices.find(country => country.id === source.country) : null;
     return {
       id: plan.id, opportunityId: plan.opportunityId, state: plan.state, archived: plan.archived,
+      isPrivate, privateVersion: plan.privateVersion, targetDate: plan.targetDate,
       source: { name: source.name, provider: source.provider, summary: source.summary, country: source.country, type: source.type, levels: source.levels, url: source.url, en: { provider: source.en.provider, summary: source.en.summary } },
-      country: { id: country?.name ?? source.country, en: country?.en ?? source.country },
-      logoPath: currentLogo ?? plan.logoPath, checks: plan.checks, notes: plan.notes, notesVersion: plan.notesVersion,
+      country: { id: privateCountry?.name ?? country?.name ?? source.country, en: privateCountry?.en ?? country?.en ?? source.country },
+      logoPath: isPrivate ? plan.logoPath : currentLogo ?? plan.logoPath, checks: plan.checks, notes: plan.notes, notesVersion: plan.notesVersion,
       progress: preparationProgress(plan.checks, plan.state),
       awardedChecks: Object.fromEntries(Object.keys(plan.checks).map(key => [key, keys.has(`check:${plan.opportunityId}:${key}`)])),
     };
@@ -42,7 +46,7 @@ export async function readProgress(binding: D1Database, studentId: string) {
 export async function saveCatalogPlans(binding: D1Database, studentId: string, opportunityIds: string[], comparison = false) {
   const db = drizzle(binding);
   const existing = await db.select().from(plans).where(and(eq(plans.studentId, studentId), inArray(plans.opportunityId, opportunityIds)));
-  const catalog = await db.select().from(opportunities).where(inArray(opportunities.id, opportunityIds));
+  const catalog = await db.select().from(opportunities).where(inArray(opportunities.id, opportunityIds.filter(id => !id.startsWith('manual-'))));
   if (opportunityIds.some(id => !existing.some(plan => plan.opportunityId === id) && !catalog.some(row => row.id === id))) return null;
   const now = new Date().toISOString();
   const inserts = catalog.map(opportunity => db.insert(plans).values({

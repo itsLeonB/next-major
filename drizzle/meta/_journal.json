@@ -29,6 +29,13 @@
       "when": 1796928823450,
       "tag": "0003_tiny_butterfly",
       "breakpoints": true
+    },
+    {
+      "idx": 4,
+      "version": "6",
+      "when": 1796934130319,
+      "tag": "0004_sturdy_red_ghost",
+      "breakpoints": true
     }
   ]
 }

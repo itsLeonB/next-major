@@ -18,6 +18,7 @@ import { PlanPreparation, PreparationBar, type Plan } from './plan-preparation';
 import { CHECK_TEXT } from './preparation-copy';
 import { ProgressDialog } from './progress-dialog';
 import { RewardFeedback } from './reward-feedback';
+import { PrivateOpportunityDialog } from '../private-opportunities/private-opportunity-dialog';
 
 export function PlansError() {
   const { lang } = Route.useSearch();
@@ -35,6 +36,7 @@ function SavedPlans({ sessionId, selectedPlanId }: { sessionId: string; selected
   const { lang } = search;
   const navigate = useNavigate();
   const savedFeedback = useLocation({ select: location => location.state.planSave });
+  const privateSaved = useLocation({ select: location => location.state.privateOpportunitySaved });
   const [feedback, setFeedback] = useState(savedFeedback?.sessionId === sessionId ? savedFeedback : undefined);
   useEffect(() => {
     if (savedFeedback) {
@@ -50,8 +52,9 @@ function SavedPlans({ sessionId, selectedPlanId }: { sessionId: string; selected
   if (query.isPending) return <div role="status">{t('Memuat rencana…', 'Loading plans…')}<Skeleton className="h-48" /></div>;
   if (query.isError && !query.data) return <div role="alert"><p>{t('Rencana tidak dapat dimuat. Periksa koneksi lalu coba lagi.', 'Could not load plans. Check your connection and try again.')}</p><Button variant="outline" onClick={() => void query.refetch()}>{t('Coba lagi', 'Try again')}</Button></div>;
   return <>
+    {privateSaved === sessionId && <p role="status">{t('Peluang pribadimu tersimpan.', 'Your personal opportunity is saved.')}</p>}
     {feedback && <RewardFeedback message={t(`${feedback.count} pilihan masuk ke rencanamu`, `${feedback.count} choices added to your plans`)} gained={feedback.gained}/>}
-    <div className="self-start"><ProgressDialog sessionId={sessionId}/></div>
+    <div className="flex flex-wrap items-center gap-3 self-start"><ProgressDialog sessionId={sessionId}/><PrivateOpportunityDialog/></div>
     {query.isError && <p role="alert">{t('Pembaruan belum dapat dimuat. Data terakhir tetap ditampilkan.', 'Could not refresh. Showing the last confirmed data.')}</p>}
     {!query.data!.length ? <><p>{t('Belum ada rencana tersimpan.', 'No saved plans yet.')}</p><div className="flex flex-col items-center rounded-[14px] border border-dashed border-[#d2c3b6] bg-[#fcfaf7] px-6 py-8 text-center"><img src="/assets/discovery/majo-plan.svg" alt="Majo" width="100" height="92" className="mb-3"/><h2 className="mb-[10px] text-[22px] font-bold">{t('Simpan satu peluang. Mulai satu rencana.', 'Save an opportunity. Start a plan.')}</h2><p className="mb-[18px] max-w-[500px] text-muted-foreground">{t('Temukan beasiswa atau kampus, lalu simpan. Majo akan membantumu menyiapkan langkah berikutnya.', 'Find a scholarship or university, then save it. Majo will help you prepare your next step.')}</p><Link to="/explore" search={search} className="underline">{t('Jelajahi peluang', 'Explore opportunities')}</Link></div></> : <div className="grid grid-cols-2 gap-4 [@media(width<=760px)]:grid-cols-1">{query.data!.map(plan => <PlanCard key={plan.id} plan={plan}/>)}</div>}
     <p className="flex items-start gap-2 text-[13px] text-muted-foreground"><Icon name="info"/>{t('Rencana ini membantu persiapanmu. Berkas dan formulir pendaftaran tetap dikirim melalui portal resmi penyelenggara.', 'This plan helps with your preparation. Application documents and forms must still be submitted through the provider’s official portal.')}</p>
@@ -70,13 +73,14 @@ function PlanCard({ plan }: { plan: Plan }) {
   const t = (id: string, en: string) => lang === 'en' ? en : id;
   const next = plan.state === 'submitted' ? t('Pantau email dan portal resmi untuk kabar berikutnya.', 'Check your email and the official portal for updates.') : plan.progress.next ? CHECK_TEXT[plan.progress.next][lang][0] : t('Tentukan target pribadi untuk aplikasimu.', 'Set a personal target for your application.');
   return <Card role="article" className="min-w-0 p-[22px]">
-    <CardHeader><div className="mb-4 flex min-w-0 items-center justify-between gap-3"><img src={plan.logoPath} alt="" width="82" height="44" className="h-11 w-[82px] object-contain"/><Badge className={cn('max-w-[65%] text-right whitespace-normal text-[#5d5149] [overflow-wrap:anywhere]', plan.archived ? 'bg-[#f2eeea]' : plan.state !== 'submitted' && plan.progress.completed > 0 && 'bg-[#fff0e5] text-[#9b3515]')}>{plan.archived ? t('Diarsipkan', 'Archived') : plan.state === 'submitted' ? t('Pengiriman tercatat', 'Submission recorded') : plan.progress.completed ? t('Dalam persiapan', 'In preparation') : t('Pilihan tersimpan', 'Saved choices')}</Badge></div>
+    <CardHeader><div className="mb-4 flex min-w-0 items-center justify-between gap-3">{plan.isPrivate ? <div className="flex h-11 w-[82px] shrink-0 items-center rounded-lg bg-white p-[7px]"><span aria-label={plan.source.name} className="grid h-11 w-[68px] place-items-center rounded-lg border border-[#dce3e9] bg-[#edf2f4] font-bold text-[#35516a]">{plan.source.name.split(/\s+/).filter(word => !['the','of','and'].includes(word.toLowerCase())).map(word => word[0]).slice(0,3).join('').toUpperCase()}</span></div> : <img src={plan.logoPath} alt="" width="82" height="44" className="h-11 w-[82px] object-contain"/>}<Badge className={cn('max-w-[65%] text-right whitespace-normal text-[#5d5149] [overflow-wrap:anywhere]', plan.archived ? 'bg-[#f2eeea]' : plan.state !== 'submitted' && plan.progress.completed > 0 && 'bg-[#fff0e5] text-[#9b3515]')}>{plan.archived ? t('Diarsipkan', 'Archived') : plan.state === 'submitted' ? t('Pengiriman tercatat', 'Submission recorded') : plan.progress.completed ? t('Dalam persiapan', 'In preparation') : t('Pilihan tersimpan', 'Saved choices')}</Badge></div>
       <CardTitle className="mb-[6px] px-0 [overflow-wrap:anywhere]"><Link to="/plans/$planId" params={{ planId: plan.id }} search={search}>{plan.source.name}</Link></CardTitle>
+      {plan.isPrivate && <Badge className="mb-[10px] self-start bg-[#edf1e7] text-[#4c633d]">{t('Ditambahkan olehmu', 'Added by you')}</Badge>}
       <CardDescription className="mt-0 mb-[18px] px-0 text-[14px] text-[#665e58] [overflow-wrap:anywhere]">{plan.country[lang]} · {plan.source.type === 'university' ? t('Kampus', 'University') : t('Beasiswa', 'Scholarship')} · {degreeText(plan.source, lang)}</CardDescription>
     </CardHeader>
     <CardContent className="px-0"><div className="mb-2 flex flex-wrap justify-between gap-2 text-[14px]"><span>{t('Persiapan', 'Preparation')}</span><strong>{plan.progress.completed}/5 {t('selesai', 'complete')}</strong></div><PreparationBar completed={plan.progress.completed} label={t('Persiapan ', 'Preparation for ') + plan.source.name}/></CardContent>
     <div className="flex flex-1 items-start gap-2 pt-3 pb-4 text-[14px] text-[#665e58] [overflow-wrap:anywhere]"><span className="mt-[2px] text-[#5d5149] [&_.icon]:size-[18px]"><Icon name={plan.state === 'submitted' ? 'mail' : 'sprout'}/></span><span>{next}</span></div>
-    <CardFooter className="gap-3 border-[#e4dcd3] bg-transparent px-0 pt-4 pb-0"><span className="flex max-w-full flex-[1_1_140px] items-start gap-[6px] text-[14px] text-[#665e58] [&_.icon]:mt-[2px] [&_.icon]:size-[17px]"><Icon name="calendar"/>{t('Target pribadi belum diatur', 'Personal target not set')}</span><Link to="/plans/$planId" params={{ planId: plan.id }} search={search} aria-label={t('Buka rencana', 'Open plan')} className={buttonVariants()}>{t('Lanjutkan', 'Continue')}</Link></CardFooter>
+    <CardFooter className="gap-3 border-[#e4dcd3] bg-transparent px-0 pt-4 pb-0"><span className="flex max-w-full flex-[1_1_140px] items-start gap-[6px] text-[14px] text-[#665e58] [&_.icon]:mt-[2px] [&_.icon]:size-[17px]"><Icon name="calendar"/>{plan.targetDate ? t('Target: ', 'Target: ') + new Intl.DateTimeFormat(lang === 'en' ? 'en-GB' : 'id-ID', { day: 'numeric', month: 'short', year: 'numeric' }).format(new Date(plan.targetDate + 'T12:00:00')) : t('Target pribadi belum diatur', 'Personal target not set')}</span><Link to="/plans/$planId" params={{ planId: plan.id }} search={search} aria-label={t('Buka rencana', 'Open plan')} className={buttonVariants()}>{t('Lanjutkan', 'Continue')}</Link></CardFooter>
   </Card>;
 }
 export function PlanPage({ planId }: { planId: string }) { return <PlansPage selectedPlanId={planId}/>; }
@@ -86,6 +90,6 @@ function PlanRecord({ sessionId, planId, finalFocus }: { sessionId: string; plan
   const t = (id: string, en: string) => lang === 'en' ? en : id;
   const plan = query.data;
   return <CatalogModal wide language={lang} finalFocus={finalFocus} title={plan?.source.name ?? t('Memuat rencana…', 'Loading plan…')} description={plan ? `${plan.country[lang]} · ${t('Perubahan tersimpan setelah konfirmasi server.', 'Changes are saved after server confirmation.')}` : ''} footer={<DialogClose render={<Button variant="outline"/>}>{t('Selesai untuk sekarang', 'Done for now')}</DialogClose>}>
-    {!plan ? query.isError ? <div role="alert"><p>{t('Rencana tidak tersedia. Masuk ke akun yang sesuai lalu coba lagi.', 'Plan unavailable. Sign in to the correct account and try again.')}</p><Button variant="outline" onClick={() => void query.refetch()}>{t('Coba lagi', 'Try again')}</Button></div> : <p role="status">{t('Memuat rencana…', 'Loading plan…')}</p> : <>{query.isError && <p role="alert">{t('Pembaruan belum dapat dimuat. Drafmu tetap di sini.', 'Could not refresh. Your draft is still here.')}</p>}<PlanPreparation plan={plan}/></>}
+    {!plan ? query.isError ? <div role="alert"><p>{t('Rencana tidak tersedia. Masuk ke akun yang sesuai lalu coba lagi.', 'Plan unavailable. Sign in to the correct account and try again.')}</p><Button variant="outline" onClick={() => void query.refetch()}>{t('Coba lagi', 'Try again')}</Button></div> : <p role="status">{t('Memuat rencana…', 'Loading plan…')}</p> : <>{query.isError && <p role="alert">{t('Pembaruan belum dapat dimuat. Drafmu tetap di sini.', 'Could not refresh. Your draft is still here.')}</p>}{plan.isPrivate && <div className="mb-5 flex flex-wrap items-center justify-between gap-3 rounded-[10px] bg-[#f4eee7] px-[15px] py-3 text-[14px] text-[#5d5149]"><span>{t('Ditambahkan olehmu', 'Added by you')}</span><PrivateOpportunityDialog plan={plan} textTrigger/></div>}<PlanPreparation plan={plan}/></>}
   </CatalogModal>;
 }
