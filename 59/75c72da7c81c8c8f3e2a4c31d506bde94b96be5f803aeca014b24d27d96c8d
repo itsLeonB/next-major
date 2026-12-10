@@ -1,0 +1,29 @@
+src/components/ui/toggle-group.tsx
+  s_1d0cb32eb2e15b::t_0fc19040d77760 45,80
+src/features/catalog/catalog-page.tsx
+  s_4cba7ecac21d56::t_9e1b2957daafee 26
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.3",
+  "base_commit_sha": "5975c72da7c81c8c8f3e2a4c31d506bde94b96be5f803aeca014b24d27d96c8d",
+  "prompts": {},
+  "sessions": {
+    "s_1d0cb32eb2e15b": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "8df72ebc-849d-4bbf-9e9d-7291ffb36034",
+        "model": "claude-haiku-5-5"
+      },
+      "human_author": "itsLeonB <ellionblessan@gmail.com>"
+    },
+    "s_4cba7ecac21d56": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "fa46c0ba-ba91-451f-99f5-f73521efcf34",
+        "model": "claude-sonnet-5-5"
+      },
+      "human_author": "itsLeonB <ellionblessan@gmail.com>"
+    }
+  }
+}
