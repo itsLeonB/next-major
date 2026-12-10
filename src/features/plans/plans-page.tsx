@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { useQuery } from '@tanstack/react-query';
 import { Link, useRouter, useNavigate, useLocation } from '@tanstack/react-router';
 import { useStudent } from '../auth/auth-provider';
@@ -18,6 +18,9 @@ import { PlanPreparation, PreparationBar, type Plan } from './plan-preparation';
 import { CHECK_TEXT } from './preparation-copy';
 import { ProgressDialog } from './progress-dialog';
 import { RewardFeedback } from './reward-feedback';
+import { ToggleGroup, ToggleGroupItem } from '../../components/ui/toggle-group';
+import { PlanArchive, RestorePlan, SubmissionBanner } from './plan-lifecycle';
+import { displayPlanDate, localDay } from './lifecycle';
 
 export function PlansError() {
   const { lang } = Route.useSearch();
@@ -46,6 +49,26 @@ function SavedPlans({ sessionId, selectedPlanId }: { sessionId: string; selected
   const [openId, setOpenId] = useState(selectedPlanId ?? null);
   useEffect(() => { setOpenId(selectedPlanId ?? null); }, [selectedPlanId]);
   const focusReturn = useRef<HTMLElement>(null);
+  const [filter, setFilter] = useState('all');
+  const [announcement, setAnnouncement] = useState('');
+  const grid = useRef<HTMLDivElement>(null);
+  const previousRows = useRef(new Map<string, DOMRect>());
+  useLayoutEffect(() => {
+    const current = new Map<string, DOMRect>();
+    const animations: Animation[] = [];
+    for (const card of grid.current?.querySelectorAll<HTMLElement>('[data-plan]') ?? []) {
+      const rect = card.getBoundingClientRect();
+      const old = previousRows.current.get(card.dataset.plan!);
+      current.set(card.dataset.plan!, rect);
+      if (search.motion === 'off' || matchMedia('(prefers-reduced-motion:reduce)').matches || rect.bottom < 0 || rect.top > innerHeight + 120) continue;
+      const timing = { duration: 220, easing: 'cubic-bezier(.2,.75,.25,1)' };
+      if (!old) animations.push(card.animate([{ opacity: .65, transform: 'translateY(6px)' }, { opacity: 1, transform: 'none' }], timing));
+      else if (Math.abs(old.x - rect.x) + Math.abs(old.y - rect.y) > 3 && Math.abs(old.y - rect.y) < innerHeight) animations.push(card.animate([{ transform: `translate(${old.x - rect.x}px,${old.y - rect.y}px)` }, { transform: 'none' }], timing));
+    }
+    previousRows.current = current;
+    return () => animations.forEach(animation => animation.cancel());
+  }, [query.data, filter, search.motion]);
+  const visible = query.data?.filter(plan => filter === 'archived' ? plan.archived : !plan.archived && (filter === 'all' || (filter === 'submitted' ? plan.state === 'submitted' : plan.state !== 'submitted'))) ?? [];
   const t = (id: string, en: string) => lang === 'en' ? en : id;
   if (query.isPending) return <div role="status">{t('Memuat rencana…', 'Loading plans…')}<Skeleton className="h-48" /></div>;
   if (query.isError && !query.data) return <div role="alert"><p>{t('Rencana tidak dapat dimuat. Periksa koneksi lalu coba lagi.', 'Could not load plans. Check your connection and try again.')}</p><Button variant="outline" onClick={() => void query.refetch()}>{t('Coba lagi', 'Try again')}</Button></div>;
@@ -53,7 +76,9 @@ function SavedPlans({ sessionId, selectedPlanId }: { sessionId: string; selected
     {feedback && <RewardFeedback message={t(`${feedback.count} pilihan masuk ke rencanamu`, `${feedback.count} choices added to your plans`)} gained={feedback.gained}/>}
     <div className="self-start"><ProgressDialog sessionId={sessionId}/></div>
     {query.isError && <p role="alert">{t('Pembaruan belum dapat dimuat. Data terakhir tetap ditampilkan.', 'Could not refresh. Showing the last confirmed data.')}</p>}
-    {!query.data!.length ? <><p>{t('Belum ada rencana tersimpan.', 'No saved plans yet.')}</p><div className="flex flex-col items-center rounded-[14px] border border-dashed border-[#d2c3b6] bg-[#fcfaf7] px-6 py-8 text-center"><img src="/assets/discovery/majo-plan.svg" alt="Majo" width="100" height="92" className="mb-3"/><h2 className="mb-[10px] text-[22px] font-bold">{t('Simpan satu peluang. Mulai satu rencana.', 'Save an opportunity. Start a plan.')}</h2><p className="mb-[18px] max-w-[500px] text-muted-foreground">{t('Temukan beasiswa atau kampus, lalu simpan. Majo akan membantumu menyiapkan langkah berikutnya.', 'Find a scholarship or university, then save it. Majo will help you prepare your next step.')}</p><Link to="/explore" search={search} className="underline">{t('Jelajahi peluang', 'Explore opportunities')}</Link></div></> : <div className="grid grid-cols-2 gap-4 [@media(width<=760px)]:grid-cols-1">{query.data!.map(plan => <PlanCard key={plan.id} plan={plan}/>)}</div>}
+    <ToggleGroup aria-label={t('Status rencana', 'Plan status')} value={[filter]} onValueChange={values => { if (values[0]) { setFilter(values[0]); setAnnouncement(t('Status rencana diperbarui.', 'Plan status updated.')); } }} className="max-w-full flex-nowrap overflow-x-auto [scrollbar-width:thin]">{[['all', t('Semua', 'All')], ['preparing', t('Persiapan', 'Preparation')], ['submitted', t('Terkirim', 'Submitted')], ['archived', t('Arsip', 'Archive')]].map(([value, label]) => <ToggleGroupItem key={value} value={value} data-plan-filter={value} className="motion-element data-pressed:animate-selection">{label}</ToggleGroupItem>)}</ToggleGroup>
+    <p role="status" className="sr-only">{announcement}</p>
+    {filter !== 'all' && !visible.length ? <div className="motion-element rounded-[14px] border border-dashed border-[#d2c3b6] bg-[#fcfaf7] px-6 py-8 text-center motion-safe:animate-reveal"><img src="/assets/discovery/majo-plan.svg" alt="Majo" width="100" height="92" className="mx-auto mb-3"/><h2 className="mb-[10px] text-[22px] font-bold">{filter === 'archived' ? t('Arsipmu masih kosong.', 'Your archive is empty.') : filter === 'submitted' ? t('Bab ini belum dimulai.', 'This chapter has not started yet.') : t('Simpan satu peluang. Mulai satu rencana.', 'Save an opportunity. Start a plan.')}</h2><p className="text-muted-foreground">{filter === 'archived' ? t('Pilihan yang kamu arsipkan tetap menyimpan catatan dan progresnya.', 'Archived choices keep their notes and progress.') : filter === 'submitted' ? t('Setelah mengirim aplikasi di portal resmi, catat pengirimannya di rencana terkait.', 'After submitting through the official portal, record it in the relevant plan.') : t('Temukan beasiswa atau kampus, lalu simpan.', 'Find a scholarship or university, then save it.')}</p>{filter === 'submitted' && <Button variant="outline" className="mt-[18px]" onClick={() => { setFilter('preparing'); requestAnimationFrame(() => document.querySelector<HTMLElement>('[data-plan-filter="preparing"]')?.focus()); }}>{t('Lihat persiapan', 'View preparation')}</Button>}{filter !== 'submitted' && <Link to="/explore" search={search} className={cn(buttonVariants(), 'mt-[18px]')}>{t('Jelajahi peluang', 'Explore opportunities')}</Link>}</div> : !visible.length ? <><p>{t('Belum ada rencana tersimpan.', 'No saved plans yet.')}</p><div className="flex flex-col items-center rounded-[14px] border border-dashed border-[#d2c3b6] bg-[#fcfaf7] px-6 py-8 text-center"><img src="/assets/discovery/majo-plan.svg" alt="Majo" width="100" height="92" className="mb-3"/><h2 className="mb-[10px] text-[22px] font-bold">{t('Simpan satu peluang. Mulai satu rencana.', 'Save an opportunity. Start a plan.')}</h2><p className="mb-[18px] max-w-[500px] text-muted-foreground">{t('Temukan beasiswa atau kampus, lalu simpan. Majo akan membantumu menyiapkan langkah berikutnya.', 'Find a scholarship or university, then save it. Majo will help you prepare your next step.')}</p><Link to="/explore" search={search} className="underline">{t('Jelajahi peluang', 'Explore opportunities')}</Link></div></> : <div ref={grid} className="grid grid-cols-2 gap-4 [@media(width<=760px)]:grid-cols-1">{visible.map(plan => <PlanCard key={plan.id} plan={plan} onRestored={() => { setFilter('all'); setAnnouncement(t('Rencana dipulihkan beserta progresnya.', 'Plan restored with its progress.')); requestAnimationFrame(() => document.querySelector<HTMLElement>(`[data-plan="${plan.id}"] a[data-plan-open]`)?.focus({ preventScroll: true })); }}/>)}</div>}
     <p className="flex items-start gap-2 text-[13px] text-muted-foreground"><Icon name="info"/>{t('Rencana ini membantu persiapanmu. Berkas dan formulir pendaftaran tetap dikirim melalui portal resmi penyelenggara.', 'This plan helps with your preparation. Application documents and forms must still be submitted through the provider’s official portal.')}</p>
     <Dialog open={openId !== null} onOpenChange={isOpen => {
       if (!isOpen) setOpenId(null);
@@ -61,31 +86,32 @@ function SavedPlans({ sessionId, selectedPlanId }: { sessionId: string; selected
         const link = Array.from(document.querySelectorAll<HTMLAnchorElement>('a[href]')).find(link => new URL(link.href).pathname === '/plans/' + selectedPlanId);
         if (document.activeElement === document.body || document.activeElement?.id === 'main') link?.focus({ preventScroll: true });
       });
-    }}>{openId && <PlanRecord key={openId} sessionId={sessionId} planId={openId} finalFocus={focusReturn}/>}</Dialog>
+    }}>{openId && <PlanRecord key={openId} sessionId={sessionId} planId={openId} finalFocus={focusReturn} onArchived={() => { focusReturn.current = document.querySelector<HTMLElement>(`[data-plan-filter="${filter}"]`); setOpenId(null); if (selectedPlanId) void navigate({ to: '/plans', search }); setAnnouncement(t('Rencana diarsipkan. Semua catatan tetap tersimpan.', 'Plan archived. All notes are kept.')); requestAnimationFrame(() => document.querySelector<HTMLElement>(`[data-plan-filter="${filter}"]`)?.focus({ preventScroll: true })); }}/>}</Dialog>
   </>;
 }
-function PlanCard({ plan }: { plan: Plan }) {
+function PlanCard({ plan, onRestored }: { plan: Plan; onRestored: () => void }) {
   const search = Route.useSearch();
   const { lang } = search;
   const t = (id: string, en: string) => lang === 'en' ? en : id;
-  const next = plan.state === 'submitted' ? t('Pantau email dan portal resmi untuk kabar berikutnya.', 'Check your email and the official portal for updates.') : plan.progress.next ? CHECK_TEXT[plan.progress.next][lang][0] : t('Tentukan target pribadi untuk aplikasimu.', 'Set a personal target for your application.');
-  return <Card role="article" className="min-w-0 p-[22px]">
+  const next = plan.state === 'submitted' ? t('Pantau email dan portal resmi untuk kabar berikutnya.', 'Check your email and the official portal for updates.') : plan.progress.next ? CHECK_TEXT[plan.progress.next][lang][0] : plan.targetDate ? t('Tinjau berkas dan kirim melalui portal resmi.', 'Review your documents and submit through the official portal.') : t('Tentukan target pribadi untuk aplikasimu.', 'Set a personal target for your application.');
+  const overdue = plan.targetDate && plan.targetDate < localDay(Intl.DateTimeFormat().resolvedOptions().timeZone) && plan.state !== 'submitted';
+  return <Card data-plan={plan.id} role="article" className="min-w-0 p-[22px]">
     <CardHeader><div className="mb-4 flex min-w-0 items-center justify-between gap-3"><img src={plan.logoPath} alt="" width="82" height="44" className="h-11 w-[82px] object-contain"/><Badge className={cn('max-w-[65%] text-right whitespace-normal text-[#5d5149] [overflow-wrap:anywhere]', plan.archived ? 'bg-[#f2eeea]' : plan.state !== 'submitted' && plan.progress.completed > 0 && 'bg-[#fff0e5] text-[#9b3515]')}>{plan.archived ? t('Diarsipkan', 'Archived') : plan.state === 'submitted' ? t('Pengiriman tercatat', 'Submission recorded') : plan.progress.completed ? t('Dalam persiapan', 'In preparation') : t('Pilihan tersimpan', 'Saved choices')}</Badge></div>
       <CardTitle className="mb-[6px] px-0 [overflow-wrap:anywhere]"><Link to="/plans/$planId" params={{ planId: plan.id }} search={search}>{plan.source.name}</Link></CardTitle>
       <CardDescription className="mt-0 mb-[18px] px-0 text-[14px] text-[#665e58] [overflow-wrap:anywhere]">{plan.country[lang]} · {plan.source.type === 'university' ? t('Kampus', 'University') : t('Beasiswa', 'Scholarship')} · {degreeText(plan.source, lang)}</CardDescription>
     </CardHeader>
     <CardContent className="px-0"><div className="mb-2 flex flex-wrap justify-between gap-2 text-[14px]"><span>{t('Persiapan', 'Preparation')}</span><strong>{plan.progress.completed}/5 {t('selesai', 'complete')}</strong></div><PreparationBar completed={plan.progress.completed} label={t('Persiapan ', 'Preparation for ') + plan.source.name}/></CardContent>
     <div className="flex flex-1 items-start gap-2 pt-3 pb-4 text-[14px] text-[#665e58] [overflow-wrap:anywhere]"><span className="mt-[2px] text-[#5d5149] [&_.icon]:size-[18px]"><Icon name={plan.state === 'submitted' ? 'mail' : 'sprout'}/></span><span>{next}</span></div>
-    <CardFooter className="gap-3 border-[#e4dcd3] bg-transparent px-0 pt-4 pb-0"><span className="flex max-w-full flex-[1_1_140px] items-start gap-[6px] text-[14px] text-[#665e58] [&_.icon]:mt-[2px] [&_.icon]:size-[17px]"><Icon name="calendar"/>{t('Target pribadi belum diatur', 'Personal target not set')}</span><Link to="/plans/$planId" params={{ planId: plan.id }} search={search} aria-label={t('Buka rencana', 'Open plan')} className={buttonVariants()}>{t('Lanjutkan', 'Continue')}</Link></CardFooter>
+    <CardFooter className="gap-3 border-[#e4dcd3] bg-transparent px-0 pt-4 pb-0"><span className={cn('flex max-w-full flex-[1_1_140px] items-start gap-[6px] text-[14px] text-[#665e58] [&_.icon]:mt-[2px] [&_.icon]:size-[17px]', overdue && 'text-[#b84b23]')}><Icon name="calendar"/>{plan.state === 'submitted' ? t('Dikirim ', 'Submitted ') + displayPlanDate(plan.submittedAt, lang) : plan.targetDate ? (overdue ? t('Target lewat: ', 'Overdue target: ') : 'Target: ') + displayPlanDate(plan.targetDate, lang) : t('Target pribadi belum diatur', 'Personal target not set')}</span>{plan.archived ? <RestorePlan plan={plan} onRestored={onRestored}/> : <Link data-plan-open to="/plans/$planId" params={{ planId: plan.id }} search={search} aria-label={t('Buka rencana', 'Open plan')} className={buttonVariants()}>{plan.state === 'submitted' ? t('Lihat rencana', 'View plan') : t('Lanjutkan', 'Continue')}</Link>}</CardFooter>
   </Card>;
 }
 export function PlanPage({ planId }: { planId: string }) { return <PlansPage selectedPlanId={planId}/>; }
-function PlanRecord({ sessionId, planId, finalFocus }: { sessionId: string; planId: string; finalFocus: React.RefObject<HTMLElement | null> }) {
+function PlanRecord({ sessionId, planId, finalFocus, onArchived }: { sessionId: string; planId: string; finalFocus: React.RefObject<HTMLElement | null>; onArchived: () => void }) {
   const query = useQuery(planQuery(sessionId, planId));
   const { lang } = Route.useSearch();
   const t = (id: string, en: string) => lang === 'en' ? en : id;
   const plan = query.data;
-  return <CatalogModal wide language={lang} finalFocus={finalFocus} title={plan?.source.name ?? t('Memuat rencana…', 'Loading plan…')} description={plan ? `${plan.country[lang]} · ${t('Perubahan tersimpan setelah konfirmasi server.', 'Changes are saved after server confirmation.')}` : ''} footer={<DialogClose render={<Button variant="outline"/>}>{t('Selesai untuk sekarang', 'Done for now')}</DialogClose>}>
-    {!plan ? query.isError ? <div role="alert"><p>{t('Rencana tidak tersedia. Masuk ke akun yang sesuai lalu coba lagi.', 'Plan unavailable. Sign in to the correct account and try again.')}</p><Button variant="outline" onClick={() => void query.refetch()}>{t('Coba lagi', 'Try again')}</Button></div> : <p role="status">{t('Memuat rencana…', 'Loading plan…')}</p> : <>{query.isError && <p role="alert">{t('Pembaruan belum dapat dimuat. Drafmu tetap di sini.', 'Could not refresh. Your draft is still here.')}</p>}<PlanPreparation plan={plan}/></>}
+  return <CatalogModal wide language={lang} finalFocus={finalFocus} title={plan?.source.name ?? t('Memuat rencana…', 'Loading plan…')} description={plan ? `${plan.country[lang]} · ${t('Perubahan tersimpan setelah konfirmasi server.', 'Changes are saved after server confirmation.')}` : ''} footer={<>{plan && !plan.archived && <PlanArchive plan={plan} onArchived={onArchived}/>}<DialogClose render={<Button variant="outline"/>}>{t('Selesai untuk sekarang', 'Done for now')}</DialogClose></>}>
+    {!plan ? query.isError ? <div role="alert"><p>{t('Rencana tidak tersedia. Masuk ke akun yang sesuai lalu coba lagi.', 'Plan unavailable. Sign in to the correct account and try again.')}</p><Button variant="outline" onClick={() => void query.refetch()}>{t('Coba lagi', 'Try again')}</Button></div> : <p role="status">{t('Memuat rencana…', 'Loading plan…')}</p> : <>{query.isError && <p role="alert">{t('Pembaruan belum dapat dimuat. Drafmu tetap di sini.', 'Could not refresh. Your draft is still here.')}</p>}<SubmissionBanner plan={plan}/>{plan.archived ? <RestorePlan plan={plan} onRestored={() => {}}/> : <PlanPreparation plan={plan}/>}</>}
   </CatalogModal>;
 }
