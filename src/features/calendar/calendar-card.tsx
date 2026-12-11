@@ -10,7 +10,7 @@ import { formatDate, monthName, status } from './calendar-model';
 
 export function CalendarCard({ event, language, today, onDetail }: { event: PublicCalendarEvent; language: Language; today: string; onDetail: (event: MouseEvent<HTMLButtonElement>) => void }) {
   const t = (id: string, en: string) => language === 'en' ? en : id;
-  const state = status(event, today), reference = event.kind === 'reference';
+  const state = status(event, today) as 'reference' | 'closed' | 'upcoming' | 'deadline' | 'open', reference = event.kind === 'reference';
   const label = { reference: t('Referensi bulan','Reference month'), closed: t('Siklus sudah tutup','Cycle closed'), upcoming: t('Akan datang','Upcoming'), deadline: t('Tanggal resmi hari ini','Official date today'), open: t('Dalam periode pendaftaran','Within application window') }[state];
   const date = reference ? `${event.months.map(month => monthName(month, language)).join(', ')} ${event.year}` : event.start === event.end ? formatDate(event.start, language) : `${formatDate(event.start, language)} – ${formatDate(event.end, language)}`;
   return <article aria-label={event.title} data-calendar-event={event.id} className="calendar-record motion-element min-w-0 rounded-[14px] border border-white/[.94] bg-card bg-[linear-gradient(135deg,rgba(255,255,255,.7),rgba(255,255,255,0)_72%)] p-[21px] [box-shadow:var(--shadow-card)] backdrop-blur-[10px] backdrop-saturate-[104%] [@media(width<=760px)]:backdrop-blur-[6px] [@media(width<=600px)]:p-[18px]">

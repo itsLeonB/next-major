@@ -108,7 +108,7 @@ function localToday() {
   return `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}-${String(now.getDate()).padStart(2, '0')}`;
 }
 const controlClass = 'min-h-[46px] w-full min-w-0 rounded-xl border border-[#a09184] bg-white px-3 py-[11px] text-base hover:border-[#807064]';
-function TaskEditor({ sessionId, account, taskId, task, planId, finalFocus, onSaved }: { sessionId: string; account: React.RefObject<string | null>; taskId: string; task?: Task; planId?: string; finalFocus: React.RefObject<HTMLElement | null>; onSaved: (completed: boolean) => void }) {
+export function TaskEditor({ sessionId, account, taskId, task, planId, finalFocus, onSaved }: { sessionId: string; account: React.RefObject<string | null>; taskId: string; task?: Task; planId?: string; finalFocus: React.RefObject<HTMLElement | null>; onSaved: (completed: boolean) => void }) {
   const { lang } = Route.useSearch();
   const t = (id: string, en: string) => lang === 'en' ? en : id;
   const client = useQueryClient();

@@ -84,6 +84,24 @@ export const tasks = sqliteTable('tasks', {
   check('tasks_version', sql`${table.version} >= 0`),
 ]);
 
+export const personalEvents = sqliteTable('personal_events', {
+  id: text('id').primaryKey(), studentId: text('student_id').notNull(), planId: text('plan_id'),
+  title: text('title').notNull(), date: text('date').notNull(), endDate: text('end_date').notNull(),
+  allDay: integer('all_day', { mode: 'boolean' }).notNull(), time: text('time').notNull().default(''), endTime: text('end_time').notNull().default(''),
+  location: text('location').notNull().default(''), notes: text('notes').notNull().default(''), url: text('url').notNull().default(''),
+  version: integer('version').notNull().default(0), createdAt: text('created_at').notNull(),
+}, table => [
+  index('events_student_plan').on(table.studentId, table.planId),
+  foreignKey({ columns: [table.studentId, table.planId], foreignColumns: [plans.studentId, plans.id] }),
+  check('events_title_length', sql`length(trim(${table.title})) BETWEEN 1 AND 180`),
+  check('events_location_length', sql`length(${table.location}) <= 200`),
+  check('events_notes_length', sql`length(${table.notes}) <= 2000`),
+  check('events_url_length', sql`length(${table.url}) <= 2000`),
+  check('events_all_day', sql`${table.allDay} IN (0, 1)`),
+  check('events_range', sql`${table.endDate} >= ${table.date}`),
+  check('events_version', sql`${table.version} >= 0`),
+]);
+
 export const awards = sqliteTable('awards', {
   studentId: text('student_id').notNull(),
   key: text('key').notNull(),

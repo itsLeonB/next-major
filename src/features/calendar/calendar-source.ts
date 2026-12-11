@@ -21,7 +21,8 @@ export const calendarSource = z.looseObject({
 export type CalendarSource = z.infer<typeof calendarSource>;
 export const calendarSearch = z.object({
   q: z.string().max(200).catch('').default(''), country: sourceID.or(z.literal('')).catch('').default(''),
-  kind: z.enum(['all', 'official']).catch('all').default('all'),
+  kind: z.enum(['all', 'official', 'personal']).catch('all').default('all'),
+  saved: z.boolean().catch(false).default(false),
   year: z.coerce.number().int().min(1900).max(2200).optional().catch(undefined),
   month: z.coerce.number().int().min(1).max(12).optional().catch(undefined),
   day: calendarDate.or(z.literal('')).catch('').default(''),
