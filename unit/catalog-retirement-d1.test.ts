@@ -11,6 +11,8 @@ import { createEventRecord, selectEvents } from '../src/features/calendar/person
 import { createPrivate } from '../src/features/private-opportunities/private-opportunities.store.server';
 import { privateDetails } from '../src/features/private-opportunities/private-opportunity';
 import { personalDates } from '../src/features/calendar/private-calendar';
+import { calendarICS } from '../src/features/calendar/calendar-download';
+import { planSummary } from '../src/features/plans/plan-download';
 
 function withoutMext() {
   const data = structuredClone(reviewedCatalog);
@@ -74,18 +76,35 @@ test('actual import updates then retires a saved Opportunity with translated las
     expect(await selectEvents(db, 'retirement-owner')).toEqual(linkedEvents);
     const dates = personalDates([last!], linkedTasks, linkedEvents, 'en');
     expect(dates.map(event => event.start).sort()).toEqual(['2027-03-12', '2027-03-13', '2027-03-14']);
+    const calendar = calendarICS(dates, 'en').replace(/\r\n[ \t]/g, '');
+    expect(calendar).toContain('SUMMARY:Personal target: Reviewed MEXT');
+    expect(calendar).toContain('DTSTART;VALUE=DATE:20270314\r\nDTEND;VALUE=DATE:20270315');
+    expect(calendar).toContain('SUMMARY:Personal task: Linked task');
+    expect(calendar).toContain('SUMMARY:Personal event: Linked event');
+    const summary = planSummary(last!, linkedTasks, 'en');
+    expect(summary).toContain('Reviewed MEXT\nLast Japan | Scholarship');
+    expect(summary).toContain('Personal target: 14 Mar 2027 (not an official deadline)');
+    expect(summary).toContain('[x] Review official requirements');
+    expect(summary).toContain('[ ] Linked task · 13 Mar 2027');
+    expect(summary).toContain('Keep 日本語 notes');
+    expect(summary).not.toContain('Private notes');
     await expect(importOpportunity(db, { ...retired, programs: [...retired.programs, retired.programs[0]] })).rejects.toThrow();
     expect(await privateRows()).toEqual(privateBefore);
     expect(last).toEqual({ ...current!, unavailable: true });
     expect(personalDates([last!], [], [], 'en')).toMatchObject([{ start: '2027-03-14', plan: { source: { name: 'Reviewed MEXT' }, country: { en: 'Last Japan' } } }]);
     expect(await readProgress(db, 'retirement-owner')).toEqual(progress);
     expect(await selectPlans(db, 'other-owner', plan.id)).toEqual([]);
+    expect(calendarICS(personalDates(await selectPlans(db, 'other-owner', plan.id), [], [], 'en'), 'en')).not.toContain('BEGIN:VEVENT');
     expect(await saveCatalogPlans(db, 'new-owner', ['mext'])).toBeNull();
     expect((await saveCatalogPlans(db, 'retirement-owner', ['mext']))!.plans[0]).toEqual(last!);
     await changePlanLifecycle(db, 'retirement-owner', plan.id, { action: 'submit', submittedAt: '2026-07-01', timeZone: 'Asia/Jakarta', confirmed: true });
     await changePlanLifecycle(db, 'retirement-owner', plan.id, { action: 'archive', archived: true });
     await importOpportunity(db, retired);
-    expect((await selectPlans(db, 'retirement-owner', plan.id))[0]).toMatchObject({ state: 'submitted', submittedAt: '2026-07-01', archived: true, notes: 'Keep 日本語 notes', country: { en: 'Last Japan' } });
+    const [archived] = await selectPlans(db, 'retirement-owner', plan.id);
+    expect(archived).toMatchObject({ state: 'submitted', submittedAt: '2026-07-01', archived: true, notes: 'Keep 日本語 notes', country: { en: 'Last Japan' } });
+    expect(planSummary(archived!, linkedTasks, 'en')).toContain('Status: Submission recorded on 1 Jul 2026');
+    expect(planSummary(archived!, linkedTasks, 'en')).toContain('Keep 日本語 notes');
+    expect(calendarICS(personalDates([archived!], linkedTasks, linkedEvents, 'en'), 'en')).not.toContain('SUMMARY:Personal target:');
     await changePlanLifecycle(db, 'retirement-owner', plan.id, { action: 'archive', archived: false });
     await importOpportunity(db);
     expect((await selectPlans(db, 'retirement-owner', plan.id))[0]).toMatchObject({ unavailable: false, source: { name: 'MEXT Scholarship' }, country: { id: 'Jepang', en: 'Japan' }, notes: 'Keep 日本語 notes', targetDate: '2027-03-14' });
