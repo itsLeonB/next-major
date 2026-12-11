@@ -102,10 +102,15 @@ test.describe('owner-deferred real-session study goals with local D1', () => {
     await expect(page.getByRole('checkbox', { name: 'Review official requirements', exact: true })).toBeEnabled();
     await page.getByLabel('Personal preparation target', { exact: true }).fill('2026-07-15');
     await expect(page.getByRole('status').filter({ hasText: 'Target updated' })).toBeVisible();
+    const planPath = new URL(page.url()).pathname;
     await page.goto('/?lang=' + lang);
     await expect(page.getByRole('main')).toHaveScreenshot(['retained', `${width}-${lang}-planned-home.png`]);
     await expect(page.getByRole('heading', { name: lang === 'en' ? 'Your nearest targets' : 'Target terdekatmu', exact: true }).locator('..').locator('..').locator('..')).toHaveScreenshot(['retained', `${width}-${lang}-planned-agenda.png`]);
     await expect(page.getByRole('link').filter({ hasText: lang === 'en' ? 'Choose opportunities' : 'Pilih peluang' })).toHaveAttribute('href', /\/explore/);
+    for (const stage of [lang === 'en' ? 'Prepare applications' : 'Siapkan aplikasi', lang === 'en' ? 'Record submission' : 'Catat pengiriman']) await expect(page.getByRole('link').filter({ hasText: stage })).toHaveAttribute('href', new RegExp(planPath));
+    await page.getByRole('button', { name: lang === 'en' ? 'Guide' : 'Panduan', exact: true }).filter({ visible: true }).click();
+    await expect(page.getByRole('dialog').getByRole('link', { name: lang === 'en' ? 'Continue journey' : 'Lanjutkan perjalanan', exact: true })).toHaveAttribute('href', new RegExp(planPath));
+    await page.keyboard.press('Escape');
     await page.setViewportSize({ width, height: 2400 });
     await page.getByRole('button', { name: lang === 'en' ? 'View achievements' : 'Lihat pencapaian', exact: true }).click();
     await expect(page.getByRole('dialog')).toContainText('1/5');
@@ -177,6 +182,24 @@ test.describe('owner-deferred real-session study goals with local D1', () => {
     await expect(page.getByRole('region', { name: 'Journey passport', exact: true })).toContainText('95 XP');
     await expect(page.locator('.home-hero')).toHaveScreenshot(['home', '1440-en-ready-hero.png']);
   });
+  for (const lang of ['id','en']) test(`Home submission next action opens the submitted filter ${lang}`, async ({ page }) => {
+    await page.clock.setFixedTime(new Date('2026-07-01T05:00:00Z'));
+    await signInStudent(page, studentA!, lang, '/explore?lang=' + lang);
+    await expect(page.getByRole('link', { name: lang === 'en' ? 'My plans' : 'Rencanaku', exact: true })).toBeVisible();
+    await page.getByRole('button', { name: (lang === 'en' ? 'Save ' : 'Simpan ') + 'MEXT Scholarship', exact: true }).click();
+    await expect(page.getByRole('status').filter({ hasText: lang === 'en' ? 'Saved.' : 'Tersimpan.' })).toBeVisible();
+    await page.getByRole('button', { name: (lang === 'en' ? 'Open plan ' : 'Buka rencana ') + 'MEXT Scholarship', exact: true }).click();
+    await page.getByRole('button', { name: lang === 'en' ? 'Record submission' : 'Catat pengiriman', exact: true }).click();
+    await page.getByLabel(lang === 'en' ? 'Date you submitted the application' : 'Tanggal kamu mengirim aplikasi', { exact: true }).fill('2026-07-01');
+    await page.getByRole('checkbox', { name: lang === 'en' ? 'I have submitted my application through the official portal.' : 'Saya sudah mengirim aplikasi di portal resmi.', exact: true }).check();
+    await page.getByRole('button', { name: lang === 'en' ? 'Save submission' : 'Simpan pengiriman', exact: true }).click();
+    await expect(page.getByRole('button', { name: lang === 'en' ? 'Correct submission status' : 'Koreksi status pengiriman', exact: true })).toBeVisible();
+    await page.goto('/?lang=' + lang);
+    await page.getByRole('link', { name: lang === 'en' ? 'View submissions' : 'Lihat pengiriman', exact: true }).click();
+    await expect(page).toHaveURL(/\/plans\?.*status=submitted/);
+    await expect(page.getByRole('group', { name: lang === 'en' ? 'Plan status' : 'Status rencana', exact: true }).getByRole('button', { name: lang === 'en' ? 'Submitted' : 'Terkirim', exact: true })).toHaveAttribute('aria-pressed', 'true');
+  });
+
   test('failed profile save retains the draft and leaves Home and D1 on the confirmed values', async ({ page }) => {
     await login(page, studentA!); await fillProfile(page);
     await page.getByRole('button', { name: 'Save profile', exact: true }).click(); await confirmed(page);

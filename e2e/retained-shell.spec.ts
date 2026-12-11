@@ -80,9 +80,9 @@ for (const lang of ['id','en']) test(`repeated Majo taps replace the visible-mes
   await expect(message).not.toHaveText(after);
 });
 
-for (const reduced of ['none','app','device']) test(`main route-entry reveal follows route-only and motion guards: ${reduced}`, async ({ page }) => {
+for (const lang of ['id','en']) for (const reduced of ['none','app','device']) test(`main route-entry reveal follows route-only and motion guards: ${lang}-${reduced}`, async ({ page }) => {
   await page.emulateMedia({ reducedMotion: reduced === 'device' ? 'reduce' : 'no-preference' });
-  await page.goto(`/?lang=en&motion=${reduced === 'app' ? 'off' : 'on'}`);
+  await page.goto(`/?lang=${lang}&motion=${reduced === 'app' ? 'off' : 'on'}`);
   const main = page.getByRole('main');
   if (reduced === 'none') {
     const observed = page.waitForFunction(() => {
@@ -92,13 +92,13 @@ for (const reduced of ['none','app','device']) test(`main route-entry reveal fol
       const effect = animation.effect as KeyframeEffect;
       return { frames: effect.getKeyframes(), timing: effect.getTiming() };
     });
-    await page.getByRole('link', { name: 'Explore', exact: true }).click();
+    await page.getByRole('link', { name: lang === 'en' ? 'Explore' : 'Jelajahi', exact: true }).click();
     const motion = await (await observed).jsonValue();
     expect(motion!.frames[0]).toMatchObject({ opacity: '0.65', transform: 'translateY(4px)' });
     expect(motion!.frames[1]).toMatchObject({ opacity: '1', transform: 'none' });
     expect(motion!.timing).toMatchObject({ duration: 220, easing: 'cubic-bezier(0.2, 0.75, 0.25, 1)' });
     await main.evaluate(el => el.getAnimations().forEach(animation => animation.finish()));
-  } else await page.getByRole('link', { name: 'Explore', exact: true }).click();
+  } else await page.getByRole('link', { name: lang === 'en' ? 'Explore' : 'Jelajahi', exact: true }).click();
   await expect(page.getByRole('searchbox')).toBeVisible();
   expect(await main.evaluate(el => el.getAnimations().length)).toBe(0);
   await page.getByRole('searchbox').fill('MEXT');
