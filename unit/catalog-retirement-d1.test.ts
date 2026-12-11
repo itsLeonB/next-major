@@ -1,0 +1,93 @@
+import { test, expect } from 'bun:test';
+import { mkdtemp, rm } from 'node:fs/promises';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
+import { getPlatformProxy } from 'wrangler';
+import { importOpportunity, reviewedCatalog } from '../scripts/import-opportunity';
+import { saveCatalogPlans, selectPlans, recordCheck, writeNotes, readProgress } from '../src/features/plans/plans.store.server';
+import { changePlanLifecycle } from '../src/features/plans/lifecycle.store.server';
+import { createTaskRecord, selectTasks } from '../src/features/tasks/tasks.store.server';
+import { createEventRecord, selectEvents } from '../src/features/calendar/personal-events.store.server';
+import { createPrivate } from '../src/features/private-opportunities/private-opportunities.store.server';
+import { privateDetails } from '../src/features/private-opportunities/private-opportunity';
+import { personalDates } from '../src/features/calendar/private-calendar';
+
+function withoutMext() {
+  const data = structuredClone(reviewedCatalog);
+  data.programs = data.programs.filter(p => p.id !== 'mext');
+  data.calendar = data.calendar.filter(e => e.programId !== 'mext');
+  data.scholarshipSources = data.scholarshipSources.filter(s => s.programId !== 'mext');
+  delete (data.countries as Record<string, unknown>).japan;
+  // Other Japanese Opportunities still use this country in the full source.
+  data.programs = data.programs.filter(p => p.country !== 'japan');
+  const ids = new Set(data.programs.map(p => p.id));
+  data.calendar = data.calendar.filter(e => ids.has(e.programId));
+  data.scholarshipSources = data.scholarshipSources.filter(s => ids.has(s.programId));
+  data.universities = data.universities.filter(p => ids.has(p.id));
+  data.universitySources.sources = data.universitySources.sources.filter(s => ids.has(s.id));
+  return data;
+}
+
+test('actual import updates then retires a saved Opportunity with translated last details and personal dates intact', async () => {
+  const path = await mkdtemp(join(tmpdir(), 'nextmajor-retirement-'));
+  const migrate = () => expect(Bun.spawnSync(['bunx', 'wrangler', 'd1', 'migrations', 'apply', 'nextmajor-local', '--local', '--persist-to', path, '--force']).exitCode).toBe(0);
+  migrate();
+  const proxy = await getPlatformProxy<Env>({ persist: { path: join(path, 'v3') } });
+  const db = proxy.env.DB;
+  try {
+    await importOpportunity(db);
+    const plan = (await saveCatalogPlans(db, 'retirement-owner', ['mext']))!.plans[0]!;
+    await recordCheck(db, 'retirement-owner', plan.id, 'eligibility', true);
+    await writeNotes(db, 'retirement-owner', plan.id, 'Keep 日本語 notes', 0);
+    await changePlanLifecycle(db, 'retirement-owner', plan.id, { action: 'target', targetDate: '2027-03-14' });
+    await createTaskRecord(db, 'retirement-owner', crypto.randomUUID(), { planId: plan.id, title: 'Linked task', notes: 'Task notes', dueDate: '2027-03-13', completed: false });
+    await createEventRecord(db, 'retirement-owner', crypto.randomUUID(), { planId: plan.id, title: 'Linked event', date: '2027-03-12', endDate: '2027-03-12', allDay: true, time: '', endTime: '', location: 'Hall', notes: 'Event notes', url: 'https://example.org/' });
+    await createPrivate(db, 'retirement-owner', { opportunityId: 'manual-retained', details: privateDetails.parse({ name: 'Private choice', type: 'scholarship', country: 'japan', levels: [], url: '', summary: 'Owner only', provider: '' }), notes: 'Private notes', targetDate: '2027-03-15' });
+    await db.prepare("INSERT INTO study_profiles VALUES ('retirement-owner', 'Student', 'S2', 'Science', '[\"japan\"]', 2)").run();
+    await db.prepare("INSERT INTO student_preferences VALUES ('retirement-owner', 'en', 1, 3)").run();
+    const privateRows = async () => Promise.all(['plans', 'tasks', 'personal_events', 'awards', 'study_profiles', 'student_preferences'].map(async table => (await db.prepare(`SELECT * FROM ${table} ORDER BY rowid`).all()).results));
+    const privateBefore = await privateRows();
+    const linkedTasks = await selectTasks(db, 'retirement-owner'), linkedEvents = await selectEvents(db, 'retirement-owner');
+    const update = structuredClone(reviewedCatalog);
+    const source = update.programs.find(p => p.id === 'mext')!;
+    source.name = 'Reviewed MEXT'; source.summary = 'Ringkasan terbaru'; source.en.summary = 'Latest reviewed summary';
+    update.countries.japan.name = 'Jepang terakhir'; update.countries.japan.en = 'Last Japan';
+    const publishedBefore = (await db.prepare('SELECT * FROM catalog_opportunities ORDER BY id').all()).results;
+    const documentsBefore = (await db.prepare('SELECT * FROM catalog_documents ORDER BY id').all()).results;
+    await db.prepare("CREATE TRIGGER fail_retirement_update BEFORE UPDATE ON catalog_documents WHEN NEW.id='countries' AND json_extract((SELECT source FROM catalog_opportunities WHERE id='mext'),'$.name')='Reviewed MEXT' BEGIN SELECT RAISE(ABORT,'failure after writes began'); END").run();
+    await expect(importOpportunity(db, update)).rejects.toThrow('failure after writes began');
+    expect(await privateRows()).toEqual(privateBefore);
+    expect((await db.prepare('SELECT * FROM catalog_opportunities ORDER BY id').all()).results).toEqual(publishedBefore);
+    expect((await db.prepare('SELECT * FROM catalog_documents ORDER BY id').all()).results).toEqual(documentsBefore);
+    await db.prepare('DROP TRIGGER fail_retirement_update').run();
+    await importOpportunity(db, update);
+    const [current] = await selectPlans(db, 'retirement-owner', plan.id);
+    expect(current).toMatchObject({ source: { name: 'Reviewed MEXT', summary: 'Ringkasan terbaru', en: { summary: 'Latest reviewed summary' } }, country: { id: 'Jepang terakhir', en: 'Last Japan' }, notes: 'Keep 日本語 notes', notesVersion: 1, checks: { eligibility: true }, progress: { completed: 1 }, targetDate: '2027-03-14' });
+    const progress = await readProgress(db, 'retirement-owner');
+    const retired = withoutMext();
+    await importOpportunity(db, retired);
+    await importOpportunity(db, retired);
+    migrate();
+    const [last] = await selectPlans(db, 'retirement-owner', plan.id);
+    expect(await privateRows()).toEqual(privateBefore);
+    expect(await selectTasks(db, 'retirement-owner')).toEqual(linkedTasks);
+    expect(await selectEvents(db, 'retirement-owner')).toEqual(linkedEvents);
+    const dates = personalDates([last!], linkedTasks, linkedEvents, 'en');
+    expect(dates.map(event => event.start).sort()).toEqual(['2027-03-12', '2027-03-13', '2027-03-14']);
+    await expect(importOpportunity(db, { ...retired, programs: [...retired.programs, retired.programs[0]] })).rejects.toThrow();
+    expect(await privateRows()).toEqual(privateBefore);
+    expect(last).toEqual({ ...current!, unavailable: true });
+    expect(personalDates([last!], [], [], 'en')).toMatchObject([{ start: '2027-03-14', plan: { source: { name: 'Reviewed MEXT' }, country: { en: 'Last Japan' } } }]);
+    expect(await readProgress(db, 'retirement-owner')).toEqual(progress);
+    expect(await selectPlans(db, 'other-owner', plan.id)).toEqual([]);
+    expect(await saveCatalogPlans(db, 'new-owner', ['mext'])).toBeNull();
+    expect((await saveCatalogPlans(db, 'retirement-owner', ['mext']))!.plans[0]).toEqual(last!);
+    await changePlanLifecycle(db, 'retirement-owner', plan.id, { action: 'submit', submittedAt: '2026-07-01', timeZone: 'Asia/Jakarta', confirmed: true });
+    await changePlanLifecycle(db, 'retirement-owner', plan.id, { action: 'archive', archived: true });
+    await importOpportunity(db, retired);
+    expect((await selectPlans(db, 'retirement-owner', plan.id))[0]).toMatchObject({ state: 'submitted', submittedAt: '2026-07-01', archived: true, notes: 'Keep 日本語 notes', country: { en: 'Last Japan' } });
+    await changePlanLifecycle(db, 'retirement-owner', plan.id, { action: 'archive', archived: false });
+    await importOpportunity(db);
+    expect((await selectPlans(db, 'retirement-owner', plan.id))[0]).toMatchObject({ unavailable: false, source: { name: 'MEXT Scholarship' }, country: { id: 'Jepang', en: 'Japan' }, notes: 'Keep 日本語 notes', targetDate: '2027-03-14' });
+  } finally { await proxy.dispose(); await rm(path, { recursive: true, force: true }); }
+}, 60_000);

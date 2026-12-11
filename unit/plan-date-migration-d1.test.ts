@@ -3,6 +3,7 @@ import { mkdir, mkdtemp, cp, readFile, writeFile } from 'node:fs/promises';
 import { join } from 'node:path';
 import { getPlatformProxy } from 'wrangler';
 import { importOpportunity } from '../scripts/import-opportunity';
+import { seedPreRetirementCatalog } from './fixtures/pre-retirement-catalog';
 import { selectPlans, readProgress } from '../src/features/plans/plans.store.server';
 import { displayPlanDate } from '../src/features/plans/lifecycle';
 
@@ -21,7 +22,7 @@ test('populated pre-date D1 Plans retain personal data and render unknown submis
   const proxy = await getPlatformProxy<Env>({ persist: { path: join(path, 'v3') } });
   const db = proxy.env.DB;
   try {
-    await importOpportunity(db);
+    await seedPreRetirementCatalog(db);
     const fixtures = [
       { owner: 'saved-owner', state: 'saved', archived: 0 },
       { owner: 'preparing-owner', state: 'preparing', archived: 0 },
@@ -39,6 +40,7 @@ test('populated pre-date D1 Plans retain personal data and render unknown submis
     const earned = await awards();
     expect(before).toHaveLength(4);
     expect(migrate().exitCode).toBe(0);
+  await importOpportunity(db);
     const after = await rows();
     expect(after.map(({ target_date, submitted_at, private_version, ...row }) => row)).toEqual(before);
     expect(after.every(row => row.target_date === '' && row.submitted_at === '' && row.private_version === 0)).toBe(true);

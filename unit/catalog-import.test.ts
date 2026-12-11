@@ -49,6 +49,12 @@ test('the maintainer import preserves the full reviewed Catalog and is safe to r
     const before = result.results;
     const invalidInputs = [
       { ...reviewedCatalog, programs: [...programs, programs[0]] },
+      { ...reviewedCatalog, programs: programs.map((p, i) => i ? p : { ...p, id: 'manual-shared' }) },
+      { ...reviewedCatalog, catalogMeta: { ...reviewedCatalog.catalogMeta, checkedAt: '2026-02-30' } },
+      { ...reviewedCatalog, catalogMeta: { ...reviewedCatalog.catalogMeta, qsSource: 'javascript:alert(1)' } },
+      { ...reviewedCatalog, universitySources: { ...universitySources, globalSource: 'https://user:password@example.com/' } },
+      { ...reviewedCatalog, findings: { ...reviewedCatalog.findings, pdf: { ...reviewedCatalog.findings.pdf, creationDate: '2026-02-30' } } },
+      { ...reviewedCatalog, research: { ...reviewedCatalog.research, programs: reviewedCatalog.research.programs.map((p, i) => i ? p : { ...p, verified_on: '2026-02-30' }) } },
       { ...reviewedCatalog, programs: programs.map((p, i) => i ? p : { ...p, country: 'missing-country' }) },
       { ...reviewedCatalog, programs: programs.map((p, i) => i ? p : { ...p, logo: '../outside.png' }) },
       { ...reviewedCatalog, programs: programs.map((p, i) => i ? p : { ...p, url: 'javascript:alert(1)' }) },
@@ -71,6 +77,24 @@ test('the maintainer import preserves the full reviewed Catalog and is safe to r
       expect((await proxy.env.DB.prepare('SELECT * FROM catalog_opportunities ORDER BY id').all()).results).toEqual(before);
       expect((await proxy.env.DB.prepare('SELECT * FROM catalog_documents ORDER BY id').all()).results).toEqual([...documents.results].sort((a, b) => a.id.localeCompare(b.id)));
     }
+    const candidate = structuredClone(reviewedCatalog);
+    candidate.programs.forEach(p => { p.name = 'Uncommitted ' + p.name; });
+    candidate.calendar[0]!.note.en = 'Uncommitted source note';
+    const first = candidate.programs[0]!;
+    const last = candidate.programs.at(-1)!;
+    // These conditions prove earlier statements really wrote before the real SQLite failure.
+    for (const trigger of [
+      `CREATE TRIGGER reject_late_row BEFORE UPDATE OF source ON catalog_opportunities WHEN NEW.id = '${last.id}' AND json_extract((SELECT source FROM catalog_opportunities WHERE id = '${first.id}'), '$.name') = '${first.name}' BEGIN SELECT RAISE(ABORT, 'import failed after Opportunity writes'); END`,
+      `CREATE TRIGGER reject_documents BEFORE UPDATE ON catalog_documents WHEN NEW.id = 'countries' AND json_extract((SELECT source FROM catalog_opportunities WHERE id = '${last.id}'), '$.name') = '${last.name.replaceAll("'", "''")}' BEGIN SELECT RAISE(ABORT, 'import failed after all Opportunity writes'); END`,
+    ]) {
+      await proxy.env.DB.prepare(trigger).run();
+      await expect(importOpportunity(proxy.env.DB, candidate)).rejects.toThrow('import failed after');
+      expect((await proxy.env.DB.prepare('SELECT * FROM catalog_opportunities ORDER BY id').all()).results).toEqual(before);
+      expect((await proxy.env.DB.prepare('SELECT * FROM catalog_documents ORDER BY id').all()).results).toEqual([...documents.results].sort((a, b) => a.id.localeCompare(b.id)));
+      await proxy.env.DB.prepare('DROP TRIGGER ' + (trigger.includes('reject_late_row') ? 'reject_late_row' : 'reject_documents')).run();
+    }
+    await importOpportunity(proxy.env.DB, candidate);
+    expect((await proxy.env.DB.prepare('SELECT source FROM catalog_opportunities WHERE id = ?').bind(first.id).first<{ source: string }>())!.source).toContain(first.name);
   } finally {
     await proxy.dispose();
     await rm(path, { recursive: true, force: true });
