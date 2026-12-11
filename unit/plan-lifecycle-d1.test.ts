@@ -6,6 +6,7 @@ import { saveCatalogPlans, selectPlans, recordCheck, writeNotes, readProgress } 
 import { changePlanLifecycle } from '../src/features/plans/lifecycle.store.server';
 import { localDay } from '../src/features/plans/lifecycle';
 import { importOpportunity } from '../scripts/import-opportunity';
+import { seedPreRetirementCatalog } from './fixtures/pre-retirement-catalog';
 
 let proxy: Awaited<ReturnType<typeof getPlatformProxy<Env>>>;
 let db: D1Database;
@@ -23,9 +24,10 @@ beforeAll(async () => {
   expect(migrate(['--config', configPath]).exitCode).toBe(0);
   proxy = await getPlatformProxy<Env>({ persist: { path: join(path, 'v3') } });
   db = proxy.env.DB;
-  await importOpportunity(db);
+  await seedPreRetirementCatalog(db);
   await db.prepare("INSERT INTO plans (id, student_id, opportunity_id, last_source, logo_path, created_at) SELECT 'lifecycle-migration', 'migration', id, source, logo_path, '2026-07-01' FROM catalog_opportunities WHERE id = 'mext'").run();
   expect(migrate().exitCode).toBe(0);
+  await importOpportunity(db);
   expect((await selectPlans(db, 'migration'))[0]).toMatchObject({ targetDate: '', submittedAt: '', state: 'saved', archived: false });
   expect(migrate().exitCode).toBe(0);
 }, 60_000);

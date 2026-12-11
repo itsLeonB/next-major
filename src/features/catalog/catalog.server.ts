@@ -1,7 +1,7 @@
 import '@tanstack/react-start/server-only';
 import { env } from 'cloudflare:workers';
 import { drizzle } from 'drizzle-orm/d1';
-import { eq, inArray } from 'drizzle-orm';
+import { and, eq, inArray } from 'drizzle-orm';
 import { opportunities, catalogDocuments } from '../../db/schema';
 import { opportunitySource, countrySource, sourceID, type Language, type CatalogSearch } from './source';
 import { z } from 'zod';
@@ -28,8 +28,8 @@ export type PublicOpportunity = ReturnType<typeof localize>;
 
 export async function readCatalog(language: Language, filters: CatalogSearch, profile?: Profile) {
   const db = drizzle(env.DB);
-  const [rows, documents] = await Promise.all([
-    db.select().from(opportunities),
+  const [rows, documents] = await db.batch([
+    db.select().from(opportunities).where(eq(opportunities.active, true)),
     db.select().from(catalogDocuments).where(inArray(catalogDocuments.id, ['countries', 'opportunityOrder'])),
   ]);
   if (!rows.length) throw new Error('Catalog unavailable');
@@ -55,12 +55,12 @@ export async function readCatalog(language: Language, filters: CatalogSearch, pr
     countries: activeCountries, scholarships: all.filter(p => p.type === 'scholarship').length, universities: all.filter(p => p.type === 'university').length };
 }
 export async function readOpportunity(language: Language, id: string) {
-  const [row] = await drizzle(env.DB).select().from(opportunities).where(eq(opportunities.id, id)).limit(1);
+  const [row] = await drizzle(env.DB).select().from(opportunities).where(and(eq(opportunities.id, id), eq(opportunities.active, true))).limit(1);
   if (!row) throw new Error('Opportunity unavailable');
   return localize(row, language);
 }
 export async function readComparison(language: Language, ids: string[]) {
-  const rows = await drizzle(env.DB).select().from(opportunities).where(inArray(opportunities.id, ids));
+  const rows = await drizzle(env.DB).select().from(opportunities).where(and(inArray(opportunities.id, ids), eq(opportunities.active, true)));
   if (rows.length !== ids.length) throw new Error('Opportunity unavailable');
   return ids.map(id => localize(rows.find(row => row.id === id)!, language));
 }
