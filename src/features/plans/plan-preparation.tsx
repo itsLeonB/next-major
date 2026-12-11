@@ -102,6 +102,7 @@ function PlanNotes({ plan }: { plan: Plan }) {
   return <form aria-label={t('Catatan untuk dirimu', 'Notes to yourself')} onSubmit={event => { event.preventDefault(); save(draft.version); }}><FieldGroup className="block"><Field className="contents" data-invalid={Boolean(conflict)}>
     <label htmlFor="planNotes" className="mb-[7px] block text-[14px] font-semibold">{t('Catatan untuk dirimu', 'Notes to yourself')}</label>
     <textarea id="planNotes" name="notes" maxLength={5000} value={draft.text} onChange={event => setDraft(current => ({ ...current, text: event.target.value }))} aria-describedby="noteFeedback" aria-invalid={Boolean(conflict)} placeholder={t('Contoh: cek skor bahasa minimum; minta rekomendasi dosen; cari program yang sesuai...', 'For example: check the minimum language score; request an academic reference; find a suitable program...')} className="min-h-[130px] w-full resize-y rounded-xl border border-[#a09184] bg-white px-3 py-[11px] text-[16px] leading-[1.55]"/>
+    </Field>
     <p id="noteFeedback" role="status" className="mt-[6px] text-[13px] text-muted-foreground">{mutation.isPending ? t('Menyimpan catatan…', 'Saving notes…') : dirty ? t('Ada perubahan yang belum tersimpan.', 'You have unsaved changes.') : t('Catatan tersimpan di akunmu.', 'Notes saved to your account.')}</p>
     {mutation.isError && <p role="alert" className="mt-2 text-[14px]">{t('Catatan belum tersimpan. Tulisanmu tetap di sini. Periksa koneksi lalu coba lagi.', 'Notes not saved. Your draft is still here. Check your connection and try again.')}</p>}
     {conflict && <div role="alert" className="my-3 flex flex-col gap-3 text-[14px]">
@@ -111,5 +112,5 @@ function PlanNotes({ plan }: { plan: Plan }) {
       <Button type="button" disabled={mutation.isPending} onClick={() => { focus.current = document.getElementById('planNotes'); save(conflict.version); }}>{t('Simpan drafku sebagai pengganti', 'Save my draft instead')}</Button>
     </div>}
     {!conflict && <Button className="mt-3" type="submit" disabled={mutation.isPending || !dirty} onClick={() => { focus.current = document.getElementById('planNotes'); }}>{t('Simpan catatan', 'Save notes')}</Button>}
-  </Field></FieldGroup></form>;
+  </FieldGroup></form>;
 }

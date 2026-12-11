@@ -84,6 +84,7 @@ for (const lang of ['id', 'en'] as const) {
         const parent = page.locator('[role="dialog"]:not([data-nested])');
         await parent.evaluate(async element => { await Promise.all(element.getAnimations().map(animation => animation.finished)); });
         const save = page.getByRole('button', { name: lang === 'en' ? 'Save & start a plan' : 'Simpan & mulai rencana', exact: true });
+        await expect(save).toBeVisible();
         await page.clock.pauseAt(await page.evaluate(() => Date.now() + 1_000));
         await save.click();
         const child = page.getByRole('dialog', { name: lang === 'en' ? 'Sign in with an email code' : 'Masuk dengan kode email', exact: true });

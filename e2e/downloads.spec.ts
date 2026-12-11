@@ -53,7 +53,11 @@ for (const [motion,reducedMotion] of [['on','no-preference'],['off','no-preferen
   const style = await status.evaluate(element => { const style = getComputedStyle(element); return { name: style.animationName,duration: style.animationDuration,easing: style.animationTimingFunction }; });
   if (motion === 'on' && reducedMotion === 'no-preference') expect(style).toEqual({ name: 'reveal',duration: '0.22s',easing: 'cubic-bezier(0.2, 0.75, 0.25, 1)' });
   else expect(style.name).toBe('none');
-  await page.clock.fastForward(4201); await expect(status).toHaveCount(0);
+  await page.clock.pauseAt(await page.evaluate(() => Date.now() + 100));
+  await page.evaluate(() => window.dispatchEvent(new Event('blur')));
+  await page.clock.runFor(4201);
+  await page.evaluate(() => window.dispatchEvent(new Event('focus')));
+  await expect(status).toHaveCount(0);
 });
 for (const timezoneId of ['Pacific/Honolulu','Pacific/Kiritimati']) test.describe(`Calendar file date-only semantics in ${timezoneId}`, () => {
   test.use({ timezoneId });

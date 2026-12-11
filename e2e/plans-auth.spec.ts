@@ -221,7 +221,9 @@ test.describe('real Clerk email-code sessions with local D1', () => {
       const note = dialog.getByRole('textbox', { name: lang === 'en' ? 'Notes to yourself' : 'Catatan untuk dirimu', exact: true });
       await expect(note).toHaveAttribute('maxlength', '5000');
       await note.fill('Confirm language requirements.');
-      await dialog.getByRole('button', { name: lang === 'en' ? 'Save notes' : 'Simpan catatan', exact: true }).click();
+      const saveNote = dialog.getByRole('button', { name: lang === 'en' ? 'Save notes' : 'Simpan catatan', exact: true });
+      expect((await saveNote.boundingBox())!.width).toBeLessThan((await note.boundingBox())!.width);
+      await saveNote.click();
       await expect(dialog.getByRole('status').filter({ hasText: lang === 'en' ? 'Notes saved to your account.' : 'Catatan tersimpan di akunmu.' })).toBeVisible();
       await page.reload();
       await expect(page.getByRole('textbox', { name: lang === 'en' ? 'Notes to yourself' : 'Catatan untuk dirimu', exact: true })).toHaveValue('Confirm language requirements.');

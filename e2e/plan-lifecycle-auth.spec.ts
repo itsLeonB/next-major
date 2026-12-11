@@ -199,7 +199,19 @@ test.describe('Plan lifecycle with real Clerk sessions and local D1', () => {
       await submission.getByRole('button', { name: lang === 'en' ? 'Save submission' : 'Simpan pengiriman', exact: true }).click();
       await expect(submission.getByRole('alert')).toContainText(lang === 'en' ? 'Confirm' : 'Konfirmasikan');
       await expect(submission.getByRole('checkbox')).toBeFocused();
+      await expect(submission.getByRole('checkbox')).toHaveAttribute('aria-invalid', 'true');
+      const submittedDate = submission.getByLabel(lang === 'en' ? 'Date you submitted the application' : 'Tanggal kamu mengirim aplikasi', { exact: true });
+      await expect(submittedDate).toHaveAttribute('aria-invalid', 'false');
       await submission.getByRole('checkbox').check();
+      await expect(submission.getByRole('checkbox')).toHaveAttribute('aria-invalid', 'false');
+      const validDate = await submittedDate.inputValue();
+      await submittedDate.fill('2200-12-31');
+      await submission.getByRole('button', { name: lang === 'en' ? 'Save submission' : 'Simpan pengiriman', exact: true }).click();
+      await expect(submittedDate).toBeFocused();
+      await expect(submittedDate).toHaveAttribute('aria-invalid', 'true');
+      await expect(submission.getByRole('checkbox')).toHaveAttribute('aria-invalid', 'false');
+      await submittedDate.fill(validDate);
+      await expect(submittedDate).toHaveAttribute('aria-invalid', 'false');
       await submission.getByRole('button', { name: lang === 'en' ? 'Save submission' : 'Simpan pengiriman', exact: true }).click();
       await expect(submission).toHaveCount(0);
       const banner = currentPlan.getByRole('status').filter({ hasText: lang === 'en' ? 'Submission recorded on' : 'Pengiriman dicatat pada' });
@@ -284,7 +296,11 @@ test.describe('Plan lifecycle with real Clerk sessions and local D1', () => {
       if (action === 'undo') await form.getByRole('button', { name: 'Correct submission status', exact: true }).click();
       if (action === 'archive') { await form.getByRole('button', { name: 'Archive', exact: true }).click(); form = page.getByRole('dialog', { name: 'Save this for later?', exact: true }); await form.getByRole('button', { name: 'Archive plan', exact: true }).click(); }
       await expect(form.getByRole('alert')).toContainText('Changes not saved');
-      if (action === 'target') await expect(form.getByLabel('Personal preparation target', { exact: true })).toHaveValue('2027-01-10');
+      if (action === 'target') {
+        const target = form.getByLabel('Personal preparation target', { exact: true });
+        await expect(target).toHaveValue('2027-01-10');
+        expect((await form.getByRole('button', { name: 'Try again', exact: true }).boundingBox())!.width).toBeLessThan((await target.boundingBox())!.width);
+      }
       if (action === 'submit') { await expect(form.getByLabel('Date you submitted the application', { exact: true })).toHaveValue('2020-01-01'); await expect(form.getByRole('checkbox')).toBeChecked(); }
       if (action === 'undo') await expect(form.getByRole('status').filter({ hasText: 'Submission recorded on' })).toBeVisible();
       await page.unrouteAll();

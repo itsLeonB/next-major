@@ -63,9 +63,10 @@ export function PlanTarget({ plan }: { plan: Plan }) {
       mutation.save({ action: 'target', targetDate: value });
     }}/>
     <small id="targetFeedback" className={cn('mt-[6px] block text-[13px] text-muted-foreground', overdue && 'text-[#b84b23]')}>{overdue ? t('Target ini sudah lewat. Kamu bisa mengaturnya ulang.', 'This target has passed. You can reschedule it.') : t('Bukan deadline resmi. Cek jadwal penyelenggara sebelum menentukan target.', 'This is not an official deadline. Check the provider’s dates before setting a target.')}</small>
+    </Field>
     <LifecycleFeedback mutation={mutation}/>
     {mutation.isError && <Button variant="outline" className="mt-2" disabled={mutation.isPending} onClick={() => { mutation.focus.current = document.getElementById('targetDate'); mutation.save({ action: 'target', targetDate: draft.value }); }}>{t('Coba lagi', 'Try again')}</Button>}
-  </Field></FieldGroup>;
+  </FieldGroup>;
 }
 export function SubmissionBanner({ plan }: { plan: Plan }) {
   const { lang } = Route.useSearch();
@@ -79,6 +80,7 @@ export function PlanSubmission({ plan }: { plan: Plan }) {
   const [date, setDate] = useState(() => localDay(Intl.DateTimeFormat().resolvedOptions().timeZone));
   const [confirmed, setConfirmed] = useState(false);
   const [error, setError] = useState('');
+  const [invalid, setInvalid] = useState<'date' | 'confirmation' | ''>('');
   const trigger = useRef<HTMLButtonElement>(null);
   const mutation = useLifecycle(plan, () => { setOpen(false); setConfirmed(false); });
   const submitted = plan.state === 'submitted';
@@ -87,7 +89,7 @@ export function PlanSubmission({ plan }: { plan: Plan }) {
     <section aria-label={t('Pengiriman aplikasi', 'Application submission')} className="mt-[18px] rounded-[10px] border border-[#d9cbbd] bg-[#f4eee7] p-4 text-[#5d5149]">
       <strong className="mb-[6px] block text-[15px]">{submitted ? t('Setelah pengiriman', 'After submission') : t('Sudah mengirim aplikasinya?', 'Already submitted your application?')}</strong>
       <p className="mb-3 text-[14px] text-muted-foreground">{submitted ? t('Cek konfirmasi penerimaan berkas, jadwal seleksi, dan persiapan wawancara di portal resmi.', 'Check the official portal for receipt confirmation, selection dates, and interview preparation.') : t('Kirim melalui portal resmi. Setelah itu, catat pengirimanmu di sini.', 'Submit through the official portal, then record your submission here.')}</p>
-      {submitted ? <Button ref={trigger} variant="title" className="h-auto p-0 text-[12px]" disabled={mutation.isPending || plan.archived} onClick={event => { mutation.focus.current = event.currentTarget; mutation.save({ action: 'undo' }); }}>{t('Koreksi status pengiriman', 'Correct submission status')}</Button> : <Button ref={trigger} className="w-full" disabled={plan.archived || mutation.isPending} onClick={() => { setOpen(true); setError(''); }}><Icon name="flag"/>{t('Catat pengiriman', 'Record submission')}</Button>}
+      {submitted ? <Button ref={trigger} variant="title" className="h-auto p-0 text-[12px]" disabled={mutation.isPending || plan.archived} onClick={event => { mutation.focus.current = event.currentTarget; mutation.save({ action: 'undo' }); }}>{t('Koreksi status pengiriman', 'Correct submission status')}</Button> : <Button ref={trigger} className="w-full" disabled={plan.archived || mutation.isPending} onClick={() => { setOpen(true); setError(''); setInvalid(''); }}><Icon name="flag"/>{t('Catat pengiriman', 'Record submission')}</Button>}
     </section>
     {!open && <LifecycleFeedback mutation={mutation}/>}
     <Dialog open={open} onOpenChange={value => { if (!mutation.isPending) setOpen(value); }}>
@@ -96,13 +98,13 @@ export function PlanSubmission({ plan }: { plan: Plan }) {
         <form id="submitForm" noValidate onSubmit={event => {
           event.preventDefault();
           const timeZone = Intl.DateTimeFormat().resolvedOptions().timeZone;
-          if (!canSubmit(date, timeZone)) { setError(t('Pilih tanggal pengiriman yang valid, hari ini atau sebelumnya.', 'Choose a valid submission date, today or earlier.')); document.getElementById('submittedDate')?.focus(); return; }
-          if (!confirmed) { setError(t('Konfirmasikan bahwa kamu sudah mengirim melalui portal resmi.', 'Confirm that you have submitted through the official portal.')); document.getElementById('submissionConfirmation')?.focus(); return; }
-          setError(''); mutation.save({ action: 'submit', submittedAt: date, timeZone, confirmed: true });
+          if (!canSubmit(date, timeZone)) { setInvalid('date'); setError(t('Pilih tanggal pengiriman yang valid, hari ini atau sebelumnya.', 'Choose a valid submission date, today or earlier.')); document.getElementById('submittedDate')?.focus(); return; }
+          if (!confirmed) { setInvalid('confirmation'); setError(t('Konfirmasikan bahwa kamu sudah mengirim melalui portal resmi.', 'Confirm that you have submitted through the official portal.')); document.getElementById('submissionConfirmation')?.focus(); return; }
+          setInvalid(''); setError(''); mutation.save({ action: 'submit', submittedAt: date, timeZone, confirmed: true });
         }}><FieldGroup className="block">
-          <Field className="mb-[18px] block" data-disabled={mutation.isPending} data-invalid={Boolean(error)}><label htmlFor="submittedDate" className="mb-[7px] block text-[14px] font-semibold">{t('Tanggal kamu mengirim aplikasi', 'Date you submitted the application')}</label><Input id="submittedDate" type="date" required min="1900-01-01" max={today} value={date} disabled={mutation.isPending} className={fieldClass} aria-invalid={Boolean(error)} aria-describedby="submitError" onChange={event => setDate(event.currentTarget.value)}/></Field>
+          <Field className="mb-[18px] block" data-disabled={mutation.isPending} data-invalid={invalid === 'date'}><label htmlFor="submittedDate" className="mb-[7px] block text-[14px] font-semibold">{t('Tanggal kamu mengirim aplikasi', 'Date you submitted the application')}</label><Input id="submittedDate" type="date" required min="1900-01-01" max={today} value={date} disabled={mutation.isPending} className={fieldClass} aria-invalid={invalid === 'date'} aria-describedby="submitError" onChange={event => { setDate(event.currentTarget.value); if (invalid === 'date') { setInvalid(''); setError(''); } }}/></Field>
           {plan.progress.completed < 5 && <Alert role={undefined} className="mb-[17px] flex items-start gap-[10px] rounded-[10px] border border-[#edd1b0] bg-[#fff3e4] px-4 py-[14px] text-[14px] text-[#795235]"><Icon name="info"/><p>{t(`${5 - plan.progress.completed} tugas belum ditandai selesai. Kamu tetap bisa mencatat pengiriman yang benar-benar sudah dilakukan.`, `${5 - plan.progress.completed} tasks are not marked complete. You can still record a submission you have actually made.`)}</p></Alert>}
-<Field className="contents" data-disabled={mutation.isPending} data-invalid={Boolean(error)}>          <label className="mb-[10px] flex items-start gap-3 rounded-[10px] border border-border p-[15px] [@media(width<=540px)]:gap-[9px] [@media(width<=540px)]:px-[10px] [@media(width<=540px)]:py-[13px]"><input id="submissionConfirmation" type="checkbox" required checked={confirmed} disabled={mutation.isPending} onChange={event => setConfirmed(event.currentTarget.checked)} className="mt-[2px] size-[19px] shrink-0 accent-[#5d5149]"/><span><strong className="block text-[14px]">{t('Saya sudah mengirim aplikasi di portal resmi.', 'I have submitted my application through the official portal.')}</strong><small className="mt-1 block text-[13px] text-muted-foreground">{t('Ini catatan pribadi, bukan bukti penerimaan atau jaminan kelulusan.', 'This is a personal record, not proof of receipt or a guarantee of selection.')}</small></span></label></Field>
+<Field className="contents" data-disabled={mutation.isPending} data-invalid={invalid === 'confirmation'}>          <label className="mb-[10px] flex items-start gap-3 rounded-[10px] border border-border p-[15px] [@media(width<=540px)]:gap-[9px] [@media(width<=540px)]:px-[10px] [@media(width<=540px)]:py-[13px]"><input id="submissionConfirmation" type="checkbox" required checked={confirmed} disabled={mutation.isPending} aria-invalid={invalid === 'confirmation'} aria-describedby="submitError" onChange={event => { setConfirmed(event.currentTarget.checked); if (invalid === 'confirmation') { setInvalid(''); setError(''); } }} className="mt-[2px] size-[19px] shrink-0 accent-[#5d5149]"/><span><strong className="block text-[14px]">{t('Saya sudah mengirim aplikasi di portal resmi.', 'I have submitted my application through the official portal.')}</strong><small className="mt-1 block text-[13px] text-muted-foreground">{t('Ini catatan pribadi, bukan bukti penerimaan atau jaminan kelulusan.', 'This is a personal record, not proof of receipt or a guarantee of selection.')}</small></span></label></Field>
           <p id="submitError" role={error ? 'alert' : undefined}>{error}</p>
           <LifecycleFeedback mutation={mutation}/>
         </FieldGroup></form>

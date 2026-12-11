@@ -259,6 +259,10 @@ test.describe('owner-deferred real-session study goals with local D1', () => {
     });
     try {
       await page.getByRole('button', { name: kind === 'profile' ? 'Save profile' : 'Save preferences', exact: true }).click(); await started;
+      if (kind === 'profile') {
+        await expect(page.getByRole('checkbox', { name: 'Japan', exact: true })).toBeDisabled();
+        await expect(page.getByRole('checkbox', { name: 'Canada', exact: true })).toBeDisabled();
+      }
       await signOut(page); await login(page, studentB!); release();
       await page.unrouteAll({ behavior: 'wait' }); await page.goto('/profile?lang=en');
       await expect(page.getByRole('textbox', { name: 'Preferred name', exact: true })).toHaveValue('');
