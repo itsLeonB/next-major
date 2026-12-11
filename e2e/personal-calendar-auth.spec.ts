@@ -77,11 +77,11 @@ test.describe('private Calendar: real Clerk sessions and production local D1', (
     const card = eventCard(page); await card.scrollIntoViewIfNeeded();
     await card.evaluate(element => { const y = element.getBoundingClientRect().y; (element as HTMLElement).style.position = 'relative'; (element as HTMLElement).style.top = `${Math.floor(y)-y}px`; });
     const box = await card.boundingBox(), provenance = await card.locator('.calendar-provenance').boundingBox();
-    expect(await page.screenshot({ animations: 'disabled', style: '.topbar{visibility:hidden}', clip: { x: box!.x,y: box!.y,width: box!.width,height: provenance!.y + provenance!.height - box!.y } })).toMatchSnapshot(`personal-calendar/${width}-${lang}-content.png`);
+    expect(await page.screenshot({ animations: 'disabled', style: '.topbar{visibility:hidden}', clip: { x: box!.x,y: box!.y,width: box!.width,height: provenance!.y + provenance!.height - box!.y } })).toMatchSnapshot(['personal-calendar', `${width}-${lang}-content.png`]);
     const edit = card.getByRole('button', { name: lang === 'en' ? 'Edit event' : 'Edit acara',exact: true });
     await edit.click(); dialog = page.getByRole('dialog');
     const popup = await dialog.boundingBox(), note = await dialog.getByLabel(lang === 'en' ? 'Notes · optional' : 'Catatan · opsional',{ exact: true }).boundingBox();
-    expect(await page.screenshot({ animations: 'disabled',clip: { x: popup!.x,y: popup!.y,width: popup!.width,height: note!.y-popup!.y } })).toMatchSnapshot(`personal-calendar/${width}-${lang}-edit-fields.png`);
+    expect(await page.screenshot({ animations: 'disabled',clip: { x: popup!.x,y: popup!.y,width: popup!.width,height: note!.y-popup!.y } })).toMatchSnapshot(['personal-calendar', `${width}-${lang}-edit-fields.png`]);
     await page.keyboard.press('Escape'); await expect(edit).toBeFocused();
     await edit.click();
     await dialog.getByRole('textbox',{ name: lang === 'en' ? 'Event title' : 'Nama acara' }).fill('Changed fair');
