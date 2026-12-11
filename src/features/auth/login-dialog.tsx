@@ -1,4 +1,4 @@
-import { useId, useState, type ReactElement } from 'react';
+import { useId, useRef, useState, type ReactElement, type RefObject } from 'react';
 import { useSignIn, useSignUp, useClerk } from '@clerk/tanstack-react-start';
 import { Route } from '../../routes/__root';
 import { Button } from '../../components/ui/button';
@@ -9,13 +9,16 @@ import { authConfigured, useStudent } from './auth-provider';
 export function LoginDialog({ trigger, children }: { trigger: ReactElement; children?: React.ReactNode }) {
   const { lang } = Route.useSearch();
   const t = (id: string, en: string) => lang === 'en' ? en : id;
-  return <Dialog><DialogTrigger render={trigger}>{children}</DialogTrigger><DialogContent showCloseButton={false} className="max-w-[calc(100%-2rem)] sm:w-[460px]">
+  const popupRef = useRef<HTMLDivElement | null>(null);
+  const inputRef = useRef<HTMLInputElement | null>(null);
+  const closeRef = useRef<HTMLButtonElement | null>(null);
+  return <Dialog><DialogTrigger render={trigger}>{children}</DialogTrigger><DialogContent ref={popupRef} initialFocus={openType => openType === 'touch' ? popupRef.current : inputRef.current ?? closeRef.current} showCloseButton={false} className="max-w-[calc(100%-2rem)] sm:w-[460px]">
     <DialogHeader><DialogTitle>{t('Masuk dengan kode email', 'Sign in with an email code')}</DialogTitle><DialogDescription>{t('Rencanamu bersifat pribadi dan tersimpan di akunmu. Gunakan koneksi internet.', 'Your plans are private and saved to your account. An internet connection is required.')}</DialogDescription></DialogHeader>
-    {authConfigured ? <EmailCodeForm /> : <p role="alert">{t('Login belum dikonfigurasi. Coba lagi setelah layanan tersedia.', 'Sign-in is not configured. Try again when the service is available.')}</p>}
-    <DialogClose render={<Button variant="outline" />}>{t('Tutup', 'Close')}</DialogClose>
+    {authConfigured ? <EmailCodeForm inputRef={inputRef} /> : <p role="alert">{t('Login belum dikonfigurasi. Coba lagi setelah layanan tersedia.', 'Sign-in is not configured. Try again when the service is available.')}</p>}
+    <DialogClose ref={closeRef} render={<Button variant="outline" />}>{t('Tutup', 'Close')}</DialogClose>
   </DialogContent></Dialog>;
 }
-function EmailCodeForm() {
+function EmailCodeForm({ inputRef }: { inputRef: RefObject<HTMLInputElement | null> }) {
   const { lang } = Route.useSearch();
   const t = (id: string, en: string) => lang === 'en' ? en : id;
   const { signIn } = useSignIn();
@@ -52,7 +55,7 @@ function EmailCodeForm() {
   if (sessionId) return <p role="status">{t('Berhasil masuk. Tutup dialog untuk melanjutkan.', 'Signed in. Close this dialog to continue.')}</p>;
   return <form className="flex flex-col gap-4" onSubmit={event => { event.preventDefault(); if (!busy) void submit(); }}>
     <label htmlFor={id}>{sent ? t('Kode verifikasi', 'Verification code') : 'Email'}</label>
-    <Input id={id} name={sent ? 'code' : 'email'} className="min-h-11 rounded-xl border border-border bg-white px-3" type={sent ? 'text' : 'email'} inputMode={sent ? 'numeric' : 'email'} autoComplete={sent ? 'one-time-code' : 'email'} autoCapitalize="none" spellCheck={false} required pattern={sent ? '[0-9]{6}' : undefined} maxLength={sent ? 6 : 254} value={sent ? code : email} onChange={event => { sent ? setCode(event.target.value) : setEmail(event.target.value); setError(''); }} aria-describedby={error ? id + '-error' : undefined} aria-invalid={Boolean(error)} />
+    <Input ref={inputRef} id={id} name={sent ? 'code' : 'email'} className="min-h-11 rounded-xl border border-border bg-white px-3" type={sent ? 'text' : 'email'} inputMode={sent ? 'numeric' : 'email'} autoComplete={sent ? 'one-time-code' : 'email'} autoCapitalize="none" spellCheck={false} required pattern={sent ? '[0-9]{6}' : undefined} maxLength={sent ? 6 : 254} value={sent ? code : email} onChange={event => { sent ? setCode(event.target.value) : setEmail(event.target.value); setError(''); }} aria-describedby={error ? id + '-error' : undefined} aria-invalid={Boolean(error)} />
     {error && <p id={id + '-error'} role="alert">{error}</p>}
     <Button type="submit" disabled={busy}>{busy ? t('Memproses…', 'Working…') : sent ? t('Verifikasi kode', 'Verify code') : t('Kirim kode email', 'Send email code')}</Button>
     {!sent && <Button type="button" variant="outline" disabled={busy} onClick={() => setCreate(!create)} aria-pressed={create}>{create ? t('Sudah punya akun? Masuk', 'Have an account? Sign in') : t('Buat akun', 'Create account')}</Button>}
