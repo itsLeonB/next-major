@@ -1,0 +1,289 @@
+import { test, expect, type Page, type Request } from '@playwright/test';
+import { clerkSetup } from '@clerk/testing/playwright';
+import { signInStudent } from './fixtures/clerk-login';
+import { execFileSync } from 'node:child_process';
+
+const publishableKey = process.env.VITE_CLERK_PUBLISHABLE_KEY;
+const secretKey = process.env.CLERK_SECRET_KEY;
+const studentA = process.env.CLERK_TEST_STUDENT_A;
+const studentB = process.env.CLERK_TEST_STUDENT_B;
+const available = Boolean(publishableKey && secretKey && studentA && studentB);
+const isTaskWrite = (request: Request) => request.method() === 'POST' && request.url().includes('/_serverFn/') && Boolean(request.postData()?.includes('"taskId"'));
+
+test.use({ trace: 'off' }); // Never retain real session tokens in traces.
+test.describe('tasks: real Clerk sessions and local D1', () => {
+  test.skip(!available, 'OWNER-DEFERRED: real development Clerk keys and two controlled email-code test Students required. No fake sessions.');
+  test.beforeAll(async () => {
+    expect(publishableKey?.startsWith('pk_test_')).toBe(true);
+    expect(secretKey?.startsWith('sk_test_')).toBe(true);
+    expect(/\+clerk_test[^@]*@/.test(studentA!)).toBe(true);
+    expect(/\+clerk_test[^@]*@/.test(studentB!)).toBe(true);
+    expect(studentA).not.toBe(studentB);
+    await clerkSetup({ publishableKey, secretKey });
+  });
+  test.beforeEach(() => {
+    execFileSync('bunx', ['wrangler', 'd1', 'execute', 'nextmajor-local', '--local', '--command', 'DELETE FROM personal_events; DELETE FROM tasks; DELETE FROM plans; DELETE FROM awards'], { stdio: 'pipe' });
+  });
+  async function login(page: Page, email: string, lang = 'en', navigate = true) {
+    await signInStudent(page, email, lang, navigate ? '/plans?lang=' + lang : undefined);
+    await expect(page.getByRole('region', { name: /My personal tasks|Tugas pribadiku/ })).toBeVisible();
+  }
+  test('a closed chooser task save refreshes the list without closing a newer chooser draft', async ({ page }) => {
+    await login(page, studentA!);
+    await page.getByRole('button', { name: 'Add plan', exact: true }).click();
+    const chooser = page.getByRole('dialog', { name: 'Where would you like to start?', exact: true });
+    await chooser.getByRole('button', { name: /Create a personal task/ }).click();
+    await page.getByRole('textbox', { name: 'Task title', exact: true }).fill('First chooser task');
+    let release!: () => void; const gate = new Promise<void>(resolve => { release = resolve; });
+    let reached!: () => void; const intercepted = new Promise<void>(resolve => { reached = resolve; });
+    await page.route('**/_serverFn/**', async route => {
+      if (!isTaskWrite(route.request())) return route.continue();
+      reached(); await gate; await route.continue();
+    });
+    try {
+      await page.getByRole('button', { name: 'Save task', exact: true }).click(); await intercepted;
+      await page.getByRole('dialog').last().getByRole('button', { name: 'Cancel', exact: true }).click();
+      await chooser.getByRole('button', { name: /Create a personal task/ }).click();
+      await page.getByRole('textbox', { name: 'Task title', exact: true }).fill('New unsaved chooser draft');
+      const response = page.waitForResponse(response => isTaskWrite(response.request())); release(); await response;
+      await expect(page.getByRole('textbox', { name: 'Task title', exact: true })).toHaveValue('New unsaved chooser draft');
+      await page.getByRole('dialog').last().getByRole('button', { name: 'Cancel', exact: true }).click();
+      await chooser.getByRole('button', { name: 'Cancel', exact: true }).click();
+      await expect(page.getByRole('region', { name: /My personal tasks/ })).toContainText('First chooser task');
+    } finally { release(); await page.unroute('**/_serverFn/**'); }
+  });
+
+  async function signOut(page: Page) {
+    await page.getByRole('button', { name: 'Account menu', exact: true }).click();
+    await page.getByRole('button', { name: 'Sign out', exact: true }).click();
+    await expect(page.getByRole('button', { name: 'Get started', exact: true })).toBeVisible();
+  }
+  const section = (page: Page) => page.getByRole('region', { name: /My personal tasks|Tugas pribadiku/ });
+  async function add(page: Page, title: string, { date = '', linked = false, lang = 'en', notes = '' } = {}) {
+    await section(page).getByRole('button', { name: lang === 'en' ? 'Add task' : 'Tambah tugas', exact: true }).click();
+    const dialog = page.getByRole('dialog').last();
+    await dialog.getByRole('textbox', { name: lang === 'en' ? 'Task title' : 'Nama tugas' }).fill(title);
+    await dialog.getByLabel(lang === 'en' ? 'Due date · optional' : 'Tanggal target · opsional', { exact: true }).fill(date);
+    await dialog.getByRole('textbox', { name: lang === 'en' ? 'Notes · optional' : 'Catatan · opsional', exact: true }).fill(notes);
+    if (linked) await dialog.getByRole('combobox').selectOption({ label: 'MEXT Scholarship' });
+    await dialog.getByRole('button', { name: lang === 'en' ? 'Save task' : 'Simpan tugas', exact: true }).click();
+    await expect(dialog).toHaveCount(0);
+  }
+  async function savePlan(page: Page, lang = 'en') {
+    await page.goto('/explore?lang=' + lang);
+    await page.getByRole('button', { name: (lang === 'en' ? 'Save ' : 'Simpan ') + 'MEXT Scholarship', exact: true }).click();
+    await expect(page.getByRole('status').filter({ hasText: lang === 'en' ? 'Saved.' : 'Tersimpan.' })).toBeVisible();
+    await page.getByRole('link', { name: lang === 'en' ? 'Plans' : 'Rencana', exact: true }).click();
+  }
+
+  for (const lang of ['id', 'en'] as const) for (const width of [390, 1440]) {
+    test(`CRUD, filters, linked location, keyboard and legacy visuals ${width}-${lang}`, async ({ page }) => {
+      await page.setViewportSize({ width, height: 900 });
+      await page.emulateMedia({ reducedMotion: 'reduce' });
+      await page.clock.setFixedTime(new Date('2026-07-01T05:00:00Z'));
+      await login(page, studentA!, lang); await savePlan(page, lang);
+      await add(page, 'Book my IELTS test', { date: '2026-07-15', linked: true, notes: 'Confirm language requirements.', lang });
+      await add(page, 'Ask for a reference', { lang });
+      await add(page, 'Research living costs', { date: '2026-06-01', lang });
+      const tasks = section(page);
+      const complete = tasks.getByRole('checkbox', { name: (lang === 'en' ? 'Complete task: ' : 'Selesaikan tugas: ') + 'Research living costs', exact: true });
+      await complete.focus(); await page.keyboard.press('Space');
+      await expect(tasks.getByRole('status')).toHaveText(lang === 'en' ? 'Task complete.' : 'Tugas selesai.');
+      await expect(complete).toHaveCount(0);
+      await expect(tasks.getByRole('button', { name: lang === 'en' ? 'To do' : 'Belum selesai', exact: true })).toBeFocused();
+      await page.reload(); await expect(tasks.getByRole('checkbox')).toHaveCount(2);
+      await page.evaluate(() => document.fonts.ready);
+      await expect(tasks).toHaveScreenshot(`tasks/${width}-${lang}-open.png`);
+      for (const [filter, name] of [['done', lang === 'en' ? 'Completed' : 'Selesai'], ['all', lang === 'en' ? 'All' : 'Semua']]) {
+        const button = tasks.getByRole('button', { name, exact: true });
+        await button.focus(); await page.keyboard.press('Space'); await expect(button).toBeFocused();
+        await button.blur(); // Still references have no keyboard ring; focus is checked above.
+        await expect(tasks).toHaveScreenshot(`tasks/${width}-${lang}-${filter}.png`);
+      }
+      const edit = tasks.getByRole('button', { name: (lang === 'en' ? 'Edit task: ' : 'Ubah tugas: ') + 'Book my IELTS test', exact: true });
+      await edit.click();
+      const dialog = page.getByRole('dialog');
+      await expect(dialog).toHaveScreenshot(`tasks/${width}-${lang}-edit.png`);
+      await page.keyboard.press('Escape'); await expect(edit).toBeFocused();
+      await page.getByRole('link', { name: 'MEXT Scholarship', exact: true }).click();
+      const linked = page.getByRole('dialog').getByRole('region', { name: /My personal tasks|Tugas pribadiku/ });
+      await expect(linked.getByRole('checkbox')).toHaveCount(1);
+      await expect(linked).toHaveScreenshot(`tasks/${width}-${lang}-linked.png`);
+      await page.getByRole('dialog').getByRole('button', { name: lang === 'en' ? 'Done for now' : 'Selesai untuk sekarang', exact: true }).click();
+      await tasks.getByRole('button', { name: lang === 'en' ? 'All' : 'Semua', exact: true }).click();
+      const done = tasks.getByRole('checkbox', { name: (lang === 'en' ? 'Complete task: ' : 'Selesaikan tugas: ') + 'Research living costs', exact: true });
+      await done.uncheck(); await expect(done).toBeEnabled(); await expect(done).not.toBeChecked(); await expect(done).toBeFocused();
+      await edit.click();
+      await dialog.getByRole('textbox', { name: lang === 'en' ? 'Task title' : 'Nama tugas' }).fill('Edited task');
+      await dialog.getByRole('textbox', { name: lang === 'en' ? 'Notes · optional' : 'Catatan · opsional', exact: true }).fill('New note 日本語 <b>literal</b>');
+      await dialog.getByRole('button', { name: lang === 'en' ? 'Save task' : 'Simpan tugas', exact: true }).click();
+      await expect(dialog).toHaveCount(0); await page.reload();
+      await tasks.getByRole('button', { name: (lang === 'en' ? 'Edit task: ' : 'Ubah tugas: ') + 'Edited task', exact: true }).click();
+      await expect(dialog.getByRole('textbox', { name: lang === 'en' ? 'Notes · optional' : 'Catatan · opsional', exact: true })).toHaveValue('New note 日本語 <b>literal</b>');
+      await page.keyboard.press('Escape');
+      await tasks.getByRole('button', { name: (lang === 'en' ? 'Delete task: ' : 'Hapus tugas: ') + 'Edited task', exact: true }).click();
+      await expect(dialog.getByRole('button', { name: lang === 'en' ? 'Cancel' : 'Batal', exact: true })).toBeFocused();
+      await dialog.getByRole('button', { name: lang === 'en' ? 'Delete' : 'Hapus', exact: true }).click();
+      await expect(tasks.getByRole('button', { name: lang === 'en' ? 'Add task' : 'Tambah tugas', exact: true })).toBeFocused();
+      await page.reload(); await expect(tasks).not.toContainText('Edited task');
+      await tasks.getByRole('button', { name: lang === 'en' ? 'Completed' : 'Selesai', exact: true }).click();
+      await add(page, 'Created from Completed', { lang });
+      await expect(tasks.getByRole('button', { name: lang === 'en' ? 'To do' : 'Belum selesai', exact: true })).toHaveAttribute('aria-pressed', 'true');
+      await expect(tasks.getByRole('checkbox', { name: (lang === 'en' ? 'Complete task: ' : 'Selesaikan tugas: ') + 'Created from Completed', exact: true })).toBeVisible();
+      await expect(page.getByRole('button', { name: /0 XP/ })).toBeVisible();
+      expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
+    });
+  }
+
+  test('invalid input and failed create/edit/delete keep drafts and confirmed rows; reconnect never replays', async ({ page, context }) => {
+    await login(page, studentA!);
+    await add(page, 'Keep this task', { notes: 'Saved note' });
+    await section(page).getByRole('button', { name: 'Edit task: Keep this task', exact: true }).click();
+    const dialog = page.getByRole('dialog');
+    const title = dialog.getByRole('textbox', { name: 'Task title' });
+    await title.fill('   ');
+    await dialog.getByRole('button', { name: 'Save task', exact: true }).click();
+    await expect(dialog.getByRole('alert')).toContainText('Check the task title');
+    await title.fill('Unsaved task');
+    const notes = dialog.getByRole('textbox', { name: 'Notes · optional', exact: true });
+    await notes.fill('Keep my unsaved note');
+    let writes = 0;
+    await page.route('**/_serverFn/**', route => {
+      if (!isTaskWrite(route.request())) return route.continue();
+      writes++; return route.abort('failed');
+    });
+    await dialog.getByRole('button', { name: 'Save task', exact: true }).click();
+    await expect(dialog.getByRole('alert')).toContainText('Not saved.');
+    await expect(title).toHaveValue('Unsaved task'); await expect(notes).toHaveValue('Keep my unsaved note');
+    await context.setOffline(true); await context.setOffline(false); expect(writes).toBe(1);
+    await page.keyboard.press('Escape');
+    await expect(section(page)).toContainText('Keep this task');
+    await section(page).getByRole('button', { name: 'Delete task: Keep this task', exact: true }).click();
+    await dialog.getByRole('button', { name: 'Delete', exact: true }).click();
+    await expect(dialog.getByRole('alert')).toContainText('Not removed.');
+    await page.keyboard.press('Escape');
+    await section(page).getByRole('button', { name: 'Add task', exact: true }).click();
+    await title.fill('Failed create');
+    await dialog.getByRole('button', { name: 'Save task', exact: true }).click();
+    await expect(dialog.getByRole('alert')).toContainText('Not saved.'); await expect(title).toHaveValue('Failed create');
+    await page.reload(); await expect(section(page).getByRole('checkbox')).toHaveCount(1); expect(writes).toBe(3);
+  });
+
+  test('a confirmed late save refreshes the same task without closing, refiltering or focusing its newer editor', async ({ page }) => {
+    await login(page, studentA!);
+    await add(page, 'Existing task', { notes: 'Original confirmed note' });
+    let release!: () => void; const gate = new Promise<void>(resolve => { release = resolve; });
+    let reached!: () => void; const intercepted = new Promise<void>(resolve => { reached = resolve; });
+    let held = false;
+    await page.route('**/_serverFn/**', async route => {
+      if (!isTaskWrite(route.request()) || held) return route.continue();
+      held = true;
+      const response = await route.fetch(); reached(); await gate; await route.fulfill({ response });
+    });
+    try {
+      const tasks = page.getByRole('region', { name: 'My personal tasks', exact: true, includeHidden: true });
+      const edit = tasks.getByRole('button', { name: 'Edit task: Existing task', exact: true, includeHidden: true });
+      await edit.click();
+      const notes = page.getByRole('textbox', { name: 'Notes · optional', exact: true });
+      await notes.fill('First confirmed note');
+      await page.getByRole('textbox', { name: 'Task title' }).fill('Confirmed task');
+      await page.getByRole('button', { name: 'Save task', exact: true }).click(); await intercepted;
+      await page.keyboard.press('Escape');
+      const all = tasks.getByRole('button', { name: 'All', exact: true, includeHidden: true });
+      await all.click();
+      await edit.click();
+      await expect(notes).toHaveValue('Original confirmed note');
+      await notes.fill('Newer unsaved draft');
+      await notes.focus();
+      const completed = page.waitForResponse(response => isTaskWrite(response.request())); release(); await completed;
+      await expect(tasks.getByRole('checkbox', { name: 'Complete task: Confirmed task', exact: true, includeHidden: true })).toBeVisible();
+      await expect(notes).toHaveValue('Newer unsaved draft');
+      await expect(notes).toBeFocused();
+      await expect(all).toHaveAttribute('aria-pressed', 'true');
+      await expect(tasks.getByRole('status', { includeHidden: true })).toHaveText('');
+      await page.keyboard.press('Escape');
+      await section(page).getByRole('button', { name: 'Edit task: Confirmed task', exact: true }).click();
+      await expect(notes).toHaveValue('First confirmed note');
+      await page.keyboard.press('Escape');
+      await page.reload(); await expect(section(page).getByRole('checkbox')).toHaveCount(1);
+    } finally { release(); }
+  });
+
+  test('real RPC duplicate creates, invalid fields and cross-Student task/Plan references', async ({ page, browser }) => {
+    await login(page, studentA!); await savePlan(page);
+    const written = page.waitForRequest(isTaskWrite);
+    const confirmed = page.waitForResponse(response => isTaskWrite(response.request()));
+    await add(page, 'Private A task', { linked: true, notes: 'Private A notes' });
+    const requestA = await written; const responseA = await confirmed;
+    expect(responseA.headers()['cache-control']).toContain('private'); expect(responseA.headers()['cache-control']).toContain('no-store');
+    const original = JSON.parse(requestA.postData()!);
+    for (const _ of [1, 2]) {
+      const repeated = await page.request.post(requestA.url(), { data: requestA.postData()!, headers: requestA.headers() });
+      expect(repeated.ok()).toBe(true);
+    }
+    await page.reload(); await expect(section(page).getByRole('checkbox')).toHaveCount(1);
+    for (const patch of [{ title: '' }, { title: 'a'.repeat(181) }, { notes: 'a'.repeat(2001) }, { dueDate: '2027-02-29' }, { completed: 'true' }]) {
+      const body = structuredClone(original); body.data.fields = { ...body.data.fields, ...patch };
+      const invalid = await page.request.post(requestA.url(), { data: JSON.stringify(body), headers: requestA.headers() });
+      expect(invalid.ok()).toBe(false); expect(invalid.headers()['cache-control']).toContain('no-store');
+    }
+    const other = await browser.newContext();
+    try {
+      const pageB = await other.newPage(); await login(pageB, studentB!);
+      const bRequest = pageB.waitForRequest(isTaskWrite); await add(pageB, 'B task');
+      const requestB = await bRequest;
+      for (const patch of [{ taskId: original.data.taskId }, { fields: { ...original.data.fields, title: 'Foreign link' } }]) {
+        const body = JSON.parse(requestB.postData()!); Object.assign(body.data, patch);
+        const foreign = await other.request.post(requestB.url(), { data: JSON.stringify(body), headers: requestB.headers() });
+        expect(foreign.status()).toBe(404); expect(await foreign.text()).not.toContain('Private A');
+      }
+      await pageB.reload(); await expect(section(pageB).getByRole('checkbox')).toHaveCount(1); await expect(section(pageB)).not.toContainText('Private A');
+    } finally { await other.close(); }
+  });
+
+  for (const phase of ['before-send', 'after-response']) test(`pending A task cannot attach to B: ${phase}`, async ({ page, context }) => {
+    await login(page, studentA!);
+    let release!: () => void; const gate = new Promise<void>(resolve => { release = resolve; });
+    let reached!: () => void; const intercepted = new Promise<void>(resolve => { reached = resolve; });
+    let writes = 0;
+    await page.route('**/_serverFn/**', async route => {
+      if (!isTaskWrite(route.request())) return route.continue();
+      writes++;
+      if (phase === 'after-response') { const response = await route.fetch(); reached(); await gate; await route.fulfill({ response }); }
+      else { reached(); await gate; await route.continue(); }
+    });
+    try {
+      await section(page).getByRole('button', { name: 'Add task', exact: true }).click();
+      await page.getByRole('textbox', { name: 'Task title' }).fill('A late private task');
+      await page.getByRole('button', { name: 'Save task', exact: true }).click(); await intercepted;
+      await expect(page.getByRole('button', { name: 'Saving…', exact: true })).toBeVisible();
+      await page.keyboard.press('Escape');
+      await signOut(page); await login(page, studentB!, 'en', false);
+      const completed = page.waitForResponse(response => isTaskWrite(response.request())); release(); await completed;
+      await expect(section(page).getByRole('checkbox')).toHaveCount(0);
+      await expect(page.getByRole('status').filter({ hasText: 'Task saved.' })).toHaveCount(0);
+      await context.setOffline(true); await context.setOffline(false); await page.reload();
+      await expect(section(page).getByRole('checkbox')).toHaveCount(0); expect(writes).toBe(1);
+      const stored = await page.evaluate(() => [...Object.values(localStorage), ...Object.values(sessionStorage)].join(''));
+      expect(stored).not.toContain('A late private task');
+    } finally { release(); }
+  });
+
+  for (const mode of ['on', 'app-off', 'device-off'] as const) test(`task filter redraw/list motion and localized feedback: ${mode}`, async ({ page }) => {
+    await page.emulateMedia({ reducedMotion: mode === 'device-off' ? 'reduce' : 'no-preference' });
+    await login(page, studentA!);
+    await add(page, 'Undated task'); await add(page, 'Dated task', { date: '2028-01-01' });
+    await page.goto('/plans?lang=en&motion=' + (mode === 'app-off' ? 'off' : 'on'));
+    const tasks = section(page);
+    await tasks.getByRole('button', { name: 'All', exact: true }).click();
+    const checkbox = tasks.getByRole('checkbox', { name: 'Complete task: Dated task', exact: true });
+    await checkbox.check(); await expect(tasks.getByRole('status')).toHaveText('Task complete.');
+    await expect(checkbox).toBeFocused();
+    const animations = await tasks.locator('[data-task]').evaluateAll(rows => rows.flatMap(row => row.getAnimations().map(animation => ({ duration: animation.effect?.getTiming().duration, easing: animation.effect?.getTiming().easing }))));
+    if (mode === 'on') expect(animations).toContainEqual({ duration: 220, easing: 'cubic-bezier(0.2, 0.75, 0.25, 1)' });
+    else expect(animations).toEqual([]);
+    await tasks.getByRole('button', { name: 'To do', exact: true }).click();
+    await expect(tasks.getByRole('button', { name: 'To do', exact: true })).toBeFocused();
+    await expect(tasks.getByRole('checkbox')).toHaveCount(1);
+  });
+});

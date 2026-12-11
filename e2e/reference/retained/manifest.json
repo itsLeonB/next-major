@@ -1,0 +1,94 @@
+{
+  "source": "e2e/reference/legacy/index.html",
+  "sourceCommit": "4dc1b942341912c73e571bddf9115cea0392416044b9b8b3d6e97e4262426d40",
+  "sha256": "c2e12ba68dc45a2b2ac76270b1392850955cbbe287344a4401cd429db874325f",
+  "browser": "159.0.8154.6",
+  "clock": "2026-07-01T05:00:00Z",
+  "timezone": "Asia/Jakarta",
+  "passportViewportHeight": 2400,
+  "locale": "en-GB",
+  "motion": "reduce",
+  "widths": [
+    390,
+    1440
+  ],
+  "languages": [
+    "id",
+    "en"
+  ],
+  "states": {
+    "guest": {
+      "version": 9,
+      "profile": {},
+      "plans": {},
+      "awards": {}
+    },
+    "planned": {
+      "version": 9,
+      "profile": {
+        "name": "Maya",
+        "degree": "S2",
+        "field": "Teknologi & data",
+        "countries": [
+          "japan",
+          "canada"
+        ]
+      },
+      "plans": {
+        "mext": {
+          "checks": {
+            "eligibility": true,
+            "cv": false,
+            "academic": false,
+            "statement": false,
+            "reference": false
+          },
+          "notes": "",
+          "targetDate": "2026-07-15",
+          "savedAt": "2026-07-01T00:00:00Z"
+        }
+      },
+      "awards": {
+        "profile": {
+          "points": 30
+        },
+        "check:mext:eligibility": {
+          "points": 25
+        },
+        "target:mext": {
+          "points": 15
+        }
+      }
+    }
+  },
+  "files": {
+    "390-id-guest-passport.png": "2340a35c4a059a283eabd9b2f7c4790e3c341d025fc4ef366b7aaa65c1b623a7",
+    "390-id-planned-home.png": "a80ea80df4fd805dd74eaac0fe69adacb99ef0712a9871e14fd7299938b76718",
+    "390-id-planned-agenda.png": "70be928729fdd0c06f9d5bf7d0de6d46e28ebc28ff30386b9aa57baa30d61d5c",
+    "390-id-planned-passport.png": "843619001411988a9deec26222f50732632bb23fc0a9d8b3e9fff0c809ade134",
+    "390-id-planned-plans.png": "0d0d78a6256417cc20cb491126dd2638915431c0714cdc73b91b27159a5c2360",
+    "390-id-planned-header.png": "1e52bf2940cf5873d8cf56b1ad206b8906e8e2f9801e18fac6d3d1e12551f944",
+    "390-id-planned-footer.png": "f3ed716c6688ce75af047bf4ea88ead4785f859511f54cde5666c9e4baeb5704",
+    "390-en-guest-passport.png": "22b433d6064b74aa7bf4ee81fec4ede323a892a2b65d6fc0c48e144e2b3ab7aa",
+    "390-en-planned-home.png": "e91f369e89ec18d2318e32e8c5cd54f4ce6653ef707e8f6ca0c1b75167b1c758",
+    "390-en-planned-agenda.png": "78e124d734fabdc8a9d8a5b2d545683b31d67b5880aabaf51a7c860ca0e7366d",
+    "390-en-planned-passport.png": "932c6ae0ba91e71f180f62d045bb2abf921a093a7a351a58257393772fdda9f9",
+    "390-en-planned-plans.png": "9be6c809d58fe1a094009c19ccd551bcdf1bce9eee98457799eb86c1609a1ae3",
+    "390-en-planned-header.png": "898d7ec058225a1eac6e8444a3bd9bb1592e52e6c3ff85a5ae65a0ee776ec323",
+    "390-en-planned-footer.png": "e2bec0828769620e8ae62908651568fcf53937fa401ef560ef3458456f6ed699",
+    "1440-id-guest-passport.png": "fe02fedaaf79f10762110f6901355b059e575b454d21e5a9aa860284b7709a5b",
+    "1440-id-planned-home.png": "f2366c5c999ea39b7e4dfc7a98b2304d72655038c19ef8ee1fdd7de22f18e74b",
+    "1440-id-planned-agenda.png": "b59c348a66cd43d685835ffffd9fee0fe2e6ce32849c8d0a42457c9e4a173d5e",
+    "1440-id-planned-passport.png": "16ea5ab728a53dbe06a4c00dfa0754612c7651c7e473d0675a5c3968ba517fb8",
+    "1440-id-planned-plans.png": "7ecc11d6a61726f142a969e5efdeed66253ca34854604c049dd26655a3f9550a",
+    "1440-id-planned-header.png": "55f98e8abf2f2cf7c0283b61e656b467dfacf4e70b381788a25eb890dd6f3345",
+    "1440-id-planned-footer.png": "ccb3224bcb7c1435b79f00aacd8f51ee4bd0897100accecd3ff42049042c7341",
+    "1440-en-guest-passport.png": "614b2275b24f3d6dbee7cb6892eaab79352719baa91e67fd09fa56afa57a7519",
+    "1440-en-planned-home.png": "b5855db1809dff158411fd9f641d31c64859d840985f184e4909b74233866052",
+    "1440-en-planned-agenda.png": "70bdb91fb1b6b06c4ceb43e864303e3e3941982ef85930158968c7cc7daa103c",
+    "1440-en-planned-passport.png": "996315b658b25900eab0a57d767781dceada6b873f40d3ce87aa5c73cf0e564b",
+    "1440-en-planned-plans.png": "46cb639c213e44ccbc9f4b9c0f04d69c8ce50ddd10fb6b1ec8c94459cd39f365",
+    "1440-en-planned-header.png": "8e04e000d671c86b7b0d30819320feb33dc0fa5c6ea0e9c3bd9333266c3efdf8",
+    "1440-en-planned-footer.png": "06bd95b1911e42205e4fe910e0a09c2e9df9e91f148e22a4ab755e1589495f49"
+  }
+}

@@ -1,0 +1,28 @@
+{
+  "source": "dist/index.html",
+  "sourceCommit": "4dc1b942341912c73e571bddf9115cea0392416044b9b8b3d6e97e4262426d40",
+  "sha256": "c2e12ba68dc45a2b2ac76270b1392850955cbbe287344a4401cd429db874325f",
+  "generator": {
+    "source": "assets/mascot.js",
+    "sha256": "b0c56da6f8b919215dbfc53a0964e3dadf22884b471a4b1504c405f97b3c5500"
+  },
+  "browser": "159.0.8154.6",
+  "states": [
+    "fresh",
+    "goals",
+    "saved",
+    "reviewed",
+    "ready",
+    "submitted"
+  ],
+  "widths": [
+    390,
+    1440
+  ],
+  "languages": [
+    "id",
+    "en"
+  ],
+  "clock": "2026-07-01T05:00:00Z",
+  "motion": "reduce"
+}

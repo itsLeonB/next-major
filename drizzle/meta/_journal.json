@@ -1,0 +1,76 @@
+{
+  "version": "7",
+  "dialect": "sqlite",
+  "entries": [
+    {
+      "idx": 0,
+      "version": "6",
+      "when": 1796909723396,
+      "tag": "0000_catalog-opportunity",
+      "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "6",
+      "when": 1796917350648,
+      "tag": "0001_loud_mongu",
+      "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "6",
+      "when": 1796922523811,
+      "tag": "0002_awesome_slipstream",
+      "breakpoints": true
+    },
+    {
+      "idx": 3,
+      "version": "6",
+      "when": 1796928823450,
+      "tag": "0003_tiny_butterfly",
+      "breakpoints": true
+    },
+    {
+      "idx": 4,
+      "version": "6",
+      "when": 1796934076905,
+      "tag": "0004_ancient_millenium_guard",
+      "breakpoints": true
+    },
+    {
+      "idx": 5,
+      "version": "6",
+      "when": 1796939153564,
+      "tag": "0005_nebulous_midnight",
+      "breakpoints": true
+    },
+    {
+      "idx": 6,
+      "version": "6",
+      "when": 1796951627825,
+      "tag": "0006_fuzzy_inhumans",
+      "breakpoints": true
+    },
+    {
+      "idx": 7,
+      "version": "6",
+      "when": 1796954356059,
+      "tag": "0007_amused_cable",
+      "breakpoints": true
+    },
+    {
+      "idx": 8,
+      "version": "6",
+      "when": 1796955954623,
+      "tag": "0008_large_shadowcat",
+      "breakpoints": true
+    },
+    {
+      "idx": 9,
+      "version": "6",
+      "when": 1796963269245,
+      "tag": "0009_clear_red_wolf",
+      "breakpoints": true
+    }
+  ]
+}
