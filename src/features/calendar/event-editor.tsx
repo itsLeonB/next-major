@@ -15,8 +15,8 @@ import { addPersonalEvent, savePersonalEvent, deletePersonalEvent } from './pers
 import { cn } from '../../lib/utils';
 
 const control = 'min-h-[46px] w-full min-w-0 rounded-xl border border-[#a09184] bg-white px-3 py-[11px] text-base hover:border-[#807064]';
-type Props = { sessionId: string; account: React.RefObject<string | null>; finalFocus: React.RefObject<HTMLElement | null>; onSaved: () => void };
-export function EventEditor({ sessionId, account, eventId, event, date, finalFocus, onSaved }: Props & { eventId: string; event?: PersonalEvent; date: string }) {
+type Props = { sessionId: string; account: React.RefObject<string | null>; finalFocus: React.RefObject<HTMLElement | null> };
+export function EventEditor({ sessionId, account, eventId, event, date, finalFocus, onSaved }: Props & { eventId: string; event?: PersonalEvent; date: string; onSaved: (date: string) => void }) {
   const { lang } = Route.useSearch(), t = (id: string, en: string) => lang === 'en' ? en : id;
   const client = useQueryClient(), plans = useQuery(plansQuery(sessionId));
   const [fields, setFields] = useState<EventFields>(event ? { title: event.title, date: event.date, endDate: event.endDate === event.date ? '' : event.endDate, allDay: event.allDay, time: event.time, endTime: event.endTime, planId: event.planId, location: event.location, notes: event.notes, url: event.url } : { title: '', date, endDate: '', allDay: true, time: '', endTime: '', planId: null, location: '', notes: '', url: '' });
@@ -39,11 +39,10 @@ export function EventEditor({ sessionId, account, eventId, event, date, finalFoc
     try {
       const data = { initiatingSessionId: sessionId, eventId, fields: parsed.data };
       const result = savedEvent ? await savePersonalEvent({ data: { ...data, version: savedEvent.version } }) : await addPersonalEvent({ data });
-      if (account.current !== sessionId) return;
       await client.invalidateQueries({ queryKey: ['private', sessionId] });
       if (account.current !== sessionId) return;
       if (result.status !== 'saved') { setError(t('Acara telah berubah. Drafmu tetap di sini. Buka kembali acara untuk melihat versi terbaru.', 'Event changed. Your draft is still here. Reopen the event to see the latest version.')); return; }
-      onSaved();
+      onSaved(result.event.date);
     } catch { if (account.current === sessionId) setError(t('Acara belum bisa disimpan. Periksa koneksi, rencana tertaut, atau batas 500 acara. Drafmu tetap di sini.', 'Not saved. Check your connection, linked plan, or the 500-event limit. Your draft is still here.')); }
     finally { if (account.current === sessionId) setPending(false); }
   }
@@ -66,7 +65,7 @@ export function EventEditor({ sessionId, account, eventId, event, date, finalFoc
     </form>
   </CatalogModal>;
 }
-export function EventDelete({ sessionId, account, event, finalFocus, onSaved }: Props & { event: PersonalEvent }) {
+export function EventDelete({ sessionId, account, event, finalFocus, onSaved }: Props & { event: PersonalEvent; onSaved: () => void }) {
   const { lang } = Route.useSearch(), t = (id: string, en: string) => lang === 'en' ? en : id;
   const client = useQueryClient(), cancel = useRef<HTMLButtonElement>(null);
   const [pending,setPending] = useState(false), [error,setError] = useState('');

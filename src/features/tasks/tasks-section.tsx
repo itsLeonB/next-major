@@ -99,7 +99,7 @@ export function TasksSection({ sessionId, planId }: { sessionId: string; planId?
       </>}
     </CardContent>
     <CardFooter className="mt-4 border-0 bg-transparent p-0 text-[13px] text-muted-foreground">{t('Tugas pribadi melengkapi checklist persiapan dan tidak mengubah XP.', 'Personal tasks complement your preparation checklist and do not change XP.')}</CardFooter>
-    <Dialog open={editor !== null} onOpenChange={open => { if (!open) setEditor(null); }}>{editor && <TaskEditor key={editor.taskId} sessionId={sessionId} account={account} taskId={editor.taskId} task={editor.task} planId={planId} finalFocus={focusReturn} onSaved={completed => { if (currentEditor.current !== editor) return; setEditor(null); setFilter(completed ? 'done' : 'open'); setMessage(t('Tugas disimpan.', 'Task saved.')); }}/>}</Dialog>
+    <Dialog open={editor !== null} onOpenChange={open => { if (!open) setEditor(null); }}>{editor && <TaskEditor key={editor.taskId} sessionId={sessionId} account={account} taskId={editor.taskId} task={editor.task} planId={planId} finalFocus={focusReturn} onSaved={task => { if (currentEditor.current !== editor) return; setEditor(null); setFilter(task.completed ? 'done' : 'open'); setMessage(t('Tugas disimpan.', 'Task saved.')); }}/>}</Dialog>
     <Dialog open={removing !== null} onOpenChange={open => { if (!open) setRemoving(null); }}>{removing && <TaskDelete sessionId={sessionId} account={account} task={removing} finalFocus={focusReturn} onSaved={() => { setRemoving(current => { if (current?.id !== removing.id) return current; focusReturn.current = fallback.current; return null; }); setMessage(t('Tugas dihapus.', 'Task removed.')); }}/>}</Dialog>
   </Wrapper>;
 }
@@ -108,7 +108,7 @@ function localToday() {
   return `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}-${String(now.getDate()).padStart(2, '0')}`;
 }
 const controlClass = 'min-h-[46px] w-full min-w-0 rounded-xl border border-[#a09184] bg-white px-3 py-[11px] text-base hover:border-[#807064]';
-export function TaskEditor({ sessionId, account, taskId, task, planId, finalFocus, onSaved }: { sessionId: string; account: React.RefObject<string | null>; taskId: string; task?: Task; planId?: string; finalFocus: React.RefObject<HTMLElement | null>; onSaved: (completed: boolean) => void }) {
+export function TaskEditor({ sessionId, account, taskId, task, planId, finalFocus, onSaved }: { sessionId: string; account: React.RefObject<string | null>; taskId: string; task?: Task; planId?: string; finalFocus: React.RefObject<HTMLElement | null>; onSaved: (task: Task) => void }) {
   const { lang } = Route.useSearch();
   const t = (id: string, en: string) => lang === 'en' ? en : id;
   const client = useQueryClient();
@@ -135,14 +135,13 @@ export function TaskEditor({ sessionId, account, taskId, task, planId, finalFocu
     try {
       const data = { initiatingSessionId: sessionId, taskId, fields: parsed.data };
       const result = task ? await saveTask({ data: { ...data, version: task.version } }) : await addTask({ data });
+      await client.invalidateQueries({ queryKey: tasksQuery(sessionId).queryKey });
       if (account.current !== sessionId) return;
       if (result.status !== 'saved') {
         setError(t('Tugas telah berubah. Drafmu tetap di sini. Buka kembali tugas untuk melihat versi terbaru.', 'Task changed. Your draft is still here. Reopen the task to see the latest version.'));
-        await client.invalidateQueries({ queryKey: tasksQuery(sessionId).queryKey });
         return;
       }
-      await client.invalidateQueries({ queryKey: tasksQuery(sessionId).queryKey });
-      if (account.current === sessionId) onSaved(result.task.completed);
+      onSaved(result.task);
     } catch {
       if (account.current === sessionId) setError(t('Belum tersimpan. Periksa koneksi dan rencana tertaut lalu coba lagi. Drafmu tetap di sini.', 'Not saved. Check your connection and linked plan, then try again. Your draft is still here.'));
     } finally { if (account.current === sessionId) setPending(false); }
