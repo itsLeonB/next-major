@@ -1,4 +1,4 @@
-import { useRef, type ReactNode } from 'react';
+import { useRef, type ReactNode, type ReactElement } from 'react';
 import { useQuery } from '@tanstack/react-query';
 import { Dialog, DialogTrigger, DialogClose } from '../../components/ui/dialog';
 import { Button } from '../../components/ui/button';
@@ -9,7 +9,7 @@ import { progressQuery, plansQuery } from './plans.queries';
 import { goalsQuery } from '../goals/goals.queries';
 import { PassportContent } from './passport-content';
 
-export function ProgressDialog({ sessionId, trigger, footer }: { sessionId: string; trigger?: string; footer?: ReactNode }) {
+export function ProgressDialog({ sessionId, trigger, footer, render, label }: { sessionId: string; trigger?: ReactNode; footer?: ReactNode; render?: ReactElement; label?: string }) {
   const { lang } = Route.useSearch();
   const t = (id: string, en: string) => lang === 'en' ? en : id;
   const query = useQuery(progressQuery(sessionId));
@@ -18,7 +18,7 @@ export function ProgressDialog({ sessionId, trigger, footer }: { sessionId: stri
   const focus = useRef<HTMLButtonElement>(null);
   const progress = query.data;
   return <Dialog>
-    <DialogTrigger render={<Button ref={focus} variant={trigger ? 'ghost' : 'outline'}/>}>{trigger ?? <><Icon name="passport"/>{t('Paspor perjalananmu', 'Your journey passport')}{progress && ` · ${progress.xp} XP`}</>}</DialogTrigger>
+    <DialogTrigger ref={focus} aria-label={render ? `${label} · ${t('Paspor perjalananmu', 'Your journey passport')}${progress ? ` · ${progress.xp} XP` : ''}` : undefined} render={render ?? <Button variant={trigger ? 'ghost' : 'outline'}/>}>{trigger ?? <><Icon name="passport"/>{t('Paspor perjalananmu', 'Your journey passport')}{progress && ` · ${progress.xp} XP`}</>}</DialogTrigger>
     <CatalogModal className="inset-0 m-auto h-fit translate-x-0 translate-y-0" language={lang} finalFocus={focus} title={t('Paspor perjalananmu.', 'Your journey passport.')} description={t('Bukti kecil bahwa kamu terus bergerak.', 'Small reminders that you’re moving forward.')} footer={<>{footer}<DialogClose render={<Button/>}>{t('Lanjutkan langkahku', 'Continue my journey')}</DialogClose></>}>
       {!progress || !goals.data || !plans.data ? query.isError || goals.isError || plans.isError ? <div role="alert"><p>{t('Progres tidak dapat dimuat.', 'Could not load progress.')}</p><Button variant="outline" onClick={() => { void query.refetch(); void goals.refetch(); void plans.refetch(); }}>{t('Coba lagi', 'Try again')}</Button></div> : <p role="status">{t('Memuat progres…', 'Loading progress…')}</p> : <PassportContent profile={goals.data.profile} plans={plans.data} progress={progress}/>}
     </CatalogModal>

@@ -104,6 +104,9 @@ test.describe('owner-deferred real-session study goals with local D1', () => {
     await expect(page.getByRole('status').filter({ hasText: 'Target updated' })).toBeVisible();
     const planPath = new URL(page.url()).pathname;
     await page.goto('/?lang=' + lang);
+    await expect(page.getByRole('heading', { name: lang === 'en' ? 'Your nearest targets' : 'Target terdekatmu', exact: true })).toBeVisible();
+    await expect(page.getByRole('region', { name: lang === 'en' ? 'Journey passport' : 'Paspor perjalanan', exact: true })).toContainText('70 XP');
+    await page.evaluate(() => document.fonts.ready);
     await expect(page.getByRole('main')).toHaveScreenshot(['retained', `${width}-${lang}-planned-home.png`]);
     await expect(page.getByRole('heading', { name: lang === 'en' ? 'Your nearest targets' : 'Target terdekatmu', exact: true }).locator('..').locator('..').locator('..')).toHaveScreenshot(['retained', `${width}-${lang}-planned-agenda.png`]);
     await expect(page.getByRole('link').filter({ hasText: lang === 'en' ? 'Choose opportunities' : 'Pilih peluang' })).toHaveAttribute('href', /\/explore/);
@@ -118,6 +121,7 @@ test.describe('owner-deferred real-session study goals with local D1', () => {
     await page.keyboard.press('Escape'); await page.setViewportSize({ width, height: 900 });
     await page.goto('/plans?lang=' + lang);
     await expect(page.getByRole('article')).toHaveCount(1);
+    await expect(page.getByRole('region', { name: /My personal tasks|Tugas pribadiku/ })).toContainText(lang === 'en' ? 'One small task for your next step.' : 'Satu tugas kecil untuk langkah berikutnya.');
     await expect(page.getByRole('main')).toHaveScreenshot(['retained', `${width}-${lang}-planned-plans.png`]);
     await expect(page.locator('.catalog-header')).toHaveScreenshot(['retained', `${width}-${lang}-planned-header.png`]);
     await expect(page.getByRole('main').locator('footer').last()).toHaveScreenshot(['retained', `${width}-${lang}-planned-footer.png`]);
@@ -197,6 +201,9 @@ test.describe('owner-deferred real-session study goals with local D1', () => {
     await page.goto('/?lang=' + lang);
     await page.getByRole('link', { name: lang === 'en' ? 'View submissions' : 'Lihat pengiriman', exact: true }).click();
     await expect(page).toHaveURL(/\/plans\?.*status=submitted/);
+    await expect(page.getByRole('group', { name: lang === 'en' ? 'Plan status' : 'Status rencana', exact: true }).getByRole('button', { name: lang === 'en' ? 'Submitted' : 'Terkirim', exact: true })).toHaveAttribute('aria-pressed', 'true');
+    await page.getByRole('article').getByRole('link', { name: lang === 'en' ? 'Open plan' : 'Buka rencana', exact: true }).click();
+    await page.getByRole('button', { name: lang === 'en' ? 'Done for now' : 'Selesai untuk sekarang', exact: true }).click();
     await expect(page.getByRole('group', { name: lang === 'en' ? 'Plan status' : 'Status rencana', exact: true }).getByRole('button', { name: lang === 'en' ? 'Submitted' : 'Terkirim', exact: true })).toHaveAttribute('aria-pressed', 'true');
   });
 

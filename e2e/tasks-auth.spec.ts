@@ -49,7 +49,7 @@ test.describe('tasks: real Clerk sessions and local D1', () => {
       await expect(page.getByRole('textbox', { name: 'Task title', exact: true })).toHaveValue('New unsaved chooser draft');
       await page.getByRole('dialog').last().getByRole('button', { name: 'Cancel', exact: true }).click();
       await chooser.getByRole('button', { name: 'Cancel', exact: true }).click();
-      await expect(page.getByRole('region', { name: 'My personal tasks', exact: true })).toContainText('First chooser task');
+      await expect(page.getByRole('region', { name: /My personal tasks/ })).toContainText('First chooser task');
     } finally { release(); await page.unroute('**/_serverFn/**'); }
   });
 
