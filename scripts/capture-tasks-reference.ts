@@ -3,7 +3,7 @@ import { readFile, mkdir, writeFile } from 'node:fs/promises';
 import { createHash } from 'node:crypto';
 
 // The unchanged legacy build is the only visual reference.
-const html = await readFile('dist/index.html');
+const html = await readFile('e2e/reference/legacy/index.html');
 const output = '/tmp/next-major-spec-1/issue-9-reference';
 await mkdir(output, { recursive: true });
 const server = Bun.serve({ port: 4344, fetch: () => new Response(html, { headers: { 'Content-Type': 'text/html' } }) });
@@ -36,5 +36,5 @@ try {
     await writeFile(`${output}/${prefix}-styles.json`, JSON.stringify(await page.locator('.personal-tasks,.personal-task-row,.personal-task-check,.personal-task-actions,.task-filter-row').evaluateAll(elements => elements.map(el => ({ selector: el.className, rect: el.getBoundingClientRect().toJSON(), style: Object.fromEntries(['display', 'gap', 'padding', 'margin', 'font-size', 'font-weight', 'line-height', 'border', 'border-radius', 'background', 'color', 'box-shadow', 'min-height'].map(key => [key, getComputedStyle(el).getPropertyValue(key)])) }))), null, 2));
     await page.close();
   }
-  await writeFile(`${output}/manifest.json`, JSON.stringify({ source: 'dist/index.html', sourceCommit: Bun.spawnSync(['git', 'log', '-1', '--format=%H', '--', 'dist/index.html']).stdout.toString().trim(), sha256: createHash('sha256').update(html).digest('hex'), browser: browser.version(), widths: [390, 1440], languages: ['id', 'en'], clock: '2026-07-01T05:00:00Z', timezone: 'Asia/Jakarta', motion: 'reduce', states: ['open', 'done', 'all', 'edit', 'linked'] }, null, 2));
+  await writeFile(`${output}/manifest.json`, JSON.stringify({ source: 'e2e/reference/legacy/index.html', sourceCommit: '4dc1b942341912c73e571bddf9115cea0392416044b9b8b3d6e97e4262426d40', sha256: createHash('sha256').update(html).digest('hex'), browser: browser.version(), widths: [390, 1440], languages: ['id', 'en'], clock: '2026-07-01T05:00:00Z', timezone: 'Asia/Jakarta', motion: 'reduce', states: ['open', 'done', 'all', 'edit', 'linked'] }, null, 2));
 } finally { await browser.close(); await server.stop(); }

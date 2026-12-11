@@ -3,7 +3,7 @@ import { readFile, mkdir, writeFile } from 'node:fs/promises';
 import { createHash } from 'node:crypto';
 
 // Only the unchanged pre-port build supplies these references.
-const html = await readFile('dist/index.html');
+const html = await readFile('e2e/reference/legacy/index.html');
 const output = '/tmp/next-major-spec-1/issue-5-reference';
 await mkdir(output, { recursive: true });
 const server = Bun.serve({ port: 4339, fetch: () => new Response(html, { headers: { 'Content-Type': 'text/html' } }) });
@@ -39,5 +39,5 @@ try {
     await page.waitForFunction(() => !document.querySelector('dialog')?.open);
     await page.close();
   }
-  await writeFile(`${output}/manifest.json`, JSON.stringify({ source: 'dist/index.html', sourceCommit: Bun.spawnSync(['git', 'log', '-1', '--format=%H', '--', 'dist/index.html']).stdout.toString().trim(), sha256: createHash('sha256').update(html).digest('hex'), browser: browser.version(), clock: '2026-07-01T05:00:00Z', widths: [390, 1440], counts: [0, 1, 5], languages: ['id', 'en'], motion: 'reduce', note: 'Confirm language requirements.', artwork: { source: 'legacy window.majoSVG', poses: ['plan', 'celebrate'] } }, null, 2));
+  await writeFile(`${output}/manifest.json`, JSON.stringify({ source: 'e2e/reference/legacy/index.html', sourceCommit: '4dc1b942341912c73e571bddf9115cea0392416044b9b8b3d6e97e4262426d40', sha256: createHash('sha256').update(html).digest('hex'), browser: browser.version(), clock: '2026-07-01T05:00:00Z', widths: [390, 1440], counts: [0, 1, 5], languages: ['id', 'en'], motion: 'reduce', note: 'Confirm language requirements.', artwork: { source: 'legacy window.majoSVG', poses: ['plan', 'celebrate'] } }, null, 2));
 } finally { await browser.close(); await server.stop(); }

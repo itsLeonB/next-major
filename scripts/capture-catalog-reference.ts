@@ -3,7 +3,7 @@ import { mkdir, readFile, writeFile } from 'node:fs/promises';
 import { createHash } from 'node:crypto';
 
 const output = process.argv[2] || '/tmp/next-major-spec-1/issue-3-reference';
-const artifact = await readFile('dist/index.html');
+const artifact = await readFile('e2e/reference/legacy/index.html');
 const server = Bun.serve({ port: 0, fetch: () => new Response(artifact, { headers: { 'Content-Type': 'text/html' } }) });
 const browser = await chromium.launch();
 await mkdir(output, { recursive: true });
@@ -67,5 +67,5 @@ try {
       await page.close();
     }
   }
-  await writeFile(`${output}/manifest.json`, JSON.stringify({ source: 'dist/index.html', sha256: createHash('sha256').update(artifact).digest('hex'), browser: browser.version(), clock: '2026-07-01T05:00:00Z', locale: 'en-GB', timezoneId: 'Asia/Jakarta', deviceScaleFactor: 1, reducedMotion: 'reduce', scrollY: 0, focus: 'blurred for still captures; tested separately', settleMillisecondsPerState: 4500, states: ['initial', 'filters', 'filtered', 'scholarship-detail', 'university-detail', 'comparison', 'empty', 'destinations', 'empty-clean', 'empty-art'] }, null, 2) + '\n');
+  await writeFile(`${output}/manifest.json`, JSON.stringify({ source: 'e2e/reference/legacy/index.html', sha256: createHash('sha256').update(artifact).digest('hex'), browser: browser.version(), clock: '2026-07-01T05:00:00Z', locale: 'en-GB', timezoneId: 'Asia/Jakarta', deviceScaleFactor: 1, reducedMotion: 'reduce', scrollY: 0, focus: 'blurred for still captures; tested separately', settleMillisecondsPerState: 4500, states: ['initial', 'filters', 'filtered', 'scholarship-detail', 'university-detail', 'comparison', 'empty', 'destinations', 'empty-clean', 'empty-art'] }, null, 2) + '\n');
 } finally { await browser.close(); await server.stop(); }

@@ -26,6 +26,20 @@ test('Home follows one active Plan, uses real preparation checks, and ignores ar
   expect(preferenceReasons({ countryID: 'japan', levels: ['S2'] }, { degree: 'S2', countries: ['japan'] }, 'id')).toEqual(['Jenjang S2', 'Negara pilihanmu']);
 });
 
+// Retained model cases: a target due today is not overdue; submitted/archived Plans do not hide active work.
+test('Home keeps a target due today actionable beside submitted and archived Plans', () => {
+  const goals = { degree: 'S2' as const, field: 'Engineering' };
+  const active: JourneyPlan = { id: 'today', archived: false, state: 'saved', targetDate: '2026-12-03', checks: { eligibility: true, cv: true, academic: true, statement: true, reference: true }, source: { name: 'MEXT' } };
+  const submitted: JourneyPlan = { ...active, id: 'submitted', state: 'submitted', targetDate: '2026-11-30' };
+  const archived = { ...active, id: 'archived', archived: true, targetDate: '2026-11-29' };
+  const plans = [submitted, archived, active];
+  const before = structuredClone(plans);
+  expect(nextStep(goals, plans, '2026-12-03')).toMatchObject({ kind: 'submit', plan: { id: 'today' } });
+  expect(nextStep(goals, plans, '2026-12-04')).toMatchObject({ kind: 'overdue', plan: { id: 'today' } });
+  expect(nextStep(goals, [submitted, archived], '2026-12-03').kind).toBe('submitted');
+  expect(plans).toEqual(before);
+});
+
 const profile = { initiatingSessionId: 'sess_real', version: 0, name: ' Maya 日本語 ', degree: 'S2' as const, field: 'Teknologi & data', countries: ['japan', 'canada'] };
 test('study goals retain legacy limits, partial goals and supported destinations without trusting owners or rewards', () => {
   expect(profileInput.parse(profile)).toMatchObject({ name: 'Maya 日本語', degree: 'S2', countries: ['japan', 'canada'] });

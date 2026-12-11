@@ -7,7 +7,7 @@ let referenceServer: Server;
 let referenceURL: string;
 test.beforeAll(async () => {
   // Serve the unchanged pre-port artifact, not a capture from the new app.
-  const reference = readFileSync('dist/index.html');
+  const reference = readFileSync('e2e/reference/legacy/index.html');
   referenceServer = createServer((_request, response) => {
     response.writeHead(200, { 'Content-Type': 'text/html' });
     response.end(reference);
