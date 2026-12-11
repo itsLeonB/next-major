@@ -70,9 +70,9 @@ export function TasksSection({ sessionId, planId }: { sessionId: string; planId?
     setPending(task.id); setError(''); setMessage(t('Menyimpan tugas…', 'Saving task…'));
     try {
       await setTaskCompleted({ data: { initiatingSessionId: sessionId, taskId: task.id, completed: !task.completed } });
+      await client.invalidateQueries({ queryKey: tasksQuery(sessionId).queryKey });
       if (account.current !== sessionId) return;
       setMessage(task.completed ? t('Tugas dibuka kembali.', 'Task reopened.') : t('Tugas selesai.', 'Task complete.'));
-      await client.invalidateQueries({ queryKey: tasksQuery(sessionId).queryKey });
       if (account.current === sessionId && !element.isConnected) (activeFilter.current ?? fallback.current)?.focus({ preventScroll: true });
     } catch {
       if (account.current === sessionId) { setMessage(''); setError(t('Belum tersimpan. Periksa koneksi lalu coba lagi.', 'Not saved. Check your connection and try again.')); }
@@ -172,13 +172,12 @@ function TaskDelete({ sessionId, account, task, finalFocus, onSaved }: { session
     setPending(true); setError('');
     try {
       const result = await deleteTask({ data: { initiatingSessionId: sessionId, taskId: task.id, version: task.version } });
+      await client.invalidateQueries({ queryKey: tasksQuery(sessionId).queryKey });
       if (account.current !== sessionId) return;
       if (result.status !== 'saved') {
         setError(t('Tugas telah berubah. Buka kembali sebelum menghapus.', 'Task changed. Reopen it before removing.'));
-        await client.invalidateQueries({ queryKey: tasksQuery(sessionId).queryKey });
         return;
       }
-      await client.invalidateQueries({ queryKey: tasksQuery(sessionId).queryKey });
       if (account.current === sessionId) onSaved();
     } catch { if (account.current === sessionId) setError(t('Belum dihapus. Periksa koneksi lalu coba lagi.', 'Not removed. Check your connection and try again.')); }
     finally { if (account.current === sessionId) setPending(false); }

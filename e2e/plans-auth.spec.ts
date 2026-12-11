@@ -287,6 +287,28 @@ test.describe('real Clerk email-code sessions with local D1', () => {
     await expect(page.getByRole('textbox', { name: 'Notes to yourself', exact: true })).toHaveValue('First confirmed version');
   });
 
+  test('preparation confirmed after closing its editor refreshes the same-session cards and Passport', async ({ page }) => {
+    await login(page, studentA!); await openPreparation(page);
+    let release!: () => void; const gate = new Promise<void>(resolve => { release = resolve; });
+    let reached!: () => void; const intercepted = new Promise<void>(resolve => { reached = resolve; });
+    await page.route('**/_serverFn/**', async route => {
+      if (!isCheck(route.request())) return route.continue();
+      reached(); await gate; await route.continue();
+    });
+    try {
+      await page.getByRole('checkbox', { name: 'Review official requirements', exact: true }).check();
+      await intercepted;
+      await page.getByRole('button', { name: 'Done for now', exact: true }).click();
+      await expect(page.getByRole('dialog')).toHaveCount(0);
+      await expect(page.getByRole('article')).toContainText('0/5');
+      const response = page.waitForResponse(response => isCheck(response.request())); release(); await response;
+      await expect(page.getByRole('article')).toContainText('1/5');
+      await expect(page.getByRole('button', { name: /25 XP/ })).toBeVisible();
+      await expect(page.getByRole('dialog')).toHaveCount(0);
+      await expect(page.getByText('Your choice is clearer now', { exact: true })).toHaveCount(0);
+    } finally { release(); await page.unroute('**/_serverFn/**'); }
+  });
+
   test('preparation: reversed note arrival reports a real conflict and keeps the unsaved draft', async ({ page, context }) => {
     await login(page, studentA!); await openPreparation(page);
     const url = page.url();

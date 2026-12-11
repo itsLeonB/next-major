@@ -31,6 +31,30 @@ test.describe('owner-deferred real-session study goals with local D1', () => {
     await expect(page.getByRole('dialog')).toHaveCount(0);
     await expect(page.getByRole('link', { name: 'My plans', exact: true })).toBeVisible();
   }
+  test('first login and reload keep public Indonesian and motion choices until the first preference save', async ({ page }) => {
+    await setupClerkTestingToken({ page });
+    await page.goto('/explore?lang=id&motion=off');
+    await page.getByRole('button', { name: 'Mulai', exact: true }).click();
+    await page.getByRole('textbox', { name: 'Email', exact: true }).fill(studentA!);
+    await page.getByRole('button', { name: 'Kirim kode email', exact: true }).click();
+    await page.getByRole('textbox', { name: 'Kode verifikasi', exact: true }).fill('424242');
+    await page.getByRole('button', { name: 'Verifikasi kode', exact: true }).click();
+    await expect(page.getByRole('dialog')).toHaveCount(0);
+    await page.getByRole('link', { name: 'Rencanaku', exact: true }).click();
+    await expect(page.locator('html')).toHaveAttribute('lang', 'id');
+    await expect(page.locator('body')).toHaveAttribute('data-motion', 'off');
+    await page.reload();
+    await expect(page.locator('html')).toHaveAttribute('lang', 'id');
+    await expect(page.locator('body')).toHaveAttribute('data-motion', 'off');
+    await page.goto('/settings?lang=id&motion=off');
+    await expect(page.getByRole('combobox', { name: 'Bahasa tampilan', exact: true })).toHaveValue('id');
+    await expect(page.getByRole('checkbox', { name: 'Kurangi animasi', exact: true })).toBeChecked();
+    await page.getByRole('button', { name: 'Simpan pengaturan', exact: true }).click();
+    await expect(page.getByRole('status').filter({ hasText: 'Pengaturan tersimpan di server.' })).toBeVisible();
+    await page.goto('/settings?lang=en&motion=on');
+    await expect(page.locator('html')).toHaveAttribute('lang', 'id');
+    await expect(page.locator('body')).toHaveAttribute('data-motion', 'off');
+  });
   async function signOut(page: Page) {
     await page.getByRole('button', { name: 'Account menu', exact: true }).click();
     await page.getByRole('button', { name: 'Sign out', exact: true }).click();

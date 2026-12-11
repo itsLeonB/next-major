@@ -62,7 +62,7 @@ test('checks commit state and one-time XP together, including concurrent checks 
   await db.prepare("UPDATE plans SET state = 'submitted', archived = 1 WHERE id = ?").bind(plan.id).run();
   await recordCheck(db, 'checks', plan.id, 'eligibility', false);
   const [reopened] = (await saveCatalogPlans(db, 'checks', ['mext']))!.plans;
-  expect(reopened).toMatchObject({ id: plan.id, state: 'submitted', archived: true });
+  expect(reopened).toMatchObject({ id: plan.id, state: 'submitted', archived: false });
 });
 
 test('reversed note writes report a conflict and never erase a confirmed newer note', async () => {

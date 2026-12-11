@@ -85,6 +85,32 @@ test.describe('private Opportunities: real Clerk sessions and local D1', () => {
     await expect(page.getByRole('article')).toHaveCount(0);
   });
 
+  test('lost creation response keeps a corrected retry for review and a versioned edit', async ({ page }) => {
+    await login(page, studentA!); await open(page); await fill(page, 'First draft');
+    await page.route('**/_serverFn/**', async route => {
+      if (!isPrivateWrite(route.request())) return route.continue();
+      const response = await route.fetch(); expect(response.ok()).toBe(true);
+      await route.abort('failed');
+    });
+    await save(page).click();
+    await expect(page.getByRole('form').getByRole('alert')).toContainText('Not saved.');
+    await page.unroute('**/_serverFn/**');
+    await fill(page, 'Corrected draft');
+    await page.getByRole('form').locator('[name="notes"]').fill('Corrected notes');
+    await save(page).click();
+    await expect(page.getByRole('form').getByRole('alert')).toContainText('Your draft is still here.');
+    await expect(page.getByRole('form').locator('[name="name"]')).toHaveValue('Corrected draft');
+    await expect(page.getByRole('form')).toContainText('First draft');
+    await page.getByRole('button', { name: 'Reviewed; keep my draft', exact: true }).click();
+    await save(page).click();
+    await expect(page).toHaveURL(/\/plans\//);
+    await expect(page.getByRole('heading', { name: 'Corrected draft', exact: true })).toBeVisible();
+    await page.reload();
+    await expect(page.getByRole('textbox', { name: 'Notes to yourself', exact: true })).toHaveValue('Corrected notes');
+    await page.getByRole('button', { name: 'Done for now', exact: true }).click();
+    await expect(page.getByRole('article')).toHaveCount(1);
+  });
+
   test('another Student cannot read or edit a private Plan, including direct requests', async ({ page, browser }) => {
     await login(page, studentA!); await create(page); const privateURL = page.url();
     await page.getByRole('checkbox', { name: 'Review official requirements', exact: true }).check();

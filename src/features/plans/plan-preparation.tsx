@@ -28,8 +28,8 @@ export function PlanPreparation({ plan, children, onDownloadFeedback }: { plan: 
       return setPreparationCheck({ data: { ...input, planId: plan.id } });
     },
     onSuccess: (result, input) => {
-      if (account.current !== input.initiatingSessionId) return;
       void refresh(input.initiatingSessionId);
+      if (account.current !== input.initiatingSessionId) return;
       const message = result.gained ? input.key === 'eligibility' ? t('Pilihanmu kini lebih jelas', 'Your choice is clearer now') : t('Satu langkah lagi selesai', 'Another step complete') : input.checked ? t('Tugas selesai. Progres diperbarui.', 'Task completed. Progress updated.') : t('Tugas dibuka kembali. Progres diperbarui.', 'Task reopened. Progress updated.');
       setFeedback(previous => ({ message, gained: result.gained, sequence: (previous?.sequence ?? 0) + 1 }));
     },
@@ -83,11 +83,11 @@ function PlanNotes({ plan }: { plan: Plan }) {
       return savePlanNotes({ data: { ...input, planId: plan.id } });
     },
     onSuccess: (result, input) => {
+      if (result.status === 'saved') void refresh(input.initiatingSessionId);
       if (account.current !== input.initiatingSessionId) return;
       if (result.status === 'conflict') { setConflict(result); return; }
       setConflict(null);
       setDraft(current => ({ ...current, base: result.notes, version: result.version }));
-      void refresh(input.initiatingSessionId);
     },
   });
   useEffect(() => {

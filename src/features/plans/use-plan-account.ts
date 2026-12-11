@@ -12,7 +12,8 @@ export function usePlanAccount() {
   }, [student.sessionId]);
   const client = useQueryClient();
   const refresh = (initiatingSessionId: string) => {
-    if (account.current === initiatingSessionId) return client.invalidateQueries({ queryKey: ['private', initiatingSessionId] });
+    // Invalidate only existing session queries; a closed editor must not block confirmed saves.
+    return client.invalidateQueries({ queryKey: ['private', initiatingSessionId] });
   };
   return { ...student, account, refresh };
 }

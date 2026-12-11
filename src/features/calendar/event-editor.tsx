@@ -76,7 +76,6 @@ export function EventDelete({ sessionId, account, event, finalFocus, onSaved }: 
     try {
       if (!navigator.onLine) throw new Error('Offline');
       const result = await deletePersonalEvent({ data: { initiatingSessionId: sessionId, eventId: event.id, version: event.version } });
-      if (account.current !== sessionId) return;
       await client.invalidateQueries({ queryKey: ['private',sessionId] });
       if (account.current !== sessionId) return;
       if (result.status !== 'saved') { setError(t('Acara telah berubah. Buka kembali sebelum menghapus.','Event changed. Reopen it before removing.')); return; }

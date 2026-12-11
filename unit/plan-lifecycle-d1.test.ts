@@ -82,6 +82,35 @@ test('archive/restore preserves stable identity, notes, checks, dates and awards
   await importOpportunity(db);
 });
 
+test('normal and comparison saves restore archived owned choices atomically without losing contents or farming awards', async () => {
+  const owner = 'resave';
+  const plan = (await saveCatalogPlans(db, owner, ['mext']))!.plans[0];
+  await writeNotes(db, owner, plan.id, 'Keep notes and version', 0);
+  await recordCheck(db, owner, plan.id, 'eligibility', true);
+  await changePlanLifecycle(db, owner, plan.id, { action: 'target', targetDate: '2028-02-29' });
+  await changePlanLifecycle(db, owner, plan.id, { action: 'submit', submittedAt: '2020-01-01', timeZone: 'UTC', confirmed: true });
+  const before = (await selectPlans(db, owner))[0];
+  await changePlanLifecycle(db, owner, plan.id, { action: 'archive', archived: true });
+  expect((await saveCatalogPlans(db, owner, ['mext']))!.plans).toEqual([before]);
+  expect(await readProgress(db, owner)).toMatchObject({ xp: 90 });
+  await changePlanLifecycle(db, owner, plan.id, { action: 'archive', archived: true });
+  await db.prepare("CREATE TRIGGER fail_restore_award BEFORE INSERT ON awards WHEN NEW.student_id='resave' BEGIN SELECT RAISE(ABORT,'restore rollback'); END").run();
+  try {
+    await expect(saveCatalogPlans(db, owner, ['mext', 'chevening'], true)).rejects.toThrow();
+    expect(await selectPlans(db, owner)).toEqual([{ ...before, archived: true }]);
+    expect(await readProgress(db, owner)).toMatchObject({ xp: 90, compared: false });
+  } finally { await db.prepare('DROP TRIGGER fail_restore_award').run(); }
+  await db.prepare("UPDATE catalog_opportunities SET active=0 WHERE id='mext'").run();
+  try {
+    expect(await saveCatalogPlans(db, owner, ['mext', 'chevening'], true)).toMatchObject({ gained: 20, plans: [{ ...before, unavailable: true }, { opportunityId: 'chevening', archived: false }] });
+    await changePlanLifecycle(db, owner, plan.id, { action: 'archive', archived: true });
+    expect(await saveCatalogPlans(db, owner, ['mext', 'chevening'], true)).toMatchObject({ gained: 0, plans: [{ id: plan.id, archived: false }, { opportunityId: 'chevening' }] });
+    expect(await selectPlans(db, owner)).toHaveLength(2);
+    expect(await readProgress(db, owner)).toMatchObject({ xp: 110 });
+    expect(await saveCatalogPlans(db, 'resave-stranger', ['mext'])).toBeNull();
+  } finally { await importOpportunity(db); }
+});
+
 test('the persistence boundary rejects invalid dates, future submissions and every foreign-owner lifecycle write', async () => {
   const [plan] = (await saveCatalogPlans(db, 'owner', ['mext']))!.plans;
   const [before] = await selectPlans(db, 'owner', plan.id);

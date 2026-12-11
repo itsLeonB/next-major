@@ -24,7 +24,6 @@ function useLifecycle(plan: Plan, confirmed?: () => void) {
       return savePlanLifecycle({ data: { initiatingSessionId, planId: plan.id, ...change } });
     },
     onSuccess: async (result, input) => {
-      if (account.current !== input.initiatingSessionId) return;
       await refresh(input.initiatingSessionId);
       if (account.current !== input.initiatingSessionId) return;
       const messages = {

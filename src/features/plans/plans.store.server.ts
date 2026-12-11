@@ -53,14 +53,16 @@ export async function saveCatalogPlans(binding: D1Database, studentId: string, o
     id: crypto.randomUUID(), studentId, opportunityId: opportunity.id,
     lastSource: opportunitySource.parse(opportunity.source), logoPath: opportunity.logoPath, createdAt: now,
   }).onConflictDoNothing({ target: [plans.studentId, plans.opportunityId] }));
+  const restore = db.update(plans).set({ archived: false }).where(and(eq(plans.studentId, studentId), inArray(plans.opportunityId, opportunityIds), eq(plans.archived, true)));
   let gained = 0;
   if (comparison) {
-    const [earned] = await db.batch([
+    const [, earned] = await db.batch([
+      restore,
       db.insert(awards).values({ studentId, key: 'comparison', points: 20, createdAt: now }).onConflictDoNothing({ target: [awards.studentId, awards.key] }).returning({ points: awards.points }),
       ...inserts,
     ]);
     gained = earned[0]?.points ?? 0;
-  } else if (inserts.length) await db.batch([inserts[0], ...inserts.slice(1)]);
+  } else await db.batch([restore, ...inserts]);
   const saved = await selectPlans(binding, studentId);
   return { plans: opportunityIds.map(id => saved.find(plan => plan.opportunityId === id)!), gained };
 }

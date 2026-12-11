@@ -119,7 +119,7 @@ test('Catalog update, retirement and repeated imports preserve events, links, pl
 test('Calendar and event links use the landed private Opportunity Plan contract, not the public Catalog', async () => {
   const { createPrivate } = await import('../src/features/private-opportunities/private-opportunities.store.server');
   const { personalDates } = await import('../src/features/calendar/private-calendar');
-  const plan = (await createPrivate(db,'private-event-owner',{ opportunityId: 'manual-' + crypto.randomUUID(),details: { name: 'My private grant',type: 'scholarship',provider: 'Private provider',country: 'indonesia',levels: ['S2'],url: '',summary: '' },notes: 'Private Plan note',targetDate: '2028-02-29' }))!;
+  const plan = (await createPrivate(db,'private-event-owner',{ opportunityId: 'manual-' + crypto.randomUUID(),details: { name: 'My private grant',type: 'scholarship',provider: 'Private provider',country: 'indonesia',levels: ['S2'],url: '',summary: '' },notes: 'Private Plan note',targetDate: '2028-02-29' }))!.plan;
   const id = crypto.randomUUID();
   expect(await createEventRecord(db,'private-event-owner',id,{ ...fields,planId: plan.id })).toMatchObject({ status: 'saved' });
   expect(await createEventRecord(db,'private-other',crypto.randomUUID(),{ ...fields,planId: plan.id })).toEqual({ status: 'unavailable' });

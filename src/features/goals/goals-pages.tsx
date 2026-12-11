@@ -46,7 +46,7 @@ function ApplyPreferences({ sessionId }: { sessionId: string }) {
   const navigate = useNavigate();
   const applied = useRef<number | null>(null);
   useEffect(() => {
-    if (!query.data || applied.current === query.data.preferences.version) return;
+    if (!query.data?.preferences.version || applied.current === query.data.preferences.version) return;
     const preferences = query.data.preferences;
     applied.current = preferences.version;
     void navigate({ to: '.', search: previous => ({ ...previous, lang: preferences.language, motion: preferences.reducedMotion ? 'off' : 'on' }), replace: true, resetScroll: false });
@@ -123,12 +123,12 @@ function ProfileForm({ initial }: { initial: Profile }) {
     setPending(true); setError(''); setFeedback(null);
     try {
       const result = await saveProfile({ data: parsed.data });
+      void refresh(initiating);
       if (account.current !== initiating) return;
       client.setQueryData(goalsQuery(initiating).queryKey, previous => previous ? { ...previous, profile: result.profile } : previous);
       setSaved(result.profile); setDraft(previous => ({ ...previous, version: result.profile.version }));
       if (result.status === 'conflict') setError(t('Profil berubah di sesi lain. Drafmu tetap ada. Periksa lalu tekan Simpan profil untuk menggantinya, atau Batalkan perubahan untuk memuat profil tersimpan.', 'Your profile changed in another session. Your draft is kept. Review it and press Save profile to replace it, or Discard changes to load the saved profile.'));
       else { setFeedback({ key: Date.now(), gained: result.gained }); }
-      void refresh(initiating);
     } catch {
       if (account.current === initiating) setError(t('Profil belum dikonfirmasi. Drafmu tetap ada. Periksa koneksi lalu coba simpan lagi.', 'The server has not confirmed your profile. Your draft is kept. Check your connection and try saving again.'));
     } finally { if (account.current === initiating) setPending(false); }
@@ -167,11 +167,11 @@ export function SettingsPage() {
     </div><Footer language={search.lang} guideClassName="px-4 py-[10px]"/></>;
 }
 function PreferencesForm({ initial }: { initial: Preferences }) {
-  const { lang } = Route.useSearch();
+  const { lang, motion } = Route.useSearch();
   const t = (id: string, en: string) => lang === 'en' ? en : id;
   const { sessionId, account, refresh } = usePlanAccount();
   const client = useQueryClient();
-  const [draft, setDraft] = useState(initial);
+  const [draft, setDraft] = useState(() => initial.version ? initial : { ...initial, language: lang, reducedMotion: motion === 'off' });
   const [pending, setPending] = useState(false);
   const focus = usePendingFocus(pending);
   const [status, setStatus] = useState<'saved' | 'error' | 'conflict' | ''>('');
@@ -181,10 +181,10 @@ function PreferencesForm({ initial }: { initial: Preferences }) {
     setPending(true); setStatus(''); focus.current = document.activeElement as HTMLElement;
     try {
       const result = await savePreferences({ data: { ...draft, initiatingSessionId: initiating } });
+      void refresh(initiating);
       if (account.current !== initiating) return;
       client.setQueryData(goalsQuery(initiating).queryKey, previous => previous ? { ...previous, preferences: result.preferences } : previous);
       setDraft(previous => ({ ...previous, version: result.preferences.version })); setStatus(result.status);
-      void refresh(initiating);
     } catch { if (account.current === initiating) setStatus('error'); }
     finally { if (account.current === initiating) setPending(false); }
   };

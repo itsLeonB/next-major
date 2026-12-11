@@ -45,6 +45,7 @@ function PrivateForm({ sessionId, plan, finalFocus, close }: { sessionId: string
     country: plan?.source.country ?? 'international', degree: plan?.source.levels.length === 3 ? '' : plan?.source.levels.join(',') ?? '',
     url: plan?.source.url ?? '', notes: plan?.notes ?? '', targetDate: plan?.targetDate ?? '',
   });
+  const [editTarget, setEditTarget] = useState(plan);
   const [base, setBase] = useState({ version: plan?.privateVersion ?? 0, notesVersion: plan?.notesVersion ?? 0, targetDate: plan?.targetDate ?? '' });
   const [error, setError] = useState<string | null>(null);
   const [invalid, setInvalid] = useState<string | null>(null);
@@ -55,15 +56,15 @@ function PrivateForm({ sessionId, plan, finalFocus, close }: { sessionId: string
     mutationKey: ['private', sessionId, 'opportunity', opportunityId], retry: false, networkMode: 'always',
     mutationFn: async () => {
       if (!navigator.onLine || account.current !== sessionId) throw new Error('Save unavailable');
-      const details = { name: draft.name, type: draft.type, provider: draft.provider, country: draft.country, levels: draft.degree ? draft.degree.split(',') : [], url: draft.url, summary: plan?.source.summary ?? '' };
+      const details = { name: draft.name, type: draft.type, provider: draft.provider, country: draft.country, levels: draft.degree ? draft.degree.split(',') : [], url: draft.url, summary: editTarget?.source.summary ?? '' };
       const common = { initiatingSessionId: sessionId, opportunityId, details, notes: draft.notes, targetDate: draft.targetDate };
-      if (plan) return updatePrivateOpportunity({ data: editPrivateInput.parse({ ...common, planId: plan.id, version: base.version, notesVersion: base.notesVersion, expectedTargetDate: base.targetDate }) });
-      return { status: 'saved' as const, plan: await addPrivateOpportunity({ data: createPrivateInput.parse(common) }) };
+      if (editTarget) return updatePrivateOpportunity({ data: editPrivateInput.parse({ ...common, planId: editTarget.id, version: base.version, notesVersion: base.notesVersion, expectedTargetDate: base.targetDate }) });
+      return addPrivateOpportunity({ data: createPrivateInput.parse(common) });
     },
     onSuccess: (result) => {
+      if (result.status === 'saved') void refresh(sessionId);
       if (account.current !== sessionId) return;
       if (result.status === 'conflict') { setConflict(result.plan); setError(t('Informasi, catatan, atau target tersimpan sudah berubah. Drafmu tetap di sini. Tinjau versi tersimpan sebelum menggantinya.', 'Saved information, notes or target changed. Your draft is still here. Review the saved version before replacing it.')); requestAnimationFrame(() => errorRef.current?.focus()); return; }
-      void refresh(sessionId);
       close();
       if (!plan) void navigate({ to: '/plans/$planId', params: { planId: result.plan.id }, search, state: previous => ({ ...previous, privateOpportunitySaved: sessionId }) });
     },
@@ -98,7 +99,7 @@ function PrivateForm({ sessionId, plan, finalFocus, close }: { sessionId: string
     }}>
       {error && <div id={`${id}-error`} ref={errorRef} tabIndex={-1} role="alert" className="mb-4 rounded-[9px] border border-[#e7c0ae] bg-[#fff0e9] px-[14px] py-3 text-[14px] text-[#98381e]">{error}</div>}
       {conflict && <div className="mb-4 flex flex-col gap-3 text-[14px]"><p className="whitespace-pre-wrap [overflow-wrap:anywhere]">{conflict.source.name} · {conflict.source.provider}<br/>{conflict.source.url}<br/>{conflict.targetDate}<br/>{conflict.notes}</p><Button type="button" variant="outline" onClick={() => {
-        setBase({ version: conflict.privateVersion, notesVersion: conflict.notesVersion, targetDate: conflict.targetDate }); setConflict(null); setError(null); formRef.current?.querySelector<HTMLElement>('[name="name"]')?.focus();
+        setEditTarget(conflict); setBase({ version: conflict.privateVersion, notesVersion: conflict.notesVersion, targetDate: conflict.targetDate }); setConflict(null); setError(null); formRef.current?.querySelector<HTMLElement>('[name="name"]')?.focus();
       }}>{t('Tinjauan selesai; pertahankan drafku', 'Reviewed; keep my draft')}</Button></div>}
       <fieldset disabled={mutation.isPending} aria-busy={mutation.isPending} className="border-0 p-0"><legend className="sr-only">{t('Informasi peluang', 'Opportunity information')}</legend>
         {input('name', t('Nama beasiswa atau kampus', 'Scholarship or university name'), 180)}
