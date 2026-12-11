@@ -2,7 +2,7 @@ import { test, expect, beforeAll, afterAll } from 'bun:test';
 import { mkdir, mkdtemp, cp, readFile, writeFile } from 'node:fs/promises';
 import { join } from 'node:path';
 import { getPlatformProxy } from 'wrangler';
-import { saveCatalogPlans, selectPlans, recordCheck, writeNotes, readProgress } from '../src/features/plans/plans.store.server';
+import { saveCatalogPlans, selectPlans, recordCheck, writeNotes, readProgress } from '../src/db/plans.store.server';
 import { importOpportunity } from '../scripts/import-opportunity';
 import { seedPreRetirementCatalog } from './fixtures/pre-retirement-catalog';
 

@@ -1,17 +1,12 @@
 import { z } from 'zod';
+import { calendarDate } from '../calendar/calendar-source';
 import { sessionInput } from '../plans/preparation';
 
-function validTaskDate(value: string) {
-  if (!/^\d{4}-\d{2}-\d{2}$/.test(value)) return false;
-  const [year, month, day] = value.split('-').map(Number);
-  const date = new Date(Date.UTC(year, month - 1, day));
-  return year >= 1900 && year <= 2200 && date.getUTCFullYear() === year && date.getUTCMonth() === month - 1 && date.getUTCDate() === day;
-}
 const plainText = (max: number) => z.string().max(max).refine(value => !/[\u0000-\u0008\u000b\u000c\u000e-\u001f\u007f]/.test(value)).transform(value => value.trim());
 export const taskFields = z.object({
   title: plainText(180).transform(value => value.replace(/[\r\n\t]+/g, ' ')).pipe(z.string().min(1)),
   notes: plainText(2000),
-  dueDate: z.string().refine(value => value === '' || validTaskDate(value)),
+  dueDate: z.string().refine(value => value === '' || calendarDate.safeParse(value).success),
   planId: z.uuid().nullable(),
   completed: z.boolean(),
 }).strict();

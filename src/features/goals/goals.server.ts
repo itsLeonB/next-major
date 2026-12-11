@@ -1,9 +1,9 @@
 import '@tanstack/react-start/server-only';
 import { env } from 'cloudflare:workers';
 import { requireSession } from '../auth/session.server';
-import { readGoals, writeProfile, writePreferences } from './goals.store.server';
+import { readGoals, writeProfile, writePreferences } from '../../db/goals.store.server';
 import type { Profile, Preferences } from './goals';
-import { readCatalog } from '../catalog/catalog.server';
+import { readCatalog } from '../../db/catalog.server';
 import type { Language, CatalogSearch } from '../catalog/source';
 
 export async function studentGoals(initiatingSessionId: string) {

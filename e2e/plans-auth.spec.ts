@@ -1,5 +1,6 @@
 import { test, expect, type Page, type Request } from '@playwright/test';
-import { clerkSetup, setupClerkTestingToken } from '@clerk/testing/playwright';
+import { clerkSetup } from '@clerk/testing/playwright';
+import { signInStudent } from './fixtures/clerk-login';
 import { execFileSync } from 'node:child_process';
 
 const publishableKey = process.env.VITE_CLERK_PUBLISHABLE_KEY;
@@ -25,15 +26,7 @@ test.describe('real Clerk email-code sessions with local D1', () => {
   });
 
   async function login(page: Page, email: string, lang = 'en') {
-    await setupClerkTestingToken({ page });
-    await page.goto('/explore?lang=' + lang);
-    await page.getByRole('button', { name: lang === 'en' ? 'Get started' : 'Mulai', exact: true }).click();
-    const dialog = page.getByRole('dialog');
-    await dialog.getByRole('textbox', { name: 'Email', exact: true }).fill(email);
-    await dialog.getByRole('button', { name: lang === 'en' ? 'Send email code' : 'Kirim kode email', exact: true }).click();
-    await dialog.getByRole('textbox', { name: lang === 'en' ? 'Verification code' : 'Kode verifikasi', exact: true }).fill('424242');
-    await dialog.getByRole('button', { name: lang === 'en' ? 'Verify code' : 'Verifikasi kode', exact: true }).click();
-    await expect(page.getByRole('dialog')).toHaveCount(0);
+    await signInStudent(page, email, lang, '/explore?lang=' + lang);
     await expect(page.getByRole('link', { name: lang === 'en' ? 'My plans' : 'Rencanaku', exact: true })).toBeVisible();
   }
   async function signOut(page: Page) {
@@ -142,14 +135,7 @@ test.describe('real Clerk email-code sessions with local D1', () => {
         await expect(page.getByRole('status').filter({ hasText: 'Saved.' })).toHaveCount(0);
         await signOut(page);
         // Login on the same document so an old mutation can still finish.
-        await setupClerkTestingToken({ page });
-        await page.getByRole('button', { name: 'Get started', exact: true }).click();
-        const dialog = page.getByRole('dialog');
-        await dialog.getByRole('textbox', { name: 'Email', exact: true }).fill(studentB!);
-        await dialog.getByRole('button', { name: 'Send email code', exact: true }).click();
-        await dialog.getByRole('textbox', { name: 'Verification code', exact: true }).fill('424242');
-        await dialog.getByRole('button', { name: 'Verify code', exact: true }).click();
-        await expect(page.getByRole('dialog')).toHaveCount(0);
+        await signInStudent(page, studentB!);
         const completed = page.waitForResponse(response => isSave(response.request()));
         release(); await completed; await plans(page); await assertEmpty(page);
         await context.setOffline(true); await context.setOffline(false);
@@ -187,14 +173,7 @@ test.describe('real Clerk email-code sessions with local D1', () => {
     await expect(page.getByRole('checkbox', { name: 'Review official requirements', exact: true })).toBeVisible();
   }
   async function sameDocumentLogin(page: Page, email: string) {
-    await setupClerkTestingToken({ page });
-    await page.getByRole('button', { name: 'Get started', exact: true }).click();
-    const dialog = page.getByRole('dialog');
-    await dialog.getByRole('textbox', { name: 'Email', exact: true }).fill(email);
-    await dialog.getByRole('button', { name: 'Send email code', exact: true }).click();
-    await dialog.getByRole('textbox', { name: 'Verification code', exact: true }).fill('424242');
-    await dialog.getByRole('button', { name: 'Verify code', exact: true }).click();
-    await expect(page.getByRole('dialog')).toHaveCount(0);
+    await signInStudent(page, email);
     await expect(page.getByRole('link', { name: 'My plans', exact: true })).toBeVisible();
   }
 

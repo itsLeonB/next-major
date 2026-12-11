@@ -1,4 +1,5 @@
-import type { PublicOpportunity } from './catalog.server';
+import { Badge } from '../../components/ui/badge';
+import type { PublicOpportunity } from '../../db/catalog.server';
 import type { Language } from './source';
 import { cn } from '../../lib/utils';
 
@@ -15,5 +16,5 @@ export function rankings(opportunity: PublicOpportunity) {
   ].filter(item => item.rank);
 }
 export function RankingBadges({ opportunity }: { opportunity: PublicOpportunity }) {
-  return rankings(opportunity).map(item => <span key={item.key} className={cn('inline-flex max-w-full rounded-[6px] border px-2 py-[5px] text-[13px] font-semibold', item.key === 'qs' ? 'border-[#eed49d] bg-[#fff5df] text-[#815517]' : 'border-[#d7d9ef] bg-[#f2f1fb] text-[#40366f]')}>{item.key.toUpperCase()} {item.year} · {item.rank}</span>);
+  return rankings(opportunity).map(item => <Badge key={item.key} className={cn('leading-[1.55] inline-flex max-w-full rounded-[6px] border px-2 py-[5px] text-[13px] font-semibold', item.key === 'qs' ? 'border-[#eed49d] bg-[#fff5df] text-[#815517]' : 'border-[#d7d9ef] bg-[#f2f1fb] text-[#40366f]')}>{item.key.toUpperCase()} {item.year} · {item.rank}</Badge>);
 }

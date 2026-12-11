@@ -2,7 +2,7 @@ import '@tanstack/react-start/server-only';
 import { env } from 'cloudflare:workers';
 import { setResponseStatus } from '@tanstack/react-start/server';
 import { requireSession } from '../auth/session.server';
-import { selectEvents, createEventRecord, editEventRecord, deleteEventRecord } from './personal-events.store.server';
+import { selectEvents, createEventRecord, editEventRecord, deleteEventRecord } from '../../db/personal-events.store.server';
 import type { EventFields } from './personal-events';
 function available<T extends { status: string }>(result: T) {
   if (result.status === 'unavailable') { setResponseStatus(404); throw new Error('Event or linked Plan unavailable'); }

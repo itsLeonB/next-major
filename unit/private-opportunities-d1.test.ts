@@ -2,8 +2,8 @@ import { test, expect, beforeAll, afterAll } from 'bun:test';
 import { mkdtemp } from 'node:fs/promises';
 import { join } from 'node:path';
 import { getPlatformProxy } from 'wrangler';
-import { createPrivate, editPrivate } from '../src/features/private-opportunities/private-opportunities.store.server';
-import { selectPlans, recordCheck, writeNotes, readProgress, saveCatalogPlans } from '../src/features/plans/plans.store.server';
+import { createPrivate, editPrivate } from '../src/db/private-opportunities.store.server';
+import { selectPlans, recordCheck, writeNotes, readProgress, saveCatalogPlans } from '../src/db/plans.store.server';
 import { importOpportunity } from '../scripts/import-opportunity';
 import { privateDetails, privateSource } from '../src/features/private-opportunities/private-opportunity';
 let proxy: Awaited<ReturnType<typeof getPlatformProxy<Env>>>;
@@ -68,6 +68,22 @@ test('foreign Plan references and stale notes cannot change a private source or 
   await writeNotes(db, 'foreign-a', plan.id, 'Newer confirmed note', 0);
   expect(await editPrivate(db, 'foreign-a', { ...edit, planId: plan.id })).toMatchObject({ status: 'conflict' });
   expect((await selectPlans(db, 'foreign-a', plan.id))[0]).toMatchObject({ notes: 'Newer confirmed note', source: { name: details.name } });
+});
+
+test('normal and compared resaves restore private owned choices without changing versions or private details', async () => {
+  const owner = 'private-restore';
+  const created = (await createPrivate(db, owner, { ...input, opportunityId: 'manual-restore' }))!.plan;
+  await recordCheck(db, owner, created.id, 'eligibility', true);
+  await editPrivate(db, owner, { ...input, opportunityId: 'manual-restore', planId: created.id, version: 0, notesVersion: 0, expectedTargetDate: input.targetDate, details: { ...details, name: 'Private restored source' } });
+  const before = (await selectPlans(db, owner))[0];
+  await db.prepare('UPDATE plans SET archived=1 WHERE id=?').bind(created.id).run();
+  expect(await saveCatalogPlans(db, owner, ['manual-restore'])).toMatchObject({ gained: 0, plans: [before] });
+  await db.prepare('UPDATE plans SET archived=1 WHERE id=?').bind(created.id).run();
+  expect(await saveCatalogPlans(db, owner, ['manual-restore','mext'], true)).toMatchObject({ gained: 20, plans: [before, { opportunityId: 'mext' }] });
+  expect((await selectPlans(db, owner)).find(plan => plan.id === created.id)).toEqual(before);
+  expect(await readProgress(db, owner)).toMatchObject({ xp: 45 });
+  expect(await saveCatalogPlans(db, 'private-restore-stranger', ['manual-restore','mext'], true)).toBeNull();
+  expect(await selectPlans(db, 'private-restore-stranger')).toHaveLength(0);
 });
 
 test('private limit is atomic under concurrent creation, while retries still reopen a full Planner', async () => {

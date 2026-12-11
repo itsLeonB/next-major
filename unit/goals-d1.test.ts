@@ -2,8 +2,8 @@ import { test, expect, beforeAll, afterAll } from 'bun:test';
 import { mkdir, mkdtemp } from 'node:fs/promises';
 import { join } from 'node:path';
 import { getPlatformProxy } from 'wrangler';
-import { readGoals, writeProfile, writePreferences } from '../src/features/goals/goals.store.server';
-import { readProgress } from '../src/features/plans/plans.store.server';
+import { readGoals, writeProfile, writePreferences } from '../src/db/goals.store.server';
+import { readProgress } from '../src/db/plans.store.server';
 
 let proxy: Awaited<ReturnType<typeof getPlatformProxy<Env>>>;
 let db: D1Database;

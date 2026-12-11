@@ -1,5 +1,5 @@
 import type { Language } from '../catalog/source';
-import type { PublicCalendarEvent } from './calendar.server';
+import type { PublicCalendarEvent } from '../../db/calendar.server';
 import type { PersonalDate } from './private-calendar';
 import { validDate } from './calendar-model';
 

@@ -1,9 +1,9 @@
 import '@tanstack/react-start/server-only';
 import { drizzle } from 'drizzle-orm/d1';
 import { and, eq, sql } from 'drizzle-orm';
-import { plans } from '../../db/schema';
-import { selectPlans } from '../plans/plans.store.server';
-import { privateSource, PRIVATE_LIMIT, createPrivateInput, editPrivateInput } from './private-opportunity';
+import { plans } from './schema';
+import { selectPlans } from './plans.store.server';
+import { privateSource, PRIVATE_LIMIT, createPrivateInput, editPrivateInput } from '../features/private-opportunities/private-opportunity';
 import type { z } from 'zod';
 
 type Create = Omit<z.infer<typeof createPrivateInput>, 'initiatingSessionId'>;

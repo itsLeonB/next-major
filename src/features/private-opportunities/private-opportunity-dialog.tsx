@@ -1,7 +1,8 @@
+import { Alert } from '../../components/ui/alert';
 import { useId, useRef, useState, type ReactNode } from 'react';
 import { useMutation } from '@tanstack/react-query';
 import { useNavigate } from '@tanstack/react-router';
-import { Field } from '@base-ui/react/field';
+import { Field, FieldGroup, FieldLabel, FieldSet, FieldLegend } from '../../components/ui/field';
 import { Dialog, DialogTrigger, DialogClose } from '../../components/ui/dialog';
 import { Button } from '../../components/ui/button';
 import { Input } from '../../components/ui/input';
@@ -30,7 +31,7 @@ export function PrivateOpportunityDialog({ plan, children, textTrigger = false, 
     {open && <PrivateForm key={sessionId} sessionId={sessionId} plan={plan} finalFocus={trigger} close={() => { setSaved(true); setOpen(false); }}/>}
   </Dialog>{saved && <span role="status">{lang === 'en' ? 'Your personal opportunity is saved.' : 'Peluang pribadimu tersimpan.'}</span>}</>;
 }
-const fieldClass = 'mb-[18px] min-w-0 [&>label]:mb-[7px] [&>label]:block [&>label]:text-[14px] [&>label]:font-[650] [&>small]:mt-[6px] [&>small]:block [&>small]:text-[13px] [&>small]:leading-[1.55] [&>small]:text-muted-foreground';
+const fieldClass = 'block gap-0 mb-[18px] min-w-0 [&>label]:mb-[7px] [&>label]:block [&>label]:text-[14px] [&>label]:font-[650] [&>small]:mt-[6px] [&>small]:block [&>small]:text-[13px] [&>small]:leading-[1.55] [&>small]:text-muted-foreground';
 const controlClass = 'min-h-[46px] w-full min-w-0 rounded-xl border border-[#a09184] bg-white px-3 py-[11px] text-[16px] leading-[1.55] hover:border-[#807064]';
 function PrivateForm({ sessionId, plan, finalFocus, close }: { sessionId: string; plan?: Plan; finalFocus: React.RefObject<HTMLButtonElement | null>; close: () => void }) {
   const search = Route.useSearch();
@@ -76,17 +77,17 @@ function PrivateForm({ sessionId, plan, finalFocus, close }: { sessionId: string
   });
   const focus = usePendingFocus(mutation.isPending);
   const change = (key: keyof typeof draft, value: string) => { setDraft(current => ({ ...current, [key]: value })); setInvalid(null); setError(null); };
-  const input = (key: 'name' | 'provider' | 'url' | 'targetDate', label: string, max?: number, type = 'text') => <Field.Root className={fieldClass} data-invalid={invalid === key || undefined}>
-    <Field.Label htmlFor={`${id}-${key}`}>{label}{key === 'name' && <span className="text-[#9a3717]"> *</span>}</Field.Label>
+  const input = (key: 'name' | 'provider' | 'url' | 'targetDate', label: string, max?: number, type = 'text') => <Field data-disabled={mutation.isPending} className={fieldClass} data-invalid={invalid === key || undefined}>
+    <FieldLabel className="block leading-[1.55]" htmlFor={`${id}-${key}`}>{label}{key === 'name' && <span className="text-[#9a3717]"> *</span>}</FieldLabel>
     <div className="rounded-xl border border-[#a09184] bg-white px-3 hover:border-[#807064] focus-within:outline-3 focus-within:outline-offset-2 focus-within:outline-[#246aa0]"><Input className="h-auto py-[11px] leading-[1.55]" placeholder={key === 'name' ? t('Contoh: Beasiswa komunitas kotaku', 'e.g. My community scholarship') : key === 'url' ? 'https://' : undefined} id={`${id}-${key}`} name={key} value={draft[key]} onChange={event => change(key, event.target.value)} maxLength={max} required={key === 'name'} type={type} min={type === 'date' ? '1900-01-01' : undefined} max={type === 'date' ? '2200-12-31' : undefined} aria-invalid={invalid === key} aria-describedby={error ? `${id}-error` : undefined} autoCapitalize={key === 'url' ? 'none' : undefined} spellCheck={key === 'url' ? false : undefined}/></div>
     {key === 'url' && <small>{t('Gunakan tautan pengumuman atau situs penyelenggara.', 'Use the announcement or provider website.')}</small>}
     {key === 'targetDate' && <small>{t('Targetmu muncul di Kalender. Tanggal ini bukan tenggat resmi terverifikasi.', 'Your target appears in Calendar. This is not a verified official deadline.')}</small>}
-  </Field.Root>;
+  </Field>;
   return <CatalogModal language={lang} finalFocus={finalFocus} title={plan ? t('Ubah peluangmu', 'Edit your opportunity') : t('Tambahkan peluang sendiri', 'Add your own opportunity')} description={t('Cukup nama dan jenisnya. Detail lain bisa menyusul.', 'A name and type are enough. Add other details when you know them.')} footer={<>
     <DialogClose render={<Button variant="outline"/>}>{t('Batal', 'Cancel')}</DialogClose>
     <Button type="submit" form={`${id}-form`} disabled={mutation.isPending || Boolean(conflict)} onClick={event => { focus.current = event.currentTarget; }}>{t('Simpan rencana', 'Save plan')}</Button>
   </>}>
-    <div className="mb-5 flex items-start gap-[10px] rounded-[10px] border border-[#ddcec0] bg-[#f4eee7] px-[15px] py-[13px] text-[14px] text-[#5d5149] [&>.icon]:mt-[2px] [&>.icon]:size-[19px] [&>.icon]:shrink-0"><Icon name="user"/><p>{t('Ditambahkan olehmu. Peluang ini tersimpan di Rencanaku dan tidak dipublikasikan ke katalog.', 'Added by you. This opportunity stays in My plans and is not published to the catalog.')}</p></div>
+    <Alert role={undefined} className="mb-5 flex items-start gap-[10px] rounded-[10px] border border-[#ddcec0] bg-[#f4eee7] px-[15px] py-[13px] text-[14px] text-[#5d5149] [&>.icon]:mt-[2px] [&>.icon]:size-[19px] [&>.icon]:shrink-0"><Icon name="user"/><p>{t('Ditambahkan olehmu. Peluang ini tersimpan di Rencanaku dan tidak dipublikasikan ke katalog.', 'Added by you. This opportunity stays in My plans and is not published to the catalog.')}</p></Alert>
     <form ref={formRef} id={`${id}-form`} noValidate aria-label={t('Peluang pribadi', 'Private opportunity')} onSubmit={event => {
       event.preventDefault(); if (mutation.isPending || conflict) return;
       const result = createPrivateInput.safeParse({ initiatingSessionId: sessionId, opportunityId, details: { name: draft.name, type: draft.type, provider: draft.provider, country: draft.country, levels: draft.degree ? draft.degree.split(',') : [], url: draft.url, summary: plan?.source.summary ?? '' }, notes: draft.notes, targetDate: draft.targetDate });
@@ -97,24 +98,24 @@ function PrivateForm({ sessionId, plan, finalFocus, close }: { sessionId: string
       }
       setError(null); mutation.mutate();
     }}>
-      {error && <div id={`${id}-error`} ref={errorRef} tabIndex={-1} role="alert" className="mb-4 rounded-[9px] border border-[#e7c0ae] bg-[#fff0e9] px-[14px] py-3 text-[14px] text-[#98381e]">{error}</div>}
+      {error && <Alert id={`${id}-error`} ref={errorRef} tabIndex={-1} role="alert" className="mb-4 rounded-[9px] border border-[#e7c0ae] bg-[#fff0e9] px-[14px] py-3 text-[14px] text-[#98381e]">{error}</Alert>}
       {conflict && <div className="mb-4 flex flex-col gap-3 text-[14px]"><p className="whitespace-pre-wrap [overflow-wrap:anywhere]">{conflict.source.name} · {conflict.source.provider}<br/>{conflict.source.url}<br/>{conflict.targetDate}<br/>{conflict.notes}</p><Button type="button" variant="outline" onClick={() => {
         setEditTarget(conflict); setBase({ version: conflict.privateVersion, notesVersion: conflict.notesVersion, targetDate: conflict.targetDate }); setConflict(null); setError(null); formRef.current?.querySelector<HTMLElement>('[name="name"]')?.focus();
       }}>{t('Tinjauan selesai; pertahankan drafku', 'Reviewed; keep my draft')}</Button></div>}
-      <fieldset disabled={mutation.isPending} aria-busy={mutation.isPending} className="border-0 p-0"><legend className="sr-only">{t('Informasi peluang', 'Opportunity information')}</legend>
+      <FieldSet disabled={mutation.isPending} aria-busy={mutation.isPending} className="block gap-0 border-0 p-0"><FieldLegend className="sr-only">{t('Informasi peluang', 'Opportunity information')}</FieldLegend><FieldGroup className="block">
         {input('name', t('Nama beasiswa atau kampus', 'Scholarship or university name'), 180)}
         <div className="grid grid-cols-2 gap-4 [@media(width<=540px)]:grid-cols-1 [@media(width<=540px)]:gap-0">
-          <Field.Root className={fieldClass}><Field.Label htmlFor={`${id}-type`}>{t('Jenis peluang', 'Opportunity type')} *</Field.Label><select id={`${id}-type`} name="type" className={controlClass} value={draft.type} onChange={event => change('type', event.target.value)}><option value="scholarship">{t('Beasiswa', 'Scholarship')}</option><option value="university">{t('Kampus', 'University')}</option></select></Field.Root>
+          <Field data-disabled={mutation.isPending} className={fieldClass}><FieldLabel className="block leading-[1.55]" htmlFor={`${id}-type`}>{t('Jenis peluang', 'Opportunity type')} *</FieldLabel><select id={`${id}-type`} name="type" className={controlClass} value={draft.type} onChange={event => change('type', event.target.value)}><option value="scholarship">{t('Beasiswa', 'Scholarship')}</option><option value="university">{t('Kampus', 'University')}</option></select></Field>
           {input('provider', t('Penyelenggara · opsional', 'Provider · optional'), 200)}
         </div>
         <div className="grid grid-cols-2 gap-4 [@media(width<=540px)]:grid-cols-1 [@media(width<=540px)]:gap-0">
-          <Field.Root className={fieldClass}><Field.Label htmlFor={`${id}-country`}>{t('Negara tujuan · opsional', 'Destination · optional')}</Field.Label><select id={`${id}-country`} name="country" className={controlClass} value={draft.country} onChange={event => change('country', event.target.value)}><option value="international">{t('Belum ditentukan / beberapa negara', 'Undecided / multiple destinations')}</option>{countryChoices.filter(country => country.id !== 'international').sort((a,b) => a.name.localeCompare(b.name)).map(country => <option key={country.id} value={country.id}>{lang === 'en' ? country.en : country.name}</option>)}</select></Field.Root>
-          <Field.Root className={fieldClass}><Field.Label htmlFor={`${id}-degree`}>{t('Jenjang · opsional', 'Degree level · optional')}</Field.Label><select id={`${id}-degree`} name="degree" className={controlClass} value={draft.degree} onChange={event => change('degree', event.target.value)}><option value="">{t('Semua / belum ditentukan', 'All / undecided')}</option>{draft.degree.includes(',') && <option value={draft.degree}>{degreeText({ levels: plan?.source.levels ?? [] }, lang)}</option>}{(['S1','S2','S3'] as const).map(level => <option key={level} value={level}>{degreeText({ levels: [level] }, lang)}</option>)}</select></Field.Root>
+          <Field data-disabled={mutation.isPending} className={fieldClass}><FieldLabel className="block leading-[1.55]" htmlFor={`${id}-country`}>{t('Negara tujuan · opsional', 'Destination · optional')}</FieldLabel><select id={`${id}-country`} name="country" className={controlClass} value={draft.country} onChange={event => change('country', event.target.value)}><option value="international">{t('Belum ditentukan / beberapa negara', 'Undecided / multiple destinations')}</option>{countryChoices.filter(country => country.id !== 'international').sort((a,b) => a.name.localeCompare(b.name)).map(country => <option key={country.id} value={country.id}>{lang === 'en' ? country.en : country.name}</option>)}</select></Field>
+          <Field data-disabled={mutation.isPending} className={fieldClass}><FieldLabel className="block leading-[1.55]" htmlFor={`${id}-degree`}>{t('Jenjang · opsional', 'Degree level · optional')}</FieldLabel><select id={`${id}-degree`} name="degree" className={controlClass} value={draft.degree} onChange={event => change('degree', event.target.value)}><option value="">{t('Semua / belum ditentukan', 'All / undecided')}</option>{draft.degree.includes(',') && <option value={draft.degree}>{degreeText({ levels: plan?.source.levels ?? [] }, lang)}</option>}{(['S1','S2','S3'] as const).map(level => <option key={level} value={level}>{degreeText({ levels: [level] }, lang)}</option>)}</select></Field>
         </div>
         {input('url', t('Tautan sumber · opsional', 'Source link · optional'), 2000, 'url')}
         {input('targetDate', t('Target persiapan pribadi · opsional', 'Personal preparation target · optional'), undefined, 'date')}
-        <Field.Root className={fieldClass}><Field.Label htmlFor={`${id}-notes`}>{t('Catatan · opsional', 'Notes · optional')}</Field.Label><textarea id={`${id}-notes`} name="notes" className={controlClass + ' min-h-24 resize-y'} rows={3} maxLength={5000} value={draft.notes} onChange={event => change('notes', event.target.value)}/></Field.Root>
-      </fieldset>
+        <Field data-disabled={mutation.isPending} className={fieldClass}><FieldLabel className="block leading-[1.55]" htmlFor={`${id}-notes`}>{t('Catatan · opsional', 'Notes · optional')}</FieldLabel><textarea id={`${id}-notes`} name="notes" className={controlClass + ' min-h-24 resize-y'} rows={3} maxLength={5000} value={draft.notes} onChange={event => change('notes', event.target.value)}/></Field>
+      </FieldGroup></FieldSet>
       {mutation.isPending && <p role="status">{t('Menyimpan peluang…', 'Saving opportunity…')}</p>}
     </form>
   </CatalogModal>;

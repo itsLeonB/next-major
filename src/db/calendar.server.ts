@@ -3,10 +3,10 @@ import { env } from 'cloudflare:workers';
 import { drizzle } from 'drizzle-orm/d1';
 import { eq, inArray } from 'drizzle-orm';
 import { z } from 'zod';
-import { catalogDocuments, opportunities } from '../../db/schema';
-import { localize } from '../catalog/catalog.server';
-import { countrySource, type Language } from '../catalog/source';
-import { normalizeCalendar } from './calendar-model';
+import { catalogDocuments, opportunities } from './schema';
+import { localize } from './catalog.server';
+import { countrySource, type Language } from '../features/catalog/source';
+import { normalizeCalendar } from '../features/calendar/calendar-model';
 
 export async function readCalendar(language: Language) {
   const db = drizzle(env.DB);

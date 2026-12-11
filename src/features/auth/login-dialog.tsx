@@ -3,6 +3,7 @@ import { useSignIn, useSignUp, useClerk } from '@clerk/tanstack-react-start';
 import { Route } from '../../routes/__root';
 import { Button } from '../../components/ui/button';
 import { Input } from '../../components/ui/input';
+import { Field, FieldGroup } from '../../components/ui/field';
 import { Dialog, DialogTrigger, DialogContent, DialogHeader, DialogTitle, DialogDescription, DialogClose } from '../../components/ui/dialog';
 import { authConfigured, useStudent } from './auth-provider';
 
@@ -54,9 +55,11 @@ function EmailCodeForm({ inputRef }: { inputRef: RefObject<HTMLInputElement | nu
   const { sessionId } = useStudent();
   if (sessionId) return <p role="status">{t('Berhasil masuk. Tutup dialog untuk melanjutkan.', 'Signed in. Close this dialog to continue.')}</p>;
   return <form className="flex flex-col gap-4" onSubmit={event => { event.preventDefault(); if (!busy) void submit(); }}>
+    <FieldGroup className="contents"><Field className="contents" data-invalid={Boolean(error)} data-disabled={busy}>
     <label htmlFor={id}>{sent ? t('Kode verifikasi', 'Verification code') : 'Email'}</label>
     <Input ref={inputRef} id={id} name={sent ? 'code' : 'email'} className="min-h-11 rounded-xl border border-border bg-white px-3" type={sent ? 'text' : 'email'} inputMode={sent ? 'numeric' : 'email'} autoComplete={sent ? 'one-time-code' : 'email'} autoCapitalize="none" spellCheck={false} required pattern={sent ? '[0-9]{6}' : undefined} maxLength={sent ? 6 : 254} value={sent ? code : email} onChange={event => { sent ? setCode(event.target.value) : setEmail(event.target.value); setError(''); }} aria-describedby={error ? id + '-error' : undefined} aria-invalid={Boolean(error)} />
     {error && <p id={id + '-error'} role="alert">{error}</p>}
+    </Field></FieldGroup>
     <Button type="submit" disabled={busy}>{busy ? t('Memproses…', 'Working…') : sent ? t('Verifikasi kode', 'Verify code') : t('Kirim kode email', 'Send email code')}</Button>
     {!sent && <Button type="button" variant="outline" disabled={busy} onClick={() => setCreate(!create)} aria-pressed={create}>{create ? t('Sudah punya akun? Masuk', 'Have an account? Sign in') : t('Buat akun', 'Create account')}</Button>}
     {sent && <><p role="status">{t('Kode terkirim. Periksa emailmu.', 'Code sent. Check your email.')}</p><Button type="button" variant="outline" disabled={busy} onClick={() => { setSent(false); setCode(''); }}>{t('Ubah email / kirim ulang', 'Change email / resend')}</Button></>}

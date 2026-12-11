@@ -1,5 +1,6 @@
 import { test, expect, type Page, type Request } from '@playwright/test';
-import { clerkSetup, setupClerkTestingToken } from '@clerk/testing/playwright';
+import { clerkSetup } from '@clerk/testing/playwright';
+import { signInStudent } from './fixtures/clerk-login';
 import { execFileSync } from 'node:child_process';
 
 const { VITE_CLERK_PUBLISHABLE_KEY: publishableKey, CLERK_SECRET_KEY: secretKey, CLERK_TEST_STUDENT_A: studentA, CLERK_TEST_STUDENT_B: studentB } = process.env;
@@ -21,25 +22,11 @@ test.describe('owner-deferred real-session study goals with local D1', () => {
     execFileSync('bunx', ['wrangler','d1','execute','nextmajor-local','--local','--command','DELETE FROM personal_events; DELETE FROM tasks; DELETE FROM study_profiles; DELETE FROM student_preferences; DELETE FROM plans; DELETE FROM awards'], { stdio: 'pipe' });
   });
   async function login(page: Page, email: string) {
-    await setupClerkTestingToken({ page });
-    await page.goto('/explore?lang=en');
-    await page.getByRole('button', { name: 'Get started', exact: true }).click();
-    await page.getByRole('textbox', { name: 'Email', exact: true }).fill(email);
-    await page.getByRole('button', { name: 'Send email code', exact: true }).click();
-    await page.getByRole('textbox', { name: 'Verification code', exact: true }).fill('424242');
-    await page.getByRole('button', { name: 'Verify code', exact: true }).click();
-    await expect(page.getByRole('dialog')).toHaveCount(0);
+    await signInStudent(page, email, 'en', '/explore?lang=en');
     await expect(page.getByRole('link', { name: 'My plans', exact: true })).toBeVisible();
   }
   test('first login and reload keep public Indonesian and motion choices until the first preference save', async ({ page }) => {
-    await setupClerkTestingToken({ page });
-    await page.goto('/explore?lang=id&motion=off');
-    await page.getByRole('button', { name: 'Mulai', exact: true }).click();
-    await page.getByRole('textbox', { name: 'Email', exact: true }).fill(studentA!);
-    await page.getByRole('button', { name: 'Kirim kode email', exact: true }).click();
-    await page.getByRole('textbox', { name: 'Kode verifikasi', exact: true }).fill('424242');
-    await page.getByRole('button', { name: 'Verifikasi kode', exact: true }).click();
-    await expect(page.getByRole('dialog')).toHaveCount(0);
+    await signInStudent(page, studentA!, 'id', '/explore?lang=id&motion=off');
     await page.getByRole('link', { name: 'Rencanaku', exact: true }).click();
     await expect(page.locator('html')).toHaveAttribute('lang', 'id');
     await expect(page.locator('body')).toHaveAttribute('data-motion', 'off');

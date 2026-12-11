@@ -1,8 +1,8 @@
 import '@tanstack/react-start/server-only';
 import { drizzle } from 'drizzle-orm/d1';
 import { and, eq, sql, asc } from 'drizzle-orm';
-import { tasks, plans } from '../../db/schema';
-import { taskFields, type TaskFields } from './tasks';
+import { tasks, plans } from './schema';
+import { taskFields, type TaskFields } from '../features/tasks/tasks';
 
 // Only authenticated server handlers supply studentId. The composite FK also protects Plan links.
 export async function selectTasks(binding: D1Database, studentId: string) {

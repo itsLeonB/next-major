@@ -1,8 +1,8 @@
 import '@tanstack/react-start/server-only';
 import { drizzle } from 'drizzle-orm/d1';
 import { and, eq, asc, sql } from 'drizzle-orm';
-import { personalEvents as events, plans } from '../../db/schema';
-import { eventFields, type EventFields } from './personal-events';
+import { personalEvents as events, plans } from './schema';
+import { eventFields, type EventFields } from '../features/calendar/personal-events';
 
 // Session handlers supply studentId; the composite FK also enforces linked Plan ownership.
 export async function selectEvents(binding: D1Database, studentId: string) {

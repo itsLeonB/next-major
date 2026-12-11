@@ -1,6 +1,6 @@
 import { createServerFn } from '@tanstack/react-start';
 import { catalogReadInput, detailInput, comparisonInput } from './source';
-import { readCatalog, readOpportunity, readComparison } from './catalog.server';
+import { readCatalog, readOpportunity, readComparison } from '../../db/catalog.server';
 
 export const getCatalog = createServerFn({ method: 'GET' })
   .validator(catalogReadInput)

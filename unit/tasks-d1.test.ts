@@ -2,8 +2,8 @@ import { test, expect, beforeAll, afterAll } from 'bun:test';
 import { mkdir, mkdtemp, cp, readFile, writeFile } from 'node:fs/promises';
 import { join } from 'node:path';
 import { getPlatformProxy } from 'wrangler';
-import { createTaskRecord, selectTasks, editTaskRecord, completeTaskRecord, deleteTaskRecord } from '../src/features/tasks/tasks.store.server';
-import { saveCatalogPlans, selectPlans, readProgress } from '../src/features/plans/plans.store.server';
+import { createTaskRecord, selectTasks, editTaskRecord, completeTaskRecord, deleteTaskRecord } from '../src/db/tasks.store.server';
+import { saveCatalogPlans, selectPlans, readProgress } from '../src/db/plans.store.server';
 import { importOpportunity } from '../scripts/import-opportunity';
 import { seedPreRetirementCatalog } from './fixtures/pre-retirement-catalog';
 

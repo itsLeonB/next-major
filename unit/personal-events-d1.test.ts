@@ -2,8 +2,8 @@ import { test, expect, beforeAll, afterAll } from 'bun:test';
 import { mkdir, mkdtemp, readdir, readFile, writeFile, cp } from 'node:fs/promises';
 import { join } from 'node:path';
 import { getPlatformProxy } from 'wrangler';
-import { createEventRecord, selectEvents, editEventRecord, deleteEventRecord } from '../src/features/calendar/personal-events.store.server';
-import { saveCatalogPlans, selectPlans, readProgress } from '../src/features/plans/plans.store.server';
+import { createEventRecord, selectEvents, editEventRecord, deleteEventRecord } from '../src/db/personal-events.store.server';
+import { saveCatalogPlans, selectPlans, readProgress } from '../src/db/plans.store.server';
 import { importOpportunity } from '../scripts/import-opportunity';
 let proxy: Awaited<ReturnType<typeof getPlatformProxy<Env>>>;
 let db: D1Database;
@@ -97,7 +97,7 @@ test('concurrent event cap is 500; retries, edits and removal still work at the 
   expect(await createEventRecord(db,'event-cap',crypto.randomUUID(),fields)).toMatchObject({ status: 'saved' });
 });
 test('Catalog update, retirement and repeated imports preserve events, links, plans, tasks and all public source fields', async () => {
-  const { createTaskRecord,selectTasks } = await import('../src/features/tasks/tasks.store.server');
+  const { createTaskRecord,selectTasks } = await import('../src/db/tasks.store.server');
   const { readFile } = await import('node:fs/promises');
   const programs = JSON.parse(await readFile('assets/programs.json','utf8'));
   const [plan] = (await saveCatalogPlans(db,'event-retention',['mext']))!.plans;
@@ -117,7 +117,7 @@ test('Catalog update, retirement and repeated imports preserve events, links, pl
   expect(rows.results.map(row => JSON.parse(row.source))).toEqual([...programs].sort((a,b) => a.id.localeCompare(b.id)));
 });
 test('Calendar and event links use the landed private Opportunity Plan contract, not the public Catalog', async () => {
-  const { createPrivate } = await import('../src/features/private-opportunities/private-opportunities.store.server');
+  const { createPrivate } = await import('../src/db/private-opportunities.store.server');
   const { personalDates } = await import('../src/features/calendar/private-calendar');
   const plan = (await createPrivate(db,'private-event-owner',{ opportunityId: 'manual-' + crypto.randomUUID(),details: { name: 'My private grant',type: 'scholarship',provider: 'Private provider',country: 'indonesia',levels: ['S2'],url: '',summary: '' },notes: 'Private Plan note',targetDate: '2028-02-29' }))!.plan;
   const id = crypto.randomUUID();

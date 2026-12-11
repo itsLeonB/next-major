@@ -1,11 +1,9 @@
 import { z } from 'zod';
+import { calendarDate } from '../calendar/calendar-source';
 import { planInput } from './preparation';
 
 export function isValidDate(value: string) {
-  if (!/^\d{4}-\d{2}-\d{2}$/.test(value) || value < '1900-01-01' || value > '2200-12-31') return false;
-  const [year, month, day] = value.split('-').map(Number);
-  const leap = year % 4 === 0 && (year % 100 !== 0 || year % 400 === 0);
-  return month >= 1 && month <= 12 && day >= 1 && day <= [31, leap ? 29 : 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31][month - 1];
+  return calendarDate.safeParse(value).success;
 }
 export function localDay(timeZone: string, now = new Date()) {
   const parts = new Intl.DateTimeFormat('en-CA', { timeZone, year: 'numeric', month: '2-digit', day: '2-digit' }).formatToParts(now);

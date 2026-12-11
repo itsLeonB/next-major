@@ -1,5 +1,6 @@
 import { test, expect, type Page, type Request } from '@playwright/test';
-import { clerkSetup, setupClerkTestingToken } from '@clerk/testing/playwright';
+import { clerkSetup } from '@clerk/testing/playwright';
+import { signInStudent } from './fixtures/clerk-login';
 import { execFileSync } from 'node:child_process';
 const publishableKey = process.env.VITE_CLERK_PUBLISHABLE_KEY;
 const secretKey = process.env.CLERK_SECRET_KEY;
@@ -17,15 +18,7 @@ test.describe('private Opportunities: real Clerk sessions and local D1', () => {
   });
   test.beforeEach(() => execFileSync('bunx', ['wrangler','d1','execute','nextmajor-local','--local','--command','DELETE FROM personal_events; DELETE FROM tasks; DELETE FROM plans; DELETE FROM awards'], { stdio: 'pipe' }));
   async function login(page: Page, email: string, lang = 'en', sameDocument = false) {
-    await setupClerkTestingToken({ page });
-    if (!sameDocument) await page.goto('/explore?lang=' + lang);
-    await page.getByRole('button', { name: lang === 'en' ? 'Get started' : 'Mulai', exact: true }).click();
-    const dialog = page.getByRole('dialog');
-    await dialog.getByRole('textbox', { name: 'Email', exact: true }).fill(email);
-    await dialog.getByRole('button', { name: lang === 'en' ? 'Send email code' : 'Kirim kode email', exact: true }).click();
-    await dialog.getByRole('textbox', { name: lang === 'en' ? 'Verification code' : 'Kode verifikasi', exact: true }).fill('424242');
-    await dialog.getByRole('button', { name: lang === 'en' ? 'Verify code' : 'Verifikasi kode', exact: true }).click();
-    await expect(page.getByRole('dialog')).toHaveCount(0);
+    await signInStudent(page, email, lang, sameDocument ? undefined : '/explore?lang=' + lang);
   }
   async function open(page: Page, lang = 'en') {
     await page.getByRole('button', { name: lang === 'en' ? 'Add it to My plans' : 'Tambahkan sendiri ke Rencanaku', exact: true }).click();
@@ -130,6 +123,29 @@ test.describe('private Opportunities: real Clerk sessions and local D1', () => {
       await page.reload(); await expect(page.getByRole('checkbox', { name: 'Review official requirements', exact: true })).toBeChecked();
       await expect(page.getByRole('textbox', { name: 'Notes to yourself', exact: true })).toHaveValue('Keep my preparation');
     } finally { await other.close(); }
+  });
+
+  test('closing a private editor before confirmation refreshes the same-account Plan without late feedback', async ({ page }) => {
+    await login(page, studentA!); await create(page);
+    await page.goto('/plans?lang=en');
+    await page.getByRole('link', { name: 'Open plan', exact: true }).click();
+    await page.getByRole('button', { name: 'Edit information', exact: true }).click();
+    await page.getByRole('form').locator('[name="name"]').fill('Confirmed after close');
+    let release!: () => void; const gate = new Promise<void>(resolve => { release = resolve; });
+    let reached!: () => void; const intercepted = new Promise<void>(resolve => { reached = resolve; });
+    await page.route('**/_serverFn/**', async route => {
+      if (!isPrivateWrite(route.request())) return route.continue();
+      reached(); await gate; await route.continue();
+    });
+    try {
+      await save(page).click(); await intercepted;
+      await page.getByRole('dialog').last().getByRole('button', { name: 'Cancel', exact: true }).click();
+      await expect(page.getByRole('heading', { name: 'My community scholarship', exact: true })).toBeVisible();
+      const response = page.waitForResponse(response => isPrivateWrite(response.request())); release(); await response;
+      await expect(page.getByRole('heading', { name: 'Confirmed after close', exact: true })).toBeVisible();
+      await expect(page.getByRole('form', { name: 'Private opportunity', exact: true })).toHaveCount(0);
+      await expect(page.getByRole('status').filter({ hasText: 'Your personal opportunity is saved.' })).toHaveCount(0);
+    } finally { release(); await page.unroute('**/_serverFn/**'); }
   });
 
   test('stale private edit keeps its draft and reports a conflict with newer shared notes', async ({ page, context }) => {

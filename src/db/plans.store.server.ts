@@ -1,10 +1,10 @@
 import '@tanstack/react-start/server-only';
 import { drizzle } from 'drizzle-orm/d1';
 import { and, eq, desc, sql, inArray } from 'drizzle-orm';
-import { opportunities, plans, awards } from '../../db/schema';
-import { opportunitySource } from '../catalog/source';
-import { storedPrivateSource, countryChoices } from '../private-opportunities/private-opportunity';
-import { preparationProgress, levelInfo, type CheckKey } from './preparation';
+import { opportunities, plans, awards } from './schema';
+import { opportunitySource } from '../features/catalog/source';
+import { storedPrivateSource, countryChoices } from '../features/private-opportunities/private-opportunity';
+import { preparationProgress, levelInfo, type CheckKey } from '../features/plans/preparation';
 
 // The caller must derive studentId from requireSession, never from RPC input.
 export async function selectPlans(binding: D1Database, studentId: string, planId?: string) {

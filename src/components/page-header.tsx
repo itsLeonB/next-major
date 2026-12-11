@@ -1,4 +1,5 @@
-import type { ReactNode, CSSProperties } from 'react';
+import type { ReactNode } from 'react';
+import { cn } from '../lib/utils';
 
 export function PageHeader({ title, description, context, actions, pose }: { title: string; description: string; context: [number, string][]; actions: ReactNode; pose: 'explore' | 'plans' }) {
   return <section className="catalog-header relative isolate mb-6 grid min-h-[180px] grid-cols-[minmax(0,1fr)_154px] items-center gap-5 overflow-hidden rounded-[22px] border border-[#fffaf5] bg-[rgba(255,239,225,.78)] bg-[linear-gradient(112deg,rgba(255,255,255,.7),rgba(255,255,255,.08)_72%)] px-7 py-[22px] [@media(760px<width<=1120px)]:grid-cols-[minmax(0,1fr)_134px] [@media(760px<width<=1120px)]:px-[22px] [@media(540px<width<=760px)]:grid-cols-[minmax(0,1fr)_120px] [@media(540px<width<=760px)]:gap-3 [@media(540px<width<=760px)]:p-5 shadow-[0_10px_28px_#5f412b13,inset_0_1px_0_#fff] [@media(width<=540px)]:mb-[22px] [@media(width<=540px)]:min-h-0 [@media(360px<width<=540px)]:grid-cols-[minmax(0,1fr)_82px] [@media(width<=540px)]:gap-[10px] [@media(360px<width<=540px)]:p-[18px] [@media(width<=360px)]:p-4 [@media(width<=360px)]:grid-cols-[minmax(0,1fr)_70px]">
@@ -9,6 +10,6 @@ export function PageHeader({ title, description, context, actions, pose }: { tit
         {actions}
       </div>
     </div>
-    <span style={{ '--header-motion': pose === 'plans' ? 'majo-happy 3.2s ease-in-out 1 both' : 'explore 3.2s ease-in-out 1 both' } as CSSProperties} className="motion-element grid min-w-0 place-items-center origin-[50%_85%] motion-safe:animate-[var(--header-motion)] [@media(width<=540px)]:col-start-2 [@media(width<=540px)]:row-span-2 [@media(width<=540px)]:row-start-1"><img src={`/assets/majo-v12/${pose}.webp`} alt="" width="144" height="144" className="size-36 object-contain [@media(760px<width<=1120px)]:size-[130px] [@media(540px<width<=760px)]:size-[118px] [@media(360px<width<=540px)]:h-[94px] [@media(360px<width<=540px)]:w-[82px] [@media(width<=360px)]:h-[86px] [@media(width<=360px)]:w-[70px]" /></span>
+    <span className={cn("motion-element grid min-w-0 place-items-center origin-[50%_85%] [@media(width<=540px)]:col-start-2 [@media(width<=540px)]:row-span-2 [@media(width<=540px)]:row-start-1", pose === 'plans' ? 'motion-safe:animate-[majo-happy_3.2s_ease-in-out_1_both]' : 'motion-safe:animate-explore')}><img src={`/assets/majo-v12/${pose}.webp`} alt="" width="144" height="144" className="size-36 object-contain [@media(760px<width<=1120px)]:size-[130px] [@media(540px<width<=760px)]:size-[118px] [@media(360px<width<=540px)]:h-[94px] [@media(360px<width<=540px)]:w-[82px] [@media(width<=360px)]:h-[86px] [@media(width<=360px)]:w-[70px]" /></span>
   </section>;
 }

@@ -1,8 +1,8 @@
 import '@tanstack/react-start/server-only';
 import { drizzle } from 'drizzle-orm/d1';
 import { and, eq, sql } from 'drizzle-orm';
-import { plans, awards } from '../../db/schema';
-import { canSubmit, lifecycleChange, type LifecycleChange } from './lifecycle';
+import { plans, awards } from './schema';
+import { canSubmit, lifecycleChange, type LifecycleChange } from '../features/plans/lifecycle';
 
 // studentId comes only from requireSession in production; never from RPC input.
 export async function changePlanLifecycle(binding: D1Database, studentId: string, planId: string, change: LifecycleChange) {

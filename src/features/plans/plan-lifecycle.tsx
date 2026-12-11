@@ -1,7 +1,9 @@
+import { Alert } from '../../components/ui/alert';
 import { useEffect, useRef, useState } from 'react';
 import { useMutation } from '@tanstack/react-query';
 import { Button } from '../../components/ui/button';
 import { Input } from '../../components/ui/input';
+import { Field, FieldGroup } from '../../components/ui/field';
 import { Dialog, DialogClose, DialogTrigger } from '../../components/ui/dialog';
 import { Icon } from '../../components/icon';
 import { cn } from '../../lib/utils';
@@ -52,7 +54,7 @@ export function PlanTarget({ plan }: { plan: Plan }) {
     if (!mutation.isPending) setDraft(current => current.value === current.base ? { value: plan.targetDate, base: plan.targetDate } : current.value === plan.targetDate ? { ...current, base: plan.targetDate } : current);
   }, [plan.targetDate, mutation.isPending]);
   const overdue = draft.value && draft.value < localDay(Intl.DateTimeFormat().resolvedOptions().timeZone) && plan.state !== 'submitted';
-  return <div className="mb-[18px]" role="group" aria-label={t('Target persiapan pribadi', 'Personal preparation target')}>
+  return <FieldGroup className="mb-[18px] block" role="group" aria-label={t('Target persiapan pribadi', 'Personal preparation target')}><Field className="contents" data-invalid={mutation.isError} data-disabled={plan.state === 'submitted' || plan.archived || mutation.isPending}>
     <label htmlFor="targetDate" className="mb-[7px] block text-[14px] font-semibold">{t('Target persiapan pribadi', 'Personal preparation target')}</label>
     <Input id="targetDate" type="date" min="1900-01-01" max="2200-12-31" className={fieldClass} value={draft.value} disabled={plan.state === 'submitted' || plan.archived || mutation.isPending} aria-describedby="targetFeedback" aria-invalid={mutation.isError} onChange={event => {
       const value = event.currentTarget.value;
@@ -63,12 +65,12 @@ export function PlanTarget({ plan }: { plan: Plan }) {
     <small id="targetFeedback" className={cn('mt-[6px] block text-[13px] text-muted-foreground', overdue && 'text-[#b84b23]')}>{overdue ? t('Target ini sudah lewat. Kamu bisa mengaturnya ulang.', 'This target has passed. You can reschedule it.') : t('Bukan deadline resmi. Cek jadwal penyelenggara sebelum menentukan target.', 'This is not an official deadline. Check the provider’s dates before setting a target.')}</small>
     <LifecycleFeedback mutation={mutation}/>
     {mutation.isError && <Button variant="outline" className="mt-2" disabled={mutation.isPending} onClick={() => { mutation.focus.current = document.getElementById('targetDate'); mutation.save({ action: 'target', targetDate: draft.value }); }}>{t('Coba lagi', 'Try again')}</Button>}
-  </div>;
+  </Field></FieldGroup>;
 }
 export function SubmissionBanner({ plan }: { plan: Plan }) {
   const { lang } = Route.useSearch();
   if (plan.state !== 'submitted') return null;
-  return <div role="status" className="mb-5 flex items-center gap-[13px] rounded-xl border border-[#d9cbbd] bg-[#f4eee7] p-4 text-[#5d5149]"><Icon name="flag"/><div><strong>{lang === 'en' ? 'Submission recorded on ' : 'Pengiriman dicatat pada '}{displayPlanDate(plan.submittedAt, lang)}</strong><p className="mt-[3px] text-[14px] text-muted-foreground">{lang === 'en' ? 'Check your email and the official portal. Majo is looking forward to your good news.' : 'Pantau email dan portal resmi. Majo ikut menunggu kabar baikmu.'}</p></div></div>;
+  return <Alert role="status" className="mb-5 flex items-center gap-[13px] rounded-xl border border-[#d9cbbd] bg-[#f4eee7] p-4 text-[#5d5149]"><Icon name="flag"/><div><strong>{lang === 'en' ? 'Submission recorded on ' : 'Pengiriman dicatat pada '}{displayPlanDate(plan.submittedAt, lang)}</strong><p className="mt-[3px] text-[14px] text-muted-foreground">{lang === 'en' ? 'Check your email and the official portal. Majo is looking forward to your good news.' : 'Pantau email dan portal resmi. Majo ikut menunggu kabar baikmu.'}</p></div></Alert>;
 }
 export function PlanSubmission({ plan }: { plan: Plan }) {
   const { lang } = Route.useSearch();
@@ -90,20 +92,20 @@ export function PlanSubmission({ plan }: { plan: Plan }) {
     {!open && <LifecycleFeedback mutation={mutation}/>}
     <Dialog open={open} onOpenChange={value => { if (!mutation.isPending) setOpen(value); }}>
       <CatalogModal language={lang} finalFocus={trigger} title={t('Catat langkah besarmu.', 'Record your big step.')} description={plan.source.name} footer={<><DialogClose render={<Button variant="outline" disabled={mutation.isPending}/>}>{t('Kembali ke rencana', 'Back to plan')}</DialogClose><Button type="submit" form="submitForm" disabled={mutation.isPending} onClick={event => { mutation.focus.current = event.currentTarget; }}>{t('Simpan pengiriman', 'Save submission')}</Button></>}>
-        <div className="mb-5 flex items-center gap-4 rounded-[11px] bg-[#fff2e7] px-4 py-[14px] [@media(width<=540px)]:gap-[10px] [@media(width<=540px)]:p-3"><img src="/assets/discovery/majo-celebrate.svg" alt="Majo" width="76" height="70" className="w-[76px] shrink-0 [@media(width<=540px)]:w-[60px]"/><p className="text-[14px] text-[#72513a]"><strong className="mb-1 block text-foreground">{t('Satu langkah besar!', 'One big step!')}</strong>{t('Catat aplikasi yang sudah kamu kirim melalui portal resmi. Catatan ini bukan pengiriman otomatis.', 'Record an application you have submitted through the official portal. This record does not submit an application for you.')}</p></div>
+        <Alert role={undefined} className="mb-5 flex items-center gap-4 rounded-[11px] bg-[#fff2e7] px-4 py-[14px] [@media(width<=540px)]:gap-[10px] [@media(width<=540px)]:p-3"><img src="/assets/discovery/majo-celebrate.svg" alt="Majo" width="76" height="70" className="w-[76px] shrink-0 [@media(width<=540px)]:w-[60px]"/><p className="text-[14px] text-[#72513a]"><strong className="mb-1 block text-foreground">{t('Satu langkah besar!', 'One big step!')}</strong>{t('Catat aplikasi yang sudah kamu kirim melalui portal resmi. Catatan ini bukan pengiriman otomatis.', 'Record an application you have submitted through the official portal. This record does not submit an application for you.')}</p></Alert>
         <form id="submitForm" noValidate onSubmit={event => {
           event.preventDefault();
           const timeZone = Intl.DateTimeFormat().resolvedOptions().timeZone;
           if (!canSubmit(date, timeZone)) { setError(t('Pilih tanggal pengiriman yang valid, hari ini atau sebelumnya.', 'Choose a valid submission date, today or earlier.')); document.getElementById('submittedDate')?.focus(); return; }
           if (!confirmed) { setError(t('Konfirmasikan bahwa kamu sudah mengirim melalui portal resmi.', 'Confirm that you have submitted through the official portal.')); document.getElementById('submissionConfirmation')?.focus(); return; }
           setError(''); mutation.save({ action: 'submit', submittedAt: date, timeZone, confirmed: true });
-        }}>
-          <div className="mb-[18px]"><label htmlFor="submittedDate" className="mb-[7px] block text-[14px] font-semibold">{t('Tanggal kamu mengirim aplikasi', 'Date you submitted the application')}</label><Input id="submittedDate" type="date" required min="1900-01-01" max={today} value={date} disabled={mutation.isPending} className={fieldClass} aria-invalid={Boolean(error)} aria-describedby="submitError" onChange={event => setDate(event.currentTarget.value)}/></div>
-          {plan.progress.completed < 5 && <div className="mb-[17px] flex items-start gap-[10px] rounded-[10px] border border-[#edd1b0] bg-[#fff3e4] px-4 py-[14px] text-[14px] text-[#795235]"><Icon name="info"/><p>{t(`${5 - plan.progress.completed} tugas belum ditandai selesai. Kamu tetap bisa mencatat pengiriman yang benar-benar sudah dilakukan.`, `${5 - plan.progress.completed} tasks are not marked complete. You can still record a submission you have actually made.`)}</p></div>}
-          <label className="mb-[10px] flex items-start gap-3 rounded-[10px] border border-border p-[15px] [@media(width<=540px)]:gap-[9px] [@media(width<=540px)]:px-[10px] [@media(width<=540px)]:py-[13px]"><input id="submissionConfirmation" type="checkbox" required checked={confirmed} disabled={mutation.isPending} onChange={event => setConfirmed(event.currentTarget.checked)} className="mt-[2px] size-[19px] shrink-0 accent-[#5d5149]"/><span><strong className="block text-[14px]">{t('Saya sudah mengirim aplikasi di portal resmi.', 'I have submitted my application through the official portal.')}</strong><small className="mt-1 block text-[13px] text-muted-foreground">{t('Ini catatan pribadi, bukan bukti penerimaan atau jaminan kelulusan.', 'This is a personal record, not proof of receipt or a guarantee of selection.')}</small></span></label>
+        }}><FieldGroup className="block">
+          <Field className="mb-[18px] block" data-disabled={mutation.isPending} data-invalid={Boolean(error)}><label htmlFor="submittedDate" className="mb-[7px] block text-[14px] font-semibold">{t('Tanggal kamu mengirim aplikasi', 'Date you submitted the application')}</label><Input id="submittedDate" type="date" required min="1900-01-01" max={today} value={date} disabled={mutation.isPending} className={fieldClass} aria-invalid={Boolean(error)} aria-describedby="submitError" onChange={event => setDate(event.currentTarget.value)}/></Field>
+          {plan.progress.completed < 5 && <Alert role={undefined} className="mb-[17px] flex items-start gap-[10px] rounded-[10px] border border-[#edd1b0] bg-[#fff3e4] px-4 py-[14px] text-[14px] text-[#795235]"><Icon name="info"/><p>{t(`${5 - plan.progress.completed} tugas belum ditandai selesai. Kamu tetap bisa mencatat pengiriman yang benar-benar sudah dilakukan.`, `${5 - plan.progress.completed} tasks are not marked complete. You can still record a submission you have actually made.`)}</p></Alert>}
+<Field className="contents" data-disabled={mutation.isPending} data-invalid={Boolean(error)}>          <label className="mb-[10px] flex items-start gap-3 rounded-[10px] border border-border p-[15px] [@media(width<=540px)]:gap-[9px] [@media(width<=540px)]:px-[10px] [@media(width<=540px)]:py-[13px]"><input id="submissionConfirmation" type="checkbox" required checked={confirmed} disabled={mutation.isPending} onChange={event => setConfirmed(event.currentTarget.checked)} className="mt-[2px] size-[19px] shrink-0 accent-[#5d5149]"/><span><strong className="block text-[14px]">{t('Saya sudah mengirim aplikasi di portal resmi.', 'I have submitted my application through the official portal.')}</strong><small className="mt-1 block text-[13px] text-muted-foreground">{t('Ini catatan pribadi, bukan bukti penerimaan atau jaminan kelulusan.', 'This is a personal record, not proof of receipt or a guarantee of selection.')}</small></span></label></Field>
           <p id="submitError" role={error ? 'alert' : undefined}>{error}</p>
           <LifecycleFeedback mutation={mutation}/>
-        </form>
+        </FieldGroup></form>
       </CatalogModal>
     </Dialog>
   </>;
@@ -117,7 +119,7 @@ export function PlanArchive({ plan, onArchived }: { plan: Plan; onArchived: () =
   return <Dialog open={open} onOpenChange={value => { if (!mutation.isPending) setOpen(value); }}>
     <DialogTrigger render={<Button ref={trigger} variant="ghost" className="mr-auto" disabled={plan.archived}/> }><Icon name="archive"/>{t('Arsipkan', 'Archive')}</DialogTrigger>
     <CatalogModal language={lang} finalFocus={trigger} title={t('Simpan dulu untuk nanti?', 'Save this for later?')} description={plan.source.name} footer={<><DialogClose render={<Button variant="outline" disabled={mutation.isPending}/>}>{t('Tetap di rencana', 'Keep in my plans')}</DialogClose><Button disabled={mutation.isPending} onClick={event => { mutation.focus.current = event.currentTarget; mutation.save({ action: 'archive', archived: true }); }}>{t('Arsipkan rencana', 'Archive plan')}</Button></>}>
-      <div className="flex items-start gap-[10px] rounded-[10px] border border-[#d8e0e4] bg-[#f0f4f6] px-4 py-[14px] text-[14px] text-[#435c6a]"><Icon name="archive"/><p>{t('Rencana akan pindah ke tab Arsip. Checklist, catatan, dan XP tetap tersimpan. Kamu bisa memulihkannya kapan saja.', 'The plan will move to Archive. Its checklist, notes, and XP will remain saved. You can restore it anytime.')}</p></div>
+      <Alert role={undefined} className="flex items-start gap-[10px] rounded-[10px] border border-[#d8e0e4] bg-[#f0f4f6] px-4 py-[14px] text-[14px] text-[#435c6a]"><Icon name="archive"/><p>{t('Rencana akan pindah ke tab Arsip. Checklist, catatan, dan XP tetap tersimpan. Kamu bisa memulihkannya kapan saja.', 'The plan will move to Archive. Its checklist, notes, and XP will remain saved. You can restore it anytime.')}</p></Alert>
       <LifecycleFeedback mutation={mutation}/>
     </CatalogModal>
   </Dialog>;
