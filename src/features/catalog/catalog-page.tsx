@@ -5,6 +5,7 @@ import { Route } from '../../routes/explore';
 import { catalogQuery } from './catalog.queries';
 import { catalogSearch, type CatalogSearch } from './source';
 import { CatalogHeader } from './catalog-header';
+import { CountriesDialog } from './countries-dialog';
 import { CatalogCard } from './catalog-card';
 import { CatalogModal, OpportunityDetail, ComparisonDetail } from './catalog-dialogs';
 import { Button } from '../../components/ui/button';
@@ -133,7 +134,7 @@ export function CatalogPage() {
     <div aria-live="polite" aria-atomic="true" className="sr-only">{announcement}</div>
     <Dialog open={detailID !== null} onOpenChange={open => { if (!open) setDetailID(null); }}>{detailID && <OpportunityDetail id={detailID} language={lang} finalFocus={focusReturn}/>}</Dialog>
     <Dialog open={comparisonOpen} onOpenChange={setComparisonOpen}>{comparisonOpen && <ComparisonDetail ids={comparing} language={lang} finalFocus={focusReturn}/>}</Dialog>
-    <Dialog open={destinationsOpen} onOpenChange={setDestinationsOpen}>{destinationsOpen && <CatalogModal wide language={lang} finalFocus={focusReturn} title={t('Satu dunia, banyak kemungkinan.','One world, many possibilities.')} description={t('Mulai dari tempat yang membuatmu penasaran.','Start with a destination you’re curious about.')}><div className="grid grid-cols-3 gap-[14px] [@media(width<=760px)]:grid-cols-2 [@media(width<=540px)]:gap-3 [@media(width<=360px)]:grid-cols-1">{data.countries.map(c => <button key={c.id} className="min-w-0 overflow-hidden rounded-[18px] border border-white/[.94] bg-card bg-[linear-gradient(135deg,#ffffffb3,transparent_72%)] text-left shadow-card hover:border-[#789780]" onClick={() => { setDestinationsOpen(false); void update({ country: c.id, page: 1 }).then(() => { window.scrollTo({ top: 0, behavior: 'instant' }); document.getElementById('main')?.focus({ preventScroll: true }); }); }}><img src={countryArtwork[c.id] || '/assets/countries/global.svg'} alt={c.alt} width="600" height="400" loading="lazy" className="aspect-[16/9] w-full object-cover"/><div className="flex items-center justify-between gap-2 px-4 py-[14px]"><div className="min-w-0"><h3 className="text-[16px] leading-[1.25] font-bold tracking-[-.015em] [@media(width<=540px)]:text-[15px]">{c.name}</h3><p className="mt-1 text-[13px] text-muted-foreground">{t(`${c.count} peluang untuk dijelajahi`,`${c.count} ${c.count === 1 ? 'opportunity' : 'opportunities'} to explore`)}</p></div><span className="text-[#5d5149] [&>.icon]:size-[18px] [@media(width<=540px)]:hidden"><Icon name="compass"/></span></div></button>)}</div></CatalogModal>}</Dialog>
+    <Dialog open={destinationsOpen} onOpenChange={setDestinationsOpen}>{destinationsOpen && <CountriesDialog countries={data.countries} language={lang} finalFocus={focusReturn} onSelect={id => { setDestinationsOpen(false); void update({ country: id, page: 1 }).then(() => { window.scrollTo({ top: 0, behavior: 'instant' }); document.getElementById('main')?.focus({ preventScroll: true }); }); }}/>}</Dialog>
   </div>;
 }
 export function CatalogLoading() {

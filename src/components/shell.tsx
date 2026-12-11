@@ -1,4 +1,5 @@
-import { type ReactNode } from 'react';
+import { useLayoutEffect, useRef, type ReactNode } from 'react';
+import { Guide } from './guide';
 import { Link, useLocation } from '@tanstack/react-router';
 import { Route } from '../routes/__root';
 import { Icon } from './icon';
@@ -19,7 +20,16 @@ export function Shell({ children }: { children: ReactNode }) {
   const { lang } = search;
   const pathname = useLocation({ select: location => location.pathname });
   const t = (id: string, en: string) => lang === 'en' ? en : id;
-  const unavailable = t('Belum tersedia di pratinjau lokal ini.', 'Not available in this local preview.');
+  const main = useRef<HTMLElement>(null);
+  const view = pathname.startsWith('/plans') ? '/plans' : pathname;
+  const lastView = useRef(view);
+  useLayoutEffect(() => {
+    const changed = lastView.current !== view;
+    lastView.current = view;
+    if (!changed || search.motion === 'off' || matchMedia('(prefers-reduced-motion:reduce)').matches) return;
+    const animation = main.current?.animate([{ opacity: .65, transform: 'translateY(4px)' }, { opacity: 1, transform: 'none' }], { duration: 220, easing: 'cubic-bezier(.2,.75,.25,1)' });
+    return () => animation?.cancel();
+  }, [view, search.motion]);
   const navClass = 'flex min-h-[46px] items-center gap-3 rounded-xl px-[13px] py-[11px] text-[15px] leading-[1.55] font-semibold text-muted-foreground no-underline aria-[current=page]:bg-[#b84218] aria-[current=page]:text-white [@media(width<=760px)]:h-full [@media(width<=760px)]:min-h-0 [@media(width<=760px)]:min-w-0 [@media(width<=760px)]:flex-col [@media(width<=760px)]:justify-center [@media(width<=760px)]:gap-[3px]  [@media(width<=760px)]:rounded-[20px] [@media(width<=760px)]:px-px [@media(width<=760px)]:py-[5px] [@media(width<=760px)]:text-[11px] [@media(width<=760px)]:leading-[1.4] [@media(width<=760px)]:aria-[current=page]:bg-[#ffeadb] [@media(width<=760px)]:aria-[current=page]:text-[#a43b16] [@media(width<=760px)]:[&>span:last-child]:leading-[1.2] [@media(width<=760px)]:aria-[current=page]:shadow-[inset_0_0_0_1px_#e2ad8b,0_2px_5px_#6e401e12]';
   const support = <><span><Icon name="coffee"/></span><span>Traktir</span></>;
   return <>
@@ -36,7 +46,7 @@ export function Shell({ children }: { children: ReactNode }) {
       </nav>
       <nav className="sidebar-bottom mt-auto flex flex-col gap-[6px] border-t border-border pt-[14px] [@media(width<=760px)]:hidden" aria-label={t('Dukungan dan panduan','Support and guide')}>
         <Link to="/support" search={search} aria-current={pathname === '/support' ? 'page' : undefined} className={cn("nav-item support-nav border border-[#e9cfbc] bg-[#fff8f0]", navClass, "text-[#5d5149] aria-[current=page]:border-[#c89574] aria-[current=page]:bg-[#ffeadb] aria-[current=page]:text-[#9b3515]")}>{support}<span className="ml-auto [&_.icon]:size-[17px]"><Icon name="heart"/></span></Link>
-        <button aria-disabled="true" title={unavailable} className="sidebar-utility flex min-h-11 items-center gap-[10px] rounded-lg px-3 py-2 text-left text-[14px] text-muted-foreground [&_.icon]:size-[19px]"><Icon name="help"/><span>{t('Panduan','Guide')}</span></button>
+        <Guide trigger={<button className="sidebar-utility flex min-h-11 items-center gap-[10px] rounded-lg px-3 py-2 text-left text-[14px] text-muted-foreground [&_.icon]:size-[19px]"><Icon name="help"/><span>{t('Panduan','Guide')}</span></button>}/>
       </nav>
     </aside>
     <div className="workspace ml-[var(--rail)] [@media(width<=760px)]:ml-0">
@@ -53,7 +63,7 @@ export function Shell({ children }: { children: ReactNode }) {
           </Dialog>
         </div>
       </header>
-      <main className="main mx-auto max-w-[1344px] px-[var(--space)] pt-2 pb-12 [@media(width<=760px)]:pt-[14px] [@media(width<=760px)]:pb-[calc(114px+env(safe-area-inset-bottom,0px))]" id="main" tabIndex={-1}>{children}</main>
+      <main ref={main} className="main mx-auto max-w-[1344px] px-[var(--space)] pt-2 pb-12 [@media(width<=760px)]:pt-[14px] [@media(width<=760px)]:pb-[calc(114px+env(safe-area-inset-bottom,0px))]" id="main" tabIndex={-1}>{children}</main>
     </div>
   </>;
 }

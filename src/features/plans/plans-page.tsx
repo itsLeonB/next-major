@@ -25,6 +25,9 @@ import { TasksSection } from '../tasks/tasks-section';
 import { PrivateOpportunityDialog } from '../private-opportunities/private-opportunity-dialog';
 import { EssayOutline, PlanDownload } from './plan-download-controls';
 import { DownloadFeedback } from '../downloads/download-feedback';
+import { Footer } from '../../components/footer';
+import { PlansHeader } from './plans-header';
+import { Route as PlansRoute } from '../../routes/plans';
 
 export function PlansError() {
   const { lang } = Route.useSearch();
@@ -35,7 +38,7 @@ export function PlansPage({ selectedPlanId }: { selectedPlanId?: string }) {
   const { lang } = Route.useSearch();
   const { sessionId, ready } = useStudent();
   const t = (id: string, en: string) => lang === 'en' ? en : id;
-  return <section className="flex flex-col gap-5"><header><h1 className="text-3xl font-bold">{t('Rencanaku', 'My plans')}</h1><p className="mt-[7px] text-muted-foreground">{t('Simpan pilihanmu, lalu siapkan satu langkah berikutnya.', 'Keep your choices together, then prepare your next step.')}</p></header>{!ready ? <p role="status">{t('Memuat akun…', 'Loading account…')}</p> : sessionId ? <SavedPlans key={sessionId} sessionId={sessionId} selectedPlanId={selectedPlanId}/> : <><p>{t('Masuk untuk melihat rencana tersimpan.', 'Sign in to see your saved plans.')}</p><LoginDialog trigger={<Button className="self-start" />}>{t('Masuk', 'Sign in')}</LoginDialog></>}</section>;
+  return <section className="flex flex-col gap-5">{!sessionId && <header><h1 className="text-3xl font-bold">{t('Rencanaku', 'My plans')}</h1><p className="mt-[7px] text-muted-foreground">{t('Simpan pilihanmu, lalu siapkan satu langkah berikutnya.', 'Keep your choices together, then prepare your next step.')}</p></header>}{!ready ? <p role="status">{t('Memuat akun…', 'Loading account…')}</p> : sessionId ? <SavedPlans key={sessionId} sessionId={sessionId} selectedPlanId={selectedPlanId}/> : <><p>{t('Masuk untuk melihat rencana tersimpan.', 'Sign in to see your saved plans.')}</p><LoginDialog trigger={<Button className="self-start" />}>{t('Masuk', 'Sign in')}</LoginDialog></>}<Footer language={lang}/></section>;
 }
 function SavedPlans({ sessionId, selectedPlanId }: { sessionId: string; selectedPlanId?: string }) {
   const search = Route.useSearch();
@@ -54,7 +57,9 @@ function SavedPlans({ sessionId, selectedPlanId }: { sessionId: string; selected
   const [openId, setOpenId] = useState(selectedPlanId ?? null);
   useEffect(() => { setOpenId(selectedPlanId ?? null); }, [selectedPlanId]);
   const focusReturn = useRef<HTMLElement>(null);
-  const [filter, setFilter] = useState('all');
+  const { status } = PlansRoute.useSearch();
+  const [filter, setFilter] = useState<string>(status ?? 'all');
+  useEffect(() => { setFilter(status ?? 'all'); }, [status]);
   const [announcement, setAnnouncement] = useState('');
   const grid = useRef<HTMLDivElement>(null);
   const previousRows = useRef(new Map<string, DOMRect>());
@@ -78,9 +83,10 @@ function SavedPlans({ sessionId, selectedPlanId }: { sessionId: string; selected
   if (query.isPending) return <div role="status">{t('Memuat rencana…', 'Loading plans…')}<Skeleton className="h-48" /></div>;
   if (query.isError && !query.data) return <div role="alert"><p>{t('Rencana tidak dapat dimuat. Periksa koneksi lalu coba lagi.', 'Could not load plans. Check your connection and try again.')}</p><Button variant="outline" onClick={() => void query.refetch()}>{t('Coba lagi', 'Try again')}</Button></div>;
   return <>
+    <PlansHeader sessionId={sessionId} plans={query.data ?? []}/>
     {privateSaved === sessionId && <p role="status">{t('Peluang pribadimu tersimpan.', 'Your personal opportunity is saved.')}</p>}
     {feedback && <RewardFeedback message={t(`${feedback.count} pilihan masuk ke rencanamu`, `${feedback.count} choices added to your plans`)} gained={feedback.gained}/>}
-    <div className="flex flex-wrap items-center gap-3 self-start"><ProgressDialog sessionId={sessionId}/><PrivateOpportunityDialog/></div>
+    <div className="flex flex-wrap items-center gap-3 self-start"><ProgressDialog sessionId={sessionId}/></div>
     {query.isError && <p role="alert">{t('Pembaruan belum dapat dimuat. Data terakhir tetap ditampilkan.', 'Could not refresh. Showing the last confirmed data.')}</p>}
     <ToggleGroup aria-label={t('Status rencana', 'Plan status')} value={[filter]} onValueChange={values => { if (values[0]) { setFilter(values[0]); setAnnouncement(t('Status rencana diperbarui.', 'Plan status updated.')); } }} className="max-w-full flex-nowrap overflow-x-auto [scrollbar-width:thin]">{[['all', t('Semua', 'All')], ['preparing', t('Persiapan', 'Preparation')], ['submitted', t('Terkirim', 'Submitted')], ['archived', t('Arsip', 'Archive')]].map(([value, label]) => <ToggleGroupItem key={value} value={value} data-plan-filter={value} className="motion-element data-pressed:animate-selection">{label}</ToggleGroupItem>)}</ToggleGroup>
     <p role="status" className="sr-only">{announcement}</p>

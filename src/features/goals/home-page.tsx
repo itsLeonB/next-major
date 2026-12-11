@@ -17,14 +17,14 @@ import { ProgressDialog } from '../plans/progress-dialog';
 import { goalsQuery, homeCatalogQuery } from './goals.queries';
 import { emptyProfile, nextStep, profileComplete, degreeName, type Profile, type JourneyPlan } from './goals';
 import { stepCopy } from './home-copy';
-import { majoSVG, type MascotPose } from './mascot';
+import type { MascotPose } from './mascot';
+import { Mascot } from './mascot-view';
 import { countryName, fieldName } from './goals-pages';
+import { PassportContent } from '../plans/passport-content';
+import { NextStepLink } from './next-step-link';
+import { CountriesDialog } from '../catalog/countries-dialog';
 
-export function Mascot({ pose }: { pose: MascotPose }) {
-  const id = useId();
-  // Only the trusted, ported generator supplies markup; no Student text enters the SVG.
-  return <span aria-hidden="true" className="block [&>svg]:block [&>svg]:h-auto [&>svg]:w-full [&>svg]:overflow-visible" dangerouslySetInnerHTML={{ __html: majoSVG(pose, id) }}/>;
-}
+
 const countryArtwork = Object.fromEntries(Object.keys(import.meta.glob('/assets/countries/*')).map(path => [path.split('/').pop()!.split('.')[0], path]));
 const scenes: Record<MascotPose, string> = { wave: 'account', search: 'explore', study: 'plans', plan: 'plans', celebrate: 'account', rest: 'account' };
 export function HomePage() {
@@ -57,6 +57,7 @@ function PrivateHome({ sessionId, catalog }: { sessionId: string; catalog: Catal
 }
 function HomeContent({ profile, plans, progress, sessionId, catalog }: { profile: Profile; plans: JourneyPlan[]; progress: ReturnType<typeof levelInfo>; sessionId?: string; catalog: CatalogData }) {
   const search = Route.useSearch();
+  const router = useRouter();
   const { lang } = search;
   const t = (id: string, en: string) => lang === 'en' ? en : id;
   const now = new Date();
@@ -74,6 +75,8 @@ function HomeContent({ profile, plans, progress, sessionId, catalog }: { profile
   const [greeting, setGreeting] = useState<'hello' | 'after' | null>(null);
   const [greetKey, setGreetKey] = useState(0);
   const [pose, setPose] = useState<MascotPose | null>(null);
+  const [destinationsOpen, setDestinationsOpen] = useState(false);
+  const destinationFocus = useRef<HTMLButtonElement>(null);
   const timer = useRef<ReturnType<typeof setTimeout> | null>(null);
   useEffect(() => () => { if (timer.current) clearTimeout(timer.current); }, []);
   const greet = (event: MouseEvent<HTMLButtonElement>) => {
@@ -85,7 +88,7 @@ function HomeContent({ profile, plans, progress, sessionId, catalog }: { profile
     setGreeting('hello'); setGreetKey(key => key + 1);
     timer.current = setTimeout(() => setGreeting('after'), 2800);
   };
-  const nextLink = (children: ReactNode, className?: string) => next.kind === 'profile' ? <Link to="/profile" search={search} className={className}>{children}</Link> : next.kind === 'explore' ? <Link to="/explore" search={{ ...search, ...catalogSearch.parse({}) }} className={className}>{children}</Link> : next.kind === 'submitted' ? <Link to="/plans" search={search} className={className}>{children}</Link> : <Link to="/plans/$planId" params={{ planId: selected!.id }} search={search} className={className}>{children}</Link>;
+  const nextLink = (children: ReactNode, className?: string) => <NextStepLink next={next} className={className}>{children}</NextStepLink>;
   const agenda = active.filter(plan => plan.state !== 'submitted' && plan.targetDate).sort((a,b) => a.targetDate!.localeCompare(b.targetDate!)).slice(0,3);
   return <div className="[&_h2]:leading-[1.25] [&_h2]:tracking-[-.025em] [&_h3]:leading-[1.25] [&_h3]:tracking-[-.015em]">
     <div className="my-[2px] mb-[18px] text-[15px] [@media(width<=540px)]:mb-[14px] font-semibold text-muted-foreground"><p>{firstName ? t(`Selamat datang, ${firstName}.`, `Welcome, ${firstName}.`) : t('Masa depanmu, dimulai di sini.', 'Your next chapter starts here.')}</p></div>
@@ -113,11 +116,11 @@ function HomeContent({ profile, plans, progress, sessionId, catalog }: { profile
         const current = index === milestones.indexOf(false);
         const className = cn('flex min-w-0 items-start gap-[10px] rounded-[18px] border border-white bg-card bg-[linear-gradient(135deg,#ffffffb3,transparent_72%)] px-[13px] py-[17px] text-left shadow-card backdrop-blur-[10px] backdrop-saturate-[104%] transition-[background-color,border-color] duration-140 [@media(width<=540px)]:backdrop-blur-[6px] [@media(width<=540px)]:backdrop-saturate-100 [@media(width<=540px)]:flex-col [@media(width<=540px)]:gap-[7px] [@media(width<=540px)]:p-[14px] hover:border-[#c58e66]', current && 'border-[#c58c65] bg-[#ffeddce6] bg-none');
         const children = <><span className={cn('grid size-7 shrink-0 place-items-center rounded-full bg-[#eef0e9] text-[13px] font-bold text-[#526350]', current && 'bg-primary text-white', milestones[index] && 'bg-[#ece1d1] text-[#5d5149]')}>{milestones[index] ? <Icon name="check"/> : index + 1}</span><span className="min-w-0 wrap-anywhere"><strong className="mt-1 block text-[14px] leading-[1.35] [@media(width<=540px)]:mt-0">{label}</strong><small className="mt-[5px] block text-[13px] leading-[1.45] text-muted-foreground">{milestones[index] ? t('Tahap ini sudah dilalui', 'Stage completed') : descriptions[index]}</small></span></>;
-        return index === 0 ? <Link key={label} to="/profile" search={search} className={className} aria-current={current ? 'step' : undefined}>{children}</Link> : selected ? <Link key={label} to="/plans/$planId" params={{ planId: selected.id }} search={search} className={className} aria-current={current ? 'step' : undefined}>{children}</Link> : <Link key={label} to="/explore" search={{ ...search, ...catalogSearch.parse({}) }} className={className} aria-current={current ? 'step' : undefined}>{children}</Link>;
+        return index === 0 ? <Link key={label} to="/profile" search={search} className={className} aria-current={current ? 'step' : undefined}>{children}</Link> : index === 1 ? <Link key={label} to="/explore" search={{ ...search, ...catalogSearch.parse({}) }} className={className} aria-current={current ? 'step' : undefined}>{children}</Link> : selected ? <Link key={label} to="/plans/$planId" params={{ planId: selected.id }} search={search} className={className} aria-current={current ? 'step' : undefined}>{children}</Link> : <Link key={label} to="/plans" search={{ ...search, status: index === 3 && active.some(plan => plan.state === 'submitted') ? 'submitted' : 'preparing' }} className={className} aria-current={current ? 'step' : undefined}>{children}</Link>;
       })}
     </div>
     <div className="mt-7 grid grid-cols-[minmax(0,1.8fr)_minmax(250px,1fr)] items-start gap-6 [@media(width<=1000px)]:gap-[18px] [@media(width<=1000px)]:grid-cols-1">
-      <section><div className="mb-4 flex flex-wrap items-center justify-between gap-3"><div><h2 className="text-[20px] font-bold [@media(width<=540px)]:text-[19px]">{t('Kenali negara tujuan', 'Find your destination')}</h2><p className="mt-[5px] text-[14px] text-muted-foreground">{t('Lihat beasiswa dan kampus di setiap negara.', 'Browse scholarships and universities by country.')}</p></div><Link to="/explore" search={{ ...search, ...catalogSearch.parse({}) }} className="inline-flex min-h-11 items-center py-2 text-[14px] font-[650] text-[#9b3515]">{t('Lihat semua negara', 'Explore all destinations')}</Link></div>
+      <section><div className="mb-4 flex flex-wrap items-center justify-between gap-3"><div><h2 className="text-[20px] font-bold [@media(width<=540px)]:text-[19px]">{t('Kenali negara tujuan', 'Find your destination')}</h2><p className="mt-[5px] text-[14px] text-muted-foreground">{t('Lihat beasiswa dan kampus di setiap negara.', 'Browse scholarships and universities by country.')}</p></div><button ref={destinationFocus} onClick={() => setDestinationsOpen(true)} className="inline-flex min-h-11 items-center py-2 text-[14px] font-[650] text-[#9b3515]">{t('Lihat semua negara', 'Explore all destinations')}</button></div>
         <div className="grid grid-cols-2 gap-[14px] [@media(width<=540px)]:gap-3">{['japan','canada','china','indonesia'].map(id => {
           const country = catalog.countries.find(country => country.id === id);
           return country && <Link key={id} to="/explore" search={{ ...search, ...catalogSearch.parse({ country: id }) }} className="min-w-0 overflow-hidden rounded-[18px] border border-white/[.94] bg-card bg-[linear-gradient(135deg,#ffffffb3,transparent_72%)] shadow-card backdrop-blur-[10px] backdrop-saturate-[104%] hover:border-[#789780]"><img src={countryArtwork[id]} alt={country.alt} loading="lazy" width="600" height="400" className="aspect-[16/9] h-auto w-full object-cover object-[center_42%]"/><div className="flex items-center justify-between gap-2 px-4 py-[14px]"><div className="min-w-0"><h3 className="text-[16px] font-bold [@media(width<=540px)]:text-[15px]">{country.name}</h3><p className="mt-1 text-[13px] text-muted-foreground">{t(`${country.count} peluang untuk dijelajahi`, `${country.count} opportunities to explore`)}</p></div><span className="text-[#5d5149] [&_.icon]:size-[18px] [@media(width<=540px)]:hidden"><Icon name="compass"/></span></div></Link>;
@@ -130,14 +133,19 @@ function HomeContent({ profile, plans, progress, sessionId, catalog }: { profile
         <p className="text-[14px] text-muted-foreground">{t('Setiap persiapan nyata mengisi paspormu. Tidak perlu mengejar streak.', 'Real preparation fills your passport. There’s no streak to maintain.')}</p><div>{sessionId ? <ProgressDialog sessionId={sessionId} trigger={t('Lihat pencapaian', 'View achievements')} footer={<MascotGallery selected={pose} onSelect={setPose}/>}/> : <PublicPassport gallery={<MascotGallery selected={pose} onSelect={setPose}/>}/>}</div>
       </section>
     </div>
-    {agenda.length > 0 && <section className="mt-6 rounded-[18px] border border-white bg-card p-[22px] shadow-card"><h2 className="text-[18px] font-bold">{t('Target terdekatmu', 'Your nearest targets')}</h2><p className="text-[14px] text-muted-foreground">{t('Target pribadi yang kamu tentukan sendiri.', 'Personal targets you set yourself.')}</p>{agenda.map(plan => <div key={plan.id} className="mt-4 flex flex-wrap items-center justify-between gap-3 border-t border-border pt-4"><div><h3 className="font-bold">{plan.source.name}</h3><p>{plan.targetDate}</p></div><Link to="/plans/$planId" params={{ planId: plan.id }} search={search} className={buttonVariants({ variant: 'outline' })}>{plan.targetDate! < today ? t('Tinjau target', 'Review target') : t('Lanjutkan', 'Continue')}</Link></div>)}</section>}
+    {agenda.length > 0 && <section className="mt-6 rounded-[18px] border border-white bg-card p-[22px] shadow-card [@media(width<=540px)]:p-[18px]"><div className="mb-4 flex flex-wrap items-center justify-between gap-3"><div><h2 className="text-[20px] font-bold">{t('Target terdekatmu', 'Your nearest targets')}</h2><p className="mt-[5px] text-[14px] text-muted-foreground">{t('Target pribadi yang kamu tentukan sendiri.', 'Personal targets you set yourself.')}</p></div><Link to="/plans" search={search} className="inline-flex min-h-11 items-center py-2 text-[14px] font-[650] text-[#9b3515]">{t('Semua rencana','All plans')}</Link></div>{agenda.map(plan => {
+      const date = new Date(plan.targetDate + 'T12:00:00');
+      const overdue = plan.targetDate! < today;
+      return <div key={plan.id} className="flex items-center gap-[14px] border-b border-border py-[15px] last:border-0 [@media(width<=540px)]:flex-wrap [@media(width<=540px)]:gap-[10px]"><div className="w-[46px] shrink-0 rounded-lg bg-[#ffeadb] px-[2px] py-[5px] text-center text-[13px] text-[#9a3717]"><strong className="block text-[20px]">{date.getDate()}</strong>{new Intl.DateTimeFormat(lang === 'en' ? 'en-GB' : 'id-ID',{ month: 'short' }).format(date)}</div><div className="min-w-0 flex-1"><h3 className="text-[16px] font-bold">{plan.source.name}</h3><p className={cn('mt-[3px] text-[14px] text-muted-foreground', overdue && 'text-[#a13c26]')}>{overdue ? t('Target lewat · Atur ulang dengan tenang','Target passed · Take a moment to reschedule') : t(`${preparationProgress(plan.checks,plan.state).completed} dari 5 persiapan selesai`, `${preparationProgress(plan.checks,plan.state).completed} of 5 preparation tasks complete`)}</p></div><Link to="/plans/$planId" params={{ planId: plan.id }} search={search} className={cn(buttonVariants({ variant: 'outline' }), '[@media(width<=540px)]:ml-14')}>{overdue ? t('Tinjau target', 'Review target') : t('Lanjutkan', 'Continue')}</Link></div>;
+    })}</section>}
+    <Dialog open={destinationsOpen} onOpenChange={setDestinationsOpen}>{destinationsOpen && <CountriesDialog countries={catalog.countries} language={lang} finalFocus={destinationFocus} onSelect={id => { setDestinationsOpen(false); void router.navigate({ to: '/explore', search: { ...search, ...catalogSearch.parse({ country: id }) } }); }}/>}</Dialog>
     <Footer language={lang} guideClassName="px-4 py-[10px]"/>
   </div>;
 }
 function PublicPassport({ gallery }: { gallery: ReactNode }) {
   const { lang } = Route.useSearch();
   const focus = useRef<HTMLButtonElement>(null);
-  return <Dialog><DialogTrigger render={<button ref={focus} className="inline-flex min-h-11 items-center gap-[7px] py-2 text-[14px] leading-[1.55] font-[650] text-[#9b3515] hover:underline"/>}>{lang === 'en' ? 'View achievements' : 'Lihat pencapaian'}</DialogTrigger><CatalogModal language={lang} finalFocus={focus} title={lang === 'en' ? 'Your journey passport.' : 'Paspor perjalananmu.'} description={lang === 'en' ? 'Small reminders that you’re moving forward.' : 'Bukti kecil bahwa kamu terus bergerak.'} footer={<>{gallery}<DialogClose render={<Button/>}>{lang === 'en' ? 'Continue my journey' : 'Lanjutkan langkahku'}</DialogClose></>}><Mascot pose="plan"/><p>{lang === 'en' ? 'Sign in to save study goals and earn 30 XP once. XP celebrates preparation; it does not measure your chance of selection.' : 'Masuk untuk menyimpan tujuan studi dan mendapat 30 XP sekali. XP merayakan persiapan, bukan mengukur peluang lolos.'}</p></CatalogModal></Dialog>;
+  return <Dialog><DialogTrigger render={<button ref={focus} className="inline-flex min-h-11 items-center gap-[7px] py-2 text-[14px] leading-[1.55] font-[650] text-[#9b3515] hover:underline"/>}>{lang === 'en' ? 'View achievements' : 'Lihat pencapaian'}</DialogTrigger><CatalogModal className="inset-0 m-auto h-fit translate-x-0 translate-y-0" language={lang} finalFocus={focus} title={lang === 'en' ? 'Your journey passport.' : 'Paspor perjalananmu.'} description={lang === 'en' ? 'Small reminders that you’re moving forward.' : 'Bukti kecil bahwa kamu terus bergerak.'} footer={<>{gallery}<DialogClose render={<Button/>}>{lang === 'en' ? 'Continue my journey' : 'Lanjutkan langkahku'}</DialogClose></>}><PassportContent/></CatalogModal></Dialog>;
 }
 function MascotGallery({ selected, onSelect }: { selected: MascotPose | null; onSelect: (pose: MascotPose) => void }) {
   const search = Route.useSearch();
