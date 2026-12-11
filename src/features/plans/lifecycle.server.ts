@@ -2,7 +2,7 @@ import '@tanstack/react-start/server-only';
 import { env } from 'cloudflare:workers';
 import { setResponseStatus } from '@tanstack/react-start/server';
 import { requireSession } from '../auth/session.server';
-import { changePlanLifecycle } from './lifecycle.store.server';
+import { changePlanLifecycle } from '../../db/lifecycle.store.server';
 import type { LifecycleChange } from './lifecycle';
 
 export async function updatePlanLifecycle(initiatingSessionId: string, planId: string, change: LifecycleChange) {

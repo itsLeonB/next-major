@@ -1,8 +1,8 @@
 import '@tanstack/react-start/server-only';
 import { drizzle } from 'drizzle-orm/d1';
 import { and, eq, sql } from 'drizzle-orm';
-import { studyProfiles, studentPreferences, awards } from '../../db/schema';
-import { emptyProfile, defaultPreferences, type Profile, type Preferences } from './goals';
+import { studyProfiles, studentPreferences, awards } from './schema';
+import { emptyProfile, defaultPreferences, type Profile, type Preferences } from '../features/goals/goals';
 
 // The server handler supplies the verified owner, never an RPC owner field.
 export async function readGoals(binding: D1Database, studentId: string) {

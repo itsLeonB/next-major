@@ -2,7 +2,7 @@ import { test, expect } from 'bun:test';
 import { calendarICS } from '../src/features/calendar/calendar-download';
 import { personalDates } from '../src/features/calendar/private-calendar';
 import { normalizeCalendar } from '../src/features/calendar/calendar-model';
-import type { PublicCalendarEvent } from '../src/features/calendar/calendar.server';
+import type { PublicCalendarEvent } from '../src/db/calendar.server';
 import source from '../assets/calendar_events.json';
 
 const now = new Date('2026-12-03T12:34:56Z');

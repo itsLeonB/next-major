@@ -1,4 +1,5 @@
 import { z } from 'zod';
+import { calendarDate } from '../calendar/calendar-source';
 import countries from '../../../assets/countries.json';
 import { sessionInput } from '../plans/preparation';
 
@@ -19,7 +20,7 @@ export const privateDetails = z.strictObject({
   url: personalURL, summary: z.string().max(2000).transform(clean),
 });
 export const privateId = z.string().regex(/^manual-[a-z0-9-]+$/).max(140);
-export const personalDate = z.string().refine(value => value === '' || (/^(19|20|21)\d{2}-\d{2}-\d{2}$|^2200-\d{2}-\d{2}$/.test(value) && Number.isFinite(Date.parse(value + 'T12:00:00Z')) && new Date(value + 'T12:00:00Z').toISOString().slice(0, 10) === value), 'Choose a valid date from 1900 to 2200');
+export const personalDate = z.string().refine(value => value === '' || calendarDate.safeParse(value).success, 'Choose a valid date from 1900 to 2200');
 export const createPrivateInput = sessionInput.extend({ opportunityId: privateId, details: privateDetails, notes: z.string().max(5000), targetDate: personalDate }).strict();
 export const editPrivateInput = createPrivateInput.extend({ planId: z.uuid(), version: z.number().int().nonnegative().max(Number.MAX_SAFE_INTEGER - 1), notesVersion: z.number().int().nonnegative().max(Number.MAX_SAFE_INTEGER - 1), expectedTargetDate: personalDate }).strict();
 export type PrivateDetails = z.infer<typeof privateDetails>;

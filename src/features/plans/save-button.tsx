@@ -26,7 +26,8 @@ export function SavePlanButton({ opportunityId, name, children }: { opportunityI
     },
   });
   const focus = usePendingFocus(mutation.isPending);
-  const saved = savedPlans.data?.find(plan => plan.opportunityId === opportunityId) ?? (mutation.isSuccess && mutation.variables === sessionId ? mutation.data : undefined);
+  const confirmed = savedPlans.data?.find(plan => plan.opportunityId === opportunityId) ?? (mutation.isSuccess && mutation.variables === sessionId ? mutation.data : undefined);
+  const saved = confirmed?.archived ? undefined : confirmed;
   const t = (id: string, en: string) => lang === 'en' ? en : id;
   const appearance = children ? { variant: 'default' as const } : { variant: 'save' as const, size: 'icon' as const, className: '[&_svg]:size-[19px]' };
   const trigger = <Button {...appearance} disabled={!ready} aria-label={children ? undefined : t('Simpan ', 'Save ') + name} />;

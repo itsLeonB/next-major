@@ -1,5 +1,5 @@
 import type { MouseEvent } from 'react';
-import type { PublicOpportunity } from './catalog.server';
+import type { PublicOpportunity } from '../../db/catalog.server';
 import type { Language } from './source';
 import { Button } from '../../components/ui/button';
 import { Card, CardHeader, CardTitle, CardDescription, CardContent, CardFooter } from '../../components/ui/card';

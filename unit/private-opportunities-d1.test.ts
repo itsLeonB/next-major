@@ -2,8 +2,8 @@ import { test, expect, beforeAll, afterAll } from 'bun:test';
 import { mkdtemp } from 'node:fs/promises';
 import { join } from 'node:path';
 import { getPlatformProxy } from 'wrangler';
-import { createPrivate, editPrivate } from '../src/features/private-opportunities/private-opportunities.store.server';
-import { selectPlans, recordCheck, writeNotes, readProgress, saveCatalogPlans } from '../src/features/plans/plans.store.server';
+import { createPrivate, editPrivate } from '../src/db/private-opportunities.store.server';
+import { selectPlans, recordCheck, writeNotes, readProgress, saveCatalogPlans } from '../src/db/plans.store.server';
 import { importOpportunity } from '../scripts/import-opportunity';
 import { privateDetails, privateSource } from '../src/features/private-opportunities/private-opportunity';
 let proxy: Awaited<ReturnType<typeof getPlatformProxy<Env>>>;
@@ -20,7 +20,7 @@ afterAll(async () => { await proxy?.dispose(); });
 
 test('private creation atomically opens one shared Plan on repeated and concurrent requests', async () => {
   const created = await Promise.all([1,2,3].map(() => createPrivate(db, 'a', input)));
-  expect(created.every(result => result?.id === created[0]?.id)).toBe(true);
+  expect(created.every(result => result?.plan.id === created[0]?.plan.id && result?.status === 'saved')).toBe(true);
   const [plan] = await selectPlans(db, 'a');
   expect(plan).toMatchObject({ opportunityId: 'manual-test', notes: 'Keep my work', targetDate: '2027-01-01', privateVersion: 0, source: { name: 'My community scholarship', url: '' } });
   expect(await selectPlans(db, 'a')).toHaveLength(1);
@@ -50,14 +50,42 @@ test('private creation atomically opens one shared Plan on repeated and concurre
   expect((await selectPlans(db, 'a'))[0].source.name).toBe('Edited scholarship');
 });
 
+test('lost creation response keeps changed retries as conflicts until a versioned edit', async () => {
+  const first = (await createPrivate(db, 'retry-owner', { ...input, opportunityId: 'manual-retry' }))!;
+  const changed = { ...input, opportunityId: 'manual-retry', details: { ...details, name: 'Corrected draft', country: 'indonesia' }, notes: 'Corrected notes', targetDate: '2028-02-29' };
+  const retried = await createPrivate(db, 'retry-owner', changed);
+  expect(retried).toMatchObject({ status: 'conflict', plan: { opportunityId: 'manual-retry', source: { name: details.name }, notes: input.notes } });
+  expect(retried!.plan.id).toBe(first.plan.id);
+  expect(await createPrivate(db, 'retry-owner', { ...input, opportunityId: 'manual-retry' })).toMatchObject({ status: 'saved', plan: { id: first.plan.id } });
+  expect(await editPrivate(db, 'retry-owner', { ...changed, planId: first.plan.id, version: first.plan.privateVersion, notesVersion: first.plan.notesVersion, expectedTargetDate: first.plan.targetDate })).toMatchObject({ status: 'saved', plan: { source: { name: 'Corrected draft', country: 'indonesia' }, notes: 'Corrected notes', targetDate: '2028-02-29' } });
+  expect(await createPrivate(db, 'retry-owner', { ...input, opportunityId: 'manual-retry' })).toMatchObject({ status: 'conflict', plan: { source: { name: 'Corrected draft' }, privateVersion: 1 } });
+  expect(await selectPlans(db, 'retry-owner')).toHaveLength(1);
+});
+
 test('foreign Plan references and stale notes cannot change a private source or Planner', async () => {
-  const plan = (await createPrivate(db, 'foreign-a', { ...input, opportunityId: 'manual-foreign' }))!;
+  const plan = (await createPrivate(db, 'foreign-a', { ...input, opportunityId: 'manual-foreign' }))!.plan;
   const other = (await saveCatalogPlans(db, 'foreign-a', ['mext']))!.plans[0];
   const edit = { ...input, opportunityId: 'manual-foreign', planId: other.id, version: 0, notesVersion: 0, expectedTargetDate: input.targetDate, details: { ...details, name: 'Must not change' } };
   expect(await editPrivate(db, 'foreign-a', edit)).toBeNull();
   await writeNotes(db, 'foreign-a', plan.id, 'Newer confirmed note', 0);
   expect(await editPrivate(db, 'foreign-a', { ...edit, planId: plan.id })).toMatchObject({ status: 'conflict' });
   expect((await selectPlans(db, 'foreign-a', plan.id))[0]).toMatchObject({ notes: 'Newer confirmed note', source: { name: details.name } });
+});
+
+test('normal and compared resaves restore private owned choices without changing versions or private details', async () => {
+  const owner = 'private-restore';
+  const created = (await createPrivate(db, owner, { ...input, opportunityId: 'manual-restore' }))!.plan;
+  await recordCheck(db, owner, created.id, 'eligibility', true);
+  await editPrivate(db, owner, { ...input, opportunityId: 'manual-restore', planId: created.id, version: 0, notesVersion: 0, expectedTargetDate: input.targetDate, details: { ...details, name: 'Private restored source' } });
+  const before = (await selectPlans(db, owner))[0];
+  await db.prepare('UPDATE plans SET archived=1 WHERE id=?').bind(created.id).run();
+  expect(await saveCatalogPlans(db, owner, ['manual-restore'])).toMatchObject({ gained: 0, plans: [before] });
+  await db.prepare('UPDATE plans SET archived=1 WHERE id=?').bind(created.id).run();
+  expect(await saveCatalogPlans(db, owner, ['manual-restore','mext'], true)).toMatchObject({ gained: 20, plans: [before, { opportunityId: 'mext' }] });
+  expect((await selectPlans(db, owner)).find(plan => plan.id === created.id)).toEqual(before);
+  expect(await readProgress(db, owner)).toMatchObject({ xp: 45 });
+  expect(await saveCatalogPlans(db, 'private-restore-stranger', ['manual-restore','mext'], true)).toBeNull();
+  expect(await selectPlans(db, 'private-restore-stranger')).toHaveLength(0);
 });
 
 test('private limit is atomic under concurrent creation, while retries still reopen a full Planner', async () => {
@@ -68,8 +96,8 @@ test('private limit is atomic under concurrent creation, while retries still reo
   const results = await Promise.all(['manual-limit-a','manual-limit-b'].map(opportunityId => createPrivate(db, 'limit', { ...input, opportunityId })));
   expect(results.filter(Boolean)).toHaveLength(1);
   expect(await selectPlans(db, 'limit')).toHaveLength(200);
-  const accepted = results.find(Boolean)!;
-  expect(await createPrivate(db, 'limit', { ...input, opportunityId: accepted.opportunityId })).toMatchObject({ id: accepted.id });
+  const accepted = results.find(Boolean)!.plan;
+  expect(await createPrivate(db, 'limit', { ...input, opportunityId: accepted.opportunityId })).toMatchObject({ status: 'saved', plan: { id: accepted.id } });
   expect(await createPrivate(db, 'limit', { ...input, opportunityId: 'manual-over-limit' })).toBeNull();
 });
 
@@ -78,7 +106,7 @@ test('failed shared Plan writes roll back private creation and edits', async () 
   try { await expect(createPrivate(db, 'failure', { ...input, opportunityId: 'manual-failure' })).rejects.toThrow(); }
   finally { await db.prepare('DROP TRIGGER fail_private_plan').run(); }
   expect(await selectPlans(db, 'failure')).toHaveLength(0);
-  const plan = (await createPrivate(db, 'failure', { ...input, opportunityId: 'manual-failure', details: { ...details, name: 'After rollback' } }))!;
+  const plan = (await createPrivate(db, 'failure', { ...input, opportunityId: 'manual-failure', details: { ...details, name: 'After rollback' } }))!.plan;
   expect(plan.source.name).toBe('After rollback');
   await db.prepare("CREATE TRIGGER fail_private_edit BEFORE UPDATE ON plans WHEN NEW.student_id='failure' BEGIN SELECT RAISE(ABORT,'private edit failure'); END").run();
   try { await expect(editPrivate(db, 'failure', { ...input, opportunityId: 'manual-failure', planId: plan.id, version: 0, notesVersion: 0, expectedTargetDate: input.targetDate })).rejects.toThrow(); }

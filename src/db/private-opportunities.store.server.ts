@@ -1,9 +1,9 @@
 import '@tanstack/react-start/server-only';
 import { drizzle } from 'drizzle-orm/d1';
 import { and, eq, sql } from 'drizzle-orm';
-import { plans } from '../../db/schema';
-import { selectPlans } from '../plans/plans.store.server';
-import { privateSource, PRIVATE_LIMIT, createPrivateInput, editPrivateInput } from './private-opportunity';
+import { plans } from './schema';
+import { selectPlans } from './plans.store.server';
+import { privateSource, PRIVATE_LIMIT, createPrivateInput, editPrivateInput } from '../features/private-opportunities/private-opportunity';
 import type { z } from 'zod';
 
 type Create = Omit<z.infer<typeof createPrivateInput>, 'initiatingSessionId'>;
@@ -16,7 +16,12 @@ export async function createPrivate(binding: D1Database, studentId: string, inpu
     SELECT ?,?,?,?,?,?,?,? WHERE (SELECT count(*) FROM plans WHERE student_id=? AND opportunity_id LIKE 'manual-%') < ?
     ON CONFLICT(student_id,opportunity_id) DO NOTHING`).bind(crypto.randomUUID(), studentId, input.opportunityId, JSON.stringify(source), '', new Date().toISOString(), input.notes, input.targetDate, studentId, PRIVATE_LIMIT).run();
   const saved = await selectPlans(binding, studentId);
-  return saved.find(plan => plan.opportunityId === input.opportunityId) ?? null;
+  const plan = saved.find(plan => plan.opportunityId === input.opportunityId);
+  if (!plan) return null;
+  const { id: _id, custom: _custom, ...details } = source;
+  const identical = Object.entries(details).every(([key, value]) => JSON.stringify(plan.source[key as keyof typeof plan.source]) === JSON.stringify(value))
+    && plan.notes === input.notes && plan.targetDate === input.targetDate;
+  return { status: identical ? 'saved' as const : 'conflict' as const, plan };
 }
 export async function editPrivate(binding: D1Database, studentId: string, input: Edit) {
   const db = drizzle(binding);

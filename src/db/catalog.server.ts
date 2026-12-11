@@ -2,10 +2,10 @@ import '@tanstack/react-start/server-only';
 import { env } from 'cloudflare:workers';
 import { drizzle } from 'drizzle-orm/d1';
 import { and, eq, inArray } from 'drizzle-orm';
-import { opportunities, catalogDocuments } from '../../db/schema';
-import { opportunitySource, countrySource, sourceID, type Language, type CatalogSearch } from './source';
+import { opportunities, catalogDocuments } from './schema';
+import { opportunitySource, countrySource, sourceID, type Language, type CatalogSearch } from '../features/catalog/source';
 import { z } from 'zod';
-import { preferenceScore, type Profile } from '../goals/goals';
+import { preferenceScore, type Profile } from '../features/goals/goals';
 
 type Row = typeof opportunities.$inferSelect;
 export function localize(row: Row, language: Language) {

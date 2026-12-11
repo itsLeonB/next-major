@@ -1,5 +1,6 @@
 import { test, expect, type Page, type Request } from '@playwright/test';
-import { clerkSetup, setupClerkTestingToken } from '@clerk/testing/playwright';
+import { clerkSetup } from '@clerk/testing/playwright';
+import { signInStudent } from './fixtures/clerk-login';
 import { execFileSync } from 'node:child_process';
 
 const publishableKey = process.env.VITE_CLERK_PUBLISHABLE_KEY;
@@ -24,15 +25,7 @@ test.describe('Plan lifecycle with real Clerk sessions and local D1', () => {
     execFileSync('bunx', ['wrangler', 'd1', 'execute', 'nextmajor-local', '--local', '--command', 'DELETE FROM personal_events; DELETE FROM tasks; DELETE FROM plans; DELETE FROM awards'], { stdio: 'pipe' });
   });
   async function login(page: Page, email: string, lang = 'en') {
-    await setupClerkTestingToken({ page });
-    await page.goto('/explore?lang=' + lang);
-    await page.getByRole('button', { name: lang === 'en' ? 'Get started' : 'Mulai', exact: true }).click();
-    const dialog = page.getByRole('dialog');
-    await dialog.getByRole('textbox', { name: 'Email', exact: true }).fill(email);
-    await dialog.getByRole('button', { name: lang === 'en' ? 'Send email code' : 'Kirim kode email', exact: true }).click();
-    await dialog.getByRole('textbox', { name: lang === 'en' ? 'Verification code' : 'Kode verifikasi', exact: true }).fill('424242');
-    await dialog.getByRole('button', { name: lang === 'en' ? 'Verify code' : 'Verifikasi kode', exact: true }).click();
-    await expect(page.getByRole('dialog')).toHaveCount(0);
+    await signInStudent(page, email, lang, '/explore?lang=' + lang);
   }
   async function createPlan(page: Page, lang = 'en') {
     await page.getByRole('button', { name: (lang === 'en' ? 'Save ' : 'Simpan ') + 'MEXT Scholarship', exact: true }).click();
@@ -41,6 +34,37 @@ test.describe('Plan lifecycle with real Clerk sessions and local D1', () => {
     await page.getByRole('link', { name: lang === 'en' ? 'Open plan' : 'Buka rencana', exact: true }).click();
     await expect(page.getByRole('dialog', { name: 'MEXT Scholarship', exact: true })).toBeVisible();
   }
+  for (const method of ['normal','comparison']) test(`Catalog ${method} save restores an archived owned Plan without new preparation rewards`, async ({ page }) => {
+    await login(page, studentA!); await createPlan(page);
+    const original = new URL(page.url()).pathname;
+    await page.getByRole('checkbox', { name: 'Review official requirements', exact: true }).check();
+    await expect(page.getByRole('checkbox', { name: 'Review official requirements', exact: true })).toBeEnabled();
+    await page.getByRole('textbox', { name: 'Notes to yourself', exact: true }).fill('Keep archived preparation');
+    await page.getByRole('button', { name: 'Save notes', exact: true }).click();
+    await expect(page.getByRole('status').filter({ hasText: 'Notes saved to your account.' })).toBeVisible();
+    await page.getByRole('button', { name: 'Archive', exact: true }).click();
+    await page.getByRole('dialog', { name: 'Save this for later?', exact: true }).getByRole('button', { name: 'Archive plan', exact: true }).click();
+    await expect(page.getByRole('button', { name: 'Archive plan', exact: true })).toHaveCount(0);
+    await page.goto('/explore?lang=en');
+    if (method === 'normal') {
+      await page.getByRole('button', { name: 'Save MEXT Scholarship', exact: true }).click();
+      await expect(page.getByRole('status').filter({ hasText: 'Saved.' })).toBeVisible();
+      await page.getByRole('link', { name: 'Plans', exact: true }).click();
+    } else {
+      await page.getByRole('checkbox', { name: 'Compare MEXT Scholarship', exact: true }).check();
+      await page.getByRole('checkbox', { name: 'Compare Australia Awards', exact: true }).check();
+      await page.getByRole('button', { name: 'Compare (2)', exact: true }).click();
+      await page.getByRole('button', { name: 'Save choices & continue', exact: true }).click();
+      await expect(page).toHaveURL(/\/plans\?/);
+    }
+    await expect(page.getByRole('article').filter({ hasText: 'MEXT Scholarship' })).toContainText('1/5');
+    await expect(page.getByRole('button', { name: method === 'normal' ? /25 XP/ : /45 XP/ })).toBeVisible();
+    await page.getByRole('article').filter({ hasText: 'MEXT Scholarship' }).getByRole('link', { name: 'Open plan', exact: true }).click();
+    expect(new URL(page.url()).pathname).toBe(original);
+    await expect(page.getByRole('textbox', { name: 'Notes to yourself', exact: true })).toHaveValue('Keep archived preparation');
+    await expect(page.getByRole('checkbox', { name: 'Review official requirements', exact: true })).toBeChecked();
+  });
+
   test('retained unknown submission date renders in cards, archive and preparation in ID/EN', async ({ page }) => {
     await login(page, studentA!); await createPlan(page);
     // Reproduce the retained pre-0004 row, not a new submission through the strict write API.

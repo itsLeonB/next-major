@@ -1,9 +1,12 @@
+import { Badge } from '../../components/ui/badge';
+import { Empty } from '../../components/ui/empty';
 import { useId, useLayoutEffect, useRef, useState } from 'react';
 import { useQuery, useQueryClient } from '@tanstack/react-query';
 import { Route } from '../../routes/__root';
+import { animateListMove } from '../../lib/list-motion';
 import { Button } from '../../components/ui/button';
 import { Input } from '../../components/ui/input';
-import { Field, FieldGroup, FieldLabel } from '../../components/ui/field';
+import { Field, FieldGroup, FieldLabel, FieldSet, FieldLegend } from '../../components/ui/field';
 import { Card, CardHeader, CardTitle, CardDescription, CardContent, CardFooter } from '../../components/ui/card';
 import { Dialog, DialogClose } from '../../components/ui/dialog';
 import { ToggleGroup, ToggleGroupItem } from '../../components/ui/toggle-group';
@@ -52,8 +55,8 @@ export function TasksSection({ sessionId, planId }: { sessionId: string; planId?
       if (motion === 'off' || matchMedia('(prefers-reduced-motion:reduce)').matches || !row.animate || rect.bottom < 0 || rect.top > innerHeight + 120) continue;
       if (!old && previous.current !== null) animations.push(row.animate([{ opacity: .65, transform: 'translateY(6px)' }, { opacity: 1, transform: 'none' }], { duration: 220, easing: 'cubic-bezier(.2,.75,.25,1)' }));
       else if (old) {
-        const x = old.x - position.x, y = old.y - position.y;
-        if (Math.abs(x) + Math.abs(y) > 3 && Math.abs(y) < innerHeight) animations.push(row.animate([{ transform: `translate(${x}px,${y}px)` }, { transform: 'none' }], { duration: 220, easing: 'cubic-bezier(.2,.75,.25,1)' }));
+        const movement = animateListMove(row, old, position);
+        if (movement) animations.push(movement);
       }
     }
     if (!current.size && previous.current?.size && motion !== 'off' && !matchMedia('(prefers-reduced-motion:reduce)').matches) {
@@ -70,9 +73,9 @@ export function TasksSection({ sessionId, planId }: { sessionId: string; planId?
     setPending(task.id); setError(''); setMessage(t('Menyimpan tugas…', 'Saving task…'));
     try {
       await setTaskCompleted({ data: { initiatingSessionId: sessionId, taskId: task.id, completed: !task.completed } });
+      await client.invalidateQueries({ queryKey: tasksQuery(sessionId).queryKey });
       if (account.current !== sessionId) return;
       setMessage(task.completed ? t('Tugas dibuka kembali.', 'Task reopened.') : t('Tugas selesai.', 'Task complete.'));
-      await client.invalidateQueries({ queryKey: tasksQuery(sessionId).queryKey });
       if (account.current === sessionId && !element.isConnected) (activeFilter.current ?? fallback.current)?.focus({ preventScroll: true });
     } catch {
       if (account.current === sessionId) { setMessage(''); setError(t('Belum tersimpan. Periksa koneksi lalu coba lagi.', 'Not saved. Check your connection and try again.')); }
@@ -81,7 +84,7 @@ export function TasksSection({ sessionId, planId }: { sessionId: string; planId?
   const Wrapper = planId ? 'section' : Card;
   return <Wrapper role="region" aria-labelledby={headingId} className={cn('mt-[26px] scroll-mt-6 p-[22px] [@media(width<=540px)]:p-[18px]', planId && 'mt-6 border-t border-border px-0 pt-5 pb-0 [@media(width<=540px)]:px-0 [@media(width<=540px)]:pt-5 [@media(width<=540px)]:pb-0')}>
     <CardHeader className="mb-[18px] flex-row items-start justify-between gap-3 [@media(width<=540px)]:flex-wrap">
-      <div><CardTitle id={headingId} className={cn('flex items-center gap-[10px] px-0 text-[20px] leading-[1.25]', planId && 'text-[18px]')}>{t('Tugas pribadiku', 'My personal tasks')} <span className="inline-flex h-6 min-w-6 items-center justify-center rounded-md bg-[#f7e4d3] px-[6px] text-[13px] font-[650] text-[#963716]">{all.length}</span></CardTitle><CardDescription className="mt-[5px] px-0 text-[14px]">{t('Tugas bertanggal ikut muncul di Kalender.', 'Dated tasks also appear in Calendar.')}</CardDescription></div>
+      <div><CardTitle id={headingId} className={cn('flex items-center gap-[10px] px-0 text-[20px] leading-[1.25]', planId && 'text-[18px]')}>{t('Tugas pribadiku', 'My personal tasks')} <Badge className="leading-[1.55] bg-transparent inline-flex h-6 min-w-6 items-center justify-center rounded-md bg-[#f7e4d3] px-[6px] text-[13px] font-[650] text-[#963716]">{all.length}</Badge></CardTitle><CardDescription className="mt-[5px] px-0 text-[14px]">{t('Tugas bertanggal ikut muncul di Kalender.', 'Dated tasks also appear in Calendar.')}</CardDescription></div>
       <Button ref={fallback} onClick={event => { remember(event.currentTarget); setEditor({ taskId: crypto.randomUUID() }); }}><Icon name="plus"/>{t('Tambah tugas', 'Add task')}</Button>
     </CardHeader>
     <CardContent className="px-0">
@@ -95,7 +98,7 @@ export function TasksSection({ sessionId, planId }: { sessionId: string; planId?
         <div ref={root}>{list.length ? list.map(task => <div data-task={task.id} key={task.id} className="flex items-center justify-between gap-3 border-b border-border py-[15px] [@media(width<=540px)]:flex-wrap [@media(width<=540px)]:items-start [@media(width<=540px)]:gap-1">
           <label className="flex min-h-11 min-w-0 flex-1 items-start gap-[11px] py-1 [@media(width<=540px)]:basis-full"><input type="checkbox" checked={task.completed} disabled={pending !== null} onChange={event => void toggle(task, event.currentTarget)} aria-label={t('Selesaikan tugas: ', 'Complete task: ') + task.title} className="mt-[3px] size-[19px] shrink-0 accent-[#5d5149]"/><span className="min-w-0"><strong className={cn('block text-[15px] leading-[1.5] [overflow-wrap:anywhere]', task.completed && 'text-muted-foreground line-through')}>{task.title}</strong><small className={cn('mt-1 block text-[13px] text-muted-foreground [overflow-wrap:anywhere]', !task.completed && task.dueDate && task.dueDate < localToday() && 'text-[#ad3528]')}>{task.completed ? t('Selesai', 'Completed') : task.dueDate ? new Intl.DateTimeFormat(lang === 'en' ? 'en-GB' : 'id-ID', { day: 'numeric', month: 'short', year: 'numeric' }).format(new Date(task.dueDate + 'T12:00:00')) : t('Tanpa tanggal', 'No date')}{task.planId ? ' · ' + (plans.data?.find(plan => plan.id === task.planId)?.source.name ?? '') : ''}</small></span></label>
           <div className="flex shrink-0 items-center gap-[10px] [@media(width<=540px)]:ml-[30px]"><Button variant="ghost" className="h-auto min-h-11 rounded-none border-0 px-0 text-[14px] font-[650] text-[#aa3712] hover:bg-transparent hover:text-[#882c1e]" aria-label={t('Ubah tugas: ', 'Edit task: ') + task.title} disabled={pending !== null} onClick={event => { remember(event.currentTarget); setEditor({ taskId: task.id, task }); }}>{t('Ubah', 'Edit')}</Button><Button variant="outline" size="icon" className="size-11 border-0 text-[#6e7569] hover:bg-[#fff0e9] hover:text-[#a43624] [&_.icon]:size-[18px]" aria-label={t('Hapus tugas: ', 'Delete task: ') + task.title} disabled={pending !== null} onClick={event => { remember(event.currentTarget); setRemoving(task); }}><Icon name="close"/></Button></div>
-        </div>) : <div data-task-empty className="flex items-start gap-[13px] py-6"><span className="grid size-[38px] shrink-0 place-items-center rounded-full bg-[#edf3e7] text-[#4d7341]"><Icon name="check"/></span><div><strong className="text-[15px]">{filter === 'done' && !planId ? t('Belum ada tugas selesai.', 'No completed tasks yet.') : t('Satu tugas kecil untuk langkah berikutnya.', 'One small task for your next step.')}</strong><p className="mt-[5px] text-[14px] text-muted-foreground">{t('Contoh: pesan tes bahasa, minta rekomendasi, atau riset biaya hidup.', 'Try booking a language test, asking for a reference, or researching living costs.')}</p></div></div>}</div>
+        </div>) : <Empty data-task-empty className="flex items-start gap-[13px] py-6"><span className="grid size-[38px] shrink-0 place-items-center rounded-full bg-[#edf3e7] text-[#4d7341]"><Icon name="check"/></span><div><strong className="text-[15px]">{filter === 'done' && !planId ? t('Belum ada tugas selesai.', 'No completed tasks yet.') : t('Satu tugas kecil untuk langkah berikutnya.', 'One small task for your next step.')}</strong><p className="mt-[5px] text-[14px] text-muted-foreground">{t('Contoh: pesan tes bahasa, minta rekomendasi, atau riset biaya hidup.', 'Try booking a language test, asking for a reference, or researching living costs.')}</p></div></Empty>}</div>
       </>}
     </CardContent>
     <CardFooter className="mt-4 border-0 bg-transparent p-0 text-[13px] text-muted-foreground">{t('Tugas pribadi melengkapi checklist persiapan dan tidak mengubah XP.', 'Personal tasks complement your preparation checklist and do not change XP.')}</CardFooter>
@@ -149,13 +152,13 @@ export function TaskEditor({ sessionId, account, taskId, task, planId, finalFocu
   return <CatalogModal language={lang} finalFocus={finalFocus} title={task ? t('Ubah tugas', 'Edit task') : t('Tambah tugas pribadi', 'Add a personal task')} description={t('Tidak harus terkait dengan beasiswa tertentu.', 'It does not have to belong to a particular scholarship.')} footer={<><DialogClose render={<Button variant="outline"/>}>{t('Batal', 'Cancel')}</DialogClose><Button type="submit" form={formId} disabled={pending} onClick={event => { pendingFocus.current = event.currentTarget; }}>{pending ? t('Menyimpan…', 'Saving…') : t('Simpan tugas', 'Save task')}</Button></>}>
     <form id={formId} noValidate onSubmit={event => void submit(event)} aria-busy={pending}>
       {error && <p id={formId + '-error'} role="alert" className="mb-[18px] text-[14px] text-destructive">{error}</p>}
-      <fieldset disabled={pending} className="m-0 min-w-0 border-0 p-0"><FieldGroup className="gap-[18px]">
-        <Field data-invalid={invalidFields.includes('title') || undefined} className="gap-[7px]"><FieldLabel htmlFor={formId + '-title'} className="text-[14px] leading-normal font-[650]">{t('Nama tugas', 'Task title')} <span className="text-destructive">*</span></FieldLabel><Input id={formId + '-title'} name="title" aria-invalid={invalidFields.includes('title') || undefined} aria-describedby={invalidFields.includes('title') ? formId + '-error' : undefined} required maxLength={180} value={fields.title} onChange={event => patch({ title: event.target.value })} placeholder={t('Contoh: pesan tes IELTS', 'e.g. Book my IELTS test')} className={controlClass}/></Field>
-        <Field data-invalid={invalidFields.includes('dueDate') || undefined} className="gap-[7px]"><FieldLabel htmlFor={formId + '-date'} className="text-[14px] leading-normal font-[650]">{t('Tanggal target · opsional', 'Due date · optional')}</FieldLabel><Input id={formId + '-date'} name="dueDate" aria-invalid={invalidFields.includes('dueDate') || undefined} type="date" min="1900-01-01" max="2200-12-31" value={fields.dueDate} onChange={event => patch({ dueDate: event.target.value })} aria-describedby={formId + '-date-help'} className={controlClass}/><small id={formId + '-date-help'} className="text-[13px] leading-[1.55] text-muted-foreground">{t('Tugas yang belum selesai akan muncul di Kalender pada tanggal ini.', 'Incomplete tasks appear in Calendar on this date.')}</small></Field>
-        <Field data-invalid={invalidFields.includes('planId') || undefined} className="gap-[7px]"><FieldLabel htmlFor={formId + '-plan'} className="text-[14px] leading-normal font-[650]">{t('Hubungkan ke rencana · opsional', 'Link to a plan · optional')}</FieldLabel><select id={formId + '-plan'} name="planId" aria-invalid={invalidFields.includes('planId') || undefined} value={fields.planId ?? ''} onChange={event => patch({ planId: event.target.value || null })} className={controlClass}><option value="">{t('Tidak terhubung ke rencana', 'Not linked to a plan')}</option>{plans.data?.filter(plan => !plan.archived || plan.id === fields.planId).map(plan => <option key={plan.id} value={plan.id}>{plan.source.name}</option>)}</select>{plans.isError && <p role="alert">{t('Pilihan rencana tidak dapat dimuat.', 'Could not load plan choices.')} <Button variant="ghost" onClick={() => void plans.refetch()}>{t('Coba lagi', 'Try again')}</Button></p>}</Field>
-        <Field data-invalid={invalidFields.includes('notes') || undefined} className="gap-[7px]"><FieldLabel htmlFor={formId + '-notes'} className="text-[14px] leading-normal font-[650]">{t('Catatan · opsional', 'Notes · optional')}</FieldLabel><textarea id={formId + '-notes'} name="notes" aria-invalid={invalidFields.includes('notes') || undefined} aria-describedby={invalidFields.includes('notes') ? formId + '-error' : undefined} maxLength={2000} rows={3} value={fields.notes} onChange={event => patch({ notes: event.target.value })} className={cn(controlClass, 'min-h-24 resize-y')}/></Field>
-        {task && <label className="flex min-h-11 items-center gap-[10px] text-[14px]"><input type="checkbox" checked={fields.completed} onChange={event => patch({ completed: event.target.checked })} className="size-[19px] accent-[#4f6f43]"/>{t('Tugas ini sudah selesai', 'This task is complete')}</label>}
-      </FieldGroup></fieldset>
+      <FieldSet disabled={pending} className="m-0 block min-w-0 gap-0 border-0 p-0"><FieldLegend className="sr-only">{t('Detail tugas','Task details')}</FieldLegend><FieldGroup className="gap-[18px]">
+        <Field data-disabled={pending} data-invalid={invalidFields.includes('title') || undefined} className="gap-[7px]"><FieldLabel htmlFor={formId + '-title'} className="text-[14px] leading-normal font-[650]">{t('Nama tugas', 'Task title')} <span className="text-destructive">*</span></FieldLabel><Input id={formId + '-title'} name="title" aria-invalid={invalidFields.includes('title') || undefined} aria-describedby={invalidFields.includes('title') ? formId + '-error' : undefined} required maxLength={180} value={fields.title} onChange={event => patch({ title: event.target.value })} placeholder={t('Contoh: pesan tes IELTS', 'e.g. Book my IELTS test')} className={controlClass}/></Field>
+        <Field data-disabled={pending} data-invalid={invalidFields.includes('dueDate') || undefined} className="gap-[7px]"><FieldLabel htmlFor={formId + '-date'} className="text-[14px] leading-normal font-[650]">{t('Tanggal target · opsional', 'Due date · optional')}</FieldLabel><Input id={formId + '-date'} name="dueDate" aria-invalid={invalidFields.includes('dueDate') || undefined} type="date" min="1900-01-01" max="2200-12-31" value={fields.dueDate} onChange={event => patch({ dueDate: event.target.value })} aria-describedby={formId + '-date-help'} className={controlClass}/><small id={formId + '-date-help'} className="text-[13px] leading-[1.55] text-muted-foreground">{t('Tugas yang belum selesai akan muncul di Kalender pada tanggal ini.', 'Incomplete tasks appear in Calendar on this date.')}</small></Field>
+        <Field data-disabled={pending} data-invalid={invalidFields.includes('planId') || undefined} className="gap-[7px]"><FieldLabel htmlFor={formId + '-plan'} className="text-[14px] leading-normal font-[650]">{t('Hubungkan ke rencana · opsional', 'Link to a plan · optional')}</FieldLabel><select id={formId + '-plan'} name="planId" aria-invalid={invalidFields.includes('planId') || undefined} value={fields.planId ?? ''} onChange={event => patch({ planId: event.target.value || null })} className={controlClass}><option value="">{t('Tidak terhubung ke rencana', 'Not linked to a plan')}</option>{plans.data?.filter(plan => !plan.archived || plan.id === fields.planId).map(plan => <option key={plan.id} value={plan.id}>{plan.source.name}</option>)}</select>{plans.isError && <p role="alert">{t('Pilihan rencana tidak dapat dimuat.', 'Could not load plan choices.')} <Button variant="ghost" onClick={() => void plans.refetch()}>{t('Coba lagi', 'Try again')}</Button></p>}</Field>
+        <Field data-disabled={pending} data-invalid={invalidFields.includes('notes') || undefined} className="gap-[7px]"><FieldLabel htmlFor={formId + '-notes'} className="text-[14px] leading-normal font-[650]">{t('Catatan · opsional', 'Notes · optional')}</FieldLabel><textarea id={formId + '-notes'} name="notes" aria-invalid={invalidFields.includes('notes') || undefined} aria-describedby={invalidFields.includes('notes') ? formId + '-error' : undefined} maxLength={2000} rows={3} value={fields.notes} onChange={event => patch({ notes: event.target.value })} className={cn(controlClass, 'min-h-24 resize-y')}/></Field>
+        {task && <Field className="contents" data-disabled={pending}><label className="flex min-h-11 items-center gap-[10px] text-[14px]"><input type="checkbox" checked={fields.completed} onChange={event => patch({ completed: event.target.checked })} className="size-[19px] accent-[#4f6f43]"/>{t('Tugas ini sudah selesai', 'This task is complete')}</label></Field>}
+      </FieldGroup></FieldSet>
     </form>
   </CatalogModal>;
 }
@@ -172,13 +175,12 @@ function TaskDelete({ sessionId, account, task, finalFocus, onSaved }: { session
     setPending(true); setError('');
     try {
       const result = await deleteTask({ data: { initiatingSessionId: sessionId, taskId: task.id, version: task.version } });
+      await client.invalidateQueries({ queryKey: tasksQuery(sessionId).queryKey });
       if (account.current !== sessionId) return;
       if (result.status !== 'saved') {
         setError(t('Tugas telah berubah. Buka kembali sebelum menghapus.', 'Task changed. Reopen it before removing.'));
-        await client.invalidateQueries({ queryKey: tasksQuery(sessionId).queryKey });
         return;
       }
-      await client.invalidateQueries({ queryKey: tasksQuery(sessionId).queryKey });
       if (account.current === sessionId) onSaved();
     } catch { if (account.current === sessionId) setError(t('Belum dihapus. Periksa koneksi lalu coba lagi.', 'Not removed. Check your connection and try again.')); }
     finally { if (account.current === sessionId) setPending(false); }

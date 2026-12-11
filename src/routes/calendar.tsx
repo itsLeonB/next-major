@@ -7,6 +7,7 @@ export const Route = createFileRoute('/calendar')({
   validateSearch: calendarSearch,
   loaderDeps: ({ search: { lang } }) => ({ language: lang }),
   loader: ({ context, deps }) => context.queryClient.fetchQuery(calendarQuery(deps.language)),
+  head: ({ match }) => ({ meta: [{ title: `${match.search.lang === 'en' ? 'Calendar' : 'Kalender'} · NextMajor` }] }),
   pendingComponent: CalendarLoading,
   errorComponent: CalendarError,
   component: CalendarPage,

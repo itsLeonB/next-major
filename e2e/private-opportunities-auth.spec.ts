@@ -1,5 +1,6 @@
 import { test, expect, type Page, type Request } from '@playwright/test';
-import { clerkSetup, setupClerkTestingToken } from '@clerk/testing/playwright';
+import { clerkSetup } from '@clerk/testing/playwright';
+import { signInStudent } from './fixtures/clerk-login';
 import { execFileSync } from 'node:child_process';
 const publishableKey = process.env.VITE_CLERK_PUBLISHABLE_KEY;
 const secretKey = process.env.CLERK_SECRET_KEY;
@@ -17,15 +18,7 @@ test.describe('private Opportunities: real Clerk sessions and local D1', () => {
   });
   test.beforeEach(() => execFileSync('bunx', ['wrangler','d1','execute','nextmajor-local','--local','--command','DELETE FROM personal_events; DELETE FROM tasks; DELETE FROM plans; DELETE FROM awards'], { stdio: 'pipe' }));
   async function login(page: Page, email: string, lang = 'en', sameDocument = false) {
-    await setupClerkTestingToken({ page });
-    if (!sameDocument) await page.goto('/explore?lang=' + lang);
-    await page.getByRole('button', { name: lang === 'en' ? 'Get started' : 'Mulai', exact: true }).click();
-    const dialog = page.getByRole('dialog');
-    await dialog.getByRole('textbox', { name: 'Email', exact: true }).fill(email);
-    await dialog.getByRole('button', { name: lang === 'en' ? 'Send email code' : 'Kirim kode email', exact: true }).click();
-    await dialog.getByRole('textbox', { name: lang === 'en' ? 'Verification code' : 'Kode verifikasi', exact: true }).fill('424242');
-    await dialog.getByRole('button', { name: lang === 'en' ? 'Verify code' : 'Verifikasi kode', exact: true }).click();
-    await expect(page.getByRole('dialog')).toHaveCount(0);
+    await signInStudent(page, email, lang, sameDocument ? undefined : '/explore?lang=' + lang);
   }
   async function open(page: Page, lang = 'en') {
     await page.getByRole('button', { name: lang === 'en' ? 'Add it to My plans' : 'Tambahkan sendiri ke Rencanaku', exact: true }).click();
@@ -60,6 +53,17 @@ test.describe('private Opportunities: real Clerk sessions and local D1', () => {
     expect(await page.getByRole('dialog').last().evaluate(el => el.getAnimations().every(animation => animation.playState !== 'running'))).toBe(true);
   });
 
+  test('the Plans chooser closes after a confirmed private creation and opens only the saved Plan', async ({ page }) => {
+    await login(page, studentA!); await page.goto('/plans?lang=en');
+    await page.getByRole('button', { name: 'Add plan', exact: true }).click();
+    await page.getByRole('dialog').getByRole('button', { name: /Add your own opportunity/ }).click();
+    await fill(page, 'From the Plans chooser'); await save(page).click();
+    await expect(page).toHaveURL(/\/plans\//);
+    await expect(page.getByRole('dialog')).toHaveCount(1);
+    await expect(page.getByRole('heading', { name: 'From the Plans chooser', exact: true })).toBeFocused();
+    await expect(page.getByRole('heading', { name: 'Where would you like to start?', exact: true })).toHaveCount(0);
+  });
+
   test('invalid input and failed saves retain drafts; double writes reopen the same Plan without replay', async ({ page, context }) => {
     await login(page, studentA!); await open(page); await fill(page);
     const form = page.getByRole('form'); await form.locator('[name="url"]').fill('javascript:alert(1)'); await save(page).click();
@@ -85,6 +89,32 @@ test.describe('private Opportunities: real Clerk sessions and local D1', () => {
     await expect(page.getByRole('article')).toHaveCount(0);
   });
 
+  test('lost creation response keeps a corrected retry for review and a versioned edit', async ({ page }) => {
+    await login(page, studentA!); await open(page); await fill(page, 'First draft');
+    await page.route('**/_serverFn/**', async route => {
+      if (!isPrivateWrite(route.request())) return route.continue();
+      const response = await route.fetch(); expect(response.ok()).toBe(true);
+      await route.abort('failed');
+    });
+    await save(page).click();
+    await expect(page.getByRole('form').getByRole('alert')).toContainText('Not saved.');
+    await page.unroute('**/_serverFn/**');
+    await fill(page, 'Corrected draft');
+    await page.getByRole('form').locator('[name="notes"]').fill('Corrected notes');
+    await save(page).click();
+    await expect(page.getByRole('form').getByRole('alert')).toContainText('Your draft is still here.');
+    await expect(page.getByRole('form').locator('[name="name"]')).toHaveValue('Corrected draft');
+    await expect(page.getByRole('form')).toContainText('First draft');
+    await page.getByRole('button', { name: 'Reviewed; keep my draft', exact: true }).click();
+    await save(page).click();
+    await expect(page).toHaveURL(/\/plans\//);
+    await expect(page.getByRole('heading', { name: 'Corrected draft', exact: true })).toBeVisible();
+    await page.reload();
+    await expect(page.getByRole('textbox', { name: 'Notes to yourself', exact: true })).toHaveValue('Corrected notes');
+    await page.getByRole('button', { name: 'Done for now', exact: true }).click();
+    await expect(page.getByRole('article')).toHaveCount(1);
+  });
+
   test('another Student cannot read or edit a private Plan, including direct requests', async ({ page, browser }) => {
     await login(page, studentA!); await create(page); const privateURL = page.url();
     await page.getByRole('checkbox', { name: 'Review official requirements', exact: true }).check();
@@ -104,6 +134,29 @@ test.describe('private Opportunities: real Clerk sessions and local D1', () => {
       await page.reload(); await expect(page.getByRole('checkbox', { name: 'Review official requirements', exact: true })).toBeChecked();
       await expect(page.getByRole('textbox', { name: 'Notes to yourself', exact: true })).toHaveValue('Keep my preparation');
     } finally { await other.close(); }
+  });
+
+  test('closing a private editor before confirmation refreshes the same-account Plan without late feedback', async ({ page }) => {
+    await login(page, studentA!); await create(page);
+    await page.goto('/plans?lang=en');
+    await page.getByRole('link', { name: 'Open plan', exact: true }).click();
+    await page.getByRole('button', { name: 'Edit information', exact: true }).click();
+    await page.getByRole('form').locator('[name="name"]').fill('Confirmed after close');
+    let release!: () => void; const gate = new Promise<void>(resolve => { release = resolve; });
+    let reached!: () => void; const intercepted = new Promise<void>(resolve => { reached = resolve; });
+    await page.route('**/_serverFn/**', async route => {
+      if (!isPrivateWrite(route.request())) return route.continue();
+      reached(); await gate; await route.continue();
+    });
+    try {
+      await save(page).click(); await intercepted;
+      await page.getByRole('dialog').last().getByRole('button', { name: 'Cancel', exact: true }).click();
+      await expect(page.getByRole('heading', { name: 'My community scholarship', exact: true })).toBeVisible();
+      const response = page.waitForResponse(response => isPrivateWrite(response.request())); release(); await response;
+      await expect(page.getByRole('heading', { name: 'Confirmed after close', exact: true })).toBeVisible();
+      await expect(page.getByRole('form', { name: 'Private opportunity', exact: true })).toHaveCount(0);
+      await expect(page.getByRole('status').filter({ hasText: 'Your personal opportunity is saved.' })).toHaveCount(0);
+    } finally { release(); await page.unroute('**/_serverFn/**'); }
   });
 
   test('stale private edit keeps its draft and reports a conflict with newer shared notes', async ({ page, context }) => {

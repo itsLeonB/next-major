@@ -2,7 +2,7 @@ import '@tanstack/react-start/server-only';
 import { env } from 'cloudflare:workers';
 import { setResponseStatus } from '@tanstack/react-start/server';
 import { requireSession } from '../auth/session.server';
-import { selectPlans, saveCatalogPlans, recordCheck, writeNotes, readProgress } from './plans.store.server';
+import { selectPlans, saveCatalogPlans, recordCheck, writeNotes, readProgress } from '../../db/plans.store.server';
 import type { CheckKey } from './preparation';
 
 function missing(): never { setResponseStatus(404); throw new Error('Plan or opportunity unavailable'); }

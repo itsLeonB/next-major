@@ -1,10 +1,10 @@
 import '@tanstack/react-start/server-only';
 import { drizzle } from 'drizzle-orm/d1';
 import { and, eq, desc, sql, inArray } from 'drizzle-orm';
-import { opportunities, plans, awards } from '../../db/schema';
-import { opportunitySource } from '../catalog/source';
-import { storedPrivateSource, countryChoices } from '../private-opportunities/private-opportunity';
-import { preparationProgress, levelInfo, type CheckKey } from './preparation';
+import { opportunities, plans, awards } from './schema';
+import { opportunitySource } from '../features/catalog/source';
+import { storedPrivateSource, countryChoices } from '../features/private-opportunities/private-opportunity';
+import { preparationProgress, levelInfo, type CheckKey } from '../features/plans/preparation';
 
 // The caller must derive studentId from requireSession, never from RPC input.
 export async function selectPlans(binding: D1Database, studentId: string, planId?: string) {
@@ -53,14 +53,16 @@ export async function saveCatalogPlans(binding: D1Database, studentId: string, o
     id: crypto.randomUUID(), studentId, opportunityId: opportunity.id,
     lastSource: opportunitySource.parse(opportunity.source), logoPath: opportunity.logoPath, createdAt: now,
   }).onConflictDoNothing({ target: [plans.studentId, plans.opportunityId] }));
+  const restore = db.update(plans).set({ archived: false }).where(and(eq(plans.studentId, studentId), inArray(plans.opportunityId, opportunityIds), eq(plans.archived, true)));
   let gained = 0;
   if (comparison) {
-    const [earned] = await db.batch([
+    const [, earned] = await db.batch([
+      restore,
       db.insert(awards).values({ studentId, key: 'comparison', points: 20, createdAt: now }).onConflictDoNothing({ target: [awards.studentId, awards.key] }).returning({ points: awards.points }),
       ...inserts,
     ]);
     gained = earned[0]?.points ?? 0;
-  } else if (inserts.length) await db.batch([inserts[0], ...inserts.slice(1)]);
+  } else await db.batch([restore, ...inserts]);
   const saved = await selectPlans(binding, studentId);
   return { plans: opportunityIds.map(id => saved.find(plan => plan.opportunityId === id)!), gained };
 }

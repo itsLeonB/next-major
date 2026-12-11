@@ -4,7 +4,7 @@ import { join } from 'node:path';
 import { getPlatformProxy } from 'wrangler';
 import { importOpportunity } from '../scripts/import-opportunity';
 import { seedPreRetirementCatalog } from './fixtures/pre-retirement-catalog';
-import { selectPlans, readProgress } from '../src/features/plans/plans.store.server';
+import { selectPlans, readProgress } from '../src/db/plans.store.server';
 import { displayPlanDate } from '../src/features/plans/lifecycle';
 
 test('populated pre-date D1 Plans retain personal data and render unknown submission dates in ID/EN', async () => {

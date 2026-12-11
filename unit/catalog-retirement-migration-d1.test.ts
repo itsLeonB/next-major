@@ -4,7 +4,7 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { getPlatformProxy } from 'wrangler';
 import { seedPreRetirementCatalog } from './fixtures/pre-retirement-catalog';
-import { selectPlans } from '../src/features/plans/plans.store.server';
+import { selectPlans } from '../src/db/plans.store.server';
 
 test('retirement migration preserves populated pre-retirement rows, defaults and foreign keys; repeat is safe', async () => {
   const path = await mkdtemp(join(tmpdir(), 'nextmajor-retirement-migration-'));

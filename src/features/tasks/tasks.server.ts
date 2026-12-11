@@ -2,7 +2,7 @@ import '@tanstack/react-start/server-only';
 import { env } from 'cloudflare:workers';
 import { setResponseStatus } from '@tanstack/react-start/server';
 import { requireSession } from '../auth/session.server';
-import { selectTasks, createTaskRecord, editTaskRecord, completeTaskRecord, deleteTaskRecord } from './tasks.store.server';
+import { selectTasks, createTaskRecord, editTaskRecord, completeTaskRecord, deleteTaskRecord } from '../../db/tasks.store.server';
 import type { TaskFields } from './tasks';
 
 function available<T extends { status: string }>(result: T) {

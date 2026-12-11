@@ -2,7 +2,7 @@ import '@tanstack/react-start/server-only';
 import { env } from 'cloudflare:workers';
 import { setResponseStatus } from '@tanstack/react-start/server';
 import { requireSession } from '../auth/session.server';
-import { createPrivate, editPrivate } from './private-opportunities.store.server';
+import { createPrivate, editPrivate } from '../../db/private-opportunities.store.server';
 import type { createPrivateInput, editPrivateInput } from './private-opportunity';
 import type { z } from 'zod';
 export async function createPrivateOpportunity(data: z.infer<typeof createPrivateInput>) {
