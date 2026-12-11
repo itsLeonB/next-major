@@ -1,4 +1,4 @@
-import { sqliteTable, text, integer, check, uniqueIndex } from 'drizzle-orm/sqlite-core';
+import { sqliteTable, text, integer, check, uniqueIndex, foreignKey, index } from 'drizzle-orm/sqlite-core';
 import { sql } from 'drizzle-orm';
 import type { OpportunitySource, CountrySource } from '../features/catalog/source';
 import { emptyChecks, type Checks } from '../features/plans/preparation';
@@ -35,6 +35,7 @@ export const plans = sqliteTable('plans', {
   submittedAt: text('submitted_at').notNull().default(''),
 }, table => [
   uniqueIndex('plans_student_opportunity').on(table.studentId, table.opportunityId),
+  uniqueIndex('plans_student_id').on(table.studentId, table.id),
   check('plans_state', sql`${table.state} IN ('saved', 'preparing', 'submitted')`),
   check('plans_notes_length', sql`length(${table.notes}) <= 5000`),
   check('plans_notes_version', sql`${table.notesVersion} >= 0`),
@@ -62,6 +63,25 @@ export const studentPreferences = sqliteTable('student_preferences', {
   check('preferences_language', sql`${table.language} IN ('id', 'en')`),
   check('preferences_motion', sql`${table.reducedMotion} IN (0, 1)`),
   check('preferences_version', sql`${table.version} > 0`),
+]);
+
+export const tasks = sqliteTable('tasks', {
+  id: text('id').primaryKey(),
+  studentId: text('student_id').notNull(),
+  planId: text('plan_id'),
+  title: text('title').notNull(),
+  notes: text('notes').notNull().default(''),
+  dueDate: text('due_date').notNull().default(''),
+  completed: integer('completed', { mode: 'boolean' }).notNull().default(false),
+  version: integer('version').notNull().default(0),
+  createdAt: text('created_at').notNull(),
+}, table => [
+  index('tasks_student_plan').on(table.studentId, table.planId),
+  foreignKey({ columns: [table.studentId, table.planId], foreignColumns: [plans.studentId, plans.id] }),
+  check('tasks_title_length', sql`length(trim(${table.title})) BETWEEN 1 AND 180`),
+  check('tasks_notes_length', sql`length(${table.notes}) <= 2000`),
+  check('tasks_completed', sql`${table.completed} IN (0, 1)`),
+  check('tasks_version', sql`${table.version} >= 0`),
 ]);
 
 export const awards = sqliteTable('awards', {

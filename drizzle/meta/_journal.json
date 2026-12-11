@@ -43,6 +43,13 @@
       "when": 1796939153564,
       "tag": "0005_nebulous_midnight",
       "breakpoints": true
+    },
+    {
+      "idx": 6,
+      "version": "6",
+      "when": 1796951627825,
+      "tag": "0006_fuzzy_inhumans",
+      "breakpoints": true
     }
   ]
 }

@@ -15,7 +15,7 @@ export type Plan = Awaited<ReturnType<typeof getPlan>>;
 export function PreparationBar({ completed, label }: { completed: number; label: string }) {
   return <div role="progressbar" aria-label={label} aria-valuenow={completed} aria-valuemin={0} aria-valuemax={5} className="h-[7px] overflow-hidden rounded-[4px] bg-[#e7ddd2]"><span className="motion-element block h-full rounded-[4px] bg-[#bd461b] transition-[width] duration-220 ease-nextmajor" style={{ width: `${completed * 20}%` }}/></div>;
 }
-export function PlanPreparation({ plan }: { plan: Plan }) {
+export function PlanPreparation({ plan, children }: { plan: Plan; children?: React.ReactNode }) {
   const { lang } = Route.useSearch();
   const t = (id: string, en: string) => lang === 'en' ? en : id;
   const { sessionId, account, refresh } = usePlanAccount();
@@ -56,6 +56,7 @@ export function PlanPreparation({ plan }: { plan: Plan }) {
         </fieldset>
         {checks.isPending && <p role="status">{t('Menyimpan persiapan…', 'Saving preparation…')}</p>}
         {checks.isError && <p role="alert">{t('Persiapan belum tersimpan. Coba tandai lagi.', 'Preparation not saved. Try marking the task again.')}</p>}
+        {children}
       </section>
       <aside className="min-w-0 self-start rounded-xl bg-[#f7f3ee] p-[18px]">
         <h3 className="mb-2 text-[16px] leading-[1.25] font-bold">{t('Ritmemu, rencanamu.', 'Your pace, your plan.')}</h3>
