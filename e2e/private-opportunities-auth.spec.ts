@@ -53,6 +53,17 @@ test.describe('private Opportunities: real Clerk sessions and local D1', () => {
     expect(await page.getByRole('dialog').last().evaluate(el => el.getAnimations().every(animation => animation.playState !== 'running'))).toBe(true);
   });
 
+  test('the Plans chooser closes after a confirmed private creation and opens only the saved Plan', async ({ page }) => {
+    await login(page, studentA!); await page.goto('/plans?lang=en');
+    await page.getByRole('button', { name: 'Add plan', exact: true }).click();
+    await page.getByRole('dialog').getByRole('button', { name: /Add your own opportunity/ }).click();
+    await fill(page, 'From the Plans chooser'); await save(page).click();
+    await expect(page).toHaveURL(/\/plans\//);
+    await expect(page.getByRole('dialog')).toHaveCount(1);
+    await expect(page.getByRole('heading', { name: 'From the Plans chooser', exact: true })).toBeFocused();
+    await expect(page.getByRole('heading', { name: 'Where would you like to start?', exact: true })).toHaveCount(0);
+  });
+
   test('invalid input and failed saves retain drafts; double writes reopen the same Plan without replay', async ({ page, context }) => {
     await login(page, studentA!); await open(page); await fill(page);
     const form = page.getByRole('form'); await form.locator('[name="url"]').fill('javascript:alert(1)'); await save(page).click();

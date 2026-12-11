@@ -19,7 +19,7 @@ declare module '@tanstack/react-router' {
   interface HistoryState { privateOpportunitySaved?: string }
 }
 
-export function PrivateOpportunityDialog({ plan, children, textTrigger = false, triggerClassName }: { plan?: Plan; children?: ReactNode; textTrigger?: boolean; triggerClassName?: string }) {
+export function PrivateOpportunityDialog({ plan, children, textTrigger = false, triggerClassName, onSaved }: { plan?: Plan; children?: ReactNode; textTrigger?: boolean; triggerClassName?: string; onSaved?: () => void }) {
   const { sessionId } = usePlanAccount();
   const { lang } = Route.useSearch();
   const [open, setOpen] = useState(false);
@@ -28,7 +28,7 @@ export function PrivateOpportunityDialog({ plan, children, textTrigger = false, 
   if (!sessionId) return null;
   return <><Dialog open={open} onOpenChange={setOpen}>
     <DialogTrigger render={<Button ref={trigger} variant={textTrigger ? 'ghost' : 'outline'} className={triggerClassName ?? (textTrigger ? 'min-h-11 py-2 font-[650] text-[#9a3717]' : '')}/>}>{children ?? (plan ? lang === 'en' ? 'Edit information' : 'Ubah informasi' : lang === 'en' ? 'Add your own opportunity' : 'Tambahkan peluang sendiri')}</DialogTrigger>
-    {open && <PrivateForm key={sessionId} sessionId={sessionId} plan={plan} finalFocus={trigger} close={() => { setSaved(true); setOpen(false); }}/>}
+    {open && <PrivateForm key={sessionId} sessionId={sessionId} plan={plan} finalFocus={trigger} close={() => { setSaved(true); setOpen(false); onSaved?.(); }}/>}
   </Dialog>{saved && <span role="status">{lang === 'en' ? 'Your personal opportunity is saved.' : 'Peluang pribadimu tersimpan.'}</span>}</>;
 }
 const fieldClass = 'block gap-0 mb-[18px] min-w-0 [&>label]:mb-[7px] [&>label]:block [&>label]:text-[14px] [&>label]:font-[650] [&>small]:mt-[6px] [&>small]:block [&>small]:text-[13px] [&>small]:leading-[1.55] [&>small]:text-muted-foreground';
