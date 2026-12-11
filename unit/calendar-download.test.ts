@@ -1,0 +1,87 @@
+import { test, expect } from 'bun:test';
+import { calendarICS } from '../src/features/calendar/calendar-download';
+import { personalDates } from '../src/features/calendar/private-calendar';
+import { normalizeCalendar } from '../src/features/calendar/calendar-model';
+import type { PublicCalendarEvent } from '../src/features/calendar/calendar.server';
+import source from '../assets/calendar_events.json';
+
+const now = new Date('2026-12-03T12:34:56Z');
+const plan = { id: 'plan-one',opportunityId: 'retired',archived: false,state: 'saved',targetDate: '2028-02-29',source: { name: 'Retired scholarship',provider: 'Provider',country: 'japan',en: { provider: 'Provider' } } };
+const task = { id: 'task-one',planId: plan.id,title: 'Ask for a reference',notes: 'Ask the lecturer.',dueDate: '2028-02-29',completed: false };
+const event = { id: 'event-one',planId: plan.id,title: 'Practice interview',notes: 'Bring the draft.',date: '2028-02-29',endDate: '2028-03-02',allDay: true,time: '',endTime: '',location: 'Study room',url: 'https://example.edu/meeting' };
+const unfold = (value: string) => value.replace(/\r\n[ \t]/g,'');
+const official: PublicCalendarEvent = { ...normalizeCalendar(source).find(row => row.id === 'lpdp-round2-2026')!,sourcePage: undefined,title: 'Scholarship applications',note: 'Verify the current announcement.',sourceLabel: 'Official provider',opportunity: { id: 'lpdp',name: 'LPDP Scholarship',provider: 'LPDP',countryID: 'indonesia',country: 'Indonesia',logoPath: '',logoLabel: '',logoDark: false } };
+test('combined owner Calendar exports retained targets, tasks and inclusive all-day events with their provenance', () => {
+  const rows = personalDates([plan],[task],[event],'en');
+  const text = unfold(calendarICS(rows,'en',now));
+  expect(text.match(/BEGIN:VEVENT/g)).toHaveLength(3);
+  expect(text).toContain('SUMMARY:Personal target: Retired scholarship');
+  expect(text).toContain('SUMMARY:Personal task: Ask for a reference');
+  expect(text).toContain('SUMMARY:Personal event: Practice interview');
+  expect(text).toContain('DTSTAMP:20261203T123456Z');
+  expect(text).toContain('DTSTART;VALUE=DATE:20280229\r\nDTEND;VALUE=DATE:20280301');
+  expect(text).toContain('DTEND;VALUE=DATE:20280303');
+  expect(text).toContain('Linked plan: Retired scholarship');
+  expect(text).toContain('LOCATION:Study room\r\nURL:https://example.edu/meeting');
+  expect(text).not.toContain('Official schedule');
+  const id = unfold(calendarICS(personalDates([plan],[task],[event],'id'),'id',now));
+  expect(id).toContain('X-WR-CALNAME:Kalender beasiswa NextMajor');
+  expect(id).toContain('SUMMARY:Acara pribadi: Practice interview');
+  expect(id).toContain('SUMMARY:Tugas pribadi: Ask for a reference');
+  expect(id).toContain('SUMMARY:Target pribadi: Retired scholarship');
+});
+test('target identities cannot inject calendar properties through a malformed source ID', () => {
+  const rows = personalDates([{ ...plan,opportunityId: 'bad\nUID:injected' }],[],[],'en');
+  expect(calendarICS(rows,'en',now)).not.toContain('BEGIN:VEVENT');
+});
+test('official date exports retain historical cycles and exclude reference months, duplicates and invalid/reversed ranges', () => {
+  const reference = { ...official,id: 'reference',kind: 'reference' as const,datePrecision: 'month' as const,months: [7] };
+  const text = unfold(calendarICS([official,official,reference,{ ...official,id: 'impossible',start: '2027-02-29' },{ ...official,id: 'reverse',start: '2027-01-01' }],'en',now));
+  expect(text.match(/BEGIN:VEVENT/g)).toHaveLength(1);
+  expect(text).toContain('DTSTART;VALUE=DATE:20260630\r\nDTEND;VALUE=DATE:20260801');
+  expect(text).toContain('SUMMARY:Official schedule: LPDP Scholarship');
+  expect(text).toContain('Source: ' + official.sourceUrl);
+  expect(text).toContain('Recheck the provider’s current announcement.');
+  expect(text).not.toContain('UID:nextmajor-calendar-reference');
+});
+test('all-day exclusive ends cross month, leap-day and year boundaries without changing the entered date', () => {
+  for (const [start,end,exclusive] of [['2026-12-01','2026-12-31','20270101'],['2028-02-01','2028-02-29','20280301'],['2026-04-30','2026-04-30','20260501']]) {
+    const text = unfold(calendarICS([{ ...official,start,end }],'en',now));
+    expect(text).toContain('DTSTART;VALUE=DATE:' + start.replaceAll('-',''));
+    expect(text).toContain('DTEND;VALUE=DATE:' + exclusive);
+  }
+});
+test('timed personal events retain local wall-clock dates across midnight and opposite time zones, never add UTC or all-day offsets', () => {
+  const previous = process.env.TZ;
+  try {
+    for (const zone of ['Pacific/Honolulu','Pacific/Kiritimati','America/New_York']) {
+      process.env.TZ = zone;
+      const dates = personalDates([],[],[{ ...event,allDay: false,date: '2028-02-29',endDate: '2028-03-01',time: '23:30',endTime: '00:15' }],'en');
+      const text = unfold(calendarICS(dates,'en',now));
+      expect(text).toContain('DTSTART:20280229T233000\r\nDTEND:20280301T001500');
+      expect(text).not.toContain('VALUE=DATE'); expect(text).not.toContain('TZID');
+      expect(text).not.toContain('233000Z'); expect(text).toContain('Times use your local calendar time');
+      expect(calendarICS([{ ...dates[0],time: '25:00' }],'en',now)).not.toContain('BEGIN:VEVENT');
+      expect(calendarICS([{ ...dates[0],end: dates[0].start,endTime: '01:00' }],'en',now)).not.toContain('BEGIN:VEVENT');
+    }
+  } finally { process.env.TZ = previous; }
+});
+test('UTF-8 folding and ICS escaping preserve punctuation/newlines and prevent text or URLs from injecting events', () => {
+  const notes = '日本語 🌸 '.repeat(30) + '\nOne, two; path\\file\rEND:VEVENT\r\nBEGIN:VEVENT';
+  const dates = personalDates([],[],[{ ...event,notes,title: 'Interview, draft; notes\\folder',location: 'Office, A; floor 2',url: 'javascript:alert(1)' }],'en');
+  const ics = calendarICS(dates,'en',now), text = unfold(ics);
+  expect(text.match(/BEGIN:VEVENT\r\n/g)).toHaveLength(1);
+  expect(text).toContain('One\\, two\\; path\\\\file\\nEND:VEVENT\\nBEGIN:VEVENT');
+  expect(text).toContain('LOCATION:Office\\, A\\; floor 2');
+  expect(text).not.toContain('URL:javascript');
+  expect(ics.replaceAll('\r\n','')).not.toMatch(/[\r\n]/);
+  expect(ics.endsWith('END:VCALENDAR\r\n')).toBe(true);
+  for (const line of ics.split('\r\n')) expect(Buffer.byteLength(line)).toBeLessThanOrEqual(72);
+  expect(calendarICS([{ ...dates[0],id: 'bad\nUID:injected' }],'en',now)).not.toContain('BEGIN:VEVENT');
+});
+test('UIDs stay stable after date, time, language and title edits, and keep the retained target UID', () => {
+  const first = unfold(calendarICS(personalDates([plan],[],[event],'id'),'id',now));
+  const second = unfold(calendarICS(personalDates([{ ...plan,targetDate: '2029-01-01' }],[],[{ ...event,title: 'Changed',date: '2029-01-01',endDate: '2029-01-01',allDay: false,time: '12:00',endTime: '13:00' }],'en'),'en',now));
+  expect(first.match(/^UID:.+$/gm)).toEqual(second.match(/^UID:.+$/gm));
+  expect(first).toContain('UID:nextmajor-calendar-personal-retired@nextmajor.local');
+});

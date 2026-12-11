@@ -7,7 +7,7 @@ import { cn } from '../../lib/utils';
 import { formatDate, status } from './calendar-model';
 import type { PersonalDate } from './private-calendar';
 
-export function PersonalDateCard({ event, today, onEdit, onRemove }: { event: PersonalDate; today: string; onEdit: (element: HTMLElement) => void; onRemove: (element: HTMLElement) => void }) {
+export function PersonalDateCard({ event, today, onEdit, onRemove, download }: { event: PersonalDate; today: string; onEdit: (element: HTMLElement) => void; onRemove: (element: HTMLElement) => void; download: React.ReactNode }) {
   const search = Route.useSearch(), { lang } = search, t = (id: string, en: string) => lang === 'en' ? en : id;
   const state = status(event,today), isEvent = event.subtype === 'event', isTask = event.subtype === 'task';
   const label = isEvent ? t('Acara pribadi','Personal event') : isTask ? t('Tugas pribadi','Personal task') : t('Target pribadi','Personal target');
@@ -25,7 +25,7 @@ export function PersonalDateCard({ event, today, onEdit, onRemove }: { event: Pe
     {event.location && <p className="mb-3 flex items-start gap-[7px] text-[14px] leading-[1.6] text-[#526154] wrap-anywhere [&>.icon]:mt-[3px] [&>.icon]:size-[18px] [&>.icon]:shrink-0"><Icon name="location"/>{event.location}</p>}
     {event.note && <p className="text-[14px] leading-[1.65] whitespace-pre-wrap text-muted-foreground wrap-anywhere">{event.note}</p>}
     <div className="calendar-provenance mt-4 border-t border-[#e5e5dc] pt-3 text-[14px] leading-[1.6] text-[#605a4e] wrap-anywhere">{t('Ditambahkan olehmu · Hanya untuk perencanaan pribadi','Added by you · For personal planning')}</div>
-    <div className="mt-4 flex flex-wrap items-center gap-x-[13px] gap-y-2 [&_button]:min-h-11 [&_button]:text-[14px]">{isEvent || isTask ? <Button variant="outline" onClick={edit}>{isEvent ? t('Edit acara','Edit event') : t('Edit tugas','Edit task')}</Button> : planLink(t('Buka rencana','Open plan'),buttonVariants({ variant: 'outline' }))}{isEvent && <button className="min-h-11 text-[14px] font-[650] text-[#943d29] hover:underline" onClick={event => onRemove(event.currentTarget)}>{t('Hapus acara','Delete event')}</button>}</div>
+    <div className="mt-4 flex flex-wrap items-center gap-x-[13px] gap-y-2 [&_button]:min-h-11 [&_button]:text-[14px]">{isEvent || isTask ? <Button variant="outline" onClick={edit}>{isEvent ? t('Edit acara','Edit event') : t('Edit tugas','Edit task')}</Button> : planLink(t('Buka rencana','Open plan'),buttonVariants({ variant: 'outline' }))}{isEvent && <button className="min-h-11 text-[14px] font-[650] text-[#943d29] hover:underline" onClick={event => onRemove(event.currentTarget)}>{t('Hapus acara','Delete event')}</button>}{download}</div>
     {event.url && <a href={event.url} target="_blank" rel="noopener noreferrer" className="mt-[6px] inline-flex min-h-11 items-center gap-[6px] py-2 text-[14px] leading-[1.5] text-[#5d5149] underline underline-offset-[3px] [&>.icon]:size-[15px]">{t('Buka tautanmu','Open your link')}<Icon name="external"/><span className="sr-only">{t('(tab baru)','(new tab)')}</span></a>}
   </article>;
 }

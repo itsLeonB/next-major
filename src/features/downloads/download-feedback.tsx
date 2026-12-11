@@ -1,0 +1,12 @@
+import { useEffect, useState } from 'react';
+import { createPortal } from 'react-dom';
+import { Icon } from '../../components/icon';
+import { cn } from '../../lib/utils';
+
+export function DownloadFeedback({ message, inDialog = false }: { message: string; inDialog?: boolean }) {
+  const [visible,setVisible] = useState(true);
+  useEffect(() => { const timer = setTimeout(() => setVisible(false),4200); return () => clearTimeout(timer); },[]);
+  if (!visible) return null;
+  const feedback = <p role="status" aria-live="polite" aria-atomic="true" className={cn('motion-element flex items-center gap-[10px] rounded-[10px] border text-[14px] motion-safe:animate-reveal [&>.icon]:size-[19px]',inDialog ? 'col-span-full border-[#d4c4b6] bg-[#f4eee7] px-3 py-[10px] text-[#5d5149]' : 'max-w-[420px] border-[#506274] bg-foreground px-[17px] py-[14px] text-white shadow-[0_8px_24px_#20344625]')}><Icon name="check"/><span>{message}</span></p>;
+  return inDialog ? feedback : createPortal(<div className="pointer-events-none fixed right-6 bottom-6 z-40 max-w-[calc(100%-32px)] [@media(width<=760px)]:right-[14px] [@media(width<=760px)]:bottom-[calc(98px+env(safe-area-inset-bottom,0px))]">{feedback}</div>,document.body);
+}

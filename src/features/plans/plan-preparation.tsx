@@ -10,12 +10,13 @@ import { CHECK_TEXT } from './preparation-copy';
 import { usePlanAccount, usePendingFocus } from './use-plan-account';
 import { RewardFeedback } from './reward-feedback';
 import { PlanTarget, PlanSubmission } from './plan-lifecycle';
+import { PlanDownload, EssayOutline } from './plan-download-controls';
 
 export type Plan = Awaited<ReturnType<typeof getPlan>>;
 export function PreparationBar({ completed, label }: { completed: number; label: string }) {
   return <div role="progressbar" aria-label={label} aria-valuenow={completed} aria-valuemin={0} aria-valuemax={5} className="h-[7px] overflow-hidden rounded-[4px] bg-[#e7ddd2]"><span className="motion-element block h-full rounded-[4px] bg-[#bd461b] transition-[width] duration-220 ease-nextmajor" style={{ width: `${completed * 20}%` }}/></div>;
 }
-export function PlanPreparation({ plan, children }: { plan: Plan; children?: React.ReactNode }) {
+export function PlanPreparation({ plan, children, onDownloadFeedback }: { plan: Plan; children?: React.ReactNode; onDownloadFeedback: (message: string) => void }) {
   const { lang } = Route.useSearch();
   const t = (id: string, en: string) => lang === 'en' ? en : id;
   const { sessionId, account, refresh } = usePlanAccount();
@@ -56,12 +57,14 @@ export function PlanPreparation({ plan, children }: { plan: Plan; children?: Rea
         </fieldset>
         {checks.isPending && <p role="status">{t('Menyimpan persiapan…', 'Saving preparation…')}</p>}
         {checks.isError && <p role="alert">{t('Persiapan belum tersimpan. Coba tandai lagi.', 'Preparation not saved. Try marking the task again.')}</p>}
+        <EssayOutline textLink/>
         {children}
       </section>
       <aside className="min-w-0 self-start rounded-xl bg-[#f7f3ee] p-[18px]">
         <h3 className="mb-2 text-[16px] leading-[1.25] font-bold">{t('Ritmemu, rencanamu.', 'Your pace, your plan.')}</h3>
         <PlanTarget key={'target-' + plan.id} plan={plan}/>
         <PlanNotes key={plan.id} plan={plan}/>
+        <PlanDownload planId={plan.id} onFeedback={onDownloadFeedback}/>
         <PlanSubmission key={'submission-' + plan.id} plan={plan}/>
       </aside>
     </div>
