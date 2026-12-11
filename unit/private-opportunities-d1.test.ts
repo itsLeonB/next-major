@@ -45,7 +45,7 @@ test('private creation atomically opens one shared Plan on repeated and concurre
   const publicRows = await db.prepare("SELECT id FROM catalog_opportunities WHERE id = 'manual-test'").all();
   expect(publicRows.results).toHaveLength(0);
   // Even a Catalog ID collision cannot turn an unowned private ID into a public save.
-  await db.prepare("INSERT INTO catalog_opportunities SELECT 'manual-test', json_set(source, '$.id','manual-test'), country_source, calendar_source, catalog_meta, sources, logo_path FROM catalog_opportunities LIMIT 1").run();
+  await db.prepare("INSERT INTO catalog_opportunities (id, source, country_source, calendar_source, catalog_meta, sources, logo_path) SELECT 'manual-test', json_set(source, '$.id','manual-test'), country_source, calendar_source, catalog_meta, sources, logo_path FROM catalog_opportunities LIMIT 1").run();
   expect(await saveCatalogPlans(db, 'b', ['manual-test'])).toBeNull();
   expect((await selectPlans(db, 'a'))[0].source.name).toBe('Edited scholarship');
 });

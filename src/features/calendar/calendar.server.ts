@@ -1,7 +1,7 @@
 import '@tanstack/react-start/server-only';
 import { env } from 'cloudflare:workers';
 import { drizzle } from 'drizzle-orm/d1';
-import { inArray } from 'drizzle-orm';
+import { eq, inArray } from 'drizzle-orm';
 import { z } from 'zod';
 import { catalogDocuments, opportunities } from '../../db/schema';
 import { localize } from '../catalog/catalog.server';
@@ -10,9 +10,9 @@ import { normalizeCalendar } from './calendar-model';
 
 export async function readCalendar(language: Language) {
   const db = drizzle(env.DB);
-  const [documents, rows] = await Promise.all([
+  const [documents, rows] = await db.batch([
     db.select().from(catalogDocuments).where(inArray(catalogDocuments.id, ['calendar', 'countries'])),
-    db.select().from(opportunities),
+    db.select().from(opportunities).where(eq(opportunities.active, true)),
   ]);
   const events = normalizeCalendar(documents.find(document => document.id === 'calendar')?.source);
   if (new Set(events.map(event => event.id)).size !== events.length) throw new Error('Duplicate calendar ID');

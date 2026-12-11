@@ -12,6 +12,7 @@ export const catalogDocuments = sqliteTable('catalog_documents', {
 
 export const opportunities = sqliteTable('catalog_opportunities', {
   id: text('id').primaryKey(),
+  active: integer('active', { mode: 'boolean' }).notNull().default(true),
   source: text('source', { mode: 'json' }).$type<OpportunitySource>().notNull(),
   countrySource: text('country_source', { mode: 'json' }).$type<CountrySource>().notNull(),
   calendarSource: text('calendar_source', { mode: 'json' }).$type<unknown[]>().notNull(),

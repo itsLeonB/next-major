@@ -4,6 +4,7 @@ import { join } from 'node:path';
 import { getPlatformProxy } from 'wrangler';
 import { saveCatalogPlans, selectPlans, recordCheck, writeNotes, readProgress } from '../src/features/plans/plans.store.server';
 import { importOpportunity } from '../scripts/import-opportunity';
+import { seedPreRetirementCatalog } from './fixtures/pre-retirement-catalog';
 
 let proxy: Awaited<ReturnType<typeof getPlatformProxy<Env>>>;
 let db: D1Database;
@@ -21,9 +22,10 @@ beforeAll(async () => {
   expect(migrate(['--config', configPath]).exitCode).toBe(0);
   proxy = await getPlatformProxy<Env>({ persist: { path: join(path, 'v3') } });
   db = proxy.env.DB;
-  await importOpportunity(db);
+  await seedPreRetirementCatalog(db);
   await db.prepare("INSERT INTO plans (id, student_id, opportunity_id, last_source, logo_path, created_at) SELECT 'preparation-migration', 'migration-owner', id, source, logo_path, '2026-07-01' FROM catalog_opportunities WHERE id = 'mext'").run();
   expect(migrate().exitCode).toBe(0);
+  await importOpportunity(db);
   expect((await selectPlans(db, 'migration-owner'))[0]).toMatchObject({ id: 'preparation-migration', notes: '', notesVersion: 0, checks: { eligibility: false, cv: false, academic: false, statement: false, reference: false } });
   expect(migrate().exitCode).toBe(0);
 }, 60_000);

@@ -39,10 +39,10 @@ export function OpportunityDetail({ id, language, finalFocus, onCalendar }: { id
   const goals = useQuery({ ...goalsQuery(sessionId ?? ''), enabled: Boolean(sessionId) });
   const { motion } = RootRoute.useSearch();
   const query = useQuery(opportunityQuery(language, id));
-  const p = query.data;
+  const p = query.isError ? undefined : query.data;
   const reasons = p ? preferenceReasons(p, goals.data?.profile ?? emptyProfile, language) : [];
   const t = (id: string, en: string) => language === 'en' ? en : id;
-  return <CatalogModal language={language} finalFocus={finalFocus} title={p?.name || t('Memuat peluang…','Loading opportunities…')} description={p ? p.country + ' · ' + p.levels.map(level => degreeText({ levels: [level] }, language)).join(' / ') : ''} footer={<><DialogClose render={<Button variant="outline"/>}>{t('Kembali','Back')}</DialogClose><SavePlanButton opportunityId={id} name={p?.name || id}>{t('Simpan & mulai rencana','Save & start a plan')}</SavePlanButton></>}>
+  return <CatalogModal language={language} finalFocus={finalFocus} title={p?.name || t('Memuat peluang…','Loading opportunities…')} description={p ? p.country + ' · ' + p.levels.map(level => degreeText({ levels: [level] }, language)).join(' / ') : ''} footer={<><DialogClose render={<Button variant="outline"/>}>{t('Kembali','Back')}</DialogClose>{p && <SavePlanButton opportunityId={id} name={p.name}>{t('Simpan & mulai rencana','Save & start a plan')}</SavePlanButton>}</>}>
     {!p ? <QueryFeedback language={language} error={query.isError} retry={() => void query.refetch()}/> : <>
       <div className="mb-5 flex flex-wrap items-center gap-[18px]"><Logo opportunity={p}/><div><Badge>{p.type === 'university' ? t('Kampus','University') : t('Beasiswa','Scholarship')}</Badge><p className="mt-[7px] text-[14px] text-muted-foreground">{p.provider} · {p.country}</p></div></div>
       <p className="mb-5 text-[16px] text-[#4b5d6a]">{p.summary}</p>
@@ -61,7 +61,7 @@ export function ComparisonDetail({ ids, language, finalFocus }: { ids: string[];
   const goals = useQuery({ ...goalsQuery(sessionId ?? ''), enabled: Boolean(sessionId) });
   const query = useQuery(comparisonQuery(language, ids));
   const t = (id: string, en: string) => language === 'en' ? en : id;
-  const list = query.data;
+  const list = query.isError ? undefined : query.data;
   const rows: [string, (p: PublicOpportunity) => string][] = [
     [t('Peringkat QS','QS rank'), p => p.qsRank ? `${p.qsYear} · ${p.qsRank}` : t('Tidak tercantum','Not listed')],
     ...(list?.some(p => p.theRank) ? [[t('Peringkat THE','THE rank'), (p: PublicOpportunity) => p.theRank ? `${p.theYear} · ${p.theRank}` : t('Tidak tercantum','Not listed')] as [string, (p: PublicOpportunity) => string]] : []),
@@ -71,7 +71,7 @@ export function ComparisonDetail({ ids, language, finalFocus }: { ids: string[];
     [t('Jadwal','Schedule'), () => t('Mengikuti jalur dan program resmi','Depends on the official program and application route')],
     [t('Preferensi kamu','Your preferences'), p => preferenceReasons(p, goals.data?.profile ?? emptyProfile, language).join(' · ') || t('Belum ada preferensi yang cocok','No matching preferences yet')],
   ];
-  return <CatalogModal wide language={language} finalFocus={finalFocus} title={t('Pilihan yang lebih matang.','More informed choices.')} description={t(`Bandingkan ${ids.length} peluang, lalu simpan pilihanmu untuk diperiksa lebih lanjut.`,`Compare ${ids.length} opportunities, then save your choices for a closer look.`)} footer={<><DialogClose render={<Button variant="outline"/>}>{t('Tinjau lagi','Review again')}</DialogClose><ComparisonSave ids={ids}/></>}>
+  return <CatalogModal wide language={language} finalFocus={finalFocus} title={t('Pilihan yang lebih matang.','More informed choices.')} description={t(`Bandingkan ${ids.length} peluang, lalu simpan pilihanmu untuk diperiksa lebih lanjut.`,`Compare ${ids.length} opportunities, then save your choices for a closer look.`)} footer={<><DialogClose render={<Button variant="outline"/>}>{t('Tinjau lagi','Review again')}</DialogClose>{list && <ComparisonSave ids={ids}/>}</>}>
     {!list ? <QueryFeedback language={language} error={query.isError} retry={() => void query.refetch()}/> : <>
       <p className="mb-[10px] hidden text-[13px] text-muted-foreground [@media(width<=760px)]:block">{t('Geser tabel ke samping untuk melihat setiap pilihan.','Swipe the table sideways to see each choice.')}</p>
       <div role="region" aria-label={t('Tabel perbandingan, geser ke samping untuk melihat semua pilihan','Comparison table, scroll horizontally to see every choice')} tabIndex={0} className="overflow-x-auto rounded-xl border border-border"><table className="w-full min-w-[560px] border-collapse text-[14px] [&_th]:bg-muted [&_th]:font-bold [&_th]:first:w-[140px] [&_th]:first:min-w-[110px] [&_td]:min-w-[175px] [&_td]:bg-white [&_th:not(:first-child)]:min-w-[175px] [&_th]:border-r [&_th]:border-b [&_th]:border-border [&_th]:p-[14px] [&_th]:text-left [&_th]:align-top [&_td]:border-r [&_td]:border-b [&_td]:border-border [&_td]:p-[14px] [&_td]:align-top"><caption className="sr-only">{t('Perbandingan peluang pilihanmu','Comparison of your selected opportunities')}</caption><thead><tr><th scope="col">{t('Aspek','Aspect')}</th>{list.map(p => <th scope="col" key={p.id}><div className="mb-[10px]"><Logo opportunity={p}/></div><h3 className="leading-[1.25] font-bold tracking-[-.015em]">{p.name}</h3></th>)}</tr></thead><tbody>{rows.map(([label, read]) => <tr key={label}><th scope="row">{label}</th>{list.map(p => <td key={p.id}>{read(p)}</td>)}</tr>)}<tr><th scope="row">{t('Sumber','Source')}</th>{list.map(p => <td key={p.id}><a className="text-[#9a3717] underline underline-offset-[3px]" href={p.url} target="_blank" rel="noopener noreferrer">{t('Situs resmi','Official website')}<span className="sr-only"> {p.name} {t('(tab baru)','(new tab)')}</span></a></td>)}</tr></tbody></table></div>

@@ -10,20 +10,20 @@ import { preparationProgress, levelInfo, type CheckKey } from './preparation';
 export async function selectPlans(binding: D1Database, studentId: string, planId?: string) {
   const db = drizzle(binding);
   const [rows, earned] = await db.batch([
-    db.select({ plan: plans, current: sql`${opportunities.source}`.mapWith(opportunities.source).as('current_source'), currentLogo: sql<string>`${opportunities.logoPath}`.as('current_logo'), country: sql`${opportunities.countrySource}`.mapWith(opportunities.countrySource).as('current_country') })
+    db.select({ plan: plans, active: opportunities.active, current: sql`${opportunities.source}`.mapWith(opportunities.source).as('current_source'), currentLogo: sql<string>`${opportunities.logoPath}`.as('current_logo'), country: sql`${opportunities.countrySource}`.mapWith(opportunities.countrySource).as('current_country') })
       .from(plans).leftJoin(opportunities, eq(plans.opportunityId, opportunities.id))
       .where(and(eq(plans.studentId, studentId), planId ? eq(plans.id, planId) : undefined))
       .orderBy(desc(plans.createdAt), plans.id),
     db.select({ key: awards.key }).from(awards).where(eq(awards.studentId, studentId)),
   ]);
   const keys = new Set(earned.map(award => award.key));
-  return rows.map(({ plan, current, currentLogo, country }) => {
+  return rows.map(({ plan, active, current, currentLogo, country }) => {
     const isPrivate = plan.opportunityId.startsWith('manual-');
     const source = isPrivate ? storedPrivateSource.parse(plan.lastSource) : opportunitySource.parse(current ?? plan.lastSource);
     const privateCountry = isPrivate ? countryChoices.find(country => country.id === source.country) : null;
     return {
       id: plan.id, opportunityId: plan.opportunityId, state: plan.state, archived: plan.archived, targetDate: plan.targetDate, submittedAt: plan.submittedAt,
-      isPrivate, privateVersion: plan.privateVersion,
+      isPrivate, unavailable: !isPrivate && !active, privateVersion: plan.privateVersion,
       source: { name: source.name, provider: source.provider, summary: source.summary, country: source.country, type: source.type, levels: source.levels, url: source.url, en: { provider: source.en.provider, summary: source.en.summary } },
       country: { id: privateCountry?.name ?? country?.name ?? source.country, en: privateCountry?.en ?? country?.en ?? source.country },
       logoPath: isPrivate ? plan.logoPath : currentLogo ?? plan.logoPath, checks: plan.checks, notes: plan.notes, notesVersion: plan.notesVersion,
@@ -46,7 +46,7 @@ export async function readProgress(binding: D1Database, studentId: string) {
 export async function saveCatalogPlans(binding: D1Database, studentId: string, opportunityIds: string[], comparison = false) {
   const db = drizzle(binding);
   const existing = await db.select().from(plans).where(and(eq(plans.studentId, studentId), inArray(plans.opportunityId, opportunityIds)));
-  const catalog = await db.select().from(opportunities).where(inArray(opportunities.id, opportunityIds.filter(id => !id.startsWith('manual-'))));
+  const catalog = await db.select().from(opportunities).where(and(eq(opportunities.active, true), inArray(opportunities.id, opportunityIds.filter(id => !id.startsWith('manual-')))));
   if (opportunityIds.some(id => !existing.some(plan => plan.opportunityId === id) && !catalog.some(row => row.id === id))) return null;
   const now = new Date().toISOString();
   const inserts = catalog.map(opportunity => db.insert(plans).values({
