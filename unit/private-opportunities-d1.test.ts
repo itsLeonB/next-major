@@ -53,7 +53,9 @@ test('private creation atomically opens one shared Plan on repeated and concurre
 test('lost creation response keeps changed retries as conflicts until a versioned edit', async () => {
   const first = (await createPrivate(db, 'retry-owner', { ...input, opportunityId: 'manual-retry' }))!;
   const changed = { ...input, opportunityId: 'manual-retry', details: { ...details, name: 'Corrected draft', country: 'indonesia' }, notes: 'Corrected notes', targetDate: '2028-02-29' };
-  expect(await createPrivate(db, 'retry-owner', changed)).toMatchObject({ status: 'conflict', plan: { id: first.plan.id, source: { name: details.name }, notes: input.notes } });
+  const retried = await createPrivate(db, 'retry-owner', changed);
+  expect(retried).toMatchObject({ status: 'conflict', plan: { opportunityId: 'manual-retry', source: { name: details.name }, notes: input.notes } });
+  expect(retried!.plan.id).toBe(first.plan.id);
   expect(await createPrivate(db, 'retry-owner', { ...input, opportunityId: 'manual-retry' })).toMatchObject({ status: 'saved', plan: { id: first.plan.id } });
   expect(await editPrivate(db, 'retry-owner', { ...changed, planId: first.plan.id, version: first.plan.privateVersion, notesVersion: first.plan.notesVersion, expectedTargetDate: first.plan.targetDate })).toMatchObject({ status: 'saved', plan: { source: { name: 'Corrected draft', country: 'indonesia' }, notes: 'Corrected notes', targetDate: '2028-02-29' } });
   expect(await createPrivate(db, 'retry-owner', { ...input, opportunityId: 'manual-retry' })).toMatchObject({ status: 'conflict', plan: { source: { name: 'Corrected draft' }, privateVersion: 1 } });
