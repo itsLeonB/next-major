@@ -55,6 +55,8 @@ for (const lang of ['id', 'en'] as const) {
       const compare = page.getByRole('button', { name: lang === 'en' ? 'Compare (2)' : 'Bandingkan (2)', exact: true });
       await compare.click();
       const parent = page.getByRole('dialog');
+      const table = page.getByRole('region', { name: lang === 'en' ? 'Comparison table, scroll horizontally to see every choice' : 'Tabel perbandingan, geser ke samping untuk melihat semua pilihan', exact: true });
+      await expect(table).toBeVisible();
       await parent.evaluate(async element => { await Promise.all(element.getAnimations().map(animation => animation.finished)); });
       await page.clock.pauseAt(await page.evaluate(() => Date.now() + 1_000));
       await page.getByRole('button', { name: lang === 'en' ? 'Save choices & continue' : 'Simpan pilihan & lanjutkan', exact: true }).click();
@@ -62,7 +64,6 @@ for (const lang of ['id', 'en'] as const) {
       await page.screenshot();
       await expect(child.getByRole('button', { name: lang === 'en' ? 'Close' : 'Tutup', exact: true })).toBeFocused();
       await page.keyboard.press('Escape');
-      const table = page.getByRole('region', { name: lang === 'en' ? 'Comparison table, scroll horizontally to see every choice' : 'Tabel perbandingan, geser ke samping untuk melihat semua pilihan', exact: true });
       await table.click({ position: { x: 4, y: 4 } });
       await expect(table).toBeFocused();
       await page.clock.resume();
