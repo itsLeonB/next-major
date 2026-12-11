@@ -1,0 +1,34 @@
+{
+  "configuredFixture": null,
+  "servedSha256": "c2e12ba68dc45a2b2ac76270b1392850955cbbe287344a4401cd429db874325f",
+  "sourceCommit": "4dc1b942341912c73e571bddf9115cea0392416044b9b8b3d6e97e4262426d40",
+  "hashes": {
+    "dist/index.html": "c2e12ba68dc45a2b2ac76270b1392850955cbbe287344a4401cd429db874325f",
+    "assets/mascot.js": "b0c56da6f8b919215dbfc53a0964e3dadf22884b471a4b1504c405f97b3c5500",
+    "assets/mascot.css": "864ede90740218d7dbcceb536c6c413d51b23fb8d7e24c5b76682f7eeb82fa1d",
+    "assets/qris-demo.svg": "ad8218f51c5e5dfd68fa10d72cbeddcfa47592b616dfaea0532b0b5f45f7efb5",
+    "assets/support.json": "31d61e4085be17cd69463641f8e057d4f6a6971a057d63939e3fdfb2bbf5e294",
+    "assets/majo-v14/coffee.webp": "fed66fb9fba0eca46c848ea2512d8860ad1ee7ca76d6b1cc1d06af9d4e60056d",
+    "assets/majo-v14/noodles.webp": "646d69df0f38609eeeb9679eeba50a0b5bfeb6f89f8a1d2a93862675af6fbd01",
+    "assets/majo-v14/rendang.webp": "a6d71a7936b7f79555f0543f6b550ad60019a61fe1de9d0e663f01e204bb30e9",
+    "src/personal-ui.js": "79e45f5db2c7b5054fea8de3037f4b25576cc25713ea2087a2af7e92e7bfe15b",
+    "src/refinements-v19.css": "9df7ebfe5387f9c475b629e2abdc8064cd47ba451225074d69eb039d98591cb1",
+    "src/support-v15.css": "05a94f51f7465d285d28c961367687163cc34c8105aab57d1583893166f147f2",
+    "src/theme-v14.css": "990de2223916f17c3591fa05229eb578967f373cbab70f0ce0a77352646eb8d3",
+    "scripts/capture-support-reference.ts": "c7fe9064c07220ff4ac32ac112da7d28f72a3f137fbccb1989fe7be320bb7ae7",
+    "e2e/support-capture.css": "63cafabb1e297129b8df3c5171ea81c72a9fa918ef50d7d0595cd34eaf110048"
+  },
+  "browser": "159.0.8154.6",
+  "widths": [
+    390,
+    1440
+  ],
+  "languages": [
+    "id",
+    "en"
+  ],
+  "clock": "2026-07-01T05:00:00Z",
+  "timezone": "Asia/Jakarta",
+  "sharing": "Captured unchanged; only the sharing region is excluded from maintained comparisons.",
+  "regionHarness": "Fixed shell overlays are hidden in meal and motion region captures only. Dialog entry scroll: 800px at 390, 0px at 1440. Support content and source sharing remain unchanged."
+}

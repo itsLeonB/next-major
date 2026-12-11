@@ -32,10 +32,10 @@ export function Shell({ children }: { children: ReactNode }) {
         <Link to="/explore" search={search} className={cn('nav-item', navClass, pathname === '/explore' && 'active')} aria-label={t('Jelajahi','Explore')} aria-current={pathname === '/explore' ? 'page' : undefined}><span><Icon name="compass"/></span><span>{t('Jelajahi','Explore')}</span></Link>
         <Link to="/calendar" search={{ lang, motion: search.motion }} className={cn('nav-item', navClass, pathname === '/calendar' && 'active')} aria-current={pathname === '/calendar' ? 'page' : undefined}><span><Icon name="calendar"/></span><span>{t('Kalender','Calendar')}</span></Link>
         <Link to="/plans" search={search} className={cn("nav-item", navClass)} aria-current={pathname === '/plans' ? 'page' : undefined}><span><Icon name="folder"/></span><span>{t('Rencana','Plans')}</span></Link>
-        <a role="link" aria-disabled="true" title={unavailable} className={cn("nav-item mobile-support min-[761px]:hidden", navClass)}>{support}</a>
+        <Link to="/support" search={search} aria-current={pathname === '/support' ? 'page' : undefined} className={cn("nav-item mobile-support min-[761px]:hidden", navClass)}>{support}</Link>
       </nav>
       <nav className="sidebar-bottom mt-auto flex flex-col gap-[6px] border-t border-border pt-[14px] [@media(width<=760px)]:hidden" aria-label={t('Dukungan dan panduan','Support and guide')}>
-        <a role="link" aria-disabled="true" title={unavailable} className={cn("nav-item support-nav border border-[#e9cfbc] bg-[#fff8f0]", navClass, "text-[#5d5149]")}>{support}<span className="ml-auto [&_.icon]:size-[17px]"><Icon name="heart"/></span></a>
+        <Link to="/support" search={search} aria-current={pathname === '/support' ? 'page' : undefined} className={cn("nav-item support-nav border border-[#e9cfbc] bg-[#fff8f0]", navClass, "text-[#5d5149] aria-[current=page]:border-[#c89574] aria-[current=page]:bg-[#ffeadb] aria-[current=page]:text-[#9b3515]")}>{support}<span className="ml-auto [&_.icon]:size-[17px]"><Icon name="heart"/></span></Link>
         <button aria-disabled="true" title={unavailable} className="sidebar-utility flex min-h-11 items-center gap-[10px] rounded-lg px-3 py-2 text-left text-[14px] text-muted-foreground [&_.icon]:size-[19px]"><Icon name="help"/><span>{t('Panduan','Guide')}</span></button>
       </nav>
     </aside>
