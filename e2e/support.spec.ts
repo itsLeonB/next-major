@@ -1,6 +1,7 @@
 import { test, expect } from '@playwright/test';
 import id from './reference/support/id-contracts.json' with { type: 'json' };
 import en from './reference/support/en-contracts.json' with { type: 'json' };
+import presses from './reference/support/presses.json' with { type: 'json' };
 
 for (const lang of ['id','en']) for (const width of [390,1440]) {
   test('public Support keeps source meal choices, amount limits and announcements: ' + width + '-' + lang, async ({ page }) => {
@@ -98,6 +99,20 @@ for (const lang of ['id','en']) for (const source of ['device','app','neither'])
     await input.fill('24000');
     expect(await image.evaluate(el => el.getAnimations().some(animation => animation.playState === 'running'))).toBe(true);
   }
+});
+for (const source of ['neither','app','device'] as const) test('Support amount presses retain source feedback and transition timing: ' + source, async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: source === 'device' ? 'reduce' : 'no-preference' });
+  await page.goto('/support?lang=en&motion=' + (source === 'app' ? 'off' : 'on'));
+  const button = page.getByRole('group', { name: 'Suggested amounts', exact: true }).getByRole('button', { name: /25.000/ });
+  await button.hover(); await page.mouse.down();
+  const expected = presses[source];
+  await expect(button).toHaveCSS('transform', expected.transform);
+  await expect(button).toHaveCSS('background-color', expected.background);
+  await expect(button).toHaveCSS('color', expected.color);
+  const timing = await button.evaluate(el => { const style = getComputedStyle(el); return { duration: style.transitionDuration.split(',')[0], easing: style.transitionTimingFunction.match(/cubic-bezier\([^)]+\)|[^,]+/)?.[0], properties: style.transitionProperty }; });
+  expect(timing).toEqual({ duration: expected.duration, easing: expected.easing, properties: expected.properties });
+  await page.mouse.up();
+  await expect(button).toHaveAttribute('aria-pressed','true');
 });
 for (const width of [390,1440]) test('public navigation keeps Support and applies motion without guest writes: ' + width, async ({ page }) => {
   await page.setViewportSize({ width, height: 900 });

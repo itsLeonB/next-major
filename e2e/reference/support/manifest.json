@@ -15,7 +15,7 @@
     "src/refinements-v19.css": "9df7ebfe5387f9c475b629e2abdc8064cd47ba451225074d69eb039d98591cb1",
     "src/support-v15.css": "05a94f51f7465d285d28c961367687163cc34c8105aab57d1583893166f147f2",
     "src/theme-v14.css": "990de2223916f17c3591fa05229eb578967f373cbab70f0ce0a77352646eb8d3",
-    "scripts/capture-support-reference.ts": "13647f6c40a140ef6b75b94d29a41df5ee7b47de9b89dde1b1762ebd43837a31",
+    "scripts/capture-support-reference.ts": "c7fe9064c07220ff4ac32ac112da7d28f72a3f137fbccb1989fe7be320bb7ae7",
     "e2e/support-capture.css": "63cafabb1e297129b8df3c5171ea81c72a9fa918ef50d7d0595cd34eaf110048"
   },
   "browser": "159.0.8154.6",

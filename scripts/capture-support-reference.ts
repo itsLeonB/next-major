@@ -53,6 +53,24 @@ try {
       }
     }
     await writeFile(`${output}/${prefix}-motion.json`, JSON.stringify(motion,null,2));
+    if (width === 1440 && language === 'en') {
+      const presses: Record<string, unknown> = {};
+      for (const source of ['neither','app','device']) {
+        await page.emulateMedia({ reducedMotion: source === 'device' ? 'reduce' : 'no-preference' });
+        await page.goto('http://localhost:4348/#settings');
+        await page.locator('#reduceMotion').setChecked(source === 'app');
+        await page.goto('http://localhost:4348/#support');
+        const button = page.locator('[data-action="support-amount"][data-amount="25000"]');
+        await button.click(); await button.hover(); await page.mouse.down();
+        presses[source] = await button.evaluate(el => {
+          el.getAnimations().forEach(animation => animation.finish());
+          const style = getComputedStyle(el);
+          return { transform: style.transform, background: style.backgroundColor, color: style.color, duration: style.transitionDuration.split(',')[0], easing: style.transitionTimingFunction.match(/cubic-bezier\([^)]+\)|[^,]+/)?.[0], properties: style.transitionProperty };
+        });
+        await page.mouse.up();
+      }
+      await writeFile(`${output}/presses.json`, JSON.stringify(presses,null,2));
+    }
     await page.close();
   }
   const files = ['dist/index.html','assets/mascot.js','assets/mascot.css','assets/qris-demo.svg','assets/support.json','assets/majo-v14/coffee.webp','assets/majo-v14/noodles.webp','assets/majo-v14/rendang.webp','src/personal-ui.js','src/refinements-v19.css','src/support-v15.css','src/theme-v14.css','scripts/capture-support-reference.ts','e2e/support-capture.css'];
