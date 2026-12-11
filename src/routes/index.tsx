@@ -1,7 +1,8 @@
-import { createFileRoute, Link } from '@tanstack/react-router';
-import { buttonVariants } from '../components/ui/button';
-export const Route = createFileRoute('/')({ component: Entry });
-function Entry() {
-  const { lang, motion } = Route.useSearch();
-  return <section className="flex flex-col items-start gap-5"><img src="/assets/majo-v12/explore.webp" width="144" height="144" alt="" /><h1 className="text-[32px] font-bold">NextMajor</h1><Link to="/explore" search={{ lang, motion }} className={buttonVariants()}>{lang === 'en' ? 'Explore opportunities' : 'Jelajahi peluang'}</Link></section>;
-}
+import { createFileRoute } from '@tanstack/react-router';
+import { HomePage, HomeLoading, HomeError } from '../features/goals/home-page';
+import { homeCatalogQuery } from '../features/goals/goals.queries';
+export const Route = createFileRoute('/')({
+  loaderDeps: ({ search: { lang } }) => ({ lang }),
+  loader: ({ context, deps }) => context.queryClient.ensureQueryData(homeCatalogQuery(deps.lang)),
+  component: HomePage, pendingComponent: HomeLoading, errorComponent: HomeError,
+});

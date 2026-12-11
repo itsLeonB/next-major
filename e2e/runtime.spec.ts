@@ -12,7 +12,7 @@ test('initial SSR and client navigation read the real D1 record', async ({ page,
     expect(await response.text()).toContain('Local D1 navigation evidence');
     await page.goto('/?lang=en');
     const rpc = page.waitForResponse(response => response.url().includes('/_serverFn/'));
-    await page.getByRole('link', { name: 'Explore opportunities', exact: true }).click();
+    await page.getByRole('link', { name: 'Explore first', exact: true }).click();
     expect((await rpc).ok()).toBe(true);
     await expect(page.getByText('Local D1 navigation evidence', { exact: true })).toBeVisible();
   } finally { seed(); }
@@ -24,7 +24,7 @@ test('navigation shows loading while the server function is pending', async ({ p
   await page.goto('/?lang=en');
   await page.route('**/_serverFn/**', async route => { await gate; await route.continue(); });
   try {
-    await page.getByRole('link', { name: 'Explore opportunities', exact: true }).click();
+    await page.getByRole('link', { name: 'Explore first', exact: true }).click();
     await expect(page.getByRole('region', { name: 'Loading opportunities' })).toHaveAttribute('aria-busy', 'true');
     release();
     await expect(page.getByRole('article').first()).toBeVisible();
@@ -42,10 +42,21 @@ test('missing D1 data shows a localized error and retry recovers', async ({ page
   } finally { seed(); }
 });
 
+test('Home reports a localized D1 failure and retry recovers without inventing Planner data', async ({ page }) => {
+  sql('DELETE FROM catalog_opportunities');
+  try {
+    await page.goto('/?lang=id');
+    await expect(page.getByRole('alert')).toContainText('Perjalananmu tidak dapat dimuat.');
+    seed();
+    await page.getByRole('button', { name: 'Coba lagi', exact: true }).click();
+    await expect(page.getByRole('heading', { name: 'Mimpi besar. Mulai dari satu langkah.', exact: true })).toBeVisible();
+  } finally { seed(); }
+});
+
 test('server function rejects an invalid language at its public input boundary', async ({ page, request }) => {
   await page.goto('/?lang=en');
   const rpc = page.waitForRequest(request => request.url().includes('/_serverFn/'));
-  await page.getByRole('link', { name: 'Explore opportunities', exact: true }).click();
+  await page.getByRole('link', { name: 'Explore first', exact: true }).click();
   const url = new URL((await rpc).url());
   const payload = url.searchParams.get('payload');
   expect(payload).toBeTruthy();
@@ -125,7 +136,7 @@ test('browser hydration and navigation have no runtime errors', async ({ page })
   await page.goto('/explore?lang=en');
   await expect(page.getByRole('article').first()).toBeVisible();
   await page.getByRole('link', { name: 'My journey', exact: true }).click();
-  await page.getByRole('link', { name: 'Explore opportunities', exact: true }).click();
+  await page.getByRole('link', { name: 'Explore first', exact: true }).click();
   await expect(page.getByRole('article').first()).toBeVisible();
   expect(errors).toEqual([]);
 });

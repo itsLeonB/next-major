@@ -8,7 +8,7 @@ import { Icon } from '../../components/icon';
 import { Logo, degreeText, RankingBadges } from './catalog-display';
 import { SavePlanButton } from '../plans/save-button';
 
-export function CatalogCard({ opportunity: p, language, compared, onCompare, onDetail }: { opportunity: PublicOpportunity; language: Language; compared: boolean; onCompare: () => void; onDetail: (event: MouseEvent<HTMLButtonElement>) => void }) {
+export function CatalogCard({ opportunity: p, language, compared, onCompare, onDetail, reasons = [] }: { reasons?: string[]; opportunity: PublicOpportunity; language: Language; compared: boolean; onCompare: () => void; onDetail: (event: MouseEvent<HTMLButtonElement>) => void }) {
   const t = (id: string, en: string) => language === 'en' ? en : id;
   const university = p.type === 'university';
   const provider = !university && p.provider.trim().toLowerCase() !== p.name.trim().toLowerCase();
@@ -23,6 +23,7 @@ export function CatalogCard({ opportunity: p, language, compared, onCompare, onD
       <div className="my-3 flex flex-wrap items-center gap-[6px]">{university ? <RankingBadges opportunity={p}/> : <Badge>{p.fundingTag}</Badge>}</div>
       <div className="mb-4 grid gap-2 text-[14px] text-study [&_p]:flex [&_p]:items-start [&_p]:gap-2 [&_.icon]:mt-[2px] [&_.icon]:size-[17px] [&_.icon]:text-[#596e78]"><p><Icon name="school"/><span>{degreeText(p, language)}{p.studyType ? ' · ' + p.studyType : ''}</span></p>{university && <p><Icon name="location"/><span>{[p.city, p.country].filter(Boolean).join(', ')}</span></p>}</div>
       {!university && <p className="mb-4 text-[14px] text-muted-foreground">{p.cardSummary}</p>}
+      {reasons.length > 0 && <div className="mb-4 flex items-start gap-[6px] text-[13px] text-[#5d5149] [&_.icon]:mt-[2px] [&_.icon]:size-4"><Icon name="check"/><span>{reasons.join(' · ')}</span></div>}
     </CardContent>
     <CardFooter className="border-[rgba(197,181,168,.42)]">
       <label className="flex min-h-11 items-center gap-2 text-[14px]"><input type="checkbox" checked={compared} onChange={onCompare} aria-label={t('Bandingkan ','Compare ') + p.name} className="size-[18px] accent-primary"/>{t('Bandingkan','Compare')}</label>

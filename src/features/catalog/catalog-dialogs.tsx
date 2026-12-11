@@ -13,10 +13,13 @@ import type { Language } from './source';
 import type { PublicOpportunity } from './catalog.server';
 import { SavePlanButton } from '../plans/save-button';
 import { ComparisonSave } from '../plans/comparison-save';
+import { useStudent } from '../auth/auth-provider';
+import { goalsQuery } from '../goals/goals.queries';
+import { emptyProfile, preferenceReasons } from '../goals/goals';
 
-export function CatalogModal({ title, description, language, children, footer, wide = false, finalFocus }: { title: string; description: string; language: Language; children: ReactNode; footer?: ReactNode; wide?: boolean; finalFocus: RefObject<HTMLElement | null> }) {
+export function CatalogModal({ title, description, language, children, footer, wide = false, finalFocus, className }: { className?: string; title: string; description: string; language: Language; children: ReactNode; footer?: ReactNode; wide?: boolean; finalFocus: RefObject<HTMLElement | null> }) {
   const titleRef = useRef<HTMLHeadingElement>(null);
-  return <DialogContent showCloseButton={false} finalFocus={finalFocus} initialFocus={titleRef} render={(props, state) => <div {...props} inert={state.nestedDialogOpen} />} className={cn('catalog-modal flex max-h-[calc(100dvh-40px)] w-[640px] max-w-[calc(100%-38px)] flex-col gap-0 overflow-hidden rounded-2xl border-white/[.94] bg-white/[.94] bg-[linear-gradient(140deg,#ffffff99,transparent_70%)] p-0 shadow-[0_14px_38px_#31353c1f,0_2px_6px_#31353c0a,inset_0_1px_0_#fff] backdrop-blur-[20px] backdrop-saturate-[108%] [@media(width<=540px)]:max-h-[calc(100dvh-24px)] [@media(width<=540px)]:w-[calc(100%-20px)] [@media(width<=540px)]:rounded-[14px] [@media(height<=420px)]:max-h-[calc(100dvh-12px)]', wide && 'w-[960px]')}>
+  return <DialogContent showCloseButton={false} finalFocus={finalFocus} initialFocus={titleRef} render={(props, state) => <div {...props} inert={state.nestedDialogOpen} />} className={cn('catalog-modal flex max-h-[calc(100dvh-40px)] w-[640px] max-w-[calc(100%-38px)] flex-col gap-0 overflow-hidden rounded-2xl border-white/[.94] bg-white/[.94] bg-[linear-gradient(140deg,#ffffff99,transparent_70%)] p-0 shadow-[0_14px_38px_#31353c1f,0_2px_6px_#31353c0a,inset_0_1px_0_#fff] backdrop-blur-[20px] backdrop-saturate-[108%] [@media(width<=540px)]:max-h-[calc(100dvh-24px)] [@media(width<=540px)]:w-[calc(100%-20px)] [@media(width<=540px)]:rounded-[14px] [@media(height<=420px)]:max-h-[calc(100dvh-12px)]', wide && 'w-[960px]', className)}>
     <DialogHeader className="grid shrink-0 grid-cols-[minmax(0,1fr)_auto] gap-[14px] border-b border-border bg-white/[.36] px-6 py-5 [@media(width<=540px)]:gap-2 [@media(width<=540px)]:px-[18px] [@media(width<=540px)]:py-[17px] [@media(height<=420px)]:py-3">
       <div><DialogTitle ref={titleRef} tabIndex={-1} className="text-[22px] leading-[1.35] tracking-[-.025em] [@media(width<=540px)]:text-xl">{title}</DialogTitle><DialogDescription className="mt-[7px] text-[14px] [@media(width<=360px)]:text-[13px] [@media(height<=420px)]:hidden">{description}</DialogDescription></div>
       <DialogClose render={<Button variant="outline" size="icon" aria-label={language === 'en' ? 'Close dialog' : 'Tutup dialog'}/>}><Icon name="close"/></DialogClose>
@@ -31,9 +34,12 @@ function QueryFeedback({ language, error, retry }: { language: Language; error: 
   return error ? <div role="alert"><p>{language === 'en' ? 'Could not load opportunities.' : 'Peluang tidak dapat dimuat.'}</p><Button variant="outline" onClick={retry}>{language === 'en' ? 'Try again' : 'Coba lagi'}</Button></div> : <p role="status">{language === 'en' ? 'Loading opportunities…' : 'Memuat peluang…'}</p>;
 }
 export function OpportunityDetail({ id, language, finalFocus, onCalendar }: { id: string; language: Language; finalFocus: RefObject<HTMLElement | null>; onCalendar?: () => void }) {
+  const { sessionId } = useStudent();
+  const goals = useQuery({ ...goalsQuery(sessionId ?? ''), enabled: Boolean(sessionId) });
   const { motion } = RootRoute.useSearch();
   const query = useQuery(opportunityQuery(language, id));
   const p = query.data;
+  const reasons = p ? preferenceReasons(p, goals.data?.profile ?? emptyProfile, language) : [];
   const t = (id: string, en: string) => language === 'en' ? en : id;
   return <CatalogModal language={language} finalFocus={finalFocus} title={p?.name || t('Memuat peluang…','Loading opportunities…')} description={p ? p.country + ' · ' + p.levels.map(level => degreeText({ levels: [level] }, language)).join(' / ') : ''} footer={<><DialogClose render={<Button variant="outline"/>}>{t('Kembali','Back')}</DialogClose><SavePlanButton opportunityId={id} name={p?.name || id}>{t('Simpan & mulai rencana','Save & start a plan')}</SavePlanButton></>}>
     {!p ? <QueryFeedback language={language} error={query.isError} retry={() => void query.refetch()}/> : <>
@@ -41,6 +47,7 @@ export function OpportunityDetail({ id, language, finalFocus, onCalendar }: { id
       <p className="mb-5 text-[16px] text-[#4b5d6a]">{p.summary}</p>
       {rankings(p).length > 0 && <div className="my-3 grid gap-2">{rankings(p).map(r => <div key={r.key} className={infoClass}><Icon name="school"/><p><a href={r.url} target="_blank" rel="noopener noreferrer" className="text-[#9a3717] underline underline-offset-[3px]">{r.label} {r.year}</a> · <strong>{r.rank}</strong></p></div>)}<p className="text-[13px] text-muted-foreground">{t('Peringkat bukan ukuran kelayakan atau peluang diterima.','Rankings do not determine eligibility or admission chances.')}</p></div>}
       <div className="my-5 grid grid-cols-2 gap-[18px] rounded-xl bg-[#f7f3ee] p-[18px] [&_small]:mb-[5px] [&_small]:block [&_small]:text-[13px] [&_small]:text-muted-foreground [&_strong]:text-[15px] [&_strong]:leading-[1.5] [@media(width<=540px)]:gap-4 [@media(width<=540px)]:p-4"><div><small>{t('Jenjang','Degree level')}</small><strong>{degreeText(p, language)}{p.studyType ? ' · ' + p.studyType : ''}</strong></div><div><small>{t('Jadwal pendaftaran','Application dates')}</small><strong>{t('Cek jadwal resmi','Check official dates')}</strong></div><div className="col-span-full"><small>{p.type === 'university' ? t('Biaya & dukungan studi','Fees & study support') : t('Cakupan pendanaan','Funding coverage')}</small><strong>{p.funding}</strong></div></div>
+      {reasons.length > 0 && <div className={cn(infoClass, 'mt-[17px] border-[#d9cbbd] bg-[#f4eee7] text-[#5d5149]')}><Icon name="check"/><p>{reasons.join(' · ')}. {t('Ini kesesuaian preferensi, bukan konfirmasi kelayakan.', 'These match your preferences; they do not confirm eligibility.')}</p></div>}
       <section className={sectionClass}><h3>{p.type === 'university' ? t('Kenali sebelum memilih','What to know before choosing') : t('Hal penting untuk diperiksa','Important points to check')}</h3><ul className="list-disc pl-[22px] text-[15px] text-muted-foreground [&>li]:my-[9px]">{p.requirements.map(r => <li key={r}>{r}</li>)}</ul></section>
       <section className={sectionClass}><h3>{t('Mulai dari sumber yang tepat','Start with the right source')}</h3><a href={p.url} target="_blank" rel="noopener noreferrer" aria-label={t('Situs resmi','Official website')} className="flex items-center justify-between gap-[15px] rounded-[10px] border border-[#b9a18c] bg-[#f7efe5] p-[15px] text-[15px] font-semibold text-[#594638] no-underline hover:border-[#977c65] hover:bg-[#eee1d2]"><span>{t('Buka ','Open ')}{p.type === 'university' ? t('informasi program resmi','official program information') : t('situs resmi program','official program website')}<small className="mt-[5px] block text-[13px] font-normal text-muted-foreground">{new URL(p.url).hostname} · {t('Dibuka di tab baru','Opens in a new tab')}</small></span><Icon name="external"/></a><p className="mt-[10px] text-[13px]!">{p.verifiedAt ? t('Ditinjau ','Reviewed ') + new Intl.DateTimeFormat(language === 'en' ? 'en-GB' : 'id-ID', { day: 'numeric', month: 'short', year: 'numeric' }).format(new Date(p.verifiedAt + 'T12:00:00')) + '. ' : ''}{t('Periksa pengumuman terbaru dan tenggat untuk jalur yang kamu pilih.','Check the latest announcements and deadlines for your chosen route.')}</p></section>
       {p.type === 'scholarship' && <section className={sectionClass}><h3>{t('Lihat jadwal beasiswa','View scholarship dates')}</h3><p>{t('Jadwal resmi yang terkonfirmasi, referensi 2026, dan target pribadimu tersedia di kalender.','Confirmed official dates, 2026 references, and your personal targets are available in the calendar.')}</p><Link to="/calendar" search={{ lang: language, motion, opportunity: id }} onClick={onCalendar} className="mt-3 inline-flex min-h-11 items-center justify-center gap-2 rounded-[9px] border border-[#baaa9e] bg-[#fffdfa] px-4 py-[10px] text-[14px] font-semibold text-[#5d5149] no-underline shadow-control hover:bg-[#f4eee7]"><Icon name="calendar"/>{t('Buka kalender beasiswa','Open scholarship calendar')}</Link></section>}
@@ -49,6 +56,8 @@ export function OpportunityDetail({ id, language, finalFocus, onCalendar }: { id
   </CatalogModal>;
 }
 export function ComparisonDetail({ ids, language, finalFocus }: { ids: string[]; language: Language; finalFocus: RefObject<HTMLElement | null> }) {
+  const { sessionId } = useStudent();
+  const goals = useQuery({ ...goalsQuery(sessionId ?? ''), enabled: Boolean(sessionId) });
   const query = useQuery(comparisonQuery(language, ids));
   const t = (id: string, en: string) => language === 'en' ? en : id;
   const list = query.data;
@@ -59,7 +68,7 @@ export function ComparisonDetail({ ids, language, finalFocus }: { ids: string[];
     [t('Negara','Destination'), p => p.country], [t('Jenjang','Degree level'), p => degreeText(p, language) + (p.studyType ? ' · ' + p.studyType : '')],
     [t('Pendanaan','Funding'), p => p.funding], [t('Yang perlu dicek','What to check'), p => p.requirements[0]!],
     [t('Jadwal','Schedule'), () => t('Mengikuti jalur dan program resmi','Depends on the official program and application route')],
-    [t('Preferensi kamu','Your preferences'), () => t('Belum ada preferensi yang cocok','No matching preferences yet')],
+    [t('Preferensi kamu','Your preferences'), p => preferenceReasons(p, goals.data?.profile ?? emptyProfile, language).join(' · ') || t('Belum ada preferensi yang cocok','No matching preferences yet')],
   ];
   return <CatalogModal wide language={language} finalFocus={finalFocus} title={t('Pilihan yang lebih matang.','More informed choices.')} description={t(`Bandingkan ${ids.length} peluang, lalu simpan pilihanmu untuk diperiksa lebih lanjut.`,`Compare ${ids.length} opportunities, then save your choices for a closer look.`)} footer={<><DialogClose render={<Button variant="outline"/>}>{t('Tinjau lagi','Review again')}</DialogClose><ComparisonSave ids={ids}/></>}>
     {!list ? <QueryFeedback language={language} error={query.isError} retry={() => void query.refetch()}/> : <>
