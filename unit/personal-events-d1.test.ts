@@ -116,3 +116,17 @@ test('Catalog update, retirement and repeated imports preserve events, links, pl
   const rows = await db.prepare('SELECT source FROM catalog_opportunities ORDER BY id').all<{ source: string }>();
   expect(rows.results.map(row => JSON.parse(row.source))).toEqual([...programs].sort((a,b) => a.id.localeCompare(b.id)));
 });
+test('Calendar and event links use the landed private Opportunity Plan contract, not the public Catalog', async () => {
+  const { createPrivate } = await import('../src/features/private-opportunities/private-opportunities.store.server');
+  const { personalDates } = await import('../src/features/calendar/private-calendar');
+  const plan = (await createPrivate(db,'private-event-owner',{ opportunityId: 'manual-' + crypto.randomUUID(),details: { name: 'My private grant',type: 'scholarship',provider: 'Private provider',country: 'indonesia',levels: ['S2'],url: '',summary: '' },notes: 'Private Plan note',targetDate: '2028-02-29' }))!;
+  const id = crypto.randomUUID();
+  expect(await createEventRecord(db,'private-event-owner',id,{ ...fields,planId: plan.id })).toMatchObject({ status: 'saved' });
+  expect(await createEventRecord(db,'private-other',crypto.randomUUID(),{ ...fields,planId: plan.id })).toEqual({ status: 'unavailable' });
+  await importOpportunity(db);
+  const dates = personalDates(await selectPlans(db,'private-event-owner'),[],await selectEvents(db,'private-event-owner'),'en');
+  expect(dates).toHaveLength(2);
+  expect(dates.every(date => date.plan?.source.name === 'My private grant')).toBe(true);
+  expect(await selectEvents(db,'private-other')).toEqual([]);
+  expect((await db.prepare('SELECT id FROM catalog_opportunities WHERE id = ?').bind(plan.opportunityId).all()).results).toEqual([]);
+});

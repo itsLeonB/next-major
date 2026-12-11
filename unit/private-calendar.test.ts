@@ -2,7 +2,7 @@ import { test, expect } from 'bun:test';
 import { personalDates } from '../src/features/calendar/private-calendar';
 import { inMonth, markers, status, localToday, formatDate } from '../src/features/calendar/calendar-model';
 
-const plan = { id: 'plan-1', opportunityId: 'retired', archived: false, state: 'saved', targetDate: '2028-02-29', source: { name: 'Retired scholarship', provider: 'Provider', country: 'japan' } };
+const plan = { id: 'plan-1', opportunityId: 'retired', archived: false, state: 'saved', targetDate: '2028-02-29', source: { name: 'Retired scholarship', provider: 'Provider', country: 'japan', en: { provider: 'Provider' } } };
 const task = { id: 'task-1', title: 'Reference', notes: 'Ask professor', dueDate: '2028-02-29', planId: plan.id, completed: false };
 const event = { id: 'event-1', title: 'Interview', notes: 'Bring CV', date: '2028-02-28', endDate: '2028-03-02', allDay: false, time: '23:00', endTime: '01:30', location: 'Online', url: 'https://example.org', planId: plan.id };
 test('combined personal dates reuse retained Plan details and exclude archived/submitted targets, completed/undated tasks only', () => {

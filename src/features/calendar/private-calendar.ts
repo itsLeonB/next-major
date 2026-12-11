@@ -1,7 +1,7 @@
 import type { Language } from '../catalog/source';
 import { validDate } from './calendar-model';
 
-type Plan = { id: string; opportunityId: string; archived: boolean; state: string; targetDate: string; source: { name: string; provider: string; country: string } };
+type Plan = { id: string; opportunityId: string; archived: boolean; state: string; targetDate: string; source: { name: string; provider: string; country: string; en: { provider: string } } };
 type Task = { id: string; planId: string | null; title: string; notes: string; dueDate: string; completed: boolean };
 type Event = { id: string; planId: string | null; title: string; notes: string; date: string; endDate: string; allDay: boolean; time: string; endTime: string; location: string; url: string };
 export type PersonalDate = {
