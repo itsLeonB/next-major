@@ -18,7 +18,7 @@ test.describe('owner-deferred real-session study goals with local D1', () => {
     await clerkSetup({ publishableKey, secretKey });
   });
   test.beforeEach(() => {
-    execFileSync('bunx', ['wrangler','d1','execute','nextmajor-local','--local','--command','DELETE FROM study_profiles; DELETE FROM student_preferences; DELETE FROM plans; DELETE FROM awards'], { stdio: 'pipe' });
+    execFileSync('bunx', ['wrangler','d1','execute','nextmajor-local','--local','--command','DELETE FROM personal_events; DELETE FROM tasks; DELETE FROM study_profiles; DELETE FROM student_preferences; DELETE FROM plans; DELETE FROM awards'], { stdio: 'pipe' });
   });
   async function login(page: Page, email: string) {
     await setupClerkTestingToken({ page });

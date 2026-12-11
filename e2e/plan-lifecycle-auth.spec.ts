@@ -21,7 +21,7 @@ test.describe('Plan lifecycle with real Clerk sessions and local D1', () => {
     await clerkSetup({ publishableKey, secretKey });
   });
   test.beforeEach(() => {
-    execFileSync('bunx', ['wrangler', 'd1', 'execute', 'nextmajor-local', '--local', '--command', 'DELETE FROM plans; DELETE FROM awards'], { stdio: 'pipe' });
+    execFileSync('bunx', ['wrangler', 'd1', 'execute', 'nextmajor-local', '--local', '--command', 'DELETE FROM personal_events; DELETE FROM tasks; DELETE FROM plans; DELETE FROM awards'], { stdio: 'pipe' });
   });
   async function login(page: Page, email: string, lang = 'en') {
     await setupClerkTestingToken({ page });

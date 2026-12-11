@@ -57,6 +57,13 @@
       "when": 1796954356059,
       "tag": "0007_amused_cable",
       "breakpoints": true
+    },
+    {
+      "idx": 8,
+      "version": "6",
+      "when": 1796955954623,
+      "tag": "0008_large_shadowcat",
+      "breakpoints": true
     }
   ]
 }
