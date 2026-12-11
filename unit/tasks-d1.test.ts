@@ -23,7 +23,7 @@ beforeAll(async () => {
   proxy = await getPlatformProxy<Env>({ persist: { path: join(path, 'v3') } });
   db = proxy.env.DB;
   await importOpportunity(db);
-  await saveCatalogPlans(db, 'migration-owner', ['mext']);
+  await db.prepare('INSERT INTO plans (id, student_id, opportunity_id, last_source, logo_path, created_at) SELECT ?, ?, id, source, logo_path, ? FROM catalog_opportunities WHERE id=?').bind(crypto.randomUUID(), 'migration-owner', '2026-07-01', 'mext').run();
   expect(migrate().exitCode).toBe(0);
   expect(await selectPlans(db, 'migration-owner')).toHaveLength(1);
   expect(migrate().exitCode).toBe(0);
