@@ -7,9 +7,9 @@ import { formatDate, markers, monthName } from './calendar-model';
 export const calendarLabel = 'mb-[6px] block text-[14px] font-semibold';
 export const calendarSelect = 'min-h-11 w-full appearance-none min-w-0 rounded-xl border border-[#a09184] bg-white py-[9px] pr-[35px] pl-3 text-[16px] leading-[1.55]';
 export const calendarTextButton = 'min-h-11 text-left text-[14px] font-semibold text-[#9a3717] underline-offset-[3px] hover:underline';
-export function CalendarGrid({ language, year, month, today, selectedDate, events, personal, years, upcoming, onMonth, onDay, onToday, onUpcoming }: {
+export function CalendarGrid({ language, year, month, today, selectedDate, events, personal, years, upcoming, onMonth, onDay, onToday, onUpcoming, children }: {
   language: Language; year: number; month: number; today: string; selectedDate: string; events: (DatedEvent & { id: string })[]; personal?: boolean; years: number[]; upcoming: string;
-  onMonth: (year: number, month: number) => void; onDay: (date: string) => void; onToday: () => void; onUpcoming: () => void;
+  onMonth: (year: number, month: number) => void; onDay: (date: string) => void; onToday: () => void; onUpcoming: () => void; children?: React.ReactNode;
 }) {
   const t = (id: string, en: string) => language === 'en' ? en : id;
   const days = new Date(Date.UTC(year, month, 0)).getUTCDate(), offset = (new Date(Date.UTC(year, month - 1, 1)).getUTCDay() + 6) % 7;
@@ -26,5 +26,6 @@ export function CalendarGrid({ language, year, month, today, selectedDate, event
       return <div role="cell" key={weekday} className="min-w-0"><button className={cn(base, 'hover:bg-[#f6eee6] active:bg-[#dce9dd] focus-visible:z-1 focus-visible:outline-3 focus-visible:outline-[#2768ad] focus-visible:outline-offset-[-3px]', selectedDate === date && 'bg-[#f4e4d5] font-bold shadow-[inset_0_0_0_2px_#8d6549]')} onClick={() => onDay(selectedDate === date ? '' : date)} aria-pressed={selectedDate === date} aria-label={`${formatDate(date, language)}, ${items.length} ${t('jadwal bertanggal','dated events')}`}><span className={cn('grid size-7 place-items-center rounded-full', today === date && 'bg-[#fbe4d3] font-[750] text-[#8e3214]')}>{number}</span><span className="flex min-h-3 max-w-full flex-wrap items-center justify-center gap-x-[3px] gap-y-[2px]">{items.slice(0, 3).map(item => <i key={item.id} className={cn('size-[6px] shrink-0 rounded-full', item.kind === 'personal' ? 'bg-[#b44d22]' : 'bg-[#32704e]')} aria-hidden="true"/>)}{items.length > 3 && <small className="text-[11px] leading-none font-[650]">+{items.length - 3}</small>}</span></button></div>;
     })}</div>)}</div></div>
     <div className="calendar-legend mt-[14px] flex flex-wrap gap-x-[18px] gap-y-[6px] text-[14px] leading-[1.6] text-muted-foreground [@media(width<=380px)]:hidden"><span className="flex items-center gap-[7px]"><i className="size-[6px] rounded-full bg-[#32704e]" aria-hidden="true"/>{t('Tanggal resmi','Official date')}</span>{personal && <span className="flex items-center gap-[7px]"><i className="size-[6px] rounded-full bg-[#b44d22]" aria-hidden="true"/>{t('Jadwal pribadi','Personal dates')}</span>}<p className="basis-full">{t('Titik menunjukkan hari pembukaan, penutupan, atau jadwal pribadi. Referensi bulan ada di agenda.','Dots show opening, closing, or personal dates. Month references are in the agenda.')}</p></div>
+    {children}
   </section>;
 }
