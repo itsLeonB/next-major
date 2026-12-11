@@ -12,8 +12,8 @@ test('private Opportunity references reproduce actual legacy create/edit states 
   try {
     await promisify(execFile)('bun', ['scripts/capture-private-reference.ts', output], { timeout: 55_000 });
     const recorded = JSON.parse(await readFile('e2e/reference/private/manifest.json', 'utf8'));
-    expect(JSON.parse(await readFile(join(output, 'manifest.json'), 'utf8'))).toEqual(recorded);
-    expect(recorded.sha256).toBe(hash(await readFile('dist/index.html')));
+    expect(JSON.parse(await readFile(join(output, 'manifest.json'), 'utf8'))).toEqual({ ...recorded, source: 'e2e/reference/legacy/index.html' });
+    expect(recorded.sha256).toBe(hash(await readFile('e2e/reference/legacy/index.html')));
     for (const width of [390,1440]) for (const lang of ['id','en']) for (const state of ['create','edit']) {
       const name = `${width}-${lang}-${state}-dialog.png`;
       await expect(await readFile(join(output, name))).toMatchSnapshot(['private', name], { maxDiffPixels: 0 });

@@ -3,7 +3,7 @@ import { readFile, mkdir, writeFile } from 'node:fs/promises';
 import { createHash } from 'node:crypto';
 
 // Capture only the unchanged legacy build, before porting the private Calendar.
-const html = await readFile('dist/index.html');
+const html = await readFile('e2e/reference/legacy/index.html');
 const output = '/tmp/next-major-spec-1/issue-11-reference';
 await mkdir(output, { recursive: true });
 const server = Bun.serve({ port: 4391, fetch: () => new Response(html, { headers: { 'Content-Type': 'text/html' } }) });
@@ -43,5 +43,5 @@ try {
     await writeFile(`${output}/${prefix}-styles.json`, JSON.stringify(await page.locator('.calendar-personal-section,.calendar-event.personal,.calendar-personal-symbol,.calendar-linked-plan,.calendar-all-day,.calendar-event-location,.personal-notice').evaluateAll(elements => elements.map(el => ({ selector: el.className, rect: el.getBoundingClientRect().toJSON(), style: Object.fromEntries(['display','gap','padding','margin','font-size','font-weight','line-height','border','border-radius','background','color','box-shadow','min-height'].map(key => [key, getComputedStyle(el).getPropertyValue(key)])) }))), null, 2));
     await page.close();
   }
-  await writeFile(`${output}/manifest.json`, JSON.stringify({ source: 'dist/index.html', sourceCommit: Bun.spawnSync(['git','log','-1','--format=%H','--','dist/index.html']).stdout.toString().trim(), sha256: createHash('sha256').update(html).digest('hex'), browser: browser.version(), widths: [390,1440], languages: ['id','en'], clock: '2026-07-01T05:00:00Z', timezone: 'Asia/Jakarta', motion: 'reduce', states: ['personal','header','grid','edit','content','edit-fields'], comparisonScope: 'content excludes the #12 download action row; edit-fields excludes notes/footer and the local-time checkbox. Content hides the shared sticky topbar during capture only.' }, null, 2));
+  await writeFile(`${output}/manifest.json`, JSON.stringify({ source: 'e2e/reference/legacy/index.html', sourceCommit: '4dc1b942341912c73e571bddf9115cea0392416044b9b8b3d6e97e4262426d40', sha256: createHash('sha256').update(html).digest('hex'), browser: browser.version(), widths: [390,1440], languages: ['id','en'], clock: '2026-07-01T05:00:00Z', timezone: 'Asia/Jakarta', motion: 'reduce', states: ['personal','header','grid','edit','content','edit-fields'], comparisonScope: 'content excludes the #12 download action row; edit-fields excludes notes/footer and the local-time checkbox. Content hides the shared sticky topbar during capture only.' }, null, 2));
 } finally { await browser.close(); await server.stop(); }

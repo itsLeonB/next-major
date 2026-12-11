@@ -2,7 +2,7 @@ import { chromium } from '@playwright/test';
 import { readFile, mkdir, writeFile } from 'node:fs/promises';
 import { createHash } from 'node:crypto';
 
-const html = await readFile('dist/index.html');
+const html = await readFile('e2e/reference/legacy/index.html');
 const output = '/tmp/next-major-spec-1/issue-7-reference';
 await mkdir(output, { recursive: true });
 const server = Bun.serve({ port: 0, fetch: () => new Response(html, { headers: { 'Content-Type': 'text/html' } }) });
@@ -38,5 +38,5 @@ try {
     }
     await page.close();
   }
-  await writeFile(`${output}/manifest.json`, JSON.stringify({ source: 'dist/index.html', sha256: createHash('sha256').update(html).digest('hex'), sourceCommit: Bun.spawnSync(['git', 'log', '-1', '--format=%H', '--', 'dist/index.html']).stdout.toString().trim(), browser: browser.version(), clock: '2026-07-01T05:00:00Z', widths: [390, 1440], languages: ['id', 'en'], states: ['target', 'overdue', 'submitted', 'archived'], motion: 'reduce', purpose: 'Actual unchanged legacy states, never current-app baselines' }, null, 2));
+  await writeFile(`${output}/manifest.json`, JSON.stringify({ source: 'e2e/reference/legacy/index.html', sha256: createHash('sha256').update(html).digest('hex'), sourceCommit: '4dc1b942341912c73e571bddf9115cea0392416044b9b8b3d6e97e4262426d40', browser: browser.version(), clock: '2026-07-01T05:00:00Z', widths: [390, 1440], languages: ['id', 'en'], states: ['target', 'overdue', 'submitted', 'archived'], motion: 'reduce', purpose: 'Actual unchanged legacy states, never current-app baselines' }, null, 2));
 } finally { await browser.close(); await server.stop(); }

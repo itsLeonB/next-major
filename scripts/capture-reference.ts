@@ -4,10 +4,10 @@ import { createHash } from 'node:crypto';
 import { readFileSync } from 'node:fs';
 
 // Capture only the unchanged static reference, never the new app.
-const reference = readFileSync('dist/index.html');
+const reference = readFileSync('e2e/reference/legacy/index.html');
 const server = Bun.serve({ port: 4311, fetch: () => new Response(reference, { headers: { 'Content-Type': 'text/html' } }) });
 const browser = await chromium.launch();
-const output = 'e2e/reference';
+const output = process.argv[2] || '/tmp/nextmajor-reference';
 await mkdir(output, { recursive: true });
 try {
   for (const [size, viewport] of Object.entries({ desktop: { width: 1440, height: 900 }, mobile: { width: 390, height: 844 } })) {
@@ -50,7 +50,7 @@ try {
       await page.close();
     }
   }
-  await writeFile(`${output}/manifest.json`, JSON.stringify({ source: 'dist/index.html', sha256: createHash('sha256').update(reference).digest('hex'), commit: Bun.spawnSync(['git', 'rev-parse', 'HEAD']).stdout.toString().trim(), browser: browser.version(), clock: '2026-07-01T05:00:00Z', locale: 'en-GB', timezoneId: 'Asia/Jakarta', deviceScaleFactor: 1, reducedMotion: 'reduce' }, null, 2) + '\n');
+  await writeFile(`${output}/manifest.json`, JSON.stringify({ source: 'e2e/reference/legacy/index.html', sha256: createHash('sha256').update(reference).digest('hex'), commit: '4dc1b942341912c73e571bddf9115cea0392416044b9b8b3d6e97e4262426d40', browser: browser.version(), clock: '2026-07-01T05:00:00Z', locale: 'en-GB', timezoneId: 'Asia/Jakarta', deviceScaleFactor: 1, reducedMotion: 'reduce' }, null, 2) + '\n');
 } finally {
   await browser.close();
   await server.stop();

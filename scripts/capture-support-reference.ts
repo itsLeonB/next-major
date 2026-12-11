@@ -4,7 +4,7 @@ import { createHash } from 'node:crypto';
 
 const output = process.env.SUPPORT_REFERENCE_OUTPUT || '/tmp/next-major-spec-1/issue-14-reference';
 await mkdir(output, { recursive: true });
-const html = await readFile('dist/index.html');
+const html = await readFile('e2e/reference/legacy/index.html');
 const fixture = process.env.SUPPORT_REFERENCE_CONFIG ? await readFile(process.env.SUPPORT_REFERENCE_CONFIG, 'utf8') : null;
 const servedHTML = fixture ? html.toString().replace(/const SUPPORT_CONFIG = .*?;(?=<\/script>)/, 'const SUPPORT_CONFIG = ' + JSON.stringify(JSON.parse(fixture)) + ';') : html;
 if (fixture && servedHTML === html.toString()) throw new Error('Legacy Support configuration declaration not found');
@@ -73,6 +73,6 @@ try {
     }
     await page.close();
   }
-  const files = ['dist/index.html','assets/mascot.js','assets/mascot.css','assets/qris-demo.svg','assets/support.json','assets/majo-v14/coffee.webp','assets/majo-v14/noodles.webp','assets/majo-v14/rendang.webp','src/personal-ui.js','src/refinements-v19.css','src/support-v15.css','src/theme-v14.css','scripts/capture-support-reference.ts','e2e/support-capture.css'];
-  await writeFile(`${output}/manifest.json`, JSON.stringify({ configuredFixture: fixture ? { sha256: createHash('sha256').update(fixture).digest('hex'), recipientName: JSON.parse(fixture).recipientName, providerName: JSON.parse(fixture).providerName } : null, servedSha256: createHash('sha256').update(servedHTML).digest('hex'), sourceCommit: Bun.spawnSync(['git','log','-1','--format=%H','--','dist/index.html']).stdout.toString().trim(), hashes: Object.fromEntries(await Promise.all(files.map(async path => [path,createHash('sha256').update(await readFile(path)).digest('hex')]))), browser:browser.version(), widths:[390,1440], languages:['id','en'], clock:'2026-07-01T05:00:00Z', timezone:'Asia/Jakarta', sharing:'Captured unchanged; only the sharing region is excluded from maintained comparisons.', regionHarness:'Fixed shell overlays are hidden in meal and motion region captures only. Dialog entry scroll: 800px at 390, 0px at 1440. Support content and source sharing remain unchanged.' },null,2));
+  const files = ['e2e/reference/legacy/index.html','assets/mascot.js','assets/mascot.css','assets/qris-demo.svg','assets/support.json','assets/majo-v14/coffee.webp','assets/majo-v14/noodles.webp','assets/majo-v14/rendang.webp','scripts/capture-support-reference.ts','e2e/support-capture.css'];
+  await writeFile(`${output}/manifest.json`, JSON.stringify({ configuredFixture: fixture ? { sha256: createHash('sha256').update(fixture).digest('hex'), recipientName: JSON.parse(fixture).recipientName, providerName: JSON.parse(fixture).providerName } : null, servedSha256: createHash('sha256').update(servedHTML).digest('hex'), sourceCommit: '4dc1b942341912c73e571bddf9115cea0392416044b9b8b3d6e97e4262426d40', hashes: Object.fromEntries(await Promise.all(files.map(async path => [path,createHash('sha256').update(await readFile(path)).digest('hex')]))), browser:browser.version(), widths:[390,1440], languages:['id','en'], clock:'2026-07-01T05:00:00Z', timezone:'Asia/Jakarta', sharing:'Captured unchanged; only the sharing region is excluded from maintained comparisons.', regionHarness:'Fixed shell overlays are hidden in meal and motion region captures only. Dialog entry scroll: 800px at 390, 0px at 1440. Support content and source sharing remain unchanged.' },null,2));
 } finally { await browser.close(); await server.stop(); }

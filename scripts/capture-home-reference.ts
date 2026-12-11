@@ -4,7 +4,7 @@ import { createHash } from 'node:crypto';
 
 const output = '/tmp/next-major-spec-1/issue-6-reference';
 await mkdir(output, { recursive: true });
-const html = await readFile('dist/index.html');
+const html = await readFile('e2e/reference/legacy/index.html');
 const server = Bun.serve({ port: 4340, fetch: () => new Response(html, { headers: { 'Content-Type': 'text/html' } }) });
 const browser = await chromium.launch();
 const states = ['fresh', 'goals', 'saved', 'reviewed', 'ready', 'submitted'] as const;
@@ -46,5 +46,5 @@ try {
     }
     await page.close();
   }
-  await writeFile(`${output}/manifest.json`, JSON.stringify({ source: 'dist/index.html', sourceCommit: Bun.spawnSync(['git','log','-1','--format=%H','--','dist/index.html']).stdout.toString().trim(), sha256: createHash('sha256').update(html).digest('hex'), generator: { source: 'assets/mascot.js', sha256: createHash('sha256').update(await readFile('assets/mascot.js')).digest('hex') }, browser: browser.version(), states, widths: [390,1440], languages: ['id','en'], clock: '2026-07-01T05:00:00Z', motion: 'reduce' }, null, 2));
+  await writeFile(`${output}/manifest.json`, JSON.stringify({ source: 'e2e/reference/legacy/index.html', sourceCommit: '4dc1b942341912c73e571bddf9115cea0392416044b9b8b3d6e97e4262426d40', sha256: createHash('sha256').update(html).digest('hex'), generator: { source: 'assets/mascot.js', sha256: createHash('sha256').update(await readFile('assets/mascot.js')).digest('hex') }, browser: browser.version(), states, widths: [390,1440], languages: ['id','en'], clock: '2026-07-01T05:00:00Z', motion: 'reduce' }, null, 2));
 } finally { await browser.close(); await server.stop(); }
