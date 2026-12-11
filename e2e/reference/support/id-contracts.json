@@ -1,0 +1,20 @@
+{
+  "15000": {
+    "title": "Indomie telur",
+    "caption": "Mi instan, mood langsung naik.",
+    "alt": "Majo makan mi instan dengan telur ceplok",
+    "amount": "Rp 15.000"
+  },
+  "25000": {
+    "title": "Coffee Latte",
+    "caption": "Latte dulu, baru gas.",
+    "alt": "Majo menikmati latte",
+    "amount": "Rp 25.000"
+  },
+  "50000": {
+    "title": "Nasi rendang",
+    "caption": "Rendang emang beda level.",
+    "alt": "Majo menikmati nasi rendang",
+    "amount": "Rp 50.000"
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "15000": {
+    "title": "Indomie with egg",
+    "caption": "Instant noodles. Instant mood boost.",
+    "alt": "Majo eating instant noodles with a fried egg",
+    "amount": "Rp 15.000"
+  },
+  "25000": {
+    "title": "Coffee Latte",
+    "caption": "Latte now, lock in later.",
+    "alt": "Majo enjoying a latte",
+    "amount": "Rp 25.000"
+  },
+  "50000": {
+    "title": "Nasi rendang",
+    "caption": "Rendang hits different.",
+    "alt": "Majo enjoying rice and rendang",
+    "amount": "Rp 50.000"
+  }
+}
