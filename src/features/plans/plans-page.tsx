@@ -22,6 +22,7 @@ import { ToggleGroup, ToggleGroupItem } from '../../components/ui/toggle-group';
 import { PlanArchive, RestorePlan, SubmissionBanner } from './plan-lifecycle';
 import { displayPlanDate, localDay } from './lifecycle';
 import { TasksSection } from '../tasks/tasks-section';
+import { PrivateOpportunityDialog } from '../private-opportunities/private-opportunity-dialog';
 
 export function PlansError() {
   const { lang } = Route.useSearch();
@@ -39,6 +40,7 @@ function SavedPlans({ sessionId, selectedPlanId }: { sessionId: string; selected
   const { lang } = search;
   const navigate = useNavigate();
   const savedFeedback = useLocation({ select: location => location.state.planSave });
+  const privateSaved = useLocation({ select: location => location.state.privateOpportunitySaved });
   const [feedback, setFeedback] = useState(savedFeedback?.sessionId === sessionId ? savedFeedback : undefined);
   useEffect(() => {
     if (savedFeedback) {
@@ -74,8 +76,9 @@ function SavedPlans({ sessionId, selectedPlanId }: { sessionId: string; selected
   if (query.isPending) return <div role="status">{t('Memuat rencana…', 'Loading plans…')}<Skeleton className="h-48" /></div>;
   if (query.isError && !query.data) return <div role="alert"><p>{t('Rencana tidak dapat dimuat. Periksa koneksi lalu coba lagi.', 'Could not load plans. Check your connection and try again.')}</p><Button variant="outline" onClick={() => void query.refetch()}>{t('Coba lagi', 'Try again')}</Button></div>;
   return <>
+    {privateSaved === sessionId && <p role="status">{t('Peluang pribadimu tersimpan.', 'Your personal opportunity is saved.')}</p>}
     {feedback && <RewardFeedback message={t(`${feedback.count} pilihan masuk ke rencanamu`, `${feedback.count} choices added to your plans`)} gained={feedback.gained}/>}
-    <div className="self-start"><ProgressDialog sessionId={sessionId}/></div>
+    <div className="flex flex-wrap items-center gap-3 self-start"><ProgressDialog sessionId={sessionId}/><PrivateOpportunityDialog/></div>
     {query.isError && <p role="alert">{t('Pembaruan belum dapat dimuat. Data terakhir tetap ditampilkan.', 'Could not refresh. Showing the last confirmed data.')}</p>}
     <ToggleGroup aria-label={t('Status rencana', 'Plan status')} value={[filter]} onValueChange={values => { if (values[0]) { setFilter(values[0]); setAnnouncement(t('Status rencana diperbarui.', 'Plan status updated.')); } }} className="max-w-full flex-nowrap overflow-x-auto [scrollbar-width:thin]">{[['all', t('Semua', 'All')], ['preparing', t('Persiapan', 'Preparation')], ['submitted', t('Terkirim', 'Submitted')], ['archived', t('Arsip', 'Archive')]].map(([value, label]) => <ToggleGroupItem key={value} value={value} data-plan-filter={value} className="motion-element data-pressed:animate-selection">{label}</ToggleGroupItem>)}</ToggleGroup>
     <p role="status" className="sr-only">{announcement}</p>
@@ -98,8 +101,9 @@ function PlanCard({ plan, onRestored }: { plan: Plan; onRestored: () => void }) 
   const next = plan.state === 'submitted' ? t('Pantau email dan portal resmi untuk kabar berikutnya.', 'Check your email and the official portal for updates.') : plan.progress.next ? CHECK_TEXT[plan.progress.next][lang][0] : plan.targetDate ? t('Tinjau berkas dan kirim melalui portal resmi.', 'Review your documents and submit through the official portal.') : t('Tentukan target pribadi untuk aplikasimu.', 'Set a personal target for your application.');
   const overdue = plan.targetDate && plan.targetDate < localDay(Intl.DateTimeFormat().resolvedOptions().timeZone) && plan.state !== 'submitted';
   return <Card data-plan={plan.id} role="article" className="min-w-0 p-[22px]">
-    <CardHeader><div className="mb-4 flex min-w-0 items-center justify-between gap-3"><img src={plan.logoPath} alt="" width="82" height="44" className="h-11 w-[82px] object-contain"/><Badge className={cn('max-w-[65%] text-right whitespace-normal text-[#5d5149] [overflow-wrap:anywhere]', plan.archived ? 'bg-[#f2eeea]' : plan.state !== 'submitted' && plan.progress.completed > 0 && 'bg-[#fff0e5] text-[#9b3515]')}>{plan.archived ? t('Diarsipkan', 'Archived') : plan.state === 'submitted' ? t('Pengiriman tercatat', 'Submission recorded') : plan.progress.completed ? t('Dalam persiapan', 'In preparation') : t('Pilihan tersimpan', 'Saved choices')}</Badge></div>
+    <CardHeader><div className="mb-4 flex min-w-0 items-center justify-between gap-3">{plan.isPrivate ? <div className="flex h-11 w-[82px] shrink-0 items-center rounded-lg bg-white p-[7px]"><span aria-label={plan.source.name} className="grid h-11 w-[68px] place-items-center rounded-lg border border-[#dce3e9] bg-[#edf2f4] font-bold text-[#35516a]">{plan.source.name.split(/\s+/).filter(word => !['the','of','and'].includes(word.toLowerCase())).map(word => word[0]).slice(0,3).join('').toUpperCase()}</span></div> : <img src={plan.logoPath} alt="" width="82" height="44" className="h-11 w-[82px] object-contain"/>}<Badge className={cn('max-w-[65%] text-right whitespace-normal text-[#5d5149] [overflow-wrap:anywhere]', plan.archived ? 'bg-[#f2eeea]' : plan.state !== 'submitted' && plan.progress.completed > 0 && 'bg-[#fff0e5] text-[#9b3515]')}>{plan.archived ? t('Diarsipkan', 'Archived') : plan.state === 'submitted' ? t('Pengiriman tercatat', 'Submission recorded') : plan.progress.completed ? t('Dalam persiapan', 'In preparation') : t('Pilihan tersimpan', 'Saved choices')}</Badge></div>
       <CardTitle className="mb-[6px] px-0 [overflow-wrap:anywhere]"><Link to="/plans/$planId" params={{ planId: plan.id }} search={search}>{plan.source.name}</Link></CardTitle>
+      {plan.isPrivate && <Badge className="mb-[10px] self-start bg-[#edf1e7] text-[#4c633d]">{t('Ditambahkan olehmu', 'Added by you')}</Badge>}
       <CardDescription className="mt-0 mb-[18px] px-0 text-[14px] text-[#665e58] [overflow-wrap:anywhere]">{plan.country[lang]} · {plan.source.type === 'university' ? t('Kampus', 'University') : t('Beasiswa', 'Scholarship')} · {degreeText(plan.source, lang)}</CardDescription>
     </CardHeader>
     <CardContent className="px-0"><div className="mb-2 flex flex-wrap justify-between gap-2 text-[14px]"><span>{t('Persiapan', 'Preparation')}</span><strong>{plan.progress.completed}/5 {t('selesai', 'complete')}</strong></div><PreparationBar completed={plan.progress.completed} label={t('Persiapan ', 'Preparation for ') + plan.source.name}/></CardContent>
@@ -114,6 +118,6 @@ function PlanRecord({ sessionId, planId, finalFocus, onArchived }: { sessionId: 
   const t = (id: string, en: string) => lang === 'en' ? en : id;
   const plan = query.data;
   return <CatalogModal wide language={lang} finalFocus={finalFocus} title={plan?.source.name ?? t('Memuat rencana…', 'Loading plan…')} description={plan ? `${plan.country[lang]} · ${t('Perubahan tersimpan setelah konfirmasi server.', 'Changes are saved after server confirmation.')}` : ''} footer={<>{plan && !plan.archived && <PlanArchive plan={plan} onArchived={onArchived}/>}<DialogClose render={<Button variant="outline"/>}>{t('Selesai untuk sekarang', 'Done for now')}</DialogClose></>}>
-    {!plan ? query.isError ? <div role="alert"><p>{t('Rencana tidak tersedia. Masuk ke akun yang sesuai lalu coba lagi.', 'Plan unavailable. Sign in to the correct account and try again.')}</p><Button variant="outline" onClick={() => void query.refetch()}>{t('Coba lagi', 'Try again')}</Button></div> : <p role="status">{t('Memuat rencana…', 'Loading plan…')}</p> : <>{query.isError && <p role="alert">{t('Pembaruan belum dapat dimuat. Drafmu tetap di sini.', 'Could not refresh. Your draft is still here.')}</p>}<SubmissionBanner plan={plan}/>{plan.archived ? <RestorePlan plan={plan} onRestored={() => {}}/> : <PlanPreparation plan={plan}><TasksSection key={sessionId + plan.id} sessionId={sessionId} planId={plan.id}/></PlanPreparation>}</>}
+    {!plan ? query.isError ? <div role="alert"><p>{t('Rencana tidak tersedia. Masuk ke akun yang sesuai lalu coba lagi.', 'Plan unavailable. Sign in to the correct account and try again.')}</p><Button variant="outline" onClick={() => void query.refetch()}>{t('Coba lagi', 'Try again')}</Button></div> : <p role="status">{t('Memuat rencana…', 'Loading plan…')}</p> : <>{query.isError && <p role="alert">{t('Pembaruan belum dapat dimuat. Drafmu tetap di sini.', 'Could not refresh. Your draft is still here.')}</p>}{plan.isPrivate && <div className="mb-5 flex flex-wrap items-center justify-between gap-3 rounded-[10px] bg-[#f4eee7] px-[15px] py-3 text-[14px] text-[#5d5149]"><span>{t('Ditambahkan olehmu', 'Added by you')}</span><PrivateOpportunityDialog plan={plan} textTrigger/></div>}<SubmissionBanner plan={plan}/>{plan.archived ? <RestorePlan plan={plan} onRestored={() => {}}/> : <PlanPreparation plan={plan}><TasksSection key={sessionId + plan.id} sessionId={sessionId} planId={plan.id}/></PlanPreparation>}</>}
   </CatalogModal>;
 }
