@@ -39,7 +39,11 @@ test.describe('private Opportunities: real Clerk sessions and local D1', () => {
     await expect(page).toHaveURL(/\/plans\//); await expect(page.getByRole('heading', { name: 'My community scholarship', exact: true })).toBeVisible();
     const edit = page.getByRole('button', { name: lang === 'en' ? 'Edit information' : 'Ubah informasi', exact: true });
     await edit.focus(); await page.keyboard.press('Enter');
-    await expect(page.getByRole('dialog').last()).toHaveScreenshot(['private', `${width}-${lang}-edit-dialog.png`]);
+    const editor = page.getByRole('dialog').last();
+    const title = editor.getByRole('heading', { name: lang === 'en' ? 'Edit your opportunity' : 'Ubah peluangmu', exact: true });
+    await expect(title).toBeFocused();
+    await title.blur(); // Still references have no focus ring; keyboard focus is checked above.
+    await expect(editor).toHaveScreenshot(['private', `${width}-${lang}-edit-dialog.png`]);
     await page.getByRole('form').locator('[name="name"]').fill('Updated <b>plain text</b>');
     await page.getByRole('form').locator('[name="targetDate"]').fill('2027-01-01');
     await save(page, lang).click();
