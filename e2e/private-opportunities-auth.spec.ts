@@ -33,8 +33,15 @@ test.describe('private Opportunities: real Clerk sessions and local D1', () => {
 
   for (const lang of ['id','en']) for (const width of [390,1440]) test(`create/edit/reload with legacy dialog, keyboard and reduced motion ${width}-${lang}`, async ({ page }) => {
     await page.setViewportSize({ width, height: 900 }); await page.emulateMedia({ reducedMotion: 'reduce' });
-    await login(page, studentA!, lang); await open(page, lang); await page.evaluate(() => document.fonts.ready);
-    await expect(page.getByRole('dialog')).toHaveScreenshot(['private', `${width}-${lang}-create-dialog.png`]);
+    await login(page, studentA!, lang);
+    // The immutable reference opens this translucent dialog from the Plans chooser.
+    await page.getByRole('link', { name: lang === 'en' ? 'Plans' : 'Rencana', exact: true }).click();
+    await page.getByRole('button', { name: lang === 'en' ? 'Add plan' : 'Tambah rencana', exact: true }).click();
+    await page.getByRole('dialog').getByRole('button', { name: lang === 'en' ? /^Add your own opportunity\b/ : /^Tambahkan peluang sendiri\b/ }).click();
+    const creation = page.getByRole('dialog', { name: lang === 'en' ? 'Add your own opportunity' : 'Tambahkan peluang sendiri', exact: true });
+    await expect(creation.getByRole('form', { name: lang === 'en' ? 'Private opportunity' : 'Peluang pribadi' })).toBeVisible();
+    await page.evaluate(() => document.fonts.ready);
+    await expect(creation).toHaveScreenshot(['private', `${width}-${lang}-create-dialog.png`]);
     await fill(page); await save(page, lang).focus(); await page.keyboard.press('Enter');
     await expect(page).toHaveURL(/\/plans\//); await expect(page.getByRole('heading', { name: 'My community scholarship', exact: true })).toBeVisible();
     const edit = page.getByRole('button', { name: lang === 'en' ? 'Edit information' : 'Ubah informasi', exact: true });
