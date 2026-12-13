@@ -3,6 +3,7 @@ import { clerkSetup } from '@clerk/testing/playwright';
 import { signInStudent, studentA, studentB } from './fixtures/clerk-login';
 import { execFileSync } from 'node:child_process';
 import { decodeServerFnRequest, encodeServerFnRequest } from './fixtures/server-fn-request';
+import { readServerFnError } from './fixtures/server-fn-response';
 
 const publishableKey = process.env.VITE_CLERK_PUBLISHABLE_KEY;
 const secretKey = process.env.CLERK_SECRET_KEY;
@@ -21,7 +22,7 @@ test.describe('Plan lifecycle with real Clerk sessions and local D1', () => {
     await clerkSetup({ publishableKey, secretKey });
   });
   test.beforeEach(() => {
-    execFileSync('bunx', ['wrangler', 'd1', 'execute', 'nextmajor-local', '--local', '--command', 'DELETE FROM personal_events; DELETE FROM tasks; DELETE FROM plans; DELETE FROM awards'], { stdio: 'pipe' });
+    execFileSync('bunx', ['wrangler', 'd1', 'execute', 'nextmajor-local', '--local', '--command', 'DELETE FROM student_preferences; DELETE FROM personal_events; DELETE FROM tasks; DELETE FROM plans; DELETE FROM awards'], { stdio: 'pipe' });
   });
   async function login(page: Page, email: string, lang = 'en') {
     await signInStudent(page, email, lang, '/explore?lang=' + lang);
@@ -30,7 +31,8 @@ test.describe('Plan lifecycle with real Clerk sessions and local D1', () => {
     await page.getByRole('button', { name: (lang === 'en' ? 'Save ' : 'Simpan ') + 'MEXT Scholarship', exact: true }).click();
     await expect(page.getByRole('status').filter({ hasText: lang === 'en' ? 'Saved.' : 'Tersimpan.' })).toBeVisible();
     await page.getByRole('link', { name: lang === 'en' ? 'Plans' : 'Rencana', exact: true }).click();
-    await page.getByRole('link', { name: lang === 'en' ? 'Open plan' : 'Buka rencana', exact: true }).click();
+    const card = page.getByRole('article').filter({ has: page.getByRole('link', { name: 'MEXT Scholarship', exact: true }) });
+    await card.getByRole('link', { name: lang === 'en' ? 'Open plan' : 'Buka rencana', exact: true }).click();
     await expect(page.getByRole('dialog', { name: 'MEXT Scholarship', exact: true })).toBeVisible();
   }
   for (const method of ['normal','comparison']) test(`Catalog ${method} save restores an archived owned Plan without new preparation rewards`, async ({ page }) => {
@@ -118,7 +120,7 @@ test.describe('Plan lifecycle with real Clerk sessions and local D1', () => {
       await original.getByLabel(targetLabel, { exact: true }).and(original.locator('input')).fill('2026-07-15');
       await expect(original.getByLabel(targetLabel, { exact: true }).and(original.locator('input'))).toBeEnabled();
       await page.keyboard.press('Escape');
-      const tasks = page.getByRole('region', { name: lang === 'en' ? 'My personal tasks' : 'Tugas pribadiku', exact: true });
+      const tasks = page.getByRole('region', { name: lang === 'en' ? /^My personal tasks\b/ : /^Tugas pribadiku\b/ });
       await tasks.getByRole('button', { name: lang === 'en' ? 'Add task' : 'Tambah tugas', exact: true }).click();
       let form = page.getByRole('dialog');
       await form.getByRole('textbox', { name: lang === 'en' ? 'Task title' : 'Nama tugas' }).fill('Retained linked task');
@@ -323,11 +325,19 @@ test.describe('Plan lifecycle with real Clerk sessions and local D1', () => {
     const request = await requestPromise;
     for (const duplicate of await Promise.all([1, 2, 3].map(() => page.request.post(request.url(), { headers: request.headers(), data: request.postData()! })))) expect(duplicate.ok()).toBe(true);
     const body = decodeServerFnRequest(request.postData()!);
-    for (const data of [{ ...body.data, submittedAt: '2200-12-31' }, { ...body.data, submittedAt: '2026-02-30' }, { ...body.data, today: '2200-12-31' }, { ...body.data, confirmed: false }]) {
-      const response = await page.request.post(request.url(), { headers: request.headers(), data: await encodeServerFnRequest({ ...body, data }) });
-      expect(response.ok()).toBe(false);
+    for (const [patch, rejection] of [
+      [{ submittedAt: '2200-12-31' }, 'Choose a valid submission date, today or earlier'],
+      [{ submittedAt: '2026-02-30' }, 'Choose a valid date between 1900 and 2200'],
+      [{ today: '2200-12-31' }, 'unrecognized_keys'],
+      [{ confirmed: false }, '"confirmed"'],
+    ] as const) {
+      const response = await page.request.post(request.url(), { headers: request.headers(), data: await encodeServerFnRequest({ ...body, data: { ...body.data, ...patch } }) });
+      expect((await readServerFnError(response)).message.includes(rejection)).toBe(true);
+      expect(response.headers()['cache-control']).toContain('private'); expect(response.headers()['cache-control']).toContain('no-store');
     }
     await page.reload();
+    await expect(page.getByRole('status').filter({ hasText: 'Submission recorded on' })).toContainText('1 Jan 2020');
+    await expect(page.getByLabel('Personal preparation target', { exact: true }).and(page.locator('input'))).toBeDisabled();
     await page.getByRole('button', { name: 'Done for now', exact: true }).click();
     await expect(page.getByRole('button', { name: /50 XP/ })).toBeVisible();
     const other = await browser.newContext();
@@ -397,8 +407,10 @@ test.describe('Plan lifecycle with real Clerk sessions and local D1', () => {
       const body = decodeServerFnRequest(request.postData()!);
       expect(body.data.timeZone).toBe(timeZone);
       const future = await page.request.post(request.url(), { headers: request.headers(), data: await encodeServerFnRequest({ ...body, data: { ...body.data, submittedAt: local.tomorrow } }) });
-      expect(future.ok()).toBe(false);
+      expect((await readServerFnError(future)).message === 'Choose a valid submission date, today or earlier').toBe(true);
+      expect(future.headers()['cache-control']).toContain('private'); expect(future.headers()['cache-control']).toContain('no-store');
       await page.reload();
+      await expect(page.getByRole('status').filter({ hasText: 'Submission recorded on' })).toContainText(new Intl.DateTimeFormat('en-GB', { timeZone, day: 'numeric', month: 'short', year: 'numeric' }).format(now));
       await expect(page.getByLabel('Personal preparation target', { exact: true }).and(page.locator('input'))).toBeDisabled();
     } finally { await context.close(); }
   });

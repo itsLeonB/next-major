@@ -3,6 +3,7 @@ import { clerkSetup } from '@clerk/testing/playwright';
 import { signInStudent, studentA, studentB } from './fixtures/clerk-login';
 import { execFileSync } from 'node:child_process';
 import { decodeServerFnRequest, encodeServerFnRequest } from './fixtures/server-fn-request';
+import { readServerFnError } from './fixtures/server-fn-response';
 
 const publishableKey = process.env.VITE_CLERK_PUBLISHABLE_KEY, secretKey = process.env.CLERK_SECRET_KEY;
 const available = Boolean(publishableKey && secretKey);
@@ -17,9 +18,10 @@ test.describe('private Calendar: real Clerk sessions and production local D1', (
     expect(/\+clerk_test[^@]*@/.test(studentA!)).toBe(true); expect(/\+clerk_test[^@]*@/.test(studentB!)).toBe(true); expect(studentA).not.toBe(studentB);
     await clerkSetup({ publishableKey, secretKey });
   });
-  test.beforeEach(() => execFileSync('bunx',['wrangler','d1','execute','nextmajor-local','--local','--command','DELETE FROM personal_events; DELETE FROM tasks; DELETE FROM plans; DELETE FROM awards'], { stdio: 'pipe' }));
+  test.beforeEach(() => execFileSync('bunx',['wrangler','d1','execute','nextmajor-local','--local','--command','DELETE FROM student_preferences; DELETE FROM personal_events; DELETE FROM tasks; DELETE FROM plans; DELETE FROM awards'], { stdio: 'pipe' }));
   async function login(page: Page, email: string, lang = 'en', navigate = true) {
     await signInStudent(page, email, lang, navigate ? '/calendar?lang=' + lang + '&year=2026&month=7' : undefined);
+    if (!navigate) await page.getByRole('link', { name: lang === 'en' ? 'Calendar' : 'Kalender', exact: true }).click();
     await expect(page.getByRole('button', { name: lang === 'en' ? 'Personal' : 'Pribadi', exact: true })).toBeVisible();
   }
   async function signOut(page: Page) {
@@ -105,7 +107,7 @@ test.describe('private Calendar: real Clerk sessions and production local D1', (
     await login(page,studentA!); await savePlan(page);
     const isTask = mode !== 'event';
     if (isTask) {
-      await page.getByRole('region',{ name: 'My personal tasks',exact: true }).getByRole('button',{ name: 'Add task',exact: true }).click();
+      await page.getByRole('region',{ name: /^My personal tasks\b/ }).getByRole('button',{ name: 'Add task',exact: true }).click();
       const dialog = page.getByRole('dialog'); await dialog.getByRole('textbox',{ name: 'Task title' }).fill('Education fair'); await dialog.getByLabel('Due date · optional',{ exact: true }).fill('2026-07-14'); await dialog.getByRole('combobox').selectOption({ label: 'MEXT Scholarship' }); await dialog.getByRole('button',{ name: 'Save task',exact: true }).click(); await expect(dialog).toHaveCount(0);
     } else { await page.goto('/calendar?lang=en&year=2026&month=7'); await add(page,'Education fair',{ linked: true }); }
     await page.goto('/calendar?lang=en&motion=off&year=2026&month=7&day=2026-07-14&kind=personal&country=japan&saved=true&opportunity=mext');
@@ -163,8 +165,22 @@ test.describe('private Calendar: real Clerk sessions and production local D1', (
     await page.reload(); await expect(personal(page).getByRole('article',{ name: 'Private A event',exact: true })).toHaveCount(1);
     for (const patch of [{ title: '' },{ date: '2027-02-29' },{ url: 'javascript:alert(1)' },{ allDay: false,time: '24:00' },{ notes: 'a'.repeat(2001) }]) {
       const body = structuredClone(original); Object.assign(body.data.fields,patch);
-      const invalid = await page.request.post(request.url(),{ data: await encodeServerFnRequest(body),headers: request.headers() }); expect(invalid.ok()).toBe(false); expect(invalid.headers()['cache-control']).toContain('no-store');
+      const invalid = await page.request.post(request.url(),{ data: await encodeServerFnRequest(body),headers: request.headers() });
+      const error = await readServerFnError(invalid);
+      expect(error.message.includes('"path"') && Object.keys(patch).some(field => error.message.includes('"' + field + '"'))).toBe(true);
+      expect(invalid.headers()['cache-control']).toContain('private'); expect(invalid.headers()['cache-control']).toContain('no-store');
     }
+    await page.reload(); await expect(eventCard(page,'Private A event')).toHaveCount(1);
+    await eventCard(page,'Private A event').getByRole('button',{ name: 'Edit event',exact: true }).click();
+    const retained = page.getByRole('dialog');
+    await expect(retained.getByRole('textbox',{ name: 'Event title' })).toHaveValue('Private A event');
+    await expect(retained.getByLabel('Start date',{ exact: false })).toHaveValue('2026-07-14');
+    await expect(retained.getByLabel('End date · optional',{ exact: true })).toHaveValue('2026-07-16');
+    await expect(retained.getByLabel('Notes · optional',{ exact: true })).toHaveValue('Private A note');
+    await expect(retained.getByLabel('Event link · optional',{ exact: true })).toHaveValue('https://example.org/fair');
+    await expect(retained.getByLabel('All day',{ exact: true })).toBeChecked();
+    await expect(retained.getByRole('combobox').locator('option:checked')).toHaveText('MEXT Scholarship');
+    await page.keyboard.press('Escape');
     const contextB = await browser.newContext();
     try {
       const pageB = await contextB.newPage(); await login(pageB,studentB!);
@@ -222,7 +238,7 @@ test.describe('private Calendar: real Clerk sessions and production local D1', (
   });
   test('late Calendar task save cannot close a newer editor or erase its draft',async ({ page }) => {
     await login(page,studentA!); await page.goto('/plans?lang=en');
-    const tasks = page.getByRole('region',{ name: 'My personal tasks',exact: true }); await tasks.getByRole('button',{ name: 'Add task',exact: true }).click();
+    const tasks = page.getByRole('region',{ name: /^My personal tasks\b/ }); await tasks.getByRole('button',{ name: 'Add task',exact: true }).click();
     const dialog = page.getByRole('dialog'); await dialog.getByRole('textbox',{ name: 'Task title' }).fill('Calendar task'); await dialog.getByLabel('Due date · optional',{ exact: true }).fill('2026-07-15'); await dialog.getByRole('button',{ name: 'Save task',exact: true }).click(); await expect(dialog).toHaveCount(0);
     await page.goto('/calendar?lang=en&year=2026&month=7');
     const isTaskWrite = (request: Request) => request.method() === 'POST' && Boolean(request.postData()?.includes('"taskId"'));
@@ -239,6 +255,7 @@ test.describe('private Calendar: real Clerk sessions and production local D1', (
   });
   for (const phase of ['before-send','after-response']) test(`pending A event never enters B UI/cache or reconnect queue: ${phase}`,async ({ page,context }) => {
     await login(page,studentA!);
+    const documentOrigin = await page.evaluate(() => performance.timeOrigin);
     let release!: () => void, reached!: () => void, writes = 0;
     const gate = new Promise<void>(resolve => { release = resolve; }), intercepted = new Promise<void>(resolve => { reached = resolve; });
     await page.route('**/_serverFn/**',async route => { if (!isWrite(route.request())) return route.continue(); writes++; if (phase === 'after-response') { const response = await route.fetch(); reached(); await gate; await route.fulfill({ response }); } else { reached(); await gate; await route.continue(); } });
@@ -247,6 +264,7 @@ test.describe('private Calendar: real Clerk sessions and production local D1', (
       await dialog.getByRole('textbox',{ name: 'Event title' }).fill('A late private event'); await dialog.getByRole('button',{ name: 'Save event',exact: true }).click(); await intercepted;
       await expect(page.getByRole('button',{ name: 'Saving…',exact: true })).toBeVisible(); await page.keyboard.press('Escape');
       await signOut(page); await login(page,studentB!,'en',false);
+      expect(await page.evaluate(() => performance.timeOrigin)).toBe(documentOrigin);
       await page.getByRole('searchbox',{ name: 'Search the calendar',exact: true }).fill('B chosen filter'); await expect(page).toHaveURL(url => url.searchParams.get('q') === 'B chosen filter'); const bURL = page.url();
       const completed = page.waitForResponse(response => isWrite(response.request())); release(); await completed;
       await expect(personal(page)).not.toContainText('A late private event'); await expect(page).toHaveURL(bURL); await expect(page.getByRole('searchbox',{ name: 'Search the calendar',exact: true })).toHaveValue('B chosen filter'); await expect(page.getByRole('status').filter({ hasText: 'Event saved.' })).toHaveCount(0);
@@ -271,18 +289,21 @@ test.describe('private Calendar: real Clerk sessions and production local D1', (
     await expect(eventCard(page,'Linked event')).toContainText('MEXT Scholarship'); await expect(eventCard(page,'Linked event').getByRole('link',{ name: 'MEXT Scholarship',exact: true })).toHaveCount(0);
     await page.getByRole('button',{ name: 'Filters',exact: false }).click(); await page.getByLabel('Saved opportunities only',{ exact: true }).check(); await page.getByRole('button',{ name: 'Apply filters',exact: true }).click(); await expect(eventCard(page,'Linked event')).toHaveCount(0);
     await page.getByRole('button',{ name: 'Remove saved opportunities filter',exact: true }).click(); await expect(eventCard(page,'Linked event')).toBeVisible();
-    await page.goto('/plans?lang=en'); const tasks = page.getByRole('region',{ name: 'My personal tasks',exact: true }); await tasks.getByRole('button',{ name: 'Add task',exact: true }).click();
+    await page.goto('/plans?lang=en'); const tasks = page.getByRole('region',{ name: /^My personal tasks\b/ }); await tasks.getByRole('button',{ name: 'Add task',exact: true }).click();
     const task = page.getByRole('dialog'); await task.getByRole('textbox',{ name: 'Task title' }).fill('Complete from Calendar'); await task.getByLabel('Due date · optional',{ exact: true }).fill('2026-07-15'); await task.getByRole('button',{ name: 'Save task',exact: true }).click(); await expect(task).toHaveCount(0);
     await page.goto('/calendar?lang=en&year=2026&month=7'); const taskCard = eventCard(page,'Complete from Calendar'); await taskCard.getByRole('button',{ name: 'Edit task',exact: true }).click(); await task.getByRole('checkbox',{ name: 'This task is complete',exact: true }).check(); await task.getByRole('button',{ name: 'Save task',exact: true }).click(); await expect(task).toHaveCount(0); await expect(taskCard).toHaveCount(0);
   });
-  for (const [timezoneId,instant,day] of [['Pacific/Honolulu','2028-03-01T09:59:00Z','2028-02-29'],['Pacific/Kiritimati','2028-02-29T10:01:00Z','2028-03-01']]) test(`event default and reload follow the local midnight boundary: ${timezoneId}`,async ({ browser }) => {
+  for (const timezoneId of ['Pacific/Honolulu','Pacific/Kiritimati']) test(`event default and reload follow the real browser local date: ${timezoneId}`,async ({ browser }) => {
     const context = await browser.newContext({ timezoneId });
     try {
-      const page = await context.newPage(); await page.clock.setFixedTime(new Date(instant!)); await login(page,studentA!);
-      await page.goto('/calendar?lang=en'); await personal(page).getByRole('button',{ name: 'Add event',exact: true }).click();
-      const dialog = page.getByRole('dialog'); await expect(dialog.getByLabel('Start date',{ exact: false })).toHaveValue(day!);
+      const page = await context.newPage(); await login(page,studentA!);
+      await page.goto('/calendar?lang=en');
+      expect(await page.evaluate(() => Intl.DateTimeFormat().resolvedOptions().timeZone)).toBe(timezoneId);
+      const day = new Intl.DateTimeFormat('en-CA', { timeZone: timezoneId, year: 'numeric', month: '2-digit', day: '2-digit' }).format(new Date());
+      await personal(page).getByRole('button',{ name: 'Add event',exact: true }).click();
+      const dialog = page.getByRole('dialog'); await expect(dialog.getByLabel('Start date',{ exact: false })).toHaveValue(day);
       await dialog.getByRole('textbox',{ name: 'Event title' }).fill('Local midnight event'); await dialog.getByRole('button',{ name: 'Save event',exact: true }).click(); await expect(dialog).toHaveCount(0);
-      await page.reload(); await eventCard(page,'Local midnight event').getByRole('button',{ name: 'Edit event',exact: true }).click(); await expect(dialog.getByLabel('Start date',{ exact: false })).toHaveValue(day!);
+      await page.reload(); await eventCard(page,'Local midnight event').getByRole('button',{ name: 'Edit event',exact: true }).click(); await expect(dialog.getByLabel('Start date',{ exact: false })).toHaveValue(day);
     } finally { await context.close(); }
   });
   for (const mode of ['on','app-off','device-off'] as const) test(`personal filter focus, localized announcements and movement: ${mode}`,async ({ page }) => {

@@ -3,6 +3,7 @@ import { clerk, clerkSetup } from '@clerk/testing/playwright';
 import { signInStudent, studentA, studentB } from './fixtures/clerk-login';
 import { execFileSync } from 'node:child_process';
 import { decodeServerFnRequest, encodeServerFnRequest } from './fixtures/server-fn-request';
+import { readServerFnError } from './fixtures/server-fn-response';
 
 const publishableKey = process.env.VITE_CLERK_PUBLISHABLE_KEY;
 const secretKey = process.env.CLERK_SECRET_KEY;
@@ -21,7 +22,7 @@ test.describe('real Clerk email-code sessions with local D1', () => {
   });
   test.beforeEach(() => {
     // This worktree's local test database only; never a remote D1 database.
-    execFileSync('bunx', ['wrangler', 'd1', 'execute', 'nextmajor-local', '--local', '--command', 'DELETE FROM personal_events; DELETE FROM tasks; DELETE FROM plans; DELETE FROM awards'], { stdio: 'pipe' });
+    execFileSync('bunx', ['wrangler', 'd1', 'execute', 'nextmajor-local', '--local', '--command', 'DELETE FROM student_preferences; DELETE FROM personal_events; DELETE FROM tasks; DELETE FROM plans; DELETE FROM awards'], { stdio: 'pipe' });
   });
 
   async function login(page: Page, email: string, lang = 'en') {
@@ -108,11 +109,20 @@ test.describe('real Clerk email-code sessions with local D1', () => {
       await other.goto('/explore?lang=en');
       const write = other.waitForRequest(isSave); await save(other).click();
       const ownWrite = await write;
+      await expect(other.getByRole('status').filter({ hasText: 'Saved.' })).toBeVisible();
+      await plans(other); await expect(other.getByRole('article')).toHaveCount(1);
+      const ownPlan = await other.getByRole('link', { name: 'Open plan', exact: true }).getAttribute('href');
+      expect(ownPlan).toBeTruthy(); expect(ownPlan).not.toContain(planPath);
       const body = decodeServerFnRequest(ownWrite.postData()!);
       body.data.planId = planPath.split('/').at(-1);
       body.data.studentId = 'another-student';
       const forged = await context.request.post(ownWrite.url(), { data: await encodeServerFnRequest(body), headers: ownWrite.headers() });
-      expect(forged.ok()).toBe(false);
+      expect((await readServerFnError(forged)).message.includes('unrecognized_keys')).toBe(true);
+      expect(forged.headers()['cache-control']).toContain('private'); expect(forged.headers()['cache-control']).toContain('no-store');
+      await other.reload(); await expect(other.getByRole('article')).toHaveCount(1);
+      await expect(other.getByRole('link', { name: 'Open plan', exact: true })).toHaveAttribute('href', ownPlan!);
+      await page.reload(); await expect(page.getByRole('textbox', { name: 'Notes to yourself', exact: true })).toHaveValue('');
+      await expect(page.getByRole('checkbox', { name: 'Review official requirements', exact: true })).not.toBeChecked();
     } finally { await context.close(); await anonymous.close(); }
   });
 
@@ -340,10 +350,14 @@ test.describe('real Clerk email-code sessions with local D1', () => {
         expect(response.headers()['cache-control']).toContain('private'); expect(response.headers()['cache-control']).toContain('no-store');
         expect(await response.text()).not.toContain('Private A note');
         body.data.points = 100; body.data.studentId = 'forged';
-        expect((await other.request.post(request.url(), { data: await encodeServerFnRequest(body), headers: { 'content-type': 'application/json', 'x-tsr-serverfn': 'true', origin: new URL(b.url()).origin } })).ok()).toBe(false);
+        const forged = await other.request.post(request.url(), { data: await encodeServerFnRequest(body), headers: { 'content-type': 'application/json', 'x-tsr-serverfn': 'true', origin: new URL(b.url()).origin } });
+        expect((await readServerFnError(forged)).message.includes('unrecognized_keys')).toBe(true);
+        expect(forged.headers()['cache-control']).toContain('private'); expect(forged.headers()['cache-control']).toContain('no-store');
+        expect(await forged.text()).not.toContain('Private A note');
       }
       await plans(b); await assertEmpty(b); await expect(b.getByRole('button', { name: /0 XP/ })).toBeVisible();
       await page.reload(); await expect(page.getByRole('textbox', { name: 'Notes to yourself', exact: true })).toHaveValue('Private A note');
+      await expect(page.getByRole('checkbox', { name: 'Review official requirements', exact: true })).toBeChecked();
     } finally { await other.close(); }
   });
 

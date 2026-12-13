@@ -24,11 +24,16 @@ test('inclusive multi-day personal markers span leap days and month boundaries, 
 test('date-only and wall-clock values do not drift around local midnight in opposite time zones', () => {
   const previous = process.env.TZ;
   try {
-    for (const [zone, at, expected] of [['Pacific/Honolulu','2028-03-01T09:59:00Z','2028-02-29'], ['Pacific/Kiritimati','2028-02-29T10:01:00Z','2028-03-01']]) {
+    for (const [zone, at, expected] of [
+      ['Pacific/Honolulu','2028-03-01T09:59:00Z','2028-02-29'],
+      ['Pacific/Honolulu','2028-03-01T10:01:00Z','2028-03-01'],
+      ['Pacific/Kiritimati','2028-02-29T09:59:00Z','2028-02-29'],
+      ['Pacific/Kiritimati','2028-02-29T10:01:00Z','2028-03-01'],
+    ]) {
       process.env.TZ = zone;
       expect(localToday(new Date(at!))).toBe(expected!);
       expect(formatDate('2028-02-29','en')).toBe('29 Feb 2028');
       expect(personalDates([], [], [event], 'en')[0]).toMatchObject({ start: '2028-02-28', time: '23:00' });
     }
-  } finally { process.env.TZ = previous; }
+  } finally { if (previous === undefined) delete process.env.TZ; else process.env.TZ = previous; }
 });
