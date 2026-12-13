@@ -15,6 +15,7 @@ import { CatalogModal } from '../catalog/catalog-dialogs';
 import { plansQuery } from '../plans/plans.queries';
 import { usePlanAccount, usePendingFocus } from '../plans/use-plan-account';
 import { tasksQuery, type Task } from './tasks.queries';
+import { useTaskCompletionFocus } from './use-task-completion-focus';
 import { filterTasks, taskFields, type TaskFields, type TaskFilter } from './tasks';
 import { addTask, saveTask, setTaskCompleted, deleteTask } from './tasks.functions';
 import { cn } from '../../lib/utils';
@@ -37,8 +38,7 @@ export function TasksSection({ sessionId, planId }: { sessionId: string; planId?
   const focusReturn = useRef<HTMLElement | null>(null);
   const pendingFocus = usePendingFocus(pending !== null);
   const root = useRef<HTMLDivElement>(null);
-  const fallback = useRef<HTMLButtonElement>(null);
-  const activeFilter = useRef<HTMLButtonElement>(null);
+  const { completionFocus, fallback, activeFilter } = useTaskCompletionFocus(account, query.data, query.isError);
   const previous = useRef<Map<string, { x: number; y: number }> | null>(null);
   const headingId = useId();
   const all = (query.data ?? []).filter(task => !planId || task.planId === planId);
@@ -73,12 +73,12 @@ export function TasksSection({ sessionId, planId }: { sessionId: string; planId?
     setPending(task.id); setError(''); setMessage(t('Menyimpan tugas…', 'Saving task…'));
     try {
       await setTaskCompleted({ data: { initiatingSessionId: sessionId, taskId: task.id, completed: !task.completed } });
+      if (account.current === sessionId) completionFocus.current = { sessionId, taskId: task.id, completed: !task.completed, element };
       await client.invalidateQueries({ queryKey: tasksQuery(sessionId).queryKey });
       if (account.current !== sessionId) return;
       setMessage(task.completed ? t('Tugas dibuka kembali.', 'Task reopened.') : t('Tugas selesai.', 'Task complete.'));
-      if (account.current === sessionId && !element.isConnected) (activeFilter.current ?? fallback.current)?.focus({ preventScroll: true });
     } catch {
-      if (account.current === sessionId) { setMessage(''); setError(t('Belum tersimpan. Periksa koneksi lalu coba lagi.', 'Not saved. Check your connection and try again.')); }
+      if (account.current === sessionId) { completionFocus.current = null; setMessage(''); setError(t('Belum tersimpan. Periksa koneksi lalu coba lagi.', 'Not saved. Check your connection and try again.')); }
     } finally { if (account.current === sessionId) setPending(null); }
   }
   const Wrapper = planId ? 'section' : Card;
