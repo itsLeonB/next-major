@@ -1,5 +1,5 @@
 import { test, expect, type Page, type Request } from '@playwright/test';
-import { clerkSetup } from '@clerk/testing/playwright';
+import { clerk, clerkSetup } from '@clerk/testing/playwright';
 import { signInStudent, studentA, studentB } from './fixtures/clerk-login';
 import { execFileSync } from 'node:child_process';
 const publishableKey = process.env.VITE_CLERK_PUBLISHABLE_KEY;
@@ -115,7 +115,8 @@ test.describe('private Opportunities: real Clerk sessions and local D1', () => {
 
   test('another Student cannot read or edit a private Plan, including direct requests', async ({ page, browser }) => {
     await login(page, studentA!); await create(page); const privateURL = page.url();
-    await page.getByRole('checkbox', { name: 'Review official requirements', exact: true }).check();
+    await page.getByRole('checkbox', { name: 'Review official requirements', exact: true }).click();
+    await expect(page.getByRole('checkbox', { name: 'Review official requirements', exact: true })).toBeChecked();
     await page.getByRole('button', { name: 'Edit information', exact: true }).click();
     await page.getByRole('form').locator('[name="name"]').fill('Private A edited name');
     const sent = page.waitForRequest(isPrivateWrite); await save(page).click(); const request = await sent;
@@ -124,7 +125,9 @@ test.describe('private Opportunities: real Clerk sessions and local D1', () => {
     try {
       const b = await other.newPage(); await login(b, studentB!); await b.goto(privateURL);
       await expect(b.getByRole('alert')).toContainText('Plan unavailable.'); expect(await b.content()).not.toContain('Private A edited name');
+      await clerk.loaded({ page: b });
       const sessionId = await b.evaluate(() => window.Clerk.session?.id);
+      expect(sessionId).toBeTruthy();
       const body = JSON.parse(request.postData()!); body.data.initiatingSessionId = sessionId;
       const response = await other.request.post(request.url(), { data: JSON.stringify(body), headers: { 'content-type':'application/json','x-tsr-serverfn':'true',origin:new URL(b.url()).origin } });
       expect(response.status()).toBe(404); expect(response.headers()['cache-control']).toContain('no-store'); expect(await response.text()).not.toContain('Private A edited name');

@@ -110,7 +110,7 @@ test.describe('tasks: real Clerk sessions and local D1', () => {
       await page.getByRole('dialog').getByRole('button', { name: lang === 'en' ? 'Done for now' : 'Selesai untuk sekarang', exact: true }).click();
       await tasks.getByRole('button', { name: lang === 'en' ? 'All' : 'Semua', exact: true }).click();
       const done = tasks.getByRole('checkbox', { name: (lang === 'en' ? 'Complete task: ' : 'Selesaikan tugas: ') + 'Research living costs', exact: true });
-      await done.uncheck(); await expect(done).toBeEnabled(); await expect(done).not.toBeChecked(); await expect(done).toBeFocused();
+      await done.click(); await expect(done).toBeEnabled(); await expect(done).not.toBeChecked(); await expect(done).toBeFocused();
       await edit.click();
       await dialog.getByRole('textbox', { name: lang === 'en' ? 'Task title' : 'Nama tugas' }).fill('Edited task');
       await dialog.getByRole('textbox', { name: lang === 'en' ? 'Notes · optional' : 'Catatan · opsional', exact: true }).fill('New note 日本語 <b>literal</b>');
@@ -275,7 +275,8 @@ test.describe('tasks: real Clerk sessions and local D1', () => {
     const tasks = section(page);
     await tasks.getByRole('button', { name: 'All', exact: true }).click();
     const checkbox = tasks.getByRole('checkbox', { name: 'Complete task: Dated task', exact: true });
-    await checkbox.check(); await expect(tasks.getByRole('status')).toHaveText('Task complete.');
+    await checkbox.click(); await expect(checkbox).toBeChecked();
+    await expect(tasks.getByRole('status')).toHaveText('Task complete.');
     await expect(checkbox).toBeFocused();
     const animations = await tasks.locator('[data-task]').evaluateAll(rows => rows.flatMap(row => row.getAnimations().map(animation => ({ duration: animation.effect?.getTiming().duration, easing: animation.effect?.getTiming().easing }))));
     if (mode === 'on') expect(animations).toContainEqual({ duration: 220, easing: 'cubic-bezier(0.2, 0.75, 0.25, 1)' });

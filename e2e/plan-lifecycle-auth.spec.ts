@@ -35,8 +35,9 @@ test.describe('Plan lifecycle with real Clerk sessions and local D1', () => {
   for (const method of ['normal','comparison']) test(`Catalog ${method} save restores an archived owned Plan without new preparation rewards`, async ({ page }) => {
     await login(page, studentA!); await createPlan(page);
     const original = new URL(page.url()).pathname;
-    await page.getByRole('checkbox', { name: 'Review official requirements', exact: true }).check();
+    await page.getByRole('checkbox', { name: 'Review official requirements', exact: true }).click();
     await expect(page.getByRole('checkbox', { name: 'Review official requirements', exact: true })).toBeEnabled();
+    await expect(page.getByRole('checkbox', { name: 'Review official requirements', exact: true })).toBeChecked();
     await page.getByRole('textbox', { name: 'Notes to yourself', exact: true }).fill('Keep archived preparation');
     await page.getByRole('button', { name: 'Save notes', exact: true }).click();
     await expect(page.getByRole('status').filter({ hasText: 'Notes saved to your account.' })).toBeVisible();
@@ -106,7 +107,8 @@ test.describe('Plan lifecycle with real Clerk sessions and local D1', () => {
       await page.clock.setFixedTime(new Date('2026-07-01T05:00:00Z'));
       await login(page, studentA!, lang); await createPlan(page, lang);
       const original = page.getByRole('dialog', { name: 'MEXT Scholarship', exact: true });
-      await original.locator('input[name="cv"]').check(); await expect(original.locator('input[name="cv"]')).toBeEnabled();
+      await original.locator('input[name="cv"]').click(); await expect(original.locator('input[name="cv"]')).toBeEnabled();
+      await expect(original.locator('input[name="cv"]')).toBeChecked();
       const notesLabel = lang === 'en' ? 'Notes to yourself' : 'Catatan untuk dirimu';
       await original.getByRole('textbox', { name: notesLabel, exact: true }).fill('Keep retirement 日本語 notes');
       await original.getByRole('button', { name: lang === 'en' ? 'Save notes' : 'Simpan catatan', exact: true }).click();
@@ -176,8 +178,9 @@ test.describe('Plan lifecycle with real Clerk sessions and local D1', () => {
       await page.clock.setFixedTime(new Date('2026-07-01T05:00:00Z'));
       await login(page, studentA!, lang); await createPlan(page, lang);
       const plan = page.getByRole('dialog', { name: 'MEXT Scholarship', exact: true });
-      await plan.locator('input[name="cv"]').check();
+      await plan.locator('input[name="cv"]').click();
       await expect(plan.locator('input[name="cv"]')).toBeEnabled();
+      await expect(plan.locator('input[name="cv"]')).toBeChecked();
       await plan.getByRole('textbox', { name: lang === 'en' ? 'Notes to yourself' : 'Catatan untuk dirimu', exact: true }).fill('Keep this note.');
       await plan.getByRole('button', { name: lang === 'en' ? 'Save notes' : 'Simpan catatan', exact: true }).click();
       await expect(plan.getByRole('button', { name: lang === 'en' ? 'Save notes' : 'Simpan catatan', exact: true })).toBeDisabled();
@@ -332,11 +335,12 @@ test.describe('Plan lifecycle with real Clerk sessions and local D1', () => {
       const b = await other.newPage(); await login(b, studentB!);
       const initiatingSessionId = await b.evaluate(() => window.Clerk.session?.id);
       expect(initiatingSessionId).toBeTruthy();
+      const headers = { 'x-tsr-serverfn': 'true', 'content-type': 'application/json', origin: new URL(request.url()).origin };
       for (const change of [{ action: 'target', targetDate: '2027-01-10' }, { action: 'submit', submittedAt: '2020-01-01', timeZone: 'UTC', confirmed: true }, { action: 'undo' }, { action: 'archive', archived: true }, { action: 'archive', archived: false }]) {
-        const response = await other.request.post(request.url(), { headers: { 'x-tsr-serverfn': 'true', 'content-type': 'application/json' }, data: JSON.stringify({ ...body, data: { initiatingSessionId, planId: body.data.planId, ...change } }) });
+        const response = await other.request.post(request.url(), { headers, data: JSON.stringify({ ...body, data: { initiatingSessionId, planId: body.data.planId, ...change } }) });
         expect(response.status()).toBe(404); expect(response.headers()['cache-control']).toContain('no-store'); expect(await response.text()).not.toContain('MEXT');
       }
-      const guest = await anonymous.request.post(request.url(), { headers: { 'x-tsr-serverfn': 'true', 'content-type': 'application/json' }, data: request.postData()! });
+      const guest = await anonymous.request.post(request.url(), { headers, data: request.postData()! });
       expect(guest.status()).toBe(401);
     } finally { await other.close(); await anonymous.close(); }
   });

@@ -28,8 +28,9 @@ test.describe('private downloads: real Clerk email-code sessions and local D1', 
     await expect(page.getByRole('status').filter({ hasText: lang === 'en' ? 'Saved.' : 'Tersimpan.' })).toBeVisible();
     await page.goto('/plans?lang=' + lang); await page.getByRole('link',{ name: lang === 'en' ? 'Open plan' : 'Buka rencana',exact: true }).click();
     const plan = page.getByRole('dialog',{ name: 'MEXT Scholarship',exact: true });
-    await plan.getByRole('checkbox',{ name: lang === 'en' ? 'Review official requirements' : 'Pelajari syarat resmi',exact: true }).check();
+    await plan.getByRole('checkbox',{ name: lang === 'en' ? 'Review official requirements' : 'Pelajari syarat resmi',exact: true }).click();
     await expect(plan.getByRole('checkbox').first()).toBeEnabled();
+    await expect(plan.getByRole('checkbox',{ name: lang === 'en' ? 'Review official requirements' : 'Pelajari syarat resmi',exact: true })).toBeChecked();
     const target = plan.getByLabel(lang === 'en' ? 'Personal preparation target' : 'Target persiapan pribadi',{ exact: true });
     await target.fill('2026-07-15'); await expect(target).toBeEnabled();
     await plan.getByRole('textbox',{ name: lang === 'en' ? 'Notes to yourself' : 'Catatan untuk dirimu',exact: true }).fill('日本語, notes; path\\file\nSecond line.');

@@ -1,5 +1,5 @@
 import { test, expect, type Page, type Request } from '@playwright/test';
-import { clerkSetup } from '@clerk/testing/playwright';
+import { clerk, clerkSetup } from '@clerk/testing/playwright';
 import { signInStudent, studentA, studentB } from './fixtures/clerk-login';
 import { execFileSync } from 'node:child_process';
 
@@ -89,17 +89,19 @@ test.describe('real Clerk email-code sessions with local D1', () => {
       const other = await context.newPage(); await login(other, studentB!);
       await other.goto(planPath + '?lang=en');
       await expect(other.getByRole('alert')).toContainText('Plan unavailable');
-      const replay = await context.request.get(request.url(), { headers: { 'x-tsr-serverfn': 'true' } });
-      expect(replay.ok()).toBe(false); // Captured A session ID cannot bind B's request.
+      await clerk.loaded({ page: other });
+      const headers = { 'x-tsr-serverfn': 'true', origin: new URL(request.url()).origin };
+      const replay = await context.request.get(request.url(), { headers });
+      expect(replay.status()).toBe(403); // Captured A session ID cannot bind B's request.
       expect(await replay.text()).not.toContain('MEXT Scholarship');
       expect(replay.headers()['cache-control']).toContain('no-store');
       const currentSession = await other.evaluate(() => window.Clerk.session?.id);
       expect(currentSession).toBeTruthy();
       const ownedRequest = request.url().replace(/sess_[a-zA-Z0-9]+/g, currentSession!);
-      const foreign = await context.request.get(ownedRequest, { headers: { 'x-tsr-serverfn': 'true' } });
+      const foreign = await context.request.get(ownedRequest, { headers });
       expect(foreign.status()).toBe(404); // Valid B session, but A owns the resource.
       expect(await foreign.text()).not.toContain('MEXT Scholarship');
-      const guest = await anonymous.request.get(request.url(), { headers: { 'x-tsr-serverfn': 'true' } });
+      const guest = await anonymous.request.get(request.url(), { headers });
       expect(guest.status()).toBe(401);
       expect(await guest.text()).not.toContain('MEXT Scholarship');
       await other.goto('/explore?lang=en');
@@ -212,9 +214,10 @@ test.describe('real Clerk email-code sessions with local D1', () => {
       }
       await expect(dialog.getByRole('progressbar', { name: lang === 'en' ? 'Preparation progress' : 'Progres persiapan', exact: true })).toHaveAttribute('aria-valuenow', '5');
       expect(await dialog.locator('.plan-confetti').evaluateAll(elements => elements.every(el => getComputedStyle(el).display === 'none'))).toBe(true);
-      await dialog.getByRole('checkbox', { name: names[0], exact: true }).uncheck();
+      await dialog.getByRole('checkbox', { name: names[0], exact: true }).click();
       await expect(dialog.getByRole('checkbox', { name: names[0], exact: true })).toBeEnabled();
-      await dialog.getByRole('checkbox', { name: names[0], exact: true }).check();
+      await expect(dialog.getByRole('checkbox', { name: names[0], exact: true })).not.toBeChecked();
+      await dialog.getByRole('checkbox', { name: names[0], exact: true }).click();
       await expect(dialog.getByRole('checkbox', { name: names[0], exact: true })).toBeChecked();
       const note = dialog.getByRole('textbox', { name: lang === 'en' ? 'Notes to yourself' : 'Catatan untuk dirimu', exact: true });
       await expect(note).toHaveAttribute('maxlength', '5000');
@@ -275,7 +278,7 @@ test.describe('real Clerk email-code sessions with local D1', () => {
       reached(); await gate; await route.continue();
     });
     try {
-      await page.getByRole('checkbox', { name: 'Review official requirements', exact: true }).check();
+      await page.getByRole('checkbox', { name: 'Review official requirements', exact: true }).click();
       await intercepted;
       await page.getByRole('button', { name: 'Done for now', exact: true }).click();
       await expect(page.getByRole('dialog')).toHaveCount(0);
@@ -320,9 +323,10 @@ test.describe('real Clerk email-code sessions with local D1', () => {
     const notesRequest = page.waitForRequest(isNotes); await page.getByRole('button', { name: 'Save notes', exact: true }).click();
     const note = await notesRequest;
     await expect(page.getByRole('status').filter({ hasText: 'Notes saved to your account.' })).toBeVisible();
-    const checkRequest = page.waitForRequest(isCheck); await page.getByRole('checkbox', { name: 'Review official requirements', exact: true }).check();
+    const checkRequest = page.waitForRequest(isCheck); await page.getByRole('checkbox', { name: 'Review official requirements', exact: true }).click();
     const check = await checkRequest;
     await expect(page.getByRole('checkbox', { name: 'Review official requirements', exact: true })).toBeEnabled();
+    await expect(page.getByRole('checkbox', { name: 'Review official requirements', exact: true })).toBeChecked();
     const other = await browser.newContext();
     try {
       const b = await other.newPage(); await login(b, studentB!);
@@ -372,14 +376,15 @@ test.describe('real Clerk email-code sessions with local D1', () => {
   test('preparation: reward motion follows confirmed writes; app reduced motion retains feedback', async ({ page }) => {
     await page.emulateMedia({ reducedMotion: 'no-preference' });
     await login(page, studentA!); await openPreparation(page);
-    await page.getByRole('checkbox', { name: 'Review official requirements', exact: true }).check();
+    await page.getByRole('checkbox', { name: 'Review official requirements', exact: true }).click();
+    await expect(page.getByRole('checkbox', { name: 'Review official requirements', exact: true })).toBeChecked();
     await expect(page.getByRole('status').filter({ hasText: '+25 XP' })).toBeVisible();
     const pieces = page.locator('.plan-confetti');
     await expect(pieces).toHaveCount(18);
     expect(await pieces.first().evaluate(el => ({ duration: getComputedStyle(el).animationDuration, easing: getComputedStyle(el).animationTimingFunction, name: getComputedStyle(el).animationName }))).toEqual({ duration: '1s', easing: 'ease-out', name: 'plan-confetti' });
     const path = new URL(page.url()).pathname;
     await page.goto(path + '?lang=en&motion=off');
-    await page.getByRole('checkbox', { name: 'CV or activity record ready', exact: true }).check();
+    await page.getByRole('checkbox', { name: 'CV or activity record ready', exact: true }).click();
     await expect(page.getByRole('status').filter({ hasText: '+10 XP' })).toBeVisible();
     expect(await page.locator('.plan-confetti').evaluateAll(elements => elements.every(el => getComputedStyle(el).display === 'none'))).toBe(true);
     await expect(page.getByRole('checkbox', { name: 'CV or activity record ready', exact: true })).toBeChecked();
