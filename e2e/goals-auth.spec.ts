@@ -1,16 +1,16 @@
 import { test, expect, type Page, type Request } from '@playwright/test';
 import { clerkSetup } from '@clerk/testing/playwright';
-import { signInStudent } from './fixtures/clerk-login';
+import { signInStudent, studentA, studentB } from './fixtures/clerk-login';
 import { execFileSync } from 'node:child_process';
 
-const { VITE_CLERK_PUBLISHABLE_KEY: publishableKey, CLERK_SECRET_KEY: secretKey, CLERK_TEST_STUDENT_A: studentA, CLERK_TEST_STUDENT_B: studentB } = process.env;
-const available = Boolean(publishableKey && secretKey && studentA && studentB);
+const { VITE_CLERK_PUBLISHABLE_KEY: publishableKey, CLERK_SECRET_KEY: secretKey } = process.env;
+const available = Boolean(publishableKey && secretKey);
 const profileWrite = (request: Request) => request.method() === 'POST' && request.url().includes('/_serverFn/') && Boolean(request.postData()?.includes('"countries"'));
 const preferencesWrite = (request: Request) => request.method() === 'POST' && request.url().includes('/_serverFn/') && Boolean(request.postData()?.includes('"reducedMotion"'));
 
 test.use({ trace: 'off' });
-test.describe('owner-deferred real-session study goals with local D1', () => {
-  test.skip(!available, 'OWNER-DEFERRED: real development Clerk keys and two controlled email-code test Students are required. No fake sessions or auth bypass.');
+test.describe('real-session study goals with local D1', () => {
+  test.skip(!available, 'NOT RUN: development Clerk publishable and secret keys are required. No fake sessions.');
   test.beforeAll(async () => {
     expect(publishableKey?.startsWith('pk_test_')).toBe(true);
     expect(secretKey?.startsWith('sk_test_')).toBe(true);

@@ -12,7 +12,7 @@ export const studentB = 'nextmajor-b+clerk_test@example.com';
 export const verificationCode = '424242';
 ```
 
-`CLERK_TEST_STUDENT_*` are NextMajor settings, not Clerk SDK requirements. They need not be environment variables.
+`e2e/fixtures/clerk-login.ts` holds these values. No `CLERK_TEST_STUDENT_*` environment settings are needed.
 
 Clerk’s [test-email documentation](https://clerk.com/docs/guides/development/testing/test-emails-and-phones) states:
 

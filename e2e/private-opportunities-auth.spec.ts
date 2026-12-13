@@ -1,16 +1,14 @@
 import { test, expect, type Page, type Request } from '@playwright/test';
 import { clerkSetup } from '@clerk/testing/playwright';
-import { signInStudent } from './fixtures/clerk-login';
+import { signInStudent, studentA, studentB } from './fixtures/clerk-login';
 import { execFileSync } from 'node:child_process';
 const publishableKey = process.env.VITE_CLERK_PUBLISHABLE_KEY;
 const secretKey = process.env.CLERK_SECRET_KEY;
-const studentA = process.env.CLERK_TEST_STUDENT_A;
-const studentB = process.env.CLERK_TEST_STUDENT_B;
-const available = Boolean(publishableKey && secretKey && studentA && studentB);
+const available = Boolean(publishableKey && secretKey);
 const isPrivateWrite = (request: Request) => request.method() === 'POST' && request.url().includes('/_serverFn/') && Boolean(request.postData()?.includes('"details"'));
 test.use({ trace: 'off' });
 test.describe('private Opportunities: real Clerk sessions and local D1', () => {
-  test.skip(!available, 'OWNER-DEFERRED: controlled Clerk development keys and two email-code test Students required. No mock sessions.');
+  test.skip(!available, 'NOT RUN: development Clerk publishable and secret keys are required. No fake sessions.');
   test.beforeAll(async () => {
     expect(publishableKey?.startsWith('pk_test_')).toBe(true); expect(secretKey?.startsWith('sk_test_')).toBe(true);
     for (const email of [studentA,studentB]) expect(/\+clerk_test[^@]*@/.test(email!)).toBe(true);

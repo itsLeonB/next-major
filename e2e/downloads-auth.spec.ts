@@ -1,19 +1,18 @@
 import { test, expect, type Page, type Download, type Request } from '@playwright/test';
 import { clerkSetup } from '@clerk/testing/playwright';
-import { signInStudent } from './fixtures/clerk-login';
+import { signInStudent, studentA, studentB } from './fixtures/clerk-login';
 import { execFileSync } from 'node:child_process';
 import { readFile } from 'node:fs/promises';
 
 const publishableKey = process.env.VITE_CLERK_PUBLISHABLE_KEY, secretKey = process.env.CLERK_SECRET_KEY;
-const studentA = process.env.CLERK_TEST_STUDENT_A, studentB = process.env.CLERK_TEST_STUDENT_B;
-const available = Boolean(publishableKey && secretKey && studentA && studentB);
+const available = Boolean(publishableKey && secretKey);
 const isPrivateRead = (request: Request) => request.method() === 'GET' && request.url().includes('/_serverFn/') && decodeURIComponent(request.url()).includes('initiatingSessionId');
 const personal = (page: Page) => page.getByRole('region',{ name: /Your personal dates|Jadwal pribadimu/ });
 async function text(file: Download) { expect(await file.failure()).toBeNull(); return readFile((await file.path())!,'utf8'); }
 async function download(page: Page, action: () => Promise<unknown>) { const pending = page.waitForEvent('download'); await action(); return pending; }
 test.use({ trace: 'off' }); // Never record real session tokens.
 test.describe('private downloads: real Clerk email-code sessions and local D1', () => {
-  test.skip(!available,'OWNER-DEFERRED: NOT RUN without real development Clerk keys and two controlled Students. No fake sessions.');
+  test.skip(!available, 'NOT RUN: development Clerk publishable and secret keys are required. No fake sessions.');
   test.beforeAll(async () => {
     expect(publishableKey?.startsWith('pk_test_')).toBe(true); expect(secretKey?.startsWith('sk_test_')).toBe(true);
     expect(/\+clerk_test[^@]*@/.test(studentA!)).toBe(true); expect(/\+clerk_test[^@]*@/.test(studentB!)).toBe(true); expect(studentA).not.toBe(studentB);
