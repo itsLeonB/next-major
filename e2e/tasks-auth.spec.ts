@@ -92,22 +92,22 @@ test.describe('tasks: real Clerk sessions and local D1', () => {
       await expect(tasks.getByRole('button', { name: lang === 'en' ? 'To do' : 'Belum selesai', exact: true })).toBeFocused();
       await page.reload(); await expect(tasks.getByRole('checkbox')).toHaveCount(2);
       await page.evaluate(() => document.fonts.ready);
-      await expect(tasks).toHaveScreenshot(`tasks/${width}-${lang}-open.png`);
+      await expect(tasks).toHaveScreenshot(['tasks', `${width}-${lang}-open.png`]);
       for (const [filter, name] of [['done', lang === 'en' ? 'Completed' : 'Selesai'], ['all', lang === 'en' ? 'All' : 'Semua']]) {
         const button = tasks.getByRole('button', { name, exact: true });
         await button.focus(); await page.keyboard.press('Space'); await expect(button).toBeFocused();
         await button.blur(); // Still references have no keyboard ring; focus is checked above.
-        await expect(tasks).toHaveScreenshot(`tasks/${width}-${lang}-${filter}.png`);
+        await expect(tasks).toHaveScreenshot(['tasks', `${width}-${lang}-${filter}.png`]);
       }
       const edit = tasks.getByRole('button', { name: (lang === 'en' ? 'Edit task: ' : 'Ubah tugas: ') + 'Book my IELTS test', exact: true });
       await edit.click();
       const dialog = page.getByRole('dialog');
-      await expect(dialog).toHaveScreenshot(`tasks/${width}-${lang}-edit.png`);
+      await expect(dialog).toHaveScreenshot(['tasks', `${width}-${lang}-edit.png`]);
       await page.keyboard.press('Escape'); await expect(edit).toBeFocused();
       await page.getByRole('link', { name: 'MEXT Scholarship', exact: true }).click();
       const linked = page.getByRole('dialog').getByRole('region', { name: /My personal tasks|Tugas pribadiku/ });
       await expect(linked.getByRole('checkbox')).toHaveCount(1);
-      await expect(linked).toHaveScreenshot(`tasks/${width}-${lang}-linked.png`);
+      await expect(linked).toHaveScreenshot(['tasks', `${width}-${lang}-linked.png`]);
       await page.getByRole('dialog').getByRole('button', { name: lang === 'en' ? 'Done for now' : 'Selesai untuk sekarang', exact: true }).click();
       await tasks.getByRole('button', { name: lang === 'en' ? 'All' : 'Semua', exact: true }).click();
       const done = tasks.getByRole('checkbox', { name: (lang === 'en' ? 'Complete task: ' : 'Selesaikan tugas: ') + 'Research living costs', exact: true });

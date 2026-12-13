@@ -31,7 +31,7 @@ test.describe('private downloads: real Clerk email-code sessions and local D1', 
     await plan.getByRole('checkbox',{ name: lang === 'en' ? 'Review official requirements' : 'Pelajari syarat resmi',exact: true }).click();
     await expect(plan.getByRole('checkbox').first()).toBeEnabled();
     await expect(plan.getByRole('checkbox',{ name: lang === 'en' ? 'Review official requirements' : 'Pelajari syarat resmi',exact: true })).toBeChecked();
-    const target = plan.getByLabel(lang === 'en' ? 'Personal preparation target' : 'Target persiapan pribadi',{ exact: true });
+    const target = plan.getByLabel(lang === 'en' ? 'Personal preparation target' : 'Target persiapan pribadi',{ exact: true }).and(plan.locator('input'));
     await target.fill('2026-07-15'); await expect(target).toBeEnabled();
     await plan.getByRole('textbox',{ name: lang === 'en' ? 'Notes to yourself' : 'Catatan untuk dirimu',exact: true }).fill('日本語, notes; path\\file\nSecond line.');
     await plan.getByRole('button',{ name: lang === 'en' ? 'Save notes' : 'Simpan catatan',exact: true }).click();

@@ -34,7 +34,7 @@ test.describe('private Calendar: real Clerk sessions and production local D1', (
     await page.goto('/plans?lang=' + lang);
     await page.getByRole('link', { name: lang === 'en' ? 'Open plan' : 'Buka rencana', exact: true }).click();
     const plan = page.getByRole('dialog', { name: 'MEXT Scholarship', exact: true });
-    const target = plan.getByLabel(lang === 'en' ? 'Personal preparation target' : 'Target persiapan pribadi', { exact: true });
+    const target = plan.getByLabel(lang === 'en' ? 'Personal preparation target' : 'Target persiapan pribadi', { exact: true }).and(plan.locator('input'));
     await target.fill('2026-07-15'); await expect(target).toBeEnabled();
     await page.keyboard.press('Escape');
   }
@@ -291,7 +291,7 @@ test.describe('private Calendar: real Clerk sessions and production local D1', (
     await page.goto('/calendar?lang=en&year=2026&month=7&motion=' + (mode === 'app-off' ? 'off' : 'on'));
     const personalButton = page.getByRole('button',{ name: 'Personal',exact: true }); await personalButton.click(); await expect(personalButton).toBeFocused();
     await page.getByRole('searchbox',{ name: 'Search the calendar',exact: true }).fill('Study session');
-    await expect(eventCard(page)).toHaveCount(0); await expect(page.getByRole('status')).toContainText('1 dates and references');
+    await expect(eventCard(page)).toHaveCount(0); await expect(page.getByRole('status').filter({ hasText: /\b\d+ dates and references\b/ })).toHaveText('1 dates and references');
     const timings = await eventCard(page,'Study session').evaluate(element => element.getAnimations().map(animation => ({ duration: animation.effect?.getTiming().duration,easing: animation.effect?.getTiming().easing })));
     if (mode === 'on') expect(timings).toContainEqual({ duration: 220,easing: 'cubic-bezier(0.2, 0.75, 0.25, 1)' }); else expect(timings).toEqual([]);
   });

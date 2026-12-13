@@ -36,7 +36,7 @@ test.describe('real-session study goals with local D1', () => {
     await expect(page.locator('body')).toHaveAttribute('data-motion', 'off');
     await page.goto('/settings?lang=id&motion=off');
     await expect(page.getByRole('combobox', { name: 'Bahasa tampilan', exact: true })).toHaveValue('id');
-    await expect(page.getByRole('checkbox', { name: 'Kurangi animasi', exact: true })).toBeChecked();
+    await expect(page.getByRole('checkbox', { name: /^Kurangi animasi\b/ })).toBeChecked();
     await page.getByRole('button', { name: 'Simpan pengaturan', exact: true }).click();
     await expect(page.getByRole('status').filter({ hasText: 'Pengaturan tersimpan di server.' })).toBeVisible();
     await page.goto('/settings?lang=en&motion=on');
@@ -68,7 +68,7 @@ test.describe('real-session study goals with local D1', () => {
     await expect(page.getByRole('button', { name: 'Save profile', exact: true })).toBeFocused();
     await page.goto('/settings?lang=en');
     await page.getByRole('combobox', { name: 'Display language', exact: true }).selectOption(lang);
-    await page.getByRole('checkbox', { name: 'Reduce motion', exact: true }).check();
+    await page.getByRole('checkbox', { name: /^Reduce motion\b/ }).check();
     await page.getByRole('button', { name: 'Save preferences', exact: true }).click();
     await expect(page.locator('html')).toHaveAttribute('lang', lang);
     await expect(page.locator('body')).toHaveAttribute('data-motion', 'off');
@@ -76,7 +76,7 @@ test.describe('real-session study goals with local D1', () => {
     await page.goto('/profile?lang=' + lang);
     await expect(page.getByRole('combobox', { name: lang === 'en' ? 'Degree level' : 'Jenjang tujuan', exact: true }).locator('../..')).toHaveScreenshot(['home', `${width}-${lang}-profile-controls.png`]);
     await page.goto('/settings?lang=' + lang);
-    await expect(page.getByRole('checkbox', { name: lang === 'en' ? 'Reduce motion' : 'Kurangi animasi', exact: true }).locator('..')).toHaveScreenshot(['home', `${width}-${lang}-settings-controls.png`]);
+    await expect(page.getByRole('checkbox', { name: lang === 'en' ? /^Reduce motion\b/ : /^Kurangi animasi\b/ }).locator('..')).toHaveScreenshot(['home', `${width}-${lang}-settings-controls.png`]);
     await page.goto('/?lang=' + lang);
     await expect(page.getByText('Welcome, Maya.', { exact: true }).or(page.getByText('Selamat datang, Maya.', { exact: true }))).toBeVisible();
     await expect(page.getByRole('region', { name: lang === 'en' ? 'Journey passport' : 'Paspor perjalanan', exact: true })).toContainText('30 XP');
@@ -102,7 +102,7 @@ test.describe('real-session study goals with local D1', () => {
     await page.getByRole('checkbox', { name: 'Review official requirements', exact: true }).click();
     await expect(page.getByRole('checkbox', { name: 'Review official requirements', exact: true })).toBeEnabled();
     await expect(page.getByRole('checkbox', { name: 'Review official requirements', exact: true })).toBeChecked();
-    await page.getByLabel('Personal preparation target', { exact: true }).fill('2026-07-15');
+    await page.getByLabel('Personal preparation target', { exact: true }).and(page.locator('input')).fill('2026-07-15');
     await expect(page.getByRole('status').filter({ hasText: 'Target updated' })).toBeVisible();
     const planPath = new URL(page.url()).pathname;
     await page.goto('/?lang=' + lang);
@@ -251,7 +251,7 @@ test.describe('real-session study goals with local D1', () => {
     else {
       await page.goto('/settings?lang=en');
       await page.getByRole('combobox', { name: 'Display language', exact: true }).selectOption('id');
-      await page.getByRole('checkbox', { name: 'Reduce motion', exact: true }).check();
+      await page.getByRole('checkbox', { name: /^Reduce motion\b/ }).check();
     }
     const write = kind === 'profile' ? profileWrite : preferencesWrite;
     let release!: () => void; const gate = new Promise<void>(resolve => { release = resolve; });
@@ -276,20 +276,20 @@ test.describe('real-session study goals with local D1', () => {
       await page.reload(); await expect(page.getByRole('textbox', { name: 'Preferred name', exact: true })).toHaveValue('');
       await page.goto('/settings?lang=en');
       await expect(page.getByRole('combobox', { name: 'Display language', exact: true })).toHaveValue('en');
-      await expect(page.getByRole('checkbox', { name: 'Reduce motion', exact: true })).not.toBeChecked();
+      await expect(page.getByRole('checkbox', { name: /^Reduce motion\b/ })).not.toBeChecked();
       await expect(page.locator('html')).toHaveAttribute('lang','en'); await expect(page.locator('body')).toHaveAttribute('data-motion','on');
     } finally { release(); await page.unrouteAll({ behavior: 'wait' }); }
   });
   test('failed preference saves keep choices without applying them or replaying writes on reconnect', async ({ page, context }) => {
     await login(page, studentA!); await page.goto('/settings?lang=en');
     await page.getByRole('combobox', { name: 'Display language', exact: true }).selectOption('id');
-    await page.getByRole('checkbox', { name: 'Reduce motion', exact: true }).check();
+    await page.getByRole('checkbox', { name: /^Reduce motion\b/ }).check();
     let writes = 0;
     await page.route('**/_serverFn/**', route => { if (preferencesWrite(route.request())) { writes++; return route.abort('failed'); } return route.continue(); });
     await page.getByRole('button', { name: 'Save preferences', exact: true }).click();
     await expect(page.getByRole('alert')).toContainText('Your choices are kept');
     await expect(page.getByRole('combobox', { name: 'Display language', exact: true })).toHaveValue('id');
-    await expect(page.getByRole('checkbox', { name: 'Reduce motion', exact: true })).toBeChecked();
+    await expect(page.getByRole('checkbox', { name: /^Reduce motion\b/ })).toBeChecked();
     await expect(page.locator('html')).toHaveAttribute('lang','en'); await expect(page.locator('body')).toHaveAttribute('data-motion','on');
     await context.setOffline(true); await context.setOffline(false);
     await page.getByRole('combobox', { name: 'Display language', exact: true }).focus();
