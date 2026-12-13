@@ -2,6 +2,7 @@ import { test, expect, type Page, type Request } from '@playwright/test';
 import { clerk, clerkSetup } from '@clerk/testing/playwright';
 import { signInStudent, studentA, studentB } from './fixtures/clerk-login';
 import { execFileSync } from 'node:child_process';
+import { decodeServerFnRequest, encodeServerFnRequest } from './fixtures/server-fn-request';
 const publishableKey = process.env.VITE_CLERK_PUBLISHABLE_KEY;
 const secretKey = process.env.CLERK_SECRET_KEY;
 const available = Boolean(publishableKey && secretKey);
@@ -120,7 +121,7 @@ test.describe('private Opportunities: real Clerk sessions and local D1', () => {
     await page.getByRole('button', { name: 'Edit information', exact: true }).click();
     await page.getByRole('form').locator('[name="name"]').fill('Private A edited name');
     const sent = page.waitForRequest(isPrivateWrite); await save(page).click(); const request = await sent;
-    await expect(page.getByRole('heading', { name: 'Private A edited name', exact: true })).toBeVisible();
+    await expect(page.getByRole('dialog').getByRole('heading', { name: 'Private A edited name', exact: true })).toBeVisible();
     const other = await browser.newContext();
     try {
       const b = await other.newPage(); await login(b, studentB!); await b.goto(privateURL);
@@ -128,8 +129,8 @@ test.describe('private Opportunities: real Clerk sessions and local D1', () => {
       await clerk.loaded({ page: b });
       const sessionId = await b.evaluate(() => window.Clerk.session?.id);
       expect(sessionId).toBeTruthy();
-      const body = JSON.parse(request.postData()!); body.data.initiatingSessionId = sessionId;
-      const response = await other.request.post(request.url(), { data: JSON.stringify(body), headers: { 'content-type':'application/json','x-tsr-serverfn':'true',origin:new URL(b.url()).origin } });
+      const body = decodeServerFnRequest(request.postData()!); body.data.initiatingSessionId = sessionId;
+      const response = await other.request.post(request.url(), { data: await encodeServerFnRequest(body), headers: { 'content-type':'application/json','x-tsr-serverfn':'true',origin:new URL(b.url()).origin } });
       expect(response.status()).toBe(404); expect(response.headers()['cache-control']).toContain('no-store'); expect(await response.text()).not.toContain('Private A edited name');
       await b.goto('/plans?lang=en'); await expect(b.getByRole('article')).toHaveCount(0);
       await page.reload(); await expect(page.getByRole('checkbox', { name: 'Review official requirements', exact: true })).toBeChecked();

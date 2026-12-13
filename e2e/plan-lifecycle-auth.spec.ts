@@ -2,6 +2,7 @@ import { test, expect, type Page, type Request } from '@playwright/test';
 import { clerkSetup } from '@clerk/testing/playwright';
 import { signInStudent, studentA, studentB } from './fixtures/clerk-login';
 import { execFileSync } from 'node:child_process';
+import { decodeServerFnRequest, encodeServerFnRequest } from './fixtures/server-fn-request';
 
 const publishableKey = process.env.VITE_CLERK_PUBLISHABLE_KEY;
 const secretKey = process.env.CLERK_SECRET_KEY;
@@ -321,9 +322,9 @@ test.describe('Plan lifecycle with real Clerk sessions and local D1', () => {
     await submit(page);
     const request = await requestPromise;
     for (const duplicate of await Promise.all([1, 2, 3].map(() => page.request.post(request.url(), { headers: request.headers(), data: request.postData()! })))) expect(duplicate.ok()).toBe(true);
-    const body = JSON.parse(request.postData()!);
+    const body = decodeServerFnRequest(request.postData()!);
     for (const data of [{ ...body.data, submittedAt: '2200-12-31' }, { ...body.data, submittedAt: '2026-02-30' }, { ...body.data, today: '2200-12-31' }, { ...body.data, confirmed: false }]) {
-      const response = await page.request.post(request.url(), { headers: request.headers(), data: JSON.stringify({ ...body, data }) });
+      const response = await page.request.post(request.url(), { headers: request.headers(), data: await encodeServerFnRequest({ ...body, data }) });
       expect(response.ok()).toBe(false);
     }
     await page.reload();
@@ -337,7 +338,7 @@ test.describe('Plan lifecycle with real Clerk sessions and local D1', () => {
       expect(initiatingSessionId).toBeTruthy();
       const headers = { 'x-tsr-serverfn': 'true', 'content-type': 'application/json', origin: new URL(request.url()).origin };
       for (const change of [{ action: 'target', targetDate: '2027-01-10' }, { action: 'submit', submittedAt: '2020-01-01', timeZone: 'UTC', confirmed: true }, { action: 'undo' }, { action: 'archive', archived: true }, { action: 'archive', archived: false }]) {
-        const response = await other.request.post(request.url(), { headers, data: JSON.stringify({ ...body, data: { initiatingSessionId, planId: body.data.planId, ...change } }) });
+        const response = await other.request.post(request.url(), { headers, data: await encodeServerFnRequest({ ...body, data: { initiatingSessionId, planId: body.data.planId, ...change } }) });
         expect(response.status()).toBe(404); expect(response.headers()['cache-control']).toContain('no-store'); expect(await response.text()).not.toContain('MEXT');
       }
       const guest = await anonymous.request.post(request.url(), { headers, data: request.postData()! });
@@ -393,9 +394,9 @@ test.describe('Plan lifecycle with real Clerk sessions and local D1', () => {
       await dialog.getByRole('button', { name: 'Save submission', exact: true }).click();
       await expect(dialog).toHaveCount(0);
       const request = await requestPromise;
-      const body = JSON.parse(request.postData()!);
+      const body = decodeServerFnRequest(request.postData()!);
       expect(body.data.timeZone).toBe(timeZone);
-      const future = await page.request.post(request.url(), { headers: request.headers(), data: JSON.stringify({ ...body, data: { ...body.data, submittedAt: local.tomorrow } }) });
+      const future = await page.request.post(request.url(), { headers: request.headers(), data: await encodeServerFnRequest({ ...body, data: { ...body.data, submittedAt: local.tomorrow } }) });
       expect(future.ok()).toBe(false);
       await page.reload();
       await expect(page.getByLabel('Personal preparation target', { exact: true })).toBeDisabled();

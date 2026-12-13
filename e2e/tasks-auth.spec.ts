@@ -2,6 +2,7 @@ import { test, expect, type Page, type Request } from '@playwright/test';
 import { clerkSetup } from '@clerk/testing/playwright';
 import { signInStudent, studentA, studentB } from './fixtures/clerk-login';
 import { execFileSync } from 'node:child_process';
+import { decodeServerFnRequest, encodeServerFnRequest } from './fixtures/server-fn-request';
 
 const publishableKey = process.env.VITE_CLERK_PUBLISHABLE_KEY;
 const secretKey = process.env.CLERK_SECRET_KEY;
@@ -214,7 +215,7 @@ test.describe('tasks: real Clerk sessions and local D1', () => {
     await add(page, 'Private A task', { linked: true, notes: 'Private A notes' });
     const requestA = await written; const responseA = await confirmed;
     expect(responseA.headers()['cache-control']).toContain('private'); expect(responseA.headers()['cache-control']).toContain('no-store');
-    const original = JSON.parse(requestA.postData()!);
+    const original = decodeServerFnRequest<{ taskId: string; fields: Record<string, unknown> }>(requestA.postData()!);
     for (const _ of [1, 2]) {
       const repeated = await page.request.post(requestA.url(), { data: requestA.postData()!, headers: requestA.headers() });
       expect(repeated.ok()).toBe(true);
@@ -222,7 +223,7 @@ test.describe('tasks: real Clerk sessions and local D1', () => {
     await page.reload(); await expect(section(page).getByRole('checkbox')).toHaveCount(1);
     for (const patch of [{ title: '' }, { title: 'a'.repeat(181) }, { notes: 'a'.repeat(2001) }, { dueDate: '2027-02-29' }, { completed: 'true' }]) {
       const body = structuredClone(original); body.data.fields = { ...body.data.fields, ...patch };
-      const invalid = await page.request.post(requestA.url(), { data: JSON.stringify(body), headers: requestA.headers() });
+      const invalid = await page.request.post(requestA.url(), { data: await encodeServerFnRequest(body), headers: requestA.headers() });
       expect(invalid.ok()).toBe(false); expect(invalid.headers()['cache-control']).toContain('no-store');
     }
     const other = await browser.newContext();
@@ -231,8 +232,8 @@ test.describe('tasks: real Clerk sessions and local D1', () => {
       const bRequest = pageB.waitForRequest(isTaskWrite); await add(pageB, 'B task');
       const requestB = await bRequest;
       for (const patch of [{ taskId: original.data.taskId }, { fields: { ...original.data.fields, title: 'Foreign link' } }]) {
-        const body = JSON.parse(requestB.postData()!); Object.assign(body.data, patch);
-        const foreign = await other.request.post(requestB.url(), { data: JSON.stringify(body), headers: requestB.headers() });
+        const body = decodeServerFnRequest<{ taskId: string; fields: Record<string, unknown> }>(requestB.postData()!); Object.assign(body.data, patch);
+        const foreign = await other.request.post(requestB.url(), { data: await encodeServerFnRequest(body), headers: requestB.headers() });
         expect(foreign.status()).toBe(404); expect(await foreign.text()).not.toContain('Private A');
       }
       await pageB.reload(); await expect(section(pageB).getByRole('checkbox')).toHaveCount(1); await expect(section(pageB)).not.toContainText('Private A');

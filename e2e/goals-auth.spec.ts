@@ -1,7 +1,8 @@
 import { test, expect, type Page, type Request } from '@playwright/test';
-import { clerkSetup } from '@clerk/testing/playwright';
+import { clerk, clerkSetup } from '@clerk/testing/playwright';
 import { signInStudent, studentA, studentB } from './fixtures/clerk-login';
 import { execFileSync } from 'node:child_process';
+import { decodeServerFnRequest, encodeServerFnRequest } from './fixtures/server-fn-request';
 
 const { VITE_CLERK_PUBLISHABLE_KEY: publishableKey, CLERK_SECRET_KEY: secretKey } = process.env;
 const available = Boolean(publishableKey && secretKey);
@@ -233,10 +234,12 @@ test.describe('real-session study goals with local D1', () => {
       const headers = Object.fromEntries(Object.entries(request.headers()).filter(([name]) => name !== 'cookie' && name !== 'authorization'));
       const replay = await b.request.post(request.url(), { data: request.postData()!, headers });
       expect(replay.ok()).toBe(false); expect(await replay.text()).not.toContain('Private A');
-      const body = JSON.parse(request.postData()!);
+      const body = decodeServerFnRequest(request.postData()!);
+      await clerk.loaded({ page: other });
       body.data.initiatingSessionId = await other.evaluate(() => window.Clerk.session?.id);
+      expect(body.data.initiatingSessionId).toBeTruthy();
       body.data.studentId = 'forged-owner';
-      expect((await b.request.post(request.url(), { data: JSON.stringify(body), headers })).ok()).toBe(false);
+      expect((await b.request.post(request.url(), { data: await encodeServerFnRequest(body), headers })).ok()).toBe(false);
       await signOut(page); await login(page, studentB!); await page.goto('/profile?lang=en');
       await expect(page.getByRole('textbox', { name: 'Preferred name', exact: true })).toHaveValue('');
       await expect(page.getByRole('main')).not.toContainText('Private A');
