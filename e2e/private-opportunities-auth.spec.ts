@@ -44,7 +44,7 @@ test.describe('private Opportunities: real Clerk sessions and local D1', () => {
     await page.evaluate(() => document.fonts.ready);
     await expect(creation).toHaveScreenshot(['private', `${width}-${lang}-create-dialog.png`]);
     await fill(page); await save(page, lang).focus(); await page.keyboard.press('Enter');
-    await expect(page).toHaveURL(/\/plans\//); await expect(page.getByRole('heading', { name: 'My community scholarship', exact: true })).toBeVisible();
+    await expect(page).toHaveURL(/\/plans\//); await expect(page.getByRole('dialog').getByRole('heading', { name: 'My community scholarship', exact: true })).toBeVisible();
     const edit = page.getByRole('button', { name: lang === 'en' ? 'Edit information' : 'Ubah informasi', exact: true });
     await edit.focus(); await page.keyboard.press('Enter');
     const editor = page.getByRole('dialog').last();
@@ -55,9 +55,9 @@ test.describe('private Opportunities: real Clerk sessions and local D1', () => {
     await page.getByRole('form').locator('[name="name"]').fill('Updated <b>plain text</b>');
     await page.getByRole('form').locator('[name="targetDate"]').fill('2027-01-01');
     await save(page, lang).click();
-    await expect(page.getByRole('heading', { name: 'Updated <b>plain text</b>', exact: true })).toBeVisible();
+    await expect(page.getByRole('dialog').getByRole('heading', { name: 'Updated <b>plain text</b>', exact: true })).toBeVisible();
     await expect(edit).toBeFocused(); await page.reload();
-    await expect(page.getByRole('heading', { name: 'Updated <b>plain text</b>', exact: true })).toBeVisible();
+    await expect(page.getByRole('dialog').getByRole('heading', { name: 'Updated <b>plain text</b>', exact: true })).toBeVisible();
     await edit.click(); await expect(page.getByRole('form').locator('[name="targetDate"]')).toHaveValue('2027-01-01');
     await expect(page.getByRole('form').locator('[name="notes"]')).toHaveValue('Keep my preparation');
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
@@ -71,7 +71,7 @@ test.describe('private Opportunities: real Clerk sessions and local D1', () => {
     await fill(page, 'From the Plans chooser'); await save(page).click();
     await expect(page).toHaveURL(/\/plans\//);
     await expect(page.getByRole('dialog')).toHaveCount(1);
-    await expect(page.getByRole('heading', { name: 'From the Plans chooser', exact: true })).toBeFocused();
+    await expect(page.getByRole('dialog').getByRole('heading', { name: 'From the Plans chooser', exact: true })).toBeFocused();
     await expect(page.getByRole('heading', { name: 'Where would you like to start?', exact: true })).toHaveCount(0);
   });
 
@@ -119,7 +119,7 @@ test.describe('private Opportunities: real Clerk sessions and local D1', () => {
     await page.getByRole('button', { name: 'Reviewed; keep my draft', exact: true }).click();
     await save(page).click();
     await expect(page).toHaveURL(/\/plans\//);
-    await expect(page.getByRole('heading', { name: 'Corrected draft', exact: true })).toBeVisible();
+    await expect(page.getByRole('dialog').getByRole('heading', { name: 'Corrected draft', exact: true })).toBeVisible();
     await page.reload();
     await expect(page.getByRole('textbox', { name: 'Notes to yourself', exact: true })).toHaveValue('Corrected notes');
     await page.getByRole('button', { name: 'Done for now', exact: true }).click();
@@ -165,9 +165,9 @@ test.describe('private Opportunities: real Clerk sessions and local D1', () => {
     try {
       await save(page).click(); await intercepted;
       await page.getByRole('dialog').last().getByRole('button', { name: 'Cancel', exact: true }).click();
-      await expect(page.getByRole('heading', { name: 'My community scholarship', exact: true })).toBeVisible();
+      await expect(page.getByRole('dialog').getByRole('heading', { name: 'My community scholarship', exact: true })).toBeVisible();
       const response = page.waitForResponse(response => isPrivateWrite(response.request())); release(); await response;
-      await expect(page.getByRole('heading', { name: 'Confirmed after close', exact: true })).toBeVisible();
+      await expect(page.getByRole('dialog').getByRole('heading', { name: 'Confirmed after close', exact: true })).toBeVisible();
       await expect(page.getByRole('form', { name: 'Private opportunity', exact: true })).toHaveCount(0);
       await expect(page.getByRole('status').filter({ hasText: 'Your personal opportunity is saved.' })).toHaveCount(0);
     } finally { release(); await page.unroute('**/_serverFn/**'); }
@@ -183,7 +183,7 @@ test.describe('private Opportunities: real Clerk sessions and local D1', () => {
       await expect(page.getByRole('form').locator('[name="name"]')).toHaveValue('My unsaved name');
       await expect(page.getByRole('form')).toContainText('A newer note');
       await page.getByRole('button', { name: 'Reviewed; keep my draft', exact: true }).click(); await save(page).click();
-      await other.reload(); await expect(other.getByRole('heading', { name: 'My unsaved name', exact: true })).toBeVisible();
+      await other.reload(); await expect(other.getByRole('dialog').getByRole('heading', { name: 'My unsaved name', exact: true })).toBeVisible();
     } finally { await other.close(); }
   });
 
