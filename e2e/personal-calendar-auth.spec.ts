@@ -2,6 +2,7 @@ import { test, expect, type Page, type Request } from '@playwright/test';
 import { clerkSetup } from '@clerk/testing/playwright';
 import { signInStudent, studentA, studentB } from './fixtures/clerk-login';
 import { execFileSync } from 'node:child_process';
+import { decodeServerFnRequest, encodeServerFnRequest } from './fixtures/server-fn-request';
 
 const publishableKey = process.env.VITE_CLERK_PUBLISHABLE_KEY, secretKey = process.env.CLERK_SECRET_KEY;
 const available = Boolean(publishableKey && secretKey);
@@ -156,13 +157,13 @@ test.describe('private Calendar: real Clerk sessions and production local D1', (
     await login(page,studentA!); await savePlan(page); await page.goto('/calendar?lang=en&year=2026&month=7');
     const sent = page.waitForRequest(isWrite), received = page.waitForResponse(response => isWrite(response.request()));
     await add(page,'Private A event',{ linked: true,notes: 'Private A note' });
-    const request = await sent, response = await received, original = JSON.parse(request.postData()!);
+    const request = await sent, response = await received, original = decodeServerFnRequest<{ eventId: string; fields: Record<string, unknown> }>(request.postData()!);
     expect(response.headers()['cache-control']).toContain('private'); expect(response.headers()['cache-control']).toContain('no-store');
     for (const _ of [1,2]) expect((await page.request.post(request.url(),{ data: request.postData()!,headers: request.headers() })).ok()).toBe(true);
     await page.reload(); await expect(personal(page).getByRole('article',{ name: 'Private A event',exact: true })).toHaveCount(1);
     for (const patch of [{ title: '' },{ date: '2027-02-29' },{ url: 'javascript:alert(1)' },{ allDay: false,time: '24:00' },{ notes: 'a'.repeat(2001) }]) {
       const body = structuredClone(original); Object.assign(body.data.fields,patch);
-      const invalid = await page.request.post(request.url(),{ data: JSON.stringify(body),headers: request.headers() }); expect(invalid.ok()).toBe(false); expect(invalid.headers()['cache-control']).toContain('no-store');
+      const invalid = await page.request.post(request.url(),{ data: await encodeServerFnRequest(body),headers: request.headers() }); expect(invalid.ok()).toBe(false); expect(invalid.headers()['cache-control']).toContain('no-store');
     }
     const contextB = await browser.newContext();
     try {
@@ -170,8 +171,8 @@ test.describe('private Calendar: real Clerk sessions and production local D1', (
       await expect(personal(pageB)).not.toContainText('Private A');
       const bSent = pageB.waitForRequest(isWrite); await add(pageB,'B event'); const bRequest = await bSent;
       for (const patch of [{ eventId: original.data.eventId },{ fields: { ...original.data.fields,title: 'Foreign link' } }]) {
-        const body = JSON.parse(bRequest.postData()!); Object.assign(body.data,patch);
-        const foreign = await contextB.request.post(bRequest.url(),{ data: JSON.stringify(body),headers: bRequest.headers() }); expect(foreign.status()).toBe(404); expect(await foreign.text()).not.toContain('Private A');
+        const body = decodeServerFnRequest<{ eventId: string; fields: Record<string, unknown> }>(bRequest.postData()!); Object.assign(body.data,patch);
+        const foreign = await contextB.request.post(bRequest.url(),{ data: await encodeServerFnRequest(body),headers: bRequest.headers() }); expect(foreign.status()).toBe(404); expect(await foreign.text()).not.toContain('Private A');
       }
       const html = await contextB.request.get('/calendar?lang=en'); expect(html.headers()['cache-control']).toContain('private'); expect(html.headers()['cache-control']).toContain('no-store'); expect(await html.text()).not.toContain('Private A');
       await pageB.reload(); await expect(eventCard(pageB,'B event')).toBeVisible(); await expect(personal(pageB)).not.toContainText('Private A');
@@ -187,8 +188,8 @@ test.describe('private Calendar: real Clerk sessions and production local D1', (
     await dialog.getByRole('button',{ name: 'Save event',exact: true }).click(); await expect(dialog.getByRole('alert')).toContainText('Not saved'); await expect(notes).toHaveValue('Retain failed draft'); await expect(page).toHaveURL(originalURL);
     await page.unroute('**/_serverFn/**');
     const sent = page.waitForRequest(isWrite); await dialog.getByRole('button',{ name: 'Save event',exact: true }).click(); const request = await sent; await expect(dialog).toHaveCount(0);
-    const older = JSON.parse(request.postData()!); older.data.fields.notes = 'Older edit';
-    const conflict = await page.request.post(request.url(),{ data: JSON.stringify(older),headers: request.headers() }); expect(conflict.ok()).toBe(true); expect(await conflict.text()).toContain('conflict');
+    const older = decodeServerFnRequest<{ eventId: string; fields: Record<string, unknown> }>(request.postData()!); older.data.fields.notes = 'Older edit';
+    const conflict = await page.request.post(request.url(),{ data: await encodeServerFnRequest(older),headers: request.headers() }); expect(conflict.ok()).toBe(true); expect(await conflict.text()).toContain('conflict');
     await page.reload(); await eventCard(page).getByRole('button',{ name: 'Edit event',exact: true }).click(); await expect(notes).toHaveValue('Retain failed draft');
   });
   test('late confirmation cannot close a newer editor for the same event', async ({ page }) => {

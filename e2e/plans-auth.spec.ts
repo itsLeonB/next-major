@@ -2,6 +2,7 @@ import { test, expect, type Page, type Request } from '@playwright/test';
 import { clerk, clerkSetup } from '@clerk/testing/playwright';
 import { signInStudent, studentA, studentB } from './fixtures/clerk-login';
 import { execFileSync } from 'node:child_process';
+import { decodeServerFnRequest, encodeServerFnRequest } from './fixtures/server-fn-request';
 
 const publishableKey = process.env.VITE_CLERK_PUBLISHABLE_KEY;
 const secretKey = process.env.CLERK_SECRET_KEY;
@@ -107,10 +108,10 @@ test.describe('real Clerk email-code sessions with local D1', () => {
       await other.goto('/explore?lang=en');
       const write = other.waitForRequest(isSave); await save(other).click();
       const ownWrite = await write;
-      const body = JSON.parse(ownWrite.postData()!);
+      const body = decodeServerFnRequest(ownWrite.postData()!);
       body.data.planId = planPath.split('/').at(-1);
       body.data.studentId = 'another-student';
-      const forged = await context.request.post(ownWrite.url(), { data: JSON.stringify(body), headers: ownWrite.headers() });
+      const forged = await context.request.post(ownWrite.url(), { data: await encodeServerFnRequest(body), headers: ownWrite.headers() });
       expect(forged.ok()).toBe(false);
     } finally { await context.close(); await anonymous.close(); }
   });
@@ -331,14 +332,15 @@ test.describe('real Clerk email-code sessions with local D1', () => {
     try {
       const b = await other.newPage(); await login(b, studentB!);
       const sessionId = await b.evaluate(() => window.Clerk.session?.id);
+      expect(sessionId).toBeTruthy();
       for (const request of [note, check]) {
-        const body = JSON.parse(request.postData()!); body.data.initiatingSessionId = sessionId;
-        const response = await other.request.post(request.url(), { data: JSON.stringify(body), headers: { 'content-type': 'application/json', 'x-tsr-serverfn': 'true', origin: new URL(b.url()).origin } });
+        const body = decodeServerFnRequest(request.postData()!); body.data.initiatingSessionId = sessionId;
+        const response = await other.request.post(request.url(), { data: await encodeServerFnRequest(body), headers: { 'content-type': 'application/json', 'x-tsr-serverfn': 'true', origin: new URL(b.url()).origin } });
         expect(response.status()).toBe(404);
         expect(response.headers()['cache-control']).toContain('private'); expect(response.headers()['cache-control']).toContain('no-store');
         expect(await response.text()).not.toContain('Private A note');
         body.data.points = 100; body.data.studentId = 'forged';
-        expect((await other.request.post(request.url(), { data: JSON.stringify(body), headers: { 'content-type': 'application/json', 'x-tsr-serverfn': 'true', origin: new URL(b.url()).origin } })).ok()).toBe(false);
+        expect((await other.request.post(request.url(), { data: await encodeServerFnRequest(body), headers: { 'content-type': 'application/json', 'x-tsr-serverfn': 'true', origin: new URL(b.url()).origin } })).ok()).toBe(false);
       }
       await plans(b); await assertEmpty(b); await expect(b.getByRole('button', { name: /0 XP/ })).toBeVisible();
       await page.reload(); await expect(page.getByRole('textbox', { name: 'Notes to yourself', exact: true })).toHaveValue('Private A note');
