@@ -98,8 +98,9 @@ test.describe('real-session study goals with local D1', () => {
     await page.getByRole('button', { name: 'Save MEXT Scholarship', exact: true }).click();
     await expect(page.getByRole('status').filter({ hasText: 'Saved.' })).toBeVisible();
     await page.getByRole('button', { name: 'Open plan MEXT Scholarship', exact: true }).click();
-    await page.getByRole('checkbox', { name: 'Review official requirements', exact: true }).check();
+    await page.getByRole('checkbox', { name: 'Review official requirements', exact: true }).click();
     await expect(page.getByRole('checkbox', { name: 'Review official requirements', exact: true })).toBeEnabled();
+    await expect(page.getByRole('checkbox', { name: 'Review official requirements', exact: true })).toBeChecked();
     await page.getByLabel('Personal preparation target', { exact: true }).fill('2026-07-15');
     await expect(page.getByRole('status').filter({ hasText: 'Target updated' })).toBeVisible();
     const planPath = new URL(page.url()).pathname;
@@ -170,8 +171,9 @@ test.describe('real-session study goals with local D1', () => {
     await expect(page.locator('.home-hero')).toHaveScreenshot(['home', '1440-en-saved-hero.png']);
     await page.getByRole('link', { name: 'Review requirements', exact: true }).click();
     const planPath = new URL(page.url()).pathname;
-    await page.getByRole('checkbox', { name: 'Review official requirements', exact: true }).check();
+    await page.getByRole('checkbox', { name: 'Review official requirements', exact: true }).click();
     await expect(page.getByRole('checkbox', { name: 'Review official requirements', exact: true })).toBeEnabled();
+    await expect(page.getByRole('checkbox', { name: 'Review official requirements', exact: true })).toBeChecked();
     await page.goto('/?lang=en');
     await expect(page.getByRole('heading', { name: 'A little more prepared, every day.', exact: true })).toBeVisible();
     await expect(page.getByRole('region', { name: 'Journey passport', exact: true })).toContainText('55 XP');
@@ -179,7 +181,7 @@ test.describe('real-session study goals with local D1', () => {
     await page.goto(planPath + '?lang=en');
     for (const name of ['CV or activity record ready','Academic documents ready','Essay or study plan ready','Additional documents reviewed']) {
       const checkbox = page.getByRole('checkbox', { name, exact: true });
-      await checkbox.check(); await expect(checkbox).toBeEnabled();
+      await checkbox.click(); await expect(checkbox).toBeEnabled(); await expect(checkbox).toBeChecked();
     }
     await page.goto('/?lang=en');
     await expect(page.getByRole('heading', { name: 'Your preparation is ready for a date.', exact: true })).toBeVisible();
