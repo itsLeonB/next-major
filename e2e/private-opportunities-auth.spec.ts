@@ -36,6 +36,7 @@ test.describe('private Opportunities: real Clerk sessions and local D1', () => {
     await login(page, studentA!, lang);
     // The immutable reference opens this translucent dialog from the Plans chooser.
     await page.getByRole('link', { name: lang === 'en' ? 'Plans' : 'Rencana', exact: true }).click();
+    await expect(page.getByRole('heading', { name: lang === 'en' ? 'My plans' : 'Rencanaku', exact: true })).toBeVisible();
     await page.getByRole('button', { name: lang === 'en' ? 'Add plan' : 'Tambah rencana', exact: true }).click();
     await page.getByRole('dialog').getByRole('button', { name: lang === 'en' ? /^Add your own opportunity\b/ : /^Tambahkan peluang sendiri\b/ }).click();
     const creation = page.getByRole('dialog', { name: lang === 'en' ? 'Add your own opportunity' : 'Tambahkan peluang sendiri', exact: true });
