@@ -13,7 +13,7 @@ os.umask(0o077)
 root = Path(__file__).resolve().parents[2]
 state = root / '.wrangler'
 assert not state.exists(), 'Refusing to use or remove existing .wrangler state'
-assert not (root / '.env').exists(), 'Use an isolated worktree without credentials'
+assert (root / '.git').is_file(), 'Run from an isolated Git worktree'
 out = Path(tempfile.mkdtemp(prefix='nextmajor-managed-publication-'))
 
 
