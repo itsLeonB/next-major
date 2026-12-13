@@ -1,4 +1,5 @@
-import { test, expect, type Page, type Request } from '@playwright/test';
+import { expect, type Page, type Request } from '@playwright/test';
+import { test } from './fixtures/managed-publication';
 import { clerkSetup } from '@clerk/testing/playwright';
 import { signInStudent, studentA, studentB } from './fixtures/clerk-login';
 import { execFileSync } from 'node:child_process';
@@ -103,9 +104,8 @@ test.describe('Plan lifecycle with real Clerk sessions and local D1', () => {
   }
 
   for (const lang of ['id', 'en'] as const) for (const width of [390, 1440]) {
-    test(`real import update → retirement → repeat retains Home/Plans/Calendar work: ${lang} ${width}`, async ({ page }) => {
+    test(`real import update → retirement → repeat retains Home/Plans/Calendar work: ${lang} ${width}`, async ({ page, managedPublication: publish }) => {
       test.setTimeout(180_000);
-      const publish = (mode: string) => execFileSync('bun', ['e2e/fixtures/catalog-publication.ts', mode], { stdio: 'pipe' });
       await page.setViewportSize({ width, height: 900 });
       await page.clock.setFixedTime(new Date('2026-07-01T05:00:00Z'));
       await login(page, studentA!, lang); await createPlan(page, lang);
@@ -135,45 +135,43 @@ test.describe('Plan lifecycle with real Clerk sessions and local D1', () => {
       await form.getByLabel(lang === 'en' ? 'Start date' : 'Tanggal mulai', { exact: false }).fill('2026-07-15');
       await form.getByRole('combobox').selectOption({ label: 'MEXT Scholarship' });
       await form.getByRole('button', { name: lang === 'en' ? 'Save event' : 'Simpan acara', exact: true }).click(); await expect(form).toHaveCount(0);
-      try {
-        for (const mode of ['update', 'retire', 'retire']) {
-          publish(mode);
-          await page.goto('/?lang=' + lang);
-          await expect(page.getByRole('heading', { name: 'Reviewed MEXT', exact: true })).toBeVisible();
-          await page.goto('/plans?lang=' + lang);
-          const card = page.getByRole('article').filter({ hasText: 'Reviewed MEXT' });
-          await expect(card).toContainText(lang === 'en' ? 'Last Japan' : 'Jepang terakhir');
-          await card.getByRole('link', { name: lang === 'en' ? 'Open plan' : 'Buka rencana', exact: true }).click();
-          const plan = page.getByRole('dialog', { name: 'Reviewed MEXT', exact: true });
-          await expect(plan.getByRole('link', { name: /Check official requirements|Periksa persyaratan resmi/ })).toHaveAttribute('href', 'https://www.studyinjapan.go.jp/en/planning/scholarships/mext-scholarships/');
-          if (mode === 'retire') await expect(plan.getByRole('status').filter({ hasText: lang === 'en' ? 'No longer in the Catalog' : 'Tidak lagi tersedia di Katalog' })).toBeVisible();
-          await expect(plan.getByRole('textbox', { name: notesLabel, exact: true })).toHaveValue('Keep retirement 日本語 notes');
-          await expect(plan.locator('input[name="cv"]')).toBeChecked();
-          await expect(plan.getByLabel(targetLabel, { exact: true }).and(plan.locator('input'))).toHaveValue('2026-07-15');
-          await page.keyboard.press('Escape');
-          await page.goto(`/calendar?lang=${lang}&year=2026&month=7&kind=personal&country=japan`);
-          await expect(personal.getByRole('article', { name: 'Reviewed MEXT', exact: true })).toBeVisible();
-          await expect(personal.getByRole('article', { name: 'Retained linked task', exact: true })).toContainText('Reviewed MEXT');
-          await expect(personal.getByRole('article', { name: 'Retained linked event', exact: true })).toContainText('Reviewed MEXT');
-          await expect(page.getByRole('button', { name: (lang === 'en' ? 'Remove filter ' : 'Hapus filter ') + (lang === 'en' ? 'Last Japan' : 'Jepang terakhir'), exact: true })).toBeVisible();
-        }
+      for (const mode of ['update', 'retire', 'retire'] as const) {
+        publish(mode);
+        await page.goto('/?lang=' + lang);
+        await expect(page.getByRole('heading', { name: 'Reviewed MEXT', exact: true })).toBeVisible();
         await page.goto('/plans?lang=' + lang);
-        await page.getByRole('link', { name: lang === 'en' ? 'Open plan' : 'Buka rencana', exact: true }).click();
-        const submission = await openSubmit(page, lang);
-        await submission.getByRole('checkbox').check();
-        await submission.getByRole('button', { name: lang === 'en' ? 'Save submission' : 'Simpan pengiriman', exact: true }).click(); await expect(submission).toHaveCount(0);
-        await page.getByRole('dialog', { name: 'Reviewed MEXT', exact: true }).getByRole('button', { name: lang === 'en' ? 'Archive' : 'Arsipkan', exact: true }).click();
-        await page.getByRole('dialog', { name: lang === 'en' ? 'Save this for later?' : 'Simpan dulu untuk nanti?', exact: true }).getByRole('button', { name: lang === 'en' ? 'Archive plan' : 'Arsipkan rencana', exact: true }).click();
-        publish('retire'); await page.reload();
-        await page.locator('[data-plan-filter="archived"]').click();
-        await page.getByRole('button', { name: lang === 'en' ? 'Restore' : 'Pulihkan', exact: true }).click();
-        const open = page.getByRole('link', { name: lang === 'en' ? 'Open plan' : 'Buka rencana', exact: true });
-        await expect(open).toBeFocused(); await open.press('Enter');
-        await expect(page.getByRole('textbox', { name: notesLabel, exact: true })).toHaveValue('Keep retirement 日本語 notes');
-        await expect(page.getByRole('status').filter({ hasText: lang === 'en' ? 'Submission recorded on' : 'Pengiriman dicatat pada' })).toBeVisible();
-        await page.keyboard.press('Escape'); await expect(page.getByRole('button', { name: /75 XP/ })).toBeVisible();
-        expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
-      } finally { publish('restore'); }
+        const card = page.getByRole('article').filter({ hasText: 'Reviewed MEXT' });
+        await expect(card).toContainText(lang === 'en' ? 'Last Japan' : 'Jepang terakhir');
+        await card.getByRole('link', { name: lang === 'en' ? 'Open plan' : 'Buka rencana', exact: true }).click();
+        const plan = page.getByRole('dialog', { name: 'Reviewed MEXT', exact: true });
+        await expect(plan.getByRole('link', { name: /Check official requirements|Periksa persyaratan resmi/ })).toHaveAttribute('href', 'https://www.studyinjapan.go.jp/en/planning/scholarships/mext-scholarships/');
+        if (mode === 'retire') await expect(plan.getByRole('status').filter({ hasText: lang === 'en' ? 'No longer in the Catalog' : 'Tidak lagi tersedia di Katalog' })).toBeVisible();
+        await expect(plan.getByRole('textbox', { name: notesLabel, exact: true })).toHaveValue('Keep retirement 日本語 notes');
+        await expect(plan.locator('input[name="cv"]')).toBeChecked();
+        await expect(plan.getByLabel(targetLabel, { exact: true }).and(plan.locator('input'))).toHaveValue('2026-07-15');
+        await page.keyboard.press('Escape');
+        await page.goto(`/calendar?lang=${lang}&year=2026&month=7&kind=personal&country=japan`);
+        await expect(personal.getByRole('article', { name: 'Reviewed MEXT', exact: true })).toBeVisible();
+        await expect(personal.getByRole('article', { name: 'Retained linked task', exact: true })).toContainText('Reviewed MEXT');
+        await expect(personal.getByRole('article', { name: 'Retained linked event', exact: true })).toContainText('Reviewed MEXT');
+        await expect(page.getByRole('button', { name: (lang === 'en' ? 'Remove filter ' : 'Hapus filter ') + (lang === 'en' ? 'Last Japan' : 'Jepang terakhir'), exact: true })).toBeVisible();
+      }
+      await page.goto('/plans?lang=' + lang);
+      await page.getByRole('link', { name: lang === 'en' ? 'Open plan' : 'Buka rencana', exact: true }).click();
+      const submission = await openSubmit(page, lang);
+      await submission.getByRole('checkbox').check();
+      await submission.getByRole('button', { name: lang === 'en' ? 'Save submission' : 'Simpan pengiriman', exact: true }).click(); await expect(submission).toHaveCount(0);
+      await page.getByRole('dialog', { name: 'Reviewed MEXT', exact: true }).getByRole('button', { name: lang === 'en' ? 'Archive' : 'Arsipkan', exact: true }).click();
+      await page.getByRole('dialog', { name: lang === 'en' ? 'Save this for later?' : 'Simpan dulu untuk nanti?', exact: true }).getByRole('button', { name: lang === 'en' ? 'Archive plan' : 'Arsipkan rencana', exact: true }).click();
+      publish('retire'); await page.reload();
+      await page.locator('[data-plan-filter="archived"]').click();
+      await page.getByRole('button', { name: lang === 'en' ? 'Restore' : 'Pulihkan', exact: true }).click();
+      const open = page.getByRole('link', { name: lang === 'en' ? 'Open plan' : 'Buka rencana', exact: true });
+      await expect(open).toBeFocused(); await open.press('Enter');
+      await expect(page.getByRole('textbox', { name: notesLabel, exact: true })).toHaveValue('Keep retirement 日本語 notes');
+      await expect(page.getByRole('status').filter({ hasText: lang === 'en' ? 'Submission recorded on' : 'Pengiriman dicatat pada' })).toBeVisible();
+      await page.keyboard.press('Escape'); await expect(page.getByRole('button', { name: /75 XP/ })).toBeVisible();
+      expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
     });
     test(`targets, submission/undo, archive/restore, focus and original visuals: ${lang} ${width}`, async ({ page }) => {
       await page.setViewportSize({ width, height: 900 });
