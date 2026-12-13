@@ -1,26 +1,20 @@
 import { test, expect } from '@playwright/test';
-import { clerkSetup, setupClerkTestingToken } from '@clerk/testing/playwright';
+import { clerkSetup } from '@clerk/testing/playwright';
+import { signInStudent, studentA } from './fixtures/clerk-login';
 
-const { VITE_CLERK_PUBLISHABLE_KEY: publishableKey, CLERK_SECRET_KEY: secretKey, CLERK_TEST_STUDENT_A: student } = process.env;
+const { VITE_CLERK_PUBLISHABLE_KEY: publishableKey, CLERK_SECRET_KEY: secretKey } = process.env;
 test.use({ trace: 'off' });
-test.describe('owner-deferred real-session Support preferences', () => {
-  test.skip(!publishableKey || !secretKey || !student, 'OWNER-DEFERRED: real development Clerk keys and a controlled email-code test Student are required. Public Support has no auth prerequisite. No fake sessions.');
+test.describe('real-session Support preferences', () => {
+  test.skip(!publishableKey || !secretKey, 'NOT RUN: development Clerk publishable and secret keys are required. Public Support has no auth prerequisite. No fake sessions.');
   test.beforeAll(async () => {
     expect(publishableKey?.startsWith('pk_test_')).toBe(true);
     expect(secretKey?.startsWith('sk_test_')).toBe(true);
-    expect(/\+clerk_test[^@]*@/.test(student!)).toBe(true);
+    expect(/\+clerk_test[^@]*@/.test(studentA)).toBe(true);
     await clerkSetup({ publishableKey, secretKey });
   });
   test('Support applies confirmed saved motion after reload, independently of device motion', async ({ page }) => {
     await page.emulateMedia({ reducedMotion: 'no-preference' });
-    await setupClerkTestingToken({ page });
-    await page.goto('/support?lang=en');
-    await page.getByRole('button', { name: 'Get started', exact: true }).click();
-    await page.getByRole('textbox', { name: 'Email', exact: true }).fill(student!);
-    await page.getByRole('button', { name: 'Send email code', exact: true }).click();
-    await page.getByRole('textbox', { name: 'Verification code', exact: true }).fill('424242');
-    await page.getByRole('button', { name: 'Verify code', exact: true }).click();
-    await expect(page.getByRole('dialog')).toHaveCount(0);
+    await signInStudent(page, studentA, 'en', '/support?lang=en');
     await page.goto('/settings?lang=en');
     const language = page.getByRole('combobox', { name: /Display language|Bahasa tampilan/ });
     await language.selectOption('en');

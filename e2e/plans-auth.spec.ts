@@ -1,17 +1,15 @@
 import { test, expect, type Page, type Request } from '@playwright/test';
 import { clerkSetup } from '@clerk/testing/playwright';
-import { signInStudent } from './fixtures/clerk-login';
+import { signInStudent, studentA, studentB } from './fixtures/clerk-login';
 import { execFileSync } from 'node:child_process';
 
 const publishableKey = process.env.VITE_CLERK_PUBLISHABLE_KEY;
 const secretKey = process.env.CLERK_SECRET_KEY;
-const studentA = process.env.CLERK_TEST_STUDENT_A;
-const studentB = process.env.CLERK_TEST_STUDENT_B;
-const available = Boolean(publishableKey && secretKey && studentA && studentB);
+const available = Boolean(publishableKey && secretKey);
 
 test.use({ trace: 'off' }); // Do not store session cookies or testing tokens in traces.
 test.describe('real Clerk email-code sessions with local D1', () => {
-  test.skip(!available, 'Blocked: VITE_CLERK_PUBLISHABLE_KEY, CLERK_SECRET_KEY, CLERK_TEST_STUDENT_A and CLERK_TEST_STUDENT_B are required. No mocked auth.');
+  test.skip(!available, 'NOT RUN: development Clerk publishable and secret keys are required. No fake sessions.');
   test.beforeAll(async () => {
     expect(Boolean(publishableKey?.startsWith('pk_test_')), 'Development publishable key required').toBe(true);
     expect(Boolean(secretKey?.startsWith('sk_test_')), 'Development secret key required').toBe(true);

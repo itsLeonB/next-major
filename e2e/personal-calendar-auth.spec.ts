@@ -1,17 +1,16 @@
 import { test, expect, type Page, type Request } from '@playwright/test';
 import { clerkSetup } from '@clerk/testing/playwright';
-import { signInStudent } from './fixtures/clerk-login';
+import { signInStudent, studentA, studentB } from './fixtures/clerk-login';
 import { execFileSync } from 'node:child_process';
 
 const publishableKey = process.env.VITE_CLERK_PUBLISHABLE_KEY, secretKey = process.env.CLERK_SECRET_KEY;
-const studentA = process.env.CLERK_TEST_STUDENT_A, studentB = process.env.CLERK_TEST_STUDENT_B;
-const available = Boolean(publishableKey && secretKey && studentA && studentB);
+const available = Boolean(publishableKey && secretKey);
 const isWrite = (request: Request) => request.method() === 'POST' && request.url().includes('/_serverFn/') && Boolean(request.postData()?.includes('"eventId"'));
 const personal = (page: Page) => page.getByRole('region', { name: /Your personal dates|Jadwal pribadimu/ });
 const eventCard = (page: Page, title = 'Education fair') => personal(page).getByRole('article', { name: title, exact: true });
 test.use({ trace: 'off' }); // Do not record real session tokens.
 test.describe('private Calendar: real Clerk sessions and production local D1', () => {
-  test.skip(!available, 'OWNER-DEFERRED: NOT RUN without real development Clerk keys and two controlled email-code Students. No fake sessions.');
+  test.skip(!available, 'NOT RUN: development Clerk publishable and secret keys are required. No fake sessions.');
   test.beforeAll(async () => {
     expect(publishableKey?.startsWith('pk_test_')).toBe(true); expect(secretKey?.startsWith('sk_test_')).toBe(true);
     expect(/\+clerk_test[^@]*@/.test(studentA!)).toBe(true); expect(/\+clerk_test[^@]*@/.test(studentB!)).toBe(true); expect(studentA).not.toBe(studentB);
