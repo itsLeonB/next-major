@@ -3,6 +3,7 @@ import { clerkSetup } from '@clerk/testing/playwright';
 import { signInStudent, studentA, studentB } from './fixtures/clerk-login';
 import { execFileSync } from 'node:child_process';
 import { decodeServerFnRequest, encodeServerFnRequest } from './fixtures/server-fn-request';
+import { readServerFnError } from './fixtures/server-fn-response';
 
 const publishableKey = process.env.VITE_CLERK_PUBLISHABLE_KEY;
 const secretKey = process.env.CLERK_SECRET_KEY;
@@ -21,10 +22,11 @@ test.describe('tasks: real Clerk sessions and local D1', () => {
     await clerkSetup({ publishableKey, secretKey });
   });
   test.beforeEach(() => {
-    execFileSync('bunx', ['wrangler', 'd1', 'execute', 'nextmajor-local', '--local', '--command', 'DELETE FROM personal_events; DELETE FROM tasks; DELETE FROM plans; DELETE FROM awards'], { stdio: 'pipe' });
+    execFileSync('bunx', ['wrangler', 'd1', 'execute', 'nextmajor-local', '--local', '--command', 'DELETE FROM student_preferences; DELETE FROM personal_events; DELETE FROM tasks; DELETE FROM plans; DELETE FROM awards'], { stdio: 'pipe' });
   });
   async function login(page: Page, email: string, lang = 'en', navigate = true) {
     await signInStudent(page, email, lang, navigate ? '/plans?lang=' + lang : undefined);
+    if (!navigate) await page.getByRole('link', { name: lang === 'en' ? 'Plans' : 'Rencana', exact: true }).click();
     await expect(page.getByRole('region', { name: /My personal tasks|Tugas pribadiku/ })).toBeVisible();
   }
   test('a closed chooser task save refreshes the list without closing a newer chooser draft', async ({ page }) => {
@@ -32,7 +34,7 @@ test.describe('tasks: real Clerk sessions and local D1', () => {
     await page.getByRole('button', { name: 'Add plan', exact: true }).click();
     const chooser = page.getByRole('dialog', { name: 'Where would you like to start?', exact: true });
     await chooser.getByRole('button', { name: /Create a personal task/ }).click();
-    await page.getByRole('textbox', { name: 'Task title', exact: true }).fill('First chooser task');
+    await page.getByRole('textbox', { name: 'Task title *', exact: true }).fill('First chooser task');
     let release!: () => void; const gate = new Promise<void>(resolve => { release = resolve; });
     let reached!: () => void; const intercepted = new Promise<void>(resolve => { reached = resolve; });
     await page.route('**/_serverFn/**', async route => {
@@ -43,9 +45,9 @@ test.describe('tasks: real Clerk sessions and local D1', () => {
       await page.getByRole('button', { name: 'Save task', exact: true }).click(); await intercepted;
       await page.getByRole('dialog').last().getByRole('button', { name: 'Cancel', exact: true }).click();
       await chooser.getByRole('button', { name: /Create a personal task/ }).click();
-      await page.getByRole('textbox', { name: 'Task title', exact: true }).fill('New unsaved chooser draft');
+      await page.getByRole('textbox', { name: 'Task title *', exact: true }).fill('New unsaved chooser draft');
       const response = page.waitForResponse(response => isTaskWrite(response.request())); release(); await response;
-      await expect(page.getByRole('textbox', { name: 'Task title', exact: true })).toHaveValue('New unsaved chooser draft');
+      await expect(page.getByRole('textbox', { name: 'Task title *', exact: true })).toHaveValue('New unsaved chooser draft');
       await page.getByRole('dialog').last().getByRole('button', { name: 'Cancel', exact: true }).click();
       await chooser.getByRole('button', { name: 'Cancel', exact: true }).click();
       await expect(page.getByRole('region', { name: /My personal tasks/ })).toContainText('First chooser task');
@@ -180,7 +182,7 @@ test.describe('tasks: real Clerk sessions and local D1', () => {
       const response = await route.fetch(); reached(); await gate; await route.fulfill({ response });
     });
     try {
-      const tasks = page.getByRole('region', { name: 'My personal tasks', exact: true, includeHidden: true });
+      const tasks = page.getByRole('region', { name: /^My personal tasks\b/, includeHidden: true });
       const edit = tasks.getByRole('button', { name: 'Edit task: Existing task', exact: true, includeHidden: true });
       await edit.click();
       const notes = page.getByRole('textbox', { name: 'Notes · optional', exact: true });
@@ -224,8 +226,19 @@ test.describe('tasks: real Clerk sessions and local D1', () => {
     for (const patch of [{ title: '' }, { title: 'a'.repeat(181) }, { notes: 'a'.repeat(2001) }, { dueDate: '2027-02-29' }, { completed: 'true' }]) {
       const body = structuredClone(original); body.data.fields = { ...body.data.fields, ...patch };
       const invalid = await page.request.post(requestA.url(), { data: await encodeServerFnRequest(body), headers: requestA.headers() });
-      expect(invalid.ok()).toBe(false); expect(invalid.headers()['cache-control']).toContain('no-store');
+      const error = await readServerFnError(invalid);
+      expect(error.message.includes('"path"') && error.message.includes('"' + Object.keys(patch)[0] + '"')).toBe(true);
+      expect(invalid.headers()['cache-control']).toContain('private'); expect(invalid.headers()['cache-control']).toContain('no-store');
     }
+    await page.reload(); await expect(section(page).getByRole('checkbox')).toHaveCount(1);
+    await expect(section(page).getByRole('checkbox', { name: 'Complete task: Private A task', exact: true })).not.toBeChecked();
+    await section(page).getByRole('button', { name: 'Edit task: Private A task', exact: true }).click();
+    const retained = page.getByRole('dialog');
+    await expect(retained.getByRole('textbox', { name: 'Task title' })).toHaveValue('Private A task');
+    await expect(retained.getByLabel('Due date · optional', { exact: true })).toHaveValue('');
+    await expect(retained.getByRole('textbox', { name: 'Notes · optional', exact: true })).toHaveValue('Private A notes');
+    await expect(retained.getByRole('combobox').locator('option:checked')).toHaveText('MEXT Scholarship');
+    await page.keyboard.press('Escape');
     const other = await browser.newContext();
     try {
       const pageB = await other.newPage(); await login(pageB, studentB!);
@@ -242,6 +255,7 @@ test.describe('tasks: real Clerk sessions and local D1', () => {
 
   for (const phase of ['before-send', 'after-response']) test(`pending A task cannot attach to B: ${phase}`, async ({ page, context }) => {
     await login(page, studentA!);
+    const documentOrigin = await page.evaluate(() => performance.timeOrigin);
     let release!: () => void; const gate = new Promise<void>(resolve => { release = resolve; });
     let reached!: () => void; const intercepted = new Promise<void>(resolve => { reached = resolve; });
     let writes = 0;
@@ -258,6 +272,7 @@ test.describe('tasks: real Clerk sessions and local D1', () => {
       await expect(page.getByRole('button', { name: 'Saving…', exact: true })).toBeVisible();
       await page.keyboard.press('Escape');
       await signOut(page); await login(page, studentB!, 'en', false);
+      expect(await page.evaluate(() => performance.timeOrigin)).toBe(documentOrigin);
       const completed = page.waitForResponse(response => isTaskWrite(response.request())); release(); await completed;
       await expect(section(page).getByRole('checkbox')).toHaveCount(0);
       await expect(page.getByRole('status').filter({ hasText: 'Task saved.' })).toHaveCount(0);

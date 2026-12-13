@@ -18,7 +18,7 @@ test.describe('private downloads: real Clerk email-code sessions and local D1', 
     expect(/\+clerk_test[^@]*@/.test(studentA!)).toBe(true); expect(/\+clerk_test[^@]*@/.test(studentB!)).toBe(true); expect(studentA).not.toBe(studentB);
     await clerkSetup({ publishableKey,secretKey });
   });
-  test.beforeEach(() => execFileSync('bunx',['wrangler','d1','execute','nextmajor-local','--local','--command','DELETE FROM personal_events; DELETE FROM tasks; DELETE FROM plans; DELETE FROM awards'],{ stdio: 'pipe' }));
+  test.beforeEach(() => execFileSync('bunx',['wrangler','d1','execute','nextmajor-local','--local','--command','DELETE FROM student_preferences; DELETE FROM personal_events; DELETE FROM tasks; DELETE FROM plans; DELETE FROM awards'],{ stdio: 'pipe' }));
   async function login(page: Page, email: string, lang = 'en') {
     await signInStudent(page, email, lang, '/plans?lang=' + lang);
   }

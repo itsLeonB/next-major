@@ -1,5 +1,6 @@
 import { test, expect } from '@playwright/test';
 import { clerkSetup } from '@clerk/testing/playwright';
+import { execFileSync } from 'node:child_process';
 import { signInStudent, studentA } from './fixtures/clerk-login';
 
 const { VITE_CLERK_PUBLISHABLE_KEY: publishableKey, CLERK_SECRET_KEY: secretKey } = process.env;
@@ -12,6 +13,7 @@ test.describe('real-session Support preferences', () => {
     expect(/\+clerk_test[^@]*@/.test(studentA)).toBe(true);
     await clerkSetup({ publishableKey, secretKey });
   });
+  test.beforeEach(() => execFileSync('bunx', ['wrangler','d1','execute','nextmajor-local','--local','--command','DELETE FROM student_preferences'], { stdio: 'pipe' }));
   test('Support applies confirmed saved motion after reload, independently of device motion', async ({ page }) => {
     await page.emulateMedia({ reducedMotion: 'no-preference' });
     await signInStudent(page, studentA, 'en', '/support?lang=en');

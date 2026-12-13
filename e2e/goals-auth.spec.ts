@@ -3,6 +3,7 @@ import { clerk, clerkSetup } from '@clerk/testing/playwright';
 import { signInStudent, studentA, studentB } from './fixtures/clerk-login';
 import { execFileSync } from 'node:child_process';
 import { decodeServerFnRequest, encodeServerFnRequest } from './fixtures/server-fn-request';
+import { readServerFnError } from './fixtures/server-fn-response';
 
 const { VITE_CLERK_PUBLISHABLE_KEY: publishableKey, CLERK_SECRET_KEY: secretKey } = process.env;
 const available = Boolean(publishableKey && secretKey);
@@ -198,7 +199,7 @@ test.describe('real-session study goals with local D1', () => {
     await page.getByRole('button', { name: (lang === 'en' ? 'Open plan ' : 'Buka rencana ') + 'MEXT Scholarship', exact: true }).click();
     await page.getByRole('button', { name: lang === 'en' ? 'Record submission' : 'Catat pengiriman', exact: true }).click();
     await page.getByLabel(lang === 'en' ? 'Date you submitted the application' : 'Tanggal kamu mengirim aplikasi', { exact: true }).fill('2026-07-01');
-    await page.getByRole('checkbox', { name: lang === 'en' ? 'I have submitted my application through the official portal.' : 'Saya sudah mengirim aplikasi di portal resmi.', exact: true }).check();
+    await page.getByRole('checkbox', { name: lang === 'en' ? /^I have submitted my application through the official portal\./ : /^Saya sudah mengirim aplikasi di portal resmi\./ }).check();
     await page.getByRole('button', { name: lang === 'en' ? 'Save submission' : 'Simpan pengiriman', exact: true }).click();
     await expect(page.getByRole('button', { name: lang === 'en' ? 'Correct submission status' : 'Koreksi status pengiriman', exact: true })).toBeVisible();
     await page.goto('/?lang=' + lang);
@@ -239,7 +240,18 @@ test.describe('real-session study goals with local D1', () => {
       body.data.initiatingSessionId = await other.evaluate(() => window.Clerk.session?.id);
       expect(body.data.initiatingSessionId).toBeTruthy();
       body.data.studentId = 'forged-owner';
-      expect((await b.request.post(request.url(), { data: await encodeServerFnRequest(body), headers })).ok()).toBe(false);
+      const forged = await b.request.post(request.url(), { data: await encodeServerFnRequest(body), headers });
+      expect((await readServerFnError(forged)).message.includes('unrecognized_keys')).toBe(true);
+      expect(forged.headers()['cache-control']).toContain('private'); expect(forged.headers()['cache-control']).toContain('no-store');
+      expect(await forged.text()).not.toContain('Private A');
+      await other.reload(); await expect(other.getByRole('textbox', { name: 'Preferred name', exact: true })).toHaveValue('');
+      await page.reload();
+      await expect(page.getByRole('textbox', { name: 'Preferred name', exact: true })).toHaveValue('Private A');
+      await expect(page.getByRole('combobox', { name: 'Degree level', exact: true })).toHaveValue('S2');
+      await expect(page.getByRole('combobox', { name: 'Field of interest', exact: true })).toHaveValue('Teknologi & data');
+      await page.getByText('Choose destinations', { exact: false }).click();
+      await expect(page.getByRole('checkbox', { name: 'Japan', exact: true })).toBeChecked();
+      await expect(page.getByRole('checkbox', { name: 'Canada', exact: true })).toBeChecked();
       await signOut(page); await login(page, studentB!); await page.goto('/profile?lang=en');
       await expect(page.getByRole('textbox', { name: 'Preferred name', exact: true })).toHaveValue('');
       await expect(page.getByRole('main')).not.toContainText('Private A');
