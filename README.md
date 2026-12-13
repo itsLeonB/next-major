@@ -20,7 +20,7 @@ Use an existing Clerk development instance on the free plan. Without keys, the p
 
 1. Enable required email addresses, verification at sign-up, and email-code sign-in in the [Clerk Dashboard](https://dashboard.clerk.com/~/user-authentication/user-and-authentication). Disable passwords, email links, phone login, social providers, and other sign-in methods. Require no extra sign-up fields.
 2. Set `VITE_CLERK_PUBLISHABLE_KEY` in `.env.local`. Set `CLERK_SECRET_KEY` in `.dev.vars` for the local Worker. Use development keys only. Never prefix the secret key with `VITE_`. Rebuild after changing the publishable key.
-3. For browser auth checks, supply only the development keys to the test process before tests load. Addresses A/B and the verification code live in `e2e/fixtures/clerk-login.ts`, not environment variables. Confirm Test mode on a disposable development instance.
+3. For browser auth checks, put development keys in root `.env` or supply them to the test process. The runner loads `.env` before test discovery. Addresses A/B and the verification code live in `e2e/fixtures/clerk-login.ts`, not environment variables. Confirm Test mode on a disposable development instance.
 
    First use **Create account** and verify each address once, then sign out. Tests reuse those accounts through the visible sign-in form. They clear entire private tables in this worktree’s local D1; use disposable data, not personal records. See [Clerk testing requirements](docs/research/clerk-testing.md) for build-time keys, test-process keys, and Worker secret bindings.
 4. Run `bun run build` and `bun run test:e2e`. Missing test access skips the real-auth suite and blocks ticket acceptance; passing public tests does not prove private service checks.

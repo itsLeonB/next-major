@@ -1,4 +1,12 @@
 import { defineConfig } from '@playwright/test';
+import { loadEnvFile } from 'node:process';
+
+try {
+  loadEnvFile();
+} catch (error) {
+  if (!(error instanceof Error && 'code' in error && error.code === 'ENOENT')) throw error;
+}
+
 const port = Number(process.env.PLAYWRIGHT_PORT || 4320);
 const baseURL = `http://localhost:${port}`;
 export default defineConfig({
