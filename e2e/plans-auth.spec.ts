@@ -197,12 +197,12 @@ test.describe('real Clerk email-code sessions with local D1', () => {
       await compare(); // The same Plans and one comparison award, not two new records.
       const card = page.getByRole('article').filter({ has: page.getByRole('link', { name: 'MEXT Scholarship', exact: true }) });
       await page.evaluate(() => document.fonts.ready);
-      await expect(card).toHaveScreenshot(`preparation/${width}-${lang}-0-card.png`);
+      await expect(card).toHaveScreenshot(['preparation', `${width}-${lang}-0-card.png`]);
       await card.getByRole('link', { name: 'MEXT Scholarship', exact: true }).click();
       const dialog = page.getByRole('dialog');
       const names = lang === 'en' ? ['Review official requirements', 'CV or activity record ready', 'Academic documents ready', 'Essay or study plan ready', 'Additional documents reviewed'] : ['Pelajari syarat resmi', 'CV atau riwayat aktivitas siap', 'Dokumen akademik siap', 'Esai atau rencana studi siap', 'Dokumen tambahan ditinjau'];
       const checklist = dialog.getByRole('group', { name: lang === 'en' ? 'Preparation checklist' : 'Checklist persiapan', exact: true }).locator('.preparation-checks');
-      await expect(checklist).toHaveScreenshot(`preparation/${width}-${lang}-0-checks.png`);
+      await expect(checklist).toHaveScreenshot(['preparation', `${width}-${lang}-0-checks.png`]);
       for (let index = 0; index < names.length; index++) {
         const checkbox = dialog.getByRole('checkbox', { name: names[index], exact: true });
         await checkbox.focus(); await page.keyboard.press('Space');
@@ -210,7 +210,7 @@ test.describe('real Clerk email-code sessions with local D1', () => {
         await expect(checkbox).toBeFocused();
         if (index === 0 || index === 4) {
           await checkbox.blur(); // Still references have no focused control; keyboard focus is checked above.
-          await expect(checklist).toHaveScreenshot(`preparation/${width}-${lang}-${index + 1}-checks.png`);
+          await expect(checklist).toHaveScreenshot(['preparation', `${width}-${lang}-${index + 1}-checks.png`]);
         }
       }
       await expect(dialog.getByRole('progressbar', { name: lang === 'en' ? 'Preparation progress' : 'Progres persiapan', exact: true })).toHaveAttribute('aria-valuenow', '5');

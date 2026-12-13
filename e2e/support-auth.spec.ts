@@ -18,7 +18,7 @@ test.describe('real-session Support preferences', () => {
     await page.goto('/settings?lang=en');
     const language = page.getByRole('combobox', { name: /Display language|Bahasa tampilan/ });
     await language.selectOption('en');
-    await page.getByRole('checkbox', { name: /Reduce motion|Kurangi animasi/ }).check();
+    await page.getByRole('checkbox', { name: /^(?:Reduce motion|Kurangi animasi)\b/ }).check();
     await page.getByRole('button', { name: /Save preferences|Simpan pengaturan/ }).click();
     await expect(page.getByRole('status').filter({ hasText: 'Preferences saved on the server.' })).toBeVisible();
     await page.goto('/support?lang=en&motion=on');
@@ -30,7 +30,7 @@ test.describe('real-session Support preferences', () => {
     expect(await page.locator('.support-mascot').evaluate(el => el.getAnimations().length)).toBe(0);
     await expect(page.locator('.coffee-note')).toContainText('Rendang hits different.');
     await page.goto('/settings?lang=en');
-    await page.getByRole('checkbox', { name: 'Reduce motion', exact: true }).uncheck();
+    await page.getByRole('checkbox', { name: /^Reduce motion\b/ }).uncheck();
     await page.getByRole('button', { name: 'Save preferences', exact: true }).click();
     await expect(page.getByRole('status').filter({ hasText: 'Preferences saved on the server.' })).toBeVisible();
     await page.emulateMedia({ reducedMotion: 'reduce' });

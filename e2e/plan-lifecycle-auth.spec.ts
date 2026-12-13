@@ -115,8 +115,8 @@ test.describe('Plan lifecycle with real Clerk sessions and local D1', () => {
       await original.getByRole('button', { name: lang === 'en' ? 'Save notes' : 'Simpan catatan', exact: true }).click();
       await expect(original.getByRole('button', { name: lang === 'en' ? 'Save notes' : 'Simpan catatan', exact: true })).toBeDisabled();
       const targetLabel = lang === 'en' ? 'Personal preparation target' : 'Target persiapan pribadi';
-      await original.getByLabel(targetLabel, { exact: true }).fill('2026-07-15');
-      await expect(original.getByLabel(targetLabel, { exact: true })).toBeEnabled();
+      await original.getByLabel(targetLabel, { exact: true }).and(original.locator('input')).fill('2026-07-15');
+      await expect(original.getByLabel(targetLabel, { exact: true }).and(original.locator('input'))).toBeEnabled();
       await page.keyboard.press('Escape');
       const tasks = page.getByRole('region', { name: lang === 'en' ? 'My personal tasks' : 'Tugas pribadiku', exact: true });
       await tasks.getByRole('button', { name: lang === 'en' ? 'Add task' : 'Tambah tugas', exact: true }).click();
@@ -147,7 +147,7 @@ test.describe('Plan lifecycle with real Clerk sessions and local D1', () => {
           if (mode === 'retire') await expect(plan.getByRole('status').filter({ hasText: lang === 'en' ? 'No longer in the Catalog' : 'Tidak lagi tersedia di Katalog' })).toBeVisible();
           await expect(plan.getByRole('textbox', { name: notesLabel, exact: true })).toHaveValue('Keep retirement 日本語 notes');
           await expect(plan.locator('input[name="cv"]')).toBeChecked();
-          await expect(plan.getByLabel(targetLabel, { exact: true })).toHaveValue('2026-07-15');
+          await expect(plan.getByLabel(targetLabel, { exact: true }).and(plan.locator('input'))).toHaveValue('2026-07-15');
           await page.keyboard.press('Escape');
           await page.goto(`/calendar?lang=${lang}&year=2026&month=7&kind=personal&country=japan`);
           await expect(personal.getByRole('article', { name: 'Reviewed MEXT', exact: true })).toBeVisible();
@@ -185,7 +185,7 @@ test.describe('Plan lifecycle with real Clerk sessions and local D1', () => {
       await plan.getByRole('textbox', { name: lang === 'en' ? 'Notes to yourself' : 'Catatan untuk dirimu', exact: true }).fill('Keep this note.');
       await plan.getByRole('button', { name: lang === 'en' ? 'Save notes' : 'Simpan catatan', exact: true }).click();
       await expect(plan.getByRole('button', { name: lang === 'en' ? 'Save notes' : 'Simpan catatan', exact: true })).toBeDisabled();
-      const target = plan.getByLabel(lang === 'en' ? 'Personal preparation target' : 'Target persiapan pribadi', { exact: true });
+      const target = plan.getByLabel(lang === 'en' ? 'Personal preparation target' : 'Target persiapan pribadi', { exact: true }).and(plan.locator('input'));
       const saved = page.waitForResponse(response => isLifecycle(response.request()));
       await target.fill('2026-07-10');
       const response = await saved;
@@ -193,11 +193,11 @@ test.describe('Plan lifecycle with real Clerk sessions and local D1', () => {
       await expect(target).toBeEnabled();
       await page.reload();
       const currentPlan = page.getByRole('dialog', { name: 'MEXT Scholarship', exact: true });
-      await expect(currentPlan.getByLabel(lang === 'en' ? 'Personal preparation target' : 'Target persiapan pribadi', { exact: true })).toHaveValue('2026-07-10');
-      await expect(currentPlan.getByRole('group', { name: lang === 'en' ? 'Personal preparation target' : 'Target persiapan pribadi', exact: true })).toHaveScreenshot(`lifecycle/${width}-${lang}-target-target.png`);
-      await expect(currentPlan.getByRole('region', { name: lang === 'en' ? 'Application submission' : 'Pengiriman aplikasi', exact: true })).toHaveScreenshot(`lifecycle/${width}-${lang}-target-submission-box.png`);
+      await expect(currentPlan.getByLabel(lang === 'en' ? 'Personal preparation target' : 'Target persiapan pribadi', { exact: true }).and(currentPlan.locator('input'))).toHaveValue('2026-07-10');
+      await expect(currentPlan.getByRole('group', { name: lang === 'en' ? 'Personal preparation target' : 'Target persiapan pribadi', exact: true })).toHaveScreenshot(['lifecycle', `${width}-${lang}-target-target.png`]);
+      await expect(currentPlan.getByRole('region', { name: lang === 'en' ? 'Application submission' : 'Pengiriman aplikasi', exact: true })).toHaveScreenshot(['lifecycle', `${width}-${lang}-target-submission-box.png`]);
       const submission = await openSubmit(page, lang);
-      await expect(submission.locator('.catalog-modal-body')).toHaveScreenshot(`lifecycle/${width}-${lang}-submission-content.png`);
+      await expect(submission.locator('.catalog-modal-body')).toHaveScreenshot(['lifecycle', `${width}-${lang}-submission-content.png`]);
       await submission.getByRole('button', { name: lang === 'en' ? 'Save submission' : 'Simpan pengiriman', exact: true }).click();
       await expect(submission.getByRole('alert')).toContainText(lang === 'en' ? 'Confirm' : 'Konfirmasikan');
       await expect(submission.getByRole('checkbox')).toBeFocused();
@@ -217,22 +217,22 @@ test.describe('Plan lifecycle with real Clerk sessions and local D1', () => {
       await submission.getByRole('button', { name: lang === 'en' ? 'Save submission' : 'Simpan pengiriman', exact: true }).click();
       await expect(submission).toHaveCount(0);
       const banner = currentPlan.getByRole('status').filter({ hasText: lang === 'en' ? 'Submission recorded on' : 'Pengiriman dicatat pada' });
-      await expect(banner).toHaveScreenshot(`lifecycle/${width}-${lang}-submitted-banner.png`);
-      await expect(currentPlan.getByRole('region', { name: lang === 'en' ? 'Application submission' : 'Pengiriman aplikasi', exact: true })).toHaveScreenshot(`lifecycle/${width}-${lang}-submitted-submission-box.png`);
+      await expect(banner).toHaveScreenshot(['lifecycle', `${width}-${lang}-submitted-banner.png`]);
+      await expect(currentPlan.getByRole('region', { name: lang === 'en' ? 'Application submission' : 'Pengiriman aplikasi', exact: true })).toHaveScreenshot(['lifecycle', `${width}-${lang}-submitted-submission-box.png`]);
       const undo = currentPlan.getByRole('button', { name: lang === 'en' ? 'Correct submission status' : 'Koreksi status pengiriman', exact: true });
       await expect(undo).toBeFocused();
       await undo.press('Enter');
-      await expect(currentPlan.getByLabel(lang === 'en' ? 'Personal preparation target' : 'Target persiapan pribadi', { exact: true })).toBeEnabled();
+      await expect(currentPlan.getByLabel(lang === 'en' ? 'Personal preparation target' : 'Target persiapan pribadi', { exact: true }).and(currentPlan.locator('input'))).toBeEnabled();
       await expect(currentPlan.locator('input[name="cv"]')).toBeChecked();
       const repeated = await openSubmit(page, lang);
       await repeated.getByRole('checkbox').check();
       await repeated.getByRole('button', { name: lang === 'en' ? 'Save submission' : 'Simpan pengiriman', exact: true }).click();
       await expect(repeated).toHaveCount(0);
       await currentPlan.getByRole('button', { name: lang === 'en' ? 'Correct submission status' : 'Koreksi status pengiriman', exact: true }).click();
-      await expect(currentPlan.getByLabel(lang === 'en' ? 'Personal preparation target' : 'Target persiapan pribadi', { exact: true })).toBeEnabled();
+      await expect(currentPlan.getByLabel(lang === 'en' ? 'Personal preparation target' : 'Target persiapan pribadi', { exact: true }).and(currentPlan.locator('input'))).toBeEnabled();
       await currentPlan.getByRole('button', { name: lang === 'en' ? 'Archive' : 'Arsipkan', exact: true }).click();
       const archive = page.getByRole('dialog', { name: lang === 'en' ? 'Save this for later?' : 'Simpan dulu untuk nanti?', exact: true });
-      await expect(archive.locator('.catalog-modal-body')).toHaveScreenshot(`lifecycle/${width}-${lang}-archive-content.png`);
+      await expect(archive.locator('.catalog-modal-body')).toHaveScreenshot(['lifecycle', `${width}-${lang}-archive-content.png`]);
       await archive.getByRole('button', { name: lang === 'en' ? 'Archive plan' : 'Arsipkan rencana', exact: true }).click();
       await expect(page.getByRole('dialog')).toHaveCount(0);
       const filters = page.getByRole('group', { name: lang === 'en' ? 'Plan status' : 'Status rencana' });
@@ -267,7 +267,7 @@ test.describe('Plan lifecycle with real Clerk sessions and local D1', () => {
     await submitted.getByRole('button', { name: 'Back to plan', exact: true }).click();
     const record = page.getByRole('button', { name: 'Record submission', exact: true });
     await expect(record).toBeFocused();
-    const target = page.getByLabel('Personal preparation target', { exact: true });
+    const target = page.getByLabel('Personal preparation target', { exact: true }).and(page.locator('input'));
     await target.fill('2027-01-10');
     await expect(page.getByRole('status').filter({ hasText: 'Target updated · +15 XP' })).toBeVisible();
     const pieces = page.locator('.plan-confetti');
@@ -293,13 +293,13 @@ test.describe('Plan lifecycle with real Clerk sessions and local D1', () => {
       if (action === 'undo') await submit(page);
       await page.route('**/_serverFn/**', route => isLifecycle(route.request()) ? route.abort('failed') : route.continue());
       let form = page.getByRole('dialog', { name: 'MEXT Scholarship', exact: true });
-      if (action === 'target') await form.getByLabel('Personal preparation target', { exact: true }).fill('2027-01-10');
+      if (action === 'target') await form.getByLabel('Personal preparation target', { exact: true }).and(form.locator('input')).fill('2027-01-10');
       if (action === 'submit') { form = await openSubmit(page); await form.getByLabel('Date you submitted the application', { exact: true }).fill('2020-01-01'); await form.getByRole('checkbox').check(); await form.getByRole('button', { name: 'Save submission', exact: true }).click(); }
       if (action === 'undo') await form.getByRole('button', { name: 'Correct submission status', exact: true }).click();
       if (action === 'archive') { await form.getByRole('button', { name: 'Archive', exact: true }).click(); form = page.getByRole('dialog', { name: 'Save this for later?', exact: true }); await form.getByRole('button', { name: 'Archive plan', exact: true }).click(); }
       await expect(form.getByRole('alert')).toContainText('Changes not saved');
       if (action === 'target') {
-        const target = form.getByLabel('Personal preparation target', { exact: true });
+        const target = form.getByLabel('Personal preparation target', { exact: true }).and(form.locator('input'));
         await expect(target).toHaveValue('2027-01-10');
         expect((await form.getByRole('button', { name: 'Try again', exact: true }).boundingBox())!.width).toBeLessThan((await target.boundingBox())!.width);
       }
@@ -312,7 +312,7 @@ test.describe('Plan lifecycle with real Clerk sessions and local D1', () => {
       await page.reload();
       await expect(page.getByRole('dialog', { name: 'MEXT Scholarship', exact: true })).toBeVisible();
       expect(replayed).toBe(0);
-      if (action === 'target') await expect(page.getByLabel('Personal preparation target', { exact: true })).toHaveValue('');
+      if (action === 'target') await expect(page.getByLabel('Personal preparation target', { exact: true }).and(page.locator('input'))).toHaveValue('');
     });
   }
 
@@ -356,7 +356,7 @@ test.describe('Plan lifecycle with real Clerk sessions and local D1', () => {
         if (phase === 'before-send') { reached(); await gate; return route.continue(); }
         const response = await route.fetch(); reached(); await gate; await route.fulfill({ response });
       });
-      await page.getByLabel('Personal preparation target', { exact: true }).fill('2027-01-10');
+      await page.getByLabel('Personal preparation target', { exact: true }).and(page.locator('input')).fill('2027-01-10');
       await intercepted;
       const switcher = await context.newPage();
       await switcher.goto('/plans?lang=en');
@@ -399,7 +399,7 @@ test.describe('Plan lifecycle with real Clerk sessions and local D1', () => {
       const future = await page.request.post(request.url(), { headers: request.headers(), data: await encodeServerFnRequest({ ...body, data: { ...body.data, submittedAt: local.tomorrow } }) });
       expect(future.ok()).toBe(false);
       await page.reload();
-      await expect(page.getByLabel('Personal preparation target', { exact: true })).toBeDisabled();
+      await expect(page.getByLabel('Personal preparation target', { exact: true }).and(page.locator('input'))).toBeDisabled();
     } finally { await context.close(); }
   });
 });
