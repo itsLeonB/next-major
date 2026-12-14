@@ -1,34 +1,19 @@
-import { test, expect, type Page, type Request } from '@playwright/test';
-import { clerk, clerkSetup } from '@clerk/testing/playwright';
-import { signInStudent, studentA, studentB } from './fixtures/clerk-login';
-import { execFileSync } from 'node:child_process';
+import type { Page, Request } from '@playwright/test';
+import { test, expect, activateStudent, fixtureLoaded, currentSessionId, studentA, studentASecondSession, studentB } from './fixtures/clerk-mock/fixtures';
 import { decodeServerFnRequest, encodeServerFnRequest } from './fixtures/server-fn-request';
 import { readServerFnError } from './fixtures/server-fn-response';
 
-const { VITE_CLERK_PUBLISHABLE_KEY: publishableKey, CLERK_SECRET_KEY: secretKey } = process.env;
-const available = Boolean(publishableKey && secretKey);
 const profileWrite = (request: Request) => request.method() === 'POST' && request.url().includes('/_serverFn/') && Boolean(request.postData()?.includes('"countries"'));
 const preferencesWrite = (request: Request) => request.method() === 'POST' && request.url().includes('/_serverFn/') && Boolean(request.postData()?.includes('"reducedMotion"'));
 
 test.use({ trace: 'off' });
-test.describe('real-session study goals with local D1', () => {
-  test.skip(!available, 'NOT RUN: development Clerk publishable and secret keys are required. No fake sessions.');
-  test.beforeAll(async () => {
-    expect(publishableKey?.startsWith('pk_test_')).toBe(true);
-    expect(secretKey?.startsWith('sk_test_')).toBe(true);
-    expect(studentA).not.toBe(studentB);
-    for (const email of [studentA!, studentB!]) expect(/\+clerk_test[^@]*@/.test(email)).toBe(true);
-    await clerkSetup({ publishableKey, secretKey });
-  });
-  test.beforeEach(() => {
-    execFileSync('bunx', ['wrangler','d1','execute','nextmajor-local','--local','--command','DELETE FROM personal_events; DELETE FROM tasks; DELETE FROM study_profiles; DELETE FROM student_preferences; DELETE FROM plans; DELETE FROM awards'], { stdio: 'pipe' });
-  });
-  async function login(page: Page, email: string) {
-    await signInStudent(page, email, 'en', '/explore?lang=en');
+test.describe('fixture-session study goals with local D1', () => {
+  async function login(page: Page, student: string) {
+    await activateStudent(page, student, 'en', '/explore?lang=en');
     await expect(page.getByRole('link', { name: 'My plans', exact: true })).toBeVisible();
   }
-  test('first login and reload keep public Indonesian and motion choices until the first preference save', async ({ page }) => {
-    await signInStudent(page, studentA!, 'id', '/explore?lang=id&motion=off');
+  test('first fixture activation and reload keep public Indonesian and motion choices until the first preference save', async ({ page }) => {
+    await activateStudent(page, studentA, 'id', '/explore?lang=id&motion=off');
     await page.getByRole('link', { name: 'Rencanaku', exact: true }).click();
     await expect(page.locator('html')).toHaveAttribute('lang', 'id');
     await expect(page.locator('body')).toHaveAttribute('data-motion', 'off');
@@ -134,7 +119,7 @@ test.describe('real-session study goals with local D1', () => {
     await expect(page.getByRole('dialog')).toContainText(lang === 'en' ? 'Add your own opportunity' : 'Tambahkan peluang sendiri');
   });
 
-  test('duplicate saves and stale edits keep one award; another real session loads confirmed goals', async ({ page, browser }) => {
+  test('duplicate saves and stale edits keep one award; another fixture session loads confirmed goals', async ({ page, browser }) => {
     await login(page, studentA!); await fillProfile(page);
     const requestPromise = page.waitForRequest(profileWrite);
     const responsePromise = page.waitForResponse(response => profileWrite(response.request()));
@@ -145,7 +130,9 @@ test.describe('real-session study goals with local D1', () => {
     for (const duplicate of await Promise.all([1,2].map(() => page.request.post(request.url(), { data: request.postData()!, headers: request.headers() })))) expect(duplicate.ok()).toBe(true);
     const context = await browser.newContext();
     try {
-      const other = await context.newPage(); await login(other, studentA!); await other.goto('/profile?lang=en');
+      const other = await context.newPage(); await login(other, studentASecondSession);
+      expect(await currentSessionId(other)).not.toBe(await currentSessionId(page));
+      await other.goto('/profile?lang=en');
       await expect(other.getByRole('textbox', { name: 'Preferred name', exact: true })).toHaveValue('Maya');
       await other.getByRole('textbox', { name: 'Preferred name', exact: true }).fill('Confirmed newer');
       await other.getByRole('button', { name: 'Save profile', exact: true }).click(); await confirmed(other);
@@ -192,7 +179,7 @@ test.describe('real-session study goals with local D1', () => {
   });
   for (const lang of ['id','en']) test(`Home submission next action opens the submitted filter ${lang}`, async ({ page }) => {
     await page.clock.setFixedTime(new Date('2026-07-01T05:00:00Z'));
-    await signInStudent(page, studentA!, lang, '/explore?lang=' + lang);
+    await activateStudent(page, studentA, lang, '/explore?lang=' + lang);
     await expect(page.getByRole('link', { name: lang === 'en' ? 'My plans' : 'Rencanaku', exact: true })).toBeVisible();
     await page.getByRole('button', { name: (lang === 'en' ? 'Save ' : 'Simpan ') + 'MEXT Scholarship', exact: true }).click();
     await expect(page.getByRole('status').filter({ hasText: lang === 'en' ? 'Saved.' : 'Tersimpan.' })).toBeVisible();
@@ -236,8 +223,8 @@ test.describe('real-session study goals with local D1', () => {
       const replay = await b.request.post(request.url(), { data: request.postData()!, headers });
       expect(replay.ok()).toBe(false); expect(await replay.text()).not.toContain('Private A');
       const body = decodeServerFnRequest(request.postData()!);
-      await clerk.loaded({ page: other });
-      body.data.initiatingSessionId = await other.evaluate(() => window.Clerk.session?.id);
+      await fixtureLoaded(other);
+      body.data.initiatingSessionId = await currentSessionId(other);
       expect(body.data.initiatingSessionId).toBeTruthy();
       body.data.studentId = 'forged-owner';
       const forged = await b.request.post(request.url(), { data: await encodeServerFnRequest(body), headers });
@@ -265,6 +252,7 @@ test.describe('real-session study goals with local D1', () => {
       await page.getByRole('combobox', { name: 'Display language', exact: true }).selectOption('id');
       await page.getByRole('checkbox', { name: /^Reduce motion\b/ }).check();
     }
+    const documentOrigin = await page.evaluate(() => performance.timeOrigin);
     const write = kind === 'profile' ? profileWrite : preferencesWrite;
     let release!: () => void; const gate = new Promise<void>(resolve => { release = resolve; });
     let reached!: () => void; const started = new Promise<void>(resolve => { reached = resolve; });
@@ -280,8 +268,15 @@ test.describe('real-session study goals with local D1', () => {
         await expect(page.getByRole('checkbox', { name: 'Japan', exact: true })).toBeDisabled();
         await expect(page.getByRole('checkbox', { name: 'Canada', exact: true })).toBeDisabled();
       }
-      await signOut(page); await login(page, studentB!); release();
-      await page.unrouteAll({ behavior: 'wait' }); await page.goto('/profile?lang=en');
+      await activateStudent(page, studentB);
+      expect(await page.evaluate(() => performance.timeOrigin)).toBe(documentOrigin);
+      const completed = page.waitForResponse(response => write(response.request()));
+      release(); await (await completed).finished();
+      await page.unrouteAll({ behavior: 'wait' });
+      expect(await page.evaluate(() => performance.timeOrigin)).toBe(documentOrigin);
+      await expect(page.getByRole('main')).not.toContainText('Pending A');
+      await expect(page.getByRole('status').filter({ hasText: /Profile saved on the server\.|Preferences saved on the server\./ })).toHaveCount(0);
+      await page.goto('/profile?lang=en');
       await expect(page.getByRole('textbox', { name: 'Preferred name', exact: true })).toHaveValue('');
       await expect(page.getByRole('main')).not.toContainText('Pending A');
       await expect(page.getByRole('status').filter({ hasText: 'Profile saved on the server.' })).toHaveCount(0);
