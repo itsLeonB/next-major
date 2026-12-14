@@ -1,32 +1,14 @@
-import { expect, type Page, type Request } from '@playwright/test';
-import { test } from './fixtures/managed-publication';
-import { clerkSetup } from '@clerk/testing/playwright';
-import { signInStudent, studentA, studentB } from './fixtures/clerk-login';
-import { execFileSync } from 'node:child_process';
+import type { Page, Request } from '@playwright/test';
+import { test, expect, activateStudent, currentSessionId, studentA, studentB, sql } from './fixtures/clerk-mock/fixtures';
 import { decodeServerFnRequest, encodeServerFnRequest } from './fixtures/server-fn-request';
 import { readServerFnError } from './fixtures/server-fn-response';
 
-const publishableKey = process.env.VITE_CLERK_PUBLISHABLE_KEY;
-const secretKey = process.env.CLERK_SECRET_KEY;
-const available = Boolean(publishableKey && secretKey);
 const isLifecycle = (request: Request) => request.method() === 'POST' && request.url().includes('/_serverFn/') && Boolean(request.postData()?.includes('"action"'));
 
 test.use({ trace: 'off' });
-test.describe('Plan lifecycle with real Clerk sessions and local D1', () => {
-  test.skip(!available, 'NOT RUN: development Clerk publishable and secret keys are required. No fake sessions.');
-  test.beforeAll(async () => {
-    expect(publishableKey?.startsWith('pk_test_')).toBe(true);
-    expect(secretKey?.startsWith('sk_test_')).toBe(true);
-    expect(/\+clerk_test[^@]*@/.test(studentA!)).toBe(true);
-    expect(/\+clerk_test[^@]*@/.test(studentB!)).toBe(true);
-    expect(studentA).not.toBe(studentB);
-    await clerkSetup({ publishableKey, secretKey });
-  });
-  test.beforeEach(() => {
-    execFileSync('bunx', ['wrangler', 'd1', 'execute', 'nextmajor-local', '--local', '--command', 'DELETE FROM student_preferences; DELETE FROM personal_events; DELETE FROM tasks; DELETE FROM plans; DELETE FROM awards'], { stdio: 'pipe' });
-  });
-  async function login(page: Page, email: string, lang = 'en') {
-    await signInStudent(page, email, lang, '/explore?lang=' + lang);
+test.describe('Plan lifecycle features with mocked Clerk sessions and local D1', () => {
+  async function login(page: Page, student: string, lang = 'en') {
+    await activateStudent(page, student, lang, '/explore?lang=' + lang);
   }
   async function createPlan(page: Page, lang = 'en') {
     await page.getByRole('button', { name: (lang === 'en' ? 'Save ' : 'Simpan ') + 'MEXT Scholarship', exact: true }).click();
@@ -71,7 +53,7 @@ test.describe('Plan lifecycle with real Clerk sessions and local D1', () => {
   test('retained unknown submission date renders in cards, archive and preparation in ID/EN', async ({ page }) => {
     await login(page, studentA!); await createPlan(page);
     // Reproduce the retained pre-0004 row, not a new submission through the strict write API.
-    execFileSync('bunx', ['wrangler', 'd1', 'execute', 'nextmajor-local', '--local', '--command', "UPDATE plans SET state = 'submitted', submitted_at = ''"], { stdio: 'pipe' });
+    await sql("UPDATE plans SET state = 'submitted', submitted_at = ''");
     const errors: string[] = [];
     page.on('pageerror', error => errors.push(error.message));
     for (const lang of ['id', 'en']) {
@@ -81,7 +63,7 @@ test.describe('Plan lifecycle with real Clerk sessions and local D1', () => {
       await card.getByRole('link', { name: lang === 'en' ? 'Open plan' : 'Buka rencana', exact: true }).click();
       await expect(page.getByRole('status').filter({ hasText: lang === 'en' ? 'Submission recorded on Not set' : 'Pengiriman dicatat pada Belum ditentukan' })).toBeVisible();
     }
-    execFileSync('bunx', ['wrangler', 'd1', 'execute', 'nextmajor-local', '--local', '--command', 'UPDATE plans SET archived = 1'], { stdio: 'pipe' });
+    await sql('UPDATE plans SET archived = 1');
     for (const lang of ['id', 'en']) {
       await page.goto('/plans?lang=' + lang);
       await page.locator('[data-plan-filter="archived"]').click();
@@ -136,7 +118,7 @@ test.describe('Plan lifecycle with real Clerk sessions and local D1', () => {
       await form.getByRole('combobox').selectOption({ label: 'MEXT Scholarship' });
       await form.getByRole('button', { name: lang === 'en' ? 'Save event' : 'Simpan acara', exact: true }).click(); await expect(form).toHaveCount(0);
       for (const mode of ['update', 'retire', 'retire'] as const) {
-        publish(mode);
+        await publish(mode);
         await page.goto('/?lang=' + lang);
         await expect(page.getByRole('heading', { name: 'Reviewed MEXT', exact: true })).toBeVisible();
         await page.goto('/plans?lang=' + lang);
@@ -163,7 +145,7 @@ test.describe('Plan lifecycle with real Clerk sessions and local D1', () => {
       await submission.getByRole('button', { name: lang === 'en' ? 'Save submission' : 'Simpan pengiriman', exact: true }).click(); await expect(submission).toHaveCount(0);
       await page.getByRole('dialog', { name: 'Reviewed MEXT', exact: true }).getByRole('button', { name: lang === 'en' ? 'Archive' : 'Arsipkan', exact: true }).click();
       await page.getByRole('dialog', { name: lang === 'en' ? 'Save this for later?' : 'Simpan dulu untuk nanti?', exact: true }).getByRole('button', { name: lang === 'en' ? 'Archive plan' : 'Arsipkan rencana', exact: true }).click();
-      publish('retire'); await page.reload();
+      await publish('retire'); await page.reload();
       await page.locator('[data-plan-filter="archived"]').click();
       await page.getByRole('button', { name: lang === 'en' ? 'Restore' : 'Pulihkan', exact: true }).click();
       const open = page.getByRole('link', { name: lang === 'en' ? 'Open plan' : 'Buka rencana', exact: true });
@@ -342,7 +324,7 @@ test.describe('Plan lifecycle with real Clerk sessions and local D1', () => {
     const anonymous = await browser.newContext();
     try {
       const b = await other.newPage(); await login(b, studentB!);
-      const initiatingSessionId = await b.evaluate(() => window.Clerk.session?.id);
+      const initiatingSessionId = await currentSessionId(b);
       expect(initiatingSessionId).toBeTruthy();
       const headers = { 'x-tsr-serverfn': 'true', 'content-type': 'application/json', origin: new URL(request.url()).origin };
       for (const change of [{ action: 'target', targetDate: '2027-01-10' }, { action: 'submit', submittedAt: '2020-01-01', timeZone: 'UTC', confirmed: true }, { action: 'undo' }, { action: 'archive', archived: true }, { action: 'archive', archived: false }]) {
@@ -357,6 +339,9 @@ test.describe('Plan lifecycle with real Clerk sessions and local D1', () => {
   for (const phase of ['before-send', 'after-response']) {
     test('late lifecycle result cannot enter another account: ' + phase, async ({ page, context }) => {
       await login(page, studentA!); await createPlan(page);
+      const timeOrigin = await page.evaluate(() => performance.timeOrigin);
+      const switcher = await context.newPage();
+      await switcher.goto('/plans?lang=en');
       let release!: () => void; const gate = new Promise<void>(resolve => { release = resolve; });
       let reached!: () => void; const intercepted = new Promise<void>(resolve => { reached = resolve; });
       await page.route('**/_serverFn/**', async route => {
@@ -364,21 +349,24 @@ test.describe('Plan lifecycle with real Clerk sessions and local D1', () => {
         if (phase === 'before-send') { reached(); await gate; return route.continue(); }
         const response = await route.fetch(); reached(); await gate; await route.fulfill({ response });
       });
-      await page.getByLabel('Personal preparation target', { exact: true }).and(page.locator('input')).fill('2027-01-10');
-      await intercepted;
-      const switcher = await context.newPage();
-      await switcher.goto('/plans?lang=en');
-      await switcher.getByRole('button', { name: 'Account menu', exact: true }).click();
-      await switcher.getByRole('button', { name: 'Sign out', exact: true }).click();
-      await expect(switcher.getByRole('button', { name: 'Get started', exact: true })).toBeVisible();
-      await login(switcher, studentB!);
-      await expect(page.getByRole('dialog')).toHaveCount(0);
-      release();
-      await page.goto('/plans?lang=en');
-      await expect(page.getByText('No saved plans yet.', { exact: true })).toBeVisible();
-      await expect(page.getByText('2027-01-10')).toHaveCount(0);
-      await expect(page.getByRole('button', { name: /0 XP/ })).toBeVisible();
-      await switcher.close();
+      try {
+        await page.getByLabel('Personal preparation target', { exact: true }).and(page.locator('input')).fill('2027-01-10');
+        await intercepted;
+        await switcher.getByRole('button', { name: 'Account menu', exact: true }).click();
+        await switcher.getByRole('button', { name: 'Sign out', exact: true }).click();
+        await expect(switcher.getByRole('button', { name: 'Get started', exact: true })).toBeVisible();
+        await activateStudent(switcher, studentB);
+        const session = await currentSessionId(switcher);
+        await expect.poll(() => currentSessionId(page)).toBe(session);
+        expect(await page.evaluate(() => performance.timeOrigin)).toBe(timeOrigin);
+        await expect(page.getByRole('dialog')).toHaveCount(0);
+        const completed = page.waitForResponse(response => isLifecycle(response.request()));
+        release(); await completed;
+        expect(await page.evaluate(() => performance.timeOrigin)).toBe(timeOrigin);
+        await expect(page.getByText('No saved plans yet.', { exact: true })).toBeVisible();
+        await expect(page.getByText('2027-01-10')).toHaveCount(0);
+        await expect(page.getByRole('button', { name: /0 XP/ })).toBeVisible();
+      } finally { release(); await page.unrouteAll({ behavior: 'wait' }); await switcher.close(); }
     });
   }
 
