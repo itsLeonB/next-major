@@ -2,7 +2,7 @@ import { test as base, expect, type Page, type BrowserContext } from '@playwrigh
 import { cookieName, principal } from './principal';
 import { sql, publish, type PublicationMode } from './control';
 import type { FixtureController } from './client';
-import { installBrowserGuards } from './network';
+import { guardApiRequests, installBrowserGuards } from './network';
 export { registerOwnedReference } from './network';
 export { expect, sql };
 export const studentA = 'fixture-student-A';
@@ -39,6 +39,12 @@ export async function fixtureLoading(page: Page) {
 }
 
 export const test = base.extend<{ managedPublication: typeof publish; resetPrivate: void; networkGuard: void }>({
+  request: async ({ request }, use) => {
+    let denied = 0;
+    guardApiRequests(request, origin(), new Set([origin()]), () => { denied++; });
+    try { await use(request); }
+    finally { expect(denied, 'API external attempts').toBe(0); }
+  },
   browser: async ({ browser }, use) => {
     let denied = 0;
     const contexts = new Set<BrowserContext>();

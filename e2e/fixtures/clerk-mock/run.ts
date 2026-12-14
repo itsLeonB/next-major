@@ -7,11 +7,13 @@ import { parseArgs } from './arguments';
 import { Miniflare, Log, LogLevel, Response, convertV4MiniflareOptions } from 'miniflare';
 import { importOpportunity } from '../../../scripts/import-opportunity';
 import { assertNormalGraph, assertMockOutput } from './graph';
+import { runLifecycle } from './lifecycle';
 
 process.umask(0o077);
 assert(JSON.parse(await readFile('package.json', 'utf8')).devDependencies.miniflare, 'Proof requires a direct Miniflare development dependency');
-const scratch = await mkdtemp('/tmp/nextmajor-clerk-proof-');
 const options = parseArgs(process.argv.slice(2));
+const scratch = await mkdtemp('/tmp/nextmajor-clerk-proof-');
+const lifecycle = runLifecycle();
 const servers: Miniflare[] = [];
 const databases = new Map<string, Awaited<ReturnType<Miniflare['getD1Database']>>>();
 let controlServer: ReturnType<typeof createServer> | undefined;
@@ -26,9 +28,13 @@ const env = {
   NEXTMAJOR_FIXTURE_PORT: String(options.port), NEXTMAJOR_NORMAL_PORT: String(options.port + 1),
 };
 async function command(args: string[]) {
+  lifecycle.check();
   const result = Bun.spawn(args, { env, stdout: 'inherit', stderr: 'inherit' });
-  assert.equal(await result.exited, 0, `Command failed: ${args.slice(0, 4).join(' ')}`);
+  lifecycle.track(result);
+  try { assert.equal(await result.exited, 0, `Command failed: ${args.slice(0, 4).join(' ')}`); lifecycle.check(); }
+  finally { lifecycle.track(undefined); }
 }
+let failure: unknown;
 let attempts = 0;
 const deny = () => { attempts++; return new Response('Worker egress denied', { status: 599 }); };
 try {
@@ -92,6 +98,7 @@ try {
       };
       controlServer = createServer(async (request, response) => {
         try {
+          lifecycle.check();
           assert(!restoreFailed, 'Catalog restore failed; stop the run');
           assert.equal(request.method, 'POST');
           let body = '';
@@ -124,7 +131,7 @@ try {
     const worker = await mf.getWorker(`proof-${port}`);
     // Serve built static bytes; pass every non-asset HTTP request to the actual Worker.
     listeners.push(Bun.serve({ hostname: '127.0.0.1', port, async fetch(request) {
-      if (restoreFailed || attempts > 0) return new globalThis.Response('Fixture stopped', { status: 503 });
+      if (lifecycle.stopped || restoreFailed || attempts > 0) return new globalThis.Response('Fixture stopped', { status: 503 });
       const pathname = new URL(request.url).pathname;
       if (pathname.startsWith('/assets/')) {
         const path = resolve(directory, 'client', '.' + pathname);
@@ -140,8 +147,11 @@ try {
   }
   if (options.publicationCheck) {
     for (const [scenario, message] of [['exception', 'deliberate body exception'], ['timeout', 'Test timeout of 30000ms exceeded'], ['restore failure', 'deliberate restore failure']]) {
+      lifecycle.check();
       const child = Bun.spawn(['node', 'node_modules/@playwright/test/cli.js', 'test', '--config', 'e2e/fixtures/clerk-mock/publication.config.ts', '--grep', scenario!], { env, stdout: 'pipe', stderr: 'pipe' });
+      lifecycle.track(child);
       const [stdout, stderr, code] = await Promise.all([new globalThis.Response(child.stdout).text(), new globalThis.Response(child.stderr).text(), child.exited]);
+      lifecycle.track(undefined); lifecycle.check();
       assert.equal(code, 1, `Expected failed ${scenario} probe`);
       assert((stdout + stderr).includes(message!), `Missing ${scenario} failure evidence`);
       if (scenario === 'restore failure') assert(restoreFailed, 'Restore failure must stop the host');
@@ -153,13 +163,19 @@ try {
     assert(!restoreFailed, 'Catalog restore failed');
   }
   console.log('Proof: normal client/Worker graphs use Clerk, exclude mocks; contamination rejected; Worker egress control denied.');
-} finally {
-  if (controlServer) await new Promise<void>((resolve, reject) => controlServer!.close(error => error ? reject(error) : resolve()));
-  await Promise.all(listeners.map(listener => listener.stop(true)));
-  await Promise.all(servers.map(server => server.dispose()));
-  await rm('.clerk-mock-proof/results', { recursive: true, force: true });
-  await rm(scratch, { recursive: true, force: true });
-  console.log('Proof Worker external attempts after control:', attempts);
+} catch (error) { failure = error; }
+finally {
+  await lifecycle.finish([
+    async () => {
+      if (!controlServer?.listening) return;
+      controlServer.closeAllConnections();
+      await new Promise<void>((resolve, reject) => controlServer!.close(error => error ? reject(error) : resolve()));
+    },
+    ...listeners.map(listener => () => listener.stop(true)),
+    ...servers.map(server => () => server.dispose()),
+    () => rm('.clerk-mock-proof/results', { recursive: true, force: true }),
+    () => rm(scratch, { recursive: true, force: true }),
+    () => { console.log('Proof Worker external attempts after control:', attempts); assert.equal(attempts, 0, 'Worker external request attempted'); },
+  ], failure);
   console.log('Proof: loopback listeners stopped; disposable D1 and browser artifacts removed.');
-  assert.equal(attempts, 0, 'Worker external request attempted');
 }

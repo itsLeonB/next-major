@@ -34,7 +34,7 @@ The proof replaces only Clerk’s exact SDK imports in a separate test build:
 | HTTP privacy | Success and error responses use private/no-store; decoded errors contain no result or A content |
 | Request and React state | A/B contexts stay separate; SSR and browser use the same cookie principal; fixture sign-out removes private UI and makes the next read return 401 |
 | Input protection | Native Seroval transport, strict validators and CSRF rejection remain active |
-| Network isolation | Browser HTTP/WebSocket guards and Worker outbound-service denial report zero feature attempts; a synthetic Worker fetch reaches the denial guard without external HTTP |
+| Network guards | Browser HTTP/WebSocket and API-origin guards; no API redirects/retries; Worker outbound-service denial has a synthetic positive control without external HTTP |
 | Normal build | Client and Worker graphs resolve real Clerk and exclude fixture modules; the same protected RPC rejects the fixture cookie with 401 |
 | Negative controls | The graph check rejects a mock-module path; the output guard rejects `.output`; running with `--red` fails at private Plans access |
 
@@ -83,9 +83,9 @@ Keep development keys outside source: Vite needs its publishable key at build ti
 
 ## Keep execution and coverage separate
 
-`test:e2e` runs public and mocked feature projects. `test:public` and `test:features` select one project. Each command creates separate scratch D1 bindings and blocks browser and Worker egress. Private Unix-socket controls select only the fixed public or feature database for resets and real Catalog publication. They cannot select a developer database path. Publication fixtures restore after exceptions and timeouts; restore failure blocks further app and fixture traffic.
+`test:e2e` runs public and mocked feature projects. `test:public` and `test:features` select one project. Each command creates separate scratch D1 bindings. Browser-context and page route guards check exact origins. Standalone/context API clients and `route.fetch` reject unowned targets and disable redirects/retries. Worker outbound-service denial blocks external fetches. These guards are not a network sandbox: native browser redirects do not always pass through route handlers. Private Unix-socket controls select only the fixed public or feature database for resets and real Catalog publication. They cannot select a developer database path. Publication fixtures restore after exceptions and timeouts; restore failure blocks further app and fixture traffic.
 
-Public checks use the normal SDK build with an absent key, preserving the fallback login dialog. Feature checks use the configured SDK substitutes. Neither project calls Clerk. Real-only contracts use normal SDK resolution and never reuse mock output.
+Public checks use the normal SDK build with an absent key, preserving the fallback login dialog. Feature checks use the configured SDK substitutes. Neither project calls Clerk. The mock build adds start/finish counters around the real download-click callback. Stale-download tests wait for its outer `finally` before navigation; they do not replace native reads or callback logic. Normal builds contain no observer. Real-only contracts use normal SDK resolution and never reuse mock output.
 
 Report these projects separately. Preserve A/B filtering, schema tampering, CSRF, no-store, stale callbacks, UI/focus/motion, exact files and reload persistence. Native Seroval errors can use HTTP 200; status alone does not prove RPC success. A failed feature assertion remains failed even when fixture checks pass.
 

@@ -131,7 +131,9 @@ test.describe('private downloads: fixture SDK sessions and scratch D1', () => {
     try {
       const oldReads: Request[] = [], trackRead = (request: Request) => { if (isPrivateRead(request)) oldReads.push(request); };
       page.on('request',trackRead);
+      const callback = await page.evaluate(() => (window.__nextmajorDownloadCallbacks?.started ?? 0) + 1);
       await page.getByRole('button',{ name: kind === 'summary' ? 'Download plan summary' : 'Download .ics',exact: true }).click(); await intercepted;
+      await expect.poll(() => page.evaluate(() => window.__nextmajorDownloadCallbacks?.started)).toBe(callback);
       await expect.poll(() => oldReads.length).toBe(kind === 'summary' ? 2 : 3); page.off('request',trackRead);
       await switcher.goto('/plans?lang=en'); await fixtureLoaded(switcher); await switcher.getByRole('button',{ name: 'Account menu',exact: true }).click(); await switcher.getByRole('button',{ name: 'Sign out',exact: true }).click();
       await expect(switcher.getByRole('button',{ name: 'Get started',exact: true })).toBeVisible();
@@ -150,8 +152,8 @@ test.describe('private downloads: fixture SDK sessions and scratch D1', () => {
         const received = (await request.response())!;
         expect(await received.finished()).toBeNull(); expect((await received.body()).length).toBeGreaterThan(0);
       }));
-      // Let the original document consume the native response before any fresh B navigation.
-      await page.evaluate(() => new Promise<void>(resolve => requestAnimationFrame(() => requestAnimationFrame(() => resolve()))));
+      // The mock-build observer acknowledges the original callback's outer finally, not just HTTP completion.
+      await expect.poll(() => page.evaluate(id => window.__nextmajorDownloadCallbacks?.finished.includes(id) ?? false, callback)).toBe(true);
       expect(await page.evaluate(() => performance.timeOrigin)).toBe(timeOrigin);
       expect(downloads).toHaveLength(0);
       await expect(page.locator('html')).toHaveAttribute('data-download-clicks','0');

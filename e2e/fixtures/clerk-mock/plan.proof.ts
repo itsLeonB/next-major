@@ -1,6 +1,7 @@
 import { test, expect, type APIResponse, type BrowserContext } from '@playwright/test';
 import { decodeServerFnRequest, encodeServerFnRequest } from '../server-fn-request';
 import { readServerFnError } from '../server-fn-response';
+import { installBrowserGuards } from './network';
 
 const origin = `http://127.0.0.1:${process.env.NEXTMAJOR_FIXTURE_PORT || 4397}`;
 const normalOrigin = `http://127.0.0.1:${process.env.NEXTMAJOR_NORMAL_PORT || 4398}`;
@@ -24,16 +25,11 @@ async function privateError(response: APIResponse, status: number, message: stri
 test('Catalog Plan notes persist, isolate A/B, and clear on fixture sign-out', async ({ browser }) => {
   let denied = 0;
   const contexts: BrowserContext[] = [];
-  const create = async (identity?: keyof typeof handles | 'unknown') => {
+  const create = async (identity?: keyof typeof handles | 'unknown', target = origin) => {
     const context = await browser.newContext({ serviceWorkers: 'block' });
     contexts.push(context);
-    await context.routeWebSocket('**/*', socket => { denied++; socket.close({ code: 1008, reason: 'Proof denies WebSocket egress' }); });
-    await context.route('**/*', route => {
-      if (new URL(route.request().url()).origin === origin) return route.continue();
-      denied++;
-      return route.abort('blockedbyclient');
-    });
-    if (identity) await context.addCookies([{ name: cookie, value: identity === 'unknown' ? 'unknown' : handles[identity], url: origin, sameSite: 'Strict' }]);
+    await installBrowserGuards(context, target, () => { denied++; });
+    if (identity) await context.addCookies([{ name: cookie, value: identity === 'unknown' ? 'unknown' : handles[identity], url: target, sameSite: 'Strict' }]);
     return context;
   };
   try {
@@ -102,7 +98,8 @@ test('Catalog Plan notes persist, isolate A/B, and clear on fixture sign-out', a
     expect((await page.content()).includes('Synthetic private note'), 'fixture sign-out must remove private content').toBe(false);
     await privateError(await a.request.get(readRequest.url(), { headers }), 401, 'Sign in required');
     // Same protected RPC, built with the normal SDK: fixture cookie grants nothing.
-    await privateError(await b.request.get(readRequest.url().replace(origin, normalOrigin), { headers: { ...headers, origin: normalOrigin } }), 401, 'Sign in required');
+    const normal = await create('B', normalOrigin);
+    await privateError(await normal.request.get(readRequest.url().replace(origin, normalOrigin), { headers: { ...headers, origin: normalOrigin } }), 401, 'Sign in required');
     expect(errors).toEqual([]);
     console.log('Proof: Plan persistence; A/B 404; replay 403; anonymous/unknown/signout/normal 401; no-store; schema; CSRF; zero browser egress.');
   } finally {

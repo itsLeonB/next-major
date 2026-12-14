@@ -47,7 +47,7 @@ bun run test:e2e
 | `build` | Generate routes and build the Start client and Worker in `.output/` |
 | `test:e2e` | Run public and mocked feature projects with fresh local Workers and temporary D1 |
 
-Use `bun run test:public` or `bun run test:features` for one browser project. These commands build their own outputs, clear provider inputs, block external traffic and use disposable D1 instead of developer persistence. Feature tests keep real UI, HTTP RPC, authorization and storage; only the external Clerk SDK changes. Normal builds never select these substitutes.
+Use `bun run test:public` or `bun run test:features` for one browser project. These commands build their own outputs, clear provider inputs and use disposable D1 instead of developer persistence. They guard browser routes and API request origins, disable API redirects/retries, and deny Worker egress. Browser route checks are not a network sandbox; they do not cover every native browser redirect. Feature tests keep real UI, HTTP RPC, authorization and storage; only the external Clerk SDK changes. Normal builds never select these substitutes.
 
 Bun discovers only `unit/`. Default Playwright discovery excludes the separate real-auth contracts. Browser publication tests change and restore only their scratch Catalog. The runner removes its D1 and browser artifacts after each run; reference images stay unchanged. If the default ports are busy, select a free adjacent pair with `-- --port 4421`.
 
