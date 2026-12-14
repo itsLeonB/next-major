@@ -1,0 +1,19 @@
+e2e/fixtures/clerk-mock/plan.proof.ts
+  s_88cb35aa8b7ada::t_c90b9111cf7e05 77,85-87,89-92
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.3",
+  "base_commit_sha": "40830b61d5c4cede6dc99dc45c90c69a36c2a6c6cbb8406ceb7557427a55f2de",
+  "prompts": {},
+  "sessions": {
+    "s_88cb35aa8b7ada": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "cf79020f-7293-44ab-9450-1d28b3999f00",
+        "model": "claude-sonnet-5-5"
+      },
+      "human_author": "itsLeonB <ellionblessan@gmail.com>"
+    }
+  }
+}
