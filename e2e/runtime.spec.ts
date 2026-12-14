@@ -1,6 +1,7 @@
 import { expect } from '@playwright/test';
 import { test } from './fixtures/clerk-mock/fixtures';
 import { sql, publish } from './fixtures/clerk-mock/control';
+import { retryAfterRestore, withHeldHydration } from './fixtures/public-recovery';
 
 const seed = () => publish('restore');
 
@@ -32,26 +33,54 @@ test('navigation shows loading while the server function is pending', async ({ p
   } finally { release(); }
 });
 
-test('missing D1 data shows a localized error and retry recovers', async ({ page }) => {
+test('missing D1 data shows a localized error and retry recovers', async ({ page, managedPublication: publish }) => {
+  await page.goto('/support?lang=id');
   await sql('DELETE FROM catalog_opportunities');
   try {
-    await page.goto('/explore?lang=id');
+    await page.getByRole('link', { name: 'Jelajahi', exact: true }).click();
     await expect(page.getByRole('alert')).toContainText('Peluang tidak dapat dimuat.');
-    await seed();
-    await page.getByRole('button', { name: 'Coba lagi', exact: true }).click();
+    await retryAfterRestore(page, 'Coba lagi', () => publish('restore'));
     await expect(page.getByRole('article').first()).toBeVisible();
-  } finally { await seed(); }
+  } finally { await publish('restore'); }
 });
 
-test('Home reports a localized D1 failure and retry recovers without inventing Planner data', async ({ page }) => {
+test('Home reports a localized D1 failure and retry recovers without inventing Planner data', async ({ page, managedPublication: publish }) => {
+  await page.goto('/support?lang=id');
   await sql('DELETE FROM catalog_opportunities');
   try {
-    await page.goto('/?lang=id');
+    await page.getByRole('link', { name: 'Perjalananku', exact: true }).click();
     await expect(page.getByRole('alert')).toContainText('Perjalananmu tidak dapat dimuat.');
-    await seed();
-    await page.getByRole('button', { name: 'Coba lagi', exact: true }).click();
+    await retryAfterRestore(page, 'Coba lagi', () => publish('restore'));
     await expect(page.getByRole('heading', { name: 'Mimpi besar. Mulai dari satu langkah.', exact: true })).toBeVisible();
-  } finally { await seed(); }
+  } finally { await publish('restore'); }
+});
+
+test('SSR missing Catalog recovers during hydration without a retry click', async ({ page, managedPublication: publish }) => {
+  await sql('DELETE FROM catalog_opportunities');
+  try {
+    await withHeldHydration(page, async release => {
+      await page.goto('/explore?lang=id', { waitUntil: 'commit' });
+      await expect(page.getByRole('alert')).toContainText('Peluang tidak dapat dimuat.');
+      await publish('restore');
+      release();
+      await expect(page.getByRole('article').first()).toBeVisible();
+      await expect(page.getByRole('alert')).toHaveCount(0);
+    });
+  } finally { await publish('restore'); }
+});
+
+test('SSR Home Catalog failure recovers during hydration without a retry click', async ({ page, managedPublication: publish }) => {
+  await sql('DELETE FROM catalog_opportunities');
+  try {
+    await withHeldHydration(page, async release => {
+      await page.goto('/?lang=id', { waitUntil: 'commit' });
+      await expect(page.getByRole('alert')).toContainText('Perjalananmu tidak dapat dimuat.');
+      await publish('restore');
+      release();
+      await expect(page.getByRole('heading', { name: 'Mimpi besar. Mulai dari satu langkah.', exact: true })).toBeVisible();
+      await expect(page.getByRole('alert')).toHaveCount(0);
+    });
+  } finally { await publish('restore'); }
 });
 
 test('server function rejects an invalid language at its public input boundary', async ({ page, request }) => {

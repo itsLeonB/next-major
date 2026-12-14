@@ -3,6 +3,7 @@ import { test } from './fixtures/clerk-mock/fixtures';
 import calendar from '../assets/calendar_events.json' with { type: 'json' };
 import programs from '../assets/programs.json' with { type: 'json' };
 import { sql, publish } from './fixtures/clerk-mock/control';
+import { retryAfterRestore, withHeldHydration } from './fixtures/public-recovery';
 
 const seed = () => publish('restore');
 
@@ -137,15 +138,29 @@ test('local midnight updates source status on the next interaction, without chan
   await expect(card).toContainText('30 Jun 2026 – 31 Jul 2026');
 });
 
-test('missing Calendar documents report a localized error; retry reads the restored D1 publication', async ({ page }) => {
+test('missing Calendar documents report a localized error; retry reads the restored D1 publication', async ({ page, managedPublication: publish }) => {
+  await page.goto('/support?lang=id');
   await sql("DELETE FROM catalog_documents WHERE id = 'calendar'");
   try {
-    await page.goto('/calendar?lang=id');
+    await page.getByRole('link', { name: 'Kalender', exact: true }).click();
     await expect(page.getByRole('alert')).toContainText('Kalender tidak dapat dimuat.');
-    await seed();
-    await page.getByRole('button', { name: 'Coba lagi', exact: true }).click();
+    await retryAfterRestore(page, 'Coba lagi', () => publish('restore'));
     await expect(page.getByRole('heading', { name: 'Kalender', exact: true })).toBeVisible();
-  } finally { await seed(); }
+  } finally { await publish('restore'); }
+});
+
+test('SSR missing Calendar document recovers during hydration without a retry click', async ({ page, managedPublication: publish }) => {
+  await sql("DELETE FROM catalog_documents WHERE id = 'calendar'");
+  try {
+    await withHeldHydration(page, async release => {
+      await page.goto('/calendar?lang=id', { waitUntil: 'commit' });
+      await expect(page.getByRole('alert')).toContainText('Kalender tidak dapat dimuat.');
+      await publish('restore');
+      release();
+      await expect(page.getByRole('heading', { name: 'Kalender', exact: true })).toBeVisible();
+      await expect(page.getByRole('alert')).toHaveCount(0);
+    });
+  } finally { await publish('restore'); }
 });
 
 test('an empty published Calendar has a real empty state rather than fabricated dates', async ({ page }) => {

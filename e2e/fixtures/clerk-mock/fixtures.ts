@@ -50,7 +50,7 @@ export const test = base.extend<{ managedPublication: typeof publish; resetPriva
     const contexts = new Set<BrowserContext>();
     const original = browser.newContext.bind(browser);
     browser.newContext = async options => {
-      const context = await original({ baseURL: origin(), locale: 'en-GB', timezoneId: 'Asia/Jakarta', deviceScaleFactor: 1, ...options, serviceWorkers: 'block' });
+      const context = await original({ baseURL: origin(), locale: 'en-GB', deviceScaleFactor: 1, ...options, serviceWorkers: 'block' });
       contexts.add(context);
       await installBrowserGuards(context, origin(), () => { denied++; });
       return context;

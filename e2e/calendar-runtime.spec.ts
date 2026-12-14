@@ -2,6 +2,7 @@ import { expect } from '@playwright/test';
 import { test } from './fixtures/clerk-mock/fixtures';
 import { sql, publish } from './fixtures/clerk-mock/control';
 import calendar from '../assets/calendar_events.json' with { type: 'json' };
+import { retryAfterRestore, withHeldHydration } from './fixtures/public-recovery';
 
 
 const seed = () => publish('restore');
@@ -57,15 +58,32 @@ test('public Calendar loading waits for a real pending response', async ({ page 
   } finally { release(); }
 });
 
-test('a corrupt Calendar reference fails safely rather than dropping a record', async ({ page }) => {
+test('a corrupt Calendar reference fails safely rather than dropping a record', async ({ page, managedPublication: publish }) => {
+  await page.clock.install({ time: new Date('2026-07-01T05:00:00Z') });
+  await page.goto('/support?lang=en');
   await sql("UPDATE catalog_documents SET source = json_set(source, '$[0].programId', 'missing-opportunity') WHERE id = 'calendar'");
   try {
-    await page.goto('/calendar?lang=en&year=2026&month=7');
+    await page.getByRole('link', { name: 'Calendar', exact: true }).click();
     await expect(page.getByRole('alert')).toContainText('Could not load calendar.');
     await expect(page.getByRole('article')).toHaveCount(0);
-    await seed(); await page.getByRole('button', { name: 'Try again', exact: true }).click();
+    await retryAfterRestore(page, 'Try again', () => publish('restore'));
     await expect(page.getByRole('article').first()).toBeVisible();
-  } finally { await seed(); }
+  } finally { await publish('restore'); }
+});
+
+test('SSR corrupt Calendar reference recovers during hydration without a retry click', async ({ page, managedPublication: publish }) => {
+  await sql("UPDATE catalog_documents SET source = json_set(source, '$[0].programId', 'missing-opportunity') WHERE id = 'calendar'");
+  try {
+    await withHeldHydration(page, async release => {
+      await page.goto('/calendar?lang=en&year=2026&month=7', { waitUntil: 'commit' });
+      await expect(page.getByRole('alert')).toContainText('Could not load calendar.');
+      await expect(page.getByRole('article')).toHaveCount(0);
+      await publish('restore');
+      release();
+      await expect(page.getByRole('article').first()).toBeVisible();
+      await expect(page.getByRole('alert')).toHaveCount(0);
+    });
+  } finally { await publish('restore'); }
 });
 
 test('route inputs cannot produce impossible days or unbounded months', async ({ page }) => {
