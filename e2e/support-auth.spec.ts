@@ -1,22 +1,10 @@
-import { test, expect } from '@playwright/test';
-import { clerkSetup } from '@clerk/testing/playwright';
-import { execFileSync } from 'node:child_process';
-import { signInStudent, studentA } from './fixtures/clerk-login';
+import { test, expect, activateStudent, studentA } from './fixtures/clerk-mock/fixtures';
 
-const { VITE_CLERK_PUBLISHABLE_KEY: publishableKey, CLERK_SECRET_KEY: secretKey } = process.env;
 test.use({ trace: 'off' });
-test.describe('real-session Support preferences', () => {
-  test.skip(!publishableKey || !secretKey, 'NOT RUN: development Clerk publishable and secret keys are required. Public Support has no auth prerequisite. No fake sessions.');
-  test.beforeAll(async () => {
-    expect(publishableKey?.startsWith('pk_test_')).toBe(true);
-    expect(secretKey?.startsWith('sk_test_')).toBe(true);
-    expect(/\+clerk_test[^@]*@/.test(studentA)).toBe(true);
-    await clerkSetup({ publishableKey, secretKey });
-  });
-  test.beforeEach(() => execFileSync('bunx', ['wrangler','d1','execute','nextmajor-local','--local','--command','DELETE FROM student_preferences'], { stdio: 'pipe' }));
+test.describe('fixture-session Support preferences', () => {
   test('Support applies confirmed saved motion after reload, independently of device motion', async ({ page }) => {
     await page.emulateMedia({ reducedMotion: 'no-preference' });
-    await signInStudent(page, studentA, 'en', '/support?lang=en');
+    await activateStudent(page, studentA, 'en', '/support?lang=en');
     await page.goto('/settings?lang=en');
     const language = page.getByRole('combobox', { name: /Display language|Bahasa tampilan/ });
     await language.selectOption('en');

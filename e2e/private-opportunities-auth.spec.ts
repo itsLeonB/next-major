@@ -1,23 +1,11 @@
-import { test, expect, type Page, type Request } from '@playwright/test';
-import { clerk, clerkSetup } from '@clerk/testing/playwright';
-import { signInStudent, studentA, studentB } from './fixtures/clerk-login';
-import { execFileSync } from 'node:child_process';
+import type { Page, Request } from '@playwright/test';
+import { test, expect, activateStudent, fixtureLoaded, currentSessionId, studentA, studentB } from './fixtures/clerk-mock/fixtures';
 import { decodeServerFnRequest, encodeServerFnRequest } from './fixtures/server-fn-request';
-const publishableKey = process.env.VITE_CLERK_PUBLISHABLE_KEY;
-const secretKey = process.env.CLERK_SECRET_KEY;
-const available = Boolean(publishableKey && secretKey);
 const isPrivateWrite = (request: Request) => request.method() === 'POST' && request.url().includes('/_serverFn/') && Boolean(request.postData()?.includes('"details"'));
 test.use({ trace: 'off' });
-test.describe('private Opportunities: real Clerk sessions and local D1', () => {
-  test.skip(!available, 'NOT RUN: development Clerk publishable and secret keys are required. No fake sessions.');
-  test.beforeAll(async () => {
-    expect(publishableKey?.startsWith('pk_test_')).toBe(true); expect(secretKey?.startsWith('sk_test_')).toBe(true);
-    for (const email of [studentA,studentB]) expect(/\+clerk_test[^@]*@/.test(email!)).toBe(true);
-    expect(studentA).not.toBe(studentB); await clerkSetup({ publishableKey, secretKey });
-  });
-  test.beforeEach(() => execFileSync('bunx', ['wrangler','d1','execute','nextmajor-local','--local','--command','DELETE FROM student_preferences; DELETE FROM personal_events; DELETE FROM tasks; DELETE FROM plans; DELETE FROM awards'], { stdio: 'pipe' }));
-  async function login(page: Page, email: string, lang = 'en', sameDocument = false) {
-    await signInStudent(page, email, lang, sameDocument ? undefined : '/explore?lang=' + lang);
+test.describe('private Opportunities: fixture sessions and local D1', () => {
+  async function login(page: Page, student: string, lang = 'en', sameDocument = false) {
+    await activateStudent(page, student, lang, sameDocument ? undefined : '/explore?lang=' + lang);
   }
   async function open(page: Page, lang = 'en') {
     await page.getByRole('button', { name: lang === 'en' ? 'Add it to My plans' : 'Tambahkan sendiri ke Rencanaku', exact: true }).click();
@@ -138,8 +126,8 @@ test.describe('private Opportunities: real Clerk sessions and local D1', () => {
     try {
       const b = await other.newPage(); await login(b, studentB!); await b.goto(privateURL);
       await expect(b.getByRole('alert')).toContainText('Plan unavailable.'); expect(await b.content()).not.toContain('Private A edited name');
-      await clerk.loaded({ page: b });
-      const sessionId = await b.evaluate(() => window.Clerk.session?.id);
+      await fixtureLoaded(b);
+      const sessionId = await currentSessionId(b);
       expect(sessionId).toBeTruthy();
       const body = decodeServerFnRequest(request.postData()!); body.data.initiatingSessionId = sessionId;
       const response = await other.request.post(request.url(), { data: await encodeServerFnRequest(body), headers: { 'content-type':'application/json','x-tsr-serverfn':'true',origin:new URL(b.url()).origin } });
@@ -189,6 +177,7 @@ test.describe('private Opportunities: real Clerk sessions and local D1', () => {
 
   for (const phase of ['before-send','after-response']) test(`pending private create cannot enter another account: ${phase}`, async ({ page, context }) => {
     await login(page, studentA!); await open(page); await fill(page, 'A private late source');
+    const documentOrigin = await page.evaluate(() => performance.timeOrigin);
     let release!: () => void; const gate = new Promise<void>(resolve => { release = resolve; });
     let reached!: () => void; const intercepted = new Promise<void>(resolve => { reached = resolve; });
     await page.route('**/_serverFn/**', async route => {
@@ -200,8 +189,13 @@ test.describe('private Opportunities: real Clerk sessions and local D1', () => {
       await save(page).click(); await intercepted; await page.getByRole('button', { name: 'Cancel', exact: true }).click();
       await page.getByRole('button', { name: 'Account menu', exact: true }).click(); await page.getByRole('button', { name: 'Sign out', exact: true }).click();
       await login(page, studentB!, 'en', true);
-      const finished = page.waitForResponse(response => isPrivateWrite(response.request())); release(); await finished;
-      await page.getByRole('link', { name: 'Plans', exact: true }).click(); await expect(page.getByRole('article')).toHaveCount(0);
+      expect(await page.evaluate(() => performance.timeOrigin)).toBe(documentOrigin);
+      const finished = page.waitForResponse(response => isPrivateWrite(response.request())); release(); await (await finished).finished();
+      expect(await page.evaluate(() => performance.timeOrigin)).toBe(documentOrigin);
+      await page.getByRole('link', { name: 'Plans', exact: true }).click();
+      await expect(page).toHaveURL(/\/plans(?:\?|$)/);
+      await expect(page.getByRole('heading', { name: 'My plans', exact: true })).toBeVisible();
+      await expect(page.getByRole('article')).toHaveCount(0);
       expect(await page.content()).not.toContain('A private late source'); await context.setOffline(true); await context.setOffline(false); await page.reload();
       await expect(page.getByRole('article')).toHaveCount(0);
     } finally { release(); }
