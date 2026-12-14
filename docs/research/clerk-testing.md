@@ -1,6 +1,6 @@
 # How should NextMajor test Clerk-dependent features?
 
-Use real Clerk for signup, login and sign-out. Mock Clerk for other feature tests, not NextMajor’s authorization or storage. No mock pattern has been implemented or accepted yet.
+Use real Clerk for signup, login and sign-out. Mock Clerk for other feature tests, not NextMajor’s authorization or storage. The one-Plan proof below passes locally; independent acceptance and the full suite split remain open.
 
 ## Evidence and scope
 
@@ -17,9 +17,38 @@ The eight current `*-auth.spec.ts` suites use real Clerk for feature checks as w
 | `public` | No identity required | Existing public behavior |
 | Bun integration | Module mocks | Session policy, schemas, services/stores as applicable |
 
-## Recommended seam: replace only the external provider
+## One-Plan proof
 
-For browser coverage, propose a separate test-only Vite/Worker build with exact SDK import aliases, not a runtime auth switch. [Vite aliases][4] replace imports; application across Start’s client/SSR/Worker builds remains unverified. Its [compile-time definition][13] must also supply a noncredential sentinel for existing publishable-key gates, or `StudentProvider` and `readSession` skip auth entirely. Never supply this sentinel to a normal build.
+Run this command in a separate worktree with the installed packages and Chromium:
+
+```sh
+bun --no-env-file run test:clerk-mock-proof
+```
+
+The proof replaces only Clerk’s exact SDK imports in a separate test build:
+
+| Check | Local result |
+| --- | --- |
+| UI → Worker RPC → fresh D1 | A saves a Catalog Plan and notes, reloads, and reads the confirmed notes |
+| Real NextMajor policy | B’s own session gets 404 for A’s read/write; replay gets 403; anonymous and unknown handles get 401 |
+| HTTP privacy | Success and error responses use private/no-store; decoded errors contain no result or A content |
+| Request and React state | A/B contexts stay separate; SSR and browser use the same cookie principal; fixture sign-out removes private UI and makes the next read return 401 |
+| Input protection | Native Seroval transport, strict validators and CSRF rejection remain active |
+| Network isolation | Browser HTTP/WebSocket guards and Worker outbound-service denial report zero feature attempts; a synthetic Worker fetch reaches the denial guard without external HTTP |
+| Normal build | Client and Worker graphs resolve real Clerk and exclude fixture modules; the same protected RPC rejects the fixture cookie with 401 |
+| Negative controls | The graph check rejects a mock-module path; the output guard rejects `.output`; running with `--red` fails at private Plans access |
+
+The runner uses a fresh, explicit Miniflare D1 path and removes it after each run. A loopback Bun server serves built static files and passes every non-asset request to the actual Worker. It does not replace RPC handlers, policies, services or stores.
+
+Both Vite configs disable env-file loading. A Node preload also blocks `.env*` and `.dev.vars*` reads because Cloudflare’s build plugin otherwise copies local secrets. The package command clears inherited provider inputs. The mock compile sentinel is not a Clerk key. Traces, videos, screenshots and identity exports stay off; teardown removes Playwright’s temporary failure context.
+
+Outputs stay under `.clerk-mock-proof/`. The build guard removes Wrangler’s generated default deployment pointer and omits the mock build’s deployment config. Normal `build`, `vite.config.ts`, `wrangler.jsonc`, production source and real-auth suites remain unchanged. Never deploy proof output.
+
+The normal runtime check uses an absent publishable key. It proves key-absent rejection, not configured JWT verification. Real Clerk contracts still own token verification, signup, login and real sign-out. This proof does not cover unverified profiles, loading states, delayed requests, session rotation, other features or the 121-case migration.
+
+## SDK seam and remaining coverage
+
+The test-only Vite/Worker build uses exact SDK import aliases, not a runtime auth switch. [Vite aliases][4] now have local client and SSR/Worker graph checks. A [compile-time definition][13] supplies a noncredential sentinel for existing publishable-key gates; without it, `StudentProvider` and `readSession` skip auth. Never supply this sentinel to a normal build.
 
 Client: substitute `@clerk/tanstack-react-start` at `auth-provider.tsx`, keeping the actual `StudentProvider`, `SessionBoundary`, `useStudent`, query cancellation and keyed remounts. Supply reactive `isLoaded`, `userId` and `sessionId`; cover loading, signed-out, A, sign-out, B and a second A session. Supply only the other hook exports that `login-dialog.tsx` imports; feature tests must not claim these substitutes test login.
 
@@ -27,9 +56,9 @@ Server: substitute the `/server` SDK imports used by `src/start.ts` and `session
 
 Proposed identity transport: the browser fixture installs an opaque context cookie mapped to a fixture principal in the isolated test Worker. The client state must match that principal; an RPC’s `initiatingSessionId` never selects its owner. This is a test harness proposal, not a Clerk API or a token accepted by the normal Worker. No process-global current Student: A/B contexts and delayed requests must remain independent.
 
-One architecture decision remains: approve this isolated test-build/identity-handle design before implementation. Prove request isolation and alias coverage first. Bun-only module mocks are smaller but cannot affect another Worker process. A component harness plus separate server tests is smaller than a full build harness, but loses the required browser-to-RPC-to-D1 checks.
+The owner approved this isolated build and identity-handle seam for one feature. The proof does not approve broader coverage claims. Bun-only module mocks cannot affect another Worker process; a component harness alone cannot prove browser-to-RPC-to-D1 behavior.
 
-Keep all substitutes under proposed `e2e/fixtures/clerk-mock/`, with a separate test build config/output and loopback-only server. Normal `vite.config.ts` must not import them or select them through environment values. No fake identity headers, runtime toggles or public test-login routes. Deployment must build from the normal config, never reuse test artifacts. Add a normal-build import-graph check excluding mock modules and a contract check that fixture cookies cannot authenticate the normal Worker. Until these gates pass, the mock build is unsafe to deploy.
+All substitutes live under `e2e/fixtures/clerk-mock/`, with separate build output and a loopback-only server. Normal `vite.config.ts` must not import them or select them through environment values. No fake identity headers, runtime toggles or public test-login routes. Deployment must build from the normal config, never reuse test artifacts. The local exclusion checks above do not make the mock build safe to deploy.
 
 ## Real-auth project only
 
@@ -58,7 +87,7 @@ Keep development keys outside source: Vite needs its publishable key at build ti
 4. Add focused `session.server.ts` integration tests using Bun `mock.module` before imports. Keep verified-primary-email and session-binding policy real; assert SDK options, missing/pending identity and SDK failures. [Bun 1.4.4 docs][11] warn that late mocks retain import side effects and `mock.restore()` does not undo module overrides. Use separate processes for mocked/unmocked groups, explicit fixture resets, and narrowly scoped preload, not a global project mock.
 5. Give each run/worker disposable D1 persistence, following `unit/plans-d1.test.ts`; never share the current auth suites’ whole-table deletes with developer data. Use [fixed browser dates][12] only in mocked features, with matching server-date fixtures where needed. Leave real Clerk browser/Worker clocks and timers untouched. Run the four real contracts only after the existing auth-setup blocker is resolved.
 
-Sources checked 2026-12-14 against installed Clerk Start 1.7.29/testing 2.3.16 and declared Bun 1.4.4, Node 24, Playwright 1.65.2, Start 1.170.1, React 19. Current web docs can differ; Bun guidance above uses the version tag. No runtime, auth, database or build checks ran. Last supplied auth run reached zero bodies after a hook failure; exact SDK API status remains unknown.
+Sources checked 2026-12-14 against installed Clerk Start 1.7.29/testing 2.3.16 and declared Bun 1.4.4, Node 24, Playwright 1.65.2, Start 1.170.1, React 19. Current web docs can differ; Bun guidance above uses the version tag. The original source review ran no runtime, auth, database or build checks. The one-Plan proof above records later local checks. The last supplied real-auth run reached zero bodies after a hook failure; real SDK auth-flow status remains unknown.
 
 [1]: https://clerk.com/blog/testing-clerk-nextjs
 [2]: https://github.com/clerk/javascript/blob/434a96ebefc550b726b417788b7bae9e41791408/packages/nextjs/src/server/authMiddleware.test.ts
