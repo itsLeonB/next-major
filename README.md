@@ -1,6 +1,6 @@
 # Run NextMajor locally
 
-Run the TanStack Start app with public Catalog browsing and private Planner features. Private checks need real Clerk development access. The [release checks in ticket #15](https://github.com/itsLeonB/next-major/issues/15) remain blocked on private acceptance and owner-approved production setup. Local passes do not replace the live site. See the [release design](docs/fullstack-design.md) for the scope.
+Run the TanStack Start app with public Catalog browsing and private Planner features. Feature tests use Clerk SDK substitutes. Signup, login and sign-out contracts require real Clerk development access. The [release checks in ticket #15](https://github.com/itsLeonB/next-major/issues/15) remain blocked on private acceptance and owner-approved production setup. Local passes do not replace the live site. See the [release design](docs/fullstack-design.md) for the scope.
 
 ## Start the local app
 
@@ -20,10 +20,10 @@ Use an existing Clerk development instance on the free plan. Without keys, the p
 
 1. Enable required email addresses, verification at sign-up, and email-code sign-in in the [Clerk Dashboard](https://dashboard.clerk.com/~/user-authentication/user-and-authentication). Disable passwords, email links, phone login, social providers, and other sign-in methods. Require no extra sign-up fields.
 2. Set `VITE_CLERK_PUBLISHABLE_KEY` in `.env.local`. Set `CLERK_SECRET_KEY` in `.dev.vars` for the local Worker. Use development keys only. Never prefix the secret key with `VITE_`. Rebuild after changing the publishable key.
-3. For browser auth checks, put development keys in root `.env` or supply them to the test process. The runner loads `.env` before test discovery. Addresses A/B and the verification code live in `e2e/fixtures/clerk-login.ts`, not environment variables. Confirm Test mode on a disposable development instance.
+3. Only the real-auth configuration loads root `.env` or supplied process inputs. Its controlled A/B addresses and verification code live in `e2e/fixtures/clerk-login.ts`. Public and mocked feature commands need no Clerk keys.
+4. Keep `bun run test:auth-real` blocked until a supported no-retry transport exists and the owner approves real execution. The installed Clerk testing SDK retries internally without a public zero-retry option. Both real entry points refuse to start the SDK or server. Do not remove that gate or change keys to bypass it.
 
-   First use **Create account** and verify each address once, then sign out. Tests reuse those accounts through the visible sign-in form. They clear entire private tables in this worktree’s local D1; use disposable data, not personal records. See [Clerk testing requirements](docs/research/clerk-testing.md) for build-time keys, test-process keys, and Worker secret bindings.
-4. Run `bun run build` and `bun run test:e2e`. Missing test access skips the real-auth suite and blocks ticket acceptance; passing public tests does not prove private service checks.
+Future real-auth execution requires a fresh owned worktree, disposable local D1 and the existing controlled A/B accounts. The signup contract creates one new test-owned development account; account deletion needs separate approval. See [Clerk testing requirements](docs/research/clerk-testing.md) for the boundaries and secret bindings.
 
 Keep production setup separate. The owner must confirm the existing domain, free-plan settings, email-code delivery, and deployed login/read/write flow. Do not change DNS, production users, remote D1, or paid settings to run local tests.
 
@@ -45,9 +45,13 @@ bun run test:e2e
 | `bun test` | Apply generated migrations to temporary local D1; check import preservation and Plan uniqueness across states |
 | `check:imports` | Require the build to reject browser imports of Catalog, auth, and Plan server-only modules; remove each probe |
 | `build` | Generate routes and build the Start client and Worker in `.output/` |
-| `test:e2e` | Run Playwright against a local production Workers preview and real local D1 |
+| `test:e2e` | Run public and mocked feature projects with fresh local Workers and temporary D1 |
 
-Bun discovers only `unit/`. Playwright discovers only TypeScript `*.spec.ts` files in `e2e/`. Browser tests change the local MEXT row, restore it, and never use remote D1. Stop another local preview before running them.
+Use `bun run test:public` or `bun run test:features` for one browser project. These commands build their own outputs, clear provider inputs, block external traffic and use disposable D1 instead of developer persistence. Feature tests keep real UI, HTTP RPC, authorization and storage; only the external Clerk SDK changes. Normal builds never select these substitutes.
+
+Bun discovers only `unit/`. Default Playwright discovery excludes the separate real-auth contracts. Browser publication tests change and restore only their scratch Catalog. The runner removes its D1 and browser artifacts after each run; reference images stay unchanged. If the default ports are busy, select a free adjacent pair with `-- --port 4421`.
+
+`bun run test:auth-real` selects only the real-auth configuration and fails closed while its safety gate is active. A mocked feature pass does not prove real Clerk token verification or email delivery.
 
 Use `bun run preview` after `bun run build` to inspect the production build yourself. Use `bun run db:generate` for schema changes, then `bun run db:migrate` to apply the generated SQL locally.
 
