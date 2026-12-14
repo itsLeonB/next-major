@@ -1,5 +1,5 @@
 import type { Page, Request } from '@playwright/test';
-import { test, expect, activateStudent, fixtureLoaded, currentSessionId, studentA, studentB } from './fixtures/clerk-mock/fixtures';
+import { test, expect, activateStudent, fixtureLoaded, currentSessionId, studentA, studentASecondSession, studentB } from './fixtures/clerk-mock/fixtures';
 import { decodeServerFnRequest, encodeServerFnRequest } from './fixtures/server-fn-request';
 import { readServerFnError } from './fixtures/server-fn-response';
 
@@ -130,7 +130,9 @@ test.describe('fixture-session study goals with local D1', () => {
     for (const duplicate of await Promise.all([1,2].map(() => page.request.post(request.url(), { data: request.postData()!, headers: request.headers() })))) expect(duplicate.ok()).toBe(true);
     const context = await browser.newContext();
     try {
-      const other = await context.newPage(); await login(other, studentA!); await other.goto('/profile?lang=en');
+      const other = await context.newPage(); await login(other, studentASecondSession);
+      expect(await currentSessionId(other)).not.toBe(await currentSessionId(page));
+      await other.goto('/profile?lang=en');
       await expect(other.getByRole('textbox', { name: 'Preferred name', exact: true })).toHaveValue('Maya');
       await other.getByRole('textbox', { name: 'Preferred name', exact: true }).fill('Confirmed newer');
       await other.getByRole('button', { name: 'Save profile', exact: true }).click(); await confirmed(other);
