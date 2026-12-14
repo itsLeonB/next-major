@@ -1,4 +1,5 @@
-import { test, expect } from '@playwright/test';
+import { expect } from '@playwright/test';
+import { test } from './fixtures/clerk-mock/fixtures';
 for (const [size, viewport] of Object.entries({ desktop: { width: 1440, height: 900 }, mobile: { width: 390, height: 844 } })) {
   for (const lang of ['id', 'en']) {
     test('pre-port shell/card parity: ' + size + '-' + lang, async ({ page }) => {

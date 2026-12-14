@@ -1,4 +1,5 @@
-import { test, expect } from '@playwright/test';
+import { expect } from '@playwright/test';
+import { test } from './fixtures/clerk-mock/fixtures';
 import config from '../assets/support.json' with { type: 'json' };
 
 // The same browser contract runs against the real default and local configured builds.

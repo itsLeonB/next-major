@@ -1,4 +1,5 @@
-import { test, expect, type Page } from '@playwright/test';
+import { expect, type Page } from '@playwright/test';
+import { test } from './fixtures/clerk-mock/fixtures';
 import programs from '../assets/programs.json' with { type: 'json' };
 import calendar from '../assets/calendar_events.json' with { type: 'json' };
 

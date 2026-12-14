@@ -1,16 +1,20 @@
 import { chromium, expect } from '@playwright/test';
 import { mkdir, readFile, writeFile } from 'node:fs/promises';
 import { createHash } from 'node:crypto';
+import assert from 'node:assert/strict';
+import { installBrowserGuards } from '../e2e/fixtures/clerk-mock/network';
 
 const output = process.argv[2] || '/tmp/next-major-spec-1/issue-3-reference';
 const artifact = await readFile('e2e/reference/legacy/index.html');
-const server = Bun.serve({ port: 0, fetch: () => new Response(artifact, { headers: { 'Content-Type': 'text/html' } }) });
+const server = Bun.serve({ hostname: '127.0.0.1', port: 0, fetch: () => new Response(artifact, { headers: { 'Content-Type': 'text/html' } }) });
 const browser = await chromium.launch();
+let denied = 0;
 await mkdir(output, { recursive: true });
 try {
   for (const [size, viewport] of Object.entries({ desktop: { width: 1440, height: 900 }, mobile: { width: 390, height: 844 } })) {
     for (const language of ['id', 'en']) {
-      const page = await browser.newPage({ viewport, reducedMotion: 'reduce', locale: 'en-GB', timezoneId: 'Asia/Jakarta', deviceScaleFactor: 1 });
+      const page = await browser.newPage({ serviceWorkers: 'block', viewport, reducedMotion: 'reduce', locale: 'en-GB', timezoneId: 'Asia/Jakarta', deviceScaleFactor: 1 });
+      await installBrowserGuards(page.context(), server.url.origin, () => { denied++; });
       await page.clock.install({ time: new Date('2026-07-01T05:00:00Z') });
       await page.addInitScript(language => localStorage.setItem('nextmajor_journey_v7', JSON.stringify({ version: 7, settings: { language }, lastView: 'explore' })), language);
       const capture = async (state: string) => {
@@ -38,7 +42,7 @@ try {
         // The legacy close handler restores focus asynchronously; do not race the next fill's Delete key.
         await expect(page.locator('body')).not.toHaveCSS('overflow', 'hidden');
       };
-      await page.goto(`http://localhost:${server.port}/#explore`);
+      await page.goto(new URL('/#explore', server.url).href);
       await page.getByRole('heading', { name: 'MEXT Scholarship', exact: true }).waitFor();
       await capture('initial');
       await page.locator('#filterButton').click(); await capture('filters');
@@ -68,4 +72,4 @@ try {
     }
   }
   await writeFile(`${output}/manifest.json`, JSON.stringify({ source: 'e2e/reference/legacy/index.html', sha256: createHash('sha256').update(artifact).digest('hex'), browser: browser.version(), clock: '2026-07-01T05:00:00Z', locale: 'en-GB', timezoneId: 'Asia/Jakarta', deviceScaleFactor: 1, reducedMotion: 'reduce', scrollY: 0, focus: 'blurred for still captures; tested separately', settleMillisecondsPerState: 4500, states: ['initial', 'filters', 'filtered', 'scholarship-detail', 'university-detail', 'comparison', 'empty', 'destinations', 'empty-clean', 'empty-art'] }, null, 2) + '\n');
-} finally { await browser.close(); await server.stop(); }
+} finally { await browser.close(); await server.stop(); assert.equal(denied, 0, 'Legacy browser external attempts'); }

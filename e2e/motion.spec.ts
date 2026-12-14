@@ -1,4 +1,5 @@
-import { test, expect } from '@playwright/test';
+import { expect } from '@playwright/test';
+import { test } from './fixtures/clerk-mock/fixtures';
 
 test('the existing Explore mascot keeps its CSS motion timing and poses', async ({ page }) => {
   await page.emulateMedia({ reducedMotion: 'no-preference' });

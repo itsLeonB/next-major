@@ -1,8 +1,8 @@
-import { getPlatformProxy } from 'wrangler';
-import { importOpportunity, reviewedCatalog } from '../../scripts/import-opportunity';
+import { reviewedCatalog } from '../../scripts/import-opportunity';
+import { publish, type PublicationMode } from './clerk-mock/control';
 
-// Test data only. All publication writes still go through the real maintainer entrypoint.
-const mode = process.argv[2];
+// Test data only. The fixture host uses the real maintainer entrypoint.
+export function publicationData(mode: PublicationMode) {
 const data = structuredClone(reviewedCatalog);
 if (mode === 'update') {
   const source = data.programs.find(p => p.id === 'mext')!;
@@ -20,6 +20,6 @@ if (mode === 'update') {
   data.universitySources.sources = data.universitySources.sources.filter(s => ids.has(s.id));
   delete (data.countries as Record<string, unknown>).japan;
 } else if (mode !== 'restore') throw new Error('Expected update, retire or restore');
-const proxy = await getPlatformProxy<Env>({ persist: { path: '.wrangler/state/v3' } });
-try { await importOpportunity(proxy.env.DB, data); }
-finally { await proxy.dispose(); }
+return data;
+}
+if (import.meta.main) await publish(process.argv[2] as PublicationMode);

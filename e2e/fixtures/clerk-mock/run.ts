@@ -1,6 +1,9 @@
 import assert from 'node:assert/strict';
 import { mkdtemp, readFile, readdir, mkdir, rm } from 'node:fs/promises';
 import { resolve, join } from 'node:path';
+import { createServer } from 'node:http';
+import { publicationData } from '../catalog-publication';
+import { parseArgs } from './arguments';
 import { Miniflare, Log, LogLevel, Response, convertV4MiniflareOptions } from 'miniflare';
 import { importOpportunity } from '../../../scripts/import-opportunity';
 import { assertNormalGraph, assertMockOutput } from './graph';
@@ -8,12 +11,19 @@ import { assertNormalGraph, assertMockOutput } from './graph';
 process.umask(0o077);
 assert(JSON.parse(await readFile('package.json', 'utf8')).devDependencies.miniflare, 'Proof requires a direct Miniflare development dependency');
 const scratch = await mkdtemp('/tmp/nextmajor-clerk-proof-');
+const options = parseArgs(process.argv.slice(2));
 const servers: Miniflare[] = [];
+const databases = new Map<string, Awaited<ReturnType<Miniflare['getD1Database']>>>();
+let controlServer: ReturnType<typeof createServer> | undefined;
+let restoreFailed = false;
+let verifyRestored: (() => Promise<void>) | undefined;
 const listeners: ReturnType<typeof Bun.serve>[] = [];
 // The package command starts this process without provider credentials or dotenv.
 const env = {
   PATH: process.env.PATH!, HOME: join(scratch, 'home'), CI: '1', WRANGLER_SEND_METRICS: 'false',
   PLAYWRIGHT_BROWSERS_PATH: process.env.PLAYWRIGHT_BROWSERS_PATH!,
+  NEXTMAJOR_FIXTURE_SOCKET: join(scratch, 'control.sock'),
+  NEXTMAJOR_FIXTURE_PORT: String(options.port), NEXTMAJOR_NORMAL_PORT: String(options.port + 1),
 };
 async function command(args: string[]) {
   const result = Bun.spawn(args, { env, stdout: 'inherit', stderr: 'inherit' });
@@ -23,7 +33,7 @@ let attempts = 0;
 const deny = () => { attempts++; return new Response('Worker egress denied', { status: 599 }); };
 try {
   await mkdir(env.HOME);
-  const red = process.argv.includes('--red');
+  const red = options.red;
   await command(['node', 'node_modules/typescript/bin/tsc', '--noEmit', '-p', 'e2e/fixtures/clerk-mock/tsconfig.json']);
   await command(['bun', '--no-env-file', 'scripts/prepare-assets.ts']);
   for (const label of red ? ['normal'] : ['normal', 'mock']) {
@@ -55,7 +65,7 @@ try {
     assert.equal(attempts, 1);
   } finally { await control.dispose(); }
   attempts = 0;
-  for (const [label, port] of [[red ? 'normal' : 'mock', 4397], ['normal', 4398]] as const) {
+  for (const [label, port] of [[red ? 'normal' : 'mock', options.port], ['normal', options.port + 1]] as const) {
     const directory = resolve(`.clerk-mock-proof/${label}`);
     const workerDirectory = join(directory, 'server');
     const modules = [join(workerDirectory, 'index.js'),
@@ -69,13 +79,52 @@ try {
     }));
     servers.push(mf);
     const db = await mf.getD1Database('DB');
+    databases.set(port === options.port ? 'features' : 'public', db);
     for (const file of (await readdir('drizzle')).filter(file => file.endsWith('.sql')).sort()) {
       for (const statement of (await readFile(join('drizzle', file), 'utf8')).split('--> statement-breakpoint').filter(value => value.trim())) await db.prepare(statement).run();
     }
     await importOpportunity(db as unknown as D1Database);
+    if (port === options.port) {
+      verifyRestored = async () => {
+        assert.deepEqual((await db.prepare("SELECT active,json_extract(source,'$.name') AS name FROM catalog_opportunities WHERE id='mext'").all()).results, [{ active: 1, name: 'MEXT Scholarship' }]);
+        assert.deepEqual((await db.prepare('SELECT active,count(*) AS count FROM catalog_opportunities GROUP BY active').all()).results, [{ active: 1, count: 413 }]);
+        assert.deepEqual((await db.prepare("SELECT name FROM sqlite_master WHERE type='trigger'").all()).results, []);
+      };
+      controlServer = createServer(async (request, response) => {
+        try {
+          assert(!restoreFailed, 'Catalog restore failed; stop the run');
+          assert.equal(request.method, 'POST');
+          let body = '';
+          for await (const chunk of request) { body += chunk; assert(body.length < 100_000, 'IPC command too large'); }
+          const { operation, value, target } = JSON.parse(body);
+          assert.equal(typeof value, 'string');
+          assert(target === 'features' || target === 'public', 'Unknown fixture database');
+          const db = databases.get(target);
+          assert(db, 'Fixture database not ready');
+          let result: unknown;
+          if (operation === 'sql') {
+            try { result = [await db.prepare(value).all()]; }
+            catch (error) { if (/^\s*DROP\s+TRIGGER/i.test(value)) restoreFailed = true; throw error; }
+          }
+          else {
+            assert.equal(operation, 'publish');
+            assert(['update', 'retire', 'restore'].includes(value));
+            try { await importOpportunity(db as unknown as D1Database, publicationData(value)); }
+            catch (error) { if (value === 'restore') restoreFailed = true; throw error; }
+            result = [];
+          }
+          response.writeHead(200, { 'content-type': 'application/json' }); response.end(JSON.stringify(result));
+        } catch (error) {
+          response.writeHead(500, { 'content-type': 'application/json' });
+          response.end(JSON.stringify({ error: error instanceof Error ? error.message : 'Fixture control failed' }));
+        }
+      });
+      await new Promise<void>((resolve, reject) => { controlServer!.once('error', reject); controlServer!.listen(env.NEXTMAJOR_FIXTURE_SOCKET, resolve); });
+    }
     const worker = await mf.getWorker(`proof-${port}`);
     // Serve built static bytes; pass every non-asset HTTP request to the actual Worker.
     listeners.push(Bun.serve({ hostname: '127.0.0.1', port, async fetch(request) {
+      if (restoreFailed || attempts > 0) return new globalThis.Response('Fixture stopped', { status: 503 });
       const pathname = new URL(request.url).pathname;
       if (pathname.startsWith('/assets/')) {
         const path = resolve(directory, 'client', '.' + pathname);
@@ -89,9 +138,23 @@ try {
       }) as unknown as Promise<globalThis.Response>;
     } }));
   }
-  await command(['node', 'node_modules/@playwright/test/cli.js', 'test', '--config', 'e2e/fixtures/clerk-mock/playwright.config.ts']);
+  if (options.publicationCheck) {
+    for (const [scenario, message] of [['exception', 'deliberate body exception'], ['timeout', 'Test timeout of 30000ms exceeded'], ['restore failure', 'deliberate restore failure']]) {
+      const child = Bun.spawn(['node', 'node_modules/@playwright/test/cli.js', 'test', '--config', 'e2e/fixtures/clerk-mock/publication.config.ts', '--grep', scenario!], { env, stdout: 'pipe', stderr: 'pipe' });
+      const [stdout, stderr, code] = await Promise.all([new globalThis.Response(child.stdout).text(), new globalThis.Response(child.stderr).text(), child.exited]);
+      assert.equal(code, 1, `Expected failed ${scenario} probe`);
+      assert((stdout + stderr).includes(message!), `Missing ${scenario} failure evidence`);
+      if (scenario === 'restore failure') assert(restoreFailed, 'Restore failure must stop the host');
+      else { assert(!restoreFailed); await verifyRestored!(); }
+      console.log(`Publication ${scenario}: expected exit 1; ${scenario === 'restore failure' ? 'host stopped' : 'Catalog and triggers restored'}`);
+    }
+  } else {
+    await command(['node', 'node_modules/@playwright/test/cli.js', 'test', '--config', options.suite === 'proof' ? 'e2e/fixtures/clerk-mock/playwright.config.ts' : 'playwright.config.ts', ...(options.suite === 'public' ? ['--project=public'] : options.suite === 'features' ? ['--project=features-mocked'] : []), ...options.playwright]);
+    assert(!restoreFailed, 'Catalog restore failed');
+  }
   console.log('Proof: normal client/Worker graphs use Clerk, exclude mocks; contamination rejected; Worker egress control denied.');
 } finally {
+  if (controlServer) await new Promise<void>((resolve, reject) => controlServer!.close(error => error ? reject(error) : resolve()));
   await Promise.all(listeners.map(listener => listener.stop(true)));
   await Promise.all(servers.map(server => server.dispose()));
   await rm('.clerk-mock-proof/results', { recursive: true, force: true });
