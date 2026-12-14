@@ -1,32 +1,12 @@
-import { test, expect, type Page, type Request } from '@playwright/test';
-import { clerk, clerkSetup } from '@clerk/testing/playwright';
-import { signInStudent, studentA, studentB } from './fixtures/clerk-login';
-import { execFileSync } from 'node:child_process';
+import type { Page, Request } from '@playwright/test';
+import { test, expect, activateStudent, fixtureLoaded, currentSessionId, studentA, studentB, studentASecondSession } from './fixtures/clerk-mock/fixtures';
 import { decodeServerFnRequest, encodeServerFnRequest } from './fixtures/server-fn-request';
 import { readServerFnError } from './fixtures/server-fn-response';
 
-const publishableKey = process.env.VITE_CLERK_PUBLISHABLE_KEY;
-const secretKey = process.env.CLERK_SECRET_KEY;
-const available = Boolean(publishableKey && secretKey);
-
-test.use({ trace: 'off' }); // Do not store session cookies or testing tokens in traces.
-test.describe('real Clerk email-code sessions with local D1', () => {
-  test.skip(!available, 'NOT RUN: development Clerk publishable and secret keys are required. No fake sessions.');
-  test.beforeAll(async () => {
-    expect(Boolean(publishableKey?.startsWith('pk_test_')), 'Development publishable key required').toBe(true);
-    expect(Boolean(secretKey?.startsWith('sk_test_')), 'Development secret key required').toBe(true);
-    expect(/\+clerk_test[^@]*@/.test(studentA!), 'Controlled A test address required').toBe(true);
-    expect(/\+clerk_test[^@]*@/.test(studentB!), 'Controlled B test address required').toBe(true);
-    expect(studentA !== studentB, 'Two distinct controlled Students required').toBe(true);
-    await clerkSetup({ publishableKey, secretKey });
-  });
-  test.beforeEach(() => {
-    // This worktree's local test database only; never a remote D1 database.
-    execFileSync('bunx', ['wrangler', 'd1', 'execute', 'nextmajor-local', '--local', '--command', 'DELETE FROM student_preferences; DELETE FROM personal_events; DELETE FROM tasks; DELETE FROM plans; DELETE FROM awards'], { stdio: 'pipe' });
-  });
-
-  async function login(page: Page, email: string, lang = 'en') {
-    await signInStudent(page, email, lang, '/explore?lang=' + lang);
+test.use({ trace: 'off' });
+test.describe('Plans features with mocked Clerk sessions and local D1', () => {
+  async function login(page: Page, student: string, lang = 'en') {
+    await activateStudent(page, student, lang, '/explore?lang=' + lang);
     await expect(page.getByRole('link', { name: lang === 'en' ? 'My plans' : 'Rencanaku', exact: true })).toBeVisible();
   }
   async function signOut(page: Page) {
@@ -40,7 +20,7 @@ test.describe('real Clerk email-code sessions with local D1', () => {
   const assertEmpty = async (page: Page) => { await expect(page.getByText('No saved plans yet.', { exact: true })).toBeVisible(); await expect(page.getByRole('article')).toHaveCount(0); };
 
   for (const lang of ['id', 'en']) for (const width of [390, 1440]) {
-    test('email-code login, keyboard and reduced-motion Plans at ' + width + ': ' + lang, async ({ page }) => {
+    test('mocked session, keyboard and reduced-motion Plans at ' + width + ': ' + lang, async ({ page }) => {
       await page.setViewportSize({ width, height: 900 });
       await page.emulateMedia({ reducedMotion: 'reduce' });
       await login(page, studentA!, lang);
@@ -71,7 +51,9 @@ test.describe('real Clerk email-code sessions with local D1', () => {
     const second = await browser.newContext();
     try {
       const other = await second.newPage();
-      await login(other, studentA!); await plans(other);
+      await login(other, studentASecondSession);
+      expect(await currentSessionId(other)).not.toBe(await currentSessionId(page));
+      await plans(other);
       await expect(other.getByRole('article')).toHaveCount(1);
       await expect(other.getByRole('article')).toContainText('MEXT Scholarship');
     } finally { await second.close(); }
@@ -91,13 +73,13 @@ test.describe('real Clerk email-code sessions with local D1', () => {
       const other = await context.newPage(); await login(other, studentB!);
       await other.goto(planPath + '?lang=en');
       await expect(other.getByRole('alert')).toContainText('Plan unavailable');
-      await clerk.loaded({ page: other });
+      await fixtureLoaded(other);
       const headers = { 'x-tsr-serverfn': 'true', origin: new URL(request.url()).origin };
       const replay = await context.request.get(request.url(), { headers });
       expect(replay.status()).toBe(403); // Captured A session ID cannot bind B's request.
       expect(await replay.text()).not.toContain('MEXT Scholarship');
       expect(replay.headers()['cache-control']).toContain('no-store');
-      const currentSession = await other.evaluate(() => window.Clerk.session?.id);
+      const currentSession = await currentSessionId(other);
       expect(currentSession).toBeTruthy();
       const ownedRequest = request.url().replace(/sess_[a-zA-Z0-9]+/g, currentSession!);
       const foreign = await context.request.get(ownedRequest, { headers });
@@ -129,6 +111,7 @@ test.describe('real Clerk email-code sessions with local D1', () => {
   for (const phase of ['before-send', 'after-response']) {
     test('pending A save stays isolated after sign-out and B login: ' + phase, async ({ page, context }) => {
       await login(page, studentA!);
+      const timeOrigin = await page.evaluate(() => performance.timeOrigin);
       let release!: () => void;
       const gate = new Promise<void>(resolve => { release = resolve; });
       let reached!: () => void;
@@ -146,7 +129,8 @@ test.describe('real Clerk email-code sessions with local D1', () => {
         await expect(page.getByRole('status').filter({ hasText: 'Saved.' })).toHaveCount(0);
         await signOut(page);
         // Login on the same document so an old mutation can still finish.
-        await signInStudent(page, studentB!);
+        await activateStudent(page, studentB);
+        expect(await page.evaluate(() => performance.timeOrigin)).toBe(timeOrigin);
         const completed = page.waitForResponse(response => isSave(response.request()));
         release(); await completed; await plans(page); await assertEmpty(page);
         await context.setOffline(true); await context.setOffline(false);
@@ -183,8 +167,8 @@ test.describe('real Clerk email-code sessions with local D1', () => {
     await page.getByRole('link', { name: 'Open plan', exact: true }).click();
     await expect(page.getByRole('checkbox', { name: 'Review official requirements', exact: true })).toBeVisible();
   }
-  async function sameDocumentLogin(page: Page, email: string) {
-    await signInStudent(page, email);
+  async function sameDocumentLogin(page: Page, student: string) {
+    await activateStudent(page, student);
     await expect(page.getByRole('link', { name: 'My plans', exact: true })).toBeVisible();
   }
 
@@ -341,7 +325,7 @@ test.describe('real Clerk email-code sessions with local D1', () => {
     const other = await browser.newContext();
     try {
       const b = await other.newPage(); await login(b, studentB!);
-      const sessionId = await b.evaluate(() => window.Clerk.session?.id);
+      const sessionId = await currentSessionId(b);
       expect(sessionId).toBeTruthy();
       for (const request of [note, check]) {
         const body = decodeServerFnRequest(request.postData()!); body.data.initiatingSessionId = sessionId;
@@ -365,6 +349,7 @@ test.describe('real Clerk email-code sessions with local D1', () => {
     test('preparation: A note response cannot enter B account or cache: ' + phase, async ({ page, context }) => {
       await login(page, studentA!); await openPreparation(page);
       await page.getByRole('textbox', { name: 'Notes to yourself', exact: true }).fill('A private late note');
+      const timeOrigin = await page.evaluate(() => performance.timeOrigin);
       let release!: () => void; const gate = new Promise<void>(resolve => { release = resolve; });
       let reached!: () => void; const intercepted = new Promise<void>(resolve => { reached = resolve; });
       let writes = 0;
@@ -379,6 +364,7 @@ test.describe('real Clerk email-code sessions with local D1', () => {
         await page.getByRole('button', { name: 'Done for now', exact: true }).click();
         await expect(page.getByRole('dialog')).toHaveCount(0);
         await signOut(page); await sameDocumentLogin(page, studentB!);
+        expect(await page.evaluate(() => performance.timeOrigin)).toBe(timeOrigin);
         const completed = page.waitForResponse(response => isNotes(response.request())); release(); await completed;
         await plans(page); await assertEmpty(page);
         expect(await page.content()).not.toContain('A private late note');
