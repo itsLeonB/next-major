@@ -56,7 +56,7 @@ export function PlanTarget({ plan }: { plan: Plan }) {
   const overdue = draft.value && draft.value < localDay(Intl.DateTimeFormat().resolvedOptions().timeZone) && plan.state !== 'submitted';
   return <FieldGroup className="mb-[18px] block" role="group" aria-label={t('Target persiapan pribadi', 'Personal preparation target')}><Field className="contents" data-invalid={mutation.isError} data-disabled={plan.state === 'submitted' || plan.archived || mutation.isPending}>
     <label htmlFor="targetDate" className="mb-[7px] block text-[14px] font-semibold">{t('Target persiapan pribadi', 'Personal preparation target')}</label>
-    <Input id="targetDate" type="date" min="1900-01-01" max="2200-12-31" className={fieldClass} value={draft.value} disabled={plan.state === 'submitted' || plan.archived || mutation.isPending} aria-describedby="targetFeedback" aria-invalid={mutation.isError} onChange={event => {
+    <Input id="targetDate" type="date" min="1900-01-01" max="2200-12-31" className={cn(fieldClass, '[&::-webkit-datetime-edit-fields-wrapper]:[padding-block:revert]')} value={draft.value} disabled={plan.state === 'submitted' || plan.archived || mutation.isPending} aria-describedby="targetFeedback" aria-invalid={mutation.isError} onChange={event => {
       const value = event.currentTarget.value;
       mutation.focus.current = event.currentTarget;
       setDraft(current => ({ ...current, value }));
