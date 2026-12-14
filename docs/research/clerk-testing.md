@@ -8,7 +8,7 @@ Clerk’s [testing guide][1] says integration tests should “avoid making actua
 
 Clerk’s [server tests][2] mock `clerkClient.authenticateRequest` before imports and supply `toAuth()` results. This is historical Next.js SDK test code, not a supported Start mock helper. Installed Start 1.7.29 [`auth()` source][3] reads request context populated by `clerkMiddleware`; a browser hook mock cannot authenticate a real Worker RPC.
 
-Baseline supplied for this review: 400 browser cases, including 121 Clerk-dependent cases and 279 public cases. Static inspection confirms 36 spec files, eight `*-auth.spec.ts` suites, each with `beforeAll(clerkSetup)`, and 84 expanded Bun unit cases. Browser totals were not independently rediscovered. Ownership tests are feature tests, not 121 separate authentication contracts.
+The eight current `*-auth.spec.ts` suites use real Clerk for feature checks as well as auth flows. Ownership tests should exercise NextMajor’s policy, not repeat login.
 
 | Layer | Clerk | Keep real |
 | --- | --- | --- |
@@ -35,7 +35,14 @@ Keep all substitutes under proposed `e2e/fixtures/clerk-mock/`, with a separate 
 
 Retain `e2e/fixtures/clerk-login.ts`: `nextmajor-a+clerk_test@example.com`, `nextmajor-b+clerk_test@example.com`, code `424242`. [Clerk test-email docs][6] confirm no emails in Test mode and require sending the code before verification. Addresses do not create accounts. Keep visible email-code flows and session finalization; do not silently convert failed login into signup. Instance requirements, MFA and session tasks still apply.
 
-Minimum contracts: true UI signup with a fresh disposable test-owned address; existing-account UI login; UI sign-out followed by rejected private access; same-document A-to-B switch with one private read/write and foreign-record rejection. Check signed-in UI plus server access, not dialog closure. Propose test-owned user cleanup in teardown; provision nothing during this research.
+Keep four real-auth contracts:
+
+- UI signup with a fresh disposable test-owned address
+- UI login with an existing account
+- UI sign-out followed by rejected private access
+- Same-document A-to-B switch with a private read/write and foreign-record rejection
+
+Check signed-in UI plus server access, not dialog closure. Propose test-owned user cleanup in teardown; provision nothing during this research.
 
 [Clerk Playwright setup][7] obtains a Testing Token once. Put it in proposed `e2e/auth-real.setup.ts`, dependency of `auth-real` only, with retries disabled; remove eight repeated hooks. [Playwright dependencies][8] skip dependent tests after setup failure. Only the real-auth invocation receives keys; mocked/public jobs must neither load credentials nor depend on setup.
 
@@ -51,7 +58,7 @@ Keep development keys outside source: Vite needs its publishable key at build ti
 4. Add focused `session.server.ts` integration tests using Bun `mock.module` before imports. Keep verified-primary-email and session-binding policy real; assert SDK options, missing/pending identity and SDK failures. [Bun 1.4.4 docs][11] warn that late mocks retain import side effects and `mock.restore()` does not undo module overrides. Use separate processes for mocked/unmocked groups, explicit fixture resets, and narrowly scoped preload, not a global project mock.
 5. Give each run/worker disposable D1 persistence, following `unit/plans-d1.test.ts`; never share the current auth suites’ whole-table deletes with developer data. Use [fixed browser dates][12] only in mocked features, with matching server-date fixtures where needed. Leave real Clerk browser/Worker clocks and timers untouched. Run the four real contracts only after the existing auth-setup blocker is resolved.
 
-Sources checked 2026-12-13 against installed Clerk Start 1.7.29/testing 2.3.16 and declared Bun 1.4.4, Node 24, Playwright 1.65.2, Start 1.170.1, React 19. Current web docs can differ; Bun guidance above uses the version tag. No runtime, auth, database or build checks ran. Last supplied auth run reached zero bodies after a hook failure; exact SDK API status remains unknown.
+Sources checked 2026-12-14 against installed Clerk Start 1.7.29/testing 2.3.16 and declared Bun 1.4.4, Node 24, Playwright 1.65.2, Start 1.170.1, React 19. Current web docs can differ; Bun guidance above uses the version tag. No runtime, auth, database or build checks ran. Last supplied auth run reached zero bodies after a hook failure; exact SDK API status remains unknown.
 
 [1]: https://clerk.com/blog/testing-clerk-nextjs
 [2]: https://github.com/clerk/javascript/blob/434a96ebefc550b726b417788b7bae9e41791408/packages/nextjs/src/server/authMiddleware.test.ts
