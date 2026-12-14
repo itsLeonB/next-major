@@ -1,0 +1,1 @@
+ALTER TABLE `plans` ADD `private_version` integer DEFAULT 0 NOT NULL;

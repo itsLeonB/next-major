@@ -49,7 +49,7 @@ Organize supporting code by responsibility. These placements are project choices
 - Keep route files focused on routing, loading, and page composition. Group supporting components, query options, schemas, and server functions by feature outside `src/routes/`. Avoid mixed client/server re-export files.
 - Put shadcn controls in `src/components/ui/`, with matching [component aliases](https://ui.shadcn.com/docs/components-json). Share other components only where actual reuse needs them.
 - Keep Drizzle schema and database access under `src/db/`. Protect database and auth helpers with [server-only file names or markers](https://tanstack.com/start/latest/docs/framework/react/guide/import-protection); directory names alone do not enforce that boundary.
-- Separate Bun unit/model tests in `tests/unit/` from Playwright tests in `tests/e2e/`. Keep fixtures with the suite that owns them.
+- Separate Bun unit/model tests in `unit/` from Playwright tests in `e2e/`. Keep fixtures with the suite that owns them.
 - Serve static assets from `public/`. Keep Catalog source/history files and import scripts outside routes, with one configured SQL migration directory.
 
 Create only directories and modules that have an owner and a current use. Do not add empty layers or preserve legacy file boundaries for compatibility.

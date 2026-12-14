@@ -1,0 +1,45 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//NextMajor//Scholarship calendar//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Kalender beasiswa NextMajor
+BEGIN:VEVENT
+UID:nextmajor-calendar-lpdp-round2-2026@nextmajor.local
+DTSTAMP:20260701T050000Z
+DTSTART;VALUE=DATE:20260630
+DTEND;VALUE=DATE:20260801
+SUMMARY:Jadwal resmi: Beasiswa LPDP
+DESCRIPTION:LPDP — pendaftaran tahap 2\nJadwal seleksi tahap 2 yang di
+ publikasikan pada kebijakan 2026. Siklus ini telah berakhir.\nSumber: h
+ ttps://lpdp.kemenkeu.go.id/beasiswa/kebijakan-umum/\nPeriksa pengumuman
+  terbaru penyelenggara. Tanggal sehari penuh tidak menunjukkan jam penu
+ tupan pasti.
+URL:https://lpdp.kemenkeu.go.id/beasiswa/kebijakan-umum/
+END:VEVENT
+BEGIN:VEVENT
+UID:nextmajor-calendar-kip-account-2026@nextmajor.local
+DTSTAMP:20260701T050000Z
+DTSTART;VALUE=DATE:20260203
+DTEND;VALUE=DATE:20261102
+SUMMARY:Jadwal resmi: KIP Kuliah
+DESCRIPTION:KIP Kuliah — pendaftaran akun\nIni jadwal akun\, bukan ten
+ ggat semua jalur seleksi kampus. Tabel resmi saat ditinjau menyebut 1 N
+ ovember.\nSumber: https://kip-kuliah.kemdiktisaintek.go.id/\nPeriksa pe
+ ngumuman terbaru penyelenggara. Tanggal sehari penuh tidak menunjukkan 
+ jam penutupan pasti.
+URL:https://kip-kuliah.kemdiktisaintek.go.id/
+END:VEVENT
+BEGIN:VEVENT
+UID:nextmajor-calendar-teladan-2027@nextmajor.local
+DTSTAMP:20260701T050000Z
+DTSTART;VALUE=DATE:20260701
+DTEND;VALUE=DATE:20260908
+SUMMARY:Jadwal resmi: TELADAN — Tanoto Foundation
+DESCRIPTION:TELADAN 2027 — pendaftaran\nNama kohor 2027\; periode pend
+ aftarannya berlangsung pada 2026.\nSumber: https://www.tanotofoundation
+ .org/teladan-2027/\nPeriksa pengumuman terbaru penyelenggara. Tanggal s
+ ehari penuh tidak menunjukkan jam penutupan pasti.
+URL:https://www.tanotofoundation.org/teladan-2027/
+END:VEVENT
+END:VCALENDAR

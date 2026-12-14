@@ -1,0 +1,13 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "nextmajor-local",
+  "main": "@tanstack/react-start/server-entry",
+  "compatibility_date": "2026-12-10",
+  "compatibility_flags": ["nodejs_compat"],
+  "d1_databases": [{
+    "binding": "DB",
+    "database_name": "nextmajor-local",
+    "database_id": "00000000-0000-0000-0000-000000000002",
+    "migrations_dir": "drizzle"
+  }]
+}

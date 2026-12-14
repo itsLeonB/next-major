@@ -1,0 +1,24 @@
+{
+  "source": "dist/index.html",
+  "sha256": "c2e12ba68dc45a2b2ac76270b1392850955cbbe287344a4401cd429db874325f",
+  "browser": "159.0.8154.6",
+  "clock": "2026-07-01T05:00:00Z",
+  "locale": "en-GB",
+  "timezoneId": "Asia/Jakarta",
+  "deviceScaleFactor": 1,
+  "reducedMotion": "reduce",
+  "states": [
+    "initial",
+    "filters",
+    "filtered",
+    "reference",
+    "selected",
+    "empty",
+    "expired"
+  ],
+  "stateClocks": {
+    "expired": "2026-12-03T05:00:00Z"
+  },
+  "gridRasterOrigin": "centered in the viewport and integer-aligned; no size, color, content or tolerance changes",
+  "regions": "Actual unmodified pre-port full pages plus public search/month/jump/grid/legend and record upper content. Private events, targets, saved filter and downloads remain outside issue 10."
+}

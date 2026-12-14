@@ -1,0 +1,45 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//NextMajor//Scholarship calendar//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:NextMajor scholarship calendar
+BEGIN:VEVENT
+UID:nextmajor-calendar-lpdp-round2-2026@nextmajor.local
+DTSTAMP:20260701T050000Z
+DTSTART;VALUE=DATE:20260630
+DTEND;VALUE=DATE:20260801
+SUMMARY:Official schedule: Beasiswa LPDP
+DESCRIPTION:LPDP — second-round applications\nSecond-round schedule pu
+ blished in the 2026 policy. This application cycle has ended.\nSource: 
+ https://lpdp.kemenkeu.go.id/beasiswa/kebijakan-umum/\nRecheck the provi
+ der’s current announcement. All-day dates do not represent an exact c
+ losing time.
+URL:https://lpdp.kemenkeu.go.id/beasiswa/kebijakan-umum/
+END:VEVENT
+BEGIN:VEVENT
+UID:nextmajor-calendar-kip-account-2026@nextmajor.local
+DTSTAMP:20260701T050000Z
+DTSTART;VALUE=DATE:20260203
+DTEND;VALUE=DATE:20261102
+SUMMARY:Official schedule: KIP Kuliah
+DESCRIPTION:KIP Kuliah — account registration\nThis is the account-reg
+ istration window\, not every university admission deadline. The reviewe
+ d official table states 1 November.\nSource: https://kip-kuliah.kemdikt
+ isaintek.go.id/\nRecheck the provider’s current announcement. All-day
+  dates do not represent an exact closing time.
+URL:https://kip-kuliah.kemdiktisaintek.go.id/
+END:VEVENT
+BEGIN:VEVENT
+UID:nextmajor-calendar-teladan-2027@nextmajor.local
+DTSTAMP:20260701T050000Z
+DTSTART;VALUE=DATE:20260701
+DTEND;VALUE=DATE:20260908
+SUMMARY:Official schedule: TELADAN — Tanoto Foundation
+DESCRIPTION:TELADAN 2027 — applications\nThe cohort is named 2027\; it
+ s application window took place in 2026.\nSource: https://www.tanotofou
+ ndation.org/teladan-2027/\nRecheck the provider’s current announcemen
+ t. All-day dates do not represent an exact closing time.
+URL:https://www.tanotofoundation.org/teladan-2027/
+END:VEVENT
+END:VCALENDAR

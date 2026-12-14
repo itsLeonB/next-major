@@ -1,0 +1,20 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//NextMajor//Scholarship calendar//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Kalender beasiswa NextMajor
+BEGIN:VEVENT
+UID:nextmajor-calendar-kip-account-2026@nextmajor.local
+DTSTAMP:20260701T050000Z
+DTSTART;VALUE=DATE:20260203
+DTEND;VALUE=DATE:20261102
+SUMMARY:Jadwal resmi: KIP Kuliah
+DESCRIPTION:KIP Kuliah — pendaftaran akun\nIni jadwal akun\, bukan ten
+ ggat semua jalur seleksi kampus. Tabel resmi saat ditinjau menyebut 1 N
+ ovember.\nSumber: https://kip-kuliah.kemdiktisaintek.go.id/\nPeriksa pe
+ ngumuman terbaru penyelenggara. Tanggal sehari penuh tidak menunjukkan 
+ jam penutupan pasti.
+URL:https://kip-kuliah.kemdiktisaintek.go.id/
+END:VEVENT
+END:VCALENDAR

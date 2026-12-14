@@ -1,0 +1,15 @@
+{
+  "source": "dist/index.html",
+  "sha256": "c2e12ba68dc45a2b2ac76270b1392850955cbbe287344a4401cd429db874325f",
+  "sourceCommit": "4dc1b942341912c73e571bddf9115cea0392416044b9b8b3d6e97e4262426d40",
+  "browser": "159.0.8154.6",
+  "widths": [
+    390,
+    1440
+  ],
+  "languages": [
+    "id",
+    "en"
+  ],
+  "motion": "reduce"
+}

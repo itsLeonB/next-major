@@ -1,0 +1,97 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+
+@theme inline {
+  --font-sans: "Segoe UI", system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-heading: var(--font-sans);
+  --color-background: #f0f2f2;
+  --color-foreground: #302d32;
+  --color-card: rgba(255,255,255,.86);
+  --color-card-foreground: #302d32;
+  --color-popover: #fffdfa;
+  --color-popover-foreground: #302d32;
+  --color-primary: #bd461b;
+  --color-primary-foreground: #fff;
+  --color-muted: #f4eee7;
+  --color-muted-foreground: #625a54;
+  --color-border: #ddd5cd;
+  --color-ring: #a9360f;
+  --color-destructive: #b42318;
+  --color-study: #526276;
+  --radius: 12px;
+  --shadow-shell: 0 9px 30px rgba(56,60,65,.07), inset 0 1px 0 #fff;
+  --shadow-dock: 0 8px 26px rgba(51,48,46,.13), inset 0 1px 0 #fff;
+  --shadow-topbar: 0 7px 22px rgba(51,48,46,.10), inset 0 1px 0 #fff;
+  --shadow-card: 0 7px 20px rgba(65,62,59,.055), 0 1px 3px rgba(65,62,59,.035), inset 0 1px 0 #fff;
+  --shadow-control: 0 3px 9px rgba(65,62,59,.05), inset 0 1px 0 #fff;
+  --shadow-primary: 0 3px 8px rgba(126,52,24,.13), inset 0 1px 0 rgba(255,255,255,.24);
+  --ease-nextmajor: cubic-bezier(.2,.75,.25,1);
+  --animate-reveal: reveal 220ms var(--ease-nextmajor) both;
+  --animate-dialog: dialog-in 220ms var(--ease-nextmajor) both;
+  --animate-selection: selection 180ms var(--ease-nextmajor) both;
+  @keyframes selection { from { opacity:.8; transform:scale(.97); } to { opacity:1; transform:none; } }
+  --animate-explore: explore 3.2s ease-in-out 1 both;
+  --animate-calendar: calendar 3.2s ease-in-out 1 both;
+  --animate-calendar-filter: calendar-filter 220ms var(--ease-nextmajor) both;
+  @keyframes calendar { 0%,100% { transform:none; } 22% { transform:translateY(-6px) rotate(-2deg); } 44% { transform:translateY(2px) rotate(2deg); } 66% { transform:translateY(-3px); } 82% { transform:none; } }
+  @keyframes calendar-filter { from { opacity:.7; transform:translateY(-4px); } to { opacity:1; transform:none; } }
+  @keyframes reveal { from { opacity:.65; transform:translateY(6px); } to { opacity:1; transform:none; } }
+  @keyframes dialog-in { from { opacity:.6; transform:translateY(8px) scale(.99); } to { opacity:1; transform:none; } }
+  @keyframes explore { 0%,100% { transform:none; } 24% { transform:translateX(-4px) rotate(-5deg); } 48% { transform:translateX(3px) rotate(3deg); } 72% { transform:none; } }
+  @keyframes fade-in { from { opacity:0; } to { opacity:1; } }
+}
+@layer base {
+  :root { --rail:240px; --space:28px; }
+  @media (761px <= width <= 1000px) { :root { --rail:88px; --space:22px; } }
+  @media (width <= 760px) { :root { --rail:0px; --space:20px; } }
+  @media (width <= 540px) { :root { --space:16px; } }
+  @media (width <= 360px) { :root { --space:12px; } }
+  html { font-family:var(--font-sans); line-height:1.55; scroll-padding-top:92px; }
+  body {
+    color:var(--color-foreground);
+    background:radial-gradient(ellipse at 96% 8%,#f8d8bf 0,transparent 65%) center top / 100% 1060px no-repeat,radial-gradient(ellipse at 0% 22%,#dce5eb 0,transparent 64%) center top / 100% 1240px no-repeat,#f0f2f2;
+  }
+  button, a, input { -webkit-tap-highlight-color:transparent; }
+  button:not(:disabled), a[href] { cursor:pointer; }
+  :focus-visible { outline:3px solid var(--color-ring); outline-offset:3px; }
+  [aria-disabled="true"] { cursor:not-allowed; }
+}
+/* Keep the parent's layout visible for focus return; its popup owns native inertness. */
+.catalog-modal[data-nested-dialog-open] { opacity:0 !important; pointer-events:none; }
+/* A nested backdrop catches outside clicks above the parent's backdrop without adding dimming. */
+[data-slot="dialog-portal"] [data-slot="dialog-portal"] > [data-slot="dialog-overlay"] { background:transparent; animation:none; }
+.catalog-modal[data-nested] { animation:none; }
+@keyframes plan-panel { from { opacity:.65; transform:translateY(4px); } to { opacity:1; transform:none; } }
+@media (prefers-reduced-motion:no-preference) {
+  [data-motion="on"] .catalog-modal[data-nested] .catalog-modal-body { animation:plan-panel 220ms var(--ease-nextmajor); }
+}
+.catalog-header::after {
+  content:""; position:absolute; inset:0; border-radius:inherit; pointer-events:none;
+  box-shadow:inset 0 1px 0 #fff,inset 1px 0 0 rgba(255,255,255,.6),inset 0 -1px 0 rgba(255,255,255,.4);
+}
+.home-bubble::after { box-sizing:content-box; content:""; position:absolute; right:-6px; top:calc(50% - 6px); width:11px; height:11px; background:inherit; border-right:1px solid #fff; border-top:1px solid #fff; transform:rotate(45deg); }
+.home-bubble { animation:majo-bubble-arrive 220ms ease-out 1 both; }
+.majo-companion.is-reacting .home-bubble { animation:majo-bubble-reply .65s ease-out 1 both; }
+.majo-companion.is-reacting .home-mascot { animation:majo-happy .9s ease-in-out 1 both; }
+.majo-rest .majo-head { transform:rotate(-5deg); transform-origin:100px 120px; }
+.pose-button[aria-pressed="true"] .majo-figure { transform-origin:100px 172px; animation:majo-hop .7s ease-out 1; }
+@keyframes majo-hop { 0%,100% { transform:translateY(0); } 45% { transform:translateY(-7px); } }
+@keyframes majo-account { 0%,100% { transform:none; } 18% { transform:rotate(-4deg); } 36% { transform:rotate(3deg) translateY(-3px); } 54% { transform:rotate(-2deg); } 72% { transform:none; } }
+@keyframes majo-greeting { 0%,100% { transform:none; } 18% { transform:rotate(-4deg); } 36% { transform:rotate(3deg) translateY(-3px); } 54% { transform:rotate(-2deg); } 72% { transform:none; } }
+@media (prefers-reduced-motion:no-preference) {
+  [data-motion="on"] .support-mascot { animation:calendar 3.2s ease-in-out 1 both; }
+  [data-motion="on"] .support-mascot[data-meal="rendang"] { animation-name:majo-happy; }
+  [data-motion="on"] .support-mascot[data-meal="noodles"] { animation-name:majo-noodles; }
+}
+@keyframes majo-noodles { 0%,100% { transform:none; } 25% { transform:rotate(-4deg) translateY(2px); } 48% { transform:rotate(3deg); } 70% { transform:rotate(-2deg); } 88% { transform:none; } }
+@keyframes majo-happy { 0%,100% { transform:none; } 20% { transform:translateY(-7px) rotate(-2deg); } 40% { transform:translateY(0) rotate(2deg); } 60% { transform:translateY(-4px); } 80% { transform:none; } }
+@keyframes majo-bubble-arrive { from { opacity:.65; transform:translateY(5px) scale(.97); } to { opacity:1; transform:none; } }
+@keyframes majo-bubble-reply { 0%,100% { transform:none; } 40% { transform:translateY(-3px) rotate(-1deg); } 70% { transform:translateY(1px); } }
+[data-motion="off"] *,[data-motion="off"] *::before,[data-motion="off"] *::after { animation:none!important; transition:none!important; scroll-behavior:auto!important; }
+@media(prefers-reduced-motion:reduce) { *,*::before,*::after { animation:none!important; transition:none!important; scroll-behavior:auto!important; } }
+.plan-confetti { position:fixed; left:var(--left); top:45%; width:8px; height:10px; background:var(--color); pointer-events:none; animation:plan-confetti 1s ease-out forwards; }
+@keyframes plan-confetti { to { transform:translate(var(--x),var(--y)) rotate(400deg); opacity:0; } }
+[data-motion="off"] .plan-confetti { display:none; }
+[data-motion="off"] .motion-element { animation:none; transition:none; }
+@media (prefers-reduced-motion:reduce) { .motion-element { animation:none; transition:none; } .plan-confetti { display:none; } }

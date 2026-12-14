@@ -1,0 +1,1006 @@
+{
+  "desktop-id-initial": {
+    "heading": {
+      "fontSize": "32px",
+      "fontWeight": "700",
+      "lineHeight": "40px",
+      "letterSpacing": "-1.12px",
+      "color": "rgb(48, 45, 50)"
+    },
+    "description": {
+      "fontSize": "16px",
+      "lineHeight": "24.8px",
+      "color": "rgb(98, 82, 71)"
+    },
+    "mascot": {
+      "width": "154px",
+      "height": "144px"
+    },
+    "search": {
+      "width": "1144px",
+      "height": "75.6875px"
+    },
+    "input": {
+      "height": "46px",
+      "padding": "10px 0px",
+      "fontSize": "16px",
+      "lineHeight": "21.6px"
+    },
+    "month": {
+      "width": "1102px",
+      "height": "44px"
+    },
+    "jump": {
+      "width": "1102px",
+      "height": "72.4844px",
+      "gap": "6px 20px"
+    },
+    "select": {
+      "width": "161.109px",
+      "height": "44.7969px",
+      "padding": "9px 35px 9px 12px",
+      "borderRadius": "12px",
+      "border": "1px solid rgb(160, 145, 132)",
+      "fontSize": "16px",
+      "lineHeight": "24.8px"
+    },
+    "record": {
+      "width": "564px",
+      "padding": "21px",
+      "borderRadius": "14px",
+      "boxShadow": "rgba(65, 62, 59, 0.055) 0px 7px 20px 0px, rgba(65, 62, 59, 0.035) 0px 1px 3px 0px, rgb(255, 255, 255) 0px 1px 0px 0px inset",
+      "backgroundColor": "rgba(255, 255, 255, 0.86)",
+      "backgroundImage": "linear-gradient(135deg, rgba(255, 255, 255, 0.7), rgba(255, 255, 255, 0) 72%)"
+    },
+    "title": {
+      "width": "520px",
+      "height": "44px",
+      "fontSize": "20px",
+      "fontWeight": "700",
+      "lineHeight": "28px",
+      "letterSpacing": "-0.3px"
+    },
+    "date": {
+      "fontSize": "16px",
+      "lineHeight": "24px",
+      "color": "rgb(93, 81, 73)",
+      "gap": "8px",
+      "margin": "13px 0px"
+    },
+    "note": {
+      "fontSize": "14px",
+      "lineHeight": "23.1px",
+      "color": "rgb(98, 90, 84)"
+    },
+    "provenance": {
+      "width": "520px",
+      "height": "35.3906px",
+      "fontSize": "14px",
+      "lineHeight": "22.4px",
+      "padding": "12px 0px 0px",
+      "margin": "16px 0px 0px",
+      "color": "rgb(96, 90, 78)"
+    },
+    "status": {
+      "fontSize": "14px",
+      "fontWeight": "600",
+      "lineHeight": "21px",
+      "padding": "4px 8px",
+      "borderRadius": "5px",
+      "color": "rgb(93, 81, 73)",
+      "backgroundColor": "rgb(244, 238, 231)"
+    },
+    "empty": {
+      "width": "1144px",
+      "padding": "24px",
+      "borderRadius": "14px",
+      "border": "1px dashed rgb(225, 208, 191)",
+      "backgroundColor": "rgb(255, 250, 245)"
+    }
+  },
+  "desktop-id-expired": {
+    "heading": {
+      "fontSize": "32px",
+      "fontWeight": "700",
+      "lineHeight": "40px",
+      "letterSpacing": "-1.12px",
+      "color": "rgb(48, 45, 50)"
+    },
+    "description": {
+      "fontSize": "16px",
+      "lineHeight": "24.8px",
+      "color": "rgb(98, 82, 71)"
+    },
+    "mascot": {
+      "width": "154px",
+      "height": "144px"
+    },
+    "search": {
+      "width": "1144px",
+      "height": "75.6875px"
+    },
+    "input": {
+      "height": "46px",
+      "padding": "10px 0px",
+      "fontSize": "16px",
+      "lineHeight": "21.6px"
+    },
+    "month": {
+      "width": "1102px",
+      "height": "44px"
+    },
+    "jump": {
+      "width": "1102px",
+      "height": "72.4844px",
+      "gap": "6px 20px"
+    },
+    "select": {
+      "width": "161.109px",
+      "height": "44.7969px",
+      "padding": "9px 35px 9px 12px",
+      "borderRadius": "12px",
+      "border": "1px solid rgb(160, 145, 132)",
+      "fontSize": "16px",
+      "lineHeight": "24.8px"
+    },
+    "record": {
+      "width": "564px",
+      "padding": "21px",
+      "borderRadius": "14px",
+      "boxShadow": "rgba(65, 62, 59, 0.055) 0px 7px 20px 0px, rgba(65, 62, 59, 0.035) 0px 1px 3px 0px, rgb(255, 255, 255) 0px 1px 0px 0px inset",
+      "backgroundColor": "rgba(255, 255, 255, 0.86)",
+      "backgroundImage": "linear-gradient(135deg, rgba(255, 255, 255, 0.7), rgba(255, 255, 255, 0) 72%)"
+    },
+    "title": {
+      "width": "520px",
+      "height": "44px",
+      "fontSize": "20px",
+      "fontWeight": "700",
+      "lineHeight": "28px",
+      "letterSpacing": "-0.3px"
+    },
+    "date": {
+      "fontSize": "16px",
+      "lineHeight": "24px",
+      "color": "rgb(93, 81, 73)",
+      "gap": "8px",
+      "margin": "13px 0px"
+    },
+    "note": {
+      "fontSize": "14px",
+      "lineHeight": "23.1px",
+      "color": "rgb(98, 90, 84)"
+    },
+    "provenance": {
+      "width": "520px",
+      "height": "35.3906px",
+      "fontSize": "14px",
+      "lineHeight": "22.4px",
+      "padding": "12px 0px 0px",
+      "margin": "16px 0px 0px",
+      "color": "rgb(96, 90, 78)"
+    },
+    "status": {
+      "fontSize": "14px",
+      "fontWeight": "600",
+      "lineHeight": "21px",
+      "padding": "4px 8px",
+      "borderRadius": "5px",
+      "color": "rgb(155, 53, 21)",
+      "backgroundColor": "rgb(255, 240, 230)"
+    },
+    "empty": {
+      "width": "1144px",
+      "padding": "24px",
+      "borderRadius": "14px",
+      "border": "1px dashed rgb(225, 208, 191)",
+      "backgroundColor": "rgb(255, 250, 245)"
+    }
+  },
+  "desktop-id-empty": {
+    "heading": {
+      "fontSize": "32px",
+      "fontWeight": "700",
+      "lineHeight": "40px",
+      "letterSpacing": "-1.12px",
+      "color": "rgb(48, 45, 50)"
+    },
+    "description": {
+      "fontSize": "16px",
+      "lineHeight": "24.8px",
+      "color": "rgb(98, 82, 71)"
+    },
+    "mascot": {
+      "width": "154px",
+      "height": "144px"
+    },
+    "search": {
+      "width": "1144px",
+      "height": "75.6875px"
+    },
+    "input": {
+      "height": "46px",
+      "padding": "10px 0px",
+      "fontSize": "16px",
+      "lineHeight": "21.6px"
+    },
+    "month": {
+      "width": "1102px",
+      "height": "44px"
+    },
+    "jump": {
+      "width": "1102px",
+      "height": "72.4844px",
+      "gap": "6px 20px"
+    },
+    "select": {
+      "width": "161.109px",
+      "height": "44.7969px",
+      "padding": "9px 35px 9px 12px",
+      "borderRadius": "12px",
+      "border": "1px solid rgb(160, 145, 132)",
+      "fontSize": "16px",
+      "lineHeight": "24.8px"
+    },
+    "empty": {
+      "width": "1144px",
+      "padding": "24px",
+      "borderRadius": "14px",
+      "border": "1px dashed rgb(203, 214, 199)",
+      "backgroundColor": "rgb(245, 248, 241)"
+    }
+  },
+  "desktop-en-initial": {
+    "heading": {
+      "fontSize": "32px",
+      "fontWeight": "700",
+      "lineHeight": "40px",
+      "letterSpacing": "-1.12px",
+      "color": "rgb(48, 45, 50)"
+    },
+    "description": {
+      "fontSize": "16px",
+      "lineHeight": "24.8px",
+      "color": "rgb(98, 82, 71)"
+    },
+    "mascot": {
+      "width": "154px",
+      "height": "144px"
+    },
+    "search": {
+      "width": "1144px",
+      "height": "75.6875px"
+    },
+    "input": {
+      "height": "46px",
+      "padding": "10px 0px",
+      "fontSize": "16px",
+      "lineHeight": "21.6px"
+    },
+    "month": {
+      "width": "1102px",
+      "height": "44px"
+    },
+    "jump": {
+      "width": "1102px",
+      "height": "72.4844px",
+      "gap": "6px 20px"
+    },
+    "select": {
+      "width": "161.109px",
+      "height": "44.7969px",
+      "padding": "9px 35px 9px 12px",
+      "borderRadius": "12px",
+      "border": "1px solid rgb(160, 145, 132)",
+      "fontSize": "16px",
+      "lineHeight": "24.8px"
+    },
+    "record": {
+      "width": "564px",
+      "padding": "21px",
+      "borderRadius": "14px",
+      "boxShadow": "rgba(65, 62, 59, 0.055) 0px 7px 20px 0px, rgba(65, 62, 59, 0.035) 0px 1px 3px 0px, rgb(255, 255, 255) 0px 1px 0px 0px inset",
+      "backgroundColor": "rgba(255, 255, 255, 0.86)",
+      "backgroundImage": "linear-gradient(135deg, rgba(255, 255, 255, 0.7), rgba(255, 255, 255, 0) 72%)"
+    },
+    "title": {
+      "width": "520px",
+      "height": "44px",
+      "fontSize": "20px",
+      "fontWeight": "700",
+      "lineHeight": "28px",
+      "letterSpacing": "-0.3px"
+    },
+    "date": {
+      "fontSize": "16px",
+      "lineHeight": "24px",
+      "color": "rgb(93, 81, 73)",
+      "gap": "8px",
+      "margin": "13px 0px"
+    },
+    "note": {
+      "fontSize": "14px",
+      "lineHeight": "23.1px",
+      "color": "rgb(98, 90, 84)"
+    },
+    "provenance": {
+      "width": "520px",
+      "height": "35.3906px",
+      "fontSize": "14px",
+      "lineHeight": "22.4px",
+      "padding": "12px 0px 0px",
+      "margin": "16px 0px 0px",
+      "color": "rgb(96, 90, 78)"
+    },
+    "status": {
+      "fontSize": "14px",
+      "fontWeight": "600",
+      "lineHeight": "21px",
+      "padding": "4px 8px",
+      "borderRadius": "5px",
+      "color": "rgb(93, 81, 73)",
+      "backgroundColor": "rgb(244, 238, 231)"
+    },
+    "empty": {
+      "width": "1144px",
+      "padding": "24px",
+      "borderRadius": "14px",
+      "border": "1px dashed rgb(225, 208, 191)",
+      "backgroundColor": "rgb(255, 250, 245)"
+    }
+  },
+  "desktop-en-expired": {
+    "heading": {
+      "fontSize": "32px",
+      "fontWeight": "700",
+      "lineHeight": "40px",
+      "letterSpacing": "-1.12px",
+      "color": "rgb(48, 45, 50)"
+    },
+    "description": {
+      "fontSize": "16px",
+      "lineHeight": "24.8px",
+      "color": "rgb(98, 82, 71)"
+    },
+    "mascot": {
+      "width": "154px",
+      "height": "144px"
+    },
+    "search": {
+      "width": "1144px",
+      "height": "75.6875px"
+    },
+    "input": {
+      "height": "46px",
+      "padding": "10px 0px",
+      "fontSize": "16px",
+      "lineHeight": "21.6px"
+    },
+    "month": {
+      "width": "1102px",
+      "height": "44px"
+    },
+    "jump": {
+      "width": "1102px",
+      "height": "72.4844px",
+      "gap": "6px 20px"
+    },
+    "select": {
+      "width": "161.109px",
+      "height": "44.7969px",
+      "padding": "9px 35px 9px 12px",
+      "borderRadius": "12px",
+      "border": "1px solid rgb(160, 145, 132)",
+      "fontSize": "16px",
+      "lineHeight": "24.8px"
+    },
+    "record": {
+      "width": "564px",
+      "padding": "21px",
+      "borderRadius": "14px",
+      "boxShadow": "rgba(65, 62, 59, 0.055) 0px 7px 20px 0px, rgba(65, 62, 59, 0.035) 0px 1px 3px 0px, rgb(255, 255, 255) 0px 1px 0px 0px inset",
+      "backgroundColor": "rgba(255, 255, 255, 0.86)",
+      "backgroundImage": "linear-gradient(135deg, rgba(255, 255, 255, 0.7), rgba(255, 255, 255, 0) 72%)"
+    },
+    "title": {
+      "width": "520px",
+      "height": "44px",
+      "fontSize": "20px",
+      "fontWeight": "700",
+      "lineHeight": "28px",
+      "letterSpacing": "-0.3px"
+    },
+    "date": {
+      "fontSize": "16px",
+      "lineHeight": "24px",
+      "color": "rgb(93, 81, 73)",
+      "gap": "8px",
+      "margin": "13px 0px"
+    },
+    "note": {
+      "fontSize": "14px",
+      "lineHeight": "23.1px",
+      "color": "rgb(98, 90, 84)"
+    },
+    "provenance": {
+      "width": "520px",
+      "height": "35.3906px",
+      "fontSize": "14px",
+      "lineHeight": "22.4px",
+      "padding": "12px 0px 0px",
+      "margin": "16px 0px 0px",
+      "color": "rgb(96, 90, 78)"
+    },
+    "status": {
+      "fontSize": "14px",
+      "fontWeight": "600",
+      "lineHeight": "21px",
+      "padding": "4px 8px",
+      "borderRadius": "5px",
+      "color": "rgb(155, 53, 21)",
+      "backgroundColor": "rgb(255, 240, 230)"
+    },
+    "empty": {
+      "width": "1144px",
+      "padding": "24px",
+      "borderRadius": "14px",
+      "border": "1px dashed rgb(225, 208, 191)",
+      "backgroundColor": "rgb(255, 250, 245)"
+    }
+  },
+  "desktop-en-empty": {
+    "heading": {
+      "fontSize": "32px",
+      "fontWeight": "700",
+      "lineHeight": "40px",
+      "letterSpacing": "-1.12px",
+      "color": "rgb(48, 45, 50)"
+    },
+    "description": {
+      "fontSize": "16px",
+      "lineHeight": "24.8px",
+      "color": "rgb(98, 82, 71)"
+    },
+    "mascot": {
+      "width": "154px",
+      "height": "144px"
+    },
+    "search": {
+      "width": "1144px",
+      "height": "75.6875px"
+    },
+    "input": {
+      "height": "46px",
+      "padding": "10px 0px",
+      "fontSize": "16px",
+      "lineHeight": "21.6px"
+    },
+    "month": {
+      "width": "1102px",
+      "height": "44px"
+    },
+    "jump": {
+      "width": "1102px",
+      "height": "72.4844px",
+      "gap": "6px 20px"
+    },
+    "select": {
+      "width": "161.109px",
+      "height": "44.7969px",
+      "padding": "9px 35px 9px 12px",
+      "borderRadius": "12px",
+      "border": "1px solid rgb(160, 145, 132)",
+      "fontSize": "16px",
+      "lineHeight": "24.8px"
+    },
+    "empty": {
+      "width": "1144px",
+      "padding": "24px",
+      "borderRadius": "14px",
+      "border": "1px dashed rgb(203, 214, 199)",
+      "backgroundColor": "rgb(245, 248, 241)"
+    }
+  },
+  "mobile-id-initial": {
+    "heading": {
+      "fontSize": "24px",
+      "fontWeight": "700",
+      "lineHeight": "30px",
+      "letterSpacing": "-0.84px",
+      "color": "rgb(48, 45, 50)"
+    },
+    "description": {
+      "fontSize": "15px",
+      "lineHeight": "23.25px",
+      "color": "rgb(98, 82, 71)"
+    },
+    "mascot": {
+      "width": "82px",
+      "height": "94px"
+    },
+    "search": {
+      "width": "358px",
+      "height": "75.6875px"
+    },
+    "input": {
+      "height": "46px",
+      "padding": "10px 0px",
+      "fontSize": "16px",
+      "lineHeight": "21.6px"
+    },
+    "month": {
+      "width": "324px",
+      "height": "44px"
+    },
+    "jump": {
+      "width": "324px",
+      "height": "119.484px",
+      "gap": "3px 15px"
+    },
+    "select": {
+      "width": "174.438px",
+      "height": "44.7969px",
+      "padding": "9px 35px 9px 12px",
+      "borderRadius": "12px",
+      "border": "1px solid rgb(160, 145, 132)",
+      "fontSize": "16px",
+      "lineHeight": "24.8px"
+    },
+    "record": {
+      "width": "358px",
+      "padding": "18px",
+      "borderRadius": "14px",
+      "boxShadow": "rgba(65, 62, 59, 0.055) 0px 7px 20px 0px, rgba(65, 62, 59, 0.035) 0px 1px 3px 0px, rgb(255, 255, 255) 0px 1px 0px 0px inset",
+      "backgroundColor": "rgba(255, 255, 255, 0.86)",
+      "backgroundImage": "linear-gradient(135deg, rgba(255, 255, 255, 0.7), rgba(255, 255, 255, 0) 72%)"
+    },
+    "title": {
+      "width": "320px",
+      "height": "44px",
+      "fontSize": "20px",
+      "fontWeight": "700",
+      "lineHeight": "28px",
+      "letterSpacing": "-0.3px"
+    },
+    "date": {
+      "fontSize": "16px",
+      "lineHeight": "24px",
+      "color": "rgb(93, 81, 73)",
+      "gap": "8px",
+      "margin": "13px 0px"
+    },
+    "note": {
+      "fontSize": "14px",
+      "lineHeight": "23.1px",
+      "color": "rgb(98, 90, 84)"
+    },
+    "provenance": {
+      "width": "320px",
+      "height": "35.3906px",
+      "fontSize": "14px",
+      "lineHeight": "22.4px",
+      "padding": "12px 0px 0px",
+      "margin": "16px 0px 0px",
+      "color": "rgb(96, 90, 78)"
+    },
+    "status": {
+      "fontSize": "14px",
+      "fontWeight": "600",
+      "lineHeight": "21px",
+      "padding": "4px 8px",
+      "borderRadius": "5px",
+      "color": "rgb(93, 81, 73)",
+      "backgroundColor": "rgb(244, 238, 231)"
+    },
+    "empty": {
+      "width": "358px",
+      "padding": "20px 18px",
+      "borderRadius": "14px",
+      "border": "1px dashed rgb(225, 208, 191)",
+      "backgroundColor": "rgb(255, 250, 245)"
+    }
+  },
+  "mobile-id-expired": {
+    "heading": {
+      "fontSize": "24px",
+      "fontWeight": "700",
+      "lineHeight": "30px",
+      "letterSpacing": "-0.84px",
+      "color": "rgb(48, 45, 50)"
+    },
+    "description": {
+      "fontSize": "15px",
+      "lineHeight": "23.25px",
+      "color": "rgb(98, 82, 71)"
+    },
+    "mascot": {
+      "width": "82px",
+      "height": "94px"
+    },
+    "search": {
+      "width": "358px",
+      "height": "75.6875px"
+    },
+    "input": {
+      "height": "46px",
+      "padding": "10px 0px",
+      "fontSize": "16px",
+      "lineHeight": "21.6px"
+    },
+    "month": {
+      "width": "324px",
+      "height": "44px"
+    },
+    "jump": {
+      "width": "324px",
+      "height": "119.484px",
+      "gap": "3px 15px"
+    },
+    "select": {
+      "width": "174.438px",
+      "height": "44.7969px",
+      "padding": "9px 35px 9px 12px",
+      "borderRadius": "12px",
+      "border": "1px solid rgb(160, 145, 132)",
+      "fontSize": "16px",
+      "lineHeight": "24.8px"
+    },
+    "record": {
+      "width": "358px",
+      "padding": "18px",
+      "borderRadius": "14px",
+      "boxShadow": "rgba(65, 62, 59, 0.055) 0px 7px 20px 0px, rgba(65, 62, 59, 0.035) 0px 1px 3px 0px, rgb(255, 255, 255) 0px 1px 0px 0px inset",
+      "backgroundColor": "rgba(255, 255, 255, 0.86)",
+      "backgroundImage": "linear-gradient(135deg, rgba(255, 255, 255, 0.7), rgba(255, 255, 255, 0) 72%)"
+    },
+    "title": {
+      "width": "320px",
+      "height": "44px",
+      "fontSize": "20px",
+      "fontWeight": "700",
+      "lineHeight": "28px",
+      "letterSpacing": "-0.3px"
+    },
+    "date": {
+      "fontSize": "16px",
+      "lineHeight": "24px",
+      "color": "rgb(93, 81, 73)",
+      "gap": "8px",
+      "margin": "13px 0px"
+    },
+    "note": {
+      "fontSize": "14px",
+      "lineHeight": "23.1px",
+      "color": "rgb(98, 90, 84)"
+    },
+    "provenance": {
+      "width": "320px",
+      "height": "35.3906px",
+      "fontSize": "14px",
+      "lineHeight": "22.4px",
+      "padding": "12px 0px 0px",
+      "margin": "16px 0px 0px",
+      "color": "rgb(96, 90, 78)"
+    },
+    "status": {
+      "fontSize": "14px",
+      "fontWeight": "600",
+      "lineHeight": "21px",
+      "padding": "4px 8px",
+      "borderRadius": "5px",
+      "color": "rgb(155, 53, 21)",
+      "backgroundColor": "rgb(255, 240, 230)"
+    },
+    "empty": {
+      "width": "358px",
+      "padding": "20px 18px",
+      "borderRadius": "14px",
+      "border": "1px dashed rgb(225, 208, 191)",
+      "backgroundColor": "rgb(255, 250, 245)"
+    }
+  },
+  "mobile-id-empty": {
+    "heading": {
+      "fontSize": "24px",
+      "fontWeight": "700",
+      "lineHeight": "30px",
+      "letterSpacing": "-0.84px",
+      "color": "rgb(48, 45, 50)"
+    },
+    "description": {
+      "fontSize": "15px",
+      "lineHeight": "23.25px",
+      "color": "rgb(98, 82, 71)"
+    },
+    "mascot": {
+      "width": "82px",
+      "height": "94px"
+    },
+    "search": {
+      "width": "358px",
+      "height": "75.6875px"
+    },
+    "input": {
+      "height": "46px",
+      "padding": "10px 0px",
+      "fontSize": "16px",
+      "lineHeight": "21.6px"
+    },
+    "month": {
+      "width": "324px",
+      "height": "44px"
+    },
+    "jump": {
+      "width": "324px",
+      "height": "119.484px",
+      "gap": "3px 15px"
+    },
+    "select": {
+      "width": "174.438px",
+      "height": "44.7969px",
+      "padding": "9px 35px 9px 12px",
+      "borderRadius": "12px",
+      "border": "1px solid rgb(160, 145, 132)",
+      "fontSize": "16px",
+      "lineHeight": "24.8px"
+    },
+    "empty": {
+      "width": "358px",
+      "padding": "20px 18px",
+      "borderRadius": "14px",
+      "border": "1px dashed rgb(203, 214, 199)",
+      "backgroundColor": "rgb(245, 248, 241)"
+    }
+  },
+  "mobile-en-initial": {
+    "heading": {
+      "fontSize": "24px",
+      "fontWeight": "700",
+      "lineHeight": "30px",
+      "letterSpacing": "-0.84px",
+      "color": "rgb(48, 45, 50)"
+    },
+    "description": {
+      "fontSize": "15px",
+      "lineHeight": "23.25px",
+      "color": "rgb(98, 82, 71)"
+    },
+    "mascot": {
+      "width": "82px",
+      "height": "94px"
+    },
+    "search": {
+      "width": "358px",
+      "height": "75.6875px"
+    },
+    "input": {
+      "height": "46px",
+      "padding": "10px 0px",
+      "fontSize": "16px",
+      "lineHeight": "21.6px"
+    },
+    "month": {
+      "width": "324px",
+      "height": "44px"
+    },
+    "jump": {
+      "width": "324px",
+      "height": "119.484px",
+      "gap": "3px 15px"
+    },
+    "select": {
+      "width": "174.438px",
+      "height": "44.7969px",
+      "padding": "9px 35px 9px 12px",
+      "borderRadius": "12px",
+      "border": "1px solid rgb(160, 145, 132)",
+      "fontSize": "16px",
+      "lineHeight": "24.8px"
+    },
+    "record": {
+      "width": "358px",
+      "padding": "18px",
+      "borderRadius": "14px",
+      "boxShadow": "rgba(65, 62, 59, 0.055) 0px 7px 20px 0px, rgba(65, 62, 59, 0.035) 0px 1px 3px 0px, rgb(255, 255, 255) 0px 1px 0px 0px inset",
+      "backgroundColor": "rgba(255, 255, 255, 0.86)",
+      "backgroundImage": "linear-gradient(135deg, rgba(255, 255, 255, 0.7), rgba(255, 255, 255, 0) 72%)"
+    },
+    "title": {
+      "width": "320px",
+      "height": "44px",
+      "fontSize": "20px",
+      "fontWeight": "700",
+      "lineHeight": "28px",
+      "letterSpacing": "-0.3px"
+    },
+    "date": {
+      "fontSize": "16px",
+      "lineHeight": "24px",
+      "color": "rgb(93, 81, 73)",
+      "gap": "8px",
+      "margin": "13px 0px"
+    },
+    "note": {
+      "fontSize": "14px",
+      "lineHeight": "23.1px",
+      "color": "rgb(98, 90, 84)"
+    },
+    "provenance": {
+      "width": "320px",
+      "height": "35.3906px",
+      "fontSize": "14px",
+      "lineHeight": "22.4px",
+      "padding": "12px 0px 0px",
+      "margin": "16px 0px 0px",
+      "color": "rgb(96, 90, 78)"
+    },
+    "status": {
+      "fontSize": "14px",
+      "fontWeight": "600",
+      "lineHeight": "21px",
+      "padding": "4px 8px",
+      "borderRadius": "5px",
+      "color": "rgb(93, 81, 73)",
+      "backgroundColor": "rgb(244, 238, 231)"
+    },
+    "empty": {
+      "width": "358px",
+      "padding": "20px 18px",
+      "borderRadius": "14px",
+      "border": "1px dashed rgb(225, 208, 191)",
+      "backgroundColor": "rgb(255, 250, 245)"
+    }
+  },
+  "mobile-en-expired": {
+    "heading": {
+      "fontSize": "24px",
+      "fontWeight": "700",
+      "lineHeight": "30px",
+      "letterSpacing": "-0.84px",
+      "color": "rgb(48, 45, 50)"
+    },
+    "description": {
+      "fontSize": "15px",
+      "lineHeight": "23.25px",
+      "color": "rgb(98, 82, 71)"
+    },
+    "mascot": {
+      "width": "82px",
+      "height": "94px"
+    },
+    "search": {
+      "width": "358px",
+      "height": "75.6875px"
+    },
+    "input": {
+      "height": "46px",
+      "padding": "10px 0px",
+      "fontSize": "16px",
+      "lineHeight": "21.6px"
+    },
+    "month": {
+      "width": "324px",
+      "height": "44px"
+    },
+    "jump": {
+      "width": "324px",
+      "height": "119.484px",
+      "gap": "3px 15px"
+    },
+    "select": {
+      "width": "174.438px",
+      "height": "44.7969px",
+      "padding": "9px 35px 9px 12px",
+      "borderRadius": "12px",
+      "border": "1px solid rgb(160, 145, 132)",
+      "fontSize": "16px",
+      "lineHeight": "24.8px"
+    },
+    "record": {
+      "width": "358px",
+      "padding": "18px",
+      "borderRadius": "14px",
+      "boxShadow": "rgba(65, 62, 59, 0.055) 0px 7px 20px 0px, rgba(65, 62, 59, 0.035) 0px 1px 3px 0px, rgb(255, 255, 255) 0px 1px 0px 0px inset",
+      "backgroundColor": "rgba(255, 255, 255, 0.86)",
+      "backgroundImage": "linear-gradient(135deg, rgba(255, 255, 255, 0.7), rgba(255, 255, 255, 0) 72%)"
+    },
+    "title": {
+      "width": "320px",
+      "height": "44px",
+      "fontSize": "20px",
+      "fontWeight": "700",
+      "lineHeight": "28px",
+      "letterSpacing": "-0.3px"
+    },
+    "date": {
+      "fontSize": "16px",
+      "lineHeight": "24px",
+      "color": "rgb(93, 81, 73)",
+      "gap": "8px",
+      "margin": "13px 0px"
+    },
+    "note": {
+      "fontSize": "14px",
+      "lineHeight": "23.1px",
+      "color": "rgb(98, 90, 84)"
+    },
+    "provenance": {
+      "width": "320px",
+      "height": "35.3906px",
+      "fontSize": "14px",
+      "lineHeight": "22.4px",
+      "padding": "12px 0px 0px",
+      "margin": "16px 0px 0px",
+      "color": "rgb(96, 90, 78)"
+    },
+    "status": {
+      "fontSize": "14px",
+      "fontWeight": "600",
+      "lineHeight": "21px",
+      "padding": "4px 8px",
+      "borderRadius": "5px",
+      "color": "rgb(155, 53, 21)",
+      "backgroundColor": "rgb(255, 240, 230)"
+    },
+    "empty": {
+      "width": "358px",
+      "padding": "20px 18px",
+      "borderRadius": "14px",
+      "border": "1px dashed rgb(225, 208, 191)",
+      "backgroundColor": "rgb(255, 250, 245)"
+    }
+  },
+  "mobile-en-empty": {
+    "heading": {
+      "fontSize": "24px",
+      "fontWeight": "700",
+      "lineHeight": "30px",
+      "letterSpacing": "-0.84px",
+      "color": "rgb(48, 45, 50)"
+    },
+    "description": {
+      "fontSize": "15px",
+      "lineHeight": "23.25px",
+      "color": "rgb(98, 82, 71)"
+    },
+    "mascot": {
+      "width": "82px",
+      "height": "94px"
+    },
+    "search": {
+      "width": "358px",
+      "height": "75.6875px"
+    },
+    "input": {
+      "height": "46px",
+      "padding": "10px 0px",
+      "fontSize": "16px",
+      "lineHeight": "21.6px"
+    },
+    "month": {
+      "width": "324px",
+      "height": "44px"
+    },
+    "jump": {
+      "width": "324px",
+      "height": "119.484px",
+      "gap": "3px 15px"
+    },
+    "select": {
+      "width": "174.438px",
+      "height": "44.7969px",
+      "padding": "9px 35px 9px 12px",
+      "borderRadius": "12px",
+      "border": "1px solid rgb(160, 145, 132)",
+      "fontSize": "16px",
+      "lineHeight": "24.8px"
+    },
+    "empty": {
+      "width": "358px",
+      "padding": "20px 18px",
+      "borderRadius": "14px",
+      "border": "1px dashed rgb(203, 214, 199)",
+      "backgroundColor": "rgb(245, 248, 241)"
+    }
+  }
+}

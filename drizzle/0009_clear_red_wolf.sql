@@ -1,0 +1,1 @@
+ALTER TABLE `catalog_opportunities` ADD `active` integer DEFAULT true NOT NULL;

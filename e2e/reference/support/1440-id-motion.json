@@ -1,0 +1,173 @@
+{
+  "coffee": {
+    "timing": {
+      "delay": 0,
+      "direction": "normal",
+      "duration": 3200,
+      "easing": "linear",
+      "endDelay": 0,
+      "fill": "both",
+      "iterationStart": 0,
+      "iterations": 1
+    },
+    "keyframes": [
+      {
+        "offset": 0,
+        "easing": "ease-in-out",
+        "composite": "auto",
+        "transform": "none",
+        "computedOffset": 0
+      },
+      {
+        "offset": 0.22,
+        "easing": "ease-in-out",
+        "composite": "auto",
+        "transform": "translateY(-6px) rotate(-2deg)",
+        "computedOffset": 0.22
+      },
+      {
+        "offset": 0.44,
+        "easing": "ease-in-out",
+        "composite": "auto",
+        "transform": "translateY(2px) rotate(2deg)",
+        "computedOffset": 0.44
+      },
+      {
+        "offset": 0.66,
+        "easing": "ease-in-out",
+        "composite": "auto",
+        "transform": "translateY(-3px)",
+        "computedOffset": 0.66
+      },
+      {
+        "offset": 0.82,
+        "easing": "ease-in-out",
+        "composite": "auto",
+        "transform": "none",
+        "computedOffset": 0.82
+      },
+      {
+        "offset": 1,
+        "easing": "ease-in-out",
+        "composite": "auto",
+        "transform": "none",
+        "computedOffset": 1
+      }
+    ],
+    "origin": "86.8672px 153px"
+  },
+  "noodles": {
+    "timing": {
+      "delay": 0,
+      "direction": "normal",
+      "duration": 3200,
+      "easing": "linear",
+      "endDelay": 0,
+      "fill": "both",
+      "iterationStart": 0,
+      "iterations": 1
+    },
+    "keyframes": [
+      {
+        "offset": 0,
+        "easing": "ease-in-out",
+        "composite": "auto",
+        "transform": "none",
+        "computedOffset": 0
+      },
+      {
+        "offset": 0.25,
+        "easing": "ease-in-out",
+        "composite": "auto",
+        "transform": "rotate(-4deg) translateY(2px)",
+        "computedOffset": 0.25
+      },
+      {
+        "offset": 0.48,
+        "easing": "ease-in-out",
+        "composite": "auto",
+        "transform": "rotate(3deg)",
+        "computedOffset": 0.48
+      },
+      {
+        "offset": 0.7,
+        "easing": "ease-in-out",
+        "composite": "auto",
+        "transform": "rotate(-2deg)",
+        "computedOffset": 0.7
+      },
+      {
+        "offset": 0.88,
+        "easing": "ease-in-out",
+        "composite": "auto",
+        "transform": "none",
+        "computedOffset": 0.88
+      },
+      {
+        "offset": 1,
+        "easing": "ease-in-out",
+        "composite": "auto",
+        "transform": "none",
+        "computedOffset": 1
+      }
+    ],
+    "origin": "86.8672px 153px"
+  },
+  "rendang": {
+    "timing": {
+      "delay": 0,
+      "direction": "normal",
+      "duration": 3200,
+      "easing": "linear",
+      "endDelay": 0,
+      "fill": "both",
+      "iterationStart": 0,
+      "iterations": 1
+    },
+    "keyframes": [
+      {
+        "offset": 0,
+        "easing": "ease-in-out",
+        "composite": "auto",
+        "transform": "none",
+        "computedOffset": 0
+      },
+      {
+        "offset": 0.2,
+        "easing": "ease-in-out",
+        "composite": "auto",
+        "transform": "translateY(-7px) rotate(-2deg)",
+        "computedOffset": 0.2
+      },
+      {
+        "offset": 0.4,
+        "easing": "ease-in-out",
+        "composite": "auto",
+        "transform": "translateY(0px) rotate(2deg)",
+        "computedOffset": 0.4
+      },
+      {
+        "offset": 0.6,
+        "easing": "ease-in-out",
+        "composite": "auto",
+        "transform": "translateY(-4px)",
+        "computedOffset": 0.6
+      },
+      {
+        "offset": 0.8,
+        "easing": "ease-in-out",
+        "composite": "auto",
+        "transform": "none",
+        "computedOffset": 0.8
+      },
+      {
+        "offset": 1,
+        "easing": "ease-in-out",
+        "composite": "auto",
+        "transform": "none",
+        "computedOffset": 1
+      }
+    ],
+    "origin": "86.8672px 153px"
+  }
+}

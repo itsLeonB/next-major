@@ -1,0 +1,26 @@
+{
+  "neither": {
+    "transform": "matrix(0.98, 0, 0, 0.98, 0, 0)",
+    "background": "rgb(249, 223, 201)",
+    "color": "rgb(155, 53, 21)",
+    "duration": "0.14s",
+    "easing": "cubic-bezier(0.2, 0.75, 0.25, 1)",
+    "properties": "background-color, color, border-color, box-shadow, transform"
+  },
+  "app": {
+    "transform": "matrix(0.98, 0, 0, 0.98, 0, 0)",
+    "background": "rgb(249, 223, 201)",
+    "color": "rgb(155, 53, 21)",
+    "duration": "0s",
+    "easing": "ease",
+    "properties": "none"
+  },
+  "device": {
+    "transform": "matrix(0.98, 0, 0, 0.98, 0, 0)",
+    "background": "rgb(249, 223, 201)",
+    "color": "rgb(155, 53, 21)",
+    "duration": "0s",
+    "easing": "ease",
+    "properties": "none"
+  }
+}
