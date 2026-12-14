@@ -6,6 +6,7 @@ import { importOpportunity } from '../../../scripts/import-opportunity';
 import { assertNormalGraph, assertMockOutput } from './graph';
 
 process.umask(0o077);
+assert(JSON.parse(await readFile('package.json', 'utf8')).devDependencies.miniflare, 'Proof requires a direct Miniflare development dependency');
 const scratch = await mkdtemp('/tmp/nextmajor-clerk-proof-');
 const servers: Miniflare[] = [];
 const listeners: ReturnType<typeof Bun.serve>[] = [];
