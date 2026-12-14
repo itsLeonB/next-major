@@ -1,5 +1,5 @@
 import { test, expect, type Page, type Download, type Request } from '@playwright/test';
-import { clerkSetup } from '@clerk/testing/playwright';
+import { clerk, clerkSetup } from '@clerk/testing/playwright';
 import { signInStudent, studentA, studentB } from './fixtures/clerk-login';
 import { execFileSync } from 'node:child_process';
 import { readFile } from 'node:fs/promises';
@@ -117,6 +117,7 @@ test.describe('private downloads: real Clerk email-code sessions and local D1', 
   for (const kind of ['summary','calendar'] as const) for (const phase of ['before-send','after-response'] as const) test(`late A ${kind} read cannot download after sign-out/B login: ${phase}`,async ({ page,context }) => {
     await login(page,studentA!); await prepare(page);
     if (kind === 'calendar') { await page.goto('/calendar?lang=en&year=2026&month=7'); await addEvent(page); await page.goto('/settings?lang=en'); }
+    await clerk.loaded({ page });
     const downloads: Download[] = []; page.on('download',file => downloads.push(file));
     let release!: () => void, reached!: () => void, finished!: () => void, held = false;
     const gate = new Promise<void>(resolve => { release = resolve; }), intercepted = new Promise<void>(resolve => { reached = resolve; }), completed = new Promise<void>(resolve => { finished = resolve; });
@@ -130,13 +131,13 @@ test.describe('private downloads: real Clerk email-code sessions and local D1', 
     const switcher = await context.newPage();
     try {
       await page.getByRole('button',{ name: kind === 'summary' ? 'Download plan summary' : 'Download .ics',exact: true }).click(); await intercepted;
-      await switcher.goto('/plans?lang=en'); await switcher.getByRole('button',{ name: 'Account menu',exact: true }).click(); await switcher.getByRole('button',{ name: 'Sign out',exact: true }).click();
+      await switcher.goto('/plans?lang=en'); await clerk.loaded({ page: switcher }); await switcher.getByRole('button',{ name: 'Account menu',exact: true }).click(); await switcher.getByRole('button',{ name: 'Sign out',exact: true }).click();
       await expect(switcher.getByRole('button',{ name: 'Get started',exact: true })).toBeVisible(); await login(switcher,studentB!);
       await expect(page.getByRole('dialog')).toHaveCount(0);
       if (kind === 'calendar') await expect(page.getByRole('button',{ name: 'Download .ics',exact: true })).toBeEnabled();
       release(); await completed; await page.unroute('**/_serverFn/**');
-      await page.goto('/calendar?lang=en&year=2026&month=7'); await expect(personal(page)).not.toContainText('Private A interview'); await expect(personal(page)).not.toContainText('MEXT Scholarship');
-      await addEvent(page,'Student B event'); await page.goto('/settings?lang=en');
+      await page.goto('/calendar?lang=en&year=2026&month=7'); await clerk.loaded({ page }); await expect(personal(page)).not.toContainText('Private A interview'); await expect(personal(page)).not.toContainText('MEXT Scholarship');
+      await addEvent(page,'Student B event'); await page.goto('/settings?lang=en'); await clerk.loaded({ page });
       const file = await download(page,() => page.getByRole('button',{ name: 'Download .ics',exact: true }).click());
       const content = (await text(file)).replace(/\r\n[ \t]/g,''); expect(content).toContain('Student B event'); expect(content).not.toContain('Private A interview'); expect(content).not.toContain('MEXT Scholarship');
       expect(downloads).toHaveLength(1);
