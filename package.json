@@ -18,6 +18,7 @@
     "check:imports": "bun scripts/check-import-protection.ts",
     "test:unit": "bun test",
     "test:e2e": "playwright test",
+    "test:clerk-mock-proof": "env -i PATH=\"$PATH\" HOME=/tmp PLAYWRIGHT_BROWSERS_PATH=\"${PLAYWRIGHT_BROWSERS_PATH:-$HOME/.cache/ms-playwright}\" bun --no-env-file e2e/fixtures/clerk-mock/run.ts",
     "reference:capture": "bun scripts/capture-reference.ts"
   },
   "intent": {
@@ -34,6 +35,7 @@
     "@types/react-dom": "^19.3.0",
     "@vitejs/plugin-react": "^6.3.1",
     "drizzle-kit": "^0.31.11",
+    "miniflare": "5.20261201.0-beta",
     "seroval": "1.9.1",
     "shadcn": "^4.24.1",
     "tailwindcss": "^4.3.5",
