@@ -1,26 +1,14 @@
-import { test, expect, type Page, type Download, type Request } from '@playwright/test';
-import { clerk, clerkSetup } from '@clerk/testing/playwright';
-import { signInStudent, studentA, studentB } from './fixtures/clerk-login';
-import { execFileSync } from 'node:child_process';
+import type { Page, Download, Request } from '@playwright/test';
+import { test, expect, activateStudent, fixtureLoaded, currentSessionId, studentA, studentB } from './fixtures/clerk-mock/fixtures';
 import { readFile } from 'node:fs/promises';
 
-const publishableKey = process.env.VITE_CLERK_PUBLISHABLE_KEY, secretKey = process.env.CLERK_SECRET_KEY;
-const available = Boolean(publishableKey && secretKey);
 const isPrivateRead = (request: Request) => request.method() === 'GET' && request.url().includes('/_serverFn/') && decodeURIComponent(request.url()).includes('initiatingSessionId');
 const personal = (page: Page) => page.getByRole('region',{ name: /Your personal dates|Jadwal pribadimu/ });
 async function text(file: Download) { expect(await file.failure()).toBeNull(); return readFile((await file.path())!,'utf8'); }
 async function download(page: Page, action: () => Promise<unknown>) { const pending = page.waitForEvent('download'); await action(); return pending; }
-test.use({ trace: 'off' }); // Never record real session tokens.
-test.describe('private downloads: real Clerk email-code sessions and local D1', () => {
-  test.skip(!available, 'NOT RUN: development Clerk publishable and secret keys are required. No fake sessions.');
-  test.beforeAll(async () => {
-    expect(publishableKey?.startsWith('pk_test_')).toBe(true); expect(secretKey?.startsWith('sk_test_')).toBe(true);
-    expect(/\+clerk_test[^@]*@/.test(studentA!)).toBe(true); expect(/\+clerk_test[^@]*@/.test(studentB!)).toBe(true); expect(studentA).not.toBe(studentB);
-    await clerkSetup({ publishableKey,secretKey });
-  });
-  test.beforeEach(() => execFileSync('bunx',['wrangler','d1','execute','nextmajor-local','--local','--command','DELETE FROM student_preferences; DELETE FROM personal_events; DELETE FROM tasks; DELETE FROM plans; DELETE FROM awards'],{ stdio: 'pipe' }));
-  async function login(page: Page, email: string, lang = 'en') {
-    await signInStudent(page, email, lang, '/plans?lang=' + lang);
+test.describe('private downloads: fixture SDK sessions and scratch D1', () => {
+  async function login(page: Page, student: string, lang = 'en') {
+    await activateStudent(page, student, lang, '/plans?lang=' + lang);
   }
   async function prepare(page: Page, lang = 'en') {
     await page.goto('/explore?lang=' + lang);
@@ -50,7 +38,7 @@ test.describe('private downloads: real Clerk email-code sessions and local D1', 
     await dialog.getByRole('textbox',{ name: 'Notes · optional',exact: true }).fill(title + ': notes, 日本語; path\\file\nNext line.');
     await dialog.getByRole('textbox',{ name: 'Location · optional',exact: true }).fill('Hall & online');
     await dialog.getByRole('textbox',{ name: 'Event link · optional',exact: true }).fill('https://example.org/fair');
-    if (timed) { await dialog.getByRole('checkbox',{ name: 'All day',exact: true }).uncheck(); await dialog.getByLabel('Start time',{ exact: true }).fill('23:30'); await dialog.getByLabel('End time · optional',{ exact: true }).fill('00:15'); }
+    if (timed) { await dialog.getByRole('checkbox',{ name: 'All day',exact: true }).uncheck(); await dialog.getByLabel('Start time *',{ exact: true }).fill('23:30'); await dialog.getByLabel('End time · optional',{ exact: true }).fill('00:15'); }
     await dialog.getByRole('button',{ name: 'Save event',exact: true }).click(); await expect(dialog).toHaveCount(0);
   }
   for (const lang of ['id','en'] as const) for (const width of [390,1440]) test(`actual summary/template bytes, legacy appearance, nested focus and both entry points: ${width}-${lang}`,async ({ page }) => {
@@ -117,12 +105,23 @@ test.describe('private downloads: real Clerk email-code sessions and local D1', 
   for (const kind of ['summary','calendar'] as const) for (const phase of ['before-send','after-response'] as const) test(`late A ${kind} read cannot download after sign-out/B login: ${phase}`,async ({ page,context }) => {
     await login(page,studentA!); await prepare(page);
     if (kind === 'calendar') { await page.goto('/calendar?lang=en&year=2026&month=7'); await addEvent(page); await page.goto('/settings?lang=en'); }
-    await clerk.loaded({ page });
+    await fixtureLoaded(page);
+    const aSession = await currentSessionId(page), timeOrigin = await page.evaluate(() => performance.timeOrigin);
+    expect(aSession).not.toBeNull();
+    const observeDownloads = () => {
+      if (document.documentElement) document.documentElement.dataset.downloadClicks = '0';
+      document.addEventListener('click',event => {
+        if (event.target instanceof HTMLAnchorElement && event.target.hasAttribute('download')) {
+          document.documentElement.dataset.downloadClicks = String(Number(document.documentElement.dataset.downloadClicks || 0) + 1);
+        }
+      },true);
+    };
+    await page.addInitScript(observeDownloads); await page.evaluate(observeDownloads);
     const downloads: Download[] = []; page.on('download',file => downloads.push(file));
-    let release!: () => void, reached!: () => void, finished!: () => void, held = false;
+    let release!: () => void, reached!: () => void, finished!: () => void, held = false, heldRequest: Request | undefined;
     const gate = new Promise<void>(resolve => { release = resolve; }), intercepted = new Promise<void>(resolve => { reached = resolve; }), completed = new Promise<void>(resolve => { finished = resolve; });
     await page.route('**/_serverFn/**',async route => {
-      if (held || !isPrivateRead(route.request())) return route.continue(); held = true;
+      if (held || !isPrivateRead(route.request())) return route.continue(); held = true; heldRequest = route.request();
       try {
         if (phase === 'before-send') { reached(); await gate; await route.continue(); }
         else { const response = await route.fetch(); expect(response.headers()['cache-control']).toContain('no-store'); reached(); await gate; await route.fulfill({ response }); }
@@ -130,17 +129,39 @@ test.describe('private downloads: real Clerk email-code sessions and local D1', 
     });
     const switcher = await context.newPage();
     try {
+      const oldReads: Request[] = [], trackRead = (request: Request) => { if (isPrivateRead(request)) oldReads.push(request); };
+      page.on('request',trackRead);
       await page.getByRole('button',{ name: kind === 'summary' ? 'Download plan summary' : 'Download .ics',exact: true }).click(); await intercepted;
-      await switcher.goto('/plans?lang=en'); await clerk.loaded({ page: switcher }); await switcher.getByRole('button',{ name: 'Account menu',exact: true }).click(); await switcher.getByRole('button',{ name: 'Sign out',exact: true }).click();
-      await expect(switcher.getByRole('button',{ name: 'Get started',exact: true })).toBeVisible(); await login(switcher,studentB!);
+      await expect.poll(() => oldReads.length).toBe(kind === 'summary' ? 2 : 3); page.off('request',trackRead);
+      await switcher.goto('/plans?lang=en'); await fixtureLoaded(switcher); await switcher.getByRole('button',{ name: 'Account menu',exact: true }).click(); await switcher.getByRole('button',{ name: 'Sign out',exact: true }).click();
+      await expect(switcher.getByRole('button',{ name: 'Get started',exact: true })).toBeVisible();
+      await expect.poll(() => currentSessionId(page)).toBeNull();
+      expect(await page.evaluate(() => performance.timeOrigin)).toBe(timeOrigin);
+      await activateStudent(switcher,studentB);
+      const bSession = await currentSessionId(switcher); expect(bSession).not.toBeNull(); expect(bSession).not.toBe(aSession);
+      await expect.poll(() => currentSessionId(page)).toBe(bSession);
+      expect(await page.evaluate(() => performance.timeOrigin)).toBe(timeOrigin);
       await expect(page.getByRole('dialog')).toHaveCount(0);
       if (kind === 'calendar') await expect(page.getByRole('button',{ name: 'Download .ics',exact: true })).toBeEnabled();
-      release(); await completed; await page.unroute('**/_serverFn/**');
-      await page.goto('/calendar?lang=en&year=2026&month=7'); await clerk.loaded({ page }); await expect(personal(page)).not.toContainText('Private A interview'); await expect(personal(page)).not.toContainText('MEXT Scholarship');
-      await addEvent(page,'Student B event'); await page.goto('/settings?lang=en'); await clerk.loaded({ page });
+      release(); await completed;
+      const response = (await heldRequest!.response())!;
+      expect(response.status()).toBe(phase === 'before-send' ? 403 : 200);
+      await Promise.all(oldReads.map(async request => {
+        const received = (await request.response())!;
+        expect(await received.finished()).toBeNull(); expect((await received.body()).length).toBeGreaterThan(0);
+      }));
+      // Let the original document consume the native response before any fresh B navigation.
+      await page.evaluate(() => new Promise<void>(resolve => requestAnimationFrame(() => requestAnimationFrame(() => resolve()))));
+      expect(await page.evaluate(() => performance.timeOrigin)).toBe(timeOrigin);
+      expect(downloads).toHaveLength(0);
+      await expect(page.locator('html')).toHaveAttribute('data-download-clicks','0');
+      await page.unroute('**/_serverFn/**');
+      await page.goto('/calendar?lang=en&year=2026&month=7'); await fixtureLoaded(page); await expect(personal(page)).not.toContainText('Private A interview'); await expect(personal(page)).not.toContainText('MEXT Scholarship');
+      await addEvent(page,'Student B event'); await page.goto('/settings?lang=en'); await fixtureLoaded(page);
       const file = await download(page,() => page.getByRole('button',{ name: 'Download .ics',exact: true }).click());
       const content = (await text(file)).replace(/\r\n[ \t]/g,''); expect(content).toContain('Student B event'); expect(content).not.toContain('Private A interview'); expect(content).not.toContain('MEXT Scholarship');
-      expect(downloads).toHaveLength(1);
+      expect(content.length).toBeGreaterThan(0); expect(downloads).toHaveLength(1); expect(downloads).toEqual([file]);
+      await expect(page.locator('html')).toHaveAttribute('data-download-clicks','1');
     } finally { release(); await switcher.close(); }
   });
 });
