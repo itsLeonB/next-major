@@ -1,31 +1,14 @@
-import { test, expect, type Page, type Request } from '@playwright/test';
-import { clerkSetup } from '@clerk/testing/playwright';
-import { signInStudent, studentA, studentB } from './fixtures/clerk-login';
-import { execFileSync } from 'node:child_process';
+import type { Page, Request } from '@playwright/test';
+import { test, expect, activateStudent, studentA, studentB } from './fixtures/clerk-mock/fixtures';
 import { decodeServerFnRequest, encodeServerFnRequest } from './fixtures/server-fn-request';
 import { readServerFnError } from './fixtures/server-fn-response';
 
-const publishableKey = process.env.VITE_CLERK_PUBLISHABLE_KEY;
-const secretKey = process.env.CLERK_SECRET_KEY;
-const available = Boolean(publishableKey && secretKey);
 const isTaskWrite = (request: Request) => request.method() === 'POST' && request.url().includes('/_serverFn/') && Boolean(request.postData()?.includes('"taskId"'));
 
-test.use({ trace: 'off' }); // Never retain real session tokens in traces.
-test.describe('tasks: real Clerk sessions and local D1', () => {
-  test.skip(!available, 'NOT RUN: development Clerk publishable and secret keys are required. No fake sessions.');
-  test.beforeAll(async () => {
-    expect(publishableKey?.startsWith('pk_test_')).toBe(true);
-    expect(secretKey?.startsWith('sk_test_')).toBe(true);
-    expect(/\+clerk_test[^@]*@/.test(studentA!)).toBe(true);
-    expect(/\+clerk_test[^@]*@/.test(studentB!)).toBe(true);
-    expect(studentA).not.toBe(studentB);
-    await clerkSetup({ publishableKey, secretKey });
-  });
-  test.beforeEach(() => {
-    execFileSync('bunx', ['wrangler', 'd1', 'execute', 'nextmajor-local', '--local', '--command', 'DELETE FROM student_preferences; DELETE FROM personal_events; DELETE FROM tasks; DELETE FROM plans; DELETE FROM awards'], { stdio: 'pipe' });
-  });
-  async function login(page: Page, email: string, lang = 'en', navigate = true) {
-    await signInStudent(page, email, lang, navigate ? '/plans?lang=' + lang : undefined);
+test.use({ trace: 'off' });
+test.describe('tasks: mocked Clerk features and fresh local D1', () => {
+  async function login(page: Page, student: string, lang = 'en', navigate = true) {
+    await activateStudent(page, student, lang, navigate ? '/plans?lang=' + lang : undefined);
     if (!navigate) await page.getByRole('link', { name: lang === 'en' ? 'Plans' : 'Rencana', exact: true }).click();
     await expect(page.getByRole('region', { name: /My personal tasks|Tugas pribadiku/ })).toBeVisible();
   }
