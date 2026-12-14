@@ -1,26 +1,15 @@
-import { test, expect, type Page, type Request } from '@playwright/test';
-import { clerkSetup } from '@clerk/testing/playwright';
-import { signInStudent, studentA, studentB } from './fixtures/clerk-login';
-import { execFileSync } from 'node:child_process';
+import type { Page, Request } from '@playwright/test';
+import { test, expect, activateStudent, studentA, studentB } from './fixtures/clerk-mock/fixtures';
 import { decodeServerFnRequest, encodeServerFnRequest } from './fixtures/server-fn-request';
 import { readServerFnError } from './fixtures/server-fn-response';
 
-const publishableKey = process.env.VITE_CLERK_PUBLISHABLE_KEY, secretKey = process.env.CLERK_SECRET_KEY;
-const available = Boolean(publishableKey && secretKey);
 const isWrite = (request: Request) => request.method() === 'POST' && request.url().includes('/_serverFn/') && Boolean(request.postData()?.includes('"eventId"'));
 const personal = (page: Page) => page.getByRole('region', { name: /Your personal dates|Jadwal pribadimu/ });
 const eventCard = (page: Page, title = 'Education fair') => personal(page).getByRole('article', { name: title, exact: true });
-test.use({ trace: 'off' }); // Do not record real session tokens.
-test.describe('private Calendar: real Clerk sessions and production local D1', () => {
-  test.skip(!available, 'NOT RUN: development Clerk publishable and secret keys are required. No fake sessions.');
-  test.beforeAll(async () => {
-    expect(publishableKey?.startsWith('pk_test_')).toBe(true); expect(secretKey?.startsWith('sk_test_')).toBe(true);
-    expect(/\+clerk_test[^@]*@/.test(studentA!)).toBe(true); expect(/\+clerk_test[^@]*@/.test(studentB!)).toBe(true); expect(studentA).not.toBe(studentB);
-    await clerkSetup({ publishableKey, secretKey });
-  });
-  test.beforeEach(() => execFileSync('bunx',['wrangler','d1','execute','nextmajor-local','--local','--command','DELETE FROM student_preferences; DELETE FROM personal_events; DELETE FROM tasks; DELETE FROM plans; DELETE FROM awards'], { stdio: 'pipe' }));
-  async function login(page: Page, email: string, lang = 'en', navigate = true) {
-    await signInStudent(page, email, lang, navigate ? '/calendar?lang=' + lang + '&year=2026&month=7' : undefined);
+test.use({ trace: 'off' });
+test.describe('private Calendar: mocked Clerk features and fresh local D1', () => {
+  async function login(page: Page, student: string, lang = 'en', navigate = true) {
+    await activateStudent(page, student, lang, navigate ? '/calendar?lang=' + lang + '&year=2026&month=7' : undefined);
     if (!navigate) await page.getByRole('link', { name: lang === 'en' ? 'Calendar' : 'Kalender', exact: true }).click();
     await expect(page.getByRole('button', { name: lang === 'en' ? 'Personal' : 'Pribadi', exact: true })).toBeVisible();
   }
