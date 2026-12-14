@@ -1,4 +1,5 @@
-import { test, expect, type Locator, type Page } from '@playwright/test';
+import { expect, type Locator, type Page } from '@playwright/test';
+import { test } from './fixtures/clerk-mock/fixtures';
 
 async function accessibilityNode(page: Page, element: Locator) {
   const session = await page.context().newCDPSession(page);

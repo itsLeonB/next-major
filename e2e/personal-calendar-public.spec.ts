@@ -1,6 +1,7 @@
-import { test, expect } from '@playwright/test';
-import { execFileSync } from 'node:child_process';
-const sql = (command: string) => execFileSync('bunx',['wrangler','d1','execute','nextmajor-local','--local','--command',command],{ stdio: 'pipe' });
+import { expect } from '@playwright/test';
+import { test } from './fixtures/clerk-mock/fixtures';
+import { sql, publish } from './fixtures/clerk-mock/control';
+
 for (const lang of ['id','en']) test(`guest event entry requires login and returns focus without saving: ${lang}`,async ({ page }) => {
   const writes: string[] = [];
   page.on('request',request => { if (request.method() === 'POST' && request.url().includes('/_serverFn/')) writes.push(request.url()); });
@@ -15,7 +16,7 @@ for (const lang of ['id','en']) test(`guest event entry requires login and retur
   await page.keyboard.press('Escape'); await expect(add).toBeFocused(); expect(writes).toEqual([]);
 });
 test('public Calendar GET/HTML never include stored personal event fields or a guest private read',async ({ page,request }) => {
-  sql("INSERT INTO personal_events (id,student_id,title,date,end_date,all_day,notes,location,url,created_at) VALUES ('guest-calendar-canary','private-owner','PRIVATE-CALENDAR-TITLE','2026-07-01','2026-07-31',1,'PRIVATE-CALENDAR-NOTES','PRIVATE-CALENDAR-LOCATION','https://private.example.org','2026-07-01')");
+  await sql("INSERT INTO personal_events (id,student_id,title,date,end_date,all_day,notes,location,url,created_at) VALUES ('guest-calendar-canary','private-owner','PRIVATE-CALENDAR-TITLE','2026-07-01','2026-07-31',1,'PRIVATE-CALENDAR-NOTES','PRIVATE-CALENDAR-LOCATION','https://private.example.org','2026-07-01')");
   try {
     const html = await request.get('/calendar?lang=en&year=2026&month=7'); expect(html.ok()).toBe(true);
     const text = await html.text(); expect(text).not.toContain('PRIVATE-CALENDAR-'); expect(text).not.toContain('private.example.org');
@@ -30,5 +31,5 @@ test('public Calendar GET/HTML never include stored personal event fields or a g
     expect(await page.content()).not.toContain('PRIVATE-CALENDAR-');
     expect(await page.evaluate(() => [...Object.values(localStorage),...Object.values(sessionStorage)].join(''))).not.toContain('PRIVATE-CALENDAR-');
     await expect(page.getByRole('button',{ name: 'Personal',exact: true })).toHaveCount(0);
-  } finally { sql("DELETE FROM personal_events WHERE id = 'guest-calendar-canary'"); }
+  } finally { await sql("DELETE FROM personal_events WHERE id = 'guest-calendar-canary'"); }
 });

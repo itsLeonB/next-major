@@ -2,7 +2,8 @@ import { test, expect, type APIResponse, type BrowserContext } from '@playwright
 import { decodeServerFnRequest, encodeServerFnRequest } from '../server-fn-request';
 import { readServerFnError } from '../server-fn-response';
 
-const origin = 'http://127.0.0.1:4397';
+const origin = `http://127.0.0.1:${process.env.NEXTMAJOR_FIXTURE_PORT || 4397}`;
+const normalOrigin = `http://127.0.0.1:${process.env.NEXTMAJOR_NORMAL_PORT || 4398}`;
 const handles = { A: 'd56103e14bf84a55bbf930e23800ad00', B: 'bcc3782d9fbc457194a2ca33239e6cab' };
 const cookie = 'nextmajor_proof';
 const headers = { 'x-tsr-serverfn': 'true', origin, 'content-type': 'application/json' };
@@ -84,7 +85,7 @@ test('Catalog Plan notes persist, isolate A/B, and clear on fixture sign-out', a
     expect((await readServerFnError(invalid)).message).toContain('unrecognized_keys');
     privateHeaders(invalid);
     // A different loopback origin reaches app CSRF checks, not Miniflare's host guard.
-    const csrf = await a.request.post(writeRequest.url(), { headers: { ...headers, origin: 'http://localhost:4397' }, data: writeRequest.postData()! });
+    const csrf = await a.request.post(writeRequest.url(), { headers: { ...headers, origin: origin.replace('127.0.0.1', 'localhost') }, data: writeRequest.postData()! });
     expect(csrf.status()).toBe(403);
     expect(await csrf.text()).toBe('Forbidden');
     privateHeaders(csrf);
@@ -101,7 +102,7 @@ test('Catalog Plan notes persist, isolate A/B, and clear on fixture sign-out', a
     expect((await page.content()).includes('Synthetic private note'), 'fixture sign-out must remove private content').toBe(false);
     await privateError(await a.request.get(readRequest.url(), { headers }), 401, 'Sign in required');
     // Same protected RPC, built with the normal SDK: fixture cookie grants nothing.
-    await privateError(await b.request.get(readRequest.url().replace(':4397', ':4398'), { headers: { ...headers, origin: 'http://127.0.0.1:4398' } }), 401, 'Sign in required');
+    await privateError(await b.request.get(readRequest.url().replace(origin, normalOrigin), { headers: { ...headers, origin: normalOrigin } }), 401, 'Sign in required');
     expect(errors).toEqual([]);
     console.log('Proof: Plan persistence; A/B 404; replay 403; anonymous/unknown/signout/normal 401; no-store; schema; CSRF; zero browser egress.');
   } finally {

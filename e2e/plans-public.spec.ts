@@ -1,4 +1,5 @@
-import { test, expect } from '@playwright/test';
+import { expect } from '@playwright/test';
+import { test } from './fixtures/clerk-mock/fixtures';
 
 for (const lang of ['en', 'id']) {
   for (const width of [390, 1440]) for (const reduced of ['device', 'app'] as const) {

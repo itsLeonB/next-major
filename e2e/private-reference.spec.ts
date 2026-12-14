@@ -1,4 +1,5 @@
-import { test, expect } from '@playwright/test';
+import { expect } from '@playwright/test';
+import { test } from './fixtures/clerk-mock/fixtures';
 import { execFile } from 'node:child_process';
 import { promisify } from 'node:util';
 import { mkdtemp, readFile, rm } from 'node:fs/promises';
@@ -10,7 +11,7 @@ test('private Opportunity references reproduce actual legacy create/edit states 
   test.setTimeout(60_000);
   const output = await mkdtemp(join(tmpdir(), 'nextmajor-private-reference-'));
   try {
-    await promisify(execFile)('bun', ['scripts/capture-private-reference.ts', output], { timeout: 55_000 });
+    await promisify(execFile)('bun', ['--no-env-file', 'scripts/capture-private-reference.ts', output], { timeout: 55_000 });
     const recorded = JSON.parse(await readFile('e2e/reference/private/manifest.json', 'utf8'));
     expect(JSON.parse(await readFile(join(output, 'manifest.json'), 'utf8'))).toEqual({ ...recorded, source: 'e2e/reference/legacy/index.html' });
     expect(recorded.sha256).toBe(hash(await readFile('e2e/reference/legacy/index.html')));

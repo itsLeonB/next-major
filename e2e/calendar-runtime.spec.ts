@@ -1,13 +1,14 @@
-import { test, expect } from '@playwright/test';
-import { execFileSync } from 'node:child_process';
+import { expect } from '@playwright/test';
+import { test } from './fixtures/clerk-mock/fixtures';
+import { sql, publish } from './fixtures/clerk-mock/control';
 import calendar from '../assets/calendar_events.json' with { type: 'json' };
 
-const sql = (command: string) => execFileSync('bunx', ['wrangler', 'd1', 'execute', 'nextmajor-local', '--local', '--command', command], { stdio: 'pipe' });
-const seed = () => execFileSync('bun', ['run', 'db:seed'], { stdio: 'pipe' });
+
+const seed = () => publish('restore');
 
 test('Calendar reads the stored public document through a validated GET server function', async ({ page, request }) => {
   const marker = 'Current public D1 Calendar evidence';
-  sql(`UPDATE catalog_documents SET source = json_set(source, '$[0].note.en', '${marker}') WHERE id = 'calendar'`);
+  await sql(`UPDATE catalog_documents SET source = json_set(source, '$[0].note.en', '${marker}') WHERE id = 'calendar'`);
   try {
     await page.goto('/?lang=en');
     const rpc = page.waitForRequest(request => request.url().includes('/_serverFn/'));
@@ -30,16 +31,16 @@ test('Calendar reads the stored public document through a validated GET server f
     await page.getByLabel('Year', { exact: true }).selectOption('2026');
     await page.getByLabel('Month', { exact: true }).selectOption('7');
     await expect(page.getByRole('article', { name: calendar[0]!.title.en, exact: true })).toContainText(marker);
-  } finally { seed(); }
+  } finally { await seed(); }
 });
 
 test('Opportunity entry resolves a no-record name from the public D1 Catalog', async ({ page }) => {
-  sql("UPDATE catalog_opportunities SET source = json_set(source, '$.name', 'Published Clarendon name') WHERE id = 'clarendon'");
+  await sql("UPDATE catalog_opportunities SET source = json_set(source, '$.name', 'Published Clarendon name') WHERE id = 'clarendon'");
   try {
     await page.goto('/calendar?lang=en&opportunity=clarendon');
     await expect(page.getByRole('searchbox')).toHaveValue('Published Clarendon name');
     await expect(page.getByRole('article')).toHaveCount(0);
-  } finally { seed(); }
+  } finally { await seed(); }
 });
 
 test('public Calendar loading waits for a real pending response', async ({ page }) => {
@@ -57,14 +58,14 @@ test('public Calendar loading waits for a real pending response', async ({ page 
 });
 
 test('a corrupt Calendar reference fails safely rather than dropping a record', async ({ page }) => {
-  sql("UPDATE catalog_documents SET source = json_set(source, '$[0].programId', 'missing-opportunity') WHERE id = 'calendar'");
+  await sql("UPDATE catalog_documents SET source = json_set(source, '$[0].programId', 'missing-opportunity') WHERE id = 'calendar'");
   try {
     await page.goto('/calendar?lang=en&year=2026&month=7');
     await expect(page.getByRole('alert')).toContainText('Could not load calendar.');
     await expect(page.getByRole('article')).toHaveCount(0);
-    seed(); await page.getByRole('button', { name: 'Try again', exact: true }).click();
+    await seed(); await page.getByRole('button', { name: 'Try again', exact: true }).click();
     await expect(page.getByRole('article').first()).toBeVisible();
-  } finally { seed(); }
+  } finally { await seed(); }
 });
 
 test('route inputs cannot produce impossible days or unbounded months', async ({ page }) => {

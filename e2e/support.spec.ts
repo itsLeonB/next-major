@@ -1,4 +1,5 @@
-import { test, expect } from '@playwright/test';
+import { expect } from '@playwright/test';
+import { test } from './fixtures/clerk-mock/fixtures';
 import id from './reference/support/id-contracts.json' with { type: 'json' };
 import en from './reference/support/en-contracts.json' with { type: 'json' };
 import presses from './reference/support/presses.json' with { type: 'json' };

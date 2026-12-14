@@ -1,4 +1,5 @@
-import { test, expect } from '@playwright/test';
+import { expect } from '@playwright/test';
+import { test } from './fixtures/clerk-mock/fixtures';
 
 for (const lang of ['id', 'en'] as const) {
   test(`top-level login keeps its initial and return focus policy: ${lang}`, async ({ page }) => {

@@ -1,11 +1,12 @@
-import { test, expect } from '@playwright/test';
-import { execFileSync } from 'node:child_process';
+import { expect } from '@playwright/test';
+import { test } from './fixtures/clerk-mock/fixtures';
+import { sql, publish } from './fixtures/clerk-mock/control';
 
-const seed = () => execFileSync('bun', ['run', 'db:seed'], { stdio: 'pipe' });
-const sql = (command: string) => execFileSync('bunx', ['wrangler', 'd1', 'execute', 'nextmajor-local', '--local', '--command', command], { stdio: 'pipe' });
+const seed = () => publish('restore');
+
 
 test('initial SSR and client navigation read the real D1 record', async ({ page, request }) => {
-  sql("UPDATE catalog_opportunities SET source = json_set(source, '$.en.cardSummary', 'Local D1 navigation evidence') WHERE id = 'mext'");
+  await sql("UPDATE catalog_opportunities SET source = json_set(source, '$.en.cardSummary', 'Local D1 navigation evidence') WHERE id = 'mext'");
   try {
     const response = await request.get('/explore?lang=en');
     expect(response.status()).toBe(200);
@@ -15,7 +16,7 @@ test('initial SSR and client navigation read the real D1 record', async ({ page,
     await page.getByRole('link', { name: 'Explore first', exact: true }).click();
     expect((await rpc).ok()).toBe(true);
     await expect(page.getByText('Local D1 navigation evidence', { exact: true })).toBeVisible();
-  } finally { seed(); }
+  } finally { await seed(); }
 });
 
 test('navigation shows loading while the server function is pending', async ({ page }) => {
@@ -32,25 +33,25 @@ test('navigation shows loading while the server function is pending', async ({ p
 });
 
 test('missing D1 data shows a localized error and retry recovers', async ({ page }) => {
-  sql('DELETE FROM catalog_opportunities');
+  await sql('DELETE FROM catalog_opportunities');
   try {
     await page.goto('/explore?lang=id');
     await expect(page.getByRole('alert')).toContainText('Peluang tidak dapat dimuat.');
-    seed();
+    await seed();
     await page.getByRole('button', { name: 'Coba lagi', exact: true }).click();
     await expect(page.getByRole('article').first()).toBeVisible();
-  } finally { seed(); }
+  } finally { await seed(); }
 });
 
 test('Home reports a localized D1 failure and retry recovers without inventing Planner data', async ({ page }) => {
-  sql('DELETE FROM catalog_opportunities');
+  await sql('DELETE FROM catalog_opportunities');
   try {
     await page.goto('/?lang=id');
     await expect(page.getByRole('alert')).toContainText('Perjalananmu tidak dapat dimuat.');
-    seed();
+    await seed();
     await page.getByRole('button', { name: 'Coba lagi', exact: true }).click();
     await expect(page.getByRole('heading', { name: 'Mimpi besar. Mulai dari satu langkah.', exact: true })).toBeVisible();
-  } finally { seed(); }
+  } finally { await seed(); }
 });
 
 test('server function rejects an invalid language at its public input boundary', async ({ page, request }) => {
@@ -71,29 +72,29 @@ test('detail and comparison fetch current D1 data after the list has loaded', as
   const card = page.getByRole('article', { name: 'MEXT Scholarship', exact: true });
   await card.getByRole('checkbox').check();
   await page.getByRole('article', { name: 'Australia Awards', exact: true }).getByRole('checkbox').check();
-  sql("UPDATE catalog_opportunities SET source = json_set(source, '$.en.funding', 'Current D1 comparison evidence', '$.en.note', 'Current D1 detail evidence') WHERE id = 'mext'");
+  await sql("UPDATE catalog_opportunities SET source = json_set(source, '$.en.funding', 'Current D1 comparison evidence', '$.en.note', 'Current D1 detail evidence') WHERE id = 'mext'");
   try {
     await page.getByRole('button', { name: 'Compare (2)', exact: true }).click();
     await expect(page.getByRole('dialog').getByRole('cell', { name: 'Current D1 comparison evidence', exact: true })).toBeVisible();
     await page.keyboard.press('Escape');
     await card.getByRole('button', { name: 'View details', exact: true }).click();
     await expect(page.getByRole('dialog').getByText('Current D1 detail evidence', { exact: true })).toBeVisible();
-  } finally { seed(); }
+  } finally { await seed(); }
 });
 
 test('a missing detail reports an error without losing the Catalog and retry recovers', async ({ page }) => {
   await page.goto('/explore?lang=id');
-  sql("DELETE FROM catalog_opportunities WHERE id = 'mext'");
+  await sql("DELETE FROM catalog_opportunities WHERE id = 'mext'");
   try {
     await page.getByRole('article', { name: 'MEXT Scholarship', exact: true }).getByRole('button', { name: 'Lihat detail', exact: true }).click();
     await expect(page.getByRole('dialog').getByRole('alert')).toContainText('Peluang tidak dapat dimuat.');
-    seed(); await page.getByRole('dialog').getByRole('button', { name: 'Coba lagi', exact: true }).click();
+    await seed(); await page.getByRole('dialog').getByRole('button', { name: 'Coba lagi', exact: true }).click();
     await expect(page.getByRole('dialog').getByRole('heading', { name: 'MEXT Scholarship', exact: true })).toBeVisible();
     await page.keyboard.press('Escape');
     await expect(page.getByRole('article', { name: 'MEXT Scholarship', exact: true })).toBeVisible();
     await page.reload();
     await expect(page.getByRole('article').first()).toHaveAccessibleName('MEXT Scholarship');
-  } finally { seed(); }
+  } finally { await seed(); }
 });
 
 test('detail and comparison server functions reject invalid IDs and selection limits', async ({ page, request }) => {

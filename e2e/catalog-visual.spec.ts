@@ -1,4 +1,5 @@
-import { test, expect, type Locator } from '@playwright/test';
+import { expect, type Locator } from '@playwright/test';
+import { test, registerOwnedReference } from './fixtures/clerk-mock/fixtures';
 import { createServer, type Server } from 'node:http';
 import { readFileSync } from 'node:fs';
 import type { AddressInfo } from 'node:net';
@@ -49,6 +50,7 @@ for (const viewport of viewports) {
     test(`pre-port header/search/type parity: ${size}-${lang}`, async ({ page, context }, testInfo) => {
       await page.setViewportSize(viewport);
       await page.emulateMedia({ reducedMotion: 'reduce' });
+      registerOwnedReference(context, referenceServer);
       const reference = await context.newPage();
       await reference.setViewportSize(viewport);
       await reference.emulateMedia({ reducedMotion: 'reduce' });

@@ -1,9 +1,10 @@
-import { test, expect } from '@playwright/test';
+import { expect } from '@playwright/test';
+import { test } from './fixtures/clerk-mock/fixtures';
 import calendar from '../assets/calendar_events.json' with { type: 'json' };
 import programs from '../assets/programs.json' with { type: 'json' };
-import { execFileSync } from 'node:child_process';
-const sql = (command: string) => execFileSync('bunx', ['wrangler', 'd1', 'execute', 'nextmajor-local', '--local', '--command', command], { stdio: 'pipe' });
-const seed = () => execFileSync('bun', ['run', 'db:seed'], { stdio: 'pipe' });
+import { sql, publish } from './fixtures/clerk-mock/control';
+
+const seed = () => publish('restore');
 
 for (const lang of ['id', 'en'] as const) {
   test('public Calendar reads sourced official dates and reference months: ' + lang, async ({ page }) => {
@@ -137,22 +138,22 @@ test('local midnight updates source status on the next interaction, without chan
 });
 
 test('missing Calendar documents report a localized error; retry reads the restored D1 publication', async ({ page }) => {
-  sql("DELETE FROM catalog_documents WHERE id = 'calendar'");
+  await sql("DELETE FROM catalog_documents WHERE id = 'calendar'");
   try {
     await page.goto('/calendar?lang=id');
     await expect(page.getByRole('alert')).toContainText('Kalender tidak dapat dimuat.');
-    seed();
+    await seed();
     await page.getByRole('button', { name: 'Coba lagi', exact: true }).click();
     await expect(page.getByRole('heading', { name: 'Kalender', exact: true })).toBeVisible();
-  } finally { seed(); }
+  } finally { await seed(); }
 });
 
 test('an empty published Calendar has a real empty state rather than fabricated dates', async ({ page }) => {
-  sql("UPDATE catalog_documents SET source = '[]' WHERE id = 'calendar'");
+  await sql("UPDATE catalog_documents SET source = '[]' WHERE id = 'calendar'");
   try {
     await page.goto('/calendar?lang=en&year=2026&month=7');
     await expect(page.getByRole('heading', { name: 'No official dates or references for this selection.', exact: true })).toBeVisible();
     await expect(page.getByRole('article')).toHaveCount(0);
     await expect(page.getByRole('button', { name: /Next date/ })).toHaveCount(0);
-  } finally { seed(); }
+  } finally { await seed(); }
 });
