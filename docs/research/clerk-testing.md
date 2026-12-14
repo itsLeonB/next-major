@@ -1,6 +1,6 @@
 # How should NextMajor test Clerk-dependent features?
 
-Use real Clerk for signup, login and sign-out. Mock Clerk for other feature tests, not NextMajor’s authorization or storage. The one-Plan proof below passes locally; independent acceptance and the full suite split remain open.
+Use real Clerk for signup, login and sign-out. Mock Clerk for other feature tests, not NextMajor’s authorization or storage.
 
 ## Evidence and scope
 

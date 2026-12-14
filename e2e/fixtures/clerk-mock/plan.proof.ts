@@ -74,6 +74,7 @@ test('Catalog Plan notes persist, isolate A/B, and clear on fixture sign-out', a
     await privateError(await b.request.get(readRequest.url(), { headers }), 403, 'Account changed');
     const body = decodeServerFnRequest(writeRequest.postData()!);
     body.data.initiatingSessionId = 'sess_proofB';
+    body.data.notes = 'B must not overwrite A';
     await privateError(await b.request.post(writeRequest.url(), { headers, data: await encodeServerFnRequest(body) }), 404, 'Plan or opportunity unavailable');
     await privateError(await anonymous.request.get(readRequest.url(), { headers }), 401, 'Sign in required');
     await privateError(await unknown.request.get(readRequest.url(), { headers }), 401, 'Sign in required');
@@ -81,8 +82,14 @@ test('Catalog Plan notes persist, isolate A/B, and clear on fixture sign-out', a
     body.data.studentId = 'forged';
     const invalid = await b.request.post(writeRequest.url(), { headers, data: await encodeServerFnRequest(body) });
     expect((await readServerFnError(invalid)).message).toContain('unrecognized_keys');
-    const csrf = await a.request.post(writeRequest.url(), { headers: { ...headers, origin: 'https://invalid.example' }, data: writeRequest.postData()! });
+    privateHeaders(invalid);
+    // A different loopback origin reaches app CSRF checks, not Miniflare's host guard.
+    const csrf = await a.request.post(writeRequest.url(), { headers: { ...headers, origin: 'http://localhost:4397' }, data: writeRequest.postData()! });
     expect(csrf.status()).toBe(403);
+    expect(await csrf.text()).toBe('Forbidden');
+    privateHeaders(csrf);
+    await page.reload();
+    await expect(page.getByRole('textbox', { name: 'Notes to yourself', exact: true })).toHaveValue('Synthetic private note');
     await other.reload();
     await expect(other.getByText('No saved plans yet.', { exact: true })).toBeVisible();
     await page.getByRole('button', { name: 'Close dialog', exact: true }).click();
