@@ -1,0 +1,81 @@
+# How NextMajor maintains the Catalog
+
+This design describes the target, not the current implementation. See the [glossary](../GLOSSARY.md) for terms and [ADR 0003](adr/0003-catalog-management.md) for the publication decision. The file format remains open.
+
+## Records and relationships
+
+| Record | Content and rules |
+| --- | --- |
+| Provider | Require a name and official website. Logo, country and description are optional. |
+| University | A Provider with institutional details such as location and rankings. Visitors can discover it without any listed admissions. |
+| Opportunity | Require a name, primary Provider, country information, description and at least one source URL. Allow additional Providers. Keep the official website and other stable details here. |
+| Admission Opportunity | Follow the University’s actual admissions processes. Separate undergraduate and graduate admissions if the University does. Do not model individual degree courses in the first release. |
+| Scholarship Opportunity | Separate scholarships that accept independent applications, even if one Provider offers both. Record how Students qualify for consideration: separate application, automatic through admission, nomination or unknown. |
+
+Keep study destinations separate from the Provider’s country and eligible nationalities. A scholarship can cover several countries or allow study abroad. Link eligible Universities and related Admission Opportunities when known. An incomplete list must not imply that other Universities are ineligible.
+
+For example, Oxford is a University. Oxford Graduate Admissions and Clarendon are distinct Opportunities. Clarendon can reference graduate admissions for automatic consideration without requiring a second application.
+
+## Rounds, Routes and Milestones
+
+An Opportunity can have no Rounds. Add a Round only when the Provider confirms it exists, even if dates remain unknown. Never predict a Round from earlier years.
+
+- Keep past Rounds. Give each its own verified terms: eligibility, funding, documents and selection steps. Recheck repeated terms instead of inheriting them from another Round.
+- Add Routes only for distinct ways to apply in the same Round. Keep route-specific requirements and deadlines on the Route.
+- Use named Milestones for dates or periods, such as registration, interviews and results. Attach each to the applicable Round or Route.
+- Preserve the source’s precision: year, month, day or unknown. Include the local time and time zone when available. Never invent a missing day or time.
+
+Calculate Application Status from confirmed application dates for the relevant Round or Route. Show **upcoming**, **open** or **closed** only when the evidence supports it. Otherwise show **unknown**. Rolling Admissions can have a deadline and do not prove applications are open. A closed Round does not retire its Opportunity.
+
+## Evidence visitors can check
+
+Track sources and Verification Status independently for each Provider, Opportunity, Round and Route, not each field. Provider verification does not confirm its scholarships. Official confirmation of a Round’s existence does not confirm every detail.
+
+| Status | Review and display rule |
+| --- | --- |
+| `confirmed` | Official sources support the record’s facts. Link the evidence. |
+| `unconfirmed` | A reputable secondary source can support a proposal. Cite it and show a warning if published. This does not waive the rule for creating Rounds. |
+| `conflicting` | Flag disagreements between official sources for human review. Cite both and retain the previous value, if any, with a warning. Never derive Application Status from a disputed deadline. |
+
+Update `lastCheckedAt` after every research attempt, even when nothing changes. Update `lastVerifiedAt` only when official evidence confirms the record. Show status, source links and dates to visitors. Distinguish a check from successful verification. Age alone never changes Verification Status.
+
+## Files and identity
+
+The example omits file extensions. Each Provider has an independent record. Each Opportunity directory contains one general record and one file per Round. Keep Routes and Milestones inside their Round file.
+
+```text
+catalog/
+  providers/
+    oxford/
+  admissions/
+    oxford-graduate/
+      opportunity
+  scholarships/
+    clarendon/
+      opportunity
+      rounds/
+        <round-id>
+```
+
+Use stable, readable Opportunity directory names as IDs. Do not repeat them inside records. Review a directory rename as an identity change, not a display-name edit. A Round ID must be unique within its Opportunity. Reference a Round by both IDs.
+
+## Review and publication
+
+1. A maintainer starts the `manage-catalog` skill to discover, update or verify records. Agents propose changes only. They can research official sources in any language and must cite evidence for each factual change.
+2. Open a pull request. No fixed record limit applies. Validate required fields, unique IDs, references and dates before publication.
+3. Generate the report from the actual base and proposed files. Identify the compared commits and regenerate when either changes. Show every changed field, additions, removals and source links. Separate verification-only edits. Keep the raw diff available.
+4. Either maintainer checks the evidence and merges. The first release relies on human review, not a separate agent identity. A public proposal on GitHub does not change the live Catalog.
+5. Deployment publishes the complete reviewed Catalog to D1, not only changed records. The publisher retires missing Opportunities, so a partial import would hide unrelated listings. Keep publication atomic and repeatable. The deployment platform reports failures.
+
+## Planner boundary
+
+A Student can start a Plan for a University before its admissions appear. Only the Student can refine that target to an Admission Opportunity and optionally a Round. Preserve tasks, notes and progress. Keep one Plan per Student and target, not one per application year. Admission and scholarship Plans remain independent.
+
+Retire discontinued Opportunities rather than deleting records that Plans reference. Show their last details as unavailable. Catalog changes must never overwrite private preparation records.
+
+## Migration and language
+
+1. Convert existing records automatically. Start with 378 university profiles and 35 scholarship listings. Reconcile splits and merges rather than requiring the same final Opportunity count. No existing users depend on legacy IDs; update all references together.
+2. Use English throughout the app and Catalog. Remove Indonesian translations, the language switcher and localization logic. Preserve original source URLs and official names when no official English name exists.
+3. Carry over evidence and historical research without treating conversion as verification. Convert calendar entries only when evidence connects them to a confirmed Round and Milestone. Flag ambiguous entries for review.
+4. Check coverage, references and repeat imports before retiring redundant datasets. Keep one authoritative Catalog and improve it incrementally.

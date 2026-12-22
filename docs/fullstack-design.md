@@ -1,6 +1,6 @@
 # Define the first fullstack release
 
-This design sets the target for NextMajor’s fullstack release. Preserve the current features, design, and Indonesian/English content, except for the changes below. Use the terms in the [glossary](../GLOSSARY.md).
+This design sets the target for NextMajor’s fullstack release. Preserve existing features and design except for the changes below and in the [Catalog design](catalog-design.md). Use the terms in the [glossary](../GLOSSARY.md).
 
 ## Stack and tooling
 
@@ -59,7 +59,7 @@ Create only directories and modules that have an owner and a current use. Do not
 Keep the Catalog public and each Student’s Planner private:
 
 - Require login before saving personal data. Use the existing owned domain for Clerk production.
-- Allow one Plan per Student per Opportunity, including archived or submitted Plans. Do not add separate application-year Plans.
+- Allow one Plan per Student per target (University or Opportunity), including archived or submitted Plans. Do not add separate application-year Plans.
 - Keep goals, preparation checks, notes, dates, tasks, personal events, student-created opportunities, progress, and preferences.
 - Show current Catalog details in Plans without overwriting personal notes or progress. Keep the last details for removed Opportunities and mark them unavailable.
 - Keep calendar and text downloads. Remove JSON backup import/export and the public Share NextMajor controls. Do not add account deletion, private Planner sharing, or a public API.
@@ -74,13 +74,13 @@ Set `Cache-Control: private, no-store` on personalized HTML, server-function res
 
 Show save failures and preserve unsaved form input. Never report a successful save before the server confirms it. Prevent older note saves from silently overwriting newer edits; preserve the newer value or report a conflict.
 
-Enforce unique Student/Opportunity pairs and per-Student award keys in the database. Commit progress and its award atomically so duplicate requests cannot award experience points (XP) twice.
+Enforce unique Student/Plan target pairs and per-Student award keys in the database. Commit progress and its award atomically so duplicate requests cannot award experience points (XP) twice.
 
 ## Catalog and asset migration
 
 Use Git-managed files as the reviewed source for Catalog imports into D1:
 
-- Migrate Catalog records, countries, calendar records, and source metadata. Preserve IDs, translations, dates, source links, and confidence labels.
+- Migrate Catalog records, countries, calendar records, and source metadata. Follow the [migration and language rules](catalog-design.md#migration-and-language).
 - Validate each import and make repeated imports safe. Reject invalid references and duplicate IDs before changing data. Publish Catalog changes atomically; interrupted or failed imports must leave the previous published Catalog usable and unchanged.
 - Retire removed Opportunities instead of deleting records that Plans reference. Never let a Catalog update overwrite personal work.
 - Preserve asset source/history files. Keep artwork, logos, and other images as static assets rather than database blobs.
@@ -93,12 +93,12 @@ No existing user records need migration. Moving Catalog data does not certify it
 Use the current app as the visual reference, not the default shadcn theme:
 
 - Port legacy styles to Tailwind utilities. Remove the old stacked theme stylesheets rather than retain them beside the port.
-- Preserve layout, typography, colors, spacing, artwork, responsive behavior, and both languages. Style shadcn/Base UI controls to match NextMajor.
+- Preserve layout, typography, colors, spacing, artwork, and responsive behavior. Style shadcn/Base UI controls to match NextMajor.
 - Keep a small Tailwind entry stylesheet for theme tokens and required font or animation rules.
 - Port all existing animations. Prefer CSS transitions and keyframes; use TypeScript only for triggers or behavior CSS cannot express.
 - Preserve animation appearance, duration, easing, sequence, and triggers. Honor both the app’s reduced-motion setting and the device preference.
 
-Only agreed feature changes may alter the interface: email-code login, server-save feedback, removal of JSON backup controls, and removal of public Share NextMajor controls. Replace browser-only storage explanations in both languages with accurate server-storage wording.
+Allow the [Catalog changes](catalog-design.md) and these interface changes: email-code login, server-save feedback, removal of JSON backup controls, and removal of public Share NextMajor controls. Replace browser-only storage explanations with accurate server-storage wording.
 
 ## Required checks and limits
 
@@ -109,7 +109,7 @@ Verify the port before replacing the current app. These checks cover code, data,
 Verify the TypeScript conversion and toolchain:
 
 - Type-check maintained app code, scripts, supported configs, tests, and Playwright fixtures. Check that no maintained `.js` or `.cjs` implementation remains outside this check.
-- Run retained and replacement unit/model cases with Bun; keep Playwright test discovery separate. Verify email-code login and server-storage wording in both languages, with no obsolete auth, JSON-backup, or public-share controls.
+- Run retained and replacement unit/model cases with Bun; keep Playwright test discovery separate. Verify email-code login and server-storage wording in English, with no obsolete auth, JSON-backup, or public-share controls.
 - Apply the single migration history to empty and populated local D1. Verify the local build and deployed login/read/write flow.
 - Verify framework route generation and entrypoints. Keep import protection enabled; the production build must reject server-only imports that survive into client code.
 
@@ -127,8 +127,8 @@ Exercise server functions and browser flows:
 
 Use the actual pre-port build inputs, including asset-generated Majo poses, as the reference:
 
-- Capture pre-port visual baselines. Compare pages and key states on mobile and desktop in both languages, with stable data, fonts, and browser settings. Do not replace baselines to hide differences.
-- Check keyboard focus after dialog close and filter redraw, plus localized status announcements.
+- Capture pre-port visual baselines. Compare pages and key states on mobile and desktop in English, with stable data, fonts, and browser settings. Do not replace baselines to hide differences.
+- Check keyboard focus after dialog close and filter redraw, plus English status announcements.
 - Check animation appearance, triggers, duration, easing, sequence, and list movement separately from still screenshots.
 - Check Majo’s text responses and non-motion feedback with either the app’s reduced-motion setting or the device preference active.
 

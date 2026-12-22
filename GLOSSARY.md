@@ -2,15 +2,34 @@
 
 NextMajor helps students explore study options and prepare applications. These terms distinguish shared study information from private preparation records.
 
-## Language
+## Students
 
 **Student**:
 A person who uses NextMajor to plan their studies.
 _Avoid_: Customer, applicant account
 
+## Catalog
+
+**Catalog**:
+The public collection of **Universities** and **Opportunities** that visitors can browse.
+
+**Provider**:
+An organization that offers an **Opportunity**, alone or with other organizations.
+
+**University**:
+A **Provider** where a **Student** can study. A **University** can appear in the **Catalog** before it lists any **Opportunities**.
+
 **Opportunity**:
-A university or scholarship that a **Student** can prepare an application for, even if no upcoming **Application Round** is known. Scholarships that accept separate applications are distinct **Opportunities**, even when they share a provider.
-_Avoid_: Program, when referring to a university or scholarship rather than a degree course
+An admission process or scholarship that a **Student** can prepare for, even without an upcoming **Application Round**.
+_Avoid_: Program, which can also mean a degree course
+
+**Admission Opportunity**:
+A distinct process for admission to a **University**, such as graduate admissions.
+
+**Scholarship Opportunity**:
+A distinct offer of study funding. A **Provider** may consider a **Student** automatically through an admission application or require a separate application or nomination.
+
+## Applications
 
 **Application Round**:
 A specific chance to apply for an **Opportunity** once the provider confirms the round, even before it announces dates. Each round has its own eligibility rules, funding terms, required documents, and selection process.
@@ -25,13 +44,18 @@ An admissions process in which the provider reviews applications as they arrive.
 **Milestone**:
 A named event or period in an **Application Round** or **Application Route**, such as an application deadline or interview period.
 
-**Catalog**:
-The shared collection of **Opportunities** that visitors can browse.
+**Application Status**:
+Whether applications are upcoming, open, closed, or of unknown status.
+
+**Verification Status**:
+Whether official sources confirm a record’s facts, leave them unconfirmed, or disagree. This says nothing about how recently someone checked the record.
+
+## Planning
 
 **Planner**:
 A **Student**’s private collection of study goals, **Plans**, tasks, and personal events.
 _Avoid_: Workspace, team
 
 **Plan**:
-A **Student**’s single preparation record for an **Opportunity**, including progress, notes, and submission status. A **Plan** can target an **Application Round** but does not submit an application to the provider.
+A **Student**’s private preparation record for a **University** or **Opportunity**, including progress, notes, and submission status. It can target a specific **Application Round** but does not submit an application.
 _Avoid_: Application, when referring to the preparation record rather than an application sent to a provider
