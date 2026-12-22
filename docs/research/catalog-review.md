@@ -1,6 +1,6 @@
 # How should two maintainers review Catalog changes?
 
-Keep JSON in Git as the source of truth. Use D1 to serve the approved Catalog. The two maintainers need a quick way to check facts, not another place to edit records. This matches the [Catalog design](../fullstack-design.md#catalog-and-asset-migration) and [free-plan constraint](../adr/0002-use-cloudflare-d1.md).
+Keep JSON in Git as the source of truth. Use D1 to serve the approved Catalog. The two maintainers need a quick way to check facts, not another place to edit records. This matches the [Catalog design](../catalog-design.md#review-and-publication) and [free-plan constraint](../adr/0002-use-cloudflare-d1.md).
 
 ## Comparison
 
