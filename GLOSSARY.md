@@ -13,11 +13,14 @@ A university or scholarship that a **Student** can prepare an application for, e
 _Avoid_: Program, when referring to a university or scholarship rather than a degree course
 
 **Application Round**:
-A chance to apply for an **Opportunity** that the provider has confirmed, even if dates are not yet known. Dates, eligibility rules, funding, and application steps can vary by round.
+A specific chance to apply for an **Opportunity** once the provider confirms the round, even before it announces dates. Each round has its own eligibility rules, funding terms, required documents, and selection process.
 _Avoid_: Batch, call
 
 **Application Route**:
 One of several ways to apply for the same **Opportunity** in an **Application Round**, such as through an embassy or a university. Each route can have its own deadlines and requirements.
+
+**Milestone**:
+A named event or period in an **Application Round** or **Application Route**, such as an application deadline or interview period.
 
 **Catalog**:
 The shared collection of **Opportunities** that visitors can browse.
