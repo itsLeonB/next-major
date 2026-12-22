@@ -19,6 +19,9 @@ _Avoid_: Batch, call
 **Application Route**:
 One of several ways to apply for the same **Opportunity** in an **Application Round**, such as through an embassy or a university. Each route can have its own deadlines and requirements.
 
+**Rolling Admissions**:
+An admissions process in which the provider reviews applications as they arrive. An **Application Round** or **Application Route** with rolling admissions can still have a fixed deadline.
+
 **Milestone**:
 A named event or period in an **Application Round** or **Application Route**, such as an application deadline or interview period.
 
