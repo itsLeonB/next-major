@@ -1,6 +1,6 @@
 # How NextMajor maintains the Catalog
 
-This design describes the target, not the current implementation. See the [glossary](../GLOSSARY.md) for terms and [ADR 0003](adr/0003-catalog-management.md) for the publication decision. The file format remains open.
+This design describes the target, not the current implementation. See the [glossary](../GLOSSARY.md) for terms and [ADR 0003](adr/0003-catalog-management.md) for the publication decision.
 
 ## Records and relationships
 
@@ -41,20 +41,21 @@ Update `lastCheckedAt` after every research attempt, even when nothing changes. 
 
 ## Files and identity
 
-The example omits file extensions. Each Provider has an independent record. Each Opportunity directory contains one general record and one file per Round. Keep Routes and Milestones inside their Round file.
+Use YAML (`.yaml`) for Catalog records. Each Provider has an independent record. Each Opportunity directory contains one general record and one file per Round. Keep Routes and Milestones inside their Round file.
 
 ```text
 catalog/
   providers/
     oxford/
+      provider.yaml
   admissions/
     oxford-graduate/
-      opportunity
+      opportunity.yaml
   scholarships/
     clarendon/
-      opportunity
+      opportunity.yaml
       rounds/
-        <round-id>
+        <round-id>.yaml
 ```
 
 Use stable, readable Opportunity directory names as IDs. Do not repeat them inside records. Review a directory rename as an identity change, not a display-name edit. A Round ID must be unique within its Opportunity. Reference a Round by both IDs.
@@ -75,7 +76,7 @@ Retire discontinued Opportunities rather than deleting records that Plans refere
 
 ## Migration and language
 
-1. Convert existing records automatically. Start with 378 university profiles and 35 scholarship listings. Reconcile splits and merges rather than requiring the same final Opportunity count. No existing users depend on legacy IDs; update all references together.
+1. Convert existing JSON records to YAML automatically. Start with 378 university profiles and 35 scholarship listings. Reconcile splits and merges rather than requiring the same final Opportunity count. No existing users depend on legacy IDs; update all references together.
 2. Use English throughout the app and Catalog. Remove Indonesian translations, the language switcher and localization logic. Preserve original source URLs and official names when no official English name exists.
 3. Carry over evidence and historical research without treating conversion as verification. Convert calendar entries only when evidence connects them to a confirmed Round and Milestone. Flag ambiguous entries for review.
 4. Check coverage, references and repeat imports before retiring redundant datasets. Keep one authoritative Catalog and improve it incrementally.
