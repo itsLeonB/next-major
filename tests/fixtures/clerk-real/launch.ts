@@ -1,4 +1,4 @@
-import { cp, mkdir, mkdtemp, readFile, rm, symlink, writeFile } from 'node:fs/promises';
+import { cp, mkdtemp, readFile, rm, symlink, writeFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join, resolve } from 'node:path';
 import { credentialError, developmentKeys } from './credentials';
@@ -50,7 +50,6 @@ if (import.meta.main) {
     await command(['node', 'node_modules/wrangler/bin/wrangler.js', 'd1', 'migrations', 'apply', 'DB', '--local', '--persist-to', '.wrangler/state']);
     await command(['bun', '--no-env-file', 'scripts/import-opportunity.ts']);
     await command([...vite, 'build', '--configLoader', 'native'], { VITE_CLERK_PUBLISHABLE_KEY: keys.publishableKey });
-    await mkdir('.auth-real', { recursive: true, mode: 0o700 });
     const proxy = await getPlatformProxy<Env>({ configPath: join(cwd, 'wrangler.jsonc'), persist: { path: join(cwd, '.wrangler/state/v3') } });
     try {
       await withD1Controls(runtimeSocket(), proxy.env.DB, mode => importOpportunity(proxy.env.DB, publicationData(mode)), () =>

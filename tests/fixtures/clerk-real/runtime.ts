@@ -1,11 +1,14 @@
 import { request } from 'node:http';
 import { chmod } from 'node:fs/promises';
-import { resolve } from 'node:path';
 
 import { createD1Control, type PublicationMode } from '../d1-control';
 
 type SqlResult = { results: Record<string, unknown>[]; success: boolean };
-export const runtimeSocket = () => resolve('.auth-real/control.sock');
+export function runtimeSocket() {
+  const socket = process.env.NEXTMAJOR_REAL_SOCKET;
+  if (!socket) throw Error('Real-auth isolated runtime is not configured');
+  return socket;
+}
 const commandError = 'Real-auth runtime command failed';
 
 export async function withD1Controls(socket: string, db: D1Database, publish: (mode: PublicationMode) => Promise<void>, run: () => Promise<void>) {

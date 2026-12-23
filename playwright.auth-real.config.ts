@@ -1,11 +1,21 @@
 import { defineConfig } from '@playwright/test';
 import { developmentKeys } from './tests/fixtures/clerk-real/credentials.ts';
+import { mkdtempSync, rmSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
 import { loadEnvFile } from 'node:process';
 
 try {
   loadEnvFile(new URL('./.env', import.meta.url));
 } catch (error) {
   if (!(error instanceof Error && 'code' in error && error.code === 'ENOENT')) throw error;
+}
+
+// Playwright reloads this config in workers. They must inherit the launcher's socket.
+if (process.env.TEST_WORKER_INDEX === undefined) {
+  const root = mkdtempSync(join(tmpdir(), 'nextmajor-ipc-'));
+  process.env.NEXTMAJOR_REAL_SOCKET = join(root, 'control.sock');
+  process.once('exit', () => rmSync(root, { recursive: true, force: true }));
 }
 
 export default defineConfig({

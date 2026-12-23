@@ -1,9 +1,9 @@
 import { expect, test } from 'bun:test';
 import { signupUserId, cleanupUsers, runUsers } from './tests/fixtures/clerk-real/users';
 import { withRuntime } from './tests/fixtures/clerk-real/launch';
-import { cpSync, mkdirSync, mkdtempSync, symlinkSync, writeFileSync, rmSync, readFileSync } from 'node:fs';
+import { cpSync, existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, statSync, symlinkSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
-import { join } from 'node:path';
+import { dirname, join } from 'node:path';
 
 const config = new URL('./playwright.auth-real.config.ts', import.meta.url).href;
 const setup = new URL('./tests/auth-real.setup.ts', import.meta.url).href;
@@ -124,6 +124,43 @@ test('missing or production credentials stop before any browser work and name bo
     expect(output).not.toContain('live_invalid');
     expect(output).toContain('tests started: 0');
   }
+});
+
+test('real runs start beside an orphan socket and clean only their own controls', () => {
+  const cwd = mkdtempSync(join(tmpdir(), 'nextmajor-orphan-'));
+  const runtime = new URL('./tests/fixtures/clerk-real/runtime.ts', import.meta.url).href;
+  try {
+    mkdirSync(join(cwd, '.auth-real'));
+    const orphan = join(cwd, '.auth-real/control.sock');
+    const interrupted = Bun.spawnSync(['node', '-e', `require('node:net').createServer().listen(process.argv[1], () => process.exit())`, orphan], { env });
+    expect(interrupted.exitCode).toBe(0);
+    const inode = statSync(orphan).ino;
+    const paths = new Set<string>();
+    for (const code of [0, 1]) {
+      const launch = `
+        const { runtimeSocket, withD1Controls, runtimeControl } = await import(${JSON.stringify(runtime)});
+        const socket = runtimeSocket();
+        await withD1Controls(socket, {}, async () => {}, async () => {
+          await runtimeControl('publish', 'restore');
+          console.log(socket);
+          if (${code}) process.exit(1);
+        });
+      `;
+      const result = Bun.spawnSync(['node', '--input-type=module', '--eval', `
+        import { spawnSync } from 'node:child_process';
+        await import(${JSON.stringify(config)});
+        const child = spawnSync('bun', ['--no-env-file', '--eval', ${JSON.stringify(launch)}], { stdio: 'inherit' });
+        process.exitCode = child.status;
+      `], { cwd, env: { ...env, TMPDIR: cwd } });
+      expect(result.exitCode).toBe(code);
+      const socket = result.stdout.toString().trim();
+      expect(socket.startsWith(cwd + '/')).toBe(true);
+      expect(existsSync(dirname(socket))).toBe(false);
+      expect(statSync(orphan).ino).toBe(inode);
+      paths.add(socket);
+    }
+    expect(paths.size).toBe(2);
+  } finally { rmSync(cwd, { recursive: true, force: true }); }
 });
 
 test('real builds and D1 have a fresh temporary root even after a failed run', async () => {
