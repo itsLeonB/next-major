@@ -1,3 +1,4 @@
+import { migrateD1 } from './fixtures/migrate-d1';
 import { test, expect, beforeAll, afterAll } from 'bun:test';
 import { mkdir, mkdtemp, readdir, readFile, writeFile, cp } from 'node:fs/promises';
 import { join } from 'node:path';
@@ -16,7 +17,7 @@ beforeAll(async () => {
   }
   const config = JSON.parse(await readFile('wrangler.jsonc','utf8')); config.d1_databases[0].migrations_dir = baseline;
   const configPath = join(path,'wrangler.json'); await writeFile(configPath,JSON.stringify(config));
-  const migrate = (extra: string[] = []) => Bun.spawnSync(['bunx','wrangler','d1','migrations','apply','DB','--local','--persist-to',path,'--force',...extra]);
+  const migrate = (extra: string[] = []) => migrateD1(path, extra);
   expect(migrate(['--config',configPath]).exitCode).toBe(0);
   proxy = await getPlatformProxy<Env>({ persist: { path: join(path, 'v3') } }); db = proxy.env.DB;
   await importOpportunity(db);

@@ -1,5 +1,5 @@
 import { expect, test } from 'bun:test';
-import { signupUserId, cleanupUsers } from './tests/fixtures/clerk-real/users';
+import { signupUserId, cleanupUsers, runUsers } from './tests/fixtures/clerk-real/users';
 import { withRuntime } from './tests/fixtures/clerk-real/launch';
 import { mkdtempSync, writeFileSync, rmSync, readFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
@@ -85,7 +85,7 @@ test('missing or production credentials stop before any browser work and name bo
     expect(output).toContain('VITE_CLERK_PUBLISHABLE_KEY');
     expect(output).toContain('CLERK_SECRET_KEY');
     expect(output).not.toContain('live_invalid');
-    expect(output).toContain('test bodies attempted: 0');
+    expect(output).toContain('tests started: 0');
   }
 });
 
@@ -111,6 +111,33 @@ test('only a completed signup for this exact address proves ownership', () => {
   expect(signupUserId({ ...signup, status: 'missing_requirements' }, 'fresh')).toBeUndefined();
   expect(signupUserId({ ...signup, createdUserId: null }, 'fresh')).toBeUndefined();
 });
+
+for (const lookup of ['found', 'unrelated', 'failed'] as const) {
+  test('lost Clerk creation response: ' + lookup, async () => {
+    const deleted: string[] = [];
+    const created = new Map<string, string>();
+    const accounts = runUsers({
+      async createUser({ externalId }) {
+        const id = created.size ? 'user_lost' : 'user_known';
+        created.set(externalId, id);
+        if (id === 'user_lost') throw Error('lost response');
+        return { id };
+      },
+      async getUserList({ externalId: [marker] }) {
+        if (lookup === 'failed') throw Error('private diagnostic');
+        const externalId = lookup === 'found' ? marker : marker + '-other';
+        return { data: [{ id: lookup === 'found' ? created.get(marker)! : 'user_other', externalId }] };
+      },
+      async deleteUser(id) { deleted.push(id); },
+    });
+    await accounts.create('first');
+    await expect(accounts.create('second')).rejects.toThrow('lost response');
+    expect(created.size).toBe(2);
+    if (lookup === 'found') await accounts.cleanup();
+    else await expect(accounts.cleanup()).rejects.toThrow(/^Real-auth user cleanup failed$/);
+    expect(deleted).toEqual(lookup === 'found' ? ['user_known', 'user_lost'] : ['user_known']);
+  });
+}
 
 test('cleanup attempts all created IDs and discards provider diagnostics', async () => {
   const deleted: string[] = [];
@@ -141,6 +168,7 @@ test('a teardown error remains visible alongside the original failure without pr
     const result = Bun.spawnSync(['node', cli, 'test', '--reporter', reporter], { cwd: root, env });
     expect(result.exitCode).toBe(1);
     const output = result.stdout.toString() + result.stderr.toString();
+    expect(output).toContain('tests started: 1');
     expect(output).toContain('Contract failed at auth-real.spec.ts:');
     expect(output).toContain('Real-auth user cleanup failed');
     expect(output).not.toContain('private diagnostic');

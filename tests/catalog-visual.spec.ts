@@ -118,6 +118,10 @@ for (const viewport of viewports) {
       const searchBox = await box(search.locator('..'));
       const filter = page.getByRole('button', { name: lang === 'en' ? 'Filters' : 'Filter', exact: true });
       const filterBox = await box(filter);
+      const filterWidth = (lang === 'en' ? 97.89 : 90.94) - (compact ? 4 : 0);
+      const searchWidth = toolbarBox.width - 8 - filterWidth;
+      expect(filterBox.width).toBeCloseTo(filterWidth, 1);
+      expect(searchBox.width).toBeCloseTo(searchWidth, 1);
       expect(searchBox.height).toBe(48);
       expect(filterBox.height).toBe(48);
       expect(searchBox.x).toBe(toolbarBox.x);
@@ -126,18 +130,27 @@ for (const viewport of viewports) {
       expect(filterBox.x + filterBox.width).toBeCloseTo(toolbarBox.x + toolbarBox.width, 1);
       const icon = search.locator('..').locator('svg');
       expect((await box(icon)).width).toBe(20);
-      expect((await box(search)).height).toBe(46);
-      expect((await box(search)).x - (await box(icon)).x - (await box(icon)).width).toBeCloseTo(10, 1);
+      const input = await box(search);
+      expect(input.height).toBe(46);
+      expect(input.width).toBeCloseTo(searchWidth - 2 * 13 - 20 - 10, 1);
+      expect(searchBox.x + searchBox.width - input.x - input.width).toBeCloseTo(13, 1);
+      expect(input.x - (await box(icon)).x - (await box(icon)).width).toBeCloseTo(10, 1);
 
       const group = page.getByRole('group', { name: lang === 'en' ? 'Opportunity type' : 'Jenis peluang' });
       const groupBox = await box(group);
       await expect(group.getByRole('button')).toHaveCount(3);
       expect(groupBox.x).toBe(headerBox.x);
       if (compact) expect(groupBox.width).toBe(headerBox.width);
+      // At compact widths, the three labels share the spare row width equally.
+      const intrinsic = lang === 'en' ? [44.20, 107.16, 97.92] : [73.39, 90.77, 82.53];
+      const naturalWidth = intrinsic.reduce((sum, item) => sum + item, 18); // Insets and gaps.
+      const growth = compact ? (headerBox.width - naturalWidth) / 3 : 0;
       const buttons = group.getByRole('button');
       for (let index = 0; index < 3; index++) {
         const button = buttons.nth(index);
         const bounds = await box(button);
+        expect(bounds.width).toBeCloseTo(intrinsic[index] + growth, 1);
+        if (index === 2) expect(groupBox.x + groupBox.width - bounds.x - bounds.width).toBeCloseTo(5, 1);
         expect(bounds.height).toBe(44);
         expect(bounds.y).toBe(groupBox.y + 5);
         await expect(button).toHaveCSS('padding-left', width <= 360 ? '6px' : width <= 480 ? '8px' : '12px');

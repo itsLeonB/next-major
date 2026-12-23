@@ -1,3 +1,4 @@
+import { migrateD1 } from './fixtures/migrate-d1';
 import { test, expect } from 'bun:test';
 import { mkdtemp, mkdir, readdir, cp, readFile, writeFile, rm } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
@@ -15,7 +16,7 @@ test('retirement migration preserves populated pre-retirement rows, defaults and
   const config = JSON.parse(await readFile('wrangler.jsonc', 'utf8'));
   config.d1_databases[0].migrations_dir = baseline;
   const configPath = join(path, 'wrangler.json'); await writeFile(configPath, JSON.stringify(config));
-  const migrate = (args: string[] = []) => expect(Bun.spawnSync(['bunx', 'wrangler', 'd1', 'migrations', 'apply', 'DB', '--local', '--persist-to', path, '--force', ...args]).exitCode).toBe(0);
+  const migrate = (args: string[] = []) => expect(migrateD1(path, args).exitCode).toBe(0);
   migrate(['--config', configPath]);
   const proxy = await getPlatformProxy<Env>({ persist: { path: join(path, 'v3') } });
   const db = proxy.env.DB;

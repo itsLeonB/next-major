@@ -1,17 +1,17 @@
 import { expect, test } from 'bun:test';
-import { readFile, writeFile } from 'node:fs/promises';
+import { cp, readFile, writeFile } from 'node:fs/promises';
 import { join } from 'node:path';
 import { withBuildWorkspace } from './workspace';
 
-function build(root: string) {
-  const result = Bun.spawnSync(['bun', '--no-env-file', 'run', 'build'], {
+function build(root: string, ...args: string[]) {
+  const result = Bun.spawnSync(['bun', '--no-env-file', 'run', 'build', ...args], {
     cwd: root,
     env: { PATH: process.env.PATH!, HOME: join(root, 'home'), CI: '1', WRANGLER_SEND_METRICS: 'false' },
   });
   return { exitCode: result.exitCode, output: result.stdout.toString() + result.stderr.toString() };
 }
 
-test('normal production build succeeds and route generation ignores colocated tests', async () => {
+for (const config of ['normal', 'mock']) test(`${config} build succeeds and route generation ignores colocated tests`, async () => {
   await withBuildWorkspace(async root => {
     for (const suffix of ['test', 'spec']) {
       await writeFile(join(root, `src/routes/discovery-probe.${suffix}.tsx`), `
@@ -20,7 +20,13 @@ import '../this-module-must-not-be-resolved';
 export const Route = createFileRoute('/discovery-probe.${suffix}')({ component: () => null });
 `);
     }
-    const result = build(root);
+    const args = [];
+    if (config === 'mock') {
+      const fixtures = 'tests/fixtures/clerk-mock';
+      await cp(fixtures, join(root, fixtures), { recursive: true });
+      args.push('--configLoader', 'native', '--config', `${fixtures}/vite.mock.ts`);
+    }
+    const result = build(root, ...args);
     expect(result.exitCode, result.output).toBe(0);
     expect(await readFile(join(root, 'src/routeTree.gen.ts'), 'utf8')).not.toContain('discovery-probe');
   });

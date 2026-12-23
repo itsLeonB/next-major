@@ -1,3 +1,4 @@
+import { migrateD1 } from './fixtures/migrate-d1';
 import { test, expect } from 'bun:test';
 import { mkdtemp, rm } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
@@ -7,7 +8,7 @@ import { getPlatformProxy } from 'wrangler';
 test('generated D1 migrations enforce one Plan across states, preserve owners, and apply again', async () => {
   const path = await mkdtemp(join(tmpdir(), 'nextmajor-plans-'));
   const migrate = () => {
-    const result = Bun.spawnSync(['bunx', 'wrangler', 'd1', 'migrations', 'apply', 'DB', '--local', '--persist-to', path, '--force']);
+    const result = migrateD1(path);
     expect(result.exitCode).toBe(0);
   };
   migrate();

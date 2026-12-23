@@ -1,3 +1,4 @@
+import { migrateD1 } from './fixtures/migrate-d1';
 import { test, expect, beforeAll, afterAll } from 'bun:test';
 import { mkdtemp } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
@@ -13,7 +14,7 @@ const details = privateDetails.parse({ name: 'My community scholarship', type: '
 const input = { opportunityId: 'manual-test', details, targetDate: '2027-01-01', notes: 'Keep my work' };
 beforeAll(async () => {
   const path = await mkdtemp(join(tmpdir(), 'nextmajor-private-opportunities-'));
-  expect(Bun.spawnSync(['bunx','wrangler','d1','migrations','apply','DB','--local','--persist-to',path,'--force']).exitCode).toBe(0);
+  expect(migrateD1(path).exitCode).toBe(0);
   proxy = await getPlatformProxy<Env>({ persist: { path: join(path, 'v3') } }); db = proxy.env.DB;
   await importOpportunity(db);
 }, 60_000);

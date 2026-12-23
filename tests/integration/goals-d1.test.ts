@@ -1,3 +1,4 @@
+import { migrateD1 } from './fixtures/migrate-d1';
 import { test, expect, beforeAll, afterAll } from 'bun:test';
 import { mkdir, mkdtemp } from 'node:fs/promises';
 import { join } from 'node:path';
@@ -10,7 +11,7 @@ let db: D1Database;
 beforeAll(async () => {
   await mkdir('/tmp/next-major-spec-1', { recursive: true });
   const path = await mkdtemp('/tmp/next-major-spec-1/issue-6-d1-');
-  const migrated = Bun.spawnSync(['bunx','wrangler','d1','migrations','apply','DB','--local','--persist-to',path,'--force']);
+  const migrated = migrateD1(path);
   expect(migrated.exitCode).toBe(0);
   proxy = await getPlatformProxy<Env>({ persist: { path: join(path, 'v3') } });
   db = proxy.env.DB;

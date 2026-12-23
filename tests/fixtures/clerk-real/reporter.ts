@@ -4,10 +4,10 @@ import { credentialError } from './credentials';
 
 // SDK diagnostics, assertion values and URLs can all contain session data.
 export default class RealAuthReporter implements Reporter {
-  private attempts = 0;
+  private started = 0;
   printsToStdio() { return true; }
   onBegin(_config: FullConfig, suite: Suite) { console.log(`Real-auth declarations: ${suite.allTests().length}`); }
-  onTestBegin() { this.attempts++; }
+  onTestBegin() { this.started++; }
   onStdOut() {}
   onStdErr() {}
   onError(error: TestError) {
@@ -21,5 +21,5 @@ export default class RealAuthReporter implements Reporter {
       if (line) console.error('Contract failed at ' + line);
     }
   }
-  onEnd(result: FullResult) { console.log(`Real-auth runner: ${result.status}; test bodies attempted: ${this.attempts}`); }
+  onEnd(result: FullResult) { console.log(`Real-auth runner: ${result.status}; tests started: ${this.started}`); }
 }

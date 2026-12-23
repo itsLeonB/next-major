@@ -1,3 +1,4 @@
+import { migrateD1 } from './fixtures/migrate-d1';
 import { test, expect } from 'bun:test';
 import { mkdtemp, rm, readFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
@@ -15,7 +16,7 @@ import logos from '../../assets/logos_embedded.json' with { type: 'json' };
 test('the maintainer import preserves the full reviewed Catalog and is safe to repeat', async () => {
   const path = await mkdtemp(join(tmpdir(), 'nextmajor-d1-'));
   const migrate = () => {
-    const result = Bun.spawnSync(['bunx', 'wrangler', 'd1', 'migrations', 'apply', 'DB', '--local', '--persist-to', path, '--force']);
+    const result = migrateD1(path);
     expect(result.exitCode).toBe(0);
   };
   migrate();

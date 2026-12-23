@@ -14,6 +14,11 @@ const handles = {
   [studentASecondSession]: '62b8a6dc997a493b9c65de292b7dc180',
 };
 const origin = () => `http://127.0.0.1:${process.env.NEXTMAJOR_FIXTURE_TARGET === 'public' ? process.env.NEXTMAJOR_NORMAL_PORT || 4398 : process.env.NEXTMAJOR_FIXTURE_PORT || 4397}`;
+export async function catalogReady(page: Page) {
+  // The SSR buttons are visible but none is in the tab order until hydration.
+  const types = page.getByRole('group', { name: /^(Opportunity type|Jenis peluang)$/ });
+  await expect(types.getByRole('button').first()).toHaveAttribute('tabindex', '0');
+}
 export async function fixtureLoaded(page: Page) {
   await expect.poll(() => page.evaluate(() => (window as Window & { __nextmajorFixture?: FixtureController }).__nextmajorFixture?.loaded)).toBe(true);
 }

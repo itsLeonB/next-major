@@ -1,10 +1,11 @@
 import { expect } from '@playwright/test';
-import { test } from './fixtures/clerk-mock/fixtures';
+import { catalogReady, test } from './fixtures/clerk-mock/fixtures';
 
 for (const lang of ['id', 'en'] as const) {
   test(`closing login respects a new focus target in its comparison parent: ${lang}`, async ({ page }) => {
     await page.clock.install();
     await page.goto('/explore?lang=' + lang);
+    await catalogReady(page);
     await page.getByRole('article').nth(0).getByRole('checkbox').check();
     await page.getByRole('article').nth(1).getByRole('checkbox').check();
     const compare = page.getByRole('button', { name: lang === 'en' ? 'Compare (2)' : 'Bandingkan (2)', exact: true });
@@ -30,6 +31,7 @@ for (const lang of ['id', 'en'] as const) {
         await page.emulateMedia({ reducedMotion: motion === 'device' ? 'reduce' : 'no-preference' });
         await page.clock.install();
         await page.goto(`/explore?lang=${lang}&motion=${motion === 'app' ? 'off' : 'on'}`);
+        await catalogReady(page);
         const detailTrigger = page.getByRole('article', { name: 'MEXT Scholarship', exact: true }).getByRole('button', { name: lang === 'en' ? 'View details' : 'Lihat detail', exact: true });
         await detailTrigger.click();
         const save = page.getByRole('button', { name: lang === 'en' ? 'Save & start a plan' : 'Simpan & mulai rencana', exact: true });

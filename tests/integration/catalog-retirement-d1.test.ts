@@ -1,3 +1,4 @@
+import { migrateD1 } from './fixtures/migrate-d1';
 import { test, expect } from 'bun:test';
 import { mkdtemp, rm } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
@@ -32,7 +33,7 @@ function withoutMext() {
 
 test('actual import updates then retires a saved Opportunity with translated last details and personal dates intact', async () => {
   const path = await mkdtemp(join(tmpdir(), 'nextmajor-retirement-'));
-  const migrate = () => expect(Bun.spawnSync(['bunx', 'wrangler', 'd1', 'migrations', 'apply', 'DB', '--local', '--persist-to', path, '--force']).exitCode).toBe(0);
+  const migrate = () => expect(migrateD1(path).exitCode).toBe(0);
   migrate();
   const proxy = await getPlatformProxy<Env>({ persist: { path: join(path, 'v3') } });
   const db = proxy.env.DB;

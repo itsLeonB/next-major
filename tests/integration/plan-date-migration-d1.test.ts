@@ -1,3 +1,4 @@
+import { migrateD1 } from './fixtures/migrate-d1';
 import { test, expect } from 'bun:test';
 import { mkdir, mkdtemp, cp, readFile, writeFile } from 'node:fs/promises';
 import { join } from 'node:path';
@@ -17,7 +18,7 @@ test('populated pre-date D1 Plans retain personal data and render unknown submis
   config.d1_databases[0].migrations_dir = baseline;
   const configPath = join(path, 'wrangler.json');
   await writeFile(configPath, JSON.stringify(config));
-  const migrate = (extra: string[] = []) => Bun.spawnSync(['bunx', 'wrangler', 'd1', 'migrations', 'apply', 'DB', '--local', '--persist-to', path, '--force', ...extra]);
+  const migrate = (extra: string[] = []) => migrateD1(path, extra);
   expect(migrate(['--config', configPath]).exitCode).toBe(0);
   const proxy = await getPlatformProxy<Env>({ persist: { path: join(path, 'v3') } });
   const db = proxy.env.DB;

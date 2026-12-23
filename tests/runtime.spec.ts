@@ -1,10 +1,9 @@
 import { expect } from '@playwright/test';
-import { test } from './fixtures/clerk-mock/fixtures';
+import { catalogReady, test } from './fixtures/clerk-mock/fixtures';
 import { sql, publish } from './fixtures/clerk-mock/control';
 import { retryAfterRestore, withHeldHydration } from './fixtures/public-recovery';
 
 const seed = () => publish('restore');
-
 
 test('initial SSR and client navigation read the real D1 record', async ({ page, request }) => {
   await sql("UPDATE catalog_opportunities SET source = json_set(source, '$.en.cardSummary', 'Local D1 navigation evidence') WHERE id = 'mext'");
@@ -165,6 +164,7 @@ test('browser hydration and navigation have no runtime errors', async ({ page })
   page.on('pageerror', error => errors.push(error.message));
   await page.goto('/explore?lang=en');
   await expect(page.getByRole('article').first()).toBeVisible();
+  await catalogReady(page);
   await page.getByRole('link', { name: 'My journey', exact: true }).click();
   await page.getByRole('link', { name: 'Explore first', exact: true }).click();
   await expect(page.getByRole('article').first()).toBeVisible();
