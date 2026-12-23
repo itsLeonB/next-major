@@ -1,7 +1,7 @@
 import { randomUUID } from 'node:crypto';
-import { test, expect, type APIResponse, type Page, type Request, type Response } from '@playwright/test';
+import { test, signInStudent, verificationCode } from './fixtures/clerk-real/fixtures';
+import { expect, type APIResponse, type Page, type Request, type Response } from '@playwright/test';
 import { clerk, setupClerkTestingToken } from '@clerk/testing/playwright';
-import { signInStudent, studentA, studentB, verificationCode } from './fixtures/clerk-login';
 import { decodeServerFnRequest, encodeServerFnRequest } from './fixtures/server-fn-request';
 import { readServerFnError } from './fixtures/server-fn-response';
 
@@ -25,17 +25,17 @@ async function signOut(page: Page) {
   await page.getByRole('button', { name: 'Account menu', exact: true }).click();
   await page.getByRole('button', { name: 'Sign out', exact: true }).click();
   await expect(page.getByRole('button', { name: 'Get started', exact: true })).toBeVisible();
+  // Clerk can update the UI before it clears the browser session cookie.
+  await expect.poll(async () => (await page.context().cookies(page.url())).some(cookie => cookie.name === '__session' && cookie.value)).toBe(false);
 }
 async function writeAndReadPlan(page: Page) {
   await page.getByRole('link', { name: 'Explore', exact: true }).click();
   const save = page.getByRole('button', { name: 'Save MEXT Scholarship', exact: true });
-  if (await save.isVisible()) {
-    const saved = page.waitForResponse(response => response.request().method() === 'POST' && Boolean(response.request().postData()?.includes('opportunityId')));
-    await save.click();
-    const response = await saved;
-    expect(response.status()).toBe(200); noStore(response);
-    await expect(page.getByRole('status').filter({ hasText: 'Saved.' })).toBeVisible();
-  }
+  const saved = page.waitForResponse(response => response.request().method() === 'POST' && Boolean(response.request().postData()?.includes('opportunityId')));
+  await save.click();
+  const response = await saved;
+  expect(response.status()).toBe(200); noStore(response);
+  await expect(page.getByRole('status').filter({ hasText: 'Saved.' })).toBeVisible();
   await page.getByRole('link', { name: 'Plans', exact: true }).click();
   const card = page.getByRole('article').filter({ has: page.getByRole('link', { name: 'MEXT Scholarship', exact: true }) });
   const read = page.waitForResponse(response => privateRead(response.request()));
@@ -55,19 +55,8 @@ async function writeAndReadPlan(page: Page) {
   return { read: readResponse.request(), write: writeResponse.request(), note };
 }
 
-test.beforeEach(async ({ page }) => {
-  const fatal = () => console.error('REAL_AUTH_FATAL_SERVICE');
-  page.on('console', message => {
-    if (/ClerkAPIResponseError|Failed to load Clerk|Clerk.*(?:network|service|fetch).*error/i.test(message.text())) fatal();
-  });
-  page.on('response', response => {
-    if (new URL(response.url()).host === process.env.CLERK_FAPI && (response.status() === 429 || response.status() >= 500)) fatal();
-  });
-});
-
-test('fresh visible signup verifies email and persists a private Plan', async ({ page }) => {
-  // Future runs create one test-owned account; account deletion needs separate approval.
-  const email = `nextmajor-${randomUUID()}+clerk_test@example.com`;
+test('fresh visible signup verifies email and persists a private Plan', async ({ page, accounts }) => {
+  const { signup } = accounts;
   await setupClerkTestingToken({ page });
   await page.goto('/explore?lang=en');
   await clerk.loaded({ page });
@@ -75,22 +64,23 @@ test('fresh visible signup verifies email and persists a private Plan', async ({
   const dialog = page.getByRole('dialog');
   await dialog.getByRole('button', { name: 'Create account', exact: true }).click();
   await expect(dialog.getByRole('button', { name: 'Have an account? Sign in', exact: true })).toHaveAttribute('aria-pressed', 'true');
-  await dialog.getByRole('textbox', { name: 'Email', exact: true }).fill(email);
+  await dialog.getByRole('textbox', { name: 'Email', exact: true }).fill(signup.email);
   await dialog.getByRole('button', { name: 'Send email code', exact: true }).click();
   await dialog.getByRole('textbox', { name: 'Verification code', exact: true }).fill(verificationCode);
+  await signup.track();
   await dialog.getByRole('button', { name: 'Verify code', exact: true }).click();
   await signedIn(page);
   await expect(dialog).toHaveCount(0);
   await writeAndReadPlan(page);
 });
 
-test('existing A visible email-code login grants private server access', async ({ page }) => {
+test('existing A visible email-code login grants private server access', async ({ page, studentA }) => {
   await signInStudent(page, studentA, 'en', '/explore?lang=en');
   await signedIn(page);
   await writeAndReadPlan(page);
 });
 
-test('UI sign-out makes private RPC return 401 and no-store', async ({ page, context }) => {
+test('UI sign-out makes private RPC return 401 and no-store', async ({ page, context, studentA }) => {
   await signInStudent(page, studentA, 'en', '/explore?lang=en');
   await signedIn(page);
   const record = await writeAndReadPlan(page);
@@ -99,7 +89,22 @@ test('UI sign-out makes private RPC return 401 and no-store', async ({ page, con
   expect((await page.content()).includes(record.note)).toBe(false);
 });
 
-test('same-document A to B keeps own writes private and rejects foreign and stale requests', async ({ page, context }) => {
+test('session expiry blocks a previously valid private write', async ({ page, context, studentA, accounts }) => {
+  test.setTimeout(180_000);
+  await signInStudent(page, studentA, 'en', '/explore?lang=en');
+  const record = await writeAndReadPlan(page);
+  const session = decodeServerFnRequest(record.write.postData()!).data.initiatingSessionId;
+  await accounts.revokeSession(String(session));
+  // Clerk's short-lived JWT can remain valid until expiry even after revocation.
+  const read = () => context.request.get(record.read.url(), { headers: headers(page) });
+  await expect.poll(async () => (await read()).status(), { timeout: 95_000, intervals: [5000] }).toBe(401);
+  await rejected(await context.request.post(record.write.url(), { headers: headers(page), data: record.write.postData()! }), 401, 'Sign in required');
+  await page.reload();
+  await expect(page.getByRole('button', { name: 'Get started', exact: true })).toBeVisible();
+  expect((await page.content()).includes(record.note)).toBe(false);
+});
+
+test('same-document A to B keeps own writes private and rejects foreign and stale requests', async ({ page, context, studentA, studentB }) => {
   await signInStudent(page, studentA, 'en', '/explore?lang=en');
   await signedIn(page);
   const a = await writeAndReadPlan(page);

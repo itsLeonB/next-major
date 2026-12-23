@@ -20,10 +20,8 @@ Use an existing Clerk development instance on the free plan. Without keys, the p
 
 1. Enable required email addresses, verification at sign-up, and email-code sign-in in the [Clerk Dashboard](https://dashboard.clerk.com/~/user-authentication/user-and-authentication). Disable passwords, email links, phone login, social providers, and other sign-in methods. Require no extra sign-up fields.
 2. Set `VITE_CLERK_PUBLISHABLE_KEY` in `.env.local`. Set `CLERK_SECRET_KEY` in `.dev.vars` for the local Worker. Use development keys only. Never prefix the secret key with `VITE_`. Rebuild after changing the publishable key.
-3. Only the real-auth configuration loads root `.env` or supplied process inputs. Its controlled A/B addresses and verification code live in `tests/fixtures/clerk-login.ts`. Public and mocked feature commands need no Clerk keys.
-4. Keep `bun run test:auth-real` blocked until a supported no-retry transport exists and the owner approves real execution. The installed Clerk testing SDK retries internally without a public zero-retry option. Both real entry points refuse to start the SDK or server. Do not remove that gate or change keys to bypass it.
-
-Future real-auth execution requires a fresh owned worktree, disposable local D1 and the existing controlled A/B accounts. The signup contract creates one new test-owned development account; account deletion needs separate approval. See [Clerk testing requirements](docs/research/clerk-testing.md) for the boundaries and secret bindings.
+3. For real browser tests, supply both development keys in the process environment or root `.env`. Use Clerk Test mode. Keep these files out of Git.
+4. Run `bun run test:auth-real` from the checkout root. The runner uses port 4399, a temporary build and local D1. It creates disposable users and removes them after each test. See [Clerk testing requirements](docs/research/clerk-testing.md).
 
 Keep production setup separate. The owner must confirm the existing domain, free-plan settings, email-code delivery, and deployed login/read/write flow. Do not change DNS, production users, remote D1, or paid settings to run local tests.
 
@@ -51,7 +49,7 @@ Use `bun run test:public` or `bun run test:features` for one browser project. Th
 
 Browser tests, fixtures, and saved references live in `tests/`. Bun discovers only `unit/`; route generation reads only `src/routes/`. Default Playwright discovery excludes the separate real-auth contracts. Browser publication tests change and restore only their scratch Catalog. The runner removes its D1 and browser artifacts after each run; reference images stay unchanged. If the default ports are busy, select a free adjacent pair with `-- --port 4421`.
 
-`bun run test:auth-real` selects only the real-auth configuration and fails closed while its safety gate is active. A mocked feature pass does not prove real Clerk token verification or email delivery.
+`bun run test:auth-real` fails if either development key is missing. A mocked feature pass does not prove real Clerk token verification or email delivery.
 
 Use `bun run preview` after `bun run build` to inspect the production build yourself. Use `bun run db:generate` for schema changes, then `bun run db:migrate` to apply the generated SQL locally.
 
