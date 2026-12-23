@@ -1,5 +1,5 @@
 import { test, expect } from 'bun:test';
-import { observeDownload } from '../e2e/fixtures/clerk-mock/observe-download';
+import { observeDownload } from '../tests/fixtures/clerk-mock/observe-download';
 
 function callback(body: string, started: () => number, finished: (id: number) => void, read: () => Promise<void>, action: () => void) {
   const source = observeDownload(`onClick={async event => {\n${body}\n  }}>{children}</Button>`, './observer');

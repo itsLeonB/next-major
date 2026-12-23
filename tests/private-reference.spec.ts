@@ -12,9 +12,9 @@ test('private Opportunity references reproduce actual legacy create/edit states 
   const output = await mkdtemp(join(tmpdir(), 'nextmajor-private-reference-'));
   try {
     await promisify(execFile)('bun', ['--no-env-file', 'scripts/capture-private-reference.ts', output], { timeout: 55_000 });
-    const recorded = JSON.parse(await readFile('e2e/reference/private/manifest.json', 'utf8'));
-    expect(JSON.parse(await readFile(join(output, 'manifest.json'), 'utf8'))).toEqual({ ...recorded, source: 'e2e/reference/legacy/index.html' });
-    expect(recorded.sha256).toBe(hash(await readFile('e2e/reference/legacy/index.html')));
+    const recorded = JSON.parse(await readFile('tests/reference/private/manifest.json', 'utf8'));
+    expect(JSON.parse(await readFile(join(output, 'manifest.json'), 'utf8'))).toEqual({ ...recorded, source: 'tests/reference/legacy/index.html' });
+    expect(recorded.sha256).toBe(hash(await readFile('tests/reference/legacy/index.html')));
     for (const width of [390,1440]) for (const lang of ['id','en']) for (const state of ['create','edit']) {
       const name = `${width}-${lang}-${state}-dialog.png`;
       await expect(await readFile(join(output, name))).toMatchSnapshot(['private', name], { maxDiffPixels: 0 });

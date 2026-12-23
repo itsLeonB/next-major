@@ -20,7 +20,7 @@ Use an existing Clerk development instance on the free plan. Without keys, the p
 
 1. Enable required email addresses, verification at sign-up, and email-code sign-in in the [Clerk Dashboard](https://dashboard.clerk.com/~/user-authentication/user-and-authentication). Disable passwords, email links, phone login, social providers, and other sign-in methods. Require no extra sign-up fields.
 2. Set `VITE_CLERK_PUBLISHABLE_KEY` in `.env.local`. Set `CLERK_SECRET_KEY` in `.dev.vars` for the local Worker. Use development keys only. Never prefix the secret key with `VITE_`. Rebuild after changing the publishable key.
-3. Only the real-auth configuration loads root `.env` or supplied process inputs. Its controlled A/B addresses and verification code live in `e2e/fixtures/clerk-login.ts`. Public and mocked feature commands need no Clerk keys.
+3. Only the real-auth configuration loads root `.env` or supplied process inputs. Its controlled A/B addresses and verification code live in `tests/fixtures/clerk-login.ts`. Public and mocked feature commands need no Clerk keys.
 4. Keep `bun run test:auth-real` blocked until a supported no-retry transport exists and the owner approves real execution. The installed Clerk testing SDK retries internally without a public zero-retry option. Both real entry points refuse to start the SDK or server. Do not remove that gate or change keys to bypass it.
 
 Future real-auth execution requires a fresh owned worktree, disposable local D1 and the existing controlled A/B accounts. The signup contract creates one new test-owned development account; account deletion needs separate approval. See [Clerk testing requirements](docs/research/clerk-testing.md) for the boundaries and secret bindings.
@@ -49,7 +49,7 @@ bun run test:e2e
 
 Use `bun run test:public` or `bun run test:features` for one browser project. These commands build their own outputs, clear provider inputs and use disposable D1 instead of developer persistence. They guard browser routes and API request origins, disable API redirects/retries, and deny Worker egress. Browser route checks are not a network sandbox; they do not cover every native browser redirect. Feature tests keep real UI, HTTP RPC, authorization and storage; only the external Clerk SDK changes. Normal builds never select these substitutes.
 
-Bun discovers only `unit/`. Default Playwright discovery excludes the separate real-auth contracts. Browser publication tests change and restore only their scratch Catalog. The runner removes its D1 and browser artifacts after each run; reference images stay unchanged. If the default ports are busy, select a free adjacent pair with `-- --port 4421`.
+Browser tests, fixtures, and saved references live in `tests/`. Bun discovers only `unit/`; route generation reads only `src/routes/`. Default Playwright discovery excludes the separate real-auth contracts. Browser publication tests change and restore only their scratch Catalog. The runner removes its D1 and browser artifacts after each run; reference images stay unchanged. If the default ports are busy, select a free adjacent pair with `-- --port 4421`.
 
 `bun run test:auth-real` selects only the real-auth configuration and fails closed while its safety gate is active. A mocked feature pass does not prove real Clerk token verification or email delivery.
 
@@ -57,7 +57,7 @@ Use `bun run preview` after `bun run build` to inspect the production build your
 
 ## Compare the migration reference
 
-`e2e/reference/legacy/index.html` is the read-only pre-port build, not Start output. Its [archive manifest](e2e/reference/legacy/manifest.json) records the original path, source commit, and SHA-256. Earlier manifests keep their historical paths. Never rebuild this artifact or ship it. The old source runtime, stacked styles, Python build, and CommonJS tests are removed.
+`tests/reference/legacy/index.html` is the read-only pre-port build, not Start output. Its [archive manifest](tests/reference/legacy/manifest.json) records the original path, source commit, and SHA-256. Earlier manifests keep their historical paths. Never rebuild this artifact or ship it. The old source runtime, stacked styles, Python build, and CommonJS tests are removed.
 
 `assets/` retains reviewed source/history data and artwork. `assets/mascot.js` and `assets/mascot.css` remain immutable artwork provenance only; neither the app nor captures execute them. `bun run assets` copies static artwork and extracts embedded logos for serving; images do not enter D1.
 

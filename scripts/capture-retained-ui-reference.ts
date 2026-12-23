@@ -3,11 +3,11 @@ import { readFile, mkdir, writeFile } from 'node:fs/promises';
 import { createHash } from 'node:crypto';
 
 // Missing regions come only from the immutable pre-port HTML, never the current app.
-const source = 'e2e/reference/legacy/index.html';
+const source = 'tests/reference/legacy/index.html';
 const html = await readFile(source);
 const sha256 = createHash('sha256').update(html).digest('hex');
 if (sha256 !== 'c2e12ba68dc45a2b2ac76270b1392850955cbbe287344a4401cd429db874325f') throw new Error('Unexpected legacy source');
-const output = 'e2e/reference/retained';
+const output = 'tests/reference/retained';
 await mkdir(output, { recursive: true });
 const server = Bun.serve({ port: 0, fetch: () => new Response(html, { headers: { 'content-type': 'text/html' } }) });
 const browser = await chromium.launch();

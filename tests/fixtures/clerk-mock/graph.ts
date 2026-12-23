@@ -3,7 +3,7 @@ import { resolve } from 'node:path';
 import type { Plugin } from 'vite';
 
 export function assertNormalGraph(ids: string[]) {
-  if (ids.some(id => id.replaceAll('\\', '/').includes('/e2e/fixtures/clerk-mock/'))) throw new Error('Mock in normal graph');
+  if (ids.some(id => id.replaceAll('\\', '/').includes('/tests/fixtures/clerk-mock/'))) throw new Error('Mock in normal graph');
 }
 export function assertMockOutput(outDir: string) {
   const output = resolve(outDir), allowed = resolve('.clerk-mock-proof/mock');

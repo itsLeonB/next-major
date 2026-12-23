@@ -40,10 +40,10 @@ const deny = () => { attempts++; return new Response('Worker egress denied', { s
 try {
   await mkdir(env.HOME);
   const red = options.red;
-  await command(['node', 'node_modules/typescript/bin/tsc', '--noEmit', '-p', 'e2e/fixtures/clerk-mock/tsconfig.json']);
+  await command(['node', 'node_modules/typescript/bin/tsc', '--noEmit', '-p', 'tests/fixtures/clerk-mock/tsconfig.json']);
   await command(['bun', '--no-env-file', 'scripts/prepare-assets.ts']);
   for (const label of red ? ['normal'] : ['normal', 'mock']) {
-    await command(['node', '--import', './e2e/fixtures/clerk-mock/no-env-files.mjs', 'node_modules/vite/bin/vite.js', 'build', '--configLoader', 'native', '--config', `e2e/fixtures/clerk-mock/vite.${label}.ts`]);
+    await command(['node', '--import', './tests/fixtures/clerk-mock/no-env-files.mjs', 'node_modules/vite/bin/vite.js', 'build', '--configLoader', 'native', '--config', `tests/fixtures/clerk-mock/vite.${label}.ts`]);
   }
   await assert.rejects(readFile('.wrangler/deploy/config.json'), { code: 'ENOENT' });
   if (!red) await assert.rejects(readFile('.clerk-mock-proof/mock/server/wrangler.json'), { code: 'ENOENT' });
@@ -58,7 +58,7 @@ try {
       assert(!mocked.some(id => id.includes('@clerk/')), `Mock ${name} must exclude real Clerk`);
     }
   }
-  assert.throws(() => assertNormalGraph(['/own/scratch/e2e/fixtures/clerk-mock/client.tsx']), /Mock in normal graph/);
+  assert.throws(() => assertNormalGraph(['/own/scratch/tests/fixtures/clerk-mock/client.tsx']), /Mock in normal graph/);
   assert.throws(() => assertMockOutput('.output'), /Mock output/);
   // Exercise actual workerd outbound dispatch without making an HTTP request.
   const control = new Miniflare(convertV4MiniflareOptions({
@@ -148,7 +148,7 @@ try {
   if (options.publicationCheck) {
     for (const [scenario, message] of [['exception', 'deliberate body exception'], ['timeout', 'Test timeout of 30000ms exceeded'], ['restore failure', 'deliberate restore failure']]) {
       lifecycle.check();
-      const child = Bun.spawn(['node', 'node_modules/@playwright/test/cli.js', 'test', '--config', 'e2e/fixtures/clerk-mock/publication.config.ts', '--grep', scenario!], { env, stdout: 'pipe', stderr: 'pipe' });
+      const child = Bun.spawn(['node', 'node_modules/@playwright/test/cli.js', 'test', '--config', 'tests/fixtures/clerk-mock/publication.config.ts', '--grep', scenario!], { env, stdout: 'pipe', stderr: 'pipe' });
       lifecycle.track(child);
       const [stdout, stderr, code] = await Promise.all([new globalThis.Response(child.stdout).text(), new globalThis.Response(child.stderr).text(), child.exited]);
       lifecycle.track(undefined); lifecycle.check();
@@ -159,7 +159,7 @@ try {
       console.log(`Publication ${scenario}: expected exit 1; ${scenario === 'restore failure' ? 'host stopped' : 'Catalog and triggers restored'}`);
     }
   } else {
-    await command(['node', 'node_modules/@playwright/test/cli.js', 'test', '--config', options.suite === 'proof' ? 'e2e/fixtures/clerk-mock/playwright.config.ts' : 'playwright.config.ts', ...(options.suite === 'public' ? ['--project=public'] : options.suite === 'features' ? ['--project=features-mocked'] : []), ...options.playwright]);
+    await command(['node', 'node_modules/@playwright/test/cli.js', 'test', '--config', options.suite === 'proof' ? 'tests/fixtures/clerk-mock/playwright.config.ts' : 'playwright.config.ts', ...(options.suite === 'public' ? ['--project=public'] : options.suite === 'features' ? ['--project=features-mocked'] : []), ...options.playwright]);
     assert(!restoreFailed, 'Catalog restore failed');
   }
   console.log('Proof: normal client/Worker graphs use Clerk, exclude mocks; contamination rejected; Worker egress control denied.');

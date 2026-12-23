@@ -1,5 +1,5 @@
 import { expect, test } from 'bun:test';
-import { parseArgs } from '../e2e/fixtures/clerk-mock/arguments';
+import { parseArgs } from '../tests/fixtures/clerk-mock/arguments';
 
 const config = new URL('../playwright.config.ts', import.meta.url).href;
 test('public/features config never loads keys, auth setup or default Wrangler state', () => {
@@ -10,6 +10,7 @@ test('public/features config never loads keys, auth setup or default Wrangler st
     process.loadEnvFile = () => { throw new Error('Must not load credentials'); };
     syncBuiltinESMExports();
     const { default: config } = await import(${JSON.stringify(config)});
+    assert.equal(config.testDir, './tests');
     assert.equal(config.webServer, undefined);
     assert.equal(config.globalSetup, undefined);
     assert.equal(config.retries, 0);
@@ -29,14 +30,14 @@ test('public/features config never loads keys, auth setup or default Wrangler st
   expect(result.exitCode, new TextDecoder().decode(result.stderr)).toBe(0);
 });
 test('isolated runner accepts only bounded test filters and a distinct port pair', () => {
-  expect(parseArgs(['--suite', 'public', '--port', '4409', 'e2e/login-focus-policy.spec.ts', '--grep', 'touch', '--project=public'])).toEqual({ suite: 'public', port: 4409, red: false, publicationCheck: false, playwright: ['e2e/login-focus-policy.spec.ts', '--grep', 'touch', '--project=public'] });
+  expect(parseArgs(['--suite', 'public', '--port', '4409', 'tests/login-focus-policy.spec.ts', '--grep', 'touch', '--project=public'])).toEqual({ suite: 'public', port: 4409, red: false, publicationCheck: false, playwright: ['tests/login-focus-policy.spec.ts', '--grep', 'touch', '--project=public'] });
   for (const arg of ['--update-snapshots', '--retries=1', '--timeout=60000', '--workers=8', '--config=other.ts', '--repeat-each=2']) expect(() => parseArgs([arg])).toThrow();
   for (const port of ['0', '65535', '4409.5', 'invalid']) expect(() => parseArgs(['--port', port])).toThrow();
 });
 test('harness bare imports have direct dependency declarations', async () => {
   const manifest = await Bun.file('package.json').json();
   const declared = { ...manifest.dependencies, ...manifest.devDependencies };
-  for await (const path of new Bun.Glob('e2e/fixtures/clerk-mock/*.{ts,tsx,mjs}').scan('.')) {
+  for await (const path of new Bun.Glob('tests/fixtures/clerk-mock/*.{ts,tsx,mjs}').scan('.')) {
     const text = await Bun.file(path).text();
     for (const match of text.matchAll(/from ['"]([^.'"][^'"]+)['"]/g)) {
       const id = match[1]!;

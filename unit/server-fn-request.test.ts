@@ -1,6 +1,6 @@
 import { expect, test } from 'bun:test';
 import { fromJSON, toJSONAsync } from 'seroval';
-import { decodeServerFnRequest, encodeServerFnRequest } from '../e2e/fixtures/server-fn-request';
+import { decodeServerFnRequest, encodeServerFnRequest } from '../tests/fixtures/server-fn-request';
 
 const payload = {
   data: { initiatingSessionId: 'fake-session-a', planId: 'fake-plan-a', submittedAt: '2020-01-01', confirmed: true },

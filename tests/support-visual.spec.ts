@@ -14,7 +14,7 @@ for (const width of [390,1440]) for (const lang of ['id','en']) test('Support ma
     await page.getByRole('group', { name: lang === 'en' ? 'Suggested amounts' : 'Pilihan nominal', exact: true }).getByRole('button', { name: new RegExp((amount / 1000) + '.000') }).click();
     await page.locator('.support-mascot').evaluate((el: HTMLImageElement) => el.decode());
     await page.mouse.move(0,0);
-    await expect(page.locator('.coffee-layout')).toHaveScreenshot(['support',`${prefix}-${amount}.png`], { stylePath: 'e2e/support-capture.css' });
+    await expect(page.locator('.coffee-layout')).toHaveScreenshot(['support',`${prefix}-${amount}.png`], { stylePath: 'tests/support-capture.css' });
   }
   await page.evaluate(width => window.scrollTo(0, width === 390 ? 800 : 0), width);
   await page.getByRole('button', { name: lang === 'en' ? 'About this demo QR' : 'Tentang QR demo ini', exact: true }).click();
@@ -30,7 +30,7 @@ for (const width of [390,1440]) for (const lang of ['id','en']) test('Support ma
     expect(actual).toEqual(reference[scene]);
     for (const time of times) {
       await image.evaluate((el,time) => { el.getAnimations()[0].currentTime = time; }, time);
-      await expect(page.locator('.coffee-scene')).toHaveScreenshot(['support',`${prefix}-${scene}-${time}ms.png`], { animations: 'allow', stylePath: 'e2e/support-capture.css' });
+      await expect(page.locator('.coffee-scene')).toHaveScreenshot(['support',`${prefix}-${scene}-${time}ms.png`], { animations: 'allow', stylePath: 'tests/support-capture.css' });
     }
   }
 });

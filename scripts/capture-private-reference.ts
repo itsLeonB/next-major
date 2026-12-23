@@ -2,8 +2,8 @@ import { chromium } from '@playwright/test';
 import { readFile, mkdir, writeFile } from 'node:fs/promises';
 import { createHash } from 'node:crypto';
 import assert from 'node:assert/strict';
-import { installBrowserGuards } from '../e2e/fixtures/clerk-mock/network';
-const html = await readFile('e2e/reference/legacy/index.html');
+import { installBrowserGuards } from '../tests/fixtures/clerk-mock/network';
+const html = await readFile('tests/reference/legacy/index.html');
 const output = process.argv[2] ?? '/tmp/next-major-spec-1/issue-8-reference';
 await mkdir(output, { recursive: true });
 const server = Bun.serve({ hostname: '127.0.0.1', port: 0, fetch: () => new Response(html, { headers: { 'Content-Type': 'text/html' } }) });
@@ -32,5 +32,5 @@ try {
     await writeFile(`${output}/${width}-${lang}-styles.json`, JSON.stringify(await page.locator('.field,.field-grid,.input,.personal-notice').evaluateAll(elements => elements.map(el => ({ class: el.className, rect: el.getBoundingClientRect().toJSON(), style: Object.fromEntries(['display','padding','gap','fontSize','border','borderRadius','marginBottom'].map(key => [key, getComputedStyle(el)[key as keyof CSSStyleDeclaration]])) }))), null, 2));
     await page.close();
   }
-  await writeFile(`${output}/manifest.json`, JSON.stringify({ source: 'e2e/reference/legacy/index.html', sha256: createHash('sha256').update(html).digest('hex'), sourceCommit: '4dc1b942341912c73e571bddf9115cea0392416044b9b8b3d6e97e4262426d40', browser: browser.version(), widths: [390,1440], languages: ['id','en'], motion: 'reduce' }, null, 2));
+  await writeFile(`${output}/manifest.json`, JSON.stringify({ source: 'tests/reference/legacy/index.html', sha256: createHash('sha256').update(html).digest('hex'), sourceCommit: '4dc1b942341912c73e571bddf9115cea0392416044b9b8b3d6e97e4262426d40', browser: browser.version(), widths: [390,1440], languages: ['id','en'], motion: 'reduce' }, null, 2));
 } finally { await browser.close(); await server.stop(); assert.equal(denied, 0, 'Legacy browser external attempts'); }

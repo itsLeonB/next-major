@@ -2,10 +2,10 @@ import { chromium, expect } from '@playwright/test';
 import { mkdir, readFile, writeFile } from 'node:fs/promises';
 import { createHash } from 'node:crypto';
 import assert from 'node:assert/strict';
-import { installBrowserGuards } from '../e2e/fixtures/clerk-mock/network';
+import { installBrowserGuards } from '../tests/fixtures/clerk-mock/network';
 
 const output = process.argv[2] || '/tmp/next-major-spec-1/issue-3-reference';
-const artifact = await readFile('e2e/reference/legacy/index.html');
+const artifact = await readFile('tests/reference/legacy/index.html');
 const server = Bun.serve({ hostname: '127.0.0.1', port: 0, fetch: () => new Response(artifact, { headers: { 'Content-Type': 'text/html' } }) });
 const browser = await chromium.launch();
 let denied = 0;
@@ -71,5 +71,5 @@ try {
       await page.close();
     }
   }
-  await writeFile(`${output}/manifest.json`, JSON.stringify({ source: 'e2e/reference/legacy/index.html', sha256: createHash('sha256').update(artifact).digest('hex'), browser: browser.version(), clock: '2026-07-01T05:00:00Z', locale: 'en-GB', timezoneId: 'Asia/Jakarta', deviceScaleFactor: 1, reducedMotion: 'reduce', scrollY: 0, focus: 'blurred for still captures; tested separately', settleMillisecondsPerState: 4500, states: ['initial', 'filters', 'filtered', 'scholarship-detail', 'university-detail', 'comparison', 'empty', 'destinations', 'empty-clean', 'empty-art'] }, null, 2) + '\n');
+  await writeFile(`${output}/manifest.json`, JSON.stringify({ source: 'tests/reference/legacy/index.html', sha256: createHash('sha256').update(artifact).digest('hex'), browser: browser.version(), clock: '2026-07-01T05:00:00Z', locale: 'en-GB', timezoneId: 'Asia/Jakarta', deviceScaleFactor: 1, reducedMotion: 'reduce', scrollY: 0, focus: 'blurred for still captures; tested separately', settleMillisecondsPerState: 4500, states: ['initial', 'filters', 'filtered', 'scholarship-detail', 'university-detail', 'comparison', 'empty', 'destinations', 'empty-clean', 'empty-art'] }, null, 2) + '\n');
 } finally { await browser.close(); await server.stop(); assert.equal(denied, 0, 'Legacy browser external attempts'); }

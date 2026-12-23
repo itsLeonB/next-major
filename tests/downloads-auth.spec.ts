@@ -47,7 +47,7 @@ test.describe('private downloads: fixture SDK sessions and scratch D1', () => {
     const response = page.waitForResponse(response => isPrivateRead(response.request()));
     let file = await download(page,() => plan.getByRole('button',{ name: lang === 'en' ? 'Download plan summary' : 'Unduh ringkasan rencana',exact: true }).click());
     expect(file.suggestedFilename()).toBe(lang === 'en' ? 'NextMajor_Plan_mext.txt' : 'NextMajor_Rencana_mext.txt');
-    expect(await text(file)).toBe(await readFile(`e2e/reference/downloads/${file.suggestedFilename()}`,'utf8'));
+    expect(await text(file)).toBe(await readFile(`tests/reference/downloads/${file.suggestedFilename()}`,'utf8'));
     const privateResponse = await response; expect(privateResponse.headers()['cache-control']).toContain('private'); expect(privateResponse.headers()['cache-control']).toContain('no-store');
     const trigger = plan.getByRole('button',{ name: lang === 'en' ? 'Need help with your essay?' : 'Butuh bantuan menulis esai?',exact: true });
     await trigger.click(); const outline = page.getByRole('dialog',{ name: lang === 'en' ? 'Start with a real story.' : 'Mulai dari cerita yang nyata.',exact: true });
@@ -57,7 +57,7 @@ test.describe('private downloads: fixture SDK sessions and scratch D1', () => {
     await expect(page.locator('[role="dialog"][inert]')).toHaveCount(1);
     file = await download(page,() => outline.getByRole('button',{ name: lang === 'en' ? 'Download outline' : 'Unduh kerangka',exact: true }).click());
     expect(file.suggestedFilename()).toBe(lang === 'en' ? 'NextMajor_Essay_Outline.txt' : 'NextMajor_Kerangka_Esai.txt');
-    expect(await text(file)).toBe(await readFile(`e2e/reference/downloads/${file.suggestedFilename()}`,'utf8'));
+    expect(await text(file)).toBe(await readFile(`tests/reference/downloads/${file.suggestedFilename()}`,'utf8'));
     await expect(outline.getByRole('status')).not.toBeEmpty(); await page.keyboard.press('Escape'); await expect(trigger).toBeFocused();
     await page.keyboard.press('Escape');
     const entry = page.getByRole('button',{ name: lang === 'en' ? 'Open essay outline' : 'Buka kerangka esai',exact: true });
