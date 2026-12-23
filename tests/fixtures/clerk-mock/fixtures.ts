@@ -2,8 +2,8 @@ import { test as base, expect, type Page, type BrowserContext } from '@playwrigh
 import { cookieName, principal } from './principal';
 import { sql, publish, type PublicationMode } from './control';
 import type { FixtureController } from './client';
-import { guardApiRequests, installBrowserGuards } from './network';
-export { registerOwnedReference } from './network';
+import { guardApiRequests, installBrowserGuards } from '../public/network';
+export { registerOwnedReference } from '../public/network';
 export { expect, sql };
 export const studentA = 'fixture-student-A';
 export const studentB = 'fixture-student-B';

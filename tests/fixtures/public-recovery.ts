@@ -1,5 +1,5 @@
 import type { Page, Route } from '@playwright/test';
-import { test, expect } from './clerk-mock/fixtures';
+import { test, expect } from './public/fixtures';
 
 async function observeRetryClicks(page: Page) {
   const clicks = { total: 0, trusted: 0 };

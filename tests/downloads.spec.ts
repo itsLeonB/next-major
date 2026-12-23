@@ -1,5 +1,5 @@
 import { expect, type Download } from '@playwright/test';
-import { test } from './fixtures/clerk-mock/fixtures';
+import { test } from './fixtures/public/fixtures';
 import { readFile } from 'node:fs/promises';
 
 async function bytes(download: Download) {

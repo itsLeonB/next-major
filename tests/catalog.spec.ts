@@ -1,5 +1,5 @@
 import { expect } from '@playwright/test';
-import { test } from './fixtures/clerk-mock/fixtures';
+import { test } from './fixtures/public/fixtures';
 import programs from '../assets/programs.json' with { type: 'json' };
 const source = programs.find(program => program.id === 'mext')!;
 for (const language of ['id', 'en'] as const) {

@@ -1,6 +1,6 @@
 import { expect } from '@playwright/test';
-import { test } from './fixtures/clerk-mock/fixtures';
-import { sql, publish } from './fixtures/clerk-mock/control';
+import { test } from './fixtures/public/fixtures';
+import { sql, publish } from './fixtures/public/control';
 import calendar from '../assets/calendar_events.json' with { type: 'json' };
 import { retryAfterRestore, withHeldHydration } from './fixtures/public-recovery';
 

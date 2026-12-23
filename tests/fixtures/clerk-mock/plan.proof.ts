@@ -1,7 +1,7 @@
 import { test, expect, type APIResponse, type BrowserContext } from '@playwright/test';
 import { decodeServerFnRequest, encodeServerFnRequest } from '../server-fn-request';
 import { readServerFnError } from '../server-fn-response';
-import { installBrowserGuards } from './network';
+import { installBrowserGuards } from '../public/network';
 
 const origin = `http://127.0.0.1:${process.env.NEXTMAJOR_FIXTURE_PORT || 4397}`;
 const normalOrigin = `http://127.0.0.1:${process.env.NEXTMAJOR_NORMAL_PORT || 4398}`;

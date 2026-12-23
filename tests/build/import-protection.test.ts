@@ -11,7 +11,7 @@ function build(root: string, ...args: string[]) {
   return { exitCode: result.exitCode, output: result.stdout.toString() + result.stderr.toString() };
 }
 
-for (const config of ['normal', 'mock']) test(`${config} build succeeds and route generation ignores colocated tests`, async () => {
+for (const config of ['normal', 'public']) test(`${config} build succeeds and route generation ignores colocated tests`, async () => {
   await withBuildWorkspace(async root => {
     for (const suffix of ['test', 'spec']) {
       await writeFile(join(root, `src/routes/discovery-probe.${suffix}.tsx`), `
@@ -21,10 +21,10 @@ export const Route = createFileRoute('/discovery-probe.${suffix}')({ component: 
 `);
     }
     const args = [];
-    if (config === 'mock') {
-      const fixtures = 'tests/fixtures/clerk-mock';
-      await cp(fixtures, join(root, fixtures), { recursive: true });
-      args.push('--configLoader', 'native', '--config', `${fixtures}/vite.mock.ts`);
+    if (config === 'public') {
+      const path = 'tests/fixtures/public/vite.normal.ts';
+      await cp(path, join(root, path));
+      args.push('--configLoader', 'native', '--config', path);
     }
     const result = build(root, ...args);
     expect(result.exitCode, result.output).toBe(0);

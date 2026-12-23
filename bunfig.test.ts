@@ -24,14 +24,22 @@ test('D1 and build commands discover only their own suites', () => {
   }
 });
 
-test('Playwright discovers browser specs, not Bun tests', () => {
-  const result = Bun.spawnSync(['node', 'node_modules/@playwright/test/cli.js', 'test', '--list']);
-  const output = result.stdout.toString() + result.stderr.toString();
-  expect(result.exitCode, output).toBe(0);
-  expect(output).toContain('[public]');
-  expect(output).not.toContain('[features-mocked]');
-  expect(output).toContain('Total:');
-  expect(output).not.toMatch(/\.test\.tsx?:\d/);
-  expect(output).not.toContain('integration/');
-  expect(output).not.toContain('build/');
+test('Playwright splits every browser spec between public and real Clerk exactly once', async () => {
+  const files = new Set<string>();
+  for (const project of ['public', 'auth-real']) {
+    const config = project === 'public' ? 'playwright.config.ts' : 'playwright.auth-real.config.ts';
+    const result = Bun.spawnSync(['node', 'node_modules/@playwright/test/cli.js', 'test', '--config', config, '--list', '--reporter=list']);
+    const output = result.stdout.toString() + result.stderr.toString();
+    expect(result.exitCode, output).toBe(0);
+    expect(output).toContain('[' + project + ']');
+    expect(output).toContain('Total:');
+    expect(output).not.toMatch(/\.test\.tsx?:\d|integration\/|build\//);
+    const specs = new Set([...output.matchAll(/› (.+?\.spec\.ts):\d+/g)].map(match => match[1]!));
+    for (const spec of specs) {
+      expect(files.has(spec), spec).toBe(false);
+      expect(/(?:-auth|auth-real.*|task-focus)\.spec\.ts$/.test(spec), spec).toBe(project === 'auth-real');
+      files.add(spec);
+    }
+  }
+  for await (const spec of new Bun.Glob('**/*.spec.ts').scan('tests')) expect(files.has(spec), spec).toBe(true);
 }, 15_000);

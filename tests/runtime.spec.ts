@@ -1,6 +1,6 @@
 import { expect } from '@playwright/test';
-import { catalogReady, test } from './fixtures/clerk-mock/fixtures';
-import { sql, publish } from './fixtures/clerk-mock/control';
+import { catalogReady, test } from './fixtures/public/fixtures';
+import { sql, publish } from './fixtures/public/control';
 import { retryAfterRestore, withHeldHydration } from './fixtures/public-recovery';
 
 const seed = () => publish('restore');

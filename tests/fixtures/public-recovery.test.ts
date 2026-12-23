@@ -1,6 +1,6 @@
 import { expect, spyOn, test } from 'bun:test';
 import type { Page, Route, TestInfo } from '@playwright/test';
-import { test as browserTest } from './clerk-mock/fixtures';
+import { test as browserTest } from './public/fixtures';
 import { retryAfterRestore, withHeldHydration } from './public-recovery';
 
 function heldPage(sendErrors: (Error | undefined)[], removalError?: Error) {

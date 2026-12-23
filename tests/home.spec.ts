@@ -1,5 +1,5 @@
 import { expect } from '@playwright/test';
-import { test } from './fixtures/clerk-mock/fixtures';
+import { test } from './fixtures/public/fixtures';
 
 for (const lang of ['id','en']) for (const width of [390,1440]) {
   test('legacy public Home and generated poses: ' + width + '-' + lang, async ({ page }) => {
