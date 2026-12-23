@@ -1,24 +1,20 @@
 # How should two maintainers review Catalog changes?
 
-Keep Git as the source of truth. The Catalog design replaces the current JSON files with YAML. Use D1 to serve the approved Catalog. The two maintainers need a quick way to check facts, not another place to edit records. This matches the [Catalog design](../catalog-design.md#review-and-publication) and [free-plan constraint](../adr/0002-use-cloudflare-d1.md).
+Keep Git as the source of truth. The Catalog design replaces the current JSON files with YAML. Publish static JSON with the app and keep D1 for private Student data. The two maintainers need a quick way to check facts, not another place to edit records. This matches the [Catalog design](../catalog-design.md#review-and-publication) and [free-plan constraint](../adr/0002-use-cloudflare-d1.md).
 
 ## Comparison
 
 | Option | Free-plan and approval fit | Main benefit | Main cost or risk |
 | --- | --- | --- | --- |
+| **Git files, then static JSON** | Either maintainer reviews the proposed YAML before merge. | No database sync or public Catalog database queries. Roll back content with the app. | Each change requires a deployment. The Planner must resolve IDs without SQL joins. |
 | **Git files, then D1 sync** | This repository is public. GitHub Free supports protected branches for public repositories. Require one maintainer approval and dismiss stale approvals. [1][2] | Keeps review and history in Git. Can reuse the existing validation and D1 publisher after adapting the importer for YAML. | Needs a readable change report and a production publishing job. |
 | **Decap CMS on Git** | Decap’s editorial workflow supports draft, review, and approval states. Its Git Gateway lets editors use the CMS without direct Git-host write access, but requires Netlify Identity or a Git Gateway server. [3][4] | Gives maintainers a form-based editor while keeping content in Git. | The free-plan fit depends on the chosen authentication and hosting. The CMS workflow is not, by itself, proof that only a human can publish; configure and test the approval boundary. |
 | **Sanity hosted CMS** | Sanity Free lists up to 20 seats, two roles, and two public-only datasets. Its role docs define Free’s built-in roles as Administrator and Viewer; Editor and Contributor require Growth or Enterprise. [5][6] | Hosted editing and preview tools without building an editor. | Free roles do not offer a separate draft-only editor role. The requirement for one human approval needs another control or a paid plan. Public-only datasets may not suit private drafts. |
 | **Custom D1 drafts** | Keep proposed records in D1 and expose publish actions only to maintainers, enforced by app-side authorization. Workers Free includes 5 million rows read and 100,000 written per day. [7][8] | Fits the existing D1 app and allows exact role and approval behavior. | NextMajor must build and secure the draft UI, review trail, validation, and publish path. This has the highest ongoing code and test cost. |
 
-## Proposed workflow
+## Publication trade-off
 
-1. A maintainer starts an agent. Give it a fork with no write access to the main repository or production credentials. The agent opens a pull request with official sources for each factual change.
-2. Run validation without production secrets. Generate a report from the actual changes: Opportunity, field, old value, new value, official source, and date checked. List retirements separately.
-3. Either maintainer checks the evidence and merges. Protect main against direct pushes and bypasses. A public pull request exposes the proposal on GitHub, not in the live Catalog. [1][2]
-4. After merge, publish the full reviewed Catalog from main. Prevent older jobs from replacing newer publications. On failure, notify both maintainers and retry the latest approved version.
-
-The [import script](../../scripts/import-opportunity.ts) validates IDs and references but its command targets local D1. The [publisher](../../src/db/catalog-publication.server.ts) retires missing records and restores included records in one batch. D1 rolls back a failed batch. [8] **Never pass only changed records**: that would retire every other Opportunity.
+The [current importer](../../scripts/import-opportunity.ts) validates IDs and references. The [D1 publisher](../../src/db/catalog-publication.server.ts) can roll back a failed batch [8], but deployment would need to coordinate two updates: the app and the database. The [chosen workflow](../catalog-design.md#review-and-publication) builds both the public index and detail files from the same approved revision. The [Planner](../../src/db/plans.store.server.ts) must replace its Catalog joins with lookups against those records.
 
 Try Decap if maintainers often need to edit fields themselves. Consider custom drafts if proposals must stay private or reviewers need to approve individual records outside GitHub.
 

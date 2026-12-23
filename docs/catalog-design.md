@@ -66,17 +66,19 @@ Use stable, readable Opportunity directory names as IDs. Do not repeat them insi
 2. Open a pull request. No fixed record limit applies. Validate required fields, unique IDs, references and dates before publication.
 3. Generate the report from the actual base and proposed files. Identify the compared commits and regenerate when either changes. Show every changed field, additions, removals and source links. Separate verification-only edits. Keep the raw diff available.
 4. Either maintainer checks the evidence and merges. The first release relies on human review, not a separate agent identity. A public proposal on GitHub does not change the live Catalog.
-5. Deployment publishes the complete reviewed Catalog to D1, not only changed records. The publisher retires missing Opportunities, so a partial import would hide unrelated listings. Keep publication atomic and repeatable. The deployment platform reports failures.
+5. After merge, validate the complete YAML Catalog and resolve references at build time. Fail the build on invalid data. Deploy the generated static JSON with the app, without syncing the Catalog to D1. The deployment platform reports failures.
+
+Generate a small discovery index and load detailed records on demand. Version the assets so each release uses matching indexes and details. Calculate Application Status at runtime from the published dates, not at build time. Keep private Student data out of all generated files.
 
 ## Planner boundary
 
 A Student can start a Plan for a University before its admissions appear. Only the Student can refine that target to an Admission Opportunity and optionally a Round. Preserve tasks, notes and progress. Keep one Plan per Student and target, not one per application year. Admission and scholarship Plans remain independent.
 
-Retire discontinued Opportunities rather than deleting records that Plans reference. Show their last details as unavailable. Catalog changes must never overwrite private preparation records.
+Use D1 only for private Student data. Validate new Plan targets on the server against the deployed Catalog. Resolve current details by stable ID instead of joining Plans to Catalog tables. Keep a snapshot in each Plan so retired targets can show their saved details as unavailable. Catalog changes must never overwrite private preparation records.
 
 ## Migration and language
 
 1. Convert existing JSON records to YAML automatically. Start with 378 university profiles and 35 scholarship listings. Reconcile splits and merges rather than requiring the same final Opportunity count. No existing users depend on legacy IDs; update all references together.
 2. Use English throughout the app and Catalog. Remove Indonesian translations, the language switcher and localization logic. Preserve original source URLs and official names when no official English name exists.
 3. Carry over evidence and historical research without treating conversion as verification. Convert calendar entries only when evidence connects them to a confirmed Round and Milestone. Flag ambiguous entries for review.
-4. Check coverage, references and repeat imports before retiring redundant datasets. Keep one authoritative Catalog and improve it incrementally.
+4. Check coverage, references and repeatable builds before retiring redundant datasets. Keep one authoritative Catalog and improve it incrementally.

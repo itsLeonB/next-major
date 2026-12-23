@@ -1,3 +1,5 @@
-# Review Catalog changes in Git before publishing to D1
+# Review YAML in Git and publish the Catalog as static assets
 
-Store Catalog records in Git as YAML so reviewers can read nested fields with less punctuation than JSON. Publish the approved Catalog to [D1](0002-use-cloudflare-d1.md) during deployment. Agents propose changes in pull requests; either maintainer checks the evidence before merging. The two maintainers can use Git’s existing review history instead of running a [separate CMS or custom editor](../research/catalog-review.md), at the cost of maintaining validation and a [change report](../catalog-design.md#review-and-publication).
+Keep readable YAML records in Git. Agents propose changes in pull requests; either maintainer checks the evidence before merging. This gives two maintainers a review history without a [separate CMS](../research/catalog-review.md).
+
+[Build the public Catalog](../catalog-design.md#review-and-publication) as static JSON and deploy it with the app. Reserve [D1](0002-use-cloudflare-d1.md) for private Student data. This removes the Catalog sync step and lets us roll back the app and Catalog together. Updates require a deployment, and the Planner must resolve references without database joins. Reconsider database queries if measured search or download costs justify them.
