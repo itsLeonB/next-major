@@ -1,5 +1,7 @@
 import type { Page, Request } from '@playwright/test';
-import { test, expect, activateStudent, fixtureLoaded, currentSessionId, studentA, studentASecondSession, studentB } from './fixtures/clerk-mock/fixtures';
+import { expect } from '@playwright/test';
+import { clerk } from '@clerk/testing/playwright';
+import { test, signInStudent } from './fixtures/clerk-real/fixtures';
 import { decodeServerFnRequest, encodeServerFnRequest } from './fixtures/server-fn-request';
 import { readServerFnError } from './fixtures/server-fn-response';
 
@@ -7,13 +9,15 @@ const profileWrite = (request: Request) => request.method() === 'POST' && reques
 const preferencesWrite = (request: Request) => request.method() === 'POST' && request.url().includes('/_serverFn/') && Boolean(request.postData()?.includes('"reducedMotion"'));
 
 test.use({ trace: 'off' });
-test.describe('fixture-session study goals with local D1', () => {
+const currentSessionId = (page: Page) => page.evaluate(() => window.Clerk.session?.id);
+
+test.describe('real-Clerk study goals with local D1', () => {
   async function login(page: Page, student: string) {
-    await activateStudent(page, student, 'en', '/explore?lang=en');
+    await signInStudent(page, student, 'en', '/explore?lang=en');
     await expect(page.getByRole('link', { name: 'My plans', exact: true })).toBeVisible();
   }
-  test('first fixture activation and reload keep public Indonesian and motion choices until the first preference save', async ({ page }) => {
-    await activateStudent(page, studentA, 'id', '/explore?lang=id&motion=off');
+  test('first real Clerk login and reload keep public Indonesian and motion choices until the first preference save', async ({ page, studentA }) => {
+    await signInStudent(page, studentA, 'id', '/explore?lang=id&motion=off');
     await page.getByRole('link', { name: 'Rencanaku', exact: true }).click();
     await expect(page.locator('html')).toHaveAttribute('lang', 'id');
     await expect(page.locator('body')).toHaveAttribute('data-motion', 'off');
@@ -33,6 +37,7 @@ test.describe('fixture-session study goals with local D1', () => {
     await page.getByRole('button', { name: 'Account menu', exact: true }).click();
     await page.getByRole('button', { name: 'Sign out', exact: true }).click();
     await expect(page.getByRole('button', { name: 'Get started', exact: true })).toBeVisible();
+    await expect.poll(async () => (await page.context().cookies(page.url())).some(cookie => cookie.name === '__session' && cookie.value)).toBe(false);
   }
   async function fillProfile(page: Page, name = 'Maya') {
     await page.goto('/profile?lang=en');
@@ -44,11 +49,11 @@ test.describe('fixture-session study goals with local D1', () => {
     await page.getByRole('checkbox', { name: 'Canada', exact: true }).check();
   }
   const confirmed = (page: Page) => expect(page.getByRole('status').filter({ hasText: 'Profile saved on the server.' })).toBeVisible();
-  for (const lang of ['id','en']) for (const width of [390,1440]) test('profile, Home hero, language and app/device motion: ' + width + '-' + lang, async ({ page }) => {
+  for (const lang of ['id','en']) for (const width of [390,1440]) test('profile, Home hero, language and app/device motion: ' + width + '-' + lang, async ({ page, studentA }) => {
     await page.setViewportSize({ width, height: 900 });
     await page.emulateMedia({ reducedMotion: 'reduce' });
-    await page.clock.setFixedTime(new Date('2026-07-01T05:00:00Z'));
     await login(page, studentA!); await fillProfile(page);
+    await page.clock.setFixedTime(new Date('2026-07-01T05:00:00Z'));
     await page.getByRole('button', { name: 'Save profile', exact: true }).focus(); await page.keyboard.press('Enter');
     await confirmed(page);
     await expect(page.getByRole('button', { name: 'Save profile', exact: true })).toBeFocused();
@@ -76,10 +81,10 @@ test.describe('fixture-session study goals with local D1', () => {
     expect(await greet.evaluate(el => el.getAnimations({ subtree: true }).length)).toBe(0);
     expect(await page.evaluate(() => localStorage.getItem('nextmajor_journey_v7'))).toBeNull();
   });
-  for (const lang of ['id','en']) for (const width of [390,1440]) test(`whole retained private Home agenda Passport and Plans ${width}-${lang}`, async ({ page }) => {
+  for (const lang of ['id','en']) for (const width of [390,1440]) test(`whole retained private Home agenda Passport and Plans ${width}-${lang}`, async ({ page, studentA }) => {
     await page.setViewportSize({ width, height: 900 }); await page.emulateMedia({ reducedMotion: 'reduce' });
-    await page.clock.setFixedTime(new Date('2026-07-01T05:00:00Z'));
     await login(page, studentA!); await fillProfile(page);
+    await page.clock.setFixedTime(new Date('2026-07-01T05:00:00Z'));
     await page.getByRole('button', { name: 'Save profile', exact: true }).click(); await confirmed(page);
     await page.goto('/explore?lang=en');
     await page.getByRole('button', { name: 'Save MEXT Scholarship', exact: true }).click();
@@ -119,7 +124,7 @@ test.describe('fixture-session study goals with local D1', () => {
     await expect(page.getByRole('dialog')).toContainText(lang === 'en' ? 'Add your own opportunity' : 'Tambahkan peluang sendiri');
   });
 
-  test('duplicate saves and stale edits keep one award; another fixture session loads confirmed goals', async ({ page, browser }) => {
+  test('duplicate saves and stale edits keep one award; another real Clerk session loads confirmed goals', async ({ page, browser, studentA }) => {
     await login(page, studentA!); await fillProfile(page);
     const requestPromise = page.waitForRequest(profileWrite);
     const responsePromise = page.waitForResponse(response => profileWrite(response.request()));
@@ -130,7 +135,7 @@ test.describe('fixture-session study goals with local D1', () => {
     for (const duplicate of await Promise.all([1,2].map(() => page.request.post(request.url(), { data: request.postData()!, headers: request.headers() })))) expect(duplicate.ok()).toBe(true);
     const context = await browser.newContext();
     try {
-      const other = await context.newPage(); await login(other, studentASecondSession);
+      const other = await context.newPage(); await login(other, studentA);
       expect(await currentSessionId(other)).not.toBe(await currentSessionId(page));
       await other.goto('/profile?lang=en');
       await expect(other.getByRole('textbox', { name: 'Preferred name', exact: true })).toHaveValue('Maya');
@@ -145,11 +150,11 @@ test.describe('fixture-session study goals with local D1', () => {
       await page.goto('/?lang=en'); await expect(page.getByRole('region', { name: 'Journey passport', exact: true })).toContainText('30 XP');
     } finally { await context.close(); }
   });
-  test('Home follows the current Plan and shared preparation awards after confirmation', async ({ page }) => {
+  test('Home follows the current Plan and shared preparation awards after confirmation', async ({ page, studentA }) => {
     await page.setViewportSize({ width: 1440, height: 900 });
     await page.emulateMedia({ reducedMotion: 'reduce' });
-    await page.clock.setFixedTime(new Date('2026-07-01T05:00:00Z'));
     await login(page, studentA!); await fillProfile(page);
+    await page.clock.setFixedTime(new Date('2026-07-01T05:00:00Z'));
     await page.getByRole('button', { name: 'Save profile', exact: true }).click(); await confirmed(page);
     await page.goto('/explore?lang=en');
     await expect(page.getByRole('article').first()).toContainText('Your preferred destination');
@@ -177,9 +182,9 @@ test.describe('fixture-session study goals with local D1', () => {
     await expect(page.getByRole('region', { name: 'Journey passport', exact: true })).toContainText('95 XP');
     await expect(page.locator('.home-hero')).toHaveScreenshot(['home', '1440-en-ready-hero.png']);
   });
-  for (const lang of ['id','en']) test(`Home submission next action opens the submitted filter ${lang}`, async ({ page }) => {
+  for (const lang of ['id','en']) test(`Home submission next action opens the submitted filter ${lang}`, async ({ page, studentA }) => {
+    await signInStudent(page, studentA, lang, '/explore?lang=' + lang);
     await page.clock.setFixedTime(new Date('2026-07-01T05:00:00Z'));
-    await activateStudent(page, studentA, lang, '/explore?lang=' + lang);
     await expect(page.getByRole('link', { name: lang === 'en' ? 'My plans' : 'Rencanaku', exact: true })).toBeVisible();
     await page.getByRole('button', { name: (lang === 'en' ? 'Save ' : 'Simpan ') + 'MEXT Scholarship', exact: true }).click();
     await expect(page.getByRole('status').filter({ hasText: lang === 'en' ? 'Saved.' : 'Tersimpan.' })).toBeVisible();
@@ -198,7 +203,7 @@ test.describe('fixture-session study goals with local D1', () => {
     await expect(page.getByRole('group', { name: lang === 'en' ? 'Plan status' : 'Status rencana', exact: true }).getByRole('button', { name: lang === 'en' ? 'Submitted' : 'Terkirim', exact: true })).toHaveAttribute('aria-pressed', 'true');
   });
 
-  test('failed profile save retains the draft and leaves Home and D1 on the confirmed values', async ({ page }) => {
+  test('failed profile save retains the draft and confirmed Home values until retry succeeds', async ({ page, context, studentA }) => {
     await login(page, studentA!); await fillProfile(page);
     await page.getByRole('button', { name: 'Save profile', exact: true }).click(); await confirmed(page);
     await page.getByRole('textbox', { name: 'Preferred name', exact: true }).fill('Keep unsaved');
@@ -206,10 +211,18 @@ test.describe('fixture-session study goals with local D1', () => {
     await page.getByRole('button', { name: 'Save profile', exact: true }).click();
     await expect(page.getByRole('alert')).toContainText('Your draft is kept');
     await expect(page.getByRole('textbox', { name: 'Preferred name', exact: true })).toHaveValue('Keep unsaved');
+    const home = await context.newPage();
+    try {
+      await home.goto('/?lang=en');
+      await expect(home.getByText('Welcome, Maya.', { exact: true })).toBeVisible();
+    } finally { await home.close(); }
     await page.unrouteAll({ behavior: 'wait' });
-    await page.goto('/?lang=en'); await expect(page.getByText('Welcome, Maya.', { exact: true })).toBeVisible();
+    await page.getByRole('button', { name: 'Save profile', exact: true }).click();
+    await confirmed(page);
+    await page.reload();
+    await expect(page.getByRole('textbox', { name: 'Preferred name', exact: true })).toHaveValue('Keep unsaved');
   });
-  test('anonymous and B cannot replay A goals or inject an owner; account changes remove A from the page', async ({ page, browser }) => {
+  test('anonymous and B cannot replay A goals or inject an owner; account changes remove A from the page', async ({ page, browser, studentA, studentB }) => {
     await login(page, studentA!); await fillProfile(page, 'Private A');
     const captured = page.waitForRequest(profileWrite); await page.getByRole('button', { name: 'Save profile', exact: true }).click(); await confirmed(page);
     const request = await captured;
@@ -223,7 +236,7 @@ test.describe('fixture-session study goals with local D1', () => {
       const replay = await b.request.post(request.url(), { data: request.postData()!, headers });
       expect(replay.ok()).toBe(false); expect(await replay.text()).not.toContain('Private A');
       const body = decodeServerFnRequest(request.postData()!);
-      await fixtureLoaded(other);
+      await clerk.loaded({ page: other });
       body.data.initiatingSessionId = await currentSessionId(other);
       expect(body.data.initiatingSessionId).toBeTruthy();
       body.data.studentId = 'forged-owner';
@@ -244,7 +257,7 @@ test.describe('fixture-session study goals with local D1', () => {
       await expect(page.getByRole('main')).not.toContainText('Private A');
     } finally { await b.close(); await guest.close(); }
   });
-  for (const kind of ['profile','preferences']) for (const phase of ['before-send','after-response']) test('pending ' + kind + ' stays bound to A across B sign-in: ' + phase, async ({ page }) => {
+  for (const kind of ['profile','preferences']) for (const phase of ['before-send','after-response']) test('pending ' + kind + ' stays bound to A across B sign-in: ' + phase, async ({ page, studentA, studentB }) => {
     await login(page, studentA!);
     if (kind === 'profile') await fillProfile(page, 'Pending A');
     else {
@@ -268,7 +281,8 @@ test.describe('fixture-session study goals with local D1', () => {
         await expect(page.getByRole('checkbox', { name: 'Japan', exact: true })).toBeDisabled();
         await expect(page.getByRole('checkbox', { name: 'Canada', exact: true })).toBeDisabled();
       }
-      await activateStudent(page, studentB);
+      await signOut(page);
+      await signInStudent(page, studentB);
       expect(await page.evaluate(() => performance.timeOrigin)).toBe(documentOrigin);
       const completed = page.waitForResponse(response => write(response.request()));
       release(); await (await completed).finished();
@@ -287,7 +301,31 @@ test.describe('fixture-session study goals with local D1', () => {
       await expect(page.locator('html')).toHaveAttribute('lang','en'); await expect(page.locator('body')).toHaveAttribute('data-motion','on');
     } finally { release(); await page.unrouteAll({ behavior: 'wait' }); }
   });
-  test('failed preference saves keep choices without applying them or replaying writes on reconnect', async ({ page, context }) => {
+  for (const kind of ['profile', 'preferences'] as const) test(`expired Clerk session rejects ${kind} writes and clears private controls`, async ({ page, studentA, accounts }) => {
+    test.setTimeout(180_000);
+    await login(page, studentA);
+    if (kind === 'profile') await fillProfile(page, 'Expiry private profile');
+    else await page.goto('/settings?lang=en');
+    const write = kind === 'profile' ? profileWrite : preferencesWrite;
+    const captured = page.waitForRequest(write);
+    await page.getByRole('button', { name: kind === 'profile' ? 'Save profile' : 'Save preferences', exact: true }).click();
+    await expect(page.getByRole('status').filter({ hasText: kind === 'profile' ? 'Profile saved on the server.' : 'Preferences saved on the server.' })).toBeVisible();
+    const request = await captured;
+    const session = decodeServerFnRequest(request.postData()!).data.initiatingSessionId;
+    await accounts.revokeSession(String(session));
+    const replay = () => page.request.post(request.url(), { data: request.postData()!, headers: { 'content-type': 'application/json', 'x-tsr-serverfn': 'true', origin: new URL(page.url()).origin } });
+    // Revocation takes effect after the current short-lived Clerk JWT expires.
+    await expect.poll(async () => (await replay()).status(), { timeout: 95_000, intervals: [5000] }).toBe(401);
+    const rejected = await replay();
+    expect((await readServerFnError(rejected)).message).toBe('Sign in required');
+    expect(rejected.headers()['cache-control']).toContain('no-store');
+    await page.reload();
+    await expect(page.getByRole('button', { name: 'Get started', exact: true })).toBeVisible();
+    await expect(page.getByRole('main')).not.toContainText('Expiry private profile');
+    await expect(page.getByRole('button', { name: kind === 'profile' ? 'Save profile' : 'Save preferences', exact: true })).toHaveCount(0);
+  });
+
+  test('failed preference saves keep choices without applying them or replaying writes on reconnect', async ({ page, context, studentA }) => {
     await login(page, studentA!); await page.goto('/settings?lang=en');
     await page.getByRole('combobox', { name: 'Display language', exact: true }).selectOption('id');
     await page.getByRole('checkbox', { name: /^Reduce motion\b/ }).check();
