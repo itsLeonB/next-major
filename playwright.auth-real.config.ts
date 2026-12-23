@@ -9,7 +9,7 @@ try {
 }
 
 export default defineConfig({
-  testDir: './tests', testMatch: ['auth-real.spec.ts', 'personal-calendar-auth.spec.ts', 'private-opportunities-auth.spec.ts', 'goals-auth.spec.ts', 'tasks-auth.spec.ts', 'task-focus.spec.ts'],
+  testDir: './tests', testMatch: ['auth-real.spec.ts', 'personal-calendar-auth.spec.ts', 'private-opportunities-auth.spec.ts', 'goals-auth.spec.ts', 'tasks-auth.spec.ts', 'task-focus.spec.ts', 'plans-auth.spec.ts', 'plan-lifecycle-auth.spec.ts', 'downloads-auth.spec.ts', 'support-auth.spec.ts', 'shell-auth.spec.ts'],
   globalSetup: './tests/auth-real.setup.ts',
   projects: [{ name: 'auth-real' }],
   workers: 1, fullyParallel: false, forbidOnly: true, retries: 0,

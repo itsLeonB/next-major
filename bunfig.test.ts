@@ -29,7 +29,7 @@ test('Playwright discovers browser specs, not Bun tests', () => {
   const output = result.stdout.toString() + result.stderr.toString();
   expect(result.exitCode, output).toBe(0);
   expect(output).toContain('[public]');
-  expect(output).toContain('[features-mocked]');
+  expect(output).not.toContain('[features-mocked]');
   expect(output).toContain('Total:');
   expect(output).not.toMatch(/\.test\.tsx?:\d/);
   expect(output).not.toContain('integration/');
