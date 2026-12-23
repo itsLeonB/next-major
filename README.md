@@ -57,15 +57,17 @@ Browser specs, fixtures, and saved references live in `tests/`. Pure unit tests 
 
 Use `bun run preview` after `bun run build` to inspect the production build yourself. Use `bun run db:generate` for schema changes, then `bun run db:migrate` to apply the generated SQL locally.
 
-## Compare the migration reference
+## Check saved migration references
 
-`tests/reference/legacy/index.html` is the read-only pre-port build, not Start output. Its [archive manifest](tests/reference/legacy/manifest.json) records the original path, source commit, and SHA-256. Earlier manifests keep their historical paths. Never rebuild this artifact or ship it. The old source runtime, stacked styles, Python build, and CommonJS tests are removed.
+Current-app tests read saved screenshots, text, calendar files, and layout data in `tests/reference/`. Their manifests record the original source paths and capture settings as history, not runtime dependencies. The legacy UI archive and its capture tools no longer exist.
 
-`assets/` retains reviewed source/history data and artwork. `assets/mascot.js` and `assets/mascot.css` remain immutable artwork provenance only; neither the app nor captures execute them. `bun run assets` copies static artwork and extracts embedded logos for serving; images do not enter D1.
+The original build was `dist/index.html` at source commit `4dc1b942341912c73e571bddf9115cea0392416044b9b8b3d6e97e4262426d40`, with SHA-256 `c2e12ba68dc45a2b2ac76270b1392850955cbbe287344a4401cd429db874325f`. Git history retains that build and its archive manifest.
 
-Run `bun run reference:capture` to capture the archive into `/tmp/nextmajor-reference`, or pass an output directory. Other `scripts/capture-*-reference.ts` helpers use the same archive. Capture metadata records Chromium, viewport, language, clock, and browser settings. Keep committed PNG, text, and ICS goldens unchanged. Do not use Playwright’s snapshot update flag to accept a new-app regression.
+`assets/` retains reviewed source/history data and artwork. `assets/mascot.js` and `assets/mascot.css` remain immutable artwork provenance only; the app does not execute them. `bun run assets` copies static artwork and extracts embedded logos for serving; images do not enter D1.
 
-The visual suite compares the sidebar, topbar, and MEXT card at 390 px and 1440 px in both languages. Shell comparisons allow no changed pixels. Card comparisons allow 1% at a 0.3 color threshold for Chromium’s text and compositing noise. Both capture paths place the card at the same integer coordinates and hide only surrounding content; they do not hide card content. Full-page and Home captures retain the original layout and mascot artwork for review. Motion tests run separately with animations enabled.
+Keep committed PNG, text, ICS, and layout references unchanged. Do not use Playwright’s snapshot update flag to accept a current-app regression. `tests/catalog-visual.spec.ts` checks current Catalog layout at 24 viewport sizes in both languages without running the old UI.
+
+The visual suite compares the sidebar, topbar, and MEXT card at 390 px and 1440 px in both languages. Shell comparisons allow no changed pixels. Card comparisons allow 1% at a 0.3 color threshold for Chromium’s text and compositing noise. The current-app card check uses the saved reference’s integer coordinates and hides only surrounding content, not card content. Full-page and Home captures retain the original layout and mascot artwork for review. Motion tests run separately with animations enabled.
 
 ## Keep the preview local
 

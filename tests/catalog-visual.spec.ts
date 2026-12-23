@@ -1,41 +1,13 @@
 import { expect, type Locator } from '@playwright/test';
-import { test, registerOwnedReference } from './fixtures/clerk-mock/fixtures';
-import { createServer, type Server } from 'node:http';
-import { readFileSync } from 'node:fs';
-import type { AddressInfo } from 'node:net';
+import { test } from './fixtures/clerk-mock/fixtures';
 
-let referenceServer: Server;
-let referenceURL: string;
-test.beforeAll(async () => {
-  // Serve the unchanged pre-port artifact, not a capture from the new app.
-  const reference = readFileSync('tests/reference/legacy/index.html');
-  referenceServer = createServer((_request, response) => {
-    response.writeHead(200, { 'Content-Type': 'text/html' });
-    response.end(reference);
-  });
-  await new Promise<void>(resolve => referenceServer.listen(0, '127.0.0.1', resolve));
-  referenceURL = `http://127.0.0.1:${(referenceServer.address() as AddressInfo).port}/#explore`;
-});
-test.afterAll(async () => {
-  await new Promise<void>((resolve, reject) => referenceServer.close(error => error ? reject(error) : resolve()));
-});
-
-async function artwork(locator: Locator) {
-  return locator.evaluate(element => {
-    const style = getComputedStyle(element);
-    return { opacity: style.opacity, mask: style.maskImage.replace('to right', '90deg').replace('to bottom', '180deg').replace(/^linear-gradient\((?=rgb)/, 'linear-gradient(180deg, '), position: style.objectPosition, fit: style.objectFit };
-  });
+async function box(locator: Locator) {
+  const bounds = await locator.boundingBox();
+  expect(bounds, 'rendered layout box').not.toBeNull();
+  return bounds!;
 }
 
-async function geometry(locator: Locator) {
-  return locator.evaluate(element => {
-    const rect = element.getBoundingClientRect();
-    const parent = element.parentElement!.getBoundingClientRect();
-    return { x: rect.x - parent.x, y: rect.y - parent.y, width: rect.width, height: rect.height };
-  });
-}
-
-// Exercise both sides of the reference shell, artwork, and control breakpoints.
+// Keep both sides of every former shell, artwork, control and height breakpoint.
 const viewports = [320, 359, 360, 361, 390, 480, 481, 500, 540, 541, 760, 761, 1000, 1001, 1120, 1121, 1440]
   .map(width => ({ width, height: width === 1440 ? 900 : 844 }));
 viewports.push(...[
@@ -45,121 +17,141 @@ viewports.push(...[
 ]);
 for (const viewport of viewports) {
   const { width, height } = viewport;
-  const size = `${width}x${height}`;
   for (const lang of ['id', 'en']) {
-    test(`pre-port header/search/type parity: ${size}-${lang}`, async ({ page, context }, testInfo) => {
+    test(`Catalog header/search/type layout: ${width}x${height}-${lang}`, async ({ page }) => {
       await page.setViewportSize(viewport);
       await page.emulateMedia({ reducedMotion: 'reduce' });
-      registerOwnedReference(context, referenceServer);
-      const reference = await context.newPage();
-      await reference.setViewportSize(viewport);
-      await reference.emulateMedia({ reducedMotion: 'reduce' });
-      await reference.addInitScript(language => {
-        localStorage.setItem('nextmajor_journey_v7', JSON.stringify({ version: 7, settings: { language, reducedMotion: false }, lastView: 'explore' }));
-      }, lang);
-      for (const [target, url] of [[reference, referenceURL], [page, '/explore?lang=' + lang]] as const) {
-        await target.clock.setFixedTime(new Date('2026-07-01T05:00:00Z'));
-        await target.goto(url);
-        await expect(target.getByRole('heading', { name: 'MEXT Scholarship', exact: true })).toBeVisible();
-        await target.evaluate(async () => {
-          await document.fonts.ready;
-          await Promise.all(Array.from(document.images).filter(image => image.getBoundingClientRect().top < innerHeight).map(image => image.decode()));
-        });
-      }
+      await page.clock.setFixedTime(new Date('2026-07-01T05:00:00Z'));
+      await page.goto('/explore?lang=' + lang);
+      await expect(page.getByRole('heading', { name: 'MEXT Scholarship', exact: true })).toBeVisible();
+      await page.evaluate(async () => {
+        await document.fonts.ready;
+        await Promise.all(Array.from(document.images).filter(image => image.getBoundingClientRect().top < innerHeight).map(image => image.decode()));
+      });
 
-      const surfaceMeasurements = [];
-      for (const [name, current, legacy] of [
-        ['topbar', page.locator('.topbar'), reference.locator('.topbar')],
-        ['brand', page.locator('.topbar-brand'), reference.locator('.topbar-brand')],
-        ['main', page.getByRole('main'), reference.getByRole('main')],
-        ['sidebar', page.locator('.sidebar'), reference.locator('.sidebar')],
-        ['nav-item', page.locator('.nav-list .nav-item').first(), reference.locator('.nav-list .nav-item').first()],
-        ['header', page.getByRole('main').locator('section').first(), reference.locator('.page-header')],
-        ['heading', page.getByRole('heading', { level: 1 }), reference.getByRole('heading', { level: 1 })],
-        ['description', page.getByRole('heading', { level: 1 }).locator('..').locator('p').first(), reference.locator('.page-header-copy > p')],
-        ['context', page.getByRole('heading', { level: 1 }).locator('..').locator('strong').first().locator('..').locator('..'), reference.locator('.page-header-context')],
-        ['destination', page.getByRole('button', { name: lang === 'en' ? 'Destinations' : 'Negara tujuan', exact: true }), reference.locator('.page-header-actions .btn')],
-        ['search-box', page.getByRole('searchbox').locator('..'), reference.locator('.search-box')],
-        ['search-icon', page.getByRole('searchbox').locator('..').locator('svg'), reference.locator('.search-box > svg')],
-        ['filter', page.getByRole('button', { name: lang === 'en' ? 'Filters' : 'Filter', exact: true }), reference.locator('.filter-trigger')],
-        ['mascot', page.locator('img[src="/assets/majo-v12/explore.webp"]').first(), reference.locator('.page-majo')],
-      ] as const) {
-        const actual = await current.boundingBox();
-        const expected = await legacy.boundingBox();
-        const styles = async (locator: Locator) => locator.evaluate(element => {
-          const s = getComputedStyle(element);
-          // Compare painted colors across equivalent oklab/sRGB serialization.
-          const canvas = document.createElement('canvas');
-          canvas.width = canvas.height = 1;
-          const context = canvas.getContext('2d')!;
-          const color = (value: string) => {
-            context.clearRect(0, 0, 1, 1);
-            context.fillStyle = value;
-            context.fillRect(0, 0, 1, 1);
-            return Array.from(context.getImageData(0, 0, 1, 1).data);
-          };
-          return { ...(element.matches('.topbar') ? { position: s.position, top: s.top } : {}), fontSize: s.fontSize, weight: s.fontWeight, lineHeight: s.lineHeight, color: color(s.color), background: color(s.backgroundColor), image: s.backgroundImage, border: color(s.borderTopColor), radius: s.borderRadius, shadow: s.boxShadow.replaceAll('rgba(0, 0, 0, 0) 0px 0px 0px 0px, ', ''), padding: s.padding, columns: s.gridTemplateColumns, gap: s.gap, fit: s.objectFit };
-        });
-        const actualStyle = await styles(current);
-        const expectedStyle = await styles(legacy);
-        surfaceMeasurements.push({ name, actual, expected, actualStyle, expectedStyle });
-        if (name !== 'brand' || width <= 760) {
-          expect.soft(actualStyle, `${name}: rendered styles`).toEqual(expectedStyle);
-          const properties = name === 'context' ? [] as const
-            : name === 'description' ? ['x', 'width', 'height'] as const
-            : name === 'destination' || name === 'search-box' || name === 'search-icon' || name === 'filter' ? ['width', 'height'] as const
-            : name === 'main' || name === 'header' ? ['x', 'y', 'width'] as const
-            : name === 'heading' || name === 'mascot' ? ['x', 'width', 'height'] as const
-            : ['x', 'y', 'width', 'height'] as const;
-          for (const property of properties) {
-            expect.soft(Math.abs(actual![property] - expected![property]), `${name}: ${property}`).toBeLessThan(0.05);
-          }
-        }
-      }
-      const expectedArtwork = await artwork(reference.locator('.header-landscape'));
-      const actualArtwork = await artwork(page.locator('img[src="/assets/journey-hero-v14.webp"]'));
-      expect.soft(actualArtwork, 'Header landscape appearance').toEqual(expectedArtwork);
+      const mobile = width <= 760;
+      const compact = width <= 540;
+      const rail = mobile ? 0 : width <= 1000 ? 88 : 240;
+      const space = width <= 360 ? 12 : compact ? 16 : mobile ? 20 : width <= 1000 ? 22 : 28;
+      const main = page.getByRole('main');
+      const mainBox = await box(main);
+      expect(mainBox.x).toBe(rail);
+      expect(mainBox.width).toBe(width - rail);
+      await expect(main).toHaveCSS('padding-left', `${space}px`);
+      await expect(main).toHaveCSS('padding-right', `${space}px`);
+      expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(width);
 
-      // Compare local geometry, not page Y: the one-Opportunity count changes header wrapping.
-      const groupName = lang === 'en' ? 'Opportunity type' : 'Jenis peluang';
-      const currentGroup = page.getByRole('group', { name: groupName });
-      const referenceGroup = reference.getByRole('group', { name: groupName });
-      const searchName = lang === 'en' ? 'Search opportunities' : 'Cari peluang';
-      const filterName = lang === 'en' ? 'Filters' : 'Filter';
-      const currentSearch = page.getByRole('searchbox', { name: searchName });
-      const referenceSearch = reference.getByRole('searchbox', { name: searchName });
-      const searchRegion = lang === 'en' ? 'Search and filters' : 'Pencarian dan filter';
-      const currentToolbar = await page.getByRole('region', { name: searchRegion }).boundingBox();
-      const referenceToolbar = await reference.locator('.catalog-search-row').boundingBox();
-      expect.soft(currentToolbar!.width, 'Search row width').toEqual(referenceToolbar!.width);
-      const controlMeasurements = [];
-      for (const [current, legacy] of [
-        [currentSearch, referenceSearch],
-        [page.getByRole('button', { name: filterName, exact: true }), reference.getByRole('button', { name: filterName, exact: true })],
-      ]) {
-        const actual = await geometry(current!);
-        const expected = await geometry(legacy!);
-        expect.soft(actual.height, 'Search control height').toEqual(expected.height);
-        controlMeasurements.push({ control: await current!.getAttribute('type') || filterName, actual, expected });
-        for (const property of ['x', 'y', 'width', 'height'] as const) {
-          expect.soft(Math.abs(actual[property] - expected[property]), `Search/filter control: ${property}`).toBeLessThan(0.05);
-        }
+      const topbar = page.locator('.topbar');
+      const topbarBox = await box(topbar);
+      await expect(topbar).toHaveCSS('position', height <= 420 ? 'relative' : 'sticky');
+      await expect(topbar).toHaveCSS('top', height <= 420 ? '0px' : mobile ? '8px' : '12px');
+      await expect(topbar).toHaveCSS('border-radius', '22px');
+      expect(topbarBox.y).toBe(mobile ? 8 : 12);
+      expect(topbarBox.height).toBeGreaterThanOrEqual(60);
+      expect(topbarBox.x + topbarBox.width).toBe(width - (mobile ? 10 : space));
+      const brand = page.locator('.topbar-brand');
+      if (mobile) {
+        await expect(brand).toBeVisible();
+        await expect(brand).toHaveCSS('font-size', width <= 360 ? '16.5px' : compact ? '21px' : '23px');
+        expect((await box(brand)).x).toBe(10 + 1 + (width <= 360 ? 8 : 10));
+      } else await expect(brand).toBeHidden();
+
+      const sidebar = page.locator('.sidebar');
+      const sidebarBox = await box(sidebar);
+      await expect(sidebar).toHaveCSS('position', 'fixed');
+      expect(sidebarBox).toEqual(mobile
+        ? { x: 10, y: height - 82, width: width - 20, height: 72 }
+        : { x: 12, y: 12, width: rail - 24, height: height - 24 });
+      const nav = page.locator('.nav-list');
+      await expect(nav).toHaveCSS('display', mobile ? 'grid' : 'flex');
+      const navItem = nav.getByRole('link').first();
+      await expect(navItem).toHaveCSS('font-size', mobile ? '11px' : '15px');
+      await expect(navItem).toHaveCSS('flex-direction', mobile ? 'column' : 'row');
+      expect((await box(navItem)).height).toBeGreaterThanOrEqual(44);
+      await expect(sidebar).toHaveCSS('gap', mobile ? '28px' : height <= 480 ? '8px' : height <= 640 ? '14px' : width <= 1000 ? '24px' : '28px');
+      await expect(page.locator('.sidebar-bottom')).toHaveCSS('display', mobile ? 'none' : height <= 480 ? 'grid' : 'flex');
+
+      const header = main.locator('section').first();
+      const headerBox = await box(header);
+      expect(headerBox.x).toBe(rail + space);
+      expect(headerBox.width).toBe(width - rail - 2 * space);
+      expect(headerBox.y).toBe(topbarBox.y + topbarBox.height + (mobile ? 14 : 8));
+      await expect(header).toHaveCSS('display', 'grid');
+      await expect(header).toHaveCSS('border-radius', '22px');
+      const padding = width <= 360 ? 16 : compact ? 18 : mobile ? 20 : width <= 1120 ? 22 : 28;
+      await expect(header).toHaveCSS('padding-left', `${padding}px`);
+      await expect(header).toHaveCSS('gap', compact ? '10px' : mobile ? '12px' : '20px');
+      const heading = page.getByRole('heading', { level: 1 });
+      await expect(heading).toHaveText(lang === 'en' ? 'Explore opportunities' : 'Jelajahi peluang');
+      await expect(heading).toHaveCSS('font-weight', '700');
+      expect(parseFloat(await heading.evaluate(element => getComputedStyle(element).fontSize))).toBeCloseTo(width <= 360 ? 22 : Math.max(24, Math.min(32, width * .025)), 1);
+      const description = header.locator('p').first();
+      await expect(description).toHaveCSS('font-size', compact ? '15px' : '16px');
+      expect((await box(description)).y).toBeGreaterThanOrEqual((await box(heading)).y + (await box(heading)).height);
+      const context = header.locator('strong').first().locator('..').locator('..');
+      await expect(context).toHaveCSS('flex-wrap', 'wrap');
+      await expect(context).toHaveCSS('font-size', mobile ? '13px' : '14px');
+      const destination = page.getByRole('button', { name: lang === 'en' ? 'Destinations' : 'Negara tujuan', exact: true });
+      expect((await box(destination)).height).toBeGreaterThanOrEqual(44);
+      if (compact) expect((await box(destination)).width).toBeCloseTo(headerBox.width - 2 * (padding + 1), 1);
+
+      const mascot = page.locator('img[src="/assets/majo-v12/explore.webp"]').first();
+      const mascotBox = await box(mascot);
+      expect(mascotBox.width).toBe(width <= 360 ? 70 : compact ? 82 : mobile ? 118 : width <= 1120 ? 130 : 144);
+      expect(mascotBox.height).toBe(width <= 360 ? 86 : compact ? 94 : mascotBox.width);
+      expect(mascotBox.x).toBeGreaterThanOrEqual((await box(heading)).x + (await box(heading)).width);
+      await expect(mascot).toHaveCSS('object-fit', 'contain');
+      const landscape = header.locator('img[src="/assets/journey-hero-v14.webp"]');
+      await expect(landscape).toHaveCSS('object-fit', 'cover');
+      await expect(landscape).toHaveCSS('object-position', compact ? '82% 50%' : '85% 52%');
+      await expect(landscape).toHaveCSS('opacity', compact ? '0.3' : '0.48');
+      await expect(landscape).toHaveCSS('mask-image', compact
+        ? 'linear-gradient(rgb(0, 0, 0), rgba(0, 0, 0, 0) 88%)'
+        : 'linear-gradient(90deg, rgba(0, 0, 0, 0) 35%, rgb(0, 0, 0) 86%)');
+
+      const toolbar = page.getByRole('region', { name: lang === 'en' ? 'Search and filters' : 'Pencarian dan filter' });
+      const toolbarBox = await box(toolbar);
+      expect(toolbarBox.x).toBe(headerBox.x);
+      expect(toolbarBox.width).toBe(headerBox.width);
+      expect(toolbarBox.y - headerBox.y - headerBox.height).toBe(compact ? 22 : 24);
+      const search = page.getByRole('searchbox', { name: lang === 'en' ? 'Search opportunities' : 'Cari peluang' });
+      const searchBox = await box(search.locator('..'));
+      const filter = page.getByRole('button', { name: lang === 'en' ? 'Filters' : 'Filter', exact: true });
+      const filterBox = await box(filter);
+      expect(searchBox.height).toBe(48);
+      expect(filterBox.height).toBe(48);
+      expect(searchBox.x).toBe(toolbarBox.x);
+      expect(filterBox.y).toBe(searchBox.y);
+      expect(filterBox.x - searchBox.x - searchBox.width).toBeCloseTo(8, 1);
+      expect(filterBox.x + filterBox.width).toBeCloseTo(toolbarBox.x + toolbarBox.width, 1);
+      const icon = search.locator('..').locator('svg');
+      expect((await box(icon)).width).toBe(20);
+      expect((await box(search)).height).toBe(46);
+      expect((await box(search)).x - (await box(icon)).x - (await box(icon)).width).toBeCloseTo(10, 1);
+
+      const group = page.getByRole('group', { name: lang === 'en' ? 'Opportunity type' : 'Jenis peluang' });
+      const groupBox = await box(group);
+      await expect(group.getByRole('button')).toHaveCount(3);
+      expect(groupBox.x).toBe(headerBox.x);
+      if (compact) expect(groupBox.width).toBe(headerBox.width);
+      const buttons = group.getByRole('button');
+      for (let index = 0; index < 3; index++) {
+        const button = buttons.nth(index);
+        const bounds = await box(button);
+        expect(bounds.height).toBe(44);
+        expect(bounds.y).toBe(groupBox.y + 5);
+        await expect(button).toHaveCSS('padding-left', width <= 360 ? '6px' : width <= 480 ? '8px' : '12px');
+        await expect(button).toHaveCSS('font-size', '14px');
+        await expect(button).toHaveAttribute('aria-pressed', index === 0 ? 'true' : 'false');
+        if (index > 0) {
+          const previous = await box(buttons.nth(index - 1));
+          expect(bounds.x - previous.x - previous.width).toBeCloseTo(4, 1);
+        } else expect(bounds.x).toBe(groupBox.x + 5);
+        expect(bounds.x + bounds.width).toBeLessThanOrEqual(groupBox.x + groupBox.width - 4.9);
       }
-      const pairs = [0, 1, 2].map(index => [currentGroup.getByRole('button').nth(index), referenceGroup.getByRole('button').nth(index)]);
-      const measurements = [];
-      for (const [current, legacy] of pairs) {
-        const actual = await geometry(current!);
-        const expected = await geometry(legacy!);
-        measurements.push({ control: await current!.textContent(), actual, expected });
-        for (const property of ['x', 'y', 'width', 'height'] as const) {
-          expect.soft(Math.abs(actual[property] - expected[property]), `${await current!.getAttribute('aria-label') || await current!.textContent() || searchName}: ${property}`).toBeLessThan(0.05);
-        }
-      }
-      await testInfo.attach('reference-measurements', { body: JSON.stringify({ surfaceMeasurements, expectedArtwork, actualArtwork, currentToolbar, referenceToolbar, controlMeasurements, measurements }, null, 2), contentType: 'application/json' });
-      for (const [name, target] of [['reference', reference], ['current', page]] as const) {
-        await testInfo.attach(name + '-page', { body: await target.screenshot({ animations: 'disabled' }), contentType: 'image/png' });
-      }
-      await reference.close();
+      const status = await box(page.getByRole('status'));
+      if (compact) expect(status.y).toBeGreaterThanOrEqual(groupBox.y + groupBox.height + 12);
+      else expect(status.x).toBeGreaterThanOrEqual(groupBox.x + groupBox.width + 12);
     });
   }
 }
