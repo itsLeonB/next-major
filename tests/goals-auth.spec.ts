@@ -92,11 +92,11 @@ test.describe('real-Clerk study goals with local D1', () => {
     await expect(page.getByRole('status').filter({ hasText: 'Target updated' })).toBeVisible();
     const planPath = new URL(page.url()).pathname;
     await page.goto('/?lang=' + lang);
-    await expect(page.getByRole('heading', { name: lang === 'en' ? 'Your nearest targets' : 'Target terdekatmu', exact: true })).toBeVisible();
+    await expect(page.getByRole('heading', { name: lang === 'en' ? 'Your upcoming targets' : 'Target terdekatmu', exact: true })).toBeVisible();
     await expect(page.getByRole('region', { name: lang === 'en' ? 'Journey passport' : 'Paspor perjalanan', exact: true })).toContainText('70 XP');
     await page.evaluate(() => document.fonts.ready);
     await expect(page.getByRole('main')).toHaveScreenshot(['retained', `${width}-${lang}-planned-home.png`]);
-    await expect(page.getByRole('heading', { name: lang === 'en' ? 'Your nearest targets' : 'Target terdekatmu', exact: true }).locator('..').locator('..').locator('..')).toHaveScreenshot(['retained', `${width}-${lang}-planned-agenda.png`]);
+    await expect(page.getByRole('heading', { name: lang === 'en' ? 'Your upcoming targets' : 'Target terdekatmu', exact: true }).locator('..').locator('..').locator('..')).toHaveScreenshot(['retained', `${width}-${lang}-planned-agenda.png`]);
     await expect(page.getByRole('link').filter({ hasText: lang === 'en' ? 'Choose opportunities' : 'Pilih peluang' })).toHaveAttribute('href', /\/explore/);
     for (const stage of [lang === 'en' ? 'Prepare applications' : 'Siapkan aplikasi', lang === 'en' ? 'Record submission' : 'Catat pengiriman']) await expect(page.getByRole('link').filter({ hasText: stage })).toHaveAttribute('href', new RegExp(planPath));
     await page.getByRole('button', { name: lang === 'en' ? 'Guide' : 'Panduan', exact: true }).filter({ visible: true }).click();

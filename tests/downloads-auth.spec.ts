@@ -59,8 +59,6 @@ test.describe('private downloads: real Clerk sessions and isolated D1', () => {
     const trigger = plan.getByRole('button',{ name: lang === 'en' ? 'Need help with your essay?' : 'Butuh bantuan menulis esai?',exact: true });
     await trigger.click(); const outline = page.getByRole('dialog',{ name: lang === 'en' ? 'Start with a real story.' : 'Mulai dari cerita yang nyata.',exact: true });
     await expect(outline.getByRole('heading',{ name: lang === 'en' ? 'Start with a real story.' : 'Mulai dari cerita yang nyata.',exact: true })).toBeFocused();
-    await page.evaluate(() => document.fonts.ready);
-    await expect(outline.locator('.whitespace-pre-wrap')).toHaveScreenshot(['downloads',`${width}-${lang}-template.png`]);
     await expect(page.locator('[role="dialog"][inert]')).toHaveCount(1);
     file = await download(page,() => outline.getByRole('button',{ name: lang === 'en' ? 'Download outline' : 'Unduh kerangka',exact: true }).click());
     expect(file.suggestedFilename()).toBe(lang === 'en' ? 'NextMajor_Essay_Outline.txt' : 'NextMajor_Kerangka_Esai.txt');
@@ -68,8 +66,12 @@ test.describe('private downloads: real Clerk sessions and isolated D1', () => {
     await expect(outline.getByRole('status')).not.toBeEmpty(); await page.keyboard.press('Escape'); await expect(trigger).toBeFocused();
     await page.keyboard.press('Escape');
     const entry = page.getByRole('button',{ name: lang === 'en' ? 'Open essay outline' : 'Buka kerangka esai',exact: true });
+    await entry.locator('..').evaluate(element => element.scrollIntoView({ block: 'center', behavior: 'instant' }));
     await expect(entry.locator('..')).toHaveScreenshot(['downloads',`${width}-${lang}-tip.png`]);
-    await entry.click(); await outline.getByRole('button',{ name: lang === 'en' ? 'Back' : 'Kembali',exact: true }).click(); await expect(entry).toBeFocused();
+    await entry.click();
+    await page.evaluate(() => document.fonts.ready);
+    await expect(outline.locator('.whitespace-pre-wrap')).toHaveScreenshot(['downloads',`${width}-${lang}-template.png`]);
+    await outline.getByRole('button',{ name: lang === 'en' ? 'Back' : 'Kembali',exact: true }).click(); await expect(entry).toBeFocused();
     await entry.click(); await page.mouse.click(2,2); await expect(outline).toHaveCount(0); await expect(entry).toBeFocused();
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
   });

@@ -75,6 +75,7 @@ test.describe('tasks: real Clerk and isolated local D1', () => {
       await expect(tasks.getByRole('button', { name: lang === 'en' ? 'To do' : 'Belum selesai', exact: true })).toBeFocused();
       await page.reload(); await expect(tasks.getByRole('checkbox')).toHaveCount(2);
       await page.evaluate(() => document.fonts.ready);
+      await tasks.evaluate(element => element.scrollIntoView({ block: 'center', behavior: 'instant' }));
       await expect(tasks).toHaveScreenshot(['tasks', `${width}-${lang}-open.png`]);
       for (const [filter, name] of [['done', lang === 'en' ? 'Completed' : 'Selesai'], ['all', lang === 'en' ? 'All' : 'Semua']]) {
         const button = tasks.getByRole('button', { name, exact: true });
