@@ -26,8 +26,8 @@ test('public/features config never loads keys, auth setup or default Wrangler st
     assert.equal(config.projects[0].use.baseURL, 'http://127.0.0.1:4398');
     for (const project of config.projects) assert.equal(project.dependencies, undefined);
     assert(config.testIgnore.includes('**/auth-real*.spec.ts'));
-    assert.deepEqual(config.projects[0].testIgnore, ['**/*-auth.spec.ts', '**/auth-real*.spec.ts']);
-    assert.deepEqual(config.projects[1].testIgnore, ['**/personal-calendar-auth.spec.ts', '**/private-opportunities-auth.spec.ts']);
+    assert.deepEqual(config.projects[0].testIgnore, ['**/*-auth.spec.ts', '**/auth-real*.spec.ts', '**/task-focus.spec.ts']);
+    assert.deepEqual(config.projects[1].testIgnore, ['**/personal-calendar-auth.spec.ts', '**/private-opportunities-auth.spec.ts', '**/goals-auth.spec.ts', '**/tasks-auth.spec.ts']);
   `]);
   expect(result.exitCode, new TextDecoder().decode(result.stderr)).toBe(0);
 });
