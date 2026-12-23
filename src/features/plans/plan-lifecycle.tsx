@@ -15,7 +15,7 @@ import { usePlanAccount, usePendingFocus } from './use-plan-account';
 import { RewardFeedback } from './reward-feedback';
 import type { Plan } from './plan-preparation';
 
-function useLifecycle(plan: Plan, confirmed?: () => void) {
+function useLifecycle(plan: Plan, confirmed?: () => void, owner?: React.RefObject<string | null>) {
   const { lang } = Route.useSearch();
   const { sessionId, account, refresh } = usePlanAccount();
   const [feedback, setFeedback] = useState<{ message: string; gained: number; sequence: number } | null>(null);
@@ -27,7 +27,8 @@ function useLifecycle(plan: Plan, confirmed?: () => void) {
     },
     onSuccess: async (result, input) => {
       await refresh(input.initiatingSessionId);
-      if (account.current !== input.initiatingSessionId) return;
+      // Refresh can remove the archive control before the owning Plan or list gets confirmation.
+      if ((owner ?? account).current !== input.initiatingSessionId) return;
       const messages = {
         target: ['Target diperbarui', 'Target updated'], submit: ['Satu langkah besar tercatat', 'One big step recorded'],
         undo: ['Status dikembalikan ke persiapan. Riwayat XP tidak diulang.', 'Status returned to preparation. XP history is not repeated.'],
@@ -112,12 +113,12 @@ export function PlanSubmission({ plan }: { plan: Plan }) {
     </Dialog>
   </>;
 }
-export function PlanArchive({ plan, onArchived }: { plan: Plan; onArchived: () => void }) {
+export function PlanArchive({ plan, onArchived, owner }: { plan: Plan; onArchived: () => void; owner: React.RefObject<string | null> }) {
   const { lang } = Route.useSearch();
   const t = (id: string, en: string) => lang === 'en' ? en : id;
   const [open, setOpen] = useState(false);
   const trigger = useRef<HTMLButtonElement>(null);
-  const mutation = useLifecycle(plan, () => { setOpen(false); onArchived(); });
+  const mutation = useLifecycle(plan, () => { setOpen(false); onArchived(); }, owner);
   return <Dialog open={open} onOpenChange={value => { if (!mutation.isPending) setOpen(value); }}>
     <DialogTrigger render={<Button ref={trigger} variant="ghost" className="mr-auto" disabled={plan.archived}/> }><Icon name="archive"/>{t('Arsipkan', 'Archive')}</DialogTrigger>
     <CatalogModal language={lang} finalFocus={trigger} title={t('Simpan dulu untuk nanti?', 'Save this for later?')} description={plan.source.name} footer={<><DialogClose render={<Button variant="outline" disabled={mutation.isPending}/>}>{t('Tetap di rencana', 'Keep in my plans')}</DialogClose><Button disabled={mutation.isPending} onClick={event => { mutation.focus.current = event.currentTarget; mutation.save({ action: 'archive', archived: true }); }}>{t('Arsipkan rencana', 'Archive plan')}</Button></>}>
@@ -126,8 +127,8 @@ export function PlanArchive({ plan, onArchived }: { plan: Plan; onArchived: () =
     </CatalogModal>
   </Dialog>;
 }
-export function RestorePlan({ plan, onRestored }: { plan: Plan; onRestored: () => void }) {
+export function RestorePlan({ plan, onRestored, owner }: { plan: Plan; onRestored: () => void; owner?: React.RefObject<string | null> }) {
   const { lang } = Route.useSearch();
-  const mutation = useLifecycle(plan, onRestored);
+  const mutation = useLifecycle(plan, onRestored, owner);
   return <div><Button variant="outline" disabled={mutation.isPending} onClick={event => { mutation.focus.current = event.currentTarget; mutation.save({ action: 'archive', archived: false }); }}>{lang === 'en' ? 'Restore' : 'Pulihkan'}</Button><LifecycleFeedback mutation={mutation}/></div>;
 }

@@ -1,6 +1,6 @@
 import { expect, type Page, type Request } from '@playwright/test';
 import { test, signInStudent, sql } from './fixtures/clerk-real/fixtures';
-import { currentSessionId, signOutStudent } from './fixtures/clerk-login';
+import { activateLatestSession, currentSessionId, signOutStudent } from './fixtures/clerk-login';
 import { decodeServerFnRequest, encodeServerFnRequest } from './fixtures/server-fn-request';
 import { readServerFnError } from './fixtures/server-fn-response';
 
@@ -49,6 +49,41 @@ test.describe('Plan lifecycle features with real Clerk sessions and local D1', (
     expect(new URL(page.url()).pathname).toBe(original);
     await expect(page.getByRole('textbox', { name: 'Notes to yourself', exact: true })).toHaveValue('Keep archived preparation');
     await expect(page.getByRole('checkbox', { name: 'Review official requirements', exact: true })).toBeChecked();
+  });
+
+  test('archive closes the Plan and restore returns focus while other Planner reads finish late', async ({ page, studentA }) => {
+    await login(page, studentA); await createPlan(page);
+    for (const archive of [true, false]) {
+      if (archive) await page.getByRole('button', { name: 'Archive', exact: true }).click();
+      else {
+        await expect(page).toHaveURL(/\/plans(?:\?|$)/);
+        await page.reload();
+        await page.locator('[data-plan-filter="archived"]').click();
+      }
+      const action = page.getByRole('button', { name: archive ? 'Archive plan' : 'Restore', exact: true });
+      await expect(action).toBeVisible();
+      let release!: () => void;
+      const gate = new Promise<void>(resolve => { release = resolve; });
+      let held = 0;
+      await page.route('**/_serverFn/**', async route => {
+        const request = route.request();
+        if (request.method() !== 'GET' || !decodeURIComponent(request.url()).includes('initiatingSessionId')) return route.continue();
+        const response = await route.fetch();
+        if (!(await response.text()).includes('MEXT Scholarship')) { held++; await gate; }
+        await route.fulfill({ response });
+      });
+      try {
+        await action.click();
+        await expect.poll(() => held).toBeGreaterThan(0);
+        await expect(action).toHaveCount(0);
+      } finally { release(); await page.unrouteAll({ behavior: 'wait' }); }
+      await expect(page.getByRole('dialog')).toHaveCount(0);
+      if (!archive) {
+        const open = page.getByRole('link', { name: 'Open plan', exact: true });
+        await expect(open).toBeVisible();
+        await expect(open).toBeFocused();
+      }
+    }
   });
 
   test('retained unknown submission date renders in cards, archive and preparation in ID/EN', async ({ page, studentA }) => {
@@ -148,6 +183,8 @@ test.describe('Plan lifecycle features with real Clerk sessions and local D1', (
       await submission.getByRole('button', { name: lang === 'en' ? 'Save submission' : 'Simpan pengiriman', exact: true }).click(); await expect(submission).toHaveCount(0);
       await page.getByRole('dialog', { name: 'Reviewed MEXT', exact: true }).getByRole('button', { name: lang === 'en' ? 'Archive' : 'Arsipkan', exact: true }).click();
       await page.getByRole('dialog', { name: lang === 'en' ? 'Save this for later?' : 'Simpan dulu untuk nanti?', exact: true }).getByRole('button', { name: lang === 'en' ? 'Archive plan' : 'Arsipkan rencana', exact: true }).click();
+      await expect(page.getByRole('dialog')).toHaveCount(0);
+      await expect(page).toHaveURL(/\/plans(?:\?|$)/);
       await publish('retire'); await page.reload();
       await page.locator('[data-plan-filter="archived"]').click();
       await page.getByRole('button', { name: lang === 'en' ? 'Restore' : 'Pulihkan', exact: true }).click();
@@ -357,9 +394,11 @@ test.describe('Plan lifecycle features with real Clerk sessions and local D1', (
         await page.getByLabel('Personal preparation target', { exact: true }).and(page.locator('input')).fill('2027-01-10');
         await intercepted;
         await signOutStudent(switcher);
+        await expect.poll(() => currentSessionId(page)).toBeNull();
         await signInStudent(switcher, studentB);
-        const session = await currentSessionId(switcher);
-        await expect.poll(() => currentSessionId(page)).toBe(session);
+        await activateLatestSession(page, switcher);
+        await expect(page.getByRole('dialog').getByRole('alert')).toContainText('Plan unavailable.');
+        await page.keyboard.press('Escape');
         expect(await page.evaluate(() => performance.timeOrigin)).toBe(timeOrigin);
         await expect(page.getByRole('dialog')).toHaveCount(0);
         const completed = page.waitForResponse(response => isLifecycle(response.request()));

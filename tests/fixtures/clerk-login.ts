@@ -8,6 +8,19 @@ export async function currentSessionId(page: Page) {
   return page.evaluate(() => window.Clerk.session?.id ?? null);
 }
 
+// Sign-out propagates across tabs, but Clerk leaves the old tab signed out after a new login.
+export async function activateLatestSession(page: Page, switcher: Page) {
+  const session = await currentSessionId(switcher);
+  expect(session).toBeTruthy();
+  await page.evaluate(async () => {
+    const client = await window.Clerk.client!.reload();
+    if (!client.lastActiveSessionId) throw Error('No active Clerk session after sign-in');
+    await window.Clerk.setActive({ session: client.lastActiveSessionId });
+  });
+  await expect.poll(async () => (await currentSessionId(page)) === session).toBe(true);
+  return session;
+}
+
 export async function signOutStudent(page: Page) {
   await page.getByRole('button', { name: 'Account menu', exact: true }).click();
   await page.getByRole('button', { name: 'Sign out', exact: true }).click();

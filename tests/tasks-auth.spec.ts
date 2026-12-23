@@ -1,5 +1,6 @@
 import type { Page, Request } from '@playwright/test';
 import { expect } from '@playwright/test';
+import { watchListMove } from './fixtures/list-motion';
 import { test, signInStudent } from './fixtures/clerk-real/fixtures';
 import { signOutStudent as signOut } from './fixtures/clerk-login';
 import { decodeServerFnRequest, encodeServerFnRequest } from './fixtures/server-fn-request';
@@ -330,6 +331,7 @@ test.describe('tasks: real Clerk and isolated local D1', () => {
   });
 
   for (const mode of ['on', 'app-off', 'device-off'] as const) test(`task filter redraw/list motion and localized feedback: ${mode}`, async ({ page, studentA }) => {
+    await page.setViewportSize({ width: 1440, height: 1200 });
     await page.emulateMedia({ reducedMotion: mode === 'device-off' ? 'reduce' : 'no-preference' });
     await login(page, studentA!);
     await add(page, 'Undated task'); await add(page, 'Dated task', { date: '2028-01-01' });
@@ -337,12 +339,12 @@ test.describe('tasks: real Clerk and isolated local D1', () => {
     const tasks = section(page);
     await tasks.getByRole('button', { name: 'All', exact: true }).click();
     const checkbox = tasks.getByRole('checkbox', { name: 'Complete task: Dated task', exact: true });
+    await expect(tasks.locator('[data-task]')).toHaveCount(2);
+    const checkMove = await watchListMove(tasks.locator('[data-task]'));
     await checkbox.click(); await expect(checkbox).toBeChecked();
     await expect(tasks.getByRole('status')).toHaveText('Task complete.');
     await expect(checkbox).toBeFocused();
-    const animations = await tasks.locator('[data-task]').evaluateAll(rows => rows.flatMap(row => row.getAnimations().map(animation => ({ duration: animation.effect?.getTiming().duration, easing: animation.effect?.getTiming().easing }))));
-    if (mode === 'on') expect(animations).toContainEqual({ duration: 220, easing: 'cubic-bezier(0.2, 0.75, 0.25, 1)' });
-    else expect(animations).toEqual([]);
+    await checkMove(mode === 'on');
     await tasks.getByRole('button', { name: 'To do', exact: true }).click();
     await expect(tasks.getByRole('button', { name: 'To do', exact: true })).toBeFocused();
     await expect(tasks.getByRole('checkbox')).toHaveCount(1);

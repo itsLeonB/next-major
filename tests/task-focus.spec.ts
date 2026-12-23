@@ -161,7 +161,11 @@ test('failed refresh clears pending focus and later recovery does not steal focu
   await page.unroute(readURL);
   // Visibility is a browser query-refetch boundary; no app internals or fake auth.
   await checkbox(page).blur();
-  await page.evaluate(() => document.dispatchEvent(new Event('visibilitychange')));
+  const refreshed = page.waitForResponse(response => response.url() === readURL && response.request().method() === 'GET');
+  await page.evaluate(() => document.dispatchEvent(new Event('visibilitychange', { bubbles: true })));
+  const response = await refreshed;
+  expect(response.ok()).toBe(true);
+  expect(await response.finished()).toBeNull();
   await expect(checkbox(page)).toHaveCount(0);
   await expect(page.locator('body')).toBeFocused();
   await page.reload();

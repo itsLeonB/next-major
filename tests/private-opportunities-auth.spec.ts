@@ -48,7 +48,11 @@ test.describe('private Opportunities: real Clerk sessions and local D1', () => {
     await page.getByRole('form').locator('[name="targetDate"]').fill('2027-01-01');
     await save(page, lang).click();
     await expect(page.getByRole('dialog').getByRole('heading', { name: 'Updated <b>plain text</b>', exact: true })).toBeVisible();
-    await expect(edit).toBeFocused(); await page.reload();
+    await expect(edit).toBeFocused();
+    await page.keyboard.press('Enter');
+    await expect(title).toBeFocused();
+    await expect(editor.locator('[name="name"]')).toHaveValue('Updated <b>plain text</b>');
+    await page.reload();
     await expect(page.getByRole('dialog').getByRole('heading', { name: 'Updated <b>plain text</b>', exact: true })).toBeVisible();
     await edit.click(); await expect(page.getByRole('form').locator('[name="targetDate"]')).toHaveValue('2027-01-01');
     await expect(page.getByRole('form').locator('[name="notes"]')).toHaveValue('Keep my preparation');

@@ -1,7 +1,7 @@
 import { expect, type Page, type Download, type Request } from '@playwright/test';
 import { clerk } from '@clerk/testing/playwright';
 import { test, signInStudent } from './fixtures/clerk-real/fixtures';
-import { signOutStudent } from './fixtures/clerk-login';
+import { activateLatestSession, currentSessionId, signOutStudent } from './fixtures/clerk-login';
 import { readServerFnError } from './fixtures/server-fn-response';
 import { readFile } from 'node:fs/promises';
 
@@ -9,7 +9,6 @@ const isPrivateRead = (request: Request) => request.method() === 'GET' && reques
 const personal = (page: Page) => page.getByRole('region',{ name: /Your personal dates|Jadwal pribadimu/ });
 async function text(file: Download) { expect(await file.failure()).toBeNull(); return readFile((await file.path())!,'utf8'); }
 async function download(page: Page, action: () => Promise<unknown>) { const pending = page.waitForEvent('download'); await action(); return pending; }
-const currentSessionId = (page: Page) => page.evaluate(() => window.Clerk.session?.id ?? null);
 const rpcHeaders = (page: Page) => ({ 'x-tsr-serverfn': 'true', origin: new URL(page.url()).origin });
 
 test.describe('private downloads: real Clerk sessions and isolated D1', () => {
@@ -122,27 +121,42 @@ test.describe('private downloads: real Clerk sessions and isolated D1', () => {
     test.setTimeout(180_000);
     await login(page,studentA); await prepare(page);
     if (kind === 'calendar') { await page.goto('/calendar?lang=en&year=2026&month=7'); await addEvent(page); await page.goto('/settings?lang=en'); }
-    const session = (await currentSessionId(page))!;
+    const session = await currentSessionId(page);
+    expect(session).toBeTruthy();
+    const action = page.getByRole('button',{ name: kind === 'summary' ? 'Download plan summary' : 'Download .ics',exact: true });
+    const privateAction = action.and(page.locator(':not([aria-haspopup="dialog"])'));
+    let downloads = 0, reads = 0;
+    page.on('download',() => downloads++);
+    page.on('request',request => { if (isPrivateRead(request)) reads++; });
     const pending = page.waitForRequest(isPrivateRead);
-    await download(page,() => page.getByRole('button',{ name: kind === 'summary' ? 'Download plan summary' : 'Download .ics',exact: true }).click());
+    const control = await download(page,() => privateAction.click());
     const request = await pending;
-    await accounts.revokeSession(session);
+    expect(await control.failure()).toBeNull();
+    expect(downloads).toBe(1);
+    expect(reads).toBeGreaterThan(0);
+    downloads = 0;
+    await accounts.revokeSession(session!);
     await expect.poll(async () => (await context.request.get(request.url(),{ headers: rpcHeaders(page) })).status(),{ timeout: 95_000,intervals: [5000] }).toBe(401);
     const denied = await context.request.get(request.url(),{ headers: rpcHeaders(page) });
     expect(denied.status()).toBe(401);
     expect(denied.headers()['cache-control']).toContain('private');
     expect(denied.headers()['cache-control']).toContain('no-store');
     expect((await readServerFnError(denied)).message).toBe('Sign in required');
-    const downloads: Download[] = []; page.on('download',file => downloads.push(file));
     await page.reload();
     await expect(page.getByRole('button',{ name: 'Get started',exact: true })).toBeVisible();
-    await expect(page.getByRole('button',{ name: kind === 'summary' ? 'Download plan summary' : 'Download .ics',exact: true })).toHaveCount(0);
-    expect(downloads).toHaveLength(0);
+    await expect(privateAction).toHaveCount(0);
+    if (kind === 'calendar') {
+      await expect(action).toHaveAttribute('aria-haspopup','dialog');
+      reads = 0;
+      await action.click();
+      await expect(page.getByRole('dialog',{ name: 'Sign in with an email code',exact: true })).toBeVisible();
+      expect(reads).toBe(0);
+    } else await expect(action).toHaveCount(0);
+    expect(downloads).toBe(0);
   });
   for (const kind of ['summary','calendar'] as const) for (const phase of ['before-send','after-response'] as const) for (const nextAccount of ['signed-out','student-B'] as const) test(`late A ${kind} read cannot download after ${nextAccount}: ${phase}`,async ({ page,context,studentA,studentB }) => {
     await login(page,studentA); await prepare(page);
     if (kind === 'calendar') { await page.goto('/calendar?lang=en&year=2026&month=7'); await addEvent(page); await page.goto('/settings?lang=en'); }
-    await clerk.loaded({ page });
     const aSession = await currentSessionId(page), timeOrigin = await page.evaluate(() => performance.timeOrigin);
     expect(aSession).not.toBeNull();
     await page.evaluate(() => {
@@ -190,8 +204,11 @@ test.describe('private downloads: real Clerk sessions and isolated D1', () => {
       expect(await page.evaluate(() => performance.timeOrigin)).toBe(timeOrigin);
       if (nextAccount === 'student-B') {
         await signInStudent(switcher,studentB);
-        const bSession = await currentSessionId(switcher); expect(bSession).not.toBeNull(); expect(bSession).not.toBe(aSession);
-        await expect.poll(() => currentSessionId(page)).toBe(bSession);
+        const bSession = await activateLatestSession(page,switcher); expect(bSession).not.toBeNull(); expect(bSession).not.toBe(aSession);
+        if (kind === 'summary') {
+          await expect(page.getByRole('dialog').getByRole('alert')).toContainText('Plan unavailable.');
+          await page.keyboard.press('Escape');
+        }
       }
       await expect(page.getByRole('dialog')).toHaveCount(0);
       release(); await completed;

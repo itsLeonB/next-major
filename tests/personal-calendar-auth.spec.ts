@@ -1,5 +1,6 @@
 import type { Page, Request } from '@playwright/test';
 import { expect } from '@playwright/test';
+import { watchListMove } from './fixtures/list-motion';
 import { test, signInStudent } from './fixtures/clerk-real/fixtures';
 import { signOutStudent as signOut } from './fixtures/clerk-login';
 import { decodeServerFnRequest, encodeServerFnRequest } from './fixtures/server-fn-request';
@@ -98,6 +99,8 @@ test.describe('private Calendar: real Clerk sessions and local D1', () => {
     await login(page,studentA!); await savePlan(page);
     const isTask = mode !== 'event';
     if (isTask) {
+      // Start on the saved list, not the editor that Plan close navigation will replace.
+      await page.goto('/plans?lang=en');
       await page.getByRole('region',{ name: /^My personal tasks\b/ }).getByRole('button',{ name: 'Add task',exact: true }).click();
       const dialog = page.getByRole('dialog'); await dialog.getByRole('textbox',{ name: 'Task title' }).fill('Education fair'); await dialog.getByLabel('Due date · optional',{ exact: true }).fill('2026-07-14'); await dialog.getByRole('combobox').selectOption({ label: 'MEXT Scholarship' }); await dialog.getByRole('button',{ name: 'Save task',exact: true }).click(); await expect(dialog).toHaveCount(0);
     } else { await page.goto('/calendar?lang=en&year=2026&month=7'); await add(page,'Education fair',{ linked: true }); }
@@ -114,7 +117,9 @@ test.describe('private Calendar: real Clerk sessions and local D1', () => {
     try {
       await dialog.getByRole('button',{ name: isTask ? 'Save task' : 'Save event',exact: true }).click(); await intercepted;
       await expect(page).toHaveURL(originalURL); await expect(dialog).toBeVisible();
-      release(); await expect(dialog).toHaveCount(0);
+      const complete = page.waitForResponse(response => write(response.request()));
+      release(); expect((await complete).ok()).toBe(true);
+      await expect(dialog).toHaveCount(0);
       if (mode === 'event' || mode === 'dated-task') {
         await expect(page.getByLabel('Month',{ exact: true })).toHaveValue('8');
         await expect(page.getByRole('button',{ name: /^2 Aug 2026,/ })).toHaveAttribute('aria-pressed','true');
@@ -401,13 +406,15 @@ test.describe('private Calendar: real Clerk sessions and local D1', () => {
     } finally { await context.close(); }
   });
   for (const mode of ['on','app-off','device-off'] as const) test(`personal filter focus, localized announcements and movement: ${mode}`,async ({ page, studentA }) => {
+    await page.setViewportSize({ width: 1440, height: 1800 });
     await page.emulateMedia({ reducedMotion: mode === 'device-off' ? 'reduce' : 'no-preference' });
     await login(page,studentA!); await add(page); await add(page,'Study session',{ date: '2026-07-20',endDate: '',location: '',notes: '',url: '' });
     await page.goto('/calendar?lang=en&year=2026&month=7&motion=' + (mode === 'app-off' ? 'off' : 'on'));
     const personalButton = page.getByRole('button',{ name: 'Personal',exact: true }); await personalButton.click(); await expect(personalButton).toBeFocused();
+    await expect(eventCard(page,'Study session')).toHaveCount(1);
+    const checkMove = await watchListMove(eventCard(page,'Study session'));
     await page.getByRole('searchbox',{ name: 'Search the calendar',exact: true }).fill('Study session');
     await expect(eventCard(page)).toHaveCount(0); await expect(page.getByRole('status').filter({ hasText: /\b\d+ dates and references\b/ })).toHaveText('1 dates and references');
-    const timings = await eventCard(page,'Study session').evaluate(element => element.getAnimations().map(animation => ({ duration: animation.effect?.getTiming().duration,easing: animation.effect?.getTiming().easing })));
-    if (mode === 'on') expect(timings).toContainEqual({ duration: 220,easing: 'cubic-bezier(0.2, 0.75, 0.25, 1)' }); else expect(timings).toEqual([]);
+    await checkMove(mode === 'on');
   });
 });

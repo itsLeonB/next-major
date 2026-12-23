@@ -402,10 +402,11 @@ test.describe('Plans features with real Clerk sessions and local D1', () => {
     const notes = await notesPromise;
     await expect(page.getByRole('status').filter({ hasText: 'Notes saved to your account.' })).toBeVisible();
     const checkPromise = page.waitForRequest(isCheck);
-    await page.getByRole('checkbox', { name: 'Review official requirements', exact: true }).check();
+    const requirements = page.getByRole('checkbox', { name: 'Review official requirements', exact: true });
+    await requirements.click();
     const check = await checkPromise;
-    await expect(page.getByRole('checkbox', { name: 'Review official requirements', exact: true })).toBeEnabled();
-    await expect(page.getByRole('checkbox', { name: 'Review official requirements', exact: true })).toBeChecked();
+    await expect(requirements).toBeEnabled();
+    await expect(requirements).toBeChecked();
     const session = await currentSessionId(page);
     expect(session).toBeTruthy();
     await accounts.revokeSession(session!);
