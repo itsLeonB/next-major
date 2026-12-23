@@ -5,7 +5,7 @@ import { tanstackStart } from '@tanstack/react-start/plugin/vite';
 import react from '@vitejs/plugin-react';
 import tailwindcss from '@tailwindcss/vite';
 import { graph } from './graph.ts';
-import { observeDownloadPlugin } from './observe-download.ts';
+import { observeDownloadPlugin } from '../download/observe-download.ts';
 
 export default defineConfig({
   envDir: false, cacheDir: '.clerk-mock-proof/cache',

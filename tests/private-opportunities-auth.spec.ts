@@ -1,6 +1,7 @@
 import type { Page, Request } from '@playwright/test';
 import { expect } from '@playwright/test';
 import { test, signInStudent } from './fixtures/clerk-real/fixtures';
+import { signOutStudent } from './fixtures/clerk-login';
 import { decodeServerFnRequest, encodeServerFnRequest } from './fixtures/server-fn-request';
 import { readServerFnError } from './fixtures/server-fn-response';
 const isPrivateWrite = (request: Request) => request.method() === 'POST' && request.url().includes('/_serverFn/') && Boolean(request.postData()?.includes('"details"'));
@@ -212,9 +213,7 @@ test.describe('private Opportunities: real Clerk sessions and local D1', () => {
     });
     try {
       await save(page).click(); await intercepted; await page.getByRole('button', { name: 'Cancel', exact: true }).click();
-      await page.getByRole('button', { name: 'Account menu', exact: true }).click(); await page.getByRole('button', { name: 'Sign out', exact: true }).click();
-      await expect(page.getByRole('button', { name: 'Get started', exact: true })).toBeVisible();
-      await expect.poll(async () => (await context.cookies(page.url())).some(cookie => cookie.name === '__session' && cookie.value)).toBe(false);
+      await signOutStudent(page);
       await login(page, studentB!, 'en', true);
       expect(await page.evaluate(() => performance.timeOrigin)).toBe(documentOrigin);
       const finished = page.waitForResponse(response => isPrivateWrite(response.request())); release(); await (await finished).finished();

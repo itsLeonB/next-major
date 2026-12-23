@@ -10,7 +10,7 @@ export function observeDownload(source: string, observer: string) {
     .replace(end, '    } finally { finishDownloadCallback(fixtureCallback); }\n' + end);
 }
 
-// Observe the real callback only in the mock build; do not replace its body or native reads.
+// Observe the real callback only in test builds; do not replace its body or native reads.
 export function observeDownloadPlugin(): Plugin {
   return {
     name: 'fixture-download-callback', enforce: 'pre',

@@ -1,5 +1,6 @@
 import { randomUUID } from 'node:crypto';
 import { test, signInStudent, verificationCode } from './fixtures/clerk-real/fixtures';
+import { signOutStudent as signOut } from './fixtures/clerk-login';
 import { expect, type APIResponse, type Page, type Request, type Response } from '@playwright/test';
 import { clerk, setupClerkTestingToken } from '@clerk/testing/playwright';
 import { decodeServerFnRequest, encodeServerFnRequest } from './fixtures/server-fn-request';
@@ -20,13 +21,6 @@ async function rejected(response: APIResponse, status: number, message: string) 
 async function signedIn(page: Page) {
   await clerk.loaded({ page });
   await expect(page.getByRole('button', { name: 'Account menu', exact: true })).toBeVisible();
-}
-async function signOut(page: Page) {
-  await page.getByRole('button', { name: 'Account menu', exact: true }).click();
-  await page.getByRole('button', { name: 'Sign out', exact: true }).click();
-  await expect(page.getByRole('button', { name: 'Get started', exact: true })).toBeVisible();
-  // Clerk can update the UI before it clears the browser session cookie.
-  await expect.poll(async () => (await page.context().cookies(page.url())).some(cookie => cookie.name === '__session' && cookie.value)).toBe(false);
 }
 async function writeAndReadPlan(page: Page) {
   await page.getByRole('link', { name: 'Explore', exact: true }).click();

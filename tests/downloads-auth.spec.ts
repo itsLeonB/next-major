@@ -1,6 +1,7 @@
 import { expect, type Page, type Download, type Request } from '@playwright/test';
 import { clerk } from '@clerk/testing/playwright';
 import { test, signInStudent } from './fixtures/clerk-real/fixtures';
+import { signOutStudent } from './fixtures/clerk-login';
 import { readServerFnError } from './fixtures/server-fn-response';
 import { readFile } from 'node:fs/promises';
 
@@ -152,6 +153,12 @@ test.describe('private downloads: real Clerk sessions and isolated D1', () => {
         }
       },true);
     });
+    const button = page.getByRole('button',{ name: kind === 'summary' ? 'Download plan summary' : 'Download .ics',exact: true });
+    const callbacks = () => page.evaluate(() => window.__nextmajorDownloadCallbacks);
+    const control = await download(page, () => button.click());
+    expect(await control.failure()).toBeNull();
+    await expect.poll(callbacks).toEqual({ started: 1, finished: [1] });
+    await expect(page.locator('html')).toHaveAttribute('data-download-clicks','1');
     const downloads: Download[] = []; page.on('download',file => downloads.push(file));
     let release!: () => void, reached!: () => void, finished!: () => void, held = false, heldRequest: Request | undefined;
     const gate = new Promise<void>(resolve => { release = resolve; }), intercepted = new Promise<void>(resolve => { reached = resolve; }), completed = new Promise<void>(resolve => { finished = resolve; });
@@ -174,13 +181,12 @@ test.describe('private downloads: real Clerk sessions and isolated D1', () => {
     try {
       const oldReads: Request[] = [], trackRead = (request: Request) => { if (isPrivateRead(request)) oldReads.push(request); };
       page.on('request',trackRead);
-      await page.getByRole('button',{ name: kind === 'summary' ? 'Download plan summary' : 'Download .ics',exact: true }).click(); await intercepted;
+      await button.click(); await intercepted;
+      expect(await callbacks()).toEqual({ started: 2, finished: [1] });
       await expect.poll(() => oldReads.length).toBe(kind === 'summary' ? 2 : 3); page.off('request',trackRead);
       await switcher.goto('/plans?lang=en'); await clerk.loaded({ page: switcher });
-      await switcher.getByRole('button',{ name: 'Account menu',exact: true }).click(); await switcher.getByRole('button',{ name: 'Sign out',exact: true }).click();
-      await expect(switcher.getByRole('button',{ name: 'Get started',exact: true })).toBeVisible();
+      await signOutStudent(switcher);
       await expect.poll(() => currentSessionId(page)).toBeNull();
-      await expect.poll(async () => (await context.cookies(page.url())).some(cookie => cookie.name === '__session' && cookie.value)).toBe(false);
       expect(await page.evaluate(() => performance.timeOrigin)).toBe(timeOrigin);
       if (nextAccount === 'student-B') {
         await signInStudent(switcher,studentB);
@@ -197,11 +203,10 @@ test.describe('private downloads: real Clerk sessions and isolated D1', () => {
         const received = (await request.response())!;
         expect(await received.finished()).toBeNull(); expect((await received.body()).length).toBeGreaterThan(0);
       }));
-      // Let the browser consume the delivered bodies and paint before checking for a late download.
-      await page.evaluate(() => new Promise<void>(resolve => requestAnimationFrame(() => requestAnimationFrame(() => resolve()))));
+      await expect.poll(callbacks).toEqual({ started: 2, finished: [1, 2] });
       expect(await page.evaluate(() => performance.timeOrigin)).toBe(timeOrigin);
       expect(downloads).toHaveLength(0);
-      await expect(page.locator('html')).toHaveAttribute('data-download-clicks','0');
+      await expect(page.locator('html')).toHaveAttribute('data-download-clicks','1');
       await page.unroute('**/_serverFn/**');
       const stale = await context.request.get(heldRequest!.url(), { headers: rpcHeaders(page) });
       expect(stale.status()).toBe(nextAccount === 'signed-out' ? 401 : 403);
