@@ -86,6 +86,48 @@ test.describe('Plan lifecycle features with real Clerk sessions and local D1', (
     }
   });
 
+  test('late restore keeps a newer Submitted filter and focus', async ({ page, studentA }) => {
+    await login(page, studentA); await createPlan(page);
+    await page.getByRole('button', { name: 'Archive', exact: true }).click();
+    await page.getByRole('dialog', { name: 'Save this for later?', exact: true }).getByRole('button', { name: 'Archive plan', exact: true }).click();
+    await expect(page.getByRole('dialog')).toHaveCount(0);
+    await expect(page).toHaveURL(/\/plans(?:\?|$)/);
+    await page.reload();
+    await page.locator('[data-plan-filter="archived"]').click();
+    const restore = page.getByRole('button', { name: 'Restore', exact: true });
+    await expect(restore).toBeVisible();
+    let release!: () => void;
+    const gate = new Promise<void>(resolve => { release = resolve; });
+    let held = 0;
+    await page.route('**/_serverFn/**', async route => {
+      const request = route.request();
+      if (request.method() !== 'GET' || !decodeURIComponent(request.url()).includes('initiatingSessionId')) return route.continue();
+      const response = await route.fetch();
+      if (!(await response.text()).includes('MEXT Scholarship')) { held++; await gate; }
+      await route.fulfill({ response });
+    });
+    const submitted = page.locator('[data-plan-filter="submitted"]');
+    try {
+      await restore.click();
+      await expect.poll(() => held).toBeGreaterThan(0);
+      await expect(restore).toHaveCount(0);
+      await submitted.click();
+      await expect(submitted).toHaveAttribute('aria-pressed', 'true');
+      await expect(submitted).toBeFocused();
+      release();
+      await expect(page.getByRole('status').filter({ hasText: 'Plan restored with its progress.' })).toBeVisible();
+      await expect(submitted).toHaveAttribute('aria-pressed', 'true');
+      await expect(submitted).toBeFocused();
+      await expect(page.getByRole('heading', { name: 'This chapter has not started yet.', exact: true })).toBeVisible();
+      await expect(page.getByRole('article').filter({ hasText: 'MEXT Scholarship' })).toHaveCount(0);
+    } finally { release(); await page.unrouteAll({ behavior: 'wait' }); }
+    await page.reload();
+    await page.locator('[data-plan-filter="all"]').click();
+    const card = page.getByRole('article').filter({ hasText: 'MEXT Scholarship' });
+    await expect(card.getByRole('link', { name: 'Open plan', exact: true })).toBeVisible();
+    await expect(card.getByRole('button', { name: 'Restore', exact: true })).toHaveCount(0);
+  });
+
   test('retained unknown submission date renders in cards, archive and preparation in ID/EN', async ({ page, studentA }) => {
     await login(page, studentA!); await createPlan(page);
     // Seed only this run-owned Plan to reproduce the retained pre-0004 row.
