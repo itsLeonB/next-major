@@ -1,7 +1,7 @@
 import { expect, spyOn, test } from 'bun:test';
 import type { Page, Route, TestInfo } from '@playwright/test';
-import { test as browserTest } from '../e2e/fixtures/clerk-mock/fixtures';
-import { retryAfterRestore, withHeldHydration } from '../e2e/fixtures/public-recovery';
+import { test as browserTest } from '../tests/fixtures/clerk-mock/fixtures';
+import { retryAfterRestore, withHeldHydration } from '../tests/fixtures/public-recovery';
 
 function heldPage(sendErrors: (Error | undefined)[], removalError?: Error) {
   let hold!: (route: Route) => Promise<void>;

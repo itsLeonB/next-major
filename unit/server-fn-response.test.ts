@@ -3,7 +3,7 @@ import { toCrossJSONAsync } from 'seroval';
 import { z } from 'zod';
 import { defaultSerovalPlugins } from '@tanstack/react-router/ssr/client';
 import { FRAME_HEADER_SIZE, FRAME_TYPE_JSON } from '@tanstack/react-start/client-rpc';
-import { readServerFnError } from '../e2e/fixtures/server-fn-response';
+import { readServerFnError } from '../tests/fixtures/server-fn-response';
 
 async function wire(value: unknown) {
   return Buffer.from(JSON.stringify(await toCrossJSONAsync(value, { refs: new Map(), plugins: defaultSerovalPlugins })));

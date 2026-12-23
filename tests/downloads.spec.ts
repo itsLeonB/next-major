@@ -23,7 +23,7 @@ for (const lang of ['id','en'] as const) for (const width of [390,1440]) test(`p
   let pending = page.waitForEvent('download'); await monthButton.click(); let file = await pending;
   expect(file.suggestedFilename()).toBe(`NextMajor_${lang === 'en' ? 'Calendar' : 'Kalender'}_2026-07.ics`);
   const content = await bytes(file);
-  expect(content).toBe(await readFile(`e2e/reference/downloads/public-${lang}-month.ics`,'utf8'));
+  expect(content).toBe(await readFile(`tests/reference/downloads/public-${lang}-month.ics`,'utf8'));
   expect(content).not.toMatch(/Personal target|Target pribadi|Personal task|Tugas pribadi|Personal event|Acara pribadi|UID:.*reference/);
   expect(content).toContain('DTSTART;VALUE=DATE:20260630\r\nDTEND;VALUE=DATE:20260801');
   const feedback = page.getByRole('status').filter({ hasText: lang === 'en' ? 'The calendar file is ready to import into your calendar app.' : 'File kalender siap diimpor ke aplikasi kalendermu.' });
@@ -37,7 +37,7 @@ for (const lang of ['id','en'] as const) for (const width of [390,1440]) test(`p
     await expect(feedback).toHaveScreenshot(['downloads',`${width}-${lang}-feedback.png`]);
   }
   pending = page.waitForEvent('download'); await page.getByRole('article').first().getByRole('button',{ name: lang === 'en' ? 'Download .ics' : 'Unduh .ics',exact: true }).click(); file = await pending;
-  expect(await bytes(file)).toBe(await readFile(`e2e/reference/downloads/public-${lang}-one.ics`,'utf8'));
+  expect(await bytes(file)).toBe(await readFile(`tests/reference/downloads/public-${lang}-one.ics`,'utf8'));
   expect(file.suggestedFilename()).toBe(`NextMajor_${lang === 'en' ? 'Calendar' : 'Kalender'}_2026-07.ics`);
   await page.getByLabel(lang === 'en' ? 'Year' : 'Tahun',{ exact: true }).selectOption('2027');
   await expect(monthButton).toBeDisabled();

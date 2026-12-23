@@ -15,5 +15,5 @@ export default defineConfig({
   ] },
   define: { 'import.meta.env.VITE_CLERK_PUBLISHABLE_KEY': '"proof-not-a-key"' },
   build: { outDir: '.clerk-mock-proof/mock' },
-  plugins: [observeDownloadPlugin(), cloudflare({ configPath: 'e2e/fixtures/clerk-mock/wrangler.jsonc', viteEnvironment: { name: 'ssr' } }), tanstackStart({ importProtection: { behavior: 'error' } }), react(), tailwindcss(), graph('mock')],
+  plugins: [observeDownloadPlugin(), cloudflare({ configPath: 'tests/fixtures/clerk-mock/wrangler.jsonc', viteEnvironment: { name: 'ssr' } }), tanstackStart({ importProtection: { behavior: 'error' } }), react(), tailwindcss(), graph('mock')],
 });

@@ -48,10 +48,10 @@ export async function launchReal(root = resolve(dirname(fileURLToPath(import.met
   }
   try {
     await command(['bun', '--no-env-file', 'scripts/prepare-assets.ts']);
-    await command(['node', 'node_modules/vite/bin/vite.js', 'build', '--configLoader', 'native', '--config', 'e2e/fixtures/clerk-real/vite.real.ts']);
+    await command(['node', 'node_modules/vite/bin/vite.js', 'build', '--configLoader', 'native', '--config', 'tests/fixtures/clerk-real/vite.real.ts']);
     await command(['node', 'node_modules/wrangler/bin/wrangler.js', 'd1', 'migrations', 'apply', 'nextmajor-local', '--local', '--persist-to', '.wrangler/state']);
     await command(['bun', '--no-env-file', 'scripts/import-opportunity.ts']);
-    await command(['node', 'node_modules/vite/bin/vite.js', 'preview', '--configLoader', 'native', '--config', 'e2e/fixtures/clerk-real/vite.real.ts', '--host', '127.0.0.1', '--port', '4399', '--strictPort']);
+    await command(['node', 'node_modules/vite/bin/vite.js', 'preview', '--configLoader', 'native', '--config', 'tests/fixtures/clerk-real/vite.real.ts', '--host', '127.0.0.1', '--port', '4399', '--strictPort']);
   } finally {
     stop();
     process.off('SIGINT', stop);

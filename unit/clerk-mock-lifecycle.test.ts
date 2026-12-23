@@ -1,6 +1,6 @@
 import { test, expect } from 'bun:test';
 import { EventEmitter } from 'node:events';
-import { runLifecycle } from '../e2e/fixtures/clerk-mock/lifecycle';
+import { runLifecycle } from '../tests/fixtures/clerk-mock/lifecycle';
 
 test('signals stop the active child, prevent another command and clean every resource once', async () => {
   const signals = new EventEmitter(), lifecycle = runLifecycle(signals);

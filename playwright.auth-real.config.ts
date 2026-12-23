@@ -8,18 +8,18 @@ try {
 }
 
 export default defineConfig({
-  testDir: './e2e', testMatch: 'auth-real.spec.ts',
-  globalSetup: './e2e/auth-real.setup.ts',
+  testDir: './tests', testMatch: 'auth-real.spec.ts',
+  globalSetup: './tests/auth-real.setup.ts',
   projects: [{ name: 'auth-real' }],
   workers: 1, fullyParallel: false, forbidOnly: true, retries: 0,
-  reporter: './e2e/fixtures/clerk-real/reporter.ts',
+  reporter: './tests/fixtures/clerk-real/reporter.ts',
   outputDir: './.auth-real/results', preserveOutput: 'never',
   use: {
     baseURL: 'http://127.0.0.1:4399', locale: 'en-GB', timezoneId: 'Asia/Jakarta',
     trace: 'off', video: 'off', screenshot: 'off', serviceWorkers: 'block',
   },
   webServer: {
-    command: 'bun --no-env-file e2e/fixtures/clerk-real/launch.ts',
+    command: 'bun --no-env-file tests/fixtures/clerk-real/launch.ts',
     url: 'http://127.0.0.1:4399', reuseExistingServer: false,
   },
 });

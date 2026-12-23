@@ -29,7 +29,8 @@
     "src/**/*.ts",
     "src/**/*.tsx",
     "scripts/**/*.ts",
-    "e2e/**/*.ts",
+    "tests/**/*.ts",
+    "tests/**/*.tsx",
     "unit/**/*.ts",
     "*.config.ts",
     "worker-configuration.d.ts"

@@ -1,6 +1,6 @@
 import { test, expect } from 'bun:test';
 import type { APIRequestContext } from '@playwright/test';
-import { guardApiRequests } from '../e2e/fixtures/clerk-mock/network';
+import { guardApiRequests } from '../tests/fixtures/clerk-mock/network';
 
 function client() {
   const calls: { url: unknown; options: Record<string, unknown> }[] = [];

@@ -2,11 +2,11 @@ import { expect, test } from 'bun:test';
 import { mkdtempSync, mkdirSync, writeFileSync, rmSync, readFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
-import { guardRealLaunch } from '../e2e/fixtures/clerk-real/launch';
+import { guardRealLaunch } from '../tests/fixtures/clerk-real/launch';
 
 const config = new URL('../playwright.auth-real.config.ts', import.meta.url).href;
-const setup = new URL('../e2e/auth-real.setup.ts', import.meta.url).href;
-const reporter = new URL('../e2e/fixtures/clerk-real/reporter.ts', import.meta.url).href;
+const setup = new URL('../tests/auth-real.setup.ts', import.meta.url).href;
+const reporter = new URL('../tests/fixtures/clerk-real/reporter.ts', import.meta.url).href;
 const env = { PATH: process.env.PATH!, HOME: tmpdir() };
 function child(args: string[]) {
   const result = Bun.spawnSync(args, { env });
@@ -28,7 +28,8 @@ for (const code of [undefined, 'ENOENT', 'EACCES']) {
       assert.equal(calls, 1);
       assert.equal(observed, ${code === 'EACCES' ? 'failure' : 'undefined'});
       if (config) {
-        assert.equal(config.globalSetup, './e2e/auth-real.setup.ts');
+        assert.equal(config.testDir, './tests');
+        assert.equal(config.globalSetup, './tests/auth-real.setup.ts');
         assert.equal(config.testMatch, 'auth-real.spec.ts');
         assert.deepEqual(config.projects.map(p => p.name), ['auth-real']);
         assert.equal(config.retries, 0);
@@ -36,7 +37,7 @@ for (const code of [undefined, 'ENOENT', 'EACCES']) {
         assert.equal(config.preserveOutput, 'never');
         assert.equal(config.webServer.reuseExistingServer, false);
         assert.equal(config.webServer.url, 'http://127.0.0.1:4399');
-        assert.equal(config.webServer.command, 'bun --no-env-file e2e/fixtures/clerk-real/launch.ts');
+        assert.equal(config.webServer.command, 'bun --no-env-file tests/fixtures/clerk-real/launch.ts');
       }
     `]);
   });
@@ -75,7 +76,7 @@ test('configured real setup and launch entry fail closed before SDK or child exe
     await assert.rejects(setup(), /supported zero-retry/);
     assert.equal(calls, 0);
   `]);
-  const launch = readFileSync(new URL('../e2e/fixtures/clerk-real/launch.ts', import.meta.url), 'utf8');
+  const launch = readFileSync(new URL('../tests/fixtures/clerk-real/launch.ts', import.meta.url), 'utf8');
   expect(launch).toContain('if (import.meta.main) {\n  requireNoRetryTransport();\n  await launchReal();\n}');
 });
 
@@ -97,19 +98,19 @@ test('launch guard refuses non-worktrees and any prior state before command exec
     process.chdir(cwd);
     rmSync(root, { recursive: true });
   }
-  const launch = readFileSync(new URL('../e2e/fixtures/clerk-real/launch.ts', import.meta.url), 'utf8');
+  const launch = readFileSync(new URL('../tests/fixtures/clerk-real/launch.ts', import.meta.url), 'utf8');
   expect(launch.indexOf('guardRealLaunch(root);')).toBeLessThan(launch.indexOf('active = spawnChild('));
   expect(launch).toContain("'/home/leon/Projects/itsLeonB/next-major'");
   expect(launch).toContain("'--local', '--persist-to', '.wrangler/state'");
   expect(launch).not.toContain('--force');
-  const vite = readFileSync(new URL('../e2e/fixtures/clerk-real/vite.real.ts', import.meta.url), 'utf8');
+  const vite = readFileSync(new URL('../tests/fixtures/clerk-real/vite.real.ts', import.meta.url), 'utf8');
   expect(vite).toContain("import normal from '../../../vite.config.ts'");
   expect(vite).not.toContain('clerk-mock');
   expect(vite).not.toContain('define:');
 });
 
 test('launcher runs commands only after guards and stops on a fatal child diagnostic (stub processes)', () => {
-  const launch = new URL('../e2e/fixtures/clerk-real/launch.ts', import.meta.url).href;
+  const launch = new URL('../tests/fixtures/clerk-real/launch.ts', import.meta.url).href;
   child(['bun', '--no-env-file', '--eval', `
     import { mock } from 'bun:test';
     import assert from 'node:assert/strict';
@@ -188,7 +189,7 @@ test('Playwright global setup environment reaches a separate worker; setup failu
 });
 
 test('four real contract groups retain visible forms and native RPC checks without repeated setup', () => {
-  const spec = readFileSync(new URL('../e2e/auth-real.spec.ts', import.meta.url), 'utf8');
+  const spec = readFileSync(new URL('../tests/auth-real.spec.ts', import.meta.url), 'utf8');
   expect(spec.match(/^test\('/gm)).toHaveLength(4);
   for (const forbidden of ['test.skip', 'beforeAll', 'clerkSetup', 'setActive', 'storageState', 'clock.', 'signIn.create']) expect(spec.includes(forbidden)).toBe(false);
   for (const required of ['Create account', 'Send email code', 'Verify code', '+clerk_test@example.com', '401', '403', '404', 'readServerFnError', 'encodeServerFnRequest', 'writeAndReadPlan']) expect(spec.includes(required)).toBe(true);
