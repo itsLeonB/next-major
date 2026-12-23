@@ -1,10 +1,33 @@
-import { test, expect, activateStudent, studentA } from './fixtures/clerk-mock/fixtures';
+import { expect } from '@playwright/test';
+import { test, signInStudent } from './fixtures/clerk-real/fixtures';
 
 test.use({ trace: 'off' });
-test.describe('fixture-session Support preferences', () => {
-  test('Support applies confirmed saved motion after reload, independently of device motion', async ({ page }) => {
+test.describe('real-Clerk Support preferences', () => {
+  for (const lang of ['id','en'] as const) test(`failed motion save keeps choices and Support changes only after retry: ${lang}`, async ({ page, studentA }) => {
+    const en = lang === 'en';
+    await signInStudent(page,studentA,lang,`/support?lang=${lang}&motion=on`);
+    await page.goto(`/settings?lang=${lang}&motion=on`);
+    await page.getByRole('combobox',{ name: /Display language|Bahasa tampilan/ }).selectOption(lang);
+    const motion = page.getByRole('checkbox',{ name: /^(Reduce motion|Kurangi animasi)\b/ });
+    await motion.check();
+    await page.route('**/_serverFn/**',route => route.request().method() === 'POST' && route.request().postData()?.includes('reducedMotion') ? route.abort('failed') : route.continue());
+    const save = page.getByRole('button',{ name: en ? 'Save preferences' : 'Simpan pengaturan',exact: true });
+    await save.click();
+    await expect(page.getByRole('alert')).toContainText(en ? 'Your choices are kept' : 'Pilihanmu tetap ada');
+    await expect(motion).toBeChecked();
+    await expect(page.locator('body')).toHaveAttribute('data-motion','on');
+    await page.unroute('**/_serverFn/**');
+    await save.click();
+    await expect(page.getByRole('status').filter({ hasText: en ? 'Preferences saved on the server.' : 'Pengaturan tersimpan di server.' })).toBeVisible();
+    await page.goto(`/support?lang=${lang}&motion=on`);
+    await expect(page.locator('body')).toHaveAttribute('data-motion','off');
+    await page.reload();
+    await expect(page.locator('body')).toHaveAttribute('data-motion','off');
+    await expect(page.getByRole('button',{ name: en ? 'Account menu' : 'Menu akun',exact: true })).toBeVisible();
+  });
+  test('Support applies confirmed saved motion after reload, independently of device motion', async ({ page, studentA }) => {
     await page.emulateMedia({ reducedMotion: 'no-preference' });
-    await activateStudent(page, studentA, 'en', '/support?lang=en');
+    await signInStudent(page, studentA, 'en', '/support?lang=en');
     await page.goto('/settings?lang=en');
     const language = page.getByRole('combobox', { name: /Display language|Bahasa tampilan/ });
     await language.selectOption('en');
