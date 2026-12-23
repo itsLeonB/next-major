@@ -9,15 +9,16 @@ try {
 }
 
 export default defineConfig({
-  testDir: './tests', testMatch: 'auth-real.spec.ts',
+  testDir: './tests', testMatch: ['auth-real.spec.ts', 'personal-calendar-auth.spec.ts', 'private-opportunities-auth.spec.ts'],
   globalSetup: './tests/auth-real.setup.ts',
   projects: [{ name: 'auth-real' }],
   workers: 1, fullyParallel: false, forbidOnly: true, retries: 0,
   reporter: './tests/fixtures/clerk-real/reporter.ts',
-  timeout: 120_000, expect: { timeout: 15_000 },
+  timeout: 120_000, expect: { timeout: 15_000, toHaveScreenshot: { animations: 'disabled', maxDiffPixels: 0 } },
+  snapshotPathTemplate: '{testDir}/reference/{arg}{ext}',
   outputDir: `./.auth-real/results-${process.pid}`, preserveOutput: 'never',
   use: {
-    baseURL: 'http://127.0.0.1:4399', locale: 'en-GB', timezoneId: 'Asia/Jakarta',
+    baseURL: 'http://127.0.0.1:4399', locale: 'en-GB', timezoneId: 'Asia/Jakarta', deviceScaleFactor: 1,
     actionTimeout: 20_000, trace: 'off', video: 'off', screenshot: 'off', serviceWorkers: 'block',
   },
   webServer: developmentKeys() && {
