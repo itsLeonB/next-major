@@ -1,8 +1,6 @@
 import { expect, type Page } from '@playwright/test';
 import { clerk, setupClerkTestingToken } from '@clerk/testing/playwright';
 
-export const studentA: string = 'nextmajor-a+clerk_test@example.com';
-export const studentB: string = 'nextmajor-b+clerk_test@example.com';
 export const verificationCode = '424242';
 
 // Real Clerk development sessions only. Each caller owns its page-readiness checks.

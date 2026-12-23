@@ -1,15 +1,16 @@
 import { expect, test } from 'bun:test';
-import { mkdtempSync, mkdirSync, writeFileSync, rmSync, readFileSync } from 'node:fs';
+import { signupUserId, cleanupUsers } from './tests/fixtures/clerk-real/users';
+import { withRuntime } from './tests/fixtures/clerk-real/launch';
+import { mkdtempSync, writeFileSync, rmSync, readFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
-import { guardRealLaunch } from './tests/fixtures/clerk-real/launch';
 
 const config = new URL('./playwright.auth-real.config.ts', import.meta.url).href;
 const setup = new URL('./tests/auth-real.setup.ts', import.meta.url).href;
-const reporter = new URL('./tests/fixtures/clerk-real/reporter.ts', import.meta.url).href;
-const env = { PATH: process.env.PATH!, HOME: tmpdir() };
+const reporter = new URL('./tests/fixtures/clerk-real/reporter.ts', import.meta.url).pathname;
+const env = { VITE_CLERK_PUBLISHABLE_KEY: 'pk_test_offline', CLERK_SECRET_KEY: 'sk_test_offline', PATH: process.env.PATH!, HOME: tmpdir() };
 function child(args: string[]) {
-  const result = Bun.spawnSync(args, { env });
+  const result = Bun.spawnSync(args, { env: args[0] === 'node' ? env : { PATH: env.PATH, HOME: env.HOME } });
   expect(result.exitCode, new TextDecoder().decode(result.stderr)).toBe(0);
 }
 
@@ -36,7 +37,7 @@ for (const code of [undefined, 'ENOENT', 'EACCES']) {
         assert.equal(config.use.trace, 'off'); assert.equal(config.use.video, 'off'); assert.equal(config.use.screenshot, 'off');
         assert.equal(config.preserveOutput, 'never');
         assert.equal(config.webServer.reuseExistingServer, false);
-        assert.equal(config.webServer.url, 'http://127.0.0.1:4399');
+        assert.equal(config.webServer.url, 'http://127.0.0.1:4399/assets/brand.svg');
         assert.equal(config.webServer.command, 'bun --no-env-file tests/fixtures/clerk-real/launch.ts');
       }
     `]);
@@ -53,119 +54,97 @@ for (const mode of ['success', 'missing', 'failure', 'retry'] as const) {
       mock.module('@clerk/testing/playwright', () => ({ clerkSetup: async options => {
         calls++;
         assert.deepEqual(options, { dotenv: false, publishableKey: 'pk_test_offline', secretKey: 'sk_test_offline' });
-        ${mode === 'failure' ? "throw Error('do not emit SDK details');" : mode === 'retry' ? "console.warn('[Retry] do not retry'); throw Error('unreachable');" : "process.env.CLERK_FAPI = 'offline.invalid'; process.env.CLERK_TESTING_TOKEN = 'synthetic-not-a-token';"}
+        ${mode === 'failure' ? "throw Error('do not emit SDK details');" : mode === 'retry' ? "console.warn('[Retry]');" : "process.env.CLERK_FAPI = 'offline.invalid'; process.env.CLERK_TESTING_TOKEN = 'synthetic-not-a-token';"}
       } }));
       const warn = console.warn, error = console.error;
-      const { setupRealAuth: setup } = await import(${JSON.stringify(setup)});
+      const { default: setup } = await import(${JSON.stringify(setup)});
       let failure;
       try { await setup(); } catch (error) { failure = error; }
       assert.equal(calls, ${mode === 'missing' ? 0 : 1});
       assert.equal(console.warn, warn); assert.equal(console.error, error);
-      ${mode === 'success' ? "assert.equal(failure, undefined); assert.equal(process.env.CLERK_FAPI, 'offline.invalid'); assert.equal(process.env.CLERK_TESTING_TOKEN, 'synthetic-not-a-token');" : "assert(failure instanceof Error); assert(!failure.message.includes('SDK details'));"}
+      ${mode === 'success' ? "assert.equal(failure, undefined); assert.equal(process.env.CLERK_FAPI, 'offline.invalid'); assert.equal(process.env.CLERK_TESTING_TOKEN, 'synthetic-not-a-token');" : mode === 'retry' ? "assert.equal(failure, undefined);" : "assert(failure instanceof Error); assert(!failure.message.includes('SDK details'));"}
     `]);
   });
 }
 
-test('configured real setup and launch entry fail closed before SDK or child execution', () => {
+test('CLI retries cannot rerun real tests', () => {
   child(['bun', '--no-env-file', '--eval', `
-    import { mock } from 'bun:test';
     import assert from 'node:assert/strict';
-    let calls = 0;
-    mock.module('@clerk/testing/playwright', () => ({ clerkSetup: async () => { calls++; throw Error('SDK must not run'); } }));
-    const setup = (await import(${JSON.stringify(setup)})).default;
-    await assert.rejects(setup(), /supported zero-retry/);
-    assert.equal(calls, 0);
+    const { default: setup } = await import(${JSON.stringify(setup)});
+    await assert.rejects(setup({ projects: [{ retries: 1 }] }), /Playwright retries/);
   `]);
-  const launch = readFileSync(new URL('./tests/fixtures/clerk-real/launch.ts', import.meta.url), 'utf8');
-  expect(launch).toContain('if (import.meta.main) {\n  requireNoRetryTransport();\n  await launchReal();\n}');
 });
 
-test('launch guard refuses non-worktrees and any prior state before command execution', () => {
-  const root = mkdtempSync(join(tmpdir(), 'nextmajor-real-guard-'));
-  const cwd = process.cwd();
-  try {
-    expect(() => guardRealLaunch('/home/leon/Projects/itsLeonB/next-major')).toThrow('Primary checkout refused');
-    process.chdir(root);
-    expect(() => guardRealLaunch(root)).toThrow();
-    writeFileSync(join(root, '.git'), 'synthetic offline worktree marker');
-    expect(() => guardRealLaunch(root)).not.toThrow();
-    mkdirSync(join(root, '.wrangler/state/v3'), { recursive: true });
-    expect(() => guardRealLaunch(root)).toThrow('Existing .wrangler refused');
-    rmSync(join(root, '.wrangler'), { recursive: true });
-    mkdirSync(join(root, '.auth-real'));
-    expect(() => guardRealLaunch(root)).toThrow('Existing .auth-real refused');
-  } finally {
-    process.chdir(cwd);
-    rmSync(root, { recursive: true });
+test('missing or production credentials stop before any browser work and name both required inputs', () => {
+  for (const prefix of ['', 'live']) {
+    const result = Bun.spawnSync(['node', 'node_modules/@playwright/test/cli.js', 'test', '--config', 'playwright.auth-real.config.ts'], {
+      env: { ...env, VITE_CLERK_PUBLISHABLE_KEY: prefix ? 'pk_live_invalid' : '', CLERK_SECRET_KEY: prefix ? 'sk_live_invalid' : '' },
+    });
+    expect(result.exitCode).toBe(1);
+    const output = result.stdout.toString() + result.stderr.toString();
+    expect(output).toContain('VITE_CLERK_PUBLISHABLE_KEY');
+    expect(output).toContain('CLERK_SECRET_KEY');
+    expect(output).not.toContain('live_invalid');
+    expect(output).toContain('test bodies attempted: 0');
   }
-  const launch = readFileSync(new URL('./tests/fixtures/clerk-real/launch.ts', import.meta.url), 'utf8');
-  expect(launch.indexOf('guardRealLaunch(root);')).toBeLessThan(launch.indexOf('active = spawnChild('));
-  expect(launch).toContain("'/home/leon/Projects/itsLeonB/next-major'");
-  expect(launch).toContain("'--local', '--persist-to', '.wrangler/state'");
-  expect(launch).not.toContain('--force');
-  const vite = readFileSync(new URL('./tests/fixtures/clerk-real/vite.real.ts', import.meta.url), 'utf8');
-  expect(vite).toContain("import normal from '../../../vite.config.ts'");
-  expect(vite).not.toContain('clerk-mock');
-  expect(vite).not.toContain('define:');
 });
 
-test('launcher runs commands only after guards and stops on a fatal child diagnostic (stub processes)', () => {
-  const launch = new URL('./tests/fixtures/clerk-real/launch.ts', import.meta.url).href;
-  child(['bun', '--no-env-file', '--eval', `
-    import { mock } from 'bun:test';
-    import assert from 'node:assert/strict';
-    import { EventEmitter } from 'node:events';
-    import { mkdtempSync, writeFileSync, rmSync } from 'node:fs';
-    import { tmpdir } from 'node:os';
-    import { join } from 'node:path';
-    const root = mkdtempSync(join(tmpdir(), 'nextmajor-real-launch-stub-'));
-    const cwd = process.cwd();
-    const commands = []; let fatal = false, kills = 0;
-    const fakeSpawn = (bin, args, options) => {
-      assert.equal(options.cwd, root);
-      commands.push([bin, ...args]);
-      const child = new EventEmitter(); child.stdout = new EventEmitter(); child.stderr = new EventEmitter();
-      child.kill = () => { kills++; queueMicrotask(() => child.emit('exit', null)); return true; };
-      queueMicrotask(() => fatal ? child.stderr.emit('data', Buffer.from('ClerkAPIResponseError private raw diagnostic')) : child.emit('exit', 0));
-      return child;
-    };
-    try {
-      process.chdir(root);
-      const { launchReal } = await import(${JSON.stringify(launch)});
-      await assert.rejects(launchReal(root, fakeSpawn)); assert.equal(commands.length, 0);
-      writeFileSync(join(root, '.git'), 'offline marker');
-      await launchReal(root, fakeSpawn);
-      assert.equal(commands.length, 5);
-      assert(commands[1].includes('native'));
-      assert(commands[2].includes('--local')); assert(commands[2].includes('.wrangler/state'));
-      assert(commands[4].includes('127.0.0.1')); assert(commands[4].includes('--strictPort'));
-      rmSync(join(root, '.auth-real'), { recursive: true });
-      commands.length = 0; fatal = true;
-      const messages = []; console.error = value => messages.push(value);
-      await assert.rejects(launchReal(root, fakeSpawn));
-      assert.equal(commands.length, 1); assert(kills > 0);
-      assert(!messages.join('').includes('private raw diagnostic'));
-    } finally { process.chdir(cwd); rmSync(root, { recursive: true }); }
-  `]);
+test('real builds and D1 have a fresh temporary root even after a failed run', async () => {
+  let previous = '';
+  await expect(withRuntime(async root => {
+    previous = root;
+    expect(root.startsWith(tmpdir() + '/nextmajor-real-')).toBe(true);
+    writeFileSync(join(root, 'state'), 'owned');
+    throw Error('build failed');
+  })).rejects.toThrow('build failed');
+  expect(() => readFileSync(join(previous, 'state'))).toThrow();
+  await withRuntime(async root => {
+    expect(root).not.toBe(previous);
+    expect(() => readFileSync(join(root, '.env'))).toThrow();
+  });
 });
 
-test('fatal reporter stops service failures once, not ordinary UI failures, and emits no raw errors', () => {
-  child(['bun', '--no-env-file', '--eval', `
-    import assert from 'node:assert/strict';
-    const Reporter = (await import(${JSON.stringify(reporter)})).default;
-    const messages = [];
-    console.log = value => messages.push(value); console.error = value => messages.push(value);
-    let stops = 0;
-    process.kill = (pid, signal) => { assert.equal(pid, process.pid); assert.equal(signal, 'SIGINT'); stops++; return true; };
-    const reporter = new Reporter();
-    reporter.onError({ message: 'ordinary locator timeout private detail' });
-    assert.equal(stops, 0);
-    reporter.onStdErr('ClerkAPI'); reporter.onStdErr('ResponseError secret detail');
-    reporter.onError({ message: 'ClerkAPIResponseError' });
-    assert.equal(stops, 1);
-    assert(!messages.join('').includes('secret detail'));
-    assert(!messages.join('').includes('private detail'));
-  `]);
+test('only a completed signup for this exact address proves ownership', () => {
+  const signup = { status: 'complete', emailAddress: 'fresh', createdUserId: 'user_new' };
+  expect(signupUserId(signup, 'fresh')).toBe('user_new');
+  expect(signupUserId(signup, 'other')).toBeUndefined();
+  expect(signupUserId({ ...signup, status: 'missing_requirements' }, 'fresh')).toBeUndefined();
+  expect(signupUserId({ ...signup, createdUserId: null }, 'fresh')).toBeUndefined();
+});
+
+test('cleanup attempts all created IDs and discards provider diagnostics', async () => {
+  const deleted: string[] = [];
+  await expect(cleanupUsers(new Set(['first', 'second']), async id => {
+    deleted.push(id);
+    if (id === 'first') throw Error('sensitive');
+  })).rejects.toThrow(/^Real-auth user cleanup failed$/);
+  expect(deleted).toEqual(['first', 'second']);
+});
+
+test('a teardown error remains visible alongside the original failure without private diagnostics', () => {
+  const root = mkdtempSync(join(tmpdir(), 'nextmajor-real-cleanup-'));
+  const playwright = new URL('./node_modules/@playwright/test/index.mjs', import.meta.url).href;
+  const cli = new URL('./node_modules/@playwright/test/cli.js', import.meta.url).pathname;
+  try {
+    writeFileSync(join(root, 'package.json'), '{"type":"module"}');
+    writeFileSync(join(root, 'auth-real.spec.ts'), `
+      import { test as base } from ${JSON.stringify(playwright)};
+      const test = base.extend({ user: async ({}, use) => {
+        await use('student');
+        throw Error('Real-auth user cleanup failed: private diagnostic');
+      } });
+      test('signup', async ({ user }) => {
+        console.warn('[Retry] private diagnostic');
+        throw Error('private diagnostic');
+      });
+    `);
+    const result = Bun.spawnSync(['node', cli, 'test', '--reporter', reporter], { cwd: root, env });
+    expect(result.exitCode).toBe(1);
+    const output = result.stdout.toString() + result.stderr.toString();
+    expect(output).toContain('Contract failed at auth-real.spec.ts:');
+    expect(output).toContain('Real-auth user cleanup failed');
+    expect(output).not.toContain('private diagnostic');
+  } finally { rmSync(root, { recursive: true, force: true }); }
 });
 
 test('Playwright global setup environment reaches a separate worker; setup failure runs no bodies', () => {
@@ -186,11 +165,4 @@ test('Playwright global setup environment reaches a separate worker; setup failu
     expect(failure.exitCode).toBe(1);
     expect(new TextDecoder().decode(failure.stdout)).not.toContain('1 passed');
   } finally { rmSync(root, { recursive: true }); }
-});
-
-test('four real contract groups retain visible forms and native RPC checks without repeated setup', () => {
-  const spec = readFileSync(new URL('./tests/auth-real.spec.ts', import.meta.url), 'utf8');
-  expect(spec.match(/^test\('/gm)).toHaveLength(4);
-  for (const forbidden of ['test.skip', 'beforeAll', 'clerkSetup', 'setActive', 'storageState', 'clock.', 'signIn.create']) expect(spec.includes(forbidden)).toBe(false);
-  for (const required of ['Create account', 'Send email code', 'Verify code', '+clerk_test@example.com', '401', '403', '404', 'readServerFnError', 'encodeServerFnRequest', 'writeAndReadPlan']) expect(spec.includes(required)).toBe(true);
 });

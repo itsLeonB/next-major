@@ -32,6 +32,7 @@
     "skills": ["@tanstack/*"]
   },
   "devDependencies": {
+    "@clerk/backend": "3.37.0",
     "@clerk/testing": "^2.3.16",
     "@cloudflare/vite-plugin": "1.72.1",
     "@playwright/test": "^1.65.2",
