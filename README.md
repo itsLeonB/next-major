@@ -1,6 +1,6 @@
 # Run NextMajor locally
 
-Run the TanStack Start app with public Catalog browsing and private Planner features. Feature tests use Clerk SDK substitutes. Signup, login and sign-out contracts require real Clerk development access. The [release checks in ticket #15](https://github.com/itsLeonB/next-major/issues/15) remain blocked on private acceptance and owner-approved production setup. Local passes do not replace the live site. See the [release design](docs/fullstack-design.md) for the scope.
+Run the TanStack Start app with public Catalog browsing and private Planner features. Feature tests use Clerk SDK substitutes. Signup, login and sign-out contracts require real Clerk development access. The [release checks in ticket #15](https://github.com/itsLeonB/next-major/issues/15) remain blocked on private acceptance and owner-approved production setup. Local passes do not replace the live site.
 
 ## Start the local app
 
