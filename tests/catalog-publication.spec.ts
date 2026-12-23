@@ -1,5 +1,5 @@
 import { expect } from '@playwright/test';
-import { test, publicationSql as sql } from './fixtures/managed-publication';
+import { test, sql } from './fixtures/public/fixtures';
 
 for (const lang of ['id', 'en']) for (const width of [390, 1440]) {
   test(`actual import updates and retires public discovery/detail/compare/Calendar with focus: ${lang} ${width}`, async ({ page, managedPublication: publish }) => {

@@ -3,7 +3,7 @@ import { developmentKeys } from './tests/fixtures/clerk-real/credentials.ts';
 import { loadEnvFile } from 'node:process';
 
 try {
-  loadEnvFile();
+  loadEnvFile(new URL('./.env', import.meta.url));
 } catch (error) {
   if (!(error instanceof Error && 'code' in error && error.code === 'ENOENT')) throw error;
 }
@@ -23,7 +23,7 @@ export default defineConfig({
   },
   webServer: developmentKeys() && {
     timeout: 120_000, gracefulShutdown: { signal: 'SIGTERM', timeout: 10_000 },
-    command: 'bun --no-env-file tests/fixtures/clerk-real/launch.ts',
+    command: 'bun tests/fixtures/clerk-real/launch.ts',
     url: 'http://127.0.0.1:4399/assets/brand.svg', reuseExistingServer: false,
   },
 });

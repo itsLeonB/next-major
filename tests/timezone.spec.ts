@@ -1,5 +1,5 @@
 import type { Page } from '@playwright/test';
-import { test, expect } from './fixtures';
+import { test, expect } from './fixtures/public/fixtures';
 
 async function calendarMonth(page: Page, timezoneId: string, month: string) {
   await page.clock.install({ time: new Date('2026-07-01T01:00:00Z') });

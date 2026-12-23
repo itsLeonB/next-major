@@ -1,7 +1,7 @@
 import { expect, test } from 'bun:test';
 import { signupUserId, cleanupUsers, runUsers } from './tests/fixtures/clerk-real/users';
 import { withRuntime } from './tests/fixtures/clerk-real/launch';
-import { mkdtempSync, writeFileSync, rmSync, readFileSync } from 'node:fs';
+import { cpSync, mkdirSync, mkdtempSync, symlinkSync, writeFileSync, rmSync, readFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 
@@ -13,6 +13,39 @@ function child(args: string[]) {
   const result = Bun.spawnSync(args, { env: args[0] === 'node' ? env : { PATH: env.PATH, HOME: env.HOME } });
   expect(result.exitCode, new TextDecoder().decode(result.stderr)).toBe(0);
 }
+
+test('real config loads optional root .env from another cwd and keeps explicit inputs', () => {
+  const root = mkdtempSync(join(tmpdir(), 'nextmajor-config-'));
+  try {
+    const cwd = join(root, 'tests');
+    mkdirSync(cwd);
+    symlinkSync(new URL('./node_modules', import.meta.url), join(root, 'node_modules'));
+    for (const file of ['package.json', 'playwright.auth-real.config.ts', 'tests/fixtures/clerk-real/credentials.ts', 'tests/fixtures/clerk-real/reporter.ts', 'tests/auth-real.setup.ts']) {
+      cpSync(file, join(root, file));
+    }
+    function check(present: boolean) {
+      const result = Bun.spawnSync(['node', '--input-type=module', '--eval', `
+        const { default: config } = await import('../playwright.auth-real.config.ts');
+        if (Boolean(config.webServer) !== ${present} || process.env.CLERK_SECRET_KEY !== 'sk_test_explicit') process.exit(1);
+      `], { cwd, env: { PATH: env.PATH, HOME: root, CLERK_SECRET_KEY: 'sk_test_explicit' } });
+      expect(result.exitCode).toBe(0);
+    }
+    check(false);
+    writeFileSync(join(root, '.env'), 'VITE_CLERK_PUBLISHABLE_KEY=pk_test_fixture\nCLERK_SECRET_KEY=sk_test_file\n');
+    check(true);
+    // Discovery evaluates the real config and spec, but starts no server or Clerk session.
+    writeFileSync(join(cwd, 'auth-real.spec.ts'), `
+      import { test } from '@playwright/test';
+      if (process.env.CLERK_SECRET_KEY !== 'sk_test_explicit' || process.env.VITE_CLERK_PUBLISHABLE_KEY !== 'pk_test_fixture') throw Error('Unexpected test inputs');
+      test('fixture inputs', () => {});
+    `);
+    const listed = Bun.spawnSync(['bun', 'run', 'test:auth-real', '--', '--list', '--reporter=list'], {
+      cwd: root, env: { PATH: env.PATH, HOME: root, CLERK_SECRET_KEY: 'sk_test_explicit' },
+    });
+    expect(listed.exitCode, listed.stderr.toString()).toBe(0);
+    expect(listed.stdout.toString()).toContain('fixture inputs');
+  } finally { rmSync(root, { recursive: true, force: true }); }
+});
 
 for (const code of [undefined, 'ENOENT', 'EACCES']) {
   test('real-only config environment loading: ' + (code ?? 'loaded'), () => {
@@ -42,7 +75,7 @@ for (const code of [undefined, 'ENOENT', 'EACCES']) {
         assert.equal(config.preserveOutput, 'never');
         assert.equal(config.webServer.reuseExistingServer, false);
         assert.equal(config.webServer.url, 'http://127.0.0.1:4399/assets/brand.svg');
-        assert.equal(config.webServer.command, 'bun --no-env-file tests/fixtures/clerk-real/launch.ts');
+        assert.equal(config.webServer.command, 'bun tests/fixtures/clerk-real/launch.ts');
       }
     `]);
   });

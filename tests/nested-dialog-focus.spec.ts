@@ -1,5 +1,5 @@
 import { expect } from '@playwright/test';
-import { catalogReady, test } from './fixtures/clerk-mock/fixtures';
+import { catalogReady, test } from './fixtures/public/fixtures';
 
 for (const lang of ['id', 'en'] as const) {
   test(`closing login respects a new focus target in its comparison parent: ${lang}`, async ({ page }) => {

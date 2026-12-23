@@ -1,6 +1,6 @@
 import { test, expect } from '@playwright/test';
 import { createServer } from 'node:http';
-import { guardApiRequests, installBrowserGuards, registerOwnedReference } from './network';
+import { guardApiRequests, installBrowserGuards, registerOwnedReference } from './fixtures/public/network';
 
 test('browser guards deny external HTTP/WebSocket and allow only registered owned reference servers', async ({ browser, request, baseURL }) => {
   const context = await browser.newContext({ serviceWorkers: 'block' });

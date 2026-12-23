@@ -21,10 +21,9 @@
     "test:catalog-import": "bun test --path-ignore-patterns='**/*.spec.ts' ./tests/integration/catalog-import.test.ts",
     "test:build": "bun test --path-ignore-patterns='**/*.spec.ts' ./tests/build",
     "test:discovery": "bun test ./bunfig.test.ts",
-    "test:e2e": "env -i PATH=\"$PATH\" HOME=/tmp PLAYWRIGHT_BROWSERS_PATH=\"${PLAYWRIGHT_BROWSERS_PATH:-$HOME/.cache/ms-playwright}\" bun --no-env-file tests/fixtures/clerk-mock/run.ts --suite all",
-    "test:features": "env -i PATH=\"$PATH\" HOME=/tmp PLAYWRIGHT_BROWSERS_PATH=\"${PLAYWRIGHT_BROWSERS_PATH:-$HOME/.cache/ms-playwright}\" bun --no-env-file tests/fixtures/clerk-mock/run.ts --suite features",
-    "test:public": "env -i PATH=\"$PATH\" HOME=/tmp PLAYWRIGHT_BROWSERS_PATH=\"${PLAYWRIGHT_BROWSERS_PATH:-$HOME/.cache/ms-playwright}\" bun --no-env-file tests/fixtures/clerk-mock/run.ts --suite public",
-    "test:clerk-mock-proof": "env -i PATH=\"$PATH\" HOME=/tmp PLAYWRIGHT_BROWSERS_PATH=\"${PLAYWRIGHT_BROWSERS_PATH:-$HOME/.cache/ms-playwright}\" bun --no-env-file tests/fixtures/clerk-mock/run.ts",
+    "test:e2e": "bun run test:public && bun run test:auth-real",
+    "test:features": "bun run test:auth-real -- --grep-invert auth-real.spec.ts",
+    "test:public": "env -i PATH=\"$PATH\" HOME=/tmp PLAYWRIGHT_BROWSERS_PATH=\"${PLAYWRIGHT_BROWSERS_PATH:-$HOME/.cache/ms-playwright}\" bun --no-env-file tests/fixtures/public/run.ts",
     "test:auth-real": "node node_modules/@playwright/test/cli.js test --config playwright.auth-real.config.ts"
   },
   "intent": {
