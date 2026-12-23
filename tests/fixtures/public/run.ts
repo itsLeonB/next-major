@@ -1,7 +1,9 @@
 import assert from 'node:assert/strict';
 import { cp, readFile, readdir } from 'node:fs/promises';
 import { resolve, join } from 'node:path';
-import { createServer } from 'node:http';
+import { tmpdir } from 'node:os';
+import type { Server } from 'node:http';
+import { createD1Control } from '../d1-control';
 import { publicationData } from '../catalog-publication';
 import { parseArgs } from './arguments';
 import { Miniflare, Log, LogLevel, Response, convertV4MiniflareOptions } from 'miniflare';
@@ -15,12 +17,11 @@ const options = parseArgs(process.argv.slice(2));
 await withBuildWorkspace(async scratch => {
   const lifecycle = runLifecycle();
   let mf: Miniflare | undefined;
-  let controlServer: ReturnType<typeof createServer> | undefined;
-  let restoreFailed = false;
+  let controlServer: Server | undefined;
   let listener: ReturnType<typeof Bun.serve> | undefined;
   // The package command starts this process without provider credentials or dotenv.
   const env = {
-    PATH: process.env.PATH!, HOME: join(scratch, 'home'), CI: '1', WRANGLER_SEND_METRICS: 'false',
+    PATH: process.env.PATH!, TMPDIR: tmpdir(), HOME: join(scratch, 'home'), CI: '1', WRANGLER_SEND_METRICS: 'false',
     PLAYWRIGHT_BROWSERS_PATH: process.env.PLAYWRIGHT_BROWSERS_PATH!,
     NEXTMAJOR_FIXTURE_SOCKET: join(scratch, 'control.sock'),
     NEXTMAJOR_PUBLIC_RESULTS: join(scratch, 'results'), NEXTMAJOR_NORMAL_PORT: String(options.port),
@@ -73,38 +74,17 @@ await withBuildWorkspace(async scratch => {
       assert.deepEqual((await db.prepare('SELECT active,count(*) AS count FROM catalog_opportunities GROUP BY active').all()).results, [{ active: 1, count: 413 }]);
       assert.deepEqual((await db.prepare("SELECT name FROM sqlite_master WHERE type='trigger'").all()).results, []);
     };
-    controlServer = createServer(async (request, response) => {
-      try {
-        lifecycle.check();
-        assert(!restoreFailed, 'Catalog restore failed; stop the run');
-        assert.equal(request.method, 'POST');
-        let body = '';
-        for await (const chunk of request) { body += chunk; assert(body.length < 100_000, 'IPC command too large'); }
-        const { operation, value } = JSON.parse(body);
-        assert.equal(typeof value, 'string');
-        let result: unknown;
-        if (operation === 'sql') {
-          try { result = [await db.prepare(value).all()]; }
-          catch (error) { if (/^\s*DROP\s+TRIGGER/i.test(value)) restoreFailed = true; throw error; }
-        }
-        else {
-          assert.equal(operation, 'publish');
-          assert(['update', 'retire', 'restore'].includes(value));
-          try { await importOpportunity(db as unknown as D1Database, publicationData(value)); }
-          catch (error) { if (value === 'restore') restoreFailed = true; throw error; }
-          result = [];
-        }
-        response.writeHead(200, { 'content-type': 'application/json' }); response.end(JSON.stringify(result));
-      } catch (error) {
-        response.writeHead(500, { 'content-type': 'application/json' });
-        response.end(JSON.stringify({ error: error instanceof Error ? error.message : 'Fixture control failed' }));
-      }
+    const database = db as unknown as D1Database;
+    const controls = createD1Control(database, mode => importOpportunity(database, publicationData(mode)), {
+      check: lifecycle.check,
+      errorMessage: error => error instanceof Error ? error.message : 'Fixture control failed',
     });
+    controlServer = controls.server;
     await new Promise<void>((resolve, reject) => { controlServer!.once('error', reject); controlServer!.listen(env.NEXTMAJOR_FIXTURE_SOCKET, resolve); });
     const worker = await mf.getWorker(`proof-${port}`);
     // Serve built static bytes; pass every non-asset HTTP request to the actual Worker.
     listener = Bun.serve({ hostname: '127.0.0.1', port, async fetch(request) {
-      if (lifecycle.stopped || restoreFailed || attempts > 0) return new globalThis.Response('Fixture stopped', { status: 503 });
+      if (lifecycle.stopped || controls.restoreFailed || attempts > 0) return new globalThis.Response('Fixture stopped', { status: 503 });
       const pathname = new URL(request.url).pathname;
       if (pathname.startsWith('/assets/')) {
         const path = resolve(directory, 'client', '.' + pathname);
@@ -126,13 +106,13 @@ await withBuildWorkspace(async scratch => {
         lifecycle.track(undefined); lifecycle.check();
         assert.equal(code, 1, `Expected failed ${scenario} probe`);
         assert((stdout + stderr).includes(message!), `Missing ${scenario} failure evidence`);
-        if (scenario === 'restore failure') assert(restoreFailed, 'Restore failure must stop the host');
-        else { assert(!restoreFailed); await verifyRestored(); }
+        if (scenario === 'restore failure') assert(controls.restoreFailed, 'Restore failure must stop the host');
+        else { assert(!controls.restoreFailed); await verifyRestored(); }
         console.log(`Publication ${scenario}: expected exit 1; ${scenario === 'restore failure' ? 'host stopped' : 'Catalog and triggers restored'}`);
       }
     } else {
       await command(['node', 'node_modules/@playwright/test/cli.js', 'test', '--config', 'playwright.config.ts', ...options.playwright]);
-      assert(!restoreFailed, 'Catalog restore failed');
+      assert(!controls.restoreFailed, 'Catalog restore failed');
     }
   } catch (error) { failure = error; }
   finally {

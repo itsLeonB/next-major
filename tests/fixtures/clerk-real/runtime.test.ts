@@ -27,6 +27,21 @@ test('local runtime controls use the supplied isolated D1, reject bad commands, 
   } finally { await rm(root, { recursive: true, force: true }); }
 });
 
+test('a failed trigger cleanup redacts the DB error and stops further commands', async () => {
+  const root = await mkdtemp(join(tmpdir(), 'nextmajor-controls-'));
+  const socket = join(root, 'control.sock');
+  const statements: string[] = [];
+  const db = { prepare(statement: string) { statements.push(statement); throw Error('private DB error'); } };
+  try {
+    await withD1Controls(socket, db as unknown as D1Database, async () => {}, async () => {
+      const drop = '  DROP TRIGGER IF EXISTS reject_publication';
+      await expect(runtimeControl('sql', drop, socket)).rejects.toThrow('Real-auth runtime command failed');
+      await expect(runtimeControl('sql', 'SELECT 1', socket)).rejects.toThrow('Real-auth runtime command failed');
+      expect(statements).toEqual([drop]);
+    });
+  } finally { await rm(root, { recursive: true, force: true }); }
+});
+
 test('failed Catalog restore blocks all further commands in this runtime', async () => {
   const root = await mkdtemp(join(tmpdir(), 'nextmajor-controls-'));
   const socket = join(root, 'control.sock');

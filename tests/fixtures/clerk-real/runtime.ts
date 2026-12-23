@@ -1,36 +1,15 @@
-import { createServer, request } from 'node:http';
+import { request } from 'node:http';
 import { chmod } from 'node:fs/promises';
 import { resolve } from 'node:path';
 
-export type PublicationMode = 'update' | 'retire' | 'restore';
+import { createD1Control, type PublicationMode } from '../d1-control';
+
 type SqlResult = { results: Record<string, unknown>[]; success: boolean };
 export const runtimeSocket = () => resolve('.auth-real/control.sock');
 const commandError = 'Real-auth runtime command failed';
 
-// Local IPC only. The app has no route or binding for these test controls.
 export async function withD1Controls(socket: string, db: D1Database, publish: (mode: PublicationMode) => Promise<void>, run: () => Promise<void>) {
-  let restoreFailed = false;
-  const server = createServer(async (req, res) => {
-    try {
-      if (restoreFailed || req.method !== 'POST') throw Error(commandError);
-      let body = '';
-      for await (const chunk of req) {
-        body += chunk;
-        if (body.length > 100_000) throw Error(commandError);
-      }
-      const { operation, value } = JSON.parse(body);
-      if (typeof value !== 'string') throw Error(commandError);
-      let result: SqlResult[] = [];
-      if (operation === 'sql') result = [await db.prepare(value).all()];
-      else if (operation === 'publish' && (value === 'update' || value === 'retire' || value === 'restore')) {
-        try { await publish(value); }
-        catch (error) { if (value === 'restore') restoreFailed = true; throw error; }
-      } else throw Error(commandError);
-      res.writeHead(200, { 'content-type': 'application/json' }).end(JSON.stringify(result));
-    } catch {
-      res.writeHead(500, { 'content-type': 'application/json' }).end(JSON.stringify({ error: commandError }));
-    }
-  });
+  const { server } = createD1Control(db, publish, { errorMessage: () => commandError });
   try {
     await new Promise<void>((accept, reject) => { server.once('error', reject); server.listen(socket, accept); });
     await chmod(socket, 0o600);

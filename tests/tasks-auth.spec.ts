@@ -1,6 +1,7 @@
 import type { Page, Request } from '@playwright/test';
 import { expect } from '@playwright/test';
 import { test, signInStudent } from './fixtures/clerk-real/fixtures';
+import { signOutStudent as signOut } from './fixtures/clerk-login';
 import { decodeServerFnRequest, encodeServerFnRequest } from './fixtures/server-fn-request';
 import { readServerFnError } from './fixtures/server-fn-response';
 
@@ -38,12 +39,6 @@ test.describe('tasks: real Clerk and isolated local D1', () => {
     } finally { release(); await page.unroute('**/_serverFn/**'); }
   });
 
-  async function signOut(page: Page) {
-    await page.getByRole('button', { name: 'Account menu', exact: true }).click();
-    await page.getByRole('button', { name: 'Sign out', exact: true }).click();
-    await expect(page.getByRole('button', { name: 'Get started', exact: true })).toBeVisible();
-    await expect.poll(async () => (await page.context().cookies(page.url())).some(cookie => cookie.name === '__session' && cookie.value)).toBe(false);
-  }
   const section = (page: Page) => page.getByRole('region', { name: /My personal tasks|Tugas pribadiku/ });
   async function add(page: Page, title: string, { date = '', linked = false, lang = 'en', notes = '' } = {}) {
     await section(page).getByRole('button', { name: lang === 'en' ? 'Add task' : 'Tambah tugas', exact: true }).click();

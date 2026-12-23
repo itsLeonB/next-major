@@ -1,6 +1,7 @@
 import type { Page, Request } from '@playwright/test';
 import { expect } from '@playwright/test';
 import { test, signInStudent } from './fixtures/clerk-real/fixtures';
+import { signOutStudent as signOut } from './fixtures/clerk-login';
 import { decodeServerFnRequest, encodeServerFnRequest } from './fixtures/server-fn-request';
 import { readServerFnError } from './fixtures/server-fn-response';
 
@@ -15,12 +16,6 @@ test.describe('private Calendar: real Clerk sessions and local D1', () => {
     await expect(page.getByRole('button', { name: lang === 'en' ? 'Account menu' : 'Menu akun', exact: true })).toBeVisible();
     if (!navigate) await page.getByRole('link', { name: lang === 'en' ? 'Calendar' : 'Kalender', exact: true }).click();
     await expect(page.getByRole('button', { name: lang === 'en' ? 'Personal' : 'Pribadi', exact: true })).toBeVisible();
-  }
-  async function signOut(page: Page) {
-    await page.getByRole('button', { name: 'Account menu', exact: true }).click();
-    await page.getByRole('button', { name: 'Sign out', exact: true }).click();
-    await expect(page.getByRole('button', { name: 'Get started', exact: true })).toBeVisible();
-    await expect.poll(async () => (await page.context().cookies(page.url())).some(cookie => cookie.name === '__session' && cookie.value)).toBe(false);
   }
   async function savePlan(page: Page, lang = 'en') {
     await page.goto('/explore?lang=' + lang);
@@ -323,15 +318,50 @@ test.describe('private Calendar: real Clerk sessions and local D1', () => {
     await page.route('**/_serverFn/**',async route => { if (!isWrite(route.request())) return route.continue(); writes++; if (phase === 'after-response') { const response = await route.fetch(); reached(); await gate; await route.fulfill({ response }); } else { reached(); await gate; await route.continue(); } });
     try {
       await personal(page).getByRole('button',{ name: 'Add event',exact: true }).click(); const dialog = page.getByRole('dialog');
+      await dialog.getByLabel('Start date', { exact: false }).fill('2026-07-14');
       await dialog.getByRole('textbox',{ name: 'Event title' }).fill('A late private event'); await dialog.getByRole('button',{ name: 'Save event',exact: true }).click(); await intercepted;
       await expect(page.getByRole('button',{ name: 'Saving…',exact: true })).toBeVisible(); await page.keyboard.press('Escape');
       await signOut(page); await login(page,studentB!,'en',false);
       expect(await page.evaluate(() => performance.timeOrigin)).toBe(documentOrigin);
-      await page.getByRole('searchbox',{ name: 'Search the calendar',exact: true }).fill('B chosen filter'); await expect(page).toHaveURL(url => url.searchParams.get('q') === 'B chosen filter'); const bURL = page.url();
-      const completed = page.waitForResponse(response => isWrite(response.request())); release(); await completed;
-      await expect(personal(page)).not.toContainText('A late private event'); await expect(page).toHaveURL(bURL); await expect(page.getByRole('searchbox',{ name: 'Search the calendar',exact: true })).toHaveValue('B chosen filter'); await expect(page.getByRole('status').filter({ hasText: 'Event saved.' })).toHaveCount(0);
-      await context.setOffline(true); await context.setOffline(false); await page.reload(); await expect(personal(page)).not.toContainText('A late private event'); expect(writes).toBe(1);
+      const search = page.getByRole('searchbox', { name: 'Search the calendar', exact: true });
+      await search.fill('B chosen filter');
+      await expect(page).toHaveURL(url => url.searchParams.get('q') === 'B chosen filter');
+      const bURL = page.url();
+      const completed = page.waitForResponse(response => isWrite(response.request()));
+      release();
+      expect(await (await completed).finished()).toBeNull();
+      await expect(page).toHaveURL(bURL);
+      await expect(search).toHaveValue('B chosen filter');
+      await expect(page.getByRole('status').filter({ hasText: 'Event saved.' })).toHaveCount(0);
+
+      await search.fill('');
+      await expect(page).toHaveURL(url => !url.searchParams.get('q'));
+      await page.getByLabel('Year', { exact: true }).selectOption('2026');
+      await expect(page.getByLabel('Year', { exact: true })).toHaveValue('2026');
+      await page.getByLabel('Month', { exact: true }).selectOption('7');
+      const checkJuly = async () => {
+        await expect(page.getByRole('heading', { name: 'July 2026', exact: true })).toBeVisible();
+        await expect(search).toHaveValue('');
+        await expect(page.getByRole('button', { name: 'Show full month', exact: true })).toHaveCount(0);
+        await expect(personal(page).getByRole('heading', { name: 'No personal dates for this selection.' })).toBeVisible();
+        await expect(personal(page).getByRole('alert')).toHaveCount(0);
+        await expect(personal(page)).not.toContainText('A late private event');
+      };
+      await checkJuly();
+      expect(await page.evaluate(() => performance.timeOrigin)).toBe(documentOrigin);
+      await context.setOffline(true); await context.setOffline(false); await page.reload();
+      await checkJuly();
+      expect(writes).toBe(1);
       expect(await page.evaluate(() => [...Object.values(localStorage),...Object.values(sessionStorage)].join(''))).not.toContain('A late private event');
+
+      // Positive control: the same date is visible only after B clears the search.
+      await page.unroute('**/_serverFn/**');
+      await add(page, 'B control event', { date: '2026-07-14', endDate: '' });
+      await page.getByRole('button', { name: 'Show full month', exact: true }).click();
+      await search.fill('B chosen filter');
+      await expect(eventCard(page, 'B control event')).toHaveCount(0);
+      await search.fill('');
+      await expect(eventCard(page, 'B control event')).toBeVisible();
     } finally { release(); }
   });
   test('completed tasks and submitted/archived targets hide, while linked events keep their Plan label and saved filter',async ({ page, studentA }) => {

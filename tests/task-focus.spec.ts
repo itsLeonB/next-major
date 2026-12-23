@@ -1,5 +1,6 @@
 import { expect, type Page, type Request } from '@playwright/test';
 import { test, signInStudent } from './fixtures/clerk-real/fixtures';
+import { signOutStudent as signOut } from './fixtures/clerk-login';
 
 const tasks = (page: Page) => page.getByRole('region', { name: /^My personal tasks\b/ });
 const write = (request: Request) => request.method() === 'POST' && request.url().includes('/_serverFn/') && Boolean(request.postData()?.includes('"taskId"'));
@@ -12,12 +13,6 @@ async function add(page: Page, linked = false) {
   await page.getByRole('button', { name: 'Save task', exact: true }).click();
   await expect(page.getByRole('dialog')).toHaveCount(0);
   return (await refreshed).url();
-}
-async function signOut(page: Page) {
-  await page.getByRole('button', { name: 'Account menu', exact: true }).click();
-  await page.getByRole('button', { name: 'Sign out', exact: true }).click();
-  await expect(page.getByRole('button', { name: 'Get started', exact: true })).toBeVisible();
-  await expect.poll(async () => (await page.context().cookies(page.url())).some(cookie => cookie.name === '__session' && cookie.value)).toBe(false);
 }
 async function holdCompletion(page: Page) {
   let release!: () => void;

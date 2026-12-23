@@ -1,5 +1,5 @@
 import { reviewedCatalog } from '../../scripts/import-opportunity';
-import type { PublicationMode } from './clerk-real/runtime';
+import type { PublicationMode } from './d1-control';
 
 // Test data only. The fixture host uses the real maintainer entrypoint.
 export function publicationData(mode: PublicationMode) {

@@ -2,6 +2,7 @@ import type { Page, Request } from '@playwright/test';
 import { expect } from '@playwright/test';
 import { clerk } from '@clerk/testing/playwright';
 import { test, signInStudent } from './fixtures/clerk-real/fixtures';
+import { signOutStudent as signOut } from './fixtures/clerk-login';
 import { decodeServerFnRequest, encodeServerFnRequest } from './fixtures/server-fn-request';
 import { readServerFnError } from './fixtures/server-fn-response';
 
@@ -33,12 +34,6 @@ test.describe('real-Clerk study goals with local D1', () => {
     await expect(page.locator('html')).toHaveAttribute('lang', 'id');
     await expect(page.locator('body')).toHaveAttribute('data-motion', 'off');
   });
-  async function signOut(page: Page) {
-    await page.getByRole('button', { name: 'Account menu', exact: true }).click();
-    await page.getByRole('button', { name: 'Sign out', exact: true }).click();
-    await expect(page.getByRole('button', { name: 'Get started', exact: true })).toBeVisible();
-    await expect.poll(async () => (await page.context().cookies(page.url())).some(cookie => cookie.name === '__session' && cookie.value)).toBe(false);
-  }
   async function fillProfile(page: Page, name = 'Maya') {
     await page.goto('/profile?lang=en');
     await page.getByRole('textbox', { name: 'Preferred name', exact: true }).fill(name);
