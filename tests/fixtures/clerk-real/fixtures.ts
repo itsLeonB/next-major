@@ -3,7 +3,9 @@ import { createClerkClient } from '@clerk/backend';
 import { test as base } from '@playwright/test';
 import { credentialError, developmentKeys } from './credentials';
 import { cleanupError, runUsers, signupUserId } from './users';
+import { publish } from './runtime';
 export { signInStudent, verificationCode } from '../clerk-login';
+export { sql } from './runtime';
 
 const address = () => `nextmajor-${randomUUID()}+clerk_test@example.com`;
 
@@ -13,7 +15,12 @@ type Accounts = {
   revokeSession: (id: string) => Promise<void>;
 };
 
-export const test = base.extend<{ accounts: Accounts; studentA: string; studentB: string }>({
+export const test = base.extend<{ accounts: Accounts; studentA: string; studentB: string; managedPublication: typeof publish }>({
+  managedPublication: async ({}, use) => {
+    await publish('restore');
+    try { await use(publish); }
+    finally { await publish('restore'); }
+  },
   accounts: async ({ page }, use) => {
     const keys = developmentKeys();
     if (!keys) throw Error(credentialError);
