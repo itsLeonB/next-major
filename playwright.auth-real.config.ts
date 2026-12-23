@@ -1,4 +1,5 @@
 import { defineConfig } from '@playwright/test';
+import { developmentKeys } from './tests/fixtures/clerk-real/credentials.ts';
 import { loadEnvFile } from 'node:process';
 
 try {
@@ -8,18 +9,20 @@ try {
 }
 
 export default defineConfig({
-  testDir: './e2e', testMatch: 'auth-real.spec.ts',
-  globalSetup: './e2e/auth-real.setup.ts',
+  testDir: './tests', testMatch: 'auth-real.spec.ts',
+  globalSetup: './tests/auth-real.setup.ts',
   projects: [{ name: 'auth-real' }],
   workers: 1, fullyParallel: false, forbidOnly: true, retries: 0,
-  reporter: './e2e/fixtures/clerk-real/reporter.ts',
-  outputDir: './.auth-real/results', preserveOutput: 'never',
+  reporter: './tests/fixtures/clerk-real/reporter.ts',
+  timeout: 120_000, expect: { timeout: 15_000 },
+  outputDir: `./.auth-real/results-${process.pid}`, preserveOutput: 'never',
   use: {
     baseURL: 'http://127.0.0.1:4399', locale: 'en-GB', timezoneId: 'Asia/Jakarta',
-    trace: 'off', video: 'off', screenshot: 'off', serviceWorkers: 'block',
+    actionTimeout: 20_000, trace: 'off', video: 'off', screenshot: 'off', serviceWorkers: 'block',
   },
-  webServer: {
-    command: 'bun --no-env-file e2e/fixtures/clerk-real/launch.ts',
-    url: 'http://127.0.0.1:4399', reuseExistingServer: false,
+  webServer: developmentKeys() && {
+    timeout: 120_000, gracefulShutdown: { signal: 'SIGTERM', timeout: 10_000 },
+    command: 'bun --no-env-file tests/fixtures/clerk-real/launch.ts',
+    url: 'http://127.0.0.1:4399/assets/brand.svg', reuseExistingServer: false,
   },
 });

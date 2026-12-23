@@ -58,24 +58,19 @@ The browser fixture installs an opaque context cookie mapped to a registered pri
 
 [Bun module mocks][11] affect only their process, not a separate Worker. Late mocks can retain import side effects, and `mock.restore()` does not undo module overrides. Keep mocked unit checks in separate processes. A component harness alone cannot prove browser-to-RPC-to-D1 behavior.
 
-All substitutes live under `e2e/fixtures/clerk-mock/`, with separate build output and a loopback-only server. Normal `vite.config.ts` must not import them or select them through environment values. No fake identity headers, runtime toggles or public test-login routes. Deployment must build from the normal config, never reuse test artifacts. The local exclusion checks above do not make the mock build safe to deploy.
+All substitutes live under `tests/fixtures/clerk-mock/`, with separate build output and a loopback-only server. Normal `vite.config.ts` must not import them or select them through environment values. No fake identity headers, runtime toggles or public test-login routes. Deployment must build from the normal config, never reuse test artifacts. The local exclusion checks above do not make the mock build safe to deploy.
 
 ## Real-auth project only
 
-Retain `e2e/fixtures/clerk-login.ts`: `nextmajor-a+clerk_test@example.com`, `nextmajor-b+clerk_test@example.com`, code `424242`. [Clerk test-email docs][6] confirm no emails in Test mode and require sending the code before verification. Addresses do not create accounts. Keep visible email-code flows and session finalization; do not silently convert failed login into signup. Instance requirements, MFA and session tasks still apply.
+Run `bun run test:auth-real` with both Clerk development keys in the environment or root `.env`. Use a Test mode instance that accepts [test email addresses][6]. The command builds the app and runs migrations, Catalog import and preview in a new temporary directory. It uses the normal Vite config and local D1. Do not run it against production.
 
-Keep four real-auth contracts:
+Import `test` and `signInStudent` from `tests/fixtures/clerk-real/fixtures.ts`. Request `studentA` or `studentB` for separate disposable accounts. Pass the address to the visible email-code form. The signup test tracks the Clerk signup attempt before verification. Teardown deletes only IDs from successful account creation or the matching completed signup response. A cleanup error fails the run. Check the development dashboard after an interrupted run. Never delete users by a shared email prefix.
 
-- UI signup with a fresh disposable test-owned address
-- UI login with an existing account
-- UI sign-out followed by rejected private access
-- Same-document A-to-B switch with a private read/write and foreign-record rejection
+The contracts check signup, login, sign-out, session expiry after revocation, and a same-document account switch. They check private reads and writes through the Worker, not just the dialog.
 
-Check signed-in UI plus server access, not dialog closure. Signup creates one fresh test-owned development account when real execution is authorized. Account deletion needs separate approval.
+The real-only config registers main-process `tests/auth-real.setup.ts` as global setup. Its helper uses [Clerk Playwright setup][7] once, with `dotenv: false`. Setup writes `CLERK_FAPI` and `CLERK_TESTING_TOKEN` to the process environment; [Playwright workers inherit them][8]. A setup-project worker cannot pass its changed environment to another worker. Separate public/mocked configurations never import this setup or load keys.
 
-The real-only config registers main-process `e2e/auth-real.setup.ts` as global setup. Its helper uses [Clerk Playwright setup][7] once, with `dotenv: false`. Setup writes `CLERK_FAPI` and `CLERK_TESTING_TOKEN` to the process environment; [Playwright workers inherit them][8]. A setup-project worker cannot pass its changed environment to another worker. Separate public/mocked configurations never import this setup or load keys.
-
-Real execution currently fails closed before SDK, build, database or server commands. Installed testing 2.3.16 retries inside its browser `route.fetch` helper and exposes no public zero-retry setting. The [execution gate](../../e2e/fixtures/clerk-real/no-retry-policy.ts) must remain until a supported transport meets the stop-on-failure rule. Missing access or setup failure must not become skipped tests or an auth pass.
+Playwright retries are off. Clerk may retry requests internally. Missing keys and Clerk setup errors fail the run before any test body starts.
 
 Call `setupClerkTestingToken` before navigation, navigate to a public Clerk page, await `clerk.loaded`, then use the form. Tokens bypass bot checks, not authentication. [SDK email sign-in][9] skips first factor; storage-state reuse also retains real authentication. Neither is mocking nor a signup test.
 

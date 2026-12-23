@@ -20,10 +20,8 @@ Use an existing Clerk development instance on the free plan. Without keys, the p
 
 1. Enable required email addresses, verification at sign-up, and email-code sign-in in the [Clerk Dashboard](https://dashboard.clerk.com/~/user-authentication/user-and-authentication). Disable passwords, email links, phone login, social providers, and other sign-in methods. Require no extra sign-up fields.
 2. Set `VITE_CLERK_PUBLISHABLE_KEY` in `.env.local`. Set `CLERK_SECRET_KEY` in `.dev.vars` for the local Worker. Use development keys only. Never prefix the secret key with `VITE_`. Rebuild after changing the publishable key.
-3. Only the real-auth configuration loads root `.env` or supplied process inputs. Its controlled A/B addresses and verification code live in `e2e/fixtures/clerk-login.ts`. Public and mocked feature commands need no Clerk keys.
-4. Keep `bun run test:auth-real` blocked until a supported no-retry transport exists and the owner approves real execution. The installed Clerk testing SDK retries internally without a public zero-retry option. Both real entry points refuse to start the SDK or server. Do not remove that gate or change keys to bypass it.
-
-Future real-auth execution requires a fresh owned worktree, disposable local D1 and the existing controlled A/B accounts. The signup contract creates one new test-owned development account; account deletion needs separate approval. See [Clerk testing requirements](docs/research/clerk-testing.md) for the boundaries and secret bindings.
+3. For real browser tests, supply both development keys in the process environment or root `.env`. Use Clerk Test mode. Keep these files out of Git.
+4. Run `bun run test:auth-real` from the checkout root. The runner uses port 4399, a temporary build and local D1. It creates disposable users and removes them after each test. See [Clerk testing requirements](docs/research/clerk-testing.md).
 
 Keep production setup separate. The owner must confirm the existing domain, free-plan settings, email-code delivery, and deployed login/read/write flow. Do not change DNS, production users, remote D1, or paid settings to run local tests.
 
@@ -33,37 +31,43 @@ Run the checks in this order:
 
 ```sh
 bun run typecheck
-bun test
-bun run check:imports
-bun run build
+bun run test:unit
+bun run test:integration
+bun run test:build
 bun run test:e2e
 ```
 
 | Command | Check |
 | --- | --- |
-| `typecheck` | Generate Workers types; check maintained TypeScript, configs, scripts, and both test suites |
-| `bun test` | Apply generated migrations to temporary local D1; check import preservation and Plan uniqueness across states |
-| `check:imports` | Require the build to reject browser imports of Catalog, auth, and Plan server-only modules; remove each probe |
-| `build` | Generate routes and build the Start client and Worker in `.output/` |
+| `typecheck` | Generate Workers types; check source, configs, scripts, and all test suites |
+| `test:unit` | Run colocated logic and test-tool checks without D1 or application builds; also the default `bun test` |
+| `test:integration` | Apply migrations to separate temporary local D1 state; check constraints, owners, conflicts, rollback, and record preservation |
+| `test:build` | Build valid routes and reject all server-only browser import probes for the expected reason |
 | `test:e2e` | Run public and mocked feature projects with fresh local Workers and temporary D1 |
+
+Use `bun run test:catalog-import` for the public Catalog importer alone. It checks reviewed source, assets, repeated imports, validation, and rollback against actual local D1. Planner store and migration checks remain separate integration files; Catalog retirement checks keep their public/private preservation assertions. No suite uses remote D1.
+
+Build tests copy inputs into a new temporary directory for each build. They link installed packages, but keep routes, generated trees, assets, output, and Vite caches separate from application builds. Cleanup removes temporary inputs on success and failure. `bun run check:imports` remains an alias for this suite. Use `bun run build` to build the application in `.output/`.
 
 Use `bun run test:public` or `bun run test:features` for one browser project. These commands build their own outputs, clear provider inputs and use disposable D1 instead of developer persistence. They guard browser routes and API request origins, disable API redirects/retries, and deny Worker egress. Browser route checks are not a network sandbox; they do not cover every native browser redirect. Feature tests keep real UI, HTTP RPC, authorization and storage; only the external Clerk SDK changes. Normal builds never select these substitutes.
 
-Bun discovers only `unit/`. Default Playwright discovery excludes the separate real-auth contracts. Browser publication tests change and restore only their scratch Catalog. The runner removes its D1 and browser artifacts after each run; reference images stay unchanged. If the default ports are busy, select a free adjacent pair with `-- --port 4421`.
+Browser specs, fixtures, and saved references live in `tests/`. Pure unit tests sit beside their source, including test helpers and root configs. D1 tests live in `tests/integration/`; build tests live in `tests/build/`. Default Bun discovery excludes browser specs, D1 tests, and build tests. Route generation ignores `.test` and `.spec` files. Run `bun run test:discovery` to verify Bun and Playwright discovery without starting an application or D1. Default Playwright discovery excludes the separate real-auth contracts. Browser publication tests change and restore only their scratch Catalog. The runner removes its D1 and browser artifacts after each run; reference images stay unchanged. If the default ports are busy, select a free adjacent pair with `-- --port 4421`.
 
-`bun run test:auth-real` selects only the real-auth configuration and fails closed while its safety gate is active. A mocked feature pass does not prove real Clerk token verification or email delivery.
+`bun run test:auth-real` fails if either development key is missing. A mocked feature pass does not prove real Clerk token verification or email delivery.
 
 Use `bun run preview` after `bun run build` to inspect the production build yourself. Use `bun run db:generate` for schema changes, then `bun run db:migrate` to apply the generated SQL locally.
 
-## Compare the migration reference
+## Check saved migration references
 
-`e2e/reference/legacy/index.html` is the read-only pre-port build, not Start output. Its [archive manifest](e2e/reference/legacy/manifest.json) records the original path, source commit, and SHA-256. Earlier manifests keep their historical paths. Never rebuild this artifact or ship it. The old source runtime, stacked styles, Python build, and CommonJS tests are removed.
+Current-app tests read saved screenshots, text, calendar files, and layout data in `tests/reference/`. Their manifests record the original source paths and capture settings as history, not runtime dependencies. The legacy UI archive and its capture tools no longer exist.
 
-`assets/` retains reviewed source/history data and artwork. `assets/mascot.js` and `assets/mascot.css` remain immutable artwork provenance only; neither the app nor captures execute them. `bun run assets` copies static artwork and extracts embedded logos for serving; images do not enter D1.
+The original build was `dist/index.html` at source commit `4dc1b942341912c73e571bddf9115cea0392416044b9b8b3d6e97e4262426d40`, with SHA-256 `c2e12ba68dc45a2b2ac76270b1392850955cbbe287344a4401cd429db874325f`. Git history retains that build and its archive manifest.
 
-Run `bun run reference:capture` to capture the archive into `/tmp/nextmajor-reference`, or pass an output directory. Other `scripts/capture-*-reference.ts` helpers use the same archive. Capture metadata records Chromium, viewport, language, clock, and browser settings. Keep committed PNG, text, and ICS goldens unchanged. Do not use Playwright’s snapshot update flag to accept a new-app regression.
+`assets/` retains reviewed source/history data and artwork. `assets/mascot.js` and `assets/mascot.css` remain immutable artwork provenance only; the app does not execute them. `bun run assets` copies static artwork and extracts embedded logos for serving; images do not enter D1.
 
-The visual suite compares the sidebar, topbar, and MEXT card at 390 px and 1440 px in both languages. Shell comparisons allow no changed pixels. Card comparisons allow 1% at a 0.3 color threshold for Chromium’s text and compositing noise. Both capture paths place the card at the same integer coordinates and hide only surrounding content; they do not hide card content. Full-page and Home captures retain the original layout and mascot artwork for review. Motion tests run separately with animations enabled.
+Keep committed PNG, text, ICS, and layout references unchanged. Do not use Playwright’s snapshot update flag to accept a current-app regression. `tests/catalog-visual.spec.ts` checks current Catalog layout at 24 viewport sizes in both languages without running the old UI.
+
+The visual suite compares the sidebar, topbar, and MEXT card at 390 px and 1440 px in both languages. Shell comparisons allow no changed pixels. Card comparisons allow 1% at a 0.3 color threshold for Chromium’s text and compositing noise. The current-app card check uses the saved reference’s integer coordinates and hides only surrounding content, not card content. Full-page and Home captures retain the original layout and mascot artwork for review. Motion tests run separately with animations enabled.
 
 ## Keep the preview local
 

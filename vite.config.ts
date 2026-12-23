@@ -1,3 +1,4 @@
+import { routeFileIgnorePattern } from './scripts/route-files.ts';
 import { defineConfig } from 'vite';
 import { tanstackStart } from '@tanstack/react-start/plugin/vite';
 import { cloudflare } from '@cloudflare/vite-plugin';
@@ -7,5 +8,5 @@ import tailwindcss from '@tailwindcss/vite';
 export default defineConfig({
   resolve: { alias: { '@': new URL('./src', import.meta.url).pathname } },
   build: { outDir: '.output' },
-  plugins: [cloudflare({ viteEnvironment: { name: 'ssr' } }), tanstackStart({ importProtection: { behavior: 'error' } }), react(), tailwindcss()],
+  plugins: [cloudflare({ viteEnvironment: { name: 'ssr' } }), tanstackStart({ router: { routeFileIgnorePattern }, importProtection: { behavior: 'error' } }), react(), tailwindcss()],
 });
