@@ -7,5 +7,5 @@ import tailwindcss from '@tailwindcss/vite';
 export default defineConfig({
   resolve: { alias: { '@': new URL('./src', import.meta.url).pathname } },
   build: { outDir: '.output' },
-  plugins: [cloudflare({ viteEnvironment: { name: 'ssr' } }), tanstackStart({ importProtection: { behavior: 'error' } }), react(), tailwindcss()],
+  plugins: [cloudflare({ viteEnvironment: { name: 'ssr' } }), tanstackStart({ router: { routeFileIgnorePattern: '\\.(test|spec)\\.[cm]?[jt]sx?$' }, importProtection: { behavior: 'error' } }), react(), tailwindcss()],
 });

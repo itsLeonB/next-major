@@ -31,7 +31,7 @@
     "scripts/**/*.ts",
     "tests/**/*.ts",
     "tests/**/*.tsx",
-    "unit/**/*.ts",
+    "*.test.ts",
     "*.config.ts",
     "worker-configuration.d.ts"
   ],

@@ -33,23 +33,27 @@ Run the checks in this order:
 
 ```sh
 bun run typecheck
-bun test
-bun run check:imports
-bun run build
+bun run test:unit
+bun run test:integration
+bun run test:build
 bun run test:e2e
 ```
 
 | Command | Check |
 | --- | --- |
-| `typecheck` | Generate Workers types; check maintained TypeScript, configs, scripts, and both test suites |
-| `bun test` | Apply generated migrations to temporary local D1; check import preservation and Plan uniqueness across states |
-| `check:imports` | Require the build to reject browser imports of Catalog, auth, and Plan server-only modules; remove each probe |
-| `build` | Generate routes and build the Start client and Worker in `.output/` |
+| `typecheck` | Generate Workers types; check source, configs, scripts, and all test suites |
+| `test:unit` | Run colocated logic and test-tool checks without D1 or application builds; also the default `bun test` |
+| `test:integration` | Apply migrations to separate temporary local D1 state; check constraints, owners, conflicts, rollback, and record preservation |
+| `test:build` | Build valid routes and reject all server-only browser import probes for the expected reason |
 | `test:e2e` | Run public and mocked feature projects with fresh local Workers and temporary D1 |
+
+Use `bun run test:catalog-import` for the public Catalog importer alone. It checks reviewed source, assets, repeated imports, validation, and rollback against actual local D1. Planner store and migration checks remain separate integration files; Catalog retirement checks keep their public/private preservation assertions. No suite uses remote D1.
+
+Build tests copy inputs into a new temporary directory for each build. They link installed packages, but keep routes, generated trees, assets, output, and Vite caches separate from application builds. Cleanup removes temporary inputs on success and failure. `bun run check:imports` remains an alias for this suite. Use `bun run build` to build the application in `.output/`.
 
 Use `bun run test:public` or `bun run test:features` for one browser project. These commands build their own outputs, clear provider inputs and use disposable D1 instead of developer persistence. They guard browser routes and API request origins, disable API redirects/retries, and deny Worker egress. Browser route checks are not a network sandbox; they do not cover every native browser redirect. Feature tests keep real UI, HTTP RPC, authorization and storage; only the external Clerk SDK changes. Normal builds never select these substitutes.
 
-Browser tests, fixtures, and saved references live in `tests/`. Bun discovers only `unit/`; route generation reads only `src/routes/`. Default Playwright discovery excludes the separate real-auth contracts. Browser publication tests change and restore only their scratch Catalog. The runner removes its D1 and browser artifacts after each run; reference images stay unchanged. If the default ports are busy, select a free adjacent pair with `-- --port 4421`.
+Browser specs, fixtures, and saved references live in `tests/`. Pure unit tests sit beside their source, including test helpers and root configs. D1 tests live in `tests/integration/`; build tests live in `tests/build/`. Default Bun discovery excludes browser specs, D1 tests, and build tests. Route generation ignores `.test` and `.spec` files. Run `bun run test:discovery` to verify Bun and Playwright discovery without starting an application or D1. Default Playwright discovery excludes the separate real-auth contracts. Browser publication tests change and restore only their scratch Catalog. The runner removes its D1 and browser artifacts after each run; reference images stay unchanged. If the default ports are busy, select a free adjacent pair with `-- --port 4421`.
 
 `bun run test:auth-real` selects only the real-auth configuration and fails closed while its safety gate is active. A mocked feature pass does not prove real Clerk token verification or email delivery.
 
