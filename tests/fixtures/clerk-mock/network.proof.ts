@@ -32,10 +32,11 @@ test('browser guards deny external HTTP/WebSocket and allow only registered owne
     await expect(request.get(unownedOrigin)).rejects.toThrow('Fixture denies API request origin');
     await expect(context.request.get(unownedOrigin)).rejects.toThrow('Fixture denies API request origin');
     let intercepts = 0;
-    await page.route('**/*', route => { intercepts++; return route.continue(); });
+    // Hydration can still send owned RPCs; count only the denied origin.
+    await page.route(unownedOrigin + '/**', route => { intercepts++; return route.continue(); });
     expect(await page.evaluate(async url => { try { await fetch(url); return false; } catch { return true; } }, unownedOrigin)).toBe(true);
     expect(intercepts).toBe(0); expect(denied).toBe(5); expect(unownedHits).toBe(0);
-    await page.unroute('**/*');
+    await page.unroute(unownedOrigin + '/**');
     await page.route('**/guard-probe', async route => {
       await expect(route.fetch({ url: unownedOrigin })).rejects.toThrow('Fixture denies intercepted request origin');
       await route.abort('blockedbyclient');
