@@ -31,7 +31,7 @@ for (const code of [undefined, 'ENOENT', 'EACCES']) {
       if (config) {
         assert.equal(config.testDir, './tests');
         assert.equal(config.globalSetup, './tests/auth-real.setup.ts');
-        assert.deepEqual(config.testMatch, ['auth-real.spec.ts', 'personal-calendar-auth.spec.ts', 'private-opportunities-auth.spec.ts']);
+        assert.deepEqual(config.testMatch, ['auth-real.spec.ts', 'personal-calendar-auth.spec.ts', 'private-opportunities-auth.spec.ts', 'goals-auth.spec.ts', 'tasks-auth.spec.ts', 'task-focus.spec.ts']);
         assert.equal(config.snapshotPathTemplate, '{testDir}/reference/{arg}{ext}');
         assert.equal(config.expect.toHaveScreenshot.animations, 'disabled');
         assert.equal(config.expect.toHaveScreenshot.maxDiffPixels, 0);

@@ -1,18 +1,19 @@
 import type { Page, Request } from '@playwright/test';
-import { test, expect, activateStudent, studentA, studentB } from './fixtures/clerk-mock/fixtures';
+import { expect } from '@playwright/test';
+import { test, signInStudent } from './fixtures/clerk-real/fixtures';
 import { decodeServerFnRequest, encodeServerFnRequest } from './fixtures/server-fn-request';
 import { readServerFnError } from './fixtures/server-fn-response';
 
 const isTaskWrite = (request: Request) => request.method() === 'POST' && request.url().includes('/_serverFn/') && Boolean(request.postData()?.includes('"taskId"'));
 
 test.use({ trace: 'off' });
-test.describe('tasks: mocked Clerk features and fresh local D1', () => {
+test.describe('tasks: real Clerk and isolated local D1', () => {
   async function login(page: Page, student: string, lang = 'en', navigate = true) {
-    await activateStudent(page, student, lang, navigate ? '/plans?lang=' + lang : undefined);
+    await signInStudent(page, student, lang, navigate ? '/plans?lang=' + lang : undefined);
     if (!navigate) await page.getByRole('link', { name: lang === 'en' ? 'Plans' : 'Rencana', exact: true }).click();
     await expect(page.getByRole('region', { name: /My personal tasks|Tugas pribadiku/ })).toBeVisible();
   }
-  test('a closed chooser task save refreshes the list without closing a newer chooser draft', async ({ page }) => {
+  test('a closed chooser task save refreshes the list without closing a newer chooser draft', async ({ page, studentA }) => {
     await login(page, studentA!);
     await page.getByRole('button', { name: 'Add plan', exact: true }).click();
     const chooser = page.getByRole('dialog', { name: 'Where would you like to start?', exact: true });
@@ -41,6 +42,7 @@ test.describe('tasks: mocked Clerk features and fresh local D1', () => {
     await page.getByRole('button', { name: 'Account menu', exact: true }).click();
     await page.getByRole('button', { name: 'Sign out', exact: true }).click();
     await expect(page.getByRole('button', { name: 'Get started', exact: true })).toBeVisible();
+    await expect.poll(async () => (await page.context().cookies(page.url())).some(cookie => cookie.name === '__session' && cookie.value)).toBe(false);
   }
   const section = (page: Page) => page.getByRole('region', { name: /My personal tasks|Tugas pribadiku/ });
   async function add(page: Page, title: string, { date = '', linked = false, lang = 'en', notes = '' } = {}) {
@@ -61,11 +63,11 @@ test.describe('tasks: mocked Clerk features and fresh local D1', () => {
   }
 
   for (const lang of ['id', 'en'] as const) for (const width of [390, 1440]) {
-    test(`CRUD, filters, linked location, keyboard and legacy visuals ${width}-${lang}`, async ({ page }) => {
+    test(`CRUD, filters, linked location, keyboard and legacy visuals ${width}-${lang}`, async ({ page, studentA }) => {
       await page.setViewportSize({ width, height: 900 });
       await page.emulateMedia({ reducedMotion: 'reduce' });
-      await page.clock.setFixedTime(new Date('2026-07-01T05:00:00Z'));
       await login(page, studentA!, lang); await savePlan(page, lang);
+      await page.clock.setFixedTime(new Date('2026-07-01T05:00:00Z'));
       await add(page, 'Book my IELTS test', { date: '2026-07-15', linked: true, notes: 'Confirm language requirements.', lang });
       await add(page, 'Ask for a reference', { lang });
       await add(page, 'Research living costs', { date: '2026-06-01', lang });
@@ -119,7 +121,7 @@ test.describe('tasks: mocked Clerk features and fresh local D1', () => {
     });
   }
 
-  test('invalid input and failed create/edit/delete keep drafts and confirmed rows; reconnect never replays', async ({ page, context }) => {
+  test('invalid input and failed create/edit/delete keep drafts and confirmed rows; reconnect never replays', async ({ page, context, studentA }) => {
     await login(page, studentA!);
     await add(page, 'Keep this task', { notes: 'Saved note' });
     await section(page).getByRole('button', { name: 'Edit task: Keep this task', exact: true }).click();
@@ -153,7 +155,7 @@ test.describe('tasks: mocked Clerk features and fresh local D1', () => {
     await page.reload(); await expect(section(page).getByRole('checkbox')).toHaveCount(1); expect(writes).toBe(3);
   });
 
-  test('a confirmed late save refreshes the same task without closing, refiltering or focusing its newer editor', async ({ page }) => {
+  test('a confirmed late save refreshes the same task without closing, refiltering or focusing its newer editor', async ({ page, studentA }) => {
     await login(page, studentA!);
     await add(page, 'Existing task', { notes: 'Original confirmed note' });
     let release!: () => void; const gate = new Promise<void>(resolve => { release = resolve; });
@@ -193,7 +195,73 @@ test.describe('tasks: mocked Clerk features and fresh local D1', () => {
     } finally { release(); }
   });
 
-  test('real RPC duplicate creates, invalid fields and cross-Student task/Plan references', async ({ page, browser }) => {
+  test('stale task edits keep the draft and stale deletes preserve the newer task', async ({ page, context, studentA }) => {
+    await login(page, studentA);
+    await add(page, 'Concurrent task', { notes: 'Original note' });
+    const other = await context.newPage();
+    try {
+      await other.goto('/plans?lang=en');
+      await section(page).getByRole('button', { name: 'Edit task: Concurrent task', exact: true }).click();
+      await page.getByRole('textbox', { name: 'Notes · optional', exact: true }).fill('Older unsaved draft');
+      await section(other).getByRole('button', { name: 'Edit task: Concurrent task', exact: true }).click();
+      await other.getByRole('textbox', { name: 'Notes · optional', exact: true }).fill('Newer confirmed note');
+      await other.getByRole('button', { name: 'Save task', exact: true }).click();
+      await expect(other.getByRole('dialog')).toHaveCount(0);
+      await page.getByRole('button', { name: 'Save task', exact: true }).click();
+      await expect(page.getByRole('dialog').getByRole('alert')).toContainText('Task changed. Your draft is still here.');
+      await expect(page.getByRole('textbox', { name: 'Notes · optional', exact: true })).toHaveValue('Older unsaved draft');
+      await page.keyboard.press('Escape');
+      await section(page).getByRole('button', { name: 'Edit task: Concurrent task', exact: true }).click();
+      await expect(page.getByRole('textbox', { name: 'Notes · optional', exact: true })).toHaveValue('Newer confirmed note');
+      await page.keyboard.press('Escape');
+      await section(page).getByRole('button', { name: 'Delete task: Concurrent task', exact: true }).click();
+      await section(other).getByRole('button', { name: 'Edit task: Concurrent task', exact: true }).click();
+      await other.getByRole('textbox', { name: 'Task title' }).fill('Newer task title');
+      await other.getByRole('button', { name: 'Save task', exact: true }).click();
+      await expect(other.getByRole('dialog')).toHaveCount(0);
+      await page.getByRole('dialog').getByRole('button', { name: 'Delete', exact: true }).click();
+      await expect(page.getByRole('dialog').getByRole('alert')).toContainText('Task changed. Reopen it before removing.');
+      await page.keyboard.press('Escape');
+      await page.reload();
+      await expect(section(page).getByRole('checkbox', { name: 'Complete task: Newer task title', exact: true })).toBeVisible();
+    } finally { await other.close(); }
+  });
+
+  test('a failed task save can retry the same draft without duplicate records', async ({ page, studentA }) => {
+    await login(page, studentA);
+    await section(page).getByRole('button', { name: 'Add task', exact: true }).click();
+    await page.getByRole('textbox', { name: 'Task title' }).fill('Retry my task');
+    await page.route('**/_serverFn/**', route => isTaskWrite(route.request()) ? route.abort('failed') : route.continue());
+    await page.getByRole('button', { name: 'Save task', exact: true }).click();
+    await expect(page.getByRole('dialog').getByRole('alert')).toContainText('Your draft is still here.');
+    await expect(page.getByRole('textbox', { name: 'Task title' })).toHaveValue('Retry my task');
+    await page.unrouteAll({ behavior: 'wait' });
+    await page.getByRole('button', { name: 'Save task', exact: true }).click();
+    await expect(page.getByRole('dialog')).toHaveCount(0);
+    await page.reload();
+    await expect(section(page).getByRole('checkbox')).toHaveCount(1);
+    await expect(section(page)).toContainText('Retry my task');
+  });
+
+  test('expired Clerk session blocks task writes and removes private task controls', async ({ page, studentA, accounts }) => {
+    test.setTimeout(180_000);
+    await login(page, studentA);
+    const captured = page.waitForRequest(isTaskWrite);
+    await add(page, 'Expiry private task');
+    const request = await captured;
+    await accounts.revokeSession(String(decodeServerFnRequest(request.postData()!).data.initiatingSessionId));
+    const replay = () => page.request.post(request.url(), { data: request.postData()!, headers: { 'content-type': 'application/json', 'x-tsr-serverfn': 'true', origin: new URL(page.url()).origin } });
+    await expect.poll(async () => (await replay()).status(), { timeout: 95_000, intervals: [5000] }).toBe(401);
+    const rejected = await replay();
+    expect((await readServerFnError(rejected)).message).toBe('Sign in required');
+    expect(rejected.headers()['cache-control']).toContain('no-store');
+    await page.reload();
+    await expect(page.getByRole('button', { name: 'Get started', exact: true })).toBeVisible();
+    await expect(page.getByRole('main')).not.toContainText('Expiry private task');
+    await expect(page.getByRole('button', { name: 'Add task', exact: true })).toHaveCount(0);
+  });
+
+  test('real RPC duplicate creates, invalid fields and cross-Student task/Plan references', async ({ page, browser, studentA, studentB }) => {
     await login(page, studentA!); await savePlan(page);
     const written = page.waitForRequest(isTaskWrite);
     const confirmed = page.waitForResponse(response => isTaskWrite(response.request()));
@@ -236,7 +304,7 @@ test.describe('tasks: mocked Clerk features and fresh local D1', () => {
     } finally { await other.close(); }
   });
 
-  for (const phase of ['before-send', 'after-response']) test(`pending A task cannot attach to B: ${phase}`, async ({ page, context }) => {
+  for (const phase of ['before-send', 'after-response']) test(`pending A task cannot attach to B: ${phase}`, async ({ page, context, studentA, studentB }) => {
     await login(page, studentA!);
     const documentOrigin = await page.evaluate(() => performance.timeOrigin);
     let release!: () => void; const gate = new Promise<void>(resolve => { release = resolve; });
@@ -266,7 +334,7 @@ test.describe('tasks: mocked Clerk features and fresh local D1', () => {
     } finally { release(); }
   });
 
-  for (const mode of ['on', 'app-off', 'device-off'] as const) test(`task filter redraw/list motion and localized feedback: ${mode}`, async ({ page }) => {
+  for (const mode of ['on', 'app-off', 'device-off'] as const) test(`task filter redraw/list motion and localized feedback: ${mode}`, async ({ page, studentA }) => {
     await page.emulateMedia({ reducedMotion: mode === 'device-off' ? 'reduce' : 'no-preference' });
     await login(page, studentA!);
     await add(page, 'Undated task'); await add(page, 'Dated task', { date: '2028-01-01' });
