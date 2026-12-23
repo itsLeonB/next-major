@@ -329,7 +329,9 @@ test.describe('private Calendar: real Clerk sessions and local D1', () => {
       const bURL = page.url();
       const completed = page.waitForResponse(response => isWrite(response.request()));
       release();
-      expect(await (await completed).finished()).toBeNull();
+      const response = await completed;
+      if (phase === 'after-response') expect(response.status()).toBe(200);
+      expect(await response.finished()).toBeNull();
       await expect(page).toHaveURL(bURL);
       await expect(search).toHaveValue('B chosen filter');
       await expect(page.getByRole('status').filter({ hasText: 'Event saved.' })).toHaveCount(0);
