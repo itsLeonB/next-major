@@ -1,11 +1,12 @@
 import { expect, type Page } from '@playwright/test';
-import { test } from './fixtures/clerk-mock/fixtures';
+import { catalogReady, test } from './fixtures/clerk-mock/fixtures';
 import programs from '../assets/programs.json' with { type: 'json' };
 import calendar from '../assets/calendar_events.json' with { type: 'json' };
 
 type Language = 'id' | 'en';
 async function enterFromDetail(page: Page, lang: Language, name: string) {
   await page.goto(`/explore?lang=${lang}&q=${encodeURIComponent(name)}`);
+  await catalogReady(page);
   await page.getByRole('article', { name, exact: true }).getByRole('button', { name: lang === 'en' ? 'View details' : 'Lihat detail', exact: true }).click();
   await page.getByRole('dialog').getByRole('link', { name: lang === 'en' ? 'Open scholarship calendar' : 'Buka kalender beasiswa', exact: true }).click();
   await expect(page).toHaveURL(/\/calendar\?.*opportunity=/);
