@@ -1,26 +1,23 @@
-import type { Page, Request } from '@playwright/test';
-import { test, expect, activateStudent, fixtureLoaded, currentSessionId, studentA, studentB, studentASecondSession } from './fixtures/clerk-mock/fixtures';
+import { expect, type Page, type Request } from '@playwright/test';
+import { test, signInStudent } from './fixtures/clerk-real/fixtures';
+import { currentSessionId, signOutStudent } from './fixtures/clerk-login';
 import { decodeServerFnRequest, encodeServerFnRequest } from './fixtures/server-fn-request';
 import { readServerFnError } from './fixtures/server-fn-response';
 
 test.use({ trace: 'off' });
-test.describe('Plans features with mocked Clerk sessions and local D1', () => {
+test.describe('Plans features with real Clerk sessions and local D1', () => {
   async function login(page: Page, student: string, lang = 'en') {
-    await activateStudent(page, student, lang, '/explore?lang=' + lang);
+    await signInStudent(page, student, lang, '/explore?lang=' + lang);
     await expect(page.getByRole('link', { name: lang === 'en' ? 'My plans' : 'Rencanaku', exact: true })).toBeVisible();
   }
-  async function signOut(page: Page) {
-    await page.getByRole('button', { name: 'Account menu', exact: true }).click();
-    await page.getByRole('button', { name: 'Sign out', exact: true }).click();
-    await expect(page.getByRole('button', { name: 'Get started', exact: true })).toBeVisible();
-  }
+  const signOut = signOutStudent;
   const save = (page: Page) => page.getByRole('button', { name: 'Save MEXT Scholarship', exact: true });
   const isSave = (request: Request) => request.method() === 'POST' && request.url().includes('/_serverFn/') && Boolean(request.postData()?.includes('opportunityId'));
   async function plans(page: Page) { await page.getByRole('link', { name: 'Plans', exact: true }).click(); }
   const assertEmpty = async (page: Page) => { await expect(page.getByText('No saved plans yet.', { exact: true })).toBeVisible(); await expect(page.getByRole('article')).toHaveCount(0); };
 
   for (const lang of ['id', 'en']) for (const width of [390, 1440]) {
-    test('mocked session, keyboard and reduced-motion Plans at ' + width + ': ' + lang, async ({ page }) => {
+    test('real session, keyboard and reduced-motion Plans at ' + width + ': ' + lang, async ({ page, studentA }) => {
       await page.setViewportSize({ width, height: 900 });
       await page.emulateMedia({ reducedMotion: 'reduce' });
       await login(page, studentA!, lang);
@@ -35,7 +32,7 @@ test.describe('Plans features with mocked Clerk sessions and local D1', () => {
     });
   }
 
-  test('duplicate confirmed requests create one Plan and another A session reads D1', async ({ page, browser }) => {
+  test('duplicate confirmed requests create one Plan and another A session reads D1', async ({ page, browser, studentA }) => {
     await login(page, studentA!);
     const requestPromise = page.waitForRequest(isSave);
     const responsePromise = page.waitForResponse(response => isSave(response.request()));
@@ -48,10 +45,10 @@ test.describe('Plans features with mocked Clerk sessions and local D1', () => {
     for (const response of duplicates) { expect(response.ok()).toBe(true); expect(await response.text()).toBe(await first.text()); }
     await plans(page);
     await expect(page.getByRole('article')).toHaveCount(1);
-    const second = await browser.newContext();
+    const second = await browser.newContext({ baseURL: new URL(page.url()).origin, locale: 'en-GB', timezoneId: 'Asia/Jakarta' });
     try {
       const other = await second.newPage();
-      await login(other, studentASecondSession);
+      await login(other, studentA);
       expect(await currentSessionId(other)).not.toBe(await currentSessionId(page));
       await plans(other);
       await expect(other.getByRole('article')).toHaveCount(1);
@@ -59,7 +56,7 @@ test.describe('Plans features with mocked Clerk sessions and local D1', () => {
     } finally { await second.close(); }
   });
 
-  test('B and anonymous direct reads reject A Plan; forged write fields do not grant ownership', async ({ page, browser }) => {
+  test('B and anonymous direct reads reject A Plan; forged write fields do not grant ownership', async ({ page, browser, studentA, studentB }) => {
     await login(page, studentA!); await save(page).click();
     await expect(page.getByRole('status').filter({ hasText: 'Saved.' })).toBeVisible();
     await plans(page);
@@ -67,13 +64,15 @@ test.describe('Plans features with mocked Clerk sessions and local D1', () => {
     await page.getByRole('link', { name: 'Open plan', exact: true }).click();
     const request = await detail;
     const planPath = new URL(page.url()).pathname;
-    const context = await browser.newContext();
-    const anonymous = await browser.newContext();
+    const ownerSession = await currentSessionId(page);
+    expect(ownerSession).toBeTruthy();
+    const context = await browser.newContext({ baseURL: new URL(page.url()).origin, locale: 'en-GB', timezoneId: 'Asia/Jakarta' });
+    const anonymous = await browser.newContext({ baseURL: new URL(page.url()).origin, locale: 'en-GB', timezoneId: 'Asia/Jakarta' });
     try {
       const other = await context.newPage(); await login(other, studentB!);
       await other.goto(planPath + '?lang=en');
       await expect(other.getByRole('alert')).toContainText('Plan unavailable');
-      await fixtureLoaded(other);
+      await expect.poll(() => currentSessionId(other)).toBeTruthy();
       const headers = { 'x-tsr-serverfn': 'true', origin: new URL(request.url()).origin };
       const replay = await context.request.get(request.url(), { headers });
       expect(replay.status()).toBe(403); // Captured A session ID cannot bind B's request.
@@ -81,7 +80,8 @@ test.describe('Plans features with mocked Clerk sessions and local D1', () => {
       expect(replay.headers()['cache-control']).toContain('no-store');
       const currentSession = await currentSessionId(other);
       expect(currentSession).toBeTruthy();
-      const ownedRequest = request.url().replace(/sess_[a-zA-Z0-9]+/g, currentSession!);
+      const ownedRequest = request.url().replaceAll(encodeURIComponent(ownerSession!), encodeURIComponent(currentSession!));
+      expect(ownedRequest).not.toBe(request.url());
       const foreign = await context.request.get(ownedRequest, { headers });
       expect(foreign.status()).toBe(404); // Valid B session, but A owns the resource.
       expect(await foreign.text()).not.toContain('MEXT Scholarship');
@@ -109,7 +109,7 @@ test.describe('Plans features with mocked Clerk sessions and local D1', () => {
   });
 
   for (const phase of ['before-send', 'after-response']) {
-    test('pending A save stays isolated after sign-out and B login: ' + phase, async ({ page, context }) => {
+    test('pending A save stays isolated after sign-out and B login: ' + phase, async ({ page, context, studentA, studentB }) => {
       await login(page, studentA!);
       const timeOrigin = await page.evaluate(() => performance.timeOrigin);
       let release!: () => void;
@@ -129,7 +129,7 @@ test.describe('Plans features with mocked Clerk sessions and local D1', () => {
         await expect(page.getByRole('status').filter({ hasText: 'Saved.' })).toHaveCount(0);
         await signOut(page);
         // Login on the same document so an old mutation can still finish.
-        await activateStudent(page, studentB);
+        await signInStudent(page, studentB);
         expect(await page.evaluate(() => performance.timeOrigin)).toBe(timeOrigin);
         const completed = page.waitForResponse(response => isSave(response.request()));
         release(); await completed; await plans(page); await assertEmpty(page);
@@ -141,7 +141,7 @@ test.describe('Plans features with mocked Clerk sessions and local D1', () => {
     });
   }
 
-  test('failed save stays unconfirmed and reconnect does not replay it', async ({ page, context }) => {
+  test('failed save stays unconfirmed and reconnect does not replay it', async ({ page, context, studentA }) => {
     await login(page, studentA!);
     let writes = 0;
     await page.route('**/_serverFn/**', route => {
@@ -156,6 +156,13 @@ test.describe('Plans features with mocked Clerk sessions and local D1', () => {
     await context.setOffline(true); await context.setOffline(false);
     await plans(page); await assertEmpty(page);
     expect(writes).toBe(1);
+    await page.unroute('**/_serverFn/**');
+    await page.getByRole('link', { name: 'Explore', exact: true }).click();
+    await save(page).click();
+    await expect(page.getByRole('status').filter({ hasText: 'Saved.' })).toBeVisible();
+    await plans(page);
+    await page.reload();
+    await expect(page.getByRole('article')).toHaveCount(1);
   });
 
   const isNotes = (request: Request) => request.method() === 'POST' && request.url().includes('/_serverFn/') && Boolean(request.postData()?.includes('"notes"'));
@@ -168,12 +175,12 @@ test.describe('Plans features with mocked Clerk sessions and local D1', () => {
     await expect(page.getByRole('checkbox', { name: 'Review official requirements', exact: true })).toBeVisible();
   }
   async function sameDocumentLogin(page: Page, student: string) {
-    await activateStudent(page, student);
+    await signInStudent(page, student);
     await expect(page.getByRole('link', { name: 'My plans', exact: true })).toBeVisible();
   }
 
   for (const lang of ['id', 'en'] as const) for (const width of [390, 1440]) {
-    test(`preparation: compare, reopen, checks, notes, XP, keyboard and legacy visuals ${width}-${lang}`, async ({ page }) => {
+    test(`preparation: compare, reopen, checks, notes, XP, keyboard and legacy visuals ${width}-${lang}`, async ({ page, studentA }) => {
       await page.setViewportSize({ width, height: 900 });
       await page.emulateMedia({ reducedMotion: 'reduce' });
       await login(page, studentA!, lang);
@@ -234,7 +241,7 @@ test.describe('Plans features with mocked Clerk sessions and local D1', () => {
     });
   }
 
-  test('preparation: pending and failed notes keep newer draft input and never replay on reconnect', async ({ page, context }) => {
+  test('preparation: pending and failed notes keep newer draft input and never replay on reconnect', async ({ page, context, studentA }) => {
     await login(page, studentA!); await openPreparation(page);
     const note = page.getByRole('textbox', { name: 'Notes to yourself', exact: true });
     await note.fill('First confirmed version');
@@ -260,11 +267,19 @@ test.describe('Plans features with mocked Clerk sessions and local D1', () => {
     await expect(note).toHaveValue('New draft typed while saving');
     await context.setOffline(true); await context.setOffline(false);
     expect(writes).toBe(1);
-    await page.unroute('**/_serverFn/**'); await page.reload();
-    await expect(page.getByRole('textbox', { name: 'Notes to yourself', exact: true })).toHaveValue('First confirmed version');
+    await page.unroute('**/_serverFn/**');
+    const reader = await context.newPage();
+    try {
+      await reader.goto(page.url());
+      await expect(reader.getByRole('textbox', { name: 'Notes to yourself', exact: true })).toHaveValue('First confirmed version');
+    } finally { await reader.close(); }
+    await page.getByRole('button', { name: 'Save notes', exact: true }).click();
+    await expect(page.getByRole('status').filter({ hasText: 'Notes saved to your account.' })).toBeVisible();
+    await page.reload();
+    await expect(page.getByRole('textbox', { name: 'Notes to yourself', exact: true })).toHaveValue('New draft typed while saving');
   });
 
-  test('preparation confirmed after closing its editor refreshes the same-session cards and Passport', async ({ page }) => {
+  test('preparation confirmed after closing its editor refreshes the same-session cards and Passport', async ({ page, studentA }) => {
     await login(page, studentA!); await openPreparation(page);
     let release!: () => void; const gate = new Promise<void>(resolve => { release = resolve; });
     let reached!: () => void; const intercepted = new Promise<void>(resolve => { reached = resolve; });
@@ -286,7 +301,7 @@ test.describe('Plans features with mocked Clerk sessions and local D1', () => {
     } finally { release(); await page.unroute('**/_serverFn/**'); }
   });
 
-  test('preparation: reversed note arrival reports a real conflict and keeps the unsaved draft', async ({ page, context }) => {
+  test('preparation: reversed note arrival reports a real conflict and keeps the unsaved draft', async ({ page, context, studentA }) => {
     await login(page, studentA!); await openPreparation(page);
     const url = page.url();
     const other = await context.newPage(); await other.goto(url);
@@ -312,7 +327,7 @@ test.describe('Plans features with mocked Clerk sessions and local D1', () => {
     } finally { release(); await other.close(); }
   });
 
-  test('preparation: B cannot write A notes, checks or XP using direct server requests', async ({ page, browser }) => {
+  test('preparation: B cannot write A notes, checks or XP using direct server requests', async ({ page, browser, studentA, studentB }) => {
     await login(page, studentA!); await openPreparation(page);
     await page.getByRole('textbox', { name: 'Notes to yourself', exact: true }).fill('Private A note');
     const notesRequest = page.waitForRequest(isNotes); await page.getByRole('button', { name: 'Save notes', exact: true }).click();
@@ -322,7 +337,7 @@ test.describe('Plans features with mocked Clerk sessions and local D1', () => {
     const check = await checkRequest;
     await expect(page.getByRole('checkbox', { name: 'Review official requirements', exact: true })).toBeEnabled();
     await expect(page.getByRole('checkbox', { name: 'Review official requirements', exact: true })).toBeChecked();
-    const other = await browser.newContext();
+    const other = await browser.newContext({ baseURL: new URL(page.url()).origin, locale: 'en-GB', timezoneId: 'Asia/Jakarta' });
     try {
       const b = await other.newPage(); await login(b, studentB!);
       const sessionId = await currentSessionId(b);
@@ -346,7 +361,7 @@ test.describe('Plans features with mocked Clerk sessions and local D1', () => {
   });
 
   for (const phase of ['before-send', 'after-response']) {
-    test('preparation: A note response cannot enter B account or cache: ' + phase, async ({ page, context }) => {
+    test('preparation: A note response cannot enter B account or cache: ' + phase, async ({ page, context, studentA, studentB }) => {
       await login(page, studentA!); await openPreparation(page);
       await page.getByRole('textbox', { name: 'Notes to yourself', exact: true }).fill('A private late note');
       const timeOrigin = await page.evaluate(() => performance.timeOrigin);
@@ -375,7 +390,49 @@ test.describe('Plans features with mocked Clerk sessions and local D1', () => {
     });
   }
 
-  test('preparation: reward motion follows confirmed writes; app reduced motion retains feedback', async ({ page }) => {
+  test('expired real session rejects notes and preparation writes without changing saved work', async ({ page, context, studentA, accounts }) => {
+    test.setTimeout(180_000);
+    await login(page, studentA);
+    const readPromise = page.waitForRequest(request => request.method() === 'GET' && request.url().includes('/_serverFn/') && decodeURIComponent(request.url()).includes('planId'));
+    await openPreparation(page);
+    const read = await readPromise;
+    await page.getByRole('textbox', { name: 'Notes to yourself', exact: true }).fill('Keep confirmed work after expiry');
+    const notesPromise = page.waitForRequest(isNotes);
+    await page.getByRole('button', { name: 'Save notes', exact: true }).click();
+    const notes = await notesPromise;
+    await expect(page.getByRole('status').filter({ hasText: 'Notes saved to your account.' })).toBeVisible();
+    const checkPromise = page.waitForRequest(isCheck);
+    await page.getByRole('checkbox', { name: 'Review official requirements', exact: true }).check();
+    const check = await checkPromise;
+    await expect(page.getByRole('checkbox', { name: 'Review official requirements', exact: true })).toBeEnabled();
+    await expect(page.getByRole('checkbox', { name: 'Review official requirements', exact: true })).toBeChecked();
+    const session = await currentSessionId(page);
+    expect(session).toBeTruthy();
+    await accounts.revokeSession(session!);
+    const headers = { 'x-tsr-serverfn': 'true', 'content-type': 'application/json', origin: new URL(page.url()).origin };
+    // A revoked Clerk session's existing JWT remains valid until its real expiry.
+    await expect.poll(async () => (await context.request.get(read.url(), { headers })).status(), { timeout: 95_000, intervals: [5000] }).toBe(401);
+    for (const request of [notes, check]) {
+      const body = decodeServerFnRequest(request.postData()!);
+      Object.assign(body.data, isNotes(request) ? { notes: 'Expired overwrite' } : { checked: false });
+      const response = await context.request.post(request.url(), { headers, data: await encodeServerFnRequest(body) });
+      expect(response.status()).toBe(401);
+      expect(response.headers()['cache-control']).toContain('private');
+      expect(response.headers()['cache-control']).toContain('no-store');
+      expect((await readServerFnError(response)).message).toBe('Sign in required');
+    }
+    await page.reload();
+    await expect(page.getByRole('button', { name: 'Get started', exact: true })).toBeVisible();
+    await expect(page.getByRole('textbox', { name: 'Notes to yourself', exact: true })).toHaveCount(0);
+    expect(await page.content()).not.toContain('Keep confirmed work after expiry');
+    await login(page, studentA);
+    await plans(page);
+    await page.getByRole('link', { name: 'Open plan', exact: true }).click();
+    await expect(page.getByRole('textbox', { name: 'Notes to yourself', exact: true })).toHaveValue('Keep confirmed work after expiry');
+    await expect(page.getByRole('checkbox', { name: 'Review official requirements', exact: true })).toBeChecked();
+  });
+
+  test('preparation: reward motion follows confirmed writes; app reduced motion retains feedback', async ({ page, studentA }) => {
     await page.emulateMedia({ reducedMotion: 'no-preference' });
     await login(page, studentA!); await openPreparation(page);
     await page.getByRole('checkbox', { name: 'Review official requirements', exact: true }).click();
