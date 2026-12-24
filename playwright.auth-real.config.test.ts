@@ -275,7 +275,8 @@ test('a teardown error remains visible alongside the original failure without pr
     expect(result.exitCode).toBe(1);
     const output = result.stdout.toString() + result.stderr.toString();
     expect(output).toContain('tests started: 1');
-    expect(output).toContain('Contract failed at tests/auth-real.spec.ts:');
+    expect(output).toContain('Contract failed (other)');
+    expect(output).not.toContain('failed at');
     expect(output).toContain('Real-auth user cleanup failed');
     expect(output).not.toContain('private diagnostic');
   } finally { rmSync(root, { recursive: true, force: true }); }

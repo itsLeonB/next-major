@@ -6,6 +6,7 @@ import type { TestCase, TestResult } from '@playwright/test/reporter';
 
 const canaries = ['CANARY_TOKEN', 'student@canary.invalid', 'Authorization: Bearer CANARY', 'https://canary.invalid/private', 'trace_CANARY', 'ACTUAL_PRIVATE'];
 const secret = canaries.join(' ');
+const root = new URL('../../../', import.meta.url).pathname;
 function report(errors: TestResult['errors']) {
   const lines: string[] = [];
   const originalError = console.error, originalLog = console.log;
@@ -30,7 +31,7 @@ test('cleanup keeps every failed removal status without provider details or a ra
   expect(failure?.cause).toBeUndefined();
   expect(failure?.message).toStartWith('Real-auth user cleanup failed');
   const output = report([
-    { message: `expect(locator).toHaveCount(expected) ${secret}`, stack: `Error: ${secret}\n    at /private/tests/personal-calendar-auth.spec.ts:432:7` },
+    { message: `expect(locator).toHaveCount(expected) ${secret}`, stack: `Error: expect(locator).toHaveCount(expected) ${secret}\n    at ${root}tests/personal-calendar-auth.spec.ts:432:7` },
     { message: failure?.message, stack: failure?.stack },
   ]);
   expect(output).toContain('Real-auth user cleanup failed');
@@ -86,13 +87,33 @@ test('lookup and removal failures both remain visible, with no change to ownersh
 test('all real feature spec positions survive, while arbitrary stack paths and messages do not', () => {
   const files = ['auth-real', 'personal-calendar-auth', 'private-opportunities-auth', 'goals-auth', 'tasks-auth', 'task-focus', 'plans-auth', 'plan-lifecycle-auth', 'downloads-auth', 'support-auth', 'shell-auth'];
   for (const file of files) {
-    const output = report([{ message: `locator.click: Timeout 30000ms exceeded. ${secret}`, stack: `Error: ${secret}\n    at /private/tests/${file}.spec.ts:204:9\n    at /private/${secret}:123:4` }]);
+    const message = `locator.click: Timeout 30000ms exceeded. ${secret}`;
+    const output = report([{ message, stack: `Error: ${message}\n    at ${root}tests/${file}.spec.ts:204:9\n    at /private/${secret}:123:4` }]);
     expect(output).toContain(`tests/${file}.spec.ts:204:9`);
     expect(output).toContain('action-click');
   }
   expect(report([{ message: secret, stack: secret }])).toContain('other');
-  const helpers = report([{ message: secret, stack: `Error: ${secret}\n    at /private/tests/fixtures/clerk-real/fixtures.ts:46:9\n    at /private/tests/fixtures/clerk-real/users.ts:45:3\n    at /private/tests/fixtures/clerk-login.ts:15:2` }]);
+  const helpers = report([{ message: secret, stack: `Error: ${secret}\n    at ${root}tests/fixtures/clerk-real/fixtures.ts:46:9\n    at ${root}tests/fixtures/clerk-real/users.ts:45:3\n    at ${root}tests/fixtures/clerk-login.ts:15:2` }]);
   expect(helpers).toContain('tests/fixtures/clerk-real/fixtures.ts:46:9');
   expect(helpers).toContain('tests/fixtures/clerk-real/users.ts:45:3');
   expect(helpers).toContain('tests/fixtures/clerk-login.ts:15:2');
+});
+
+test('position-shaped private message text and spoofed frames never become locations', () => {
+  const privatePosition = '123456789012';
+  const message = `Received: users.ts:${privatePosition}:4\n    at ${root}tests/auth-real.spec.ts:${privatePosition}:4`;
+  for (const prefix of ['', 'Error: ']) {
+    const output = report([{ message, stack: `${prefix}${message}\n    at ${root}tests/auth-real.spec.ts:101:7` }]);
+    expect(output.includes(privatePosition)).toBe(false);
+    expect(output).toContain('tests/auth-real.spec.ts:101:7');
+  }
+  for (const stack of [
+    `Unknown: ${message}\n    at ${root}tests/auth-real.spec.ts:101:7`,
+    `Error: ${secret}\n    at ${root}tests/auth-real.spec.ts:${privatePosition}:4`,
+    `Error: ${message}\n    at /unrelated/tests/auth-real.spec.ts:${privatePosition}:4\nusers.ts:${privatePosition}:4`,
+  ]) {
+    const output = report([{ message, stack }]);
+    expect(output.includes(privatePosition)).toBe(false);
+    expect(output).not.toContain('failed at');
+  }
 });
