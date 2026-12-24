@@ -5,6 +5,8 @@ node_modules/
 .wrangler/
 .tanstack/
 public/assets/
+assets/catalog/generated/
+assets/catalog/generated-*/
 test-results/
 playwright-report/
 .dev.vars*

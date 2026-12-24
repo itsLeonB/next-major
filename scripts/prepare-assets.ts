@@ -2,6 +2,11 @@ import { cp, mkdir, rm, writeFile } from 'node:fs/promises';
 import logos from '../assets/logos_embedded.json' with { type: 'json' };
 import support from '../assets/support.json' with { type: 'json' };
 import { staticLogo } from './catalog-assets';
+import { buildCatalog } from './build-catalog';
+
+await buildCatalog();
+await rm('public/assets/catalog', { recursive: true, force: true });
+await cp('assets/catalog/generated', 'public/assets/catalog', { recursive: true });
 
 await mkdir('public/assets/logos', { recursive: true });
 for (const name of ['brand.svg', 'brand-favicon.svg', 'journey-hero-v14.webp', 'majo-v12', 'majo-v14', 'qris-demo.svg', 'countries', 'discovery']) {

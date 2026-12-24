@@ -1,0 +1,10 @@
+name: Foreign, Commonwealth & Development Office
+website: https://www.gov.uk/government/organisations/foreign-commonwealth-development-office
+country: uk
+verification:
+  status: confirmed
+  sourceUrls:
+    - https://www.gov.uk/government/organisations/foreign-commonwealth-development-office
+    - https://www.chevening.org/scholarship/indonesia/
+  lastCheckedAt: '2026-12-24'
+  lastVerifiedAt: '2026-12-24'
