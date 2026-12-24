@@ -24,20 +24,22 @@ test('D1 and build commands discover only their own suites', () => {
   }
 });
 
-test('Playwright splits every browser spec between public and real Clerk exactly once', async () => {
+test('Playwright splits every browser spec between public, features and real Clerk exactly once', async () => {
   const files = new Set<string>();
-  for (const project of ['public', 'auth-real']) {
-    const config = project === 'public' ? 'playwright.config.ts' : 'playwright.auth-real.config.ts';
+  for (const project of ['public', 'features', 'auth-real']) {
+    const config = project === 'public' ? 'playwright.config.ts' : `playwright.${project}.config.ts`;
     const result = Bun.spawnSync(['node', 'node_modules/@playwright/test/cli.js', 'test', '--config', config, '--list', '--reporter=list']);
     const output = result.stdout.toString() + result.stderr.toString();
     expect(result.exitCode, output).toBe(0);
     expect(output).toContain('[' + project + ']');
     expect(output).toContain('Total:');
+    if (project === 'auth-real') expect(output).toContain('Total: 3 tests in 1 file');
     expect(output).not.toMatch(/\.test\.tsx?:\d|integration\/|build\//);
     const specs = new Set([...output.matchAll(/› (.+?\.spec\.ts):\d+/g)].map(match => match[1]!));
     for (const spec of specs) {
       expect(files.has(spec), spec).toBe(false);
-      expect(/(?:-auth|auth-real.*|task-focus)\.spec\.ts$/.test(spec), spec).toBe(project === 'auth-real');
+      const suite = spec === 'auth-real.spec.ts' ? 'auth-real' : /(?:-auth|task-focus)\.spec\.ts$/.test(spec) ? 'features' : 'public';
+      expect(suite, spec).toBe(project);
       files.add(spec);
     }
   }

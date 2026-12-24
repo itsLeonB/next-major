@@ -1,8 +1,8 @@
 import { expect } from '@playwright/test';
-import { test, signInStudent } from './fixtures/clerk-real/fixtures';
+import { test, signInStudent } from './fixtures/clerk-mock/fixtures';
 
 test.use({ trace: 'off' });
-test.describe('real-Clerk Support preferences', () => {
+test.describe('mock Clerk Support preferences', () => {
   for (const lang of ['id','en'] as const) test(`failed motion save keeps choices and Support changes only after retry: ${lang}`, async ({ page, studentA }) => {
     const en = lang === 'en';
     await signInStudent(page,studentA,lang,`/support?lang=${lang}&motion=on`);

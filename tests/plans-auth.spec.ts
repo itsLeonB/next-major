@@ -1,11 +1,10 @@
 import { expect, type Page, type Request } from '@playwright/test';
-import { test, signInStudent } from './fixtures/clerk-real/fixtures';
-import { currentSessionId, signOutStudent } from './fixtures/clerk-login';
+import { test, signInStudent, currentSessionId, signOutStudent } from './fixtures/clerk-mock/fixtures';
 import { decodeServerFnRequest, encodeServerFnRequest } from './fixtures/server-fn-request';
 import { readServerFnError } from './fixtures/server-fn-response';
 
 test.use({ trace: 'off' });
-test.describe('Plans features with real Clerk sessions and local D1', () => {
+test.describe('Plans features with mock Clerk sessions and local D1', () => {
   async function login(page: Page, student: string, lang = 'en') {
     await signInStudent(page, student, lang, '/explore?lang=' + lang);
     await expect(page.getByRole('link', { name: lang === 'en' ? 'My plans' : 'Rencanaku', exact: true })).toBeVisible();
@@ -17,7 +16,7 @@ test.describe('Plans features with real Clerk sessions and local D1', () => {
   const assertEmpty = async (page: Page) => { await expect(page.getByText('No saved plans yet.', { exact: true })).toBeVisible(); await expect(page.getByRole('article')).toHaveCount(0); };
 
   for (const lang of ['id', 'en']) for (const width of [390, 1440]) {
-    test('real session, keyboard and reduced-motion Plans at ' + width + ': ' + lang, async ({ page, studentA }) => {
+    test('mock session, keyboard and reduced-motion Plans at ' + width + ': ' + lang, async ({ page, studentA }) => {
       await page.setViewportSize({ width, height: 900 });
       await page.emulateMedia({ reducedMotion: 'reduce' });
       await login(page, studentA!, lang);
@@ -433,8 +432,7 @@ test.describe('Plans features with real Clerk sessions and local D1', () => {
     });
   }
 
-  test('expired real session rejects notes and preparation writes without changing saved work', async ({ page, context, studentA, accounts }) => {
-    test.setTimeout(180_000);
+  test('expired mock session rejects notes and preparation writes without changing saved work', async ({ page, context, studentA, accounts }) => {
     await login(page, studentA);
     const readPromise = page.waitForRequest(request => request.method() === 'GET' && request.url().includes('/_serverFn/') && decodeURIComponent(request.url()).includes('planId'));
     await openPreparation(page);
@@ -454,8 +452,7 @@ test.describe('Plans features with real Clerk sessions and local D1', () => {
     expect(session).toBeTruthy();
     await accounts.revokeSession(session!);
     const headers = { 'x-tsr-serverfn': 'true', 'content-type': 'application/json', origin: new URL(page.url()).origin };
-    // A revoked Clerk session's existing JWT remains valid until its real expiry.
-    await expect.poll(async () => (await context.request.get(read.url(), { headers })).status(), { timeout: 95_000, intervals: [5000] }).toBe(401);
+    expect((await context.request.get(read.url(), { headers })).status()).toBe(401);
     for (const request of [notes, check]) {
       const body = decodeServerFnRequest(request.postData()!);
       Object.assign(body.data, isNotes(request) ? { notes: 'Expired overwrite' } : { checked: false });

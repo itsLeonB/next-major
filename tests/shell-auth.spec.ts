@@ -1,5 +1,5 @@
 import { expect } from '@playwright/test';
-import { test, signInStudent } from './fixtures/clerk-real/fixtures';
+import { test, signInStudent } from './fixtures/clerk-mock/fixtures';
 
 for (const lang of ['id','en'] as const) for (const width of [390,1440]) {
   test(`signed-in navigation, Guide and account-menu keyboard focus: ${width}-${lang}`, async ({ page,studentA }) => {

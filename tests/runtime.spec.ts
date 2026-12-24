@@ -97,6 +97,7 @@ test('server function rejects an invalid language at its public input boundary',
 
 test('detail and comparison fetch current D1 data after the list has loaded', async ({ page }) => {
   await page.goto('/explore?lang=en');
+  await catalogReady(page);
   const card = page.getByRole('article', { name: 'MEXT Scholarship', exact: true });
   await card.getByRole('checkbox').check();
   await page.getByRole('article', { name: 'Australia Awards', exact: true }).getByRole('checkbox').check();
@@ -112,6 +113,7 @@ test('detail and comparison fetch current D1 data after the list has loaded', as
 
 test('a missing detail reports an error without losing the Catalog and retry recovers', async ({ page }) => {
   await page.goto('/explore?lang=id');
+  await catalogReady(page);
   await sql("DELETE FROM catalog_opportunities WHERE id = 'mext'");
   try {
     await page.getByRole('article', { name: 'MEXT Scholarship', exact: true }).getByRole('button', { name: 'Lihat detail', exact: true }).click();
@@ -127,6 +129,7 @@ test('a missing detail reports an error without losing the Catalog and retry rec
 
 test('detail and comparison server functions reject invalid IDs and selection limits', async ({ page, request }) => {
   await page.goto('/explore?lang=en');
+  await catalogReady(page);
   const detailRequest = page.waitForRequest(r => r.url().includes('/_serverFn/'));
   await page.getByRole('article', { name: 'MEXT Scholarship', exact: true }).getByRole('button', { name: 'View details', exact: true }).click();
   const detailURL = new URL((await detailRequest).url());

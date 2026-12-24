@@ -1,7 +1,5 @@
 import { expect, type Page, type Download, type Request } from '@playwright/test';
-import { clerk } from '@clerk/testing/playwright';
-import { test, signInStudent } from './fixtures/clerk-real/fixtures';
-import { activateLatestSession, currentSessionId, signOutStudent } from './fixtures/clerk-login';
+import { test, signInStudent, waitForLatestSession, currentSessionId, signOutStudent } from './fixtures/clerk-mock/fixtures';
 import { readServerFnError } from './fixtures/server-fn-response';
 import { readFile } from 'node:fs/promises';
 
@@ -11,7 +9,7 @@ async function text(file: Download) { expect(await file.failure()).toBeNull(); r
 async function download(page: Page, action: () => Promise<unknown>) { const pending = page.waitForEvent('download'); await action(); return pending; }
 const rpcHeaders = (page: Page) => ({ 'x-tsr-serverfn': 'true', origin: new URL(page.url()).origin });
 
-test.describe('private downloads: real Clerk sessions and isolated D1', () => {
+test.describe('private downloads: mock Clerk sessions and isolated D1', () => {
   async function login(page: Page, student: string, lang = 'en') {
     await signInStudent(page, student, lang, '/plans?lang=' + lang);
   }
@@ -124,7 +122,6 @@ test.describe('private downloads: real Clerk sessions and isolated D1', () => {
     expect(await text(saved)).toContain('UNCONFIRMED secret draft');
   });
   for (const kind of ['summary','calendar'] as const) test(`expired sessions cannot read or download ${kind}`,async ({ page,context,studentA,accounts }) => {
-    test.setTimeout(180_000);
     await login(page,studentA); await prepare(page);
     if (kind === 'calendar') { await page.goto('/calendar?lang=en&year=2026&month=7'); await addEvent(page); await page.goto('/settings?lang=en'); }
     const session = await currentSessionId(page);
@@ -142,7 +139,7 @@ test.describe('private downloads: real Clerk sessions and isolated D1', () => {
     expect(reads).toBeGreaterThan(0);
     downloads = 0;
     await accounts.revokeSession(session!);
-    await expect.poll(async () => (await context.request.get(request.url(),{ headers: rpcHeaders(page) })).status(),{ timeout: 95_000,intervals: [5000] }).toBe(401);
+    expect((await context.request.get(request.url(),{ headers: rpcHeaders(page) })).status()).toBe(401);
     const denied = await context.request.get(request.url(),{ headers: rpcHeaders(page) });
     expect(denied.status()).toBe(401);
     expect(denied.headers()['cache-control']).toContain('private');
@@ -204,13 +201,13 @@ test.describe('private downloads: real Clerk sessions and isolated D1', () => {
       await button.click(); await intercepted;
       expect(await callbacks()).toEqual({ started: 2, finished: [1] });
       await expect.poll(() => oldReads.length).toBe(kind === 'summary' ? 2 : 3); page.off('request',trackRead);
-      await switcher.goto('/plans?lang=en'); await clerk.loaded({ page: switcher });
+      await switcher.goto('/plans?lang=en'); await currentSessionId(switcher);
       await signOutStudent(switcher);
       await expect.poll(() => currentSessionId(page)).toBeNull();
       expect(await page.evaluate(() => performance.timeOrigin)).toBe(timeOrigin);
       if (nextAccount === 'student-B') {
         await signInStudent(switcher,studentB);
-        const bSession = await activateLatestSession(page,switcher); expect(bSession).not.toBeNull(); expect(bSession).not.toBe(aSession);
+        const bSession = await waitForLatestSession(page,switcher); expect(bSession).not.toBeNull(); expect(bSession).not.toBe(aSession);
         if (kind === 'summary') {
           await expect(page.getByRole('dialog').getByRole('alert')).toContainText('Plan unavailable.');
           await page.keyboard.press('Escape');
@@ -246,7 +243,7 @@ test.describe('private downloads: real Clerk sessions and isolated D1', () => {
         expect(foreign.status()).toBe(404);
         expect((await readServerFnError(foreign)).message).toBe('Plan or opportunity unavailable');
       }
-      await page.goto('/calendar?lang=en&year=2026&month=7'); await clerk.loaded({ page }); await expect(personal(page)).not.toContainText('Private A interview'); await expect(personal(page)).not.toContainText('MEXT Scholarship');
+      await page.goto('/calendar?lang=en&year=2026&month=7'); await currentSessionId(page); await expect(personal(page)).not.toContainText('Private A interview'); await expect(personal(page)).not.toContainText('MEXT Scholarship');
       await addEvent(page,'Student B event'); await page.goto('/settings?lang=en');
       const file = await download(page,() => page.getByRole('button',{ name: 'Download .ics',exact: true }).click());
       const content = (await text(file)).replace(/\r\n[ \t]/g,''); expect(content).toContain('Student B event'); expect(content).not.toContain('Private A interview'); expect(content).not.toContain('MEXT Scholarship');

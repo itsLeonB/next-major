@@ -1,6 +1,5 @@
 import { expect, type Page, type Request } from '@playwright/test';
-import { test, signInStudent } from './fixtures/clerk-real/fixtures';
-import { signOutStudent as signOut } from './fixtures/clerk-login';
+import { test, signInStudent, signOutStudent as signOut } from './fixtures/clerk-mock/fixtures';
 
 const tasks = (page: Page) => page.getByRole('region', { name: /^My personal tasks\b/ });
 const write = (request: Request) => request.method() === 'POST' && request.url().includes('/_serverFn/') && Boolean(request.postData()?.includes('"taskId"'));

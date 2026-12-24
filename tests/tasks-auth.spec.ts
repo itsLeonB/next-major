@@ -1,15 +1,14 @@
 import type { Page, Request } from '@playwright/test';
 import { expect } from '@playwright/test';
 import { watchListMove } from './fixtures/list-motion';
-import { test, signInStudent } from './fixtures/clerk-real/fixtures';
-import { signOutStudent as signOut } from './fixtures/clerk-login';
+import { test, signInStudent, signOutStudent as signOut } from './fixtures/clerk-mock/fixtures';
 import { decodeServerFnRequest, encodeServerFnRequest } from './fixtures/server-fn-request';
 import { readServerFnError } from './fixtures/server-fn-response';
 
 const isTaskWrite = (request: Request) => request.method() === 'POST' && request.url().includes('/_serverFn/') && Boolean(request.postData()?.includes('"taskId"'));
 
 test.use({ trace: 'off' });
-test.describe('tasks: real Clerk and isolated local D1', () => {
+test.describe('tasks: mock Clerk and isolated local D1', () => {
   async function login(page: Page, student: string, lang = 'en', navigate = true) {
     await signInStudent(page, student, lang, navigate ? '/plans?lang=' + lang : undefined);
     if (!navigate) await page.getByRole('link', { name: lang === 'en' ? 'Plans' : 'Rencana', exact: true }).click();
@@ -258,14 +257,13 @@ test.describe('tasks: real Clerk and isolated local D1', () => {
   });
 
   test('expired Clerk session blocks task writes and removes private task controls', async ({ page, studentA, accounts }) => {
-    test.setTimeout(180_000);
     await login(page, studentA);
     const captured = page.waitForRequest(isTaskWrite);
     await add(page, 'Expiry private task');
     const request = await captured;
     await accounts.revokeSession(String(decodeServerFnRequest(request.postData()!).data.initiatingSessionId));
     const replay = () => page.request.post(request.url(), { data: request.postData()!, headers: { 'content-type': 'application/json', 'x-tsr-serverfn': 'true', origin: new URL(page.url()).origin } });
-    await expect.poll(async () => (await replay()).status(), { timeout: 95_000, intervals: [5000] }).toBe(401);
+    expect((await replay()).status()).toBe(401);
     const rejected = await replay();
     expect((await readServerFnError(rejected)).message).toBe('Sign in required');
     expect(rejected.headers()['cache-control']).toContain('no-store');

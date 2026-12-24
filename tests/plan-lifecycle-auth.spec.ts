@@ -1,13 +1,12 @@
 import { expect, type Page, type Request } from '@playwright/test';
-import { test, signInStudent, sql } from './fixtures/clerk-real/fixtures';
-import { activateLatestSession, currentSessionId, signOutStudent } from './fixtures/clerk-login';
+import { test, signInStudent, sql, waitForLatestSession, currentSessionId, signOutStudent } from './fixtures/clerk-mock/fixtures';
 import { decodeServerFnRequest, encodeServerFnRequest } from './fixtures/server-fn-request';
 import { readServerFnError } from './fixtures/server-fn-response';
 
 const isLifecycle = (request: Request) => request.method() === 'POST' && request.url().includes('/_serverFn/') && Boolean(request.postData()?.includes('"action"'));
 
 test.use({ trace: 'off' });
-test.describe('Plan lifecycle features with real Clerk sessions and local D1', () => {
+test.describe('Plan lifecycle features with mock Clerk sessions and local D1', () => {
   async function login(page: Page, student: string, lang = 'en') {
     await signInStudent(page, student, lang, '/explore?lang=' + lang);
   }
@@ -490,7 +489,7 @@ test.describe('Plan lifecycle features with real Clerk sessions and local D1', (
         await signOutStudent(switcher);
         await expect.poll(() => currentSessionId(page)).toBeNull();
         await signInStudent(switcher, studentB);
-        await activateLatestSession(page, switcher);
+        await waitForLatestSession(page, switcher);
         await expect(page.getByRole('dialog').getByRole('alert')).toContainText('Plan unavailable.');
         await page.keyboard.press('Escape');
         expect(await page.evaluate(() => performance.timeOrigin)).toBe(timeOrigin);
@@ -516,8 +515,7 @@ test.describe('Plan lifecycle features with real Clerk sessions and local D1', (
     });
   }
 
-  test('expired real session rejects a lifecycle change and preserves the confirmed target', async ({ page, context, studentA, accounts }) => {
-    test.setTimeout(180_000);
+  test('expired mock session rejects a lifecycle change and preserves the confirmed target', async ({ page, context, studentA, accounts }) => {
     await login(page, studentA);
     const readPromise = page.waitForRequest(request => request.method() === 'GET' && request.url().includes('/_serverFn/') && decodeURIComponent(request.url()).includes('planId'));
     await createPlan(page);
@@ -531,7 +529,7 @@ test.describe('Plan lifecycle features with real Clerk sessions and local D1', (
     expect(session).toBeTruthy();
     await accounts.revokeSession(session!);
     const headers = { 'x-tsr-serverfn': 'true', 'content-type': 'application/json', origin: new URL(page.url()).origin };
-    await expect.poll(async () => (await context.request.get(read.url(), { headers })).status(), { timeout: 95_000, intervals: [5000] }).toBe(401);
+    expect((await context.request.get(read.url(), { headers })).status()).toBe(401);
     const body = decodeServerFnRequest(write.postData()!);
     body.data.targetDate = '2028-02-29';
     const response = await context.request.post(write.url(), { headers, data: await encodeServerFnRequest(body) });

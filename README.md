@@ -1,6 +1,6 @@
 # Run NextMajor locally
 
-Run the TanStack Start app with public Catalog browsing and private Planner features. Signed-in browser tests require Clerk development access. The [release checks in ticket #15](https://github.com/itsLeonB/next-major/issues/15) remain blocked on private acceptance and owner-approved production setup. Local passes do not replace the live site.
+Run the TanStack Start app with public Catalog browsing and private Planner features. Only the signup, login and logout tests need Clerk development access. The [release checks in ticket #15](https://github.com/itsLeonB/next-major/issues/15) remain blocked on private acceptance and owner-approved production setup. Local passes do not replace the live site.
 
 ## Start the local app
 
@@ -45,16 +45,16 @@ bun run test:e2e
 | `test:integration` | Apply migrations to separate temporary local D1 state; check constraints, owners, conflicts, rollback, and record preservation |
 | `test:build` | Build valid routes and reject all server-only browser import probes for the expected reason |
 | `build` | Build the application in `.output/` |
-| `test:e2e` | Run `test:public`, then `test:auth-real`. Both must pass. |
+| `test:e2e` | Run `test:public`, `test:features` and `test:auth-real` in order. All must pass. |
 | `test:public` | Run public browser tests without Clerk keys on port 4398. To change the port, add `-- --port 4421`. |
-| `test:auth-real` | Run Clerk contracts, signed-in features and task focus on port 4399. Missing development keys stop the run. |
-| `test:features` | Run only the signed-in features and task focus, with the same Clerk setup |
+| `test:auth-real` | Test successful signup, login and logout with real Clerk on port 4399. Missing development keys stop the run. |
+| `test:features` | Test signed-in features, task focus, session expiry and account changes with mock Clerk on port 4400. No keys needed. |
 
 Use `bun run test:catalog-import` for the public Catalog importer alone. It checks reviewed source, assets, repeated imports, validation, and rollback against actual local D1. Planner store and migration checks remain separate integration files; Catalog retirement checks keep their public/private preservation assertions. No suite uses remote D1.
 
 Build tests copy inputs into a new temporary directory for each build. They link installed packages, but keep routes, generated trees, assets, output, and Vite caches separate from application builds. Cleanup removes temporary inputs on success and failure. `bun run check:imports` remains an alias for this suite.
 
-Each browser suite builds the app in a temporary directory and uses its own local D1 database. All signed-in browser tests use the Clerk SDK and real development sessions. Playwright retries stay off. A public pass does not verify sign-in.
+Each browser suite builds the app in a temporary directory and uses its own local D1 database. Only the feature test build replaces the Clerk SDK. It blocks external requests. Its access checks test how the app handles mock identities, not how Clerk verifies sessions. Playwright retries stay off.
 
 Browser specs, fixtures, and saved references live in `tests/`. Pure unit tests sit beside their source, including test helpers and root configs. D1 tests live in `tests/integration/`; build tests live in `tests/build/`. Default Bun discovery excludes browser specs, D1 tests, and build tests. Route generation ignores `.test` and `.spec` files. Run `bun run test:discovery` to verify Bun and Playwright discovery without starting an application or D1. Default Playwright discovery lists only public tests.
 

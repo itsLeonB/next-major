@@ -13,7 +13,9 @@ import { runLifecycle } from './lifecycle';
 
 process.umask(0o077);
 assert(JSON.parse(await readFile('package.json', 'utf8')).devDependencies.miniflare, 'Proof requires a direct Miniflare development dependency');
-const options = parseArgs(process.argv.slice(2));
+const features = process.argv[2] === 'features';
+const options = parseArgs(process.argv.slice(features ? 3 : 2), features ? 4400 : 4398);
+assert(!features || !options.publicationCheck);
 await withBuildWorkspace(async scratch => {
   const lifecycle = runLifecycle();
   let mf: Miniflare | undefined;
@@ -37,8 +39,12 @@ await withBuildWorkspace(async scratch => {
   let attempts = 0;
   const deny = () => { attempts++; return new Response('Worker egress denied', { status: 599 }); };
   try {
-    const config = 'tests/fixtures/public/vite.normal.ts';
-    await cp(config, join(scratch, config));
+    const config = features ? 'tests/fixtures/clerk-mock/vite.mock.ts' : 'tests/fixtures/public/vite.normal.ts';
+    if (features) {
+      for (const path of ['tests/fixtures/clerk-mock', 'tests/fixtures/download']) {
+        await cp(path, join(scratch, path), { recursive: true });
+      }
+    } else await cp(config, join(scratch, config));
     await command(['bun', '--no-env-file', 'scripts/prepare-assets.ts'], scratch);
     await command(['node', 'node_modules/vite/bin/vite.js', 'build', '--configLoader', 'native', '--config', config], scratch);
     // Exercise actual workerd outbound dispatch without making an HTTP request.
@@ -68,6 +74,7 @@ await withBuildWorkspace(async scratch => {
     for (const file of (await readdir('drizzle')).filter(file => file.endsWith('.sql')).sort()) {
       for (const statement of (await readFile(join('drizzle', file), 'utf8')).split('--> statement-breakpoint').filter(value => value.trim())) await db.prepare(statement).run();
     }
+    if (features) await db.prepare('CREATE TABLE mock_revoked (id TEXT PRIMARY KEY)').run();
     await importOpportunity(db as unknown as D1Database);
     const verifyRestored = async () => {
       assert.deepEqual((await db.prepare("SELECT active,json_extract(source,'$.name') AS name FROM catalog_opportunities WHERE id='mext'").all()).results, [{ active: 1, name: 'MEXT Scholarship' }]);
@@ -111,7 +118,7 @@ await withBuildWorkspace(async scratch => {
         console.log(`Publication ${scenario}: expected exit 1; ${scenario === 'restore failure' ? 'host stopped' : 'Catalog and triggers restored'}`);
       }
     } else {
-      await command(['node', 'node_modules/@playwright/test/cli.js', 'test', '--config', 'playwright.config.ts', ...options.playwright]);
+      await command(['node', 'node_modules/@playwright/test/cli.js', 'test', '--config', features ? 'playwright.features.config.ts' : 'playwright.config.ts', ...options.playwright]);
       assert(!controls.restoreFailed, 'Catalog restore failed');
     }
   } catch (error) { failure = error; }
@@ -124,7 +131,7 @@ await withBuildWorkspace(async scratch => {
       },
       () => listener?.stop(true),
       () => mf?.dispose(),
-      () => { console.log('Public Worker external attempts after control:', attempts); assert.equal(attempts, 0, 'Worker external request attempted'); },
+      () => { console.log(features ? 'Feature Worker external attempts after control:' : 'Public Worker external attempts after control:', attempts); assert.equal(attempts, 0, 'Worker external request attempted'); },
     ], failure);
   }
 });

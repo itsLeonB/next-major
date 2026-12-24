@@ -1,12 +1,11 @@
 import type { Page, Request } from '@playwright/test';
 import { expect } from '@playwright/test';
-import { test, signInStudent } from './fixtures/clerk-real/fixtures';
-import { currentSessionId, signOutStudent } from './fixtures/clerk-login';
+import { test, signInStudent, currentSessionId, signOutStudent } from './fixtures/clerk-mock/fixtures';
 import { decodeServerFnRequest, encodeServerFnRequest } from './fixtures/server-fn-request';
 import { readServerFnError } from './fixtures/server-fn-response';
 const isPrivateWrite = (request: Request) => request.method() === 'POST' && request.url().includes('/_serverFn/') && Boolean(request.postData()?.includes('"details"'));
 test.use({ trace: 'off' });
-test.describe('private Opportunities: real Clerk sessions and local D1', () => {
+test.describe('private Opportunities: mock Clerk sessions and local D1', () => {
   async function login(page: Page, student: string, lang = 'en', sameDocument = false) {
     await signInStudent(page, student, lang, sameDocument ? undefined : '/explore?lang=' + lang);
     await expect(page.getByRole('button', { name: lang === 'en' ? 'Account menu' : 'Menu akun', exact: true })).toBeVisible();
@@ -147,8 +146,7 @@ test.describe('private Opportunities: real Clerk sessions and local D1', () => {
     } finally { await other.close(); }
   });
 
-  test('expired real session cannot change a private Opportunity', async ({ page, context, studentA, accounts }) => {
-    test.setTimeout(180_000);
+  test('expired mock session cannot change a private Opportunity', async ({ page, context, studentA, accounts }) => {
     await login(page, studentA); await create(page); const privateURL = page.url();
     const readRequest = page.waitForRequest(request => request.method() === 'GET' && request.url().includes('/_serverFn/') && decodeURIComponent(request.url()).includes('planId'));
     await page.reload(); const read = await readRequest;
@@ -159,8 +157,7 @@ test.describe('private Opportunities: real Clerk sessions and local D1', () => {
     const body = decodeServerFnRequest<{ initiatingSessionId: string; details: { name: string } }>(request.postData()!);
     await accounts.revokeSession(body.data.initiatingSessionId);
     const headers = { 'content-type': 'application/json', 'x-tsr-serverfn': 'true', origin: new URL(page.url()).origin };
-    // A revoked Clerk session can keep its current JWT until it expires.
-    await expect.poll(async () => (await context.request.get(read.url(), { headers })).status(), { timeout: 95_000, intervals: [5000] }).toBe(401);
+    expect((await context.request.get(read.url(), { headers })).status()).toBe(401);
     body.data.details.name = 'Must not replace my private Opportunity';
     const denied = await context.request.post(request.url(), { data: await encodeServerFnRequest(body), headers });
     expect(denied.status()).toBe(401); expect(denied.headers()['cache-control']).toContain('no-store');

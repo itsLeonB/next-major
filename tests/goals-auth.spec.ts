@@ -1,8 +1,6 @@
 import type { Page, Request } from '@playwright/test';
 import { expect } from '@playwright/test';
-import { clerk } from '@clerk/testing/playwright';
-import { test, signInStudent } from './fixtures/clerk-real/fixtures';
-import { signOutStudent as signOut } from './fixtures/clerk-login';
+import { test, signInStudent, currentSessionId, signOutStudent as signOut } from './fixtures/clerk-mock/fixtures';
 import { decodeServerFnRequest, encodeServerFnRequest } from './fixtures/server-fn-request';
 import { readServerFnError } from './fixtures/server-fn-response';
 
@@ -10,14 +8,13 @@ const profileWrite = (request: Request) => request.method() === 'POST' && reques
 const preferencesWrite = (request: Request) => request.method() === 'POST' && request.url().includes('/_serverFn/') && Boolean(request.postData()?.includes('"reducedMotion"'));
 
 test.use({ trace: 'off' });
-const currentSessionId = (page: Page) => page.evaluate(() => window.Clerk.session?.id);
 
-test.describe('real-Clerk study goals with local D1', () => {
-  async function login(page: Page, student: string) {
+test.describe('mock Clerk study goals with local D1', () => {
+  async function login(page: Page, student: string, link = 'My plans') {
     await signInStudent(page, student, 'en', '/explore?lang=en');
-    await expect(page.getByRole('link', { name: 'My plans', exact: true })).toBeVisible();
+    await expect(page.getByRole('link', { name: link, exact: true })).toBeVisible();
   }
-  test('first real Clerk login and reload keep public Indonesian and motion choices until the first preference save', async ({ page, studentA }) => {
+  test('first mock Clerk login and reload keep public Indonesian and motion choices until the first preference save', async ({ page, studentA }) => {
     await signInStudent(page, studentA, 'id', '/explore?lang=id&motion=off');
     await page.getByRole('link', { name: 'Rencanaku', exact: true }).click();
     await expect(page.locator('html')).toHaveAttribute('lang', 'id');
@@ -121,7 +118,7 @@ test.describe('real-Clerk study goals with local D1', () => {
     await expect(page.getByRole('dialog')).toContainText(lang === 'en' ? 'Add your own opportunity' : 'Tambahkan peluang sendiri');
   });
 
-  test('duplicate saves and stale edits keep one award; another real Clerk session loads confirmed goals', async ({ page, browser, studentA }) => {
+  test('duplicate saves and stale edits keep one award; another mock Clerk session loads confirmed goals', async ({ page, browser, studentA }) => {
     await login(page, studentA!); await fillProfile(page);
     const requestPromise = page.waitForRequest(profileWrite);
     const responsePromise = page.waitForResponse(response => profileWrite(response.request()));
@@ -132,7 +129,8 @@ test.describe('real-Clerk study goals with local D1', () => {
     for (const duplicate of await Promise.all([1,2].map(() => page.request.post(request.url(), { data: request.postData()!, headers: request.headers() })))) expect(duplicate.ok()).toBe(true);
     const context = await browser.newContext();
     try {
-      const other = await context.newPage(); await login(other, studentA);
+      const other = await context.newPage();
+      await login(other, studentA, 'Continue');
       expect(await currentSessionId(other)).not.toBe(await currentSessionId(page));
       await other.goto('/profile?lang=en');
       await expect(other.getByRole('textbox', { name: 'Preferred name', exact: true })).toHaveValue('Maya');
@@ -233,7 +231,6 @@ test.describe('real-Clerk study goals with local D1', () => {
       const replay = await b.request.post(request.url(), { data: request.postData()!, headers });
       expect(replay.ok()).toBe(false); expect(await replay.text()).not.toContain('Private A');
       const body = decodeServerFnRequest(request.postData()!);
-      await clerk.loaded({ page: other });
       body.data.initiatingSessionId = await currentSessionId(other);
       expect(body.data.initiatingSessionId).toBeTruthy();
       body.data.studentId = 'forged-owner';
@@ -264,9 +261,13 @@ test.describe('real-Clerk study goals with local D1', () => {
     }
     const documentOrigin = await page.evaluate(() => performance.timeOrigin);
     const write = kind === 'profile' ? profileWrite : preferencesWrite;
+    const session = await currentSessionId(page);
+    expect(session).toBeTruthy();
     let release!: () => void; const gate = new Promise<void>(resolve => { release = resolve; });
     let reached!: () => void; const started = new Promise<void>(resolve => { reached = resolve; });
     await page.route('**/_serverFn/**', async route => {
+      // Opening the account menu refetches A's saved preferences. Hold that read with the pending save.
+      if (kind === 'preferences' && phase === 'after-response' && route.request().method() === 'GET' && route.request().url().includes(session!)) await gate;
       if (!write(route.request())) { await route.continue(); return; }
       const response = phase === 'after-response' ? await route.fetch() : null;
       reached(); await gate;
@@ -303,7 +304,7 @@ test.describe('real-Clerk study goals with local D1', () => {
       if (phase === 'after-response') {
         await signOut(page);
         if (kind === 'profile') {
-          await login(page, studentA); await page.goto('/profile?lang=en');
+          await login(page, studentA, 'Continue'); await page.goto('/profile?lang=en');
           await expect(page.getByRole('textbox', { name: 'Preferred name', exact: true })).toHaveValue('Pending A');
           await page.getByText('Choose destinations', { exact: false }).click();
           await expect(page.getByRole('checkbox', { name: 'Japan', exact: true })).toBeChecked();
@@ -318,7 +319,6 @@ test.describe('real-Clerk study goals with local D1', () => {
     } finally { release(); await page.unrouteAll({ behavior: 'wait' }); }
   });
   for (const kind of ['profile', 'preferences'] as const) test(`expired Clerk session rejects ${kind} writes and clears private controls`, async ({ page, studentA, accounts }) => {
-    test.setTimeout(180_000);
     await login(page, studentA);
     if (kind === 'profile') await fillProfile(page, 'Expiry private profile');
     else await page.goto('/settings?lang=en');
@@ -330,8 +330,7 @@ test.describe('real-Clerk study goals with local D1', () => {
     const session = decodeServerFnRequest(request.postData()!).data.initiatingSessionId;
     await accounts.revokeSession(String(session));
     const replay = () => page.request.post(request.url(), { data: request.postData()!, headers: { 'content-type': 'application/json', 'x-tsr-serverfn': 'true', origin: new URL(page.url()).origin } });
-    // Revocation takes effect after the current short-lived Clerk JWT expires.
-    await expect.poll(async () => (await replay()).status(), { timeout: 95_000, intervals: [5000] }).toBe(401);
+    expect((await replay()).status()).toBe(401);
     const rejected = await replay();
     expect((await readServerFnError(rejected)).message).toBe('Sign in required');
     expect(rejected.headers()['cache-control']).toContain('no-store');

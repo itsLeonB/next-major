@@ -1,11 +1,10 @@
-import { cp, mkdtemp, readFile, rm, symlink, writeFile } from 'node:fs/promises';
+import { cp, mkdtemp, readFile, rm, symlink } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join, resolve } from 'node:path';
 import { credentialError, developmentKeys } from './credentials';
 import { getPlatformProxy } from 'wrangler';
 import { importOpportunity } from '../../../scripts/import-opportunity';
 import { publicationData } from '../catalog-publication';
-import { observeDownload } from '../download/observe-download';
 import { runtimeSocket, withD1Controls } from './runtime';
 
 export async function withRuntime(run: (root: string) => Promise<void>) {
@@ -15,11 +14,6 @@ export async function withRuntime(run: (root: string) => Promise<void>) {
     for (const file of ['assets', 'src', 'drizzle', 'scripts', 'package.json', 'tsconfig.json', 'vite.config.ts', 'wrangler.jsonc']) {
       await cp(file, join(root, file), { recursive: true });
     }
-    // Instrument only the disposable copy; Clerk and the download body run unchanged.
-    const downloads = join(root, 'src/features/downloads');
-    const button = join(downloads, 'private-download.tsx');
-    await cp('tests/fixtures/download/callback-observer.ts', join(downloads, 'callback-observer.ts'));
-    await writeFile(button, observeDownload(await readFile(button, 'utf8'), './callback-observer'));
     await symlink(resolve('node_modules'), join(root, 'node_modules'));
     await run(root);
   } finally {
