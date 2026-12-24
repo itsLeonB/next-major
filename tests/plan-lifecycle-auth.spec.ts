@@ -86,6 +86,45 @@ test.describe('Plan lifecycle features with real Clerk sessions and local D1', (
     }
   });
 
+  test('closing a submitted Plan missing from Preparation focuses the selected filter', async ({ page, studentA }) => {
+    await login(page, studentA); await createPlan(page);
+    await page.getByRole('button', { name: 'Done for now', exact: true }).click();
+    await page.locator('[data-plan-filter="preparing"]').click();
+    await page.getByRole('link', { name: 'Open plan', exact: true }).click();
+    await submit(page);
+    await page.getByRole('button', { name: 'Done for now', exact: true }).click();
+    await expect(page.getByRole('dialog')).toHaveCount(0);
+    const preparing = page.locator('[data-plan-filter="preparing"]');
+    await expect(preparing).toHaveAttribute('aria-pressed', 'true');
+    await expect(preparing).toBeFocused();
+    await expect(page.getByRole('article').filter({ hasText: 'MEXT Scholarship' })).toHaveCount(0);
+  });
+
+  test('closing a restored archived Plan detail focuses the selected filter', async ({ page, studentA }) => {
+    await login(page, studentA); await createPlan(page);
+    await page.getByRole('button', { name: 'Archive', exact: true }).click();
+    await page.getByRole('dialog', { name: 'Save this for later?', exact: true }).getByRole('button', { name: 'Archive plan', exact: true }).click();
+    await expect(page.getByRole('dialog')).toHaveCount(0);
+    await page.locator('[data-plan-filter="archived"]').click();
+    await page.getByRole('link', { name: 'MEXT Scholarship', exact: true }).click();
+    const detail = page.getByRole('dialog', { name: 'MEXT Scholarship', exact: true });
+    await detail.getByRole('button', { name: 'Restore', exact: true }).click();
+    await expect(detail.getByRole('button', { name: 'Record submission', exact: true })).toBeVisible();
+    await detail.getByRole('button', { name: 'Done for now', exact: true }).click();
+    await expect(page.getByRole('dialog')).toHaveCount(0);
+    const archived = page.locator('[data-plan-filter="archived"]');
+    await expect(archived).toHaveAttribute('aria-pressed', 'true');
+    await expect(archived).toBeFocused();
+    await expect(page.getByRole('article').filter({ hasText: 'MEXT Scholarship' })).toHaveCount(0);
+  });
+
+  test('closing an unchanged Plan returns focus to its existing link', async ({ page, studentA }) => {
+    await login(page, studentA); await createPlan(page);
+    await page.getByRole('button', { name: 'Done for now', exact: true }).click();
+    await expect(page.getByRole('dialog')).toHaveCount(0);
+    await expect(page.getByRole('link', { name: 'MEXT Scholarship', exact: true })).toBeFocused();
+  });
+
   test('late restore keeps a newer Submitted filter and focus', async ({ page, studentA }) => {
     await login(page, studentA); await createPlan(page);
     await page.getByRole('button', { name: 'Archive', exact: true }).click();
