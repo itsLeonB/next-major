@@ -237,10 +237,10 @@ for (const lookup of ['found', 'unrelated', 'failed'] as const) {
       async deleteUser(id) { deleted.push(id); },
     });
     await accounts.create('first');
-    await expect(accounts.create('second')).rejects.toThrow('lost response');
+    await expect(accounts.create('second')).rejects.toThrow('Clerk fixture createUser status=unknown category=other');
     expect(created.size).toBe(2);
     if (lookup === 'found') await accounts.cleanup();
-    else await expect(accounts.cleanup()).rejects.toThrow(/^Real-auth user cleanup failed$/);
+    else await expect(accounts.cleanup()).rejects.toThrow(/^Real-auth user cleanup failed/);
     expect(deleted).toEqual(lookup === 'found' ? ['user_known', 'user_lost'] : ['user_known']);
   });
 }
@@ -250,7 +250,7 @@ test('cleanup attempts all created IDs and discards provider diagnostics', async
   await expect(cleanupUsers(new Set(['first', 'second']), async id => {
     deleted.push(id);
     if (id === 'first') throw Error('sensitive');
-  })).rejects.toThrow(/^Real-auth user cleanup failed$/);
+  })).rejects.toThrow(/^Real-auth user cleanup failed: Clerk fixture deleteUser status=unknown category=other$/);
   expect(deleted).toEqual(['first', 'second']);
 });
 
@@ -275,7 +275,7 @@ test('a teardown error remains visible alongside the original failure without pr
     expect(result.exitCode).toBe(1);
     const output = result.stdout.toString() + result.stderr.toString();
     expect(output).toContain('tests started: 1');
-    expect(output).toContain('Contract failed at auth-real.spec.ts:');
+    expect(output).toContain('Contract failed at tests/auth-real.spec.ts:');
     expect(output).toContain('Real-auth user cleanup failed');
     expect(output).not.toContain('private diagnostic');
   } finally { rmSync(root, { recursive: true, force: true }); }
