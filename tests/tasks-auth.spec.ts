@@ -76,6 +76,13 @@ test.describe('tasks: real Clerk and isolated local D1', () => {
       await page.reload(); await expect(tasks.getByRole('checkbox')).toHaveCount(2);
       await page.evaluate(() => document.fonts.ready);
       await tasks.evaluate(element => element.scrollIntoView({ block: 'center', behavior: 'instant' }));
+      const top = page.getByRole('button', { name: lang === 'en' ? 'Back to top' : 'Kembali ke atas', exact: true });
+      await expect(top).toBeVisible();
+      await top.press('Enter');
+      await expect(page.getByRole('main')).toBeFocused();
+      expect(await page.evaluate(() => window.scrollY)).toBe(0);
+      await expect(top).toBeHidden();
+      await tasks.evaluate(element => element.scrollIntoView({ block: 'center', behavior: 'instant' }));
       await expect(tasks).toHaveScreenshot(['tasks', `${width}-${lang}-open.png`]);
       for (const [filter, name] of [['done', lang === 'en' ? 'Completed' : 'Selesai'], ['all', lang === 'en' ? 'All' : 'Semua']]) {
         const button = tasks.getByRole('button', { name, exact: true });

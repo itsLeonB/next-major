@@ -29,6 +29,8 @@ test.describe('Plans features with real Clerk sessions and local D1', () => {
       expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);
       await page.reload();
       await expect(page.getByRole('article')).toHaveCount(1);
+      await page.evaluate(() => document.fonts.ready);
+      await expect(page.getByRole('article')).toHaveScreenshot(['preparation', `${width}-${lang}-0-card.png`]);
     });
   }
 
@@ -198,7 +200,6 @@ test.describe('Plans features with real Clerk sessions and local D1', () => {
       await compare(); // The same Plans and one comparison award, not two new records.
       const card = page.getByRole('article').filter({ has: page.getByRole('link', { name: 'MEXT Scholarship', exact: true }) });
       await page.evaluate(() => document.fonts.ready);
-      await expect(card).toHaveScreenshot(['preparation', `${width}-${lang}-0-card.png`]);
       await card.getByRole('link', { name: 'MEXT Scholarship', exact: true }).click();
       const dialog = page.getByRole('dialog');
       const names = lang === 'en' ? ['Review official requirements', 'CV or activity record ready', 'Academic documents ready', 'Essay or study plan ready', 'Additional documents reviewed'] : ['Pelajari syarat resmi', 'CV atau riwayat aktivitas siap', 'Dokumen akademik siap', 'Esai atau rencana studi siap', 'Dokumen tambahan ditinjau'];

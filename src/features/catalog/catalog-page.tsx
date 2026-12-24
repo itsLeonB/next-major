@@ -1,3 +1,4 @@
+import { BackToTop } from '../../components/back-to-top';
 import { Empty } from '../../components/ui/empty';
 import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { useQuery, useSuspenseQuery, useQueryErrorResetBoundary } from '@tanstack/react-query';
@@ -53,7 +54,6 @@ export function CatalogPage() {
     const timeout = setTimeout(() => { setLimitMessage(''); setToastMessage(''); }, 4200);
     return () => clearTimeout(timeout);
   }, [limitMessage, toastMessage]);
-  const [scrolled, setScrolled] = useState(false);
   const grid = useRef<HTMLElement>(null);
   const searchInput = useRef<HTMLInputElement>(null);
   const filterButton = useRef<HTMLButtonElement>(null);
@@ -61,11 +61,6 @@ export function CatalogPage() {
   const previous = useRef(new Map<string, { x: number; y: number }>());
   const countText = lang === 'en' ? `${data.total} ${data.total === 1 ? 'opportunity' : 'opportunities'}` : `${data.total} peluang`;
   useEffect(() => setQuery(q), [q]);
-  useEffect(() => {
-    const update = () => setScrolled(window.scrollY >= 360);
-    update(); window.addEventListener('scroll', update, { passive: true });
-    return () => window.removeEventListener('scroll', update);
-  }, []);
   useLayoutEffect(() => {
     const current = new Map<string, { x: number; y: number }>();
     const animations: Animation[] = [];
@@ -132,7 +127,7 @@ export function CatalogPage() {
     <p className="mt-5 text-[13px] text-muted-foreground">{t('Peringkat bukan ukuran kelayakan atau peluang diterima.','Rankings do not determine eligibility or admission chances.')} <a className="text-[#9a3717] underline underline-offset-[3px]" href="https://www.topuniversities.com/world-university-rankings" target="_blank" rel="noopener noreferrer">QS World University Rankings 2027</a> · <a className="text-[#9a3717] underline underline-offset-[3px]" href="https://www.timeshighereducation.com/world-university-rankings/2027/world-ranking" target="_blank" rel="noopener noreferrer">Times Higher Education World University Rankings 2027</a></p>
     <Footer language={lang}/>
     {comparing.length > 0 && <aside aria-label={t('Pilihan perbandingan','Comparison selection')} className="fixed bottom-5 left-[calc(var(--rail)+(100%-var(--rail))/2)] z-30 flex w-[min(760px,calc(100%-var(--rail)-40px))] -translate-x-1/2 items-center justify-between gap-4 rounded-[13px] border border-white/[.94] bg-white/[.94] bg-[linear-gradient(140deg,#ffffff99,transparent_70%)] px-[18px] py-[14px] shadow-[0_14px_38px_#31353c1f,0_2px_6px_#31353c0a,inset_0_1px_0_#fff] backdrop-blur-[20px] backdrop-saturate-[108%] [@media(width<=760px)]:bottom-[calc(98px+env(safe-area-inset-bottom,0px))] [@media(width<=760px)]:left-1/2 [@media(width<=760px)]:w-[calc(100%-28px)] [@media(width<=540px)]:items-start [@media(width<=540px)]:gap-[10px] [@media(width<=540px)]:p-3 [@media(width<=480px)]:grid [@media(width<=480px)]:grid-cols-1 [@media(width<=480px)]:gap-2"><div><strong className="text-[15px] [@media(width<=540px)]:text-[14px]">{t(`${comparing.length} pilihan untuk dibandingkan`,`${comparing.length} ${comparing.length === 1 ? 'option' : 'options'} selected`)}</strong><p className="text-[13px] text-muted-foreground">{comparing.length < 2 ? t('Pilih satu lagi untuk mulai membandingkan.','Choose one more to compare.') : t('Periksa biaya, jenjang, dan persyaratan.','Review funding, degrees, and requirements.')}</p></div><div className="flex shrink-0 items-center gap-[10px] [@media(width<=540px)]:gap-[6px] [@media(width<=480px)]:justify-end"><Button disabled={comparing.length < 2} onClick={event => { focusReturn.current = event.currentTarget; setComparisonOpen(true); }} className="whitespace-nowrap disabled:opacity-55 [@media(width<=540px)]:px-[10px] [@media(width<=540px)]:py-[10px] [@media(width<=540px)]:text-[13px]"><Icon name="compare"/>{t('Bandingkan','Compare')}{comparing.length >= 2 ? ` (${comparing.length})` : ''}</Button><Button variant="outline" size="icon" aria-label={t('Bersihkan pilihan perbandingan','Clear comparison selection')} onClick={() => { setComparing([]); setLimitMessage(''); setAnnouncement(t('Pilihan perbandingan dibersihkan.','Comparison selection cleared.')); searchInput.current?.focus(); }} className="rounded-[9px] bg-muted bg-none shadow-none"><Icon name="close"/></Button></div></aside>}
-    {scrolled && !comparing.length && <Button variant="outline" size="icon" aria-label={t('Kembali ke atas','Back to top')} onClick={() => { window.scrollTo({ top: 0, behavior: motion === 'off' || matchMedia('(prefers-reduced-motion:reduce)').matches ? 'instant' : 'smooth' }); searchInput.current?.focus({ preventScroll: true }); }} className="fixed right-[18px] bottom-5 z-30 rounded-full [@media(width<=760px)]:right-[18px] [@media(width<=760px)]:bottom-[calc(102px+env(safe-area-inset-bottom,0px))]"><Icon name="up"/></Button>}
+    {!comparing.length && <BackToTop focusTarget={searchInput} className="right-[18px] bottom-5 z-30"/>}
     {(limitMessage || toastMessage) && <ToastProvider timeout={4200}><CatalogToast message={limitMessage || toastMessage} limit={Boolean(limitMessage)}/></ToastProvider>}
     <div aria-live="polite" aria-atomic="true" className="sr-only">{announcement}</div>
     <Dialog open={detailID !== null} onOpenChange={open => { if (!open) setDetailID(null); }}>{detailID && <OpportunityDetail id={detailID} language={lang} finalFocus={focusReturn}/>}</Dialog>
