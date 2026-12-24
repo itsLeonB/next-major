@@ -182,6 +182,8 @@ test.describe('Plan lifecycle features with real Clerk sessions and local D1', (
       await original.getByLabel(targetLabel, { exact: true }).and(original.locator('input')).fill('2026-07-15');
       await expect(original.getByLabel(targetLabel, { exact: true }).and(original.locator('input'))).toBeEnabled();
       await page.keyboard.press('Escape');
+      await expect(original).toHaveCount(0);
+      await expect(page.getByRole('link', { name: 'MEXT Scholarship', exact: true })).toBeFocused();
       const tasks = page.getByRole('region', { name: lang === 'en' ? /^My personal tasks\b/ : /^Tugas pribadiku\b/ });
       await tasks.getByRole('button', { name: lang === 'en' ? 'Add task' : 'Tambah tugas', exact: true }).click();
       let form = page.getByRole('dialog');

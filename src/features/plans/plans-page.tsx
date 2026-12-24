@@ -59,8 +59,6 @@ function SavedPlans({ sessionId, selectedPlanId }: { sessionId: string; selected
   }, [savedFeedback, sessionId, navigate, search]);
   const { account } = usePlanAccount();
   const query = useQuery(plansQuery(sessionId));
-  const [openId, setOpenId] = useState(selectedPlanId ?? null);
-  useEffect(() => { setOpenId(selectedPlanId ?? null); }, [selectedPlanId]);
   const focusReturn = useRef<HTMLElement>(null);
   const [filter, setFilter] = useState(status ?? 'all');
   useEffect(() => { setFilter(status ?? 'all'); }, [status]);
@@ -111,13 +109,18 @@ function SavedPlans({ sessionId, selectedPlanId }: { sessionId: string; selected
     <TasksSection sessionId={sessionId}/>
     <BackToTop className="end-[max(18px,env(safe-area-inset-right,0px))] bottom-[18px] z-[34] size-[46px] border-[#dec4b2] bg-[#fffdfb] bg-none text-[#9b3515] shadow-[0_5px_18px_#5032242b] [@media(width<=760px)]:end-[max(12px,env(safe-area-inset-right,0px))] print:hidden"/>
     <p className="mt-6 flex items-start gap-2 text-[13px] text-muted-foreground [&>.icon]:mt-[2px] [&>.icon]:size-[17px]"><Icon name="info"/>{t('Rencana ini membantu persiapanmu. Berkas dan formulir pendaftaran tetap dikirim melalui portal resmi penyelenggara.', 'This plan supports your preparation. Submit documents and application forms through the provider’s official portal.')}</p>
-    <Dialog open={openId !== null} onOpenChange={isOpen => {
-      if (!isOpen) setOpenId(null);
-      if (!isOpen && selectedPlanId) void navigate({ to: '/plans', search }).then(() => {
+    {selectedPlanId && <Dialog open onOpenChange={isOpen => {
+      if (!isOpen) void navigate({ to: '/plans', search }).then(() => {
         const link = Array.from(document.querySelectorAll<HTMLAnchorElement>('a[href]')).find(link => new URL(link.href).pathname === '/plans/' + selectedPlanId);
         if (document.activeElement === document.body || document.activeElement?.id === 'main') link?.focus({ preventScroll: true });
       });
-    }}>{openId && <PlanRecord key={openId} sessionId={sessionId} planId={openId} finalFocus={focusReturn} onArchived={() => { focusReturn.current = document.querySelector<HTMLElement>(`[data-plan-filter="${filter}"]`); setOpenId(null); if (selectedPlanId) void navigate({ to: '/plans', search }); setAnnouncement(t('Rencana diarsipkan. Semua catatan tetap tersimpan.', 'Plan archived. All notes are kept.')); requestAnimationFrame(() => document.querySelector<HTMLElement>(`[data-plan-filter="${filter}"]`)?.focus({ preventScroll: true })); }}/>}</Dialog>
+    }}><PlanRecord key={selectedPlanId} sessionId={sessionId} planId={selectedPlanId} finalFocus={focusReturn} onArchived={() => {
+      setAnnouncement(t('Rencana diarsipkan. Semua catatan tetap tersimpan.', 'Plan archived. All notes are kept.'));
+      // The index route replaces the entire grid. Do not focus the outgoing filter.
+      void navigate({ to: '/plans', search }).then(() => {
+        if (document.activeElement === document.body || document.activeElement?.id === 'main') document.querySelector<HTMLElement>(`[data-plan-filter="${filter}"]`)?.focus({ preventScroll: true });
+      });
+    }}/></Dialog>}
   </>;
 }
 function PlanCard({ plan, filter, onRestored, owner }: { owner: React.RefObject<string | null>; plan: Plan; filter: 'all' | 'preparing' | 'submitted' | 'archived'; onRestored: () => void }) {
