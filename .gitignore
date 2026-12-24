@@ -1,5 +1,6 @@
 node_modules/
 .output/
+.clerk-mock-proof/
 .auth-real/
 .wrangler/
 .tanstack/

@@ -305,6 +305,7 @@ test.describe('real-Clerk study goals with local D1', () => {
         if (kind === 'profile') {
           await login(page, studentA); await page.goto('/profile?lang=en');
           await expect(page.getByRole('textbox', { name: 'Preferred name', exact: true })).toHaveValue('Pending A');
+          await page.getByText('Choose destinations', { exact: false }).click();
           await expect(page.getByRole('checkbox', { name: 'Japan', exact: true })).toBeChecked();
           await expect(page.getByRole('checkbox', { name: 'Canada', exact: true })).toBeChecked();
         } else {
