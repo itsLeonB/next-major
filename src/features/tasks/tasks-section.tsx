@@ -82,7 +82,7 @@ export function TasksSection({ sessionId, planId }: { sessionId: string; planId?
     } finally { if (account.current === sessionId) setPending(null); }
   }
   const Wrapper = planId ? 'section' : Card;
-  return <Wrapper role="region" aria-labelledby={headingId} className={cn('mt-[26px] scroll-mt-6 p-[22px] [@media(width<=540px)]:p-[18px]', planId && 'mt-6 border-t border-border px-0 pt-5 pb-0 [@media(width<=540px)]:px-0 [@media(width<=540px)]:pt-5 [@media(width<=540px)]:pb-0')}>
+  return <Wrapper role="region" aria-labelledby={headingId} className={cn('mt-[26px] scroll-mt-6 overflow-visible p-[22px] [@media(width<=540px)]:p-[18px]', planId && 'mt-6 border-t border-border px-0 pt-5 pb-0 [@media(width<=540px)]:px-0 [@media(width<=540px)]:pt-5 [@media(width<=540px)]:pb-0')}>
     <CardHeader className={cn('mb-[18px] flex-row items-start justify-between gap-3 [@media(width<=540px)]:flex-wrap', planId && 'flex-wrap gap-[10px]')}>
       <div><CardTitle id={headingId} className={cn('flex items-center gap-[10px] px-0 text-[20px] leading-[1.25]', planId && 'text-[18px] leading-[1.25]')}>{t('Tugas pribadiku', 'My personal tasks')} <Badge className="leading-[1.55] bg-transparent inline-flex h-6 min-w-6 items-center justify-center rounded-md bg-[#f7e4d3] px-[6px] text-[13px] font-[650] text-[#963716]">{all.length}</Badge></CardTitle><CardDescription className="mt-[5px] px-0 text-[14px]">{t('Tugas bertanggal ikut muncul di Kalender.', 'Dated tasks also appear in Calendar.')}</CardDescription></div>
       <Button ref={fallback} className="max-[760px]:px-4" onClick={event => { remember(event.currentTarget); setEditor({ taskId: crypto.randomUUID() }); }}><Icon name="plus"/>{t('Tambah tugas', 'Add task')}</Button>
