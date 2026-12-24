@@ -123,10 +123,6 @@ test('linked task removed by another tab uses Add task when there is no filter',
   const reads = new Promise<void>(resolve => { releaseRead = resolve; });
   await page.route(readURL, async route => {
     await reads; await route.continue();
-    const response = (await route.request().response())!;
-    expect(response.status()).toBe(200);
-    expect(await response.finished()).toBeNull();
-    expect((await response.body()).length).toBeGreaterThan(0);
   });
   const other = await context.newPage();
   try {
@@ -139,8 +135,14 @@ test('linked task removed by another tab uses Add task when there is no filter',
     await expect(other.getByRole('dialog')).toHaveCount(0);
     await page.bringToFront();
     await linked.getByRole('checkbox').focus();
+    // A newer refresh can cancel the read started when the dialog opened.
+    const refreshed = page.waitForResponse(response => response.url() === readURL && response.request().method() === 'GET');
     held.release();
     releaseRead();
+    const response = await refreshed;
+    expect(response.status()).toBe(200);
+    expect(await response.finished()).toBeNull();
+    expect((await response.body()).length).toBeGreaterThan(0);
     await expect(linked.getByRole('checkbox')).toHaveCount(0);
     await expect(linked.getByRole('button', { name: 'Add task', exact: true })).toBeFocused();
   } finally { held.release(); releaseRead(); await page.unrouteAll({ behavior: 'wait' }); await other.close(); }
