@@ -1,6 +1,42 @@
 import { expect } from '@playwright/test';
 import { test } from './fixtures/public/fixtures';
 
+test('public Home stays usable while legacy Catalog stalls, fails, and recovers', async ({ page }) => {
+  await page.goto('/settings?motion=off');
+  let release!: () => void;
+  const gate = new Promise<void>(resolve => { release = resolve; });
+  await page.route('**/_serverFn/**', async route => {
+    if (!decodeURIComponent(route.request().url()).includes('filters')) return route.continue();
+    await gate;
+    await route.abort('failed');
+  });
+  try {
+    await page.getByRole('link', { name: 'My journey', exact: true }).click();
+    await expect(page.getByRole('region', { name: 'Journey passport', exact: true })).toBeVisible();
+    await expect(page.getByRole('status').filter({ hasText: 'Loading more destinations…' })).toBeVisible();
+    await page.getByRole('button', { name: 'Explore all destinations', exact: true }).click();
+    await expect(page.getByRole('dialog')).toContainText('United Kingdom');
+    await expect(page.getByRole('dialog')).toContainText('1 opportunity to explore');
+    await page.keyboard.press('Escape');
+    await page.getByRole('button', { name: 'View achievements', exact: true }).click();
+    await expect(page.getByRole('dialog')).toBeVisible();
+    await page.keyboard.press('Escape');
+    release();
+    await expect(page.getByRole('alert')).toContainText('Could not load more destinations.');
+    await expect(page.getByRole('region', { name: 'Journey passport', exact: true })).toContainText('0 XP');
+    await page.reload();
+    await expect(page.getByRole('alert')).toContainText('Could not load more destinations.');
+    await expect(page.getByRole('region', { name: 'Journey passport', exact: true })).toBeVisible();
+    await page.unrouteAll({ behavior: 'wait' });
+    await page.getByRole('button', { name: 'Retry destinations', exact: true }).click();
+    await expect(page.getByRole('alert')).toHaveCount(0);
+    await expect(page.getByRole('link', { name: /Japan.*opportunities to explore/ })).toBeVisible();
+    await page.getByRole('button', { name: 'Get started', exact: true }).click();
+    await expect(page.getByRole('dialog')).toBeVisible();
+    await expect(page.getByRole('dialog')).toContainText('Sign in');
+  } finally { release(); }
+});
+
 for (const lang of ['en']) for (const width of [390,1440]) {
   test('legacy public Home and generated poses: ' + width + '-' + lang, async ({ page }) => {
     await page.setViewportSize({ width, height: 900 });

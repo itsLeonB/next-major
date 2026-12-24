@@ -12,6 +12,7 @@ test('Calendar reads the stored public document through a validated GET server f
   await sql(`UPDATE catalog_documents SET source = json_set(source, '$[0].note.en', '${marker}') WHERE id = 'calendar'`);
   try {
     await page.goto('/?lang=en');
+    await expect(page.getByRole('status').filter({ hasText: 'Loading more destinations…' })).toHaveCount(0);
     const rpc = page.waitForRequest(request => request.url().includes('/_serverFn/'));
     const response = page.waitForResponse(response => response.url().includes('/_serverFn/'));
     await page.getByRole('link', { name: 'Calendar', exact: true }).click();

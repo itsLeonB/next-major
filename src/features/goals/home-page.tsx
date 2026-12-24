@@ -1,7 +1,7 @@
 import { Alert } from '../../components/ui/alert';
 import { useEffect, useRef, useState, type ReactNode, type MouseEvent } from 'react';
 import { Link, useRouter } from '@tanstack/react-router';
-import { useQuery, useSuspenseQuery, useQueryErrorResetBoundary } from '@tanstack/react-query';
+import { useQuery, useQueryErrorResetBoundary } from '@tanstack/react-query';
 import { Route } from '../../routes/__root';
 import { Button, buttonVariants } from '../../components/ui/button';
 import { Dialog, DialogTrigger, DialogClose } from '../../components/ui/dialog';
@@ -12,6 +12,7 @@ import { cn } from '../../lib/utils';
 import { useStudent } from '../auth/auth-provider';
 import type { getCatalog } from '../catalog/catalog.functions';
 import { catalogSearch } from '../catalog/source';
+import { discover } from '../catalog/discovery';
 import { CatalogModal } from '../catalog/catalog-dialogs';
 import { plansQuery, progressQuery } from '../plans/plans.queries';
 import { preparationProgress, levelInfo } from '../plans/preparation';
@@ -30,9 +31,14 @@ const countryArtwork = Object.fromEntries(Object.keys(import.meta.glob('/assets/
 const scenes: Record<MascotPose, string> = { wave: 'account', search: 'explore', study: 'plans', plan: 'plans', celebrate: 'account', rest: 'account' };
 export function HomePage() {
   const { sessionId, ready } = useStudent();
-  const { data: catalog } = useSuspenseQuery(homeCatalogQuery());
+  const catalog = useQuery(homeCatalogQuery());
+  const data = catalog.data ?? discover(catalogSearch.parse({}));
   if (!ready) return <p role="status">{'Loading account…'}</p>;
-  return sessionId ? <PrivateHome key={sessionId} sessionId={sessionId} catalog={catalog}/> : <HomeContent profile={emptyProfile} plans={[]} progress={levelInfo(0)} catalog={catalog}/>;
+  return <>
+    {catalog.isPending && <p role="status">{'Loading more destinations…'}</p>}
+    {catalog.isError && <Alert role="alert" className="mb-4"><p>{'Could not load more destinations. Destinations may be incomplete.'}</p><Button variant="outline" disabled={catalog.isFetching} onClick={() => void catalog.refetch()}>{'Retry destinations'}</Button></Alert>}
+    {sessionId ? <PrivateHome key={sessionId} sessionId={sessionId} catalog={data}/> : <HomeContent profile={emptyProfile} plans={[]} progress={levelInfo(0)} catalog={data}/>}
+  </>;
 }
 export function HomeLoading() {
   return <section aria-busy="true" aria-label={'Loading your journey'}><p>{'Loading your journey…'}</p></section>;

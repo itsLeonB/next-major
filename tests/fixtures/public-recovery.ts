@@ -7,7 +7,7 @@ async function observeRetryClicks(page: Page) {
   const observe = () => {
     document.addEventListener('click', event => {
       const button = event.target instanceof Element ? event.target.closest('button') : null;
-      if (['Try again', 'Coba lagi'].includes(button?.textContent?.trim() ?? '')) {
+      if (['Try again', 'Coba lagi', 'Retry destinations'].includes(button?.textContent?.trim() ?? '')) {
         void (window as Window & { recordPublicRetryClick?: (trusted: boolean) => Promise<void> }).recordPublicRetryClick!(event.isTrusted);
       }
     }, true);
