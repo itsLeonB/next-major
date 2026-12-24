@@ -97,9 +97,20 @@ test('blocks duplicate YAML keys before replacing a usable publication', () => f
 
 test('conflicting evidence needs two distinct source URLs', () => fixture(async (source, output) => {
   const path = join(source, 'scholarships/chevening/opportunity.yaml');
-  for (const sourceUrls of [[opportunity.website], [opportunity.website, opportunity.website], [opportunity.website, provider.website]]) {
+  const publish = async (sourceUrls: string[]) => {
     await writeFile(path, JSON.stringify({ ...opportunity, verification: { status: 'conflicting', sourceUrls } }));
-    expect((await build(source, output)).code).toBe(sourceUrls.includes(provider.website) ? 0 : 1);
+    return build(source, output);
+  };
+  const distinct = ['https://www.CHEVENING.org:443', opportunity.website];
+  expect((await publish(distinct)).code).toBe(0);
+  const previous = await files(output);
+  const [entry] = JSON.parse(previous['v1/discovery.json']!).entries;
+  const detail = JSON.parse(previous[entry.detailPath.replace('/assets/catalog/', '')]!);
+  expect(detail.opportunity.verification.sourceUrls).toEqual(distinct);
+  for (const sourceUrls of [[opportunity.website], [opportunity.website, opportunity.website],
+    ['https://example.org', 'https://example.org/'], ['https://example.org/', 'https://EXAMPLE.org:443/']]) {
+    expect((await publish(sourceUrls)).code).not.toBe(0);
+    expect(await files(output)).toEqual(previous);
   }
 }));
 
