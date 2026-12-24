@@ -137,11 +137,22 @@ test.describe('Plans features with real Clerk sessions and local D1', () => {
         await signInStudent(page, studentB);
         expect(await page.evaluate(() => performance.timeOrigin)).toBe(timeOrigin);
         const completed = page.waitForResponse(response => isSave(response.request()));
-        release(); await completed; await plans(page); await assertEmpty(page);
+        release();
+        const response = await completed;
+        expect(response.status()).toBe(phase === 'after-response' ? 200 : 403);
+        expect(await response.finished()).toBeNull();
+        expect((await response.body()).length).toBeGreaterThan(0);
+        await plans(page); await assertEmpty(page);
         await context.setOffline(true); await context.setOffline(false);
         await page.reload(); await assertEmpty(page);
         expect(writes).toBe(1);
         expect(await page.content()).not.toContain('Saved to your account.');
+        if (phase === 'after-response') {
+          await page.unrouteAll({ behavior: 'wait' });
+          await signOut(page); await login(page, studentA); await plans(page);
+          await expect(page.getByRole('article')).toHaveCount(1);
+          await expect(page.getByRole('article')).toContainText('MEXT Scholarship');
+        }
       } finally { release(); }
     });
   }
@@ -264,7 +275,11 @@ test.describe('Plans features with real Clerk sessions and local D1', () => {
       await page.getByRole('button', { name: 'Save notes', exact: true }).click(); await intercepted;
       await expect(page.getByRole('status').filter({ hasText: 'Saving notes…' })).toBeVisible();
       await note.fill('New draft typed while saving');
-      const response = page.waitForResponse(response => isNotes(response.request())); release(); await response;
+      const completed = page.waitForResponse(response => isNotes(response.request())); release();
+      const response = await completed;
+      expect(response.status()).toBe(200);
+      expect(await response.finished()).toBeNull();
+      expect((await response.body()).length).toBeGreaterThan(0);
       await expect(note).toHaveValue('New draft typed while saving');
       await expect(page.getByRole('status').filter({ hasText: 'You have unsaved changes.' })).toBeVisible();
       await expect(page.getByRole('status').filter({ hasText: 'Notes saved to your account.' })).toHaveCount(0);
@@ -302,7 +317,11 @@ test.describe('Plans features with real Clerk sessions and local D1', () => {
       await page.getByRole('button', { name: 'Done for now', exact: true }).click();
       await expect(page.getByRole('dialog')).toHaveCount(0);
       await expect(page.getByRole('article')).toContainText('0/5');
-      const response = page.waitForResponse(response => isCheck(response.request())); release(); await response;
+      const completed = page.waitForResponse(response => isCheck(response.request())); release();
+      const response = await completed;
+      expect(response.status()).toBe(200);
+      expect(await response.finished()).toBeNull();
+      expect((await response.body()).length).toBeGreaterThan(0);
       await expect(page.getByRole('article')).toContainText('1/5');
       await expect(page.getByRole('button', { name: /25 XP/ })).toBeVisible();
       await expect(page.getByRole('dialog')).toHaveCount(0);
@@ -393,13 +412,23 @@ test.describe('Plans features with real Clerk sessions and local D1', () => {
         await expect(count).toHaveCount(0);
         await sameDocumentLogin(page, studentB!);
         expect(await page.evaluate(() => performance.timeOrigin)).toBe(timeOrigin);
-        const completed = page.waitForResponse(response => isNotes(response.request())); release(); await completed;
+        const completed = page.waitForResponse(response => isNotes(response.request())); release();
+        const response = await completed;
+        expect(response.status()).toBe(phase === 'after-response' ? 200 : 403);
+        expect(await response.finished()).toBeNull();
+        expect((await response.body()).length).toBeGreaterThan(0);
         await plans(page); await assertEmpty(page);
         await expect(count).toHaveCount(0);
         expect(await page.content()).not.toContain('A private late note');
         await expect(page.getByRole('button', { name: /0 XP/ })).toBeVisible();
         await context.setOffline(true); await context.setOffline(false); await page.reload(); await assertEmpty(page);
         expect(writes).toBe(1);
+        if (phase === 'after-response') {
+          await page.unrouteAll({ behavior: 'wait' });
+          await signOut(page); await login(page, studentA); await plans(page);
+          await page.getByRole('link', { name: 'Open plan', exact: true }).click();
+          await expect(page.getByRole('textbox', { name: 'Notes to yourself', exact: true })).toHaveValue('A private late note');
+        }
       } finally { release(); }
     });
   }

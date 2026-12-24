@@ -32,7 +32,11 @@ test.describe('tasks: real Clerk and isolated local D1', () => {
       await page.getByRole('dialog').last().getByRole('button', { name: 'Cancel', exact: true }).click();
       await chooser.getByRole('button', { name: /Create a personal task/ }).click();
       await page.getByRole('textbox', { name: 'Task title *', exact: true }).fill('New unsaved chooser draft');
-      const response = page.waitForResponse(response => isTaskWrite(response.request())); release(); await response;
+      const completed = page.waitForResponse(response => isTaskWrite(response.request())); release();
+      const response = await completed;
+      expect(response.status()).toBe(200);
+      expect(await response.finished()).toBeNull();
+      expect((await response.body()).length).toBeGreaterThan(0);
       await expect(page.getByRole('textbox', { name: 'Task title *', exact: true })).toHaveValue('New unsaved chooser draft');
       await page.getByRole('dialog').last().getByRole('button', { name: 'Cancel', exact: true }).click();
       await chooser.getByRole('button', { name: 'Cancel', exact: true }).click();
@@ -187,7 +191,11 @@ test.describe('tasks: real Clerk and isolated local D1', () => {
       await expect(notes).toHaveValue('Original confirmed note');
       await notes.fill('Newer unsaved draft');
       await notes.focus();
-      const completed = page.waitForResponse(response => isTaskWrite(response.request())); release(); await completed;
+      const completed = page.waitForResponse(response => isTaskWrite(response.request())); release();
+      const response = await completed;
+      expect(response.status()).toBe(200);
+      expect(await response.finished()).toBeNull();
+      expect((await response.body()).length).toBeGreaterThan(0);
       await expect(tasks.getByRole('checkbox', { name: 'Complete task: Confirmed task', exact: true, includeHidden: true })).toBeVisible();
       await expect(notes).toHaveValue('Newer unsaved draft');
       await expect(notes).toBeFocused();
@@ -330,13 +338,24 @@ test.describe('tasks: real Clerk and isolated local D1', () => {
       await page.keyboard.press('Escape');
       await signOut(page); await login(page, studentB!, 'en', false);
       expect(await page.evaluate(() => performance.timeOrigin)).toBe(documentOrigin);
-      const completed = page.waitForResponse(response => isTaskWrite(response.request())); release(); await completed;
+      const completed = page.waitForResponse(response => isTaskWrite(response.request())); release();
+      const response = await completed;
+      expect(response.status()).toBe(phase === 'after-response' ? 200 : 403);
+      expect(await response.finished()).toBeNull();
+      expect((await response.body()).length).toBeGreaterThan(0);
+      await expect(section(page).getByText('One small task for your next step.', { exact: true })).toBeVisible();
       await expect(section(page).getByRole('checkbox')).toHaveCount(0);
       await expect(page.getByRole('status').filter({ hasText: 'Task saved.' })).toHaveCount(0);
       await context.setOffline(true); await context.setOffline(false); await page.reload();
+      await expect(section(page).getByText('One small task for your next step.', { exact: true })).toBeVisible();
       await expect(section(page).getByRole('checkbox')).toHaveCount(0); expect(writes).toBe(1);
       const stored = await page.evaluate(() => [...Object.values(localStorage), ...Object.values(sessionStorage)].join(''));
       expect(stored).not.toContain('A late private task');
+      if (phase === 'after-response') {
+        await page.unrouteAll({ behavior: 'wait' });
+        await signOut(page); await login(page, studentA);
+        await expect(section(page).getByRole('checkbox', { name: 'Complete task: A late private task', exact: true })).toBeVisible();
+      }
     } finally { release(); }
   });
 
