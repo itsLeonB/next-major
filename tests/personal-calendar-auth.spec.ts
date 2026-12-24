@@ -59,6 +59,11 @@ test.describe('private Calendar: real Clerk sessions and local D1', () => {
     await page.clock.setFixedTime(new Date('2026-07-01T05:00:00Z'));
     await page.getByRole('button',{ name: lang === 'en' ? 'Show full month' : 'Lihat sebulan',exact: true }).click();
     await expect(personal(page).getByRole('article')).toHaveCount(3);
+    // Check source isolation and paint the full month without reusing the selected day's card.
+    await page.getByRole('button', { name: lang === 'en' ? 'Official' : 'Resmi', exact: true }).click();
+    await expect(personal(page)).toHaveCount(0);
+    await page.getByRole('button', { name: lang === 'en' ? 'All' : 'Semua', exact: true }).click();
+    await expect(personal(page).getByRole('article')).toHaveCount(3);
     await expect(personal(page)).toContainText('MEXT Scholarship'); await expect(personal(page)).toContainText('Book my IELTS test');
     await page.evaluate(() => document.fonts.ready);
     const card = eventCard(page); await card.scrollIntoViewIfNeeded();
