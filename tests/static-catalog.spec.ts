@@ -36,7 +36,12 @@ test('discovers one YAML Scholarship alongside legacy results and loads its evid
     await sql('ALTER TABLE hidden_catalog_opportunities RENAME TO catalog_opportunities');
   }
   await page.keyboard.press('Escape');
-  await page.goto('/explore?lang=en&q=MEXT');
-  await catalogReady(page);
-  await expect(page.getByRole('article', { name: 'MEXT Scholarship', exact: true })).toBeVisible();
+  await card.getByRole('checkbox').check();
+  await page.getByRole('searchbox', { name: 'Search opportunities', exact: true }).fill('MEXT');
+  const legacy = page.getByRole('article', { name: 'MEXT Scholarship', exact: true });
+  await expect(legacy).toBeVisible();
+  await legacy.getByRole('checkbox').check();
+  await page.getByRole('button', { name: 'Compare (2)', exact: true }).click();
+  await expect(page.getByRole('dialog').getByRole('table')).toContainText('Chevening Scholarship');
+  await expect(page.getByRole('dialog').getByRole('table')).toContainText('Check current eligibility and application requirements on the official website.');
 });
