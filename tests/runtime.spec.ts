@@ -44,14 +44,16 @@ test('missing D1 data shows a localized error and retry recovers', async ({ page
   } finally { await publish('restore'); }
 });
 
-test('Home reports a localized D1 failure and retry recovers without inventing Planner data', async ({ page, managedPublication: publish }) => {
+test('Home keeps the public journey during a D1 Catalog failure and retry restores destinations', async ({ page, managedPublication: publish }) => {
   await page.goto('/support?lang=id');
   await sql('DELETE FROM catalog_opportunities');
   try {
     await page.getByRole('link', { name: "My journey", exact: true }).click();
-    await expect(page.getByRole('alert')).toContainText("Could not load your journey.");
-    await retryAfterRestore(page, "Try again", () => publish('restore'));
-    await expect(page.getByRole('heading', { name: "Dream big. Start with one small step.", exact: true })).toBeVisible();
+    await expect(page.getByRole('alert')).toContainText('Could not load more destinations.');
+    await expect(page.getByRole('heading', { name: 'Dream big. Start with one small step.', exact: true })).toBeVisible();
+    await retryAfterRestore(page, 'Retry destinations', () => publish('restore'));
+    await expect(page.getByRole('link', { name: /Japan.*opportunities to explore/ })).toBeVisible();
+    await expect(page.getByRole('alert')).toHaveCount(0);
   } finally { await publish('restore'); }
 });
 
@@ -69,15 +71,17 @@ test('SSR missing Catalog recovers during hydration without a retry click', asyn
   } finally { await publish('restore'); }
 });
 
-test('SSR Home Catalog failure recovers during hydration without a retry click', async ({ page, managedPublication: publish }) => {
+test('SSR Home renders the public journey before Catalog loads and hydration reads restored destinations', async ({ page, managedPublication: publish }) => {
   await sql('DELETE FROM catalog_opportunities');
   try {
     await withHeldHydration(page, async release => {
       await page.goto('/?lang=id', { waitUntil: 'commit' });
-      await expect(page.getByRole('alert')).toContainText("Could not load your journey.");
+      await expect(page.getByRole('heading', { name: 'Dream big. Start with one small step.', exact: true })).toBeVisible();
+      await expect(page.getByRole('status').filter({ hasText: 'Loading more destinations…' })).toBeVisible();
       await publish('restore');
       release();
-      await expect(page.getByRole('heading', { name: "Dream big. Start with one small step.", exact: true })).toBeVisible();
+      await expect(page.getByRole('link', { name: /Japan.*opportunities to explore/ })).toBeVisible();
+      await expect(page.getByRole('status').filter({ hasText: 'Loading more destinations…' })).toHaveCount(0);
       await expect(page.getByRole('alert')).toHaveCount(0);
     });
   } finally { await publish('restore'); }

@@ -115,6 +115,54 @@ test.describe('mock Clerk study goals with local D1', () => {
     await expect(page.getByRole('dialog')).toContainText('Add your own opportunity');
   });
 
+  test('signed-in Home keeps the saved journey while public Catalog stalls, fails, and recovers', async ({ page, studentA }) => {
+    await login(page, studentA); await fillProfile(page);
+    await page.getByRole('button', { name: 'Save profile', exact: true }).click(); await confirmed(page);
+    await page.goto('/explore?motion=off');
+    await page.getByRole('button', { name: 'Save MEXT Scholarship', exact: true }).click();
+    await expect(page.getByRole('status').filter({ hasText: 'Saved.' })).toBeVisible();
+    let release!: () => void;
+    const gate = new Promise<void>(resolve => { release = resolve; });
+    await page.route('**/_serverFn/**', async route => {
+      const url = decodeURIComponent(route.request().url());
+      // Only public Catalog fails; the real private D1 reads must still succeed.
+      if (!url.includes('filters') || url.includes('initiatingSessionId')) return route.continue();
+      await gate;
+      await route.abort('failed');
+    });
+    try {
+      await page.getByRole('link', { name: 'My journey', exact: true }).click();
+      await expect(page.getByText('Welcome, Maya.', { exact: true })).toBeVisible();
+      await expect(page.getByRole('status').filter({ hasText: 'Loading more destinations…' })).toBeVisible();
+      await expect(page.getByRole('region', { name: 'Journey passport', exact: true })).toContainText('30 XP');
+      const review = page.getByRole('link', { name: 'Review requirements', exact: true });
+      await expect(review).toBeVisible();
+      release();
+      await expect(page.getByRole('alert')).toContainText('Could not load more destinations.');
+      await expect(review).toBeVisible();
+      await page.reload();
+      await expect(page.getByText('Welcome, Maya.', { exact: true })).toBeVisible();
+      await expect(page.getByRole('alert')).toContainText('Could not load more destinations.');
+      await expect(review).toBeVisible();
+      await page.unrouteAll({ behavior: 'wait' });
+      await page.getByRole('button', { name: 'Retry destinations', exact: true }).click();
+      await expect(page.getByRole('alert')).toHaveCount(0);
+      await expect(page.getByRole('link', { name: /Japan.*opportunities to explore/ })).toBeVisible();
+      await review.click();
+      await expect(page.getByRole('heading', { name: 'MEXT Scholarship', exact: true })).toBeVisible();
+      await page.reload();
+      await expect(page.getByRole('heading', { name: 'MEXT Scholarship', exact: true })).toBeVisible();
+    } finally { release(); }
+  });
+
+  test('Home does not replace a failed private journey with public empty progress', async ({ page, studentA }) => {
+    await login(page, studentA);
+    await page.route('**/_serverFn/**', route => route.abort('failed'));
+    await page.goto('/?motion=off');
+    await expect(page.getByRole('alert').filter({ hasText: 'Could not load your journey.' })).toBeVisible();
+    await expect(page.getByRole('region', { name: 'Journey passport', exact: true })).toHaveCount(0);
+  });
+
   test('duplicate saves and stale edits keep one award; another mock Clerk session loads confirmed goals', async ({ page, browser, studentA }) => {
     await login(page, studentA!); await fillProfile(page);
     const requestPromise = page.waitForRequest(profileWrite);
