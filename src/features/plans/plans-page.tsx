@@ -112,7 +112,7 @@ function SavedPlans({ sessionId, selectedPlanId }: { sessionId: string; selected
     {selectedPlanId && <Dialog open onOpenChange={isOpen => {
       if (!isOpen) void navigate({ to: '/plans', search }).then(() => {
         const link = Array.from(document.querySelectorAll<HTMLAnchorElement>('a[href]')).find(link => new URL(link.href).pathname === '/plans/' + selectedPlanId);
-        if (document.activeElement === document.body || document.activeElement?.id === 'main') link?.focus({ preventScroll: true });
+        if (document.activeElement === document.body || document.activeElement?.id === 'main') (link ?? document.querySelector<HTMLElement>('[data-plan-filter][aria-pressed="true"]'))?.focus({ preventScroll: true });
       });
     }}><PlanRecord key={selectedPlanId} sessionId={sessionId} planId={selectedPlanId} finalFocus={focusReturn} onArchived={() => {
       setAnnouncement(t('Rencana diarsipkan. Semua catatan tetap tersimpan.', 'Plan archived. All notes are kept.'));
