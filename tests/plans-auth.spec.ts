@@ -22,9 +22,12 @@ test.describe('Plans features with real Clerk sessions and local D1', () => {
       await page.emulateMedia({ reducedMotion: 'reduce' });
       await login(page, studentA!, lang);
       const button = page.getByRole('button', { name: (lang === 'en' ? 'Save ' : 'Simpan ') + 'MEXT Scholarship', exact: true });
+      const plansLink = page.getByRole('link', { name: lang === 'en' ? 'Plans' : 'Rencana', exact: true });
+      await expect(plansLink.locator('[data-slot=badge]')).toHaveCount(0);
       await button.focus(); await page.keyboard.press('Enter');
       await expect(page.getByRole('status').filter({ hasText: lang === 'en' ? 'Saved.' : 'Tersimpan.' })).toBeVisible();
-      await page.getByRole('link', { name: lang === 'en' ? 'Plans' : 'Rencana', exact: true }).click();
+      if (width === 390) await expect(plansLink.getByText('1', { exact: true })).toBeVisible();
+      await plansLink.click();
       await expect(page.getByRole('article')).toHaveCount(1);
       expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);
       await page.reload();
@@ -193,6 +196,7 @@ test.describe('Plans features with real Clerk sessions and local D1', () => {
         await page.getByRole('button', { name: lang === 'en' ? 'Save choices & continue' : 'Simpan pilihan & lanjutkan', exact: true }).click();
         await expect(page).toHaveURL(/\/plans\?/);
         await expect(page.getByRole('article')).toHaveCount(2);
+        if (width === 390) await expect(page.getByRole('link', { name: lang === 'en' ? 'Plans' : 'Rencana', exact: true }).getByText('2', { exact: true })).toBeVisible();
         await expect(page.getByRole('button', { name: /20 XP/ })).toBeVisible();
       };
       await compare();
@@ -211,12 +215,16 @@ test.describe('Plans features with real Clerk sessions and local D1', () => {
         await expect(checkbox).toBeEnabled(); await expect(checkbox).toBeChecked();
         await expect(checkbox).toBeFocused();
         if (index === 0 || index === 4) {
-          await checkbox.blur(); // Still references have no focused control; keyboard focus is checked above.
+          await checkbox.blur();
+          // The saved reference opens a persisted Plan without a temporary XP banner.
+          const award = dialog.getByRole('status').filter({ hasText: /\+\d+ XP/ });
+          await expect(award).toBeVisible();
+          expect(await dialog.locator('.plan-confetti').evaluateAll(elements => elements.every(el => getComputedStyle(el).display === 'none'))).toBe(true);
+          await expect(award).toBeHidden();
           await expect(checklist).toHaveScreenshot(['preparation', `${width}-${lang}-${index + 1}-checks.png`]);
         }
       }
       await expect(dialog.getByRole('progressbar', { name: lang === 'en' ? 'Preparation progress' : 'Progres persiapan', exact: true })).toHaveAttribute('aria-valuenow', '5');
-      expect(await dialog.locator('.plan-confetti').evaluateAll(elements => elements.every(el => getComputedStyle(el).display === 'none'))).toBe(true);
       await dialog.getByRole('checkbox', { name: names[0], exact: true }).click();
       await expect(dialog.getByRole('checkbox', { name: names[0], exact: true })).toBeEnabled();
       await expect(dialog.getByRole('checkbox', { name: names[0], exact: true })).not.toBeChecked();
@@ -379,10 +387,15 @@ test.describe('Plans features with real Clerk sessions and local D1', () => {
         await page.getByRole('button', { name: 'Save notes', exact: true }).click(); await intercepted;
         await page.getByRole('button', { name: 'Done for now', exact: true }).click();
         await expect(page.getByRole('dialog')).toHaveCount(0);
-        await signOut(page); await sameDocumentLogin(page, studentB!);
+        const count = page.getByRole('link', { name: 'Plans', exact: true }).locator('[data-slot=badge]');
+        await expect(count).toHaveText('1');
+        await signOut(page);
+        await expect(count).toHaveCount(0);
+        await sameDocumentLogin(page, studentB!);
         expect(await page.evaluate(() => performance.timeOrigin)).toBe(timeOrigin);
         const completed = page.waitForResponse(response => isNotes(response.request())); release(); await completed;
         await plans(page); await assertEmpty(page);
+        await expect(count).toHaveCount(0);
         expect(await page.content()).not.toContain('A private late note');
         await expect(page.getByRole('button', { name: /0 XP/ })).toBeVisible();
         await context.setOffline(true); await context.setOffline(false); await page.reload(); await assertEmpty(page);

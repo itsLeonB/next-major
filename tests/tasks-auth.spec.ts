@@ -95,11 +95,13 @@ test.describe('tasks: real Clerk and isolated local D1', () => {
       const dialog = page.getByRole('dialog');
       await expect(dialog).toHaveScreenshot(['tasks', `${width}-${lang}-edit.png`]);
       await page.keyboard.press('Escape'); await expect(edit).toBeFocused();
-      await page.getByRole('link', { name: 'MEXT Scholarship', exact: true }).click();
+      const scholarship = page.getByRole('link', { name: 'MEXT Scholarship', exact: true });
+      await scholarship.click();
       const linked = page.getByRole('dialog').getByRole('region', { name: /My personal tasks|Tugas pribadiku/ });
       await expect(linked.getByRole('checkbox')).toHaveCount(1);
       await expect(linked).toHaveScreenshot(['tasks', `${width}-${lang}-linked.png`]);
       await page.getByRole('dialog').getByRole('button', { name: lang === 'en' ? 'Done for now' : 'Selesai untuk sekarang', exact: true }).click();
+      await expect(scholarship).toBeFocused();
       await tasks.getByRole('button', { name: lang === 'en' ? 'All' : 'Semua', exact: true }).click();
       const done = tasks.getByRole('checkbox', { name: (lang === 'en' ? 'Complete task: ' : 'Selesaikan tugas: ') + 'Research living costs', exact: true });
       await done.click(); await expect(done).toBeEnabled(); await expect(done).not.toBeChecked(); await expect(done).toBeFocused();

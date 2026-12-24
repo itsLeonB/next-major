@@ -110,6 +110,8 @@ test.describe('real-Clerk study goals with local D1', () => {
     await page.goto('/plans?lang=' + lang);
     await expect(page.getByRole('article')).toHaveCount(1);
     await expect(page.getByRole('region', { name: /My personal tasks|Tugas pribadiku/ })).toContainText(lang === 'en' ? 'One small task for your next step.' : 'Satu tugas kecil untuk langkah berikutnya.');
+    // The original same-document Plans capture starts at the workspace, not its outer margin.
+    await page.locator('.workspace').evaluate(element => window.scrollTo({ top: element.getBoundingClientRect().top + scrollY, behavior: 'instant' }));
     await expect(page.getByRole('main')).toHaveScreenshot(['retained', `${width}-${lang}-planned-plans.png`]);
     await expect(page.locator('.catalog-header')).toHaveScreenshot(['retained', `${width}-${lang}-planned-header.png`]);
     await expect(page.getByRole('main').locator('footer').last()).toHaveScreenshot(['retained', `${width}-${lang}-planned-footer.png`]);

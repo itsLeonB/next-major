@@ -48,9 +48,9 @@ export function PlanPreparation({ plan, children, onDownloadFeedback }: { plan: 
         <PreparationBar completed={plan.progress.completed} label={t('Progres persiapan', 'Preparation progress')}/>
         <FieldSet className="mt-4 block gap-0 border-0 p-0" aria-busy={checks.isPending}>
           <FieldLegend className="sr-only">{t('Checklist persiapan', 'Preparation checklist')}</FieldLegend>
-          <FieldGroup className="preparation-checks block">{CHECKS.map(key => {
+          <FieldGroup className="preparation-checks gap-[10px]">{CHECKS.map(key => {
             const [title, description] = CHECK_TEXT[key][lang];
-            return <Field key={key} className="contents" data-disabled={checks.isPending || !sessionId}><label className={cn('mb-[10px] flex items-start gap-3 rounded-[10px] border border-[#e4dcd3] p-[15px] [@media(width<=540px)]:gap-[9px] [@media(width<=540px)]:px-[10px] [@media(width<=540px)]:py-[13px]', plan.checks[key] && 'border-[#d9cbbd] bg-[#f6f0e8]')}>
+            return <Field key={key} className="contents" data-disabled={checks.isPending || !sessionId}><label className={cn('flex items-start gap-3 rounded-[10px] border border-[#e4dcd3] p-[15px] [@media(width<=540px)]:gap-[9px] [@media(width<=540px)]:px-[10px] [@media(width<=540px)]:py-[13px]', plan.checks[key] && 'border-[#d9cbbd] bg-[#f6f0e8]')}>
               <input name={key} type="checkbox" aria-label={title} aria-describedby={`check-${key}-description`} checked={plan.checks[key]} disabled={checks.isPending || !sessionId} className="mt-[2px] size-[19px] shrink-0 accent-[#5d5149]" onChange={event => { focus.current = event.currentTarget; if (sessionId) checks.mutate({ initiatingSessionId: sessionId, key, checked: event.currentTarget.checked }); }}/>
               <span className="min-w-0 flex-1"><strong className="block text-[14px] font-bold">{title}</strong><small id={`check-${key}-description`} className="mt-1 block text-[13px] leading-[1.55] text-muted-foreground">{description}</small></span>
               <em className="text-[12px] whitespace-nowrap text-muted-foreground not-italic [@media(width<=540px)]:hidden">{plan.awardedChecks[key] ? t('Tercatat', 'Recorded') : `+${key === 'eligibility' ? 25 : 10} XP`}</em>

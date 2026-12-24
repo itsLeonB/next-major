@@ -300,6 +300,7 @@ test.describe('Plan lifecycle features with real Clerk sessions and local D1', (
       await expect(archive.locator('.catalog-modal-body')).toHaveScreenshot(['lifecycle', `${width}-${lang}-archive-content.png`]);
       await archive.getByRole('button', { name: lang === 'en' ? 'Archive plan' : 'Arsipkan rencana', exact: true }).click();
       await expect(page.getByRole('dialog')).toHaveCount(0);
+      await expect(page).toHaveURL(/\/plans\?/);
       const filters = page.getByRole('group', { name: lang === 'en' ? 'Plan status' : 'Status rencana' });
       await expect(filters.getByRole('button', { name: lang === 'en' ? 'All' : 'Semua', exact: true })).toBeFocused();
       await filters.getByRole('button', { name: lang === 'en' ? 'Archive' : 'Arsip', exact: true }).click();
