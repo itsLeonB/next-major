@@ -44,7 +44,7 @@ test.describe('private Calendar: mock Clerk sessions and local D1', () => {
   for (const lang of ['en'] as const) for (const width of [390,1440]) test(`combined target/task/events, CRUD/reload, keyboard and actual legacy content ${width}-${lang}`, async ({ page, studentA }) => {
     await page.setViewportSize({ width,height: 900 }); await page.emulateMedia({ reducedMotion: 'reduce' });
     await login(page,studentA!,lang); await savePlan(page,lang);
-    const tasks = page.getByRole('region', { name: /My personal tasks|Tugas pribadiku/ });
+    const tasks = page.getByRole('region', { name: /My personal tasks/ });
     await tasks.getByRole('button', { name: 'Add task', exact: true }).click();
     let dialog = page.getByRole('dialog');
     await dialog.getByRole('textbox', { name: 'Task title' }).fill('Book my IELTS test');

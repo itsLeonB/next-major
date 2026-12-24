@@ -12,7 +12,7 @@ test.describe('tasks: mock Clerk and isolated local D1', () => {
   async function login(page: Page, student: string, lang = 'en', navigate = true) {
     await signInStudent(page, student, lang, navigate ? '/plans?lang=' + lang : undefined);
     if (!navigate) await page.getByRole('link', { name: 'Plans', exact: true }).click();
-    await expect(page.getByRole('region', { name: /My personal tasks|Tugas pribadiku/ })).toBeVisible();
+    await expect(page.getByRole('region', { name: /My personal tasks/ })).toBeVisible();
   }
   test('a closed chooser task save refreshes the list without closing a newer chooser draft', async ({ page, studentA }) => {
     await login(page, studentA!);
@@ -43,7 +43,7 @@ test.describe('tasks: mock Clerk and isolated local D1', () => {
     } finally { release(); await page.unroute('**/_serverFn/**'); }
   });
 
-  const section = (page: Page) => page.getByRole('region', { name: /My personal tasks|Tugas pribadiku/ });
+  const section = (page: Page) => page.getByRole('region', { name: /My personal tasks/ });
   async function add(page: Page, title: string, { date = '', linked = false, lang = 'en', notes = '' } = {}) {
     await section(page).getByRole('button', { name: 'Add task', exact: true }).click();
     const dialog = page.getByRole('dialog').last();
@@ -100,7 +100,7 @@ test.describe('tasks: mock Clerk and isolated local D1', () => {
       await page.keyboard.press('Escape'); await expect(edit).toBeFocused();
       const scholarship = page.getByRole('link', { name: 'MEXT Scholarship', exact: true });
       await scholarship.click();
-      const linked = page.getByRole('dialog').getByRole('region', { name: /My personal tasks|Tugas pribadiku/ });
+      const linked = page.getByRole('dialog').getByRole('region', { name: /My personal tasks/ });
       await expect(linked.getByRole('checkbox')).toHaveCount(1);
       await expect(linked).toHaveScreenshot(['tasks', `${width}-${lang}-linked.png`]);
       await page.getByRole('dialog').getByRole('button', { name: 'Done for now', exact: true }).click();

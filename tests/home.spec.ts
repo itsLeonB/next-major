@@ -25,8 +25,8 @@ for (const lang of ['en']) for (const width of [390,1440]) {
     await expect(page.getByRole('heading', { name: 'Sign in to save your study goals.', exact: true })).toBeVisible();
     await expect(page.getByRole('main')).toContainText('not in this browser');
     await page.getByRole('main').getByRole('link', { name: 'Settings', exact: true }).click();
-    await page.getByRole('link', { name: 'Ganti ke Bahasa Indonesia', exact: true }).click();
-    await expect(page.locator('html')).toHaveAttribute('lang', 'id');
+    await expect(page.getByRole('link', { name: /Bahasa|Switch to English/ })).toHaveCount(0);
+    await expect(page.locator('html')).toHaveAttribute('lang', 'en');
     await expect(page.getByRole('main')).not.toContainText(/JSON|ChatGPT|Delete account|Hapus akun/);
     expect(privateRequests).toEqual([]);
     expect(await page.evaluate(() => ({ local: localStorage.length, session: sessionStorage.length }))).toEqual({ local: 0, session: 0 });

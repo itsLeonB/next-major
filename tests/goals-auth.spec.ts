@@ -103,7 +103,7 @@ test.describe('mock Clerk study goals with local D1', () => {
     await page.keyboard.press('Escape'); await page.setViewportSize({ width, height: 900 });
     await page.goto('/plans?lang=' + lang);
     await expect(page.getByRole('article')).toHaveCount(1);
-    await expect(page.getByRole('region', { name: /My personal tasks|Tugas pribadiku/ })).toContainText('One small task for your next step.');
+    await expect(page.getByRole('region', { name: /My personal tasks/ })).toContainText('One small task for your next step.');
     // The original same-document Plans capture starts at the workspace, not its outer margin.
     await page.locator('.workspace').evaluate(element => window.scrollTo({ top: element.getBoundingClientRect().top + scrollY, behavior: 'instant' }));
     await expect(page.getByRole('main')).toHaveScreenshot(['retained', `${width}-${lang}-planned-plans.png`]);

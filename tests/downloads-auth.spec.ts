@@ -85,7 +85,7 @@ test.describe('private downloads: mock Clerk sessions and isolated D1', () => {
     const file = await download(page,() => dialog.getByRole('button',{ name: 'Download outline',exact: true }).click());
     expect(await text(file)).toContain('STUDY ESSAY OUTLINE'); await expect(dialog.getByRole('status')).toContainText('ready to download');
   });
-  test('calendar month, individual event and Settings files contain confirmed owner data, all-day ends, timed local semantics and localized names',async ({ page, studentA }) => {
+  test('calendar month, individual event and Settings files contain confirmed owner data, all-day ends, timed local semantics and English names',async ({ page, studentA }) => {
     await login(page,studentA); await prepare(page); await page.goto('/calendar?lang=en&year=2026&month=7'); await addEvent(page);
     await page.getByRole('button',{ name: 'Show full month',exact: true }).click();
     let file = await download(page,() => page.getByRole('button',{ name: 'Download this month’s dates (.ics)',exact: true }).click());
@@ -98,7 +98,7 @@ test.describe('private downloads: mock Clerk sessions and isolated D1', () => {
     expect(content.match(/BEGIN:VEVENT\r\n/g)).toHaveLength(1); expect(content).toContain('DTSTART:20260714T233000\r\nDTEND:20260715T001500'); expect(content).not.toContain('233000Z');
     await page.goto('/settings?lang=id'); file = await download(page,() => page.getByRole('button',{ name: "Download .ics",exact: true }).click());
     expect(file.suggestedFilename()).toBe("NextMajor_Personal_Calendar.ics"); content = (await text(file)).replace(/\r\n[ \t]/g,'');
-    expect(content).toContain('SUMMARY:Acara pribadi: Overnight interview'); expect(content).not.toContain('SUMMARY:Jadwal resmi');
+    expect(content).toContain('SUMMARY:Personal event: Overnight interview'); expect(content).not.toContain('SUMMARY:Official schedule');
     await page.goto('/settings?lang=en'); file = await download(page,() => page.getByRole('button',{ name: 'Download .ics',exact: true }).click()); expect(file.suggestedFilename()).toBe('NextMajor_Personal_Calendar.ics');
   });
   test('failed note saves retain the draft but only confirmed D1 notes reach summaries; failed reads do not download or replay',async ({ page,context, studentA }) => {

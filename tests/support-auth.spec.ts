@@ -6,7 +6,7 @@ test.describe('mock Clerk Support preferences', () => {
   for (const lang of ['en'] as const) test(`failed motion save keeps choices and Support changes only after retry: ${lang}`, async ({ page, studentA }) => {
     await signInStudent(page,studentA,lang,`/support?lang=${lang}&motion=on`);
     await page.goto(`/settings?lang=${lang}&motion=on`);
-    const motion = page.getByRole('checkbox',{ name: /^(Reduce motion|Kurangi animasi)\b/ });
+    const motion = page.getByRole('checkbox',{ name: /^Reduce motion\b/ });
     await motion.check();
     await page.route('**/_serverFn/**',route => route.request().method() === 'POST' && route.request().postData()?.includes('reducedMotion') ? route.abort('failed') : route.continue());
     const save = page.getByRole('button',{ name: 'Save preferences',exact: true });
@@ -27,8 +27,8 @@ test.describe('mock Clerk Support preferences', () => {
     await page.emulateMedia({ reducedMotion: 'no-preference' });
     await signInStudent(page, studentA, 'en', '/support?lang=en');
     await page.goto('/settings?lang=en');
-    await page.getByRole('checkbox', { name: /^(?:Reduce motion|Kurangi animasi)\b/ }).check();
-    await page.getByRole('button', { name: /Save preferences|Simpan pengaturan/ }).click();
+    await page.getByRole('checkbox', { name: /^Reduce motion\b/ }).check();
+    await page.getByRole('button', { name: /Save preferences/ }).click();
     await expect(page.getByRole('status').filter({ hasText: 'Preferences saved on the server.' })).toBeVisible();
     await page.goto('/support?lang=en&motion=on');
     await expect(page.locator('body')).toHaveAttribute('data-motion','off');

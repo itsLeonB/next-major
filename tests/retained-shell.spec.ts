@@ -29,8 +29,8 @@ for (const lang of ['en']) for (const width of [390,1440]) test(`whole guest Pas
   await expect(page.locator('.catalog-modal-body')).toHaveScreenshot(['retained', `${width}-${lang}-guest-passport.png`]);
 });
 
-for (const lang of ['en']) test(`localized SSR titles and navigation ${lang}`, async ({ page, request }) => {
-  for (const [path, id, en] of [['/',"My journey",'My journey'],['/explore',"Explore",'Explore'],['/calendar',"Calendar",'Calendar'],['/plans',"My plans",'My plans'],['/plans/not-owned',"My plans",'My plans'],['/profile',"My account",'My account'],['/settings',"Settings",'Settings'],['/support','Traktir','Traktir']]) {
+for (const lang of ['id', 'en']) test(`English SSR titles and navigation ignore legacy language ${lang}`, async ({ page, request }) => {
+  for (const [path, en] of [['/', 'My journey'], ['/explore', 'Explore'], ['/calendar', 'Calendar'], ['/plans', 'My plans'], ['/plans/not-owned', 'My plans'], ['/profile', 'My account'], ['/settings', 'Settings'], ['/support', 'Support']]) {
     const title = `${en} · NextMajor`;
     expect(await (await request.get(`${path}?lang=${lang}`)).text()).toContain(`<title>${title}</title>`);
     await page.goto(`${path}?lang=${lang}`);
@@ -39,7 +39,9 @@ for (const lang of ['en']) test(`localized SSR titles and navigation ${lang}`, a
   await page.getByRole('link', { name: 'My journey', exact: true }).click();
   await expect(page).toHaveTitle(`My journey · NextMajor`);
   await page.getByRole('button', { name: 'Account menu', exact: true }).click();
-  await page.getByRole('link', { name: 'Ganti ke Bahasa Indonesia', exact: true }).click();
+  await expect(page.getByRole('link', { name: /Bahasa|Switch to English/ })).toHaveCount(0);
+  await page.keyboard.press('Escape');
+  await expect(page.locator('html')).toHaveAttribute('lang', 'en');
   await expect(page).toHaveTitle(`My journey · NextMajor`);
 });
 

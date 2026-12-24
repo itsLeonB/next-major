@@ -106,7 +106,7 @@ for (const lang of ['en'] as const) {
         await expect(page.getByRole('article').first()).toHaveAccessibleName(ordered[0]!.name);
         for (const source of ordered.slice(0,12)) await expect(page.getByRole('article', { name: source.name, exact: true })).toBeVisible();
       }
-      await page.getByRole('article').first().getByRole('button', { name: /^(Simpan|Save) / }).click();
+      await page.getByRole('article').first().getByRole('button', { name: /^Save / }).click();
       await expect(page.getByRole('dialog')).toContainText('Sign in with an email code');
       expect(writes).toEqual([]);
       expect(await page.evaluate(() => Object.keys(localStorage))).toEqual([]);
