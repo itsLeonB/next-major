@@ -8,7 +8,7 @@ export const verification = z.strictObject({
   lastCheckedAt: z.iso.date().optional(),
   lastVerifiedAt: z.iso.date().optional(),
 }).superRefine((value, context) => {
-  if (value.status === 'conflicting' && new Set(value.sourceUrls).size < 2) context.addIssue({ code: 'custom', message: 'Conflicting evidence requires two distinct source URLs' });
+  if (value.status === 'conflicting' && new Set(value.sourceUrls.map(url => URL.parse(url)?.href)).size < 2) context.addIssue({ code: 'custom', message: 'Conflicting evidence requires two distinct source URLs' });
   if (value.lastVerifiedAt && (!value.lastCheckedAt || value.lastVerifiedAt > value.lastCheckedAt)) context.addIssue({ code: 'custom', message: 'Verification cannot be after the last check' });
 });
 export const providerRecord = z.strictObject({
