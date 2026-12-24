@@ -7,6 +7,7 @@
   },
   "scripts": {
     "assets": "bun scripts/prepare-assets.ts",
+    "catalog:reconcile": "bun scripts/reconcile-catalog.ts",
     "dev": "bun run assets && vite --host 127.0.0.1",
     "build": "bun run assets && vite build",
     "preview": "vite preview",
