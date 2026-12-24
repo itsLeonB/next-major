@@ -1,7 +1,7 @@
 import type { Page, Request } from '@playwright/test';
 import { expect } from '@playwright/test';
 import { test, signInStudent } from './fixtures/clerk-real/fixtures';
-import { signOutStudent } from './fixtures/clerk-login';
+import { currentSessionId, signOutStudent } from './fixtures/clerk-login';
 import { decodeServerFnRequest, encodeServerFnRequest } from './fixtures/server-fn-request';
 import { readServerFnError } from './fixtures/server-fn-response';
 const isPrivateWrite = (request: Request) => request.method() === 'POST' && request.url().includes('/_serverFn/') && Boolean(request.postData()?.includes('"details"'));
@@ -132,10 +132,12 @@ test.describe('private Opportunities: real Clerk sessions and local D1', () => {
     await expect(page.getByRole('dialog').getByRole('heading', { name: 'Private A edited name', exact: true })).toBeVisible();
     const other = await browser.newContext();
     try {
-      const b = await other.newPage(); await login(b, studentB!); await b.goto(privateURL);
+      const b = await other.newPage(); await login(b, studentB!);
+      const sessionId = await currentSessionId(b);
+      expect(Boolean(sessionId)).toBe(true);
+      await b.goto(privateURL);
       await expect(b.getByRole('alert')).toContainText('Plan unavailable.'); expect(await b.content()).not.toContain('Private A edited name');
-      const sessionId = await b.evaluate(() => window.Clerk.session?.id);
-      expect(sessionId).toBeTruthy();
+      await expect.poll(async () => (await currentSessionId(b)) === sessionId).toBe(true);
       const body = decodeServerFnRequest(request.postData()!); body.data.initiatingSessionId = sessionId;
       const response = await other.request.post(request.url(), { data: await encodeServerFnRequest(body), headers: { 'content-type':'application/json','x-tsr-serverfn':'true',origin:new URL(b.url()).origin } });
       expect(response.status()).toBe(404); expect(response.headers()['cache-control']).toContain('no-store'); expect(await response.text()).not.toContain('Private A edited name');
