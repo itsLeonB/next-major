@@ -54,13 +54,13 @@ test.describe('mock Clerk study goals with local D1', () => {
     await expect(page.locator('body')).toHaveAttribute('data-motion', 'off');
     await expect(page.getByRole('status').filter({ hasText: 'Preferences saved on the server.' })).toBeVisible();
     await page.goto('/profile?lang=' + lang);
-    await expect(page.getByRole('combobox', { name: 'Degree level', exact: true }).locator('../..')).toHaveScreenshot(['home', `${width}-${lang}-profile-controls.png`]);
+    await expect(page.getByRole('combobox', { name: 'Degree level', exact: true }).locator('../..')).toHaveScreenshot(['reference', 'home', `${width}-${lang}-profile-controls.png`]);
     await page.goto('/settings?lang=' + lang);
-    await expect(page.getByRole('checkbox', { name: (/^Reduce motion\b/) }).locator('..')).toHaveScreenshot(['home', `${width}-${lang}-settings-controls.png`]);
+    await expect(page.getByRole('checkbox', { name: (/^Reduce motion\b/) }).locator('..')).toHaveScreenshot(['english', 'home', `${width}-${lang}-settings-controls.png`]);
     await page.goto('/?lang=' + lang);
     await expect(page.getByText('Welcome, Maya.', { exact: true }).or(page.getByText('Selamat datang, Maya.', { exact: true }))).toBeVisible();
     await expect(page.getByRole('region', { name: 'Journey passport', exact: true })).toContainText('30 XP');
-    await expect(page.locator('.home-hero')).toHaveScreenshot(['home', `${width}-${lang}-goals-hero.png`]);
+    await expect(page.locator('.home-hero')).toHaveScreenshot(['reference', 'home', `${width}-${lang}-goals-hero.png`]);
     await page.reload();
     await expect(page.locator('html')).toHaveAttribute('lang', lang);
     await expect(page.locator('body')).toHaveAttribute('data-motion', 'off');
@@ -89,8 +89,8 @@ test.describe('mock Clerk study goals with local D1', () => {
     await expect(page.getByRole('heading', { name: 'Your upcoming targets', exact: true })).toBeVisible();
     await expect(page.getByRole('region', { name: 'Journey passport', exact: true })).toContainText('70 XP');
     await page.evaluate(() => document.fonts.ready);
-    await expect(page.getByRole('main')).toHaveScreenshot(['retained', `${width}-${lang}-planned-home.png`]);
-    await expect(page.getByRole('heading', { name: 'Your upcoming targets', exact: true }).locator('..').locator('..').locator('..')).toHaveScreenshot(['retained', `${width}-${lang}-planned-agenda.png`]);
+    await expect(page.getByRole('main')).toHaveScreenshot([width === 390 ? 'english' : 'reference', 'retained', `${width}-${lang}-planned-home.png`]);
+    await expect(page.getByRole('heading', { name: 'Your upcoming targets', exact: true }).locator('..').locator('..').locator('..')).toHaveScreenshot(['reference', 'retained', `${width}-${lang}-planned-agenda.png`]);
     await expect(page.getByRole('link').filter({ hasText: 'Choose opportunities' })).toHaveAttribute('href', /\/explore/);
     for (const stage of ['Prepare applications', 'Record submission']) await expect(page.getByRole('link').filter({ hasText: stage })).toHaveAttribute('href', new RegExp(planPath));
     await page.getByRole('button', { name: 'Guide', exact: true }).filter({ visible: true }).click();
@@ -99,16 +99,16 @@ test.describe('mock Clerk study goals with local D1', () => {
     await page.setViewportSize({ width, height: 2400 });
     await page.getByRole('button', { name: 'View achievements', exact: true }).click();
     await expect(page.getByRole('dialog')).toContainText('1/5');
-    await expect(page.locator('.catalog-modal-body')).toHaveScreenshot(['retained', `${width}-${lang}-planned-passport.png`]);
+    await expect(page.locator('.catalog-modal-body')).toHaveScreenshot(['reference', 'retained', `${width}-${lang}-planned-passport.png`]);
     await page.keyboard.press('Escape'); await page.setViewportSize({ width, height: 900 });
     await page.goto('/plans?lang=' + lang);
     await expect(page.getByRole('article')).toHaveCount(1);
     await expect(page.getByRole('region', { name: /My personal tasks/ })).toContainText('One small task for your next step.');
     // The original same-document Plans capture starts at the workspace, not its outer margin.
     await page.locator('.workspace').evaluate(element => window.scrollTo({ top: element.getBoundingClientRect().top + scrollY, behavior: 'instant' }));
-    await expect(page.getByRole('main')).toHaveScreenshot(['retained', `${width}-${lang}-planned-plans.png`]);
-    await expect(page.locator('.catalog-header')).toHaveScreenshot(['retained', `${width}-${lang}-planned-header.png`]);
-    await expect(page.getByRole('main').locator('footer').last()).toHaveScreenshot(['retained', `${width}-${lang}-planned-footer.png`]);
+    await expect(page.getByRole('main')).toHaveScreenshot([width === 390 ? 'english' : 'reference', 'retained', `${width}-${lang}-planned-plans.png`]);
+    await expect(page.locator('.catalog-header')).toHaveScreenshot(['reference', 'retained', `${width}-${lang}-planned-header.png`]);
+    await expect(page.getByRole('main').locator('footer').last()).toHaveScreenshot(['reference', 'retained', `${width}-${lang}-planned-footer.png`]);
     await expect(page.getByRole('button', { name: 'Download personal calendar', exact: true })).toBeVisible();
     await page.getByRole('button', { name: 'Add plan', exact: true }).click();
     await expect(page.getByRole('dialog')).toContainText('Find in the catalog');
@@ -154,7 +154,7 @@ test.describe('mock Clerk study goals with local D1', () => {
     await expect(page.getByRole('status').filter({ hasText: 'Saved.' })).toBeVisible();
     await page.goto('/?lang=en');
     await expect(page.getByRole('heading', { name: 'Understand the requirements. Make an informed choice.', exact: true })).toBeVisible();
-    await expect(page.locator('.home-hero')).toHaveScreenshot(['home', '1440-en-saved-hero.png']);
+    await expect(page.locator('.home-hero')).toHaveScreenshot(['reference', 'home', '1440-en-saved-hero.png']);
     await page.getByRole('link', { name: 'Review requirements', exact: true }).click();
     const planPath = new URL(page.url()).pathname;
     await page.getByRole('checkbox', { name: 'Review official requirements', exact: true }).click();
@@ -163,7 +163,7 @@ test.describe('mock Clerk study goals with local D1', () => {
     await page.goto('/?lang=en');
     await expect(page.getByRole('heading', { name: 'A little more prepared, every day.', exact: true })).toBeVisible();
     await expect(page.getByRole('region', { name: 'Journey passport', exact: true })).toContainText('55 XP');
-    await expect(page.locator('.home-hero')).toHaveScreenshot(['home', '1440-en-reviewed-hero.png']);
+    await expect(page.locator('.home-hero')).toHaveScreenshot(['reference', 'home', '1440-en-reviewed-hero.png']);
     await page.goto(planPath + '?lang=en');
     for (const name of ['CV or activity record ready','Academic documents ready','Essay or study plan ready','Additional documents reviewed']) {
       const checkbox = page.getByRole('checkbox', { name, exact: true });
@@ -172,7 +172,7 @@ test.describe('mock Clerk study goals with local D1', () => {
     await page.goto('/?lang=en');
     await expect(page.getByRole('heading', { name: 'Your preparation is ready for a date.', exact: true })).toBeVisible();
     await expect(page.getByRole('region', { name: 'Journey passport', exact: true })).toContainText('95 XP');
-    await expect(page.locator('.home-hero')).toHaveScreenshot(['home', '1440-en-ready-hero.png']);
+    await expect(page.locator('.home-hero')).toHaveScreenshot(['reference', 'home', '1440-en-ready-hero.png']);
   });
   for (const lang of ['en']) test(`Home submission next action opens the submitted filter ${lang}`, async ({ page, studentA }) => {
     await signInStudent(page, studentA, lang, '/explore?lang=' + lang);

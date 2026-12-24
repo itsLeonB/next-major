@@ -68,10 +68,10 @@ test.describe('private downloads: mock Clerk sessions and isolated D1', () => {
     await expect(page.getByRole('article')).toHaveCount(1);
     await expect(page.getByRole('checkbox', { name: /Ask for a reference/ })).toBeVisible();
     const entry = page.getByRole('button',{ name: 'Open essay outline',exact: true });
-    await expect(entry.locator('..')).toHaveScreenshot(['downloads',`${width}-${lang}-tip.png`]);
+    await expect(entry.locator('..')).toHaveScreenshot(['reference', 'downloads',`${width}-${lang}-tip.png`]);
     await entry.click();
     await page.evaluate(() => document.fonts.ready);
-    await expect(outline.locator('.whitespace-pre-wrap')).toHaveScreenshot(['downloads',`${width}-${lang}-template.png`]);
+    await expect(outline.locator('.whitespace-pre-wrap')).toHaveScreenshot(['reference', 'downloads',`${width}-${lang}-template.png`]);
     await outline.getByRole('button',{ name: 'Back',exact: true }).click(); await expect(entry).toBeFocused();
     await entry.click(); await expect(outline.getByRole('heading')).toBeFocused();
     await page.locator('[data-slot="dialog-overlay"]').click({ position: { x: 2, y: 2 } }); await expect(outline).toHaveCount(0); await expect(entry).toBeFocused();

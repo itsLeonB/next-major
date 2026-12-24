@@ -16,7 +16,7 @@ for (const [size, viewport] of Object.entries({ desktop: { width: 1440, height: 
         await grid.evaluate(element => element.scrollIntoView({ block: 'center', behavior: 'instant' }));
         // Match the reference capture's integer raster origin, not the surrounding private controls.
         await grid.evaluate(element => { const y = element.getBoundingClientRect().y, style = (element as HTMLElement).style; style.position = 'relative'; style.top = `${Math.floor(y) - y}px`; });
-        try { await expect(grid).toHaveScreenshot(['calendar', `${size}-${lang}-${state}-grid.png`]); }
+        try { await expect(grid).toHaveScreenshot(['reference', 'calendar', `${size}-${lang}-${state}-grid.png`]); }
         finally { await grid.evaluate(element => { const style = (element as HTMLElement).style; style.removeProperty('position'); style.removeProperty('top'); }); }
       };
       await captureGrid('initial');

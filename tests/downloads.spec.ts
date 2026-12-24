@@ -17,7 +17,7 @@ for (const lang of ['en'] as const) for (const width of [390,1440]) test(`public
     const element = page.locator(selector);
     await element.evaluate(element => element.scrollIntoView({ block: 'center',behavior: 'instant' }));
     await element.evaluate(element => { const y = element.getBoundingClientRect().y; (element as HTMLElement).style.position = 'relative'; (element as HTMLElement).style.top = `${Math.floor(y)-y}px`; });
-    await expect(element).toHaveScreenshot(['downloads',`${width}-${lang}-${name}.png`]);
+    await expect(element).toHaveScreenshot(['reference', 'downloads',`${width}-${lang}-${name}.png`]);
   }
   const downloads: Download[] = []; page.on('download',download => downloads.push(download));
   let pending = page.waitForEvent('download'); await monthButton.click(); let file = await pending;
@@ -34,7 +34,7 @@ for (const lang of ['en'] as const) for (const width of [390,1440]) test(`public
   if (width === 1440) {
     // Isolate transparent rounded corners from unrelated page content, as in the legacy capture.
     await feedback.locator('..').evaluate(element => { (element as HTMLElement).style.background = '#f0f2f2'; });
-    await expect(feedback).toHaveScreenshot(['downloads',`${width}-${lang}-feedback.png`]);
+    await expect(feedback).toHaveScreenshot(['reference', 'downloads',`${width}-${lang}-feedback.png`]);
   }
   pending = page.waitForEvent('download'); await page.getByRole('article').first().getByRole('button',{ name: 'Download .ics',exact: true }).click(); file = await pending;
   expect(await bytes(file)).toBe(await readFile(`tests/reference/downloads/public-${lang}-one.ics`,'utf8'));

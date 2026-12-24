@@ -12,7 +12,8 @@ for (const [size, viewport] of Object.entries({ desktop: { width: 1440, height: 
         await page.clock.fastForward(4500);
         await page.evaluate(() => { window.scrollTo({ top: 0, behavior: 'instant' }); (document.activeElement as HTMLElement | null)?.blur(); });
         await page.evaluate(async () => { await document.fonts.ready; await Promise.all(Array.from(document.images).filter(img => img.getBoundingClientRect().top < innerHeight && img.getBoundingClientRect().bottom > 0).map(img => img.decode())); });
-        await expect.soft(page).toHaveScreenshot(['discovery', `${size}-${lang}-${state}.png`], { fullPage: true, threshold: 0.2, maxDiffPixelRatio: 0.005, maxDiffPixels: undefined });
+        const baseline = ['initial', 'filters', 'comparison'].includes(state) ? 'english' : 'reference';
+        await expect.soft(page).toHaveScreenshot([baseline, 'discovery', `${size}-${lang}-${state}.png`], { fullPage: true, threshold: 0.2, maxDiffPixelRatio: 0.005, maxDiffPixels: undefined });
         expect.soft(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), state + ': no page overflow').toBe(true);
       };
       const initial = async () => {
@@ -55,7 +56,7 @@ for (const [size, viewport] of Object.entries({ desktop: { width: 1440, height: 
       await page.keyboard.press('Escape');
       await page.getByRole('button', { name: 'Clear comparison selection', exact: true }).click();
       await capture('empty-clean');
-      await expect(page.locator('img[src="/assets/discovery/majo-rest.svg"]')).toHaveScreenshot(['discovery', `${size}-${lang}-empty-art.png`], { threshold: 0.3, maxDiffPixelRatio: 0.003, maxDiffPixels: undefined });
+      await expect(page.locator('img[src="/assets/discovery/majo-rest.svg"]')).toHaveScreenshot(['reference', 'discovery', `${size}-${lang}-empty-art.png`], { threshold: 0.3, maxDiffPixelRatio: 0.003, maxDiffPixels: undefined });
     });
   }
 }

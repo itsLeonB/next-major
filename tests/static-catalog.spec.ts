@@ -15,6 +15,12 @@ test('discovers one YAML Scholarship alongside legacy results and loads its evid
   await sql('ALTER TABLE catalog_opportunities RENAME TO hidden_catalog_opportunities');
   await sql('ALTER TABLE catalog_documents RENAME TO hidden_catalog_documents');
   try {
+    await page.goto('/explore?lang=en');
+    await catalogReady(page);
+    await expect(card).toHaveCount(1);
+    await page.getByRole('searchbox', { name: 'Search opportunities', exact: true }).fill('Chevening');
+    await expect(page).toHaveURL(/q=Chevening/);
+    await expect(card).toHaveCount(1);
     const indexResponse = await request.get('/assets/catalog/v1/discovery.json');
     expect(indexResponse.ok()).toBe(true);
     const index = await indexResponse.json();

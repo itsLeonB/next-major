@@ -1,5 +1,5 @@
 import { expect, test } from 'bun:test';
-import { mkdtemp, mkdir, readFile, readdir, rm, writeFile } from 'node:fs/promises';
+import { mkdtemp, mkdir, readFile, readdir, rename, rm, writeFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join, resolve } from 'node:path';
 
@@ -76,6 +76,31 @@ for (const duplicate of ['providers/fcdo.yml', 'scholarships/chevening/opportuni
   await writeFile(join(source, duplicate), JSON.stringify(duplicate.startsWith('providers') ? provider : opportunity));
   expect((await build(source, output)).code).not.toBe(0);
   expect(await files(output)).toEqual(previous);
+}));
+
+test('blocks private Opportunity IDs before replacing a usable publication', () => fixture(async (source, output) => {
+  expect((await build(source, output)).code).toBe(0);
+  const previous = await files(output);
+  await rename(join(source, 'scholarships/chevening'), join(source, 'scholarships/manual-test'));
+  expect((await build(source, output)).code).not.toBe(0);
+  expect(await files(output)).toEqual(previous);
+}));
+
+test('blocks duplicate YAML keys before replacing a usable publication', () => fixture(async (source, output) => {
+  expect((await build(source, output)).code).toBe(0);
+  const previous = await files(output);
+  const duplicate = JSON.stringify(opportunity).replace('{', '{"primaryProvider":"absent",');
+  await writeFile(join(source, 'scholarships/chevening/opportunity.yaml'), duplicate);
+  expect((await build(source, output)).code).not.toBe(0);
+  expect(await files(output)).toEqual(previous);
+}));
+
+test('conflicting evidence needs two distinct source URLs', () => fixture(async (source, output) => {
+  const path = join(source, 'scholarships/chevening/opportunity.yaml');
+  for (const sourceUrls of [[opportunity.website], [opportunity.website, opportunity.website], [opportunity.website, provider.website]]) {
+    await writeFile(path, JSON.stringify({ ...opportunity, verification: { status: 'conflicting', sourceUrls } }));
+    expect((await build(source, output)).code).toBe(sourceUrls.includes(provider.website) ? 0 : 1);
+  }
 }));
 
 test('blocks a Provider without an official website', () => fixture(async (source, output) => {

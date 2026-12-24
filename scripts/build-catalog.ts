@@ -1,6 +1,7 @@
 import { createHash } from 'node:crypto';
 import { mkdir, mkdtemp, readdir, readFile, rename, rm, writeFile } from 'node:fs/promises';
 import { dirname, join } from 'node:path';
+import { parse } from 'yaml';
 import countries from '../assets/countries.json' with { type: 'json' };
 import { providerRecord, scholarshipRecord, type Provider, type Scholarship } from '../src/features/catalog/yaml-source';
 import { sourceID } from '../src/features/catalog/source';
@@ -10,7 +11,7 @@ import { staticLogo } from './catalog-assets';
 async function records(directory: string) {
   return (await readdir(directory)).filter(name => /\.ya?ml$/.test(name)).sort();
 }
-async function yaml(path: string) { return Bun.YAML.parse(await readFile(path, 'utf8')); }
+async function yaml(path: string) { return parse(await readFile(path, 'utf8'), { uniqueKeys: true }); }
 
 export async function buildCatalog(source = 'assets/catalog', output = 'assets/catalog/generated') {
   const providers = new Map<string, Provider>();
@@ -22,6 +23,7 @@ export async function buildCatalog(source = 'assets/catalog', output = 'assets/c
   const opportunities: Scholarship[] = [];
   for (const directory of (await readdir(join(source, 'scholarships'))).sort()) {
     const id = sourceID.parse(directory);
+    if (id.startsWith('manual-')) throw new Error('Private Opportunity IDs cannot enter the Catalog');
     const path = join(source, 'scholarships', directory);
     const files = await records(path);
     if (files.length !== 1 || !/^opportunity\.ya?ml$/.test(files[0]!)) throw new Error(`Expected one Opportunity record for ${id}; duplicate IDs or unsupported Round files`);

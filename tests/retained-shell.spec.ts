@@ -26,7 +26,7 @@ for (const lang of ['en']) for (const width of [390,1440]) test(`whole guest Pas
   await page.getByRole('button', { name: 'View achievements', exact: true }).click();
   await expect(page.getByRole('dialog')).toContainText('Your next preparation mission');
   await expect(page.getByRole('dialog')).toContainText('50 XP');
-  await expect(page.locator('.catalog-modal-body')).toHaveScreenshot(['retained', `${width}-${lang}-guest-passport.png`]);
+  await expect(page.locator('.catalog-modal-body')).toHaveScreenshot(['reference', 'retained', `${width}-${lang}-guest-passport.png`]);
 });
 
 for (const lang of ['id', 'en']) test(`English SSR titles and navigation ignore legacy language ${lang}`, async ({ page, request }) => {

@@ -23,7 +23,7 @@ import { ToggleGroup, ToggleGroupItem } from '../../components/ui/toggle-group';
 import { LoginDialog } from '../auth/login-dialog';
 import { useStudent } from '../auth/auth-provider';
 import { goalsQuery } from '../goals/goals.queries';
-import { emptyProfile, preferenceReasons } from '../goals/goals';
+import { degreeName, emptyProfile, preferenceReasons } from '../goals/goals';
 import { PrivateOpportunityDialog } from '../private-opportunities/private-opportunity-dialog';
 
 const labelClass = 'mb-[7px] block text-[14px] font-[650]';
@@ -89,7 +89,7 @@ export function CatalogPage() {
     if (focused instanceof HTMLElement && focused.isConnected && document.activeElement === document.body) focused.focus({ preventScroll: true });
   };
   const reset = async () => { setQuery(''); await update(catalogSearch.parse({})); searchInput.current?.focus(); };
-  const applied = [country && { key: 'country' as const, label: data.countries.find(c => c.id === country)?.name || country }, degree && { key: 'degree' as const, label: { S1: 'Bachelor’s', S2: 'Master’s', S3: 'PhD' }[degree] }].filter(item => !!item);
+  const applied = [country && { key: 'country' as const, label: data.countries.find(c => c.id === country)?.name || country }, degree && { key: 'degree' as const, label: degreeName(degree) }].filter(item => !!item);
   const compare = (id: string) => {
     if (!comparing.includes(id) && comparing.length === 3) { setLimitMessage('Choose up to 3 opportunities to keep the comparison clear.'); return; }
     const next = comparing.includes(id) ? comparing.filter(value => value !== id) : [...comparing, id];
@@ -108,7 +108,7 @@ export function CatalogPage() {
         setFiltersOpen(false); void update({ country: choices.country, degree: choices.degree, sort: choices.sort, page: 1 }).then(() => { filterButton.current?.focus(); setAnnouncement('Filters applied.'); setToastMessage('Filters applied.'); setLimitMessage(''); });
       }}><FieldGroup className="contents">
         <Field className="block min-w-0"><label className={labelClass} htmlFor="countryFilter">{'Destination'}</label><select id="countryFilter" ref={countrySelect} name="country" value={choices.country} onChange={event => changeChoice('country', event.target.value)} className={selectClass}><option value="">{'All destinations'}</option>{[...data.countries].sort((a,b) => a.name.localeCompare(b.name, 'en-GB')).map(c => <option key={c.id} value={c.id}>{c.name}</option>)}</select></Field>
-        <Field className="block min-w-0"><label className={labelClass} htmlFor="degreeFilter">{'Degree level'}</label><select id="degreeFilter" name="degree" value={choices.degree} onChange={event => changeChoice('degree', event.target.value)} className={selectClass}><option value="">{'All degree levels'}</option><option value="S1">{'Bachelor’s'}</option><option value="S2">{'Master’s'}</option><option value="S3">{'PhD'}</option></select></Field>
+        <Field className="block min-w-0"><label className={labelClass} htmlFor="degreeFilter">{'Degree level'}</label><select id="degreeFilter" name="degree" value={choices.degree} onChange={event => changeChoice('degree', event.target.value)} className={selectClass}><option value="">{'All degree levels'}</option>{['S1', 'S2', 'S3'].map(level => <option key={level} value={level}>{degreeName(level)}</option>)}</select></Field>
         <Field className="block min-w-0"><label className={labelClass} htmlFor="sortFilter">{'Sort results'}</label><select id="sortFilter" name="sort" value={choices.sort} onChange={event => changeChoice('sort', event.target.value)} className={selectClass}><option value="recommended">{'Your preferences first'}</option><option value="qs">{'QS rank'}</option><option value="the">{'THE rank'}</option><option value="name">{'Name A–Z'}</option></select></Field>
         <div className="flex items-center justify-end gap-2 [@media(width<=1120px)]:col-span-full [@media(width<=540px)]:flex-wrap [@media(width<=540px)]:[&>button]:flex-[1_1_100px] [@media(width>540px)]:[&>button]:whitespace-nowrap"><Button type="button" variant="ghost" className="px-[10px] py-[10px]" onClick={() => { setChoices({ country: '', degree: '', sort: 'recommended' }); countrySelect.current?.focus(); }}>{'Reset choices'}</Button><Button type="submit">{'Apply filters'}</Button></div>
       </FieldGroup></form>}
