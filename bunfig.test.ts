@@ -25,6 +25,9 @@ test('D1 and build commands discover only their own suites', () => {
 });
 
 test('Playwright splits every browser spec between public, features and real Clerk exactly once', async () => {
+  const bunList = Bun.spawnSync(['bun', 'node_modules/@playwright/test/cli.js', 'test', '--config', 'playwright.auth-real.config.ts', '--list', '--reporter=list']);
+  expect(bunList.exitCode).toBe(0);
+  expect(bunList.stdout.toString()).toContain('Total: 3 tests in 1 file');
   const files = new Set<string>();
   for (const project of ['public', 'features', 'auth-real']) {
     const config = project === 'public' ? 'playwright.config.ts' : `playwright.${project}.config.ts`;
