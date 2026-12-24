@@ -1,11 +1,7 @@
-import { cp, mkdtemp, readFile, rm, symlink } from 'node:fs/promises';
+import { cp, mkdtemp, rm, symlink } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join, resolve } from 'node:path';
 import { credentialError, developmentKeys } from './credentials';
-import { getPlatformProxy } from 'wrangler';
-import { importOpportunity } from '../../../scripts/import-opportunity';
-import { publicationData } from '../catalog-publication';
-import { runtimeSocket, withD1Controls } from './runtime';
 
 export async function withRuntime(run: (root: string) => Promise<void>) {
   const root = await mkdtemp(join(tmpdir(), 'nextmajor-real-'));
@@ -44,12 +40,8 @@ if (import.meta.main) {
     await command(['node', 'node_modules/wrangler/bin/wrangler.js', 'd1', 'migrations', 'apply', 'DB', '--local', '--persist-to', '.wrangler/state']);
     await command(['bun', '--no-env-file', 'scripts/import-opportunity.ts']);
     await command([...vite, 'build', '--configLoader', 'native'], { VITE_CLERK_PUBLISHABLE_KEY: keys.publishableKey });
-    const proxy = await getPlatformProxy<Env>({ configPath: join(cwd, 'wrangler.jsonc'), persist: { path: join(cwd, '.wrangler/state/v3') } });
-    try {
-      await withD1Controls(runtimeSocket(), proxy.env.DB, mode => importOpportunity(proxy.env.DB, publicationData(mode)), () =>
-        command([...vite, 'preview', '--configLoader', 'native', '--host', '127.0.0.1', '--port', '4399', '--strictPort'], {
-          CLOUDFLARE_INCLUDE_PROCESS_ENV: 'true', CLERK_SECRET_KEY: keys.secretKey, VITE_CLERK_PUBLISHABLE_KEY: keys.publishableKey,
-        }));
-    } finally { await proxy.dispose(); }
+    await command([...vite, 'preview', '--configLoader', 'native', '--host', '127.0.0.1', '--port', '4399', '--strictPort'], {
+      CLOUDFLARE_INCLUDE_PROCESS_ENV: 'true', CLERK_SECRET_KEY: keys.secretKey, VITE_CLERK_PUBLISHABLE_KEY: keys.publishableKey,
+    });
   });
 }
