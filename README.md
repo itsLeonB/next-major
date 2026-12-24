@@ -20,7 +20,7 @@ Use an existing Clerk development instance on the free plan. Without keys, the p
 
 1. Enable required email addresses, verification at sign-up, and email-code sign-in in the [Clerk Dashboard](https://dashboard.clerk.com/~/user-authentication/user-and-authentication). Disable passwords, email links, phone login, social providers, and other sign-in methods. Require no extra sign-up fields.
 2. Set `VITE_CLERK_PUBLISHABLE_KEY` in `.env.local`. Set `CLERK_SECRET_KEY` in `.dev.vars` for the local Worker. Use development keys only. Never prefix the secret key with `VITE_`. Rebuild after changing the publishable key.
-3. Signed-in tests load the root `.env` if it exists. Process variables take precedence. Supply both development keys. Use Clerk Test mode. Keep these files out of Git.
+3. `test:auth-real` loads the root `.env` if it exists. Explicit process variables take precedence. Supply both development keys only for this suite. Use Clerk Test mode. Keep these files out of Git.
 4. Run `bun run test:auth-real` from the checkout root. The runner uses port 4399, a temporary build and local D1. It creates disposable users and removes them after each test.
 
 Keep production setup separate. The owner must confirm the existing domain, free-plan settings, email-code delivery, and deployed login/read/write flow. Do not change DNS, production users, remote D1, or paid settings to run local tests.
