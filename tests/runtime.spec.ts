@@ -1,4 +1,5 @@
 import { expect } from '@playwright/test';
+import { decodeServerFnRequest, encodeServerFnRequest } from './fixtures/server-fn-request';
 import { catalogReady, test } from './fixtures/public/fixtures';
 import { sql, publish } from './fixtures/public/control';
 import { retryAfterRestore, withHeldHydration } from './fixtures/public-recovery';
@@ -36,21 +37,23 @@ test('missing D1 data shows a localized error and retry recovers', async ({ page
   await page.goto('/support?lang=id');
   await sql('DELETE FROM catalog_opportunities');
   try {
-    await page.getByRole('link', { name: 'Jelajahi', exact: true }).click();
-    await expect(page.getByRole('alert')).toContainText('Peluang tidak dapat dimuat.');
-    await retryAfterRestore(page, 'Coba lagi', () => publish('restore'));
+    await page.getByRole('link', { name: "Explore", exact: true }).click();
+    await expect(page.getByRole('alert')).toContainText("Could not load opportunities.");
+    await retryAfterRestore(page, "Try again", () => publish('restore'));
     await expect(page.getByRole('article').first()).toBeVisible();
   } finally { await publish('restore'); }
 });
 
-test('Home reports a localized D1 failure and retry recovers without inventing Planner data', async ({ page, managedPublication: publish }) => {
+test('Home keeps the public journey during a D1 Catalog failure and retry restores destinations', async ({ page, managedPublication: publish }) => {
   await page.goto('/support?lang=id');
   await sql('DELETE FROM catalog_opportunities');
   try {
-    await page.getByRole('link', { name: 'Perjalananku', exact: true }).click();
-    await expect(page.getByRole('alert')).toContainText('Perjalananmu tidak dapat dimuat.');
-    await retryAfterRestore(page, 'Coba lagi', () => publish('restore'));
-    await expect(page.getByRole('heading', { name: 'Mimpi besar. Mulai dari satu langkah.', exact: true })).toBeVisible();
+    await page.getByRole('link', { name: "My journey", exact: true }).click();
+    await expect(page.getByRole('alert')).toContainText('Could not load more destinations.');
+    await expect(page.getByRole('heading', { name: 'Dream big. Start with one small step.', exact: true })).toBeVisible();
+    await retryAfterRestore(page, 'Retry destinations', () => publish('restore'));
+    await expect(page.getByRole('link', { name: /Japan.*opportunities to explore/ })).toBeVisible();
+    await expect(page.getByRole('alert')).toHaveCount(0);
   } finally { await publish('restore'); }
 });
 
@@ -59,7 +62,7 @@ test('SSR missing Catalog recovers during hydration without a retry click', asyn
   try {
     await withHeldHydration(page, async release => {
       await page.goto('/explore?lang=id', { waitUntil: 'commit' });
-      await expect(page.getByRole('alert')).toContainText('Peluang tidak dapat dimuat.');
+      await expect(page.getByRole('alert')).toContainText("Could not load opportunities.");
       await publish('restore');
       release();
       await expect(page.getByRole('article').first()).toBeVisible();
@@ -68,28 +71,32 @@ test('SSR missing Catalog recovers during hydration without a retry click', asyn
   } finally { await publish('restore'); }
 });
 
-test('SSR Home Catalog failure recovers during hydration without a retry click', async ({ page, managedPublication: publish }) => {
+test('SSR Home renders the public journey before Catalog loads and hydration reads restored destinations', async ({ page, managedPublication: publish }) => {
   await sql('DELETE FROM catalog_opportunities');
   try {
     await withHeldHydration(page, async release => {
       await page.goto('/?lang=id', { waitUntil: 'commit' });
-      await expect(page.getByRole('alert')).toContainText('Perjalananmu tidak dapat dimuat.');
+      await expect(page.getByRole('heading', { name: 'Dream big. Start with one small step.', exact: true })).toBeVisible();
+      await expect(page.getByRole('status').filter({ hasText: 'Loading more destinations…' })).toBeVisible();
       await publish('restore');
       release();
-      await expect(page.getByRole('heading', { name: 'Mimpi besar. Mulai dari satu langkah.', exact: true })).toBeVisible();
+      await expect(page.getByRole('link', { name: /Japan.*opportunities to explore/ })).toBeVisible();
+      await expect(page.getByRole('status').filter({ hasText: 'Loading more destinations…' })).toHaveCount(0);
       await expect(page.getByRole('alert')).toHaveCount(0);
     });
   } finally { await publish('restore'); }
 });
 
-test('server function rejects an invalid language at its public input boundary', async ({ page, request }) => {
+test('server function rejects obsolete language options at its public input boundary', async ({ page, request }) => {
   await page.goto('/?lang=en');
   const rpc = page.waitForRequest(request => request.url().includes('/_serverFn/'));
   await page.getByRole('link', { name: 'Explore first', exact: true }).click();
   const url = new URL((await rpc).url());
   const payload = url.searchParams.get('payload');
   expect(payload).toBeTruthy();
-  url.searchParams.set('payload', payload!.replace('"en"', '"invalid-language"'));
+  const obsolete = decodeServerFnRequest(payload!);
+  obsolete.data.language = 'id';
+  url.searchParams.set('payload', await encodeServerFnRequest(obsolete));
   const response = await request.get(url.toString(), { headers: { 'x-tsr-serverfn': 'true' } });
   expect(response.ok()).toBe(false);
   expect(await response.text()).not.toContain('MEXT · Government of Japan');
@@ -116,9 +123,9 @@ test('a missing detail reports an error without losing the Catalog and retry rec
   await catalogReady(page);
   await sql("DELETE FROM catalog_opportunities WHERE id = 'mext'");
   try {
-    await page.getByRole('article', { name: 'MEXT Scholarship', exact: true }).getByRole('button', { name: 'Lihat detail', exact: true }).click();
-    await expect(page.getByRole('dialog').getByRole('alert')).toContainText('Peluang tidak dapat dimuat.');
-    await seed(); await page.getByRole('dialog').getByRole('button', { name: 'Coba lagi', exact: true }).click();
+    await page.getByRole('article', { name: 'MEXT Scholarship', exact: true }).getByRole('button', { name: "View details", exact: true }).click();
+    await expect(page.getByRole('dialog').getByRole('alert')).toContainText("Could not load opportunities.");
+    await seed(); await page.getByRole('dialog').getByRole('button', { name: "Try again", exact: true }).click();
     await expect(page.getByRole('dialog').getByRole('heading', { name: 'MEXT Scholarship', exact: true })).toBeVisible();
     await page.keyboard.press('Escape');
     await expect(page.getByRole('article', { name: 'MEXT Scholarship', exact: true })).toBeVisible();

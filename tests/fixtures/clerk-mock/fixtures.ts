@@ -30,7 +30,7 @@ export async function currentSessionId(page: Page) {
 export async function signInStudent(page: Page, email: string, language = 'en', url?: string) {
   if (url) await page.goto(url);
   await currentSessionId(page);
-  await submitEmailCode(page, email, language);
+  await submitEmailCode(page, email);
   await expect.poll(() => currentSessionId(page)).toBeTruthy();
 }
 

@@ -1,5 +1,4 @@
 import { calendarDate, calendarSource } from './calendar-source';
-import type { Language } from '../catalog/source';
 
 export const validDate = (value: unknown): value is string => calendarDate.safeParse(value).success;
 export function normalizeCalendar(raw: unknown) {
@@ -9,13 +8,13 @@ export type CalendarEvent = ReturnType<typeof normalizeCalendar>[number];
 export function localToday(date = new Date()) {
   return `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, '0')}-${String(date.getDate()).padStart(2, '0')}`;
 }
-export function formatDate(value: string, language: Language) {
+export function formatDate(value: string) {
   const [year, month, day] = value.split('-').map(Number);
   // Date is only an Intl bridge; UTC on both sides prevents date-only timezone drift.
-  return new Intl.DateTimeFormat(language === 'en' ? 'en-GB' : 'id-ID', { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC' }).format(new Date(Date.UTC(year!, month! - 1, day!)));
+  return new Intl.DateTimeFormat('en-GB', { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC' }).format(new Date(Date.UTC(year!, month! - 1, day!)));
 }
-export function monthName(month: number, language: Language) {
-  return new Intl.DateTimeFormat(language === 'en' ? 'en-GB' : 'id-ID', { month: 'long', timeZone: 'UTC' }).format(new Date(Date.UTC(2026, month - 1, 1)));
+export function monthName(month: number) {
+  return new Intl.DateTimeFormat('en-GB', { month: 'long', timeZone: 'UTC' }).format(new Date(Date.UTC(2026, month - 1, 1)));
 }
 export type DatedEvent = { kind: 'official' | 'reference' | 'personal'; start: string; end: string; subtype?: 'target' | 'task' | 'event' };
 export function status(event: DatedEvent, at: string) {

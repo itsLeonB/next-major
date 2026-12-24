@@ -125,7 +125,7 @@ test('Calendar and event links use the landed private Opportunity Plan contract,
   expect(await createEventRecord(db,'private-event-owner',id,{ ...fields,planId: plan.id })).toMatchObject({ status: 'saved' });
   expect(await createEventRecord(db,'private-other',crypto.randomUUID(),{ ...fields,planId: plan.id })).toEqual({ status: 'unavailable' });
   await importOpportunity(db);
-  const dates = personalDates(await selectPlans(db,'private-event-owner'),[],await selectEvents(db,'private-event-owner'),'en');
+  const dates = personalDates(await selectPlans(db,'private-event-owner'),[],await selectEvents(db,'private-event-owner'));
   expect(dates).toHaveLength(2);
   expect(dates.every(date => date.plan?.source.name === 'My private grant')).toBe(true);
   expect(await selectEvents(db,'private-other')).toEqual([]);

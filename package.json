@@ -7,10 +7,11 @@
   },
   "scripts": {
     "assets": "bun scripts/prepare-assets.ts",
+    "catalog:reconcile": "bun scripts/reconcile-catalog.ts",
     "dev": "bun run assets && vite --host 127.0.0.1",
     "build": "bun run assets && vite build",
     "preview": "vite preview",
-    "typecheck": "wrangler types && tsc --noEmit",
+    "typecheck": "bun run assets && wrangler types && tsc --noEmit",
     "db:generate": "drizzle-kit generate",
     "db:migrate": "wrangler d1 migrations apply DB --local --force",
     "db:seed": "bun scripts/import-opportunity.ts",
@@ -47,7 +48,8 @@
     "tailwindcss": "^4.3.5",
     "typescript": "^7.0.2",
     "vite": "^8.4.2",
-    "wrangler": "^4.173.0"
+    "wrangler": "^4.173.0",
+    "yaml": "^2.9.1"
   },
   "dependencies": {
     "@base-ui/react": "^1.9.0",

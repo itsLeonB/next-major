@@ -2,17 +2,17 @@ import { expect } from '@playwright/test';
 import { test } from './fixtures/public/fixtures';
 import { sql, publish } from './fixtures/public/control';
 
-for (const lang of ['id','en']) test(`guest event entry requires login and returns focus without saving: ${lang}`,async ({ page }) => {
+for (const lang of ['en']) test(`guest event entry requires login and returns focus without saving: ${lang}`,async ({ page }) => {
   const writes: string[] = [];
   page.on('request',request => { if (request.method() === 'POST' && request.url().includes('/_serverFn/')) writes.push(request.url()); });
   await page.goto('/calendar?lang=' + lang + '&year=2026&month=7');
-  const section = page.getByRole('region',{ name: lang === 'en' ? 'Your personal dates' : 'Jadwal pribadimu',exact: true });
-  await expect(section).toContainText(lang === 'en' ? 'Sign in to see your personal dates.' : 'Masuk untuk melihat jadwal pribadimu.');
+  const section = page.getByRole('region',{ name: 'Your personal dates',exact: true });
+  await expect(section).toContainText('Sign in to see your personal dates.');
   await expect(section.getByRole('article')).toHaveCount(0);
-  const add = section.getByRole('button',{ name: lang === 'en' ? 'Add event' : 'Tambah acara',exact: true });
+  const add = section.getByRole('button',{ name: 'Add event',exact: true });
   await add.focus(); await page.keyboard.press('Enter');
-  await expect(page.getByRole('dialog',{ name: lang === 'en' ? 'Sign in with an email code' : 'Masuk dengan kode email',exact: true })).toBeVisible();
-  await expect(page.getByRole('textbox',{ name: lang === 'en' ? 'Event title' : 'Nama acara' })).toHaveCount(0);
+  await expect(page.getByRole('dialog',{ name: 'Sign in with an email code',exact: true })).toBeVisible();
+  await expect(page.getByRole('textbox',{ name: 'Event title' })).toHaveCount(0);
   await page.keyboard.press('Escape'); await expect(add).toBeFocused(); expect(writes).toEqual([]);
 });
 test('public Calendar GET/HTML never include stored personal event fields or a guest private read',async ({ page,request }) => {

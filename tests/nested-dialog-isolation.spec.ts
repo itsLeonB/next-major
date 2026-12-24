@@ -12,19 +12,19 @@ async function accessibilityNode(page: Page, element: Locator) {
   } finally { await session.detach(); }
 }
 
-for (const lang of ['id', 'en'] as const) {
+for (const lang of ['en'] as const) {
   for (const motion of ['on', 'app', 'device'] as const) {
     test(`nested login Close and outside dismissal leave the parent open: ${lang}-${motion}`, async ({ page }) => {
       await page.emulateMedia({ reducedMotion: motion === 'device' ? 'reduce' : 'no-preference' });
       await page.goto(`/explore?lang=${lang}&motion=${motion === 'app' ? 'off' : 'on'}`);
       await catalogReady(page);
-      const opener = page.getByRole('article', { name: 'MEXT Scholarship', exact: true }).getByRole('button', { name: lang === 'en' ? 'View details' : 'Lihat detail', exact: true });
+      const opener = page.getByRole('article', { name: 'MEXT Scholarship', exact: true }).getByRole('button', { name: 'View details', exact: true });
       await opener.click();
-      const save = page.getByRole('button', { name: lang === 'en' ? 'Save & start a plan' : 'Simpan & mulai rencana', exact: true });
+      const save = page.getByRole('button', { name: 'Save & start a plan', exact: true });
       for (const dismissal of ['close', 'outside']) {
         await save.click();
-        const child = page.getByRole('dialog', { name: lang === 'en' ? 'Sign in with an email code' : 'Masuk dengan kode email', exact: true });
-        const close = child.getByRole('button', { name: lang === 'en' ? 'Close' : 'Tutup', exact: true });
+        const child = page.getByRole('dialog', { name: 'Sign in with an email code', exact: true });
+        const close = child.getByRole('button', { name: 'Close', exact: true });
         await expect(close).toBeFocused();
         await child.evaluate(async element => { await Promise.all(element.getAnimations().map(animation => animation.finished)); });
         if (dismissal === 'close') await close.click();
@@ -55,17 +55,17 @@ for (const lang of ['id', 'en'] as const) {
       await catalogReady(page);
       await page.getByRole('article').nth(0).getByRole('checkbox').check();
       await page.getByRole('article').nth(1).getByRole('checkbox').check();
-      const compare = page.getByRole('button', { name: lang === 'en' ? 'Compare (2)' : 'Bandingkan (2)', exact: true });
+      const compare = page.getByRole('button', { name: 'Compare (2)', exact: true });
       await compare.click();
       const parent = page.getByRole('dialog');
-      const table = page.getByRole('region', { name: lang === 'en' ? 'Comparison table, scroll horizontally to see every choice' : 'Tabel perbandingan, geser ke samping untuk melihat semua pilihan', exact: true });
+      const table = page.getByRole('region', { name: 'Comparison table, scroll horizontally to see every choice', exact: true });
       await expect(table).toBeVisible();
       await parent.evaluate(async element => { await Promise.all(element.getAnimations().map(animation => animation.finished)); });
       await page.clock.pauseAt(await page.evaluate(() => Date.now() + 1_000));
-      await page.getByRole('button', { name: lang === 'en' ? 'Save choices & continue' : 'Simpan pilihan & lanjutkan', exact: true }).click();
-      const child = page.getByRole('dialog', { name: lang === 'en' ? 'Sign in with an email code' : 'Masuk dengan kode email', exact: true });
+      await page.getByRole('button', { name: 'Save choices & continue', exact: true }).click();
+      const child = page.getByRole('dialog', { name: 'Sign in with an email code', exact: true });
       await page.screenshot();
-      await expect(child.getByRole('button', { name: lang === 'en' ? 'Close' : 'Tutup', exact: true })).toBeFocused();
+      await expect(child.getByRole('button', { name: 'Close', exact: true })).toBeFocused();
       await page.keyboard.press('Escape');
       await table.click({ position: { x: 4, y: 4 } });
       await expect(table).toBeFocused();
@@ -83,16 +83,16 @@ for (const lang of ['id', 'en'] as const) {
         await page.clock.install();
         await page.goto(`/explore?lang=${lang}&motion=${motion === 'app' ? 'off' : 'on'}`);
         await catalogReady(page);
-        const opener = page.getByRole('article', { name: 'MEXT Scholarship', exact: true }).getByRole('button', { name: lang === 'en' ? 'View details' : 'Lihat detail', exact: true });
+        const opener = page.getByRole('article', { name: 'MEXT Scholarship', exact: true }).getByRole('button', { name: 'View details', exact: true });
         await opener.click();
         const parent = page.locator('[role="dialog"]:not([data-nested])');
         await parent.evaluate(async element => { await Promise.all(element.getAnimations().map(animation => animation.finished)); });
-        const save = page.getByRole('button', { name: lang === 'en' ? 'Save & start a plan' : 'Simpan & mulai rencana', exact: true });
+        const save = page.getByRole('button', { name: 'Save & start a plan', exact: true });
         await expect(save).toBeVisible();
         await page.clock.pauseAt(await page.evaluate(() => Date.now() + 1_000));
         await save.click();
-        const child = page.getByRole('dialog', { name: lang === 'en' ? 'Sign in with an email code' : 'Masuk dengan kode email', exact: true });
-        const close = child.getByRole('button', { name: lang === 'en' ? 'Close' : 'Tutup', exact: true });
+        const child = page.getByRole('dialog', { name: 'Sign in with an email code', exact: true });
+        const close = child.getByRole('button', { name: 'Close', exact: true });
         await page.screenshot();
         await expect(child).toHaveAttribute('data-starting-style', '');
         const before = {
@@ -127,7 +127,7 @@ for (const lang of ['id', 'en'] as const) {
         await expect(child).toHaveCount(0);
         await expect(save).toBeFocused();
         await page.keyboard.press('Shift+Tab');
-        const back = page.getByRole('button', { name: lang === 'en' ? 'Back' : 'Kembali', exact: true });
+        const back = page.getByRole('button', { name: 'Back', exact: true });
         await expect(back).toBeFocused();
         await page.screenshot();
         await expect(back).toBeFocused();

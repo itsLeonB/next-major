@@ -4,10 +4,10 @@ import { readCatalog, readOpportunity, readComparison } from '../../db/catalog.s
 
 export const getCatalog = createServerFn({ method: 'GET' })
   .validator(catalogReadInput)
-  .handler(({ data }) => readCatalog(data.language, data.filters));
+  .handler(({ data }) => readCatalog(data.filters));
 export const getOpportunity = createServerFn({ method: 'GET' })
   .validator(detailInput)
-  .handler(({ data }) => readOpportunity(data.language, data.id));
+  .handler(({ data }) => readOpportunity(data.id));
 export const getComparison = createServerFn({ method: 'GET' })
   .validator(comparisonInput)
-  .handler(({ data }) => readComparison(data.language, data.ids));
+  .handler(({ data }) => readComparison(data.ids));

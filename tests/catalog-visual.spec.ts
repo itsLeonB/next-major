@@ -17,7 +17,7 @@ viewports.push(...[
 ]);
 for (const viewport of viewports) {
   const { width, height } = viewport;
-  for (const lang of ['id', 'en']) {
+  for (const lang of ['en']) {
     test(`Catalog header/search/type layout: ${width}x${height}-${lang}`, async ({ page }) => {
       await page.setViewportSize(viewport);
       await page.emulateMedia({ reducedMotion: 'reduce' });
@@ -82,7 +82,7 @@ for (const viewport of viewports) {
       await expect(header).toHaveCSS('padding-left', `${padding}px`);
       await expect(header).toHaveCSS('gap', compact ? '10px' : mobile ? '12px' : '20px');
       const heading = page.getByRole('heading', { level: 1 });
-      await expect(heading).toHaveText(lang === 'en' ? 'Explore opportunities' : 'Jelajahi peluang');
+      await expect(heading).toHaveText('Explore opportunities');
       await expect(heading).toHaveCSS('font-weight', '700');
       expect(parseFloat(await heading.evaluate(element => getComputedStyle(element).fontSize))).toBeCloseTo(width <= 360 ? 22 : Math.max(24, Math.min(32, width * .025)), 1);
       const description = header.locator('p').first();
@@ -91,7 +91,7 @@ for (const viewport of viewports) {
       const context = header.locator('strong').first().locator('..').locator('..');
       await expect(context).toHaveCSS('flex-wrap', 'wrap');
       await expect(context).toHaveCSS('font-size', mobile ? '13px' : '14px');
-      const destination = page.getByRole('button', { name: lang === 'en' ? 'Destinations' : 'Negara tujuan', exact: true });
+      const destination = page.getByRole('button', { name: 'Destinations', exact: true });
       expect((await box(destination)).height).toBeGreaterThanOrEqual(44);
       if (compact) expect((await box(destination)).width).toBeCloseTo(headerBox.width - 2 * (padding + 1), 1);
 
@@ -109,16 +109,16 @@ for (const viewport of viewports) {
         ? 'linear-gradient(rgb(0, 0, 0), rgba(0, 0, 0, 0) 88%)'
         : 'linear-gradient(90deg, rgba(0, 0, 0, 0) 35%, rgb(0, 0, 0) 86%)');
 
-      const toolbar = page.getByRole('region', { name: lang === 'en' ? 'Search and filters' : 'Pencarian dan filter' });
+      const toolbar = page.getByRole('region', { name: 'Search and filters' });
       const toolbarBox = await box(toolbar);
       expect(toolbarBox.x).toBe(headerBox.x);
       expect(toolbarBox.width).toBe(headerBox.width);
       expect(toolbarBox.y - headerBox.y - headerBox.height).toBe(compact ? 22 : 24);
-      const search = page.getByRole('searchbox', { name: lang === 'en' ? 'Search opportunities' : 'Cari peluang' });
+      const search = page.getByRole('searchbox', { name: 'Search opportunities' });
       const searchBox = await box(search.locator('..'));
-      const filter = page.getByRole('button', { name: lang === 'en' ? 'Filters' : 'Filter', exact: true });
+      const filter = page.getByRole('button', { name: 'Filters', exact: true });
       const filterBox = await box(filter);
-      const filterWidth = (lang === 'en' ? 97.89 : 90.94) - (compact ? 4 : 0);
+      const filterWidth = 97.89 - (compact ? 4 : 0);
       const searchWidth = toolbarBox.width - 8 - filterWidth;
       expect(filterBox.width).toBeCloseTo(filterWidth, 1);
       expect(searchBox.width).toBeCloseTo(searchWidth, 1);
@@ -136,13 +136,13 @@ for (const viewport of viewports) {
       expect(searchBox.x + searchBox.width - input.x - input.width).toBeCloseTo(13, 1);
       expect(input.x - (await box(icon)).x - (await box(icon)).width).toBeCloseTo(10, 1);
 
-      const group = page.getByRole('group', { name: lang === 'en' ? 'Opportunity type' : 'Jenis peluang' });
+      const group = page.getByRole('group', { name: 'Opportunity type' });
       const groupBox = await box(group);
       await expect(group.getByRole('button')).toHaveCount(3);
       expect(groupBox.x).toBe(headerBox.x);
       if (compact) expect(groupBox.width).toBe(headerBox.width);
       // At compact widths, the three labels share the spare row width equally.
-      const intrinsic = lang === 'en' ? [44.20, 107.16, 97.92] : [73.39, 90.77, 82.53];
+      const intrinsic = ([44.20, 107.16, 97.92]);
       const naturalWidth = intrinsic.reduce((sum, item) => sum + item, 18); // Insets and gaps.
       const growth = compact ? (headerBox.width - naturalWidth) / 3 : 0;
       const buttons = group.getByRole('button');

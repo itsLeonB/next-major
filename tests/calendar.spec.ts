@@ -7,56 +7,56 @@ import { retryAfterRestore, withHeldHydration } from './fixtures/public-recovery
 
 const seed = () => publish('restore');
 
-for (const lang of ['id', 'en'] as const) {
+for (const lang of ['en'] as const) {
   test('public Calendar reads sourced official dates and reference months: ' + lang, async ({ page }) => {
     await page.clock.install({ time: new Date('2026-12-03T05:00:00Z') });
     await page.goto('/calendar?lang=' + lang + '&year=2026&month=4');
-    await expect(page.getByRole('heading', { name: lang === 'en' ? 'Calendar' : 'Kalender', exact: true })).toBeVisible();
+    await expect(page.getByRole('heading', { name: 'Calendar', exact: true })).toBeVisible();
     const expected = calendar.filter(event => event.kind === 'reference' ? event.year === 2026 && event.months?.includes(4) : event.start! <= '2026-04-30' && event.end! >= '2026-04-01');
     await expect(page.getByRole('article')).toHaveCount(expected.length);
     for (const source of expected) {
-      const card = page.getByRole('article', { name: source.title[lang], exact: true });
-      await expect(card.getByText(source.note[lang], { exact: true })).toBeVisible();
+      const card = page.getByRole('article', { name: source.title['en'], exact: true });
+      await expect(card.getByText(source.note['en'], { exact: true })).toBeVisible();
       await expect(card.getByRole('button', { name: programs.find(p => p.id === source.programId)!.name, exact: true })).toBeVisible();
-      if (source.sourceUrl) await expect(card.getByRole('link', { name: lang === 'en' ? 'Check official source (new tab)' : 'Periksa sumber resmi (tab baru)' })).toHaveAttribute('href', source.sourceUrl);
-      else await expect(card.getByText(source.sourceLabel[lang], { exact: false })).toContainText(lang === 'en' ? 'not rolled forward automatically' : 'tidak diperbarui otomatis');
-      await expect(card.getByText(source.kind === 'reference' ? (lang === 'en' ? 'Reference month' : 'Referensi bulan') : (lang === 'en' ? 'Cycle closed' : 'Siklus sudah tutup'), { exact: true })).toBeVisible();
+      if (source.sourceUrl) await expect(card.getByRole('link', { name: 'Check official source (new tab)' })).toHaveAttribute('href', source.sourceUrl);
+      else await expect(card.getByText(source.sourceLabel['en'], { exact: false })).toContainText('not rolled forward automatically');
+      await expect(card.getByText(source.kind === 'reference' ? 'Reference month' : 'Cycle closed', { exact: true })).toBeVisible();
     }
-    await page.getByRole('button', { name: lang === 'en' ? 'Next month' : 'Bulan berikutnya' }).click();
-    await expect(page.getByLabel(lang === 'en' ? 'Month' : 'Bulan', { exact: true })).toHaveValue('5');
-    await page.getByLabel(lang === 'en' ? 'Year' : 'Tahun', { exact: true }).selectOption('2027');
+    await page.getByRole('button', { name: 'Next month' }).click();
+    await expect(page.getByLabel('Month', { exact: true })).toHaveValue('5');
+    await page.getByLabel('Year', { exact: true }).selectOption('2027');
     await expect(page.getByRole('article')).toHaveCount(0);
-    await expect(page.getByText(lang === 'en' ? 'No official dates or references for this selection.' : 'Belum ada jadwal atau referensi di pilihan ini.', { exact: true })).toBeVisible();
+    await expect(page.getByText('No official dates or references for this selection.', { exact: true })).toBeVisible();
   });
 
   test('Calendar search, country choices, keyboard focus and day selection: ' + lang, async ({ page }) => {
     await page.clock.install({ time: new Date('2026-07-01T05:00:00Z') });
     await page.goto('/calendar?lang=' + lang + '&year=2026&month=4');
-    const filters = page.getByRole('button', { name: lang === 'en' ? 'Filters' : 'Filter', exact: true });
+    const filters = page.getByRole('button', { name: 'Filters', exact: true });
     await filters.focus(); await page.keyboard.press('Enter');
     await expect(filters).toBeFocused(); await expect(filters).toHaveAttribute('aria-expanded', 'true');
-    await page.getByLabel(lang === 'en' ? 'Destination' : 'Negara tujuan', { exact: true }).selectOption('japan');
-    await page.getByRole('button', { name: lang === 'en' ? 'Apply filters' : 'Terapkan filter', exact: true }).click();
+    await page.getByLabel('Destination', { exact: true }).selectOption('japan');
+    await page.getByRole('button', { name: 'Apply filters', exact: true }).click();
     await expect(filters).toBeFocused();
-    await expect(page.getByRole('status')).toContainText(lang === 'en' ? 'Filters applied.' : 'Filter diterapkan.');
+    await expect(page.getByRole('status')).toContainText('Filters applied.');
     const source = calendar.filter(event => programs.find(p => p.id === event.programId)?.country === 'japan' && (event.kind === 'reference' ? event.months?.includes(4) : event.start! <= '2026-04-30' && event.end! >= '2026-04-01'));
     await expect(page.getByRole('article')).toHaveCount(source.length);
-    await page.getByRole('button', { name: lang === 'en' ? 'Remove filter Japan' : 'Hapus filter Jepang', exact: true }).click();
+    await page.getByRole('button', { name: 'Remove filter Japan', exact: true }).click();
     await expect(filters).toBeFocused();
     const input = page.getByRole('searchbox');
     await input.fill('KIP Kuliah'); await expect(input).toBeFocused();
     await expect(page.getByRole('article')).toHaveCount(2);
-    await page.getByRole('button', { name: lang === 'en' ? '7 Apr 2026, 1 dated events' : '7 Apr 2026, 1 jadwal bertanggal', exact: true }).click();
+    await page.getByRole('button', { name: '7 Apr 2026, 1 dated events', exact: true }).click();
     await expect(page.getByRole('article')).toHaveCount(1);
-    await expect(page.getByRole('article')).toHaveAccessibleName(calendar.find(event => event.id === 'kip-snbt-2026')!.title[lang]);
-    await page.getByRole('button', { name: lang === 'en' ? 'Show full month' : 'Lihat sebulan', exact: true }).click();
-    await expect(page.getByRole('heading', { name: lang === 'en' ? 'April 2026' : 'April 2026', exact: true })).toBeFocused();
-    await page.getByRole('button', { name: lang === 'en' ? 'Clear filters' : 'Hapus filter', exact: true }).click();
+    await expect(page.getByRole('article')).toHaveAccessibleName(calendar.find(event => event.id === 'kip-snbt-2026')!.title['en']);
+    await page.getByRole('button', { name: 'Show full month', exact: true }).click();
+    await expect(page.getByRole('heading', { name: 'April 2026', exact: true })).toBeFocused();
+    await page.getByRole('button', { name: 'Clear filters', exact: true }).click();
     await expect(input).toBeFocused(); await expect(input).toHaveValue('');
-    const official = page.getByRole('button', { name: lang === 'en' ? 'Official' : 'Resmi', exact: true });
+    const official = page.getByRole('button', { name: 'Official', exact: true });
     await official.focus(); await page.keyboard.press('Space'); await expect(official).toBeFocused();
     await expect(official).toHaveAttribute('aria-pressed', 'true');
-    await expect(page.getByRole('article').filter({ hasText: lang === 'en' ? '2026 PDF reference' : 'Referensi PDF 2026' }).first()).toBeVisible();
+    await expect(page.getByRole('article').filter({ hasText: '2026 PDF reference' }).first()).toBeVisible();
   });
 }
 
@@ -112,19 +112,19 @@ test('Calendar and related Opportunity entry points use the integrated public de
   expect(writes).toEqual([]); expect(errors).toEqual([]);
 });
 
-test('language and app motion settings retain the selected public Calendar month', async ({ page }) => {
+test('English-only preferences and app motion retain the selected public Calendar month', async ({ page }) => {
   await page.goto('/calendar?lang=en&year=2027&month=2&q=Swedish');
   await page.getByRole('button', { name: 'Account menu', exact: true }).click();
-  await page.getByRole('link', { name: 'Ganti ke Bahasa Indonesia', exact: true }).click();
-  await page.getByRole('button', { name: 'Tutup', exact: true }).click();
-  await expect(page.getByLabel('Tahun', { exact: true })).toHaveValue('2027');
-  await expect(page.getByLabel('Bulan', { exact: true })).toHaveValue('2');
+  await expect(page.getByRole('link', { name: /Bahasa|Switch to English/ })).toHaveCount(0);
+  await page.getByRole('button', { name: "Close", exact: true }).click();
+  await expect(page.getByLabel("Year", { exact: true })).toHaveValue('2027');
+  await expect(page.getByLabel("Month", { exact: true })).toHaveValue('2');
   await expect(page.getByRole('searchbox')).toHaveValue('Swedish');
-  await page.getByRole('button', { name: 'Menu akun', exact: true }).click();
-  await page.getByRole('button', { name: 'Kurangi animasi', exact: true }).click();
-  await page.getByRole('button', { name: 'Tutup', exact: true }).click();
-  await expect(page.getByLabel('Tahun', { exact: true })).toHaveValue('2027');
-  await expect(page.getByLabel('Bulan', { exact: true })).toHaveValue('2');
+  await page.getByRole('button', { name: "Account menu", exact: true }).click();
+  await page.getByRole('button', { name: "Reduce motion", exact: true }).click();
+  await page.getByRole('button', { name: "Close", exact: true }).click();
+  await expect(page.getByLabel("Year", { exact: true })).toHaveValue('2027');
+  await expect(page.getByLabel("Month", { exact: true })).toHaveValue('2');
   await expect(page.getByRole('searchbox')).toHaveValue('Swedish');
 });
 
@@ -143,10 +143,10 @@ test('missing Calendar documents report a localized error; retry reads the resto
   await page.goto('/support?lang=id');
   await sql("DELETE FROM catalog_documents WHERE id = 'calendar'");
   try {
-    await page.getByRole('link', { name: 'Kalender', exact: true }).click();
-    await expect(page.getByRole('alert')).toContainText('Kalender tidak dapat dimuat.');
-    await retryAfterRestore(page, 'Coba lagi', () => publish('restore'));
-    await expect(page.getByRole('heading', { name: 'Kalender', exact: true })).toBeVisible();
+    await page.getByRole('link', { name: "Calendar", exact: true }).click();
+    await expect(page.getByRole('alert')).toContainText("Could not load calendar.");
+    await retryAfterRestore(page, "Try again", () => publish('restore'));
+    await expect(page.getByRole('heading', { name: "Calendar", exact: true })).toBeVisible();
   } finally { await publish('restore'); }
 });
 
@@ -155,10 +155,10 @@ test('SSR missing Calendar document recovers during hydration without a retry cl
   try {
     await withHeldHydration(page, async release => {
       await page.goto('/calendar?lang=id', { waitUntil: 'commit' });
-      await expect(page.getByRole('alert')).toContainText('Kalender tidak dapat dimuat.');
+      await expect(page.getByRole('alert')).toContainText("Could not load calendar.");
       await publish('restore');
       release();
-      await expect(page.getByRole('heading', { name: 'Kalender', exact: true })).toBeVisible();
+      await expect(page.getByRole('heading', { name: "Calendar", exact: true })).toBeVisible();
       await expect(page.getByRole('alert')).toHaveCount(0);
     });
   } finally { await publish('restore'); }

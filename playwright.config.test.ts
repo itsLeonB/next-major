@@ -19,7 +19,7 @@ for (const project of ['public', 'features']) test(project + ' config never load
     assert.equal(config.use.deviceScaleFactor, 1);
     assert.equal(config.use.locale, 'en-GB');
     for (const name of ['trace', 'video', 'screenshot']) assert.equal(config.use[name], 'off');
-    assert.equal(config.snapshotPathTemplate, '{testDir}/reference/{arg}{ext}');
+    assert.equal(config.snapshotPathTemplate, '{testDir}/{arg}{ext}');
     assert.equal(config.expect.toHaveScreenshot.maxDiffPixels, 0);
     assert.equal(config.expect.toHaveScreenshot.animations, 'disabled');
     assert.deepEqual(config.projects.map(p => p.name), ['${project}']);
@@ -34,7 +34,8 @@ for (const project of ['public', 'features']) test(project + ' config never load
 });
 test('isolated runner accepts only bounded test filters and a single port', () => {
   expect(parseArgs(['--port', '4409', 'tests/login-focus-policy.spec.ts', '--grep', 'touch', '--project=public'])).toEqual({ port: 4409, publicationCheck: false, playwright: ['tests/login-focus-policy.spec.ts', '--grep', 'touch', '--project=public'] });
-  for (const arg of ['--suite', '--red', '--update-snapshots', '--retries=1', '--timeout=60000', '--workers=8', '--config=other.ts', '--repeat-each=2']) expect(() => parseArgs([arg])).toThrow();
+  expect(parseArgs(['--update-snapshots', 'tests/calendar.spec.ts']).playwright).toEqual(['--update-snapshots', 'tests/calendar.spec.ts']);
+  for (const arg of ['--suite', '--red', '--update-snapshots=all', '--retries=1', '--timeout=60000', '--workers=8', '--config=other.ts', '--repeat-each=2']) expect(() => parseArgs([arg])).toThrow();
   for (const port of ['0', '65535', '4409.5', 'invalid']) expect(() => parseArgs(['--port', port])).toThrow();
 });
 test('harness bare imports have direct dependency declarations', async () => {

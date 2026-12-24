@@ -13,79 +13,79 @@ test.use({ trace: 'off' });
 test.describe('private Calendar: mock Clerk sessions and local D1', () => {
   async function login(page: Page, student: string, lang = 'en', navigate = true) {
     await signInStudent(page, student, lang, navigate ? '/calendar?lang=' + lang + '&year=2026&month=7' : undefined);
-    await expect(page.getByRole('button', { name: lang === 'en' ? 'Account menu' : 'Menu akun', exact: true })).toBeVisible();
-    if (!navigate) await page.getByRole('link', { name: lang === 'en' ? 'Calendar' : 'Kalender', exact: true }).click();
-    await expect(page.getByRole('button', { name: lang === 'en' ? 'Personal' : 'Pribadi', exact: true })).toBeVisible();
+    await expect(page.getByRole('button', { name: 'Account menu', exact: true })).toBeVisible();
+    if (!navigate) await page.getByRole('link', { name: 'Calendar', exact: true }).click();
+    await expect(page.getByRole('button', { name: 'Personal', exact: true })).toBeVisible();
   }
   async function savePlan(page: Page, lang = 'en') {
     await page.goto('/explore?lang=' + lang);
-    await page.getByRole('button', { name: (lang === 'en' ? 'Save ' : 'Simpan ') + 'MEXT Scholarship', exact: true }).click();
-    await expect(page.getByRole('status').filter({ hasText: lang === 'en' ? 'Saved.' : 'Tersimpan.' })).toBeVisible();
+    await page.getByRole('button', { name: 'Save ' + 'MEXT Scholarship', exact: true }).click();
+    await expect(page.getByRole('status').filter({ hasText: 'Saved.' })).toBeVisible();
     await page.goto('/plans?lang=' + lang);
-    await page.getByRole('link', { name: lang === 'en' ? 'Open plan' : 'Buka rencana', exact: true }).click();
+    await page.getByRole('link', { name: 'Open plan', exact: true }).click();
     const plan = page.getByRole('dialog', { name: 'MEXT Scholarship', exact: true });
-    const target = plan.getByLabel(lang === 'en' ? 'Personal preparation target' : 'Target persiapan pribadi', { exact: true }).and(plan.locator('input'));
+    const target = plan.getByLabel('Personal preparation target', { exact: true }).and(plan.locator('input'));
     await target.fill('2026-07-15'); await expect(target).toBeEnabled();
     await page.keyboard.press('Escape');
   }
   async function add(page: Page, title = 'Education fair', { lang = 'en', linked = false, date = '2026-07-14', endDate = '2026-07-16', location = 'Hall & online', notes = 'Bring a CV.', url = 'https://example.org/fair' } = {}) {
-    await personal(page).getByRole('button', { name: lang === 'en' ? 'Add event' : 'Tambah acara', exact: true }).click();
+    await personal(page).getByRole('button', { name: 'Add event', exact: true }).click();
     const dialog = page.getByRole('dialog');
-    await dialog.getByRole('textbox', { name: lang === 'en' ? 'Event title' : 'Nama acara' }).fill(title);
-    await dialog.getByLabel(lang === 'en' ? 'Start date' : 'Tanggal mulai', { exact: false }).fill(date);
-    await dialog.getByLabel(lang === 'en' ? 'End date · optional' : 'Tanggal selesai · opsional', { exact: true }).fill(endDate);
+    await dialog.getByRole('textbox', { name: 'Event title' }).fill(title);
+    await dialog.getByLabel('Start date', { exact: false }).fill(date);
+    await dialog.getByLabel('End date · optional', { exact: true }).fill(endDate);
     if (linked) await dialog.getByRole('combobox').selectOption({ label: 'MEXT Scholarship' });
-    await dialog.getByRole('textbox', { name: lang === 'en' ? 'Location · optional' : 'Lokasi · opsional', exact: true }).fill(location);
-    await dialog.getByRole('textbox', { name: lang === 'en' ? 'Notes · optional' : 'Catatan · opsional', exact: true }).fill(notes);
-    await dialog.getByRole('textbox', { name: lang === 'en' ? 'Event link · optional' : 'Tautan acara · opsional', exact: true }).fill(url);
-    await dialog.getByRole('button', { name: lang === 'en' ? 'Save event' : 'Simpan acara', exact: true }).click();
+    await dialog.getByRole('textbox', { name: 'Location · optional', exact: true }).fill(location);
+    await dialog.getByRole('textbox', { name: 'Notes · optional', exact: true }).fill(notes);
+    await dialog.getByRole('textbox', { name: 'Event link · optional', exact: true }).fill(url);
+    await dialog.getByRole('button', { name: 'Save event', exact: true }).click();
     await expect(dialog).toHaveCount(0); await expect(eventCard(page,title)).toBeVisible();
   }
-  for (const lang of ['id','en'] as const) for (const width of [390,1440]) test(`combined target/task/events, CRUD/reload, keyboard and actual legacy content ${width}-${lang}`, async ({ page, studentA }) => {
+  for (const lang of ['en'] as const) for (const width of [390,1440]) test(`combined target/task/events, CRUD/reload, keyboard and actual legacy content ${width}-${lang}`, async ({ page, studentA }) => {
     await page.setViewportSize({ width,height: 900 }); await page.emulateMedia({ reducedMotion: 'reduce' });
     await login(page,studentA!,lang); await savePlan(page,lang);
-    const tasks = page.getByRole('region', { name: /My personal tasks|Tugas pribadiku/ });
-    await tasks.getByRole('button', { name: lang === 'en' ? 'Add task' : 'Tambah tugas', exact: true }).click();
+    const tasks = page.getByRole('region', { name: /My personal tasks/ });
+    await tasks.getByRole('button', { name: 'Add task', exact: true }).click();
     let dialog = page.getByRole('dialog');
-    await dialog.getByRole('textbox', { name: lang === 'en' ? 'Task title' : 'Nama tugas' }).fill('Book my IELTS test');
-    await dialog.getByLabel(lang === 'en' ? 'Due date · optional' : 'Tanggal target · opsional', { exact: true }).fill('2026-07-15');
+    await dialog.getByRole('textbox', { name: 'Task title' }).fill('Book my IELTS test');
+    await dialog.getByLabel('Due date · optional', { exact: true }).fill('2026-07-15');
     await dialog.getByRole('combobox').selectOption({ label: 'MEXT Scholarship' });
-    await dialog.getByRole('textbox', { name: lang === 'en' ? 'Notes · optional' : 'Catatan · opsional', exact: true }).fill('Confirm language requirements.');
-    await dialog.getByRole('button', { name: lang === 'en' ? 'Save task' : 'Simpan tugas', exact: true }).click(); await expect(dialog).toHaveCount(0);
+    await dialog.getByRole('textbox', { name: 'Notes · optional', exact: true }).fill('Confirm language requirements.');
+    await dialog.getByRole('button', { name: 'Save task', exact: true }).click(); await expect(dialog).toHaveCount(0);
     await page.goto('/calendar?lang=' + lang + '&year=2026&month=7');
     await add(page,'Education fair',{ lang,linked: true });
     // Freeze only the saved-reference display, not Clerk login or app writes.
     await page.clock.setFixedTime(new Date('2026-07-01T05:00:00Z'));
-    await page.getByRole('button',{ name: lang === 'en' ? 'Show full month' : 'Lihat sebulan',exact: true }).click();
+    await page.getByRole('button',{ name: 'Show full month',exact: true }).click();
     await expect(personal(page).getByRole('article')).toHaveCount(3);
     // Check source isolation and paint the full month without reusing the selected day's card.
-    await page.getByRole('button', { name: lang === 'en' ? 'Official' : 'Resmi', exact: true }).click();
+    await page.getByRole('button', { name: 'Official', exact: true }).click();
     await expect(personal(page)).toHaveCount(0);
-    await page.getByRole('button', { name: lang === 'en' ? 'All' : 'Semua', exact: true }).click();
+    await page.getByRole('button', { name: 'All', exact: true }).click();
     await expect(personal(page).getByRole('article')).toHaveCount(3);
     await expect(personal(page)).toContainText('MEXT Scholarship'); await expect(personal(page)).toContainText('Book my IELTS test');
     await page.evaluate(() => document.fonts.ready);
     const card = eventCard(page); await card.scrollIntoViewIfNeeded();
     await card.evaluate(element => { const y = element.getBoundingClientRect().y; (element as HTMLElement).style.position = 'relative'; (element as HTMLElement).style.top = `${Math.floor(y)-y}px`; });
     const box = await card.boundingBox(), provenance = await card.locator('.calendar-provenance').boundingBox();
-    expect(await page.screenshot({ animations: 'disabled', style: '.topbar{visibility:hidden}', clip: { x: box!.x,y: box!.y,width: box!.width,height: provenance!.y + provenance!.height - box!.y } })).toMatchSnapshot(['personal-calendar', `${width}-${lang}-content.png`]);
-    const edit = card.getByRole('button', { name: lang === 'en' ? 'Edit event' : 'Edit acara',exact: true });
-    await page.getByRole('button', { name: lang === 'en' ? 'Personal' : 'Pribadi', exact: true }).click();
+    expect(await page.screenshot({ animations: 'disabled', style: '.topbar{visibility:hidden}', clip: { x: box!.x,y: box!.y,width: box!.width,height: provenance!.y + provenance!.height - box!.y } })).toMatchSnapshot(['reference', 'personal-calendar', `${width}-${lang}-content.png`]);
+    const edit = card.getByRole('button', { name: 'Edit event',exact: true });
+    await page.getByRole('button', { name: 'Personal', exact: true }).click();
     const title = card.getByRole('button', { name: 'Education fair', exact: true });
     await title.click(); dialog = page.getByRole('dialog');
-    const popup = await dialog.boundingBox(), note = await dialog.getByLabel(lang === 'en' ? 'Notes · optional' : 'Catatan · opsional',{ exact: true }).boundingBox();
-    expect(await page.screenshot({ animations: 'disabled',clip: { x: popup!.x,y: popup!.y,width: popup!.width,height: note!.y-popup!.y } })).toMatchSnapshot(['personal-calendar', `${width}-${lang}-edit-fields.png`]);
+    const popup = await dialog.boundingBox(), note = await dialog.getByLabel('Notes · optional',{ exact: true }).boundingBox();
+    expect(await page.screenshot({ animations: 'disabled',clip: { x: popup!.x,y: popup!.y,width: popup!.width,height: note!.y-popup!.y } })).toMatchSnapshot(['reference', 'personal-calendar', `${width}-${lang}-edit-fields.png`]);
     await page.clock.setSystemTime(new Date());
     await page.keyboard.press('Escape'); await expect(title).toBeFocused();
     await edit.click(); await expect(dialog).toBeVisible();
     await page.keyboard.press('Escape'); await expect(edit).toBeFocused();
     await edit.click();
-    await dialog.getByRole('textbox',{ name: lang === 'en' ? 'Event title' : 'Nama acara' }).fill('Changed fair');
-    await dialog.getByRole('button',{ name: lang === 'en' ? 'Save event' : 'Simpan acara',exact: true }).click(); await expect(dialog).toHaveCount(0);
+    await dialog.getByRole('textbox',{ name: 'Event title' }).fill('Changed fair');
+    await dialog.getByRole('button',{ name: 'Save event',exact: true }).click(); await expect(dialog).toHaveCount(0);
     await page.reload(); await expect(eventCard(page,'Changed fair')).toContainText('Bring a CV.');
-    await eventCard(page,'Changed fair').getByRole('button',{ name: lang === 'en' ? 'Delete event' : 'Hapus acara',exact: true }).click();
-    await expect(page.getByRole('dialog').getByRole('button',{ name: lang === 'en' ? 'Cancel' : 'Batal',exact: true })).toBeFocused();
-    await page.getByRole('dialog').getByRole('button',{ name: lang === 'en' ? 'Delete' : 'Hapus',exact: true }).click();
+    await eventCard(page,'Changed fair').getByRole('button',{ name: 'Delete event',exact: true }).click();
+    await expect(page.getByRole('dialog').getByRole('button',{ name: 'Cancel',exact: true })).toBeFocused();
+    await page.getByRole('dialog').getByRole('button',{ name: 'Delete',exact: true }).click();
     await expect(page.getByRole('dialog')).toHaveCount(0); await page.reload(); await expect(eventCard(page,'Changed fair')).toHaveCount(0);
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
   });
