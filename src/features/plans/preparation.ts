@@ -17,11 +17,11 @@ export function preparationProgress(checks: Checks, state: PlanState) {
 }
 
 export const LEVELS = [
-  { id: 'Penjelajah', en: 'Explorer', xp: 0 },
-  { id: 'Punya arah', en: 'Finding direction', xp: 30 },
-  { id: 'Pencari peluang', en: 'Opportunity seeker', xp: 80 },
-  { id: 'Perencana', en: 'Planner', xp: 125 },
-  { id: 'Pembuka jalan', en: 'Pathfinder', xp: 160 },
+  { name: 'Explorer', xp: 0 },
+  { name: 'Finding direction', xp: 30 },
+  { name: 'Opportunity seeker', xp: 80 },
+  { name: 'Planner', xp: 125 },
+  { name: 'Pathfinder', xp: 160 },
 ] as const;
 export function levelInfo(xp: number) {
   let level = 0;

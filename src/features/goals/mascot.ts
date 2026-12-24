@@ -4,7 +4,7 @@ export function majoSVG(pose: MascotPose = 'wave', uniqueId = 'majo') {
   const allowed = ['wave', 'study', 'search', 'plan', 'celebrate', 'rest'];
   if (!allowed.includes(pose)) pose = 'wave';
   const uid = String(uniqueId).replace(/[^a-zA-Z0-9_-]/g, '') || 'majo';
-  const descriptions = {wave:'Majo menyapa dan siap membantu',study:'Majo membaca buku',search:'Majo mencari peluang dengan kaca pembesar',plan:'Majo menyiapkan rencana',celebrate:'Majo merayakan langkah yang selesai',rest:'Majo beristirahat dengan tenang'};
+  const descriptions = {wave:'Majo waves and is ready to help',study:'Majo reads a book',search:'Majo looks for opportunities with a magnifying glass',plan:'Majo prepares a plan',celebrate:'Majo celebrates a completed step',rest:'Majo rests quietly'};
   const happy = pose === 'celebrate';
   const resting = pose === 'rest';
   const eyes = resting ? '<path d="M72 94q7 6 14 0m28 0q7 6 14 0" fill="none" stroke="#39251F" stroke-width="3.8" stroke-linecap="round"/>' : happy ? '<path d="M72 96q7-10 14 0m28 0q7-10 14 0" fill="none" stroke="#39251F" stroke-width="3.8" stroke-linecap="round"/>' : '<g class="majo-eyes"><ellipse cx="79" cy="94" rx="5.2" ry="6" fill="#39251F"/><ellipse cx="121" cy="94" rx="5.2" ry="6" fill="#39251F"/><circle cx="77.4" cy="91.7" r="1.9" fill="white"/><circle cx="119.4" cy="91.7" r="1.9" fill="white"/></g>';

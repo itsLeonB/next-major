@@ -60,8 +60,8 @@ test('formatting cannot move date-only records across time zones; today uses the
   try {
     for (const zone of ['Pacific/Kiritimati','America/Los_Angeles','Asia/Jakarta']) {
       process.env.TZ = zone;
-      expect(formatDate('2026-07-01','en')).toBe('1 Jul 2026');
-      expect(formatDate('2028-02-29','id')).toBe('29 Feb 2028');
+      expect(formatDate('2026-07-01')).toBe('1 Jul 2026');
+      expect(formatDate('2028-02-29')).toBe('29 Feb 2028');
       expect(localToday(new Date(2026, 6, 1, 0, 1))).toBe('2026-07-01');
     }
   } finally { if (previous === undefined) delete process.env.TZ; else process.env.TZ = previous; }

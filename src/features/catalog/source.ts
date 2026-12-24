@@ -8,7 +8,7 @@ export const httpsURL = z.url().refine(value => {
 export const sourceID = z.string().min(1).max(180).regex(/^[a-z0-9]+(?:-[a-z0-9]+)*$/);
 export const assetName = z.string().regex(/^[a-zA-Z0-9][a-zA-Z0-9_-]*(?:\.(?:png|jpg|jpeg|webp|svg))?$/);
 const degree = z.enum(['S1', 'S2', 'S3']);
-const translation = z.looseObject({
+const englishContent = z.looseObject({
   provider: z.string(), funding: z.string(), fundingTag: z.string(), summary: z.string().min(1),
   cardSummary: z.string().min(1), requirements: z.array(z.string().min(1)).min(1),
   studyType: z.string().optional(), note: z.string().optional(),
@@ -19,7 +19,7 @@ export const opportunitySource = z.looseObject({
   levels: z.array(degree), funding: z.string(), fundingTag: z.string(),
   summary: z.string().min(1), cardSummary: z.string().min(1), requirements: z.array(z.string().min(1)).min(1),
   url: httpsURL, logo: assetName, logoLabel: z.string(), logoDark: z.boolean().optional(),
-  studyType: z.string(), note: z.string().optional(), en: translation,
+  studyType: z.string(), note: z.string().optional(), en: englishContent,
   city: z.string().optional(), rankingAliases: z.array(z.string()).optional(),
   qsRank: z.string().optional(), qsRankNumber: z.number().int().positive().optional(),
   qsYear: z.number().int().optional(), qsSource: httpsURL.optional(),
@@ -37,9 +37,7 @@ export const opportunitySource = z.looseObject({
 export const countrySource = z.looseObject({ name: z.string().min(1), en: z.string().min(1), tagline: z.string().optional(), taglineEn: z.string().optional(), alt: z.string().optional(), altEn: z.string().optional() });
 export type OpportunitySource = z.infer<typeof opportunitySource>;
 export type CountrySource = z.infer<typeof countrySource>;
-export const catalogInput = z.strictObject({ language: z.enum(['id', 'en']) });
-export type Language = z.infer<typeof catalogInput>['language'];
-
+export const catalogInput = z.strictObject({});
 export const catalogSearch = z.object({
   q: z.string().max(250).catch('').default(''), country: sourceID.or(z.literal('')).catch('').default(''),
   degree: degree.or(z.literal('')).catch('').default(''), type: z.enum(['all', 'scholarship', 'university']).catch('all').default('all'),

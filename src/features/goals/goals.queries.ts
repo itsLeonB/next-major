@@ -1,10 +1,10 @@
 import { queryOptions } from '@tanstack/react-query';
 import { getGoals } from './goals.functions';
 import { getCatalog } from '../catalog/catalog.functions';
-import { catalogSearch, type Language } from '../catalog/source';
-export const homeCatalogQuery = (language: Language) => queryOptions({
-  queryKey: ['catalog', 'home', language],
-  queryFn: ({ signal }) => getCatalog({ data: { language, filters: catalogSearch.parse({}) }, signal }),
+import { catalogSearch } from '../catalog/source';
+export const homeCatalogQuery = () => queryOptions({
+  queryKey: ['catalog', 'home'],
+  queryFn: ({ signal }) => getCatalog({ data: { filters: catalogSearch.parse({}) }, signal }),
   retry: false, refetchOnReconnect: false,
 });
 export const goalsQuery = (sessionId: string) => queryOptions({

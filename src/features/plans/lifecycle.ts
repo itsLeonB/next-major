@@ -30,8 +30,8 @@ export const lifecycleInput = z.discriminatedUnion('action', [
 export function canSubmit(date: string, timeZone: string, now = new Date()) {
   try { return isValidDate(date) && date <= localDay(timeZone, now); } catch { return false; }
 }
-export function displayPlanDate(value: string, language: 'id' | 'en') {
-  if (!isValidDate(value)) return language === 'en' ? 'Not set' : 'Belum ditentukan';
+export function displayPlanDate(value: string) {
+  if (!isValidDate(value)) return 'Not set';
   const [year, month, day] = value.split('-').map(Number);
-  return new Intl.DateTimeFormat(language === 'en' ? 'en-GB' : 'id-ID', { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC' }).format(new Date(Date.UTC(year, month - 1, day)));
+  return new Intl.DateTimeFormat('en-GB', { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC' }).format(new Date(Date.UTC(year, month - 1, day)));
 }

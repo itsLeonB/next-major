@@ -42,9 +42,9 @@ export async function buildCatalog(source = 'assets/catalog', output = 'assets/c
     const country = (countries as Record<string, { en: string }>)[countryID]!.en;
     const card: PublicOpportunity = {
       id: opportunity.id, name: opportunity.name, provider: related[0]!.name, type: 'scholarship',
-      countryID, country, countryEnglish: country, levels: opportunity.levels,
+      countryID, country, levels: opportunity.levels,
       funding: opportunity.funding, fundingTag: opportunity.funding,
-      summary: opportunity.description, cardSummary: opportunity.description, englishSummary: opportunity.description,
+      summary: opportunity.description, cardSummary: opportunity.description,
       requirements: ['Check current eligibility and application requirements on the official website.'],
       studyType: '', url: opportunity.website, logoLabel: opportunity.name,
       logoPath: opportunity.logo ? staticLogo(opportunity.logo).path : '/assets/brand.svg',

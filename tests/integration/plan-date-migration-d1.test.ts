@@ -55,8 +55,8 @@ test('populated pre-date D1 Plans retain personal data and render unknown submis
       expect(await readProgress(db, owner)).toMatchObject({ xp: 50, submissionRecorded: state === 'submitted' && !archived });
       if (state === 'submitted') {
         // PlanCard and SubmissionBanner both use this production display boundary.
-        expect(displayPlanDate(plan.submittedAt, 'id')).toBe('Belum ditentukan');
-        expect(displayPlanDate(plan.submittedAt, 'en')).toBe('Not set');
+        expect(displayPlanDate(plan.submittedAt)).toBe("Not set");
+        expect(displayPlanDate(plan.submittedAt)).toBe('Not set');
       }
     }
     expect(await rows()).toEqual(after);

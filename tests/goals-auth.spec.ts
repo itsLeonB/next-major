@@ -14,21 +14,19 @@ test.describe('mock Clerk study goals with local D1', () => {
     await signInStudent(page, student, 'en', '/explore?lang=en');
     await expect(page.getByRole('link', { name: link, exact: true })).toBeVisible();
   }
-  test('first mock Clerk login and reload keep public Indonesian and motion choices until the first preference save', async ({ page, studentA }) => {
-    await signInStudent(page, studentA, 'id', '/explore?lang=id&motion=off');
-    await page.getByRole('link', { name: 'Rencanaku', exact: true }).click();
-    await expect(page.locator('html')).toHaveAttribute('lang', 'id');
+  test('first mock Clerk login and reload ignore obsolete language choices and retain motion', async ({ page, studentA }) => {
+    await signInStudent(page, studentA, 'en', '/explore?lang=id&motion=off');
+    await page.getByRole('link', { name: 'My plans', exact: true }).click();
+    await expect(page.locator('html')).toHaveAttribute('lang', 'en');
     await expect(page.locator('body')).toHaveAttribute('data-motion', 'off');
     await page.reload();
-    await expect(page.locator('html')).toHaveAttribute('lang', 'id');
-    await expect(page.locator('body')).toHaveAttribute('data-motion', 'off');
+    await expect(page.locator('html')).toHaveAttribute('lang', 'en');
     await page.goto('/settings?lang=id&motion=off');
-    await expect(page.getByRole('combobox', { name: 'Bahasa tampilan', exact: true })).toHaveValue('id');
-    await expect(page.getByRole('checkbox', { name: /^Kurangi animasi\b/ })).toBeChecked();
-    await page.getByRole('button', { name: 'Simpan pengaturan', exact: true }).click();
-    await expect(page.getByRole('status').filter({ hasText: 'Pengaturan tersimpan di server.' })).toBeVisible();
-    await page.goto('/settings?lang=en&motion=on');
-    await expect(page.locator('html')).toHaveAttribute('lang', 'id');
+    await expect(page.getByRole('checkbox', { name: /^Reduce motion\b/ })).toBeChecked();
+    await page.getByRole('button', { name: 'Save preferences', exact: true }).click();
+    await expect(page.getByRole('status').filter({ hasText: 'Preferences saved on the server.' })).toBeVisible();
+    await page.goto('/settings?lang=id&motion=on');
+    await expect(page.locator('html')).toHaveAttribute('lang', 'en');
     await expect(page.locator('body')).toHaveAttribute('data-motion', 'off');
   });
   async function fillProfile(page: Page, name = 'Maya') {
@@ -41,7 +39,7 @@ test.describe('mock Clerk study goals with local D1', () => {
     await page.getByRole('checkbox', { name: 'Canada', exact: true }).check();
   }
   const confirmed = (page: Page) => expect(page.getByRole('status').filter({ hasText: 'Profile saved on the server.' })).toBeVisible();
-  for (const lang of ['id','en']) for (const width of [390,1440]) test('profile, Home hero, language and app/device motion: ' + width + '-' + lang, async ({ page, studentA }) => {
+  for (const lang of ['en']) for (const width of [390,1440]) test('profile, Home hero, language and app/device motion: ' + width + '-' + lang, async ({ page, studentA }) => {
     await page.setViewportSize({ width, height: 900 });
     await page.emulateMedia({ reducedMotion: 'reduce' });
     await login(page, studentA!); await fillProfile(page);
@@ -50,30 +48,29 @@ test.describe('mock Clerk study goals with local D1', () => {
     await confirmed(page);
     await expect(page.getByRole('button', { name: 'Save profile', exact: true })).toBeFocused();
     await page.goto('/settings?lang=en');
-    await page.getByRole('combobox', { name: 'Display language', exact: true }).selectOption(lang);
     await page.getByRole('checkbox', { name: /^Reduce motion\b/ }).check();
     await page.getByRole('button', { name: 'Save preferences', exact: true }).click();
     await expect(page.locator('html')).toHaveAttribute('lang', lang);
     await expect(page.locator('body')).toHaveAttribute('data-motion', 'off');
-    await expect(page.getByRole('status').filter({ hasText: lang === 'en' ? 'Preferences saved on the server.' : 'Pengaturan tersimpan di server.' })).toBeVisible();
+    await expect(page.getByRole('status').filter({ hasText: 'Preferences saved on the server.' })).toBeVisible();
     await page.goto('/profile?lang=' + lang);
-    await expect(page.getByRole('combobox', { name: lang === 'en' ? 'Degree level' : 'Jenjang tujuan', exact: true }).locator('../..')).toHaveScreenshot(['home', `${width}-${lang}-profile-controls.png`]);
+    await expect(page.getByRole('combobox', { name: 'Degree level', exact: true }).locator('../..')).toHaveScreenshot(['home', `${width}-${lang}-profile-controls.png`]);
     await page.goto('/settings?lang=' + lang);
-    await expect(page.getByRole('checkbox', { name: lang === 'en' ? /^Reduce motion\b/ : /^Kurangi animasi\b/ }).locator('..')).toHaveScreenshot(['home', `${width}-${lang}-settings-controls.png`]);
+    await expect(page.getByRole('checkbox', { name: (/^Reduce motion\b/) }).locator('..')).toHaveScreenshot(['home', `${width}-${lang}-settings-controls.png`]);
     await page.goto('/?lang=' + lang);
     await expect(page.getByText('Welcome, Maya.', { exact: true }).or(page.getByText('Selamat datang, Maya.', { exact: true }))).toBeVisible();
-    await expect(page.getByRole('region', { name: lang === 'en' ? 'Journey passport' : 'Paspor perjalanan', exact: true })).toContainText('30 XP');
+    await expect(page.getByRole('region', { name: 'Journey passport', exact: true })).toContainText('30 XP');
     await expect(page.locator('.home-hero')).toHaveScreenshot(['home', `${width}-${lang}-goals-hero.png`]);
     await page.reload();
     await expect(page.locator('html')).toHaveAttribute('lang', lang);
     await expect(page.locator('body')).toHaveAttribute('data-motion', 'off');
     await page.emulateMedia({ reducedMotion: 'no-preference' });
-    const greet = page.getByRole('button', { name: lang === 'en' ? 'Say hello to Majo' : 'Sapa Majo', exact: true });
+    const greet = page.getByRole('button', { name: 'Say hello to Majo', exact: true });
     await greet.click();
     expect(await greet.evaluate(el => el.getAnimations({ subtree: true }).length)).toBe(0);
     expect(await page.evaluate(() => localStorage.getItem('nextmajor_journey_v7'))).toBeNull();
   });
-  for (const lang of ['id','en']) for (const width of [390,1440]) test(`whole retained private Home agenda Passport and Plans ${width}-${lang}`, async ({ page, studentA }) => {
+  for (const lang of ['en']) for (const width of [390,1440]) test(`whole retained private Home agenda Passport and Plans ${width}-${lang}`, async ({ page, studentA }) => {
     await page.setViewportSize({ width, height: 900 }); await page.emulateMedia({ reducedMotion: 'reduce' });
     await login(page, studentA!); await fillProfile(page);
     await page.clock.setFixedTime(new Date('2026-07-01T05:00:00Z'));
@@ -89,33 +86,33 @@ test.describe('mock Clerk study goals with local D1', () => {
     await expect(page.getByRole('status').filter({ hasText: 'Target updated' })).toBeVisible();
     const planPath = new URL(page.url()).pathname;
     await page.goto('/?lang=' + lang);
-    await expect(page.getByRole('heading', { name: lang === 'en' ? 'Your upcoming targets' : 'Target terdekatmu', exact: true })).toBeVisible();
-    await expect(page.getByRole('region', { name: lang === 'en' ? 'Journey passport' : 'Paspor perjalanan', exact: true })).toContainText('70 XP');
+    await expect(page.getByRole('heading', { name: 'Your upcoming targets', exact: true })).toBeVisible();
+    await expect(page.getByRole('region', { name: 'Journey passport', exact: true })).toContainText('70 XP');
     await page.evaluate(() => document.fonts.ready);
     await expect(page.getByRole('main')).toHaveScreenshot(['retained', `${width}-${lang}-planned-home.png`]);
-    await expect(page.getByRole('heading', { name: lang === 'en' ? 'Your upcoming targets' : 'Target terdekatmu', exact: true }).locator('..').locator('..').locator('..')).toHaveScreenshot(['retained', `${width}-${lang}-planned-agenda.png`]);
-    await expect(page.getByRole('link').filter({ hasText: lang === 'en' ? 'Choose opportunities' : 'Pilih peluang' })).toHaveAttribute('href', /\/explore/);
-    for (const stage of [lang === 'en' ? 'Prepare applications' : 'Siapkan aplikasi', lang === 'en' ? 'Record submission' : 'Catat pengiriman']) await expect(page.getByRole('link').filter({ hasText: stage })).toHaveAttribute('href', new RegExp(planPath));
-    await page.getByRole('button', { name: lang === 'en' ? 'Guide' : 'Panduan', exact: true }).filter({ visible: true }).click();
-    await expect(page.getByRole('dialog').getByRole('link', { name: lang === 'en' ? 'Continue journey' : 'Lanjutkan perjalanan', exact: true })).toHaveAttribute('href', new RegExp(planPath));
+    await expect(page.getByRole('heading', { name: 'Your upcoming targets', exact: true }).locator('..').locator('..').locator('..')).toHaveScreenshot(['retained', `${width}-${lang}-planned-agenda.png`]);
+    await expect(page.getByRole('link').filter({ hasText: 'Choose opportunities' })).toHaveAttribute('href', /\/explore/);
+    for (const stage of ['Prepare applications', 'Record submission']) await expect(page.getByRole('link').filter({ hasText: stage })).toHaveAttribute('href', new RegExp(planPath));
+    await page.getByRole('button', { name: 'Guide', exact: true }).filter({ visible: true }).click();
+    await expect(page.getByRole('dialog').getByRole('link', { name: 'Continue journey', exact: true })).toHaveAttribute('href', new RegExp(planPath));
     await page.keyboard.press('Escape');
     await page.setViewportSize({ width, height: 2400 });
-    await page.getByRole('button', { name: lang === 'en' ? 'View achievements' : 'Lihat pencapaian', exact: true }).click();
+    await page.getByRole('button', { name: 'View achievements', exact: true }).click();
     await expect(page.getByRole('dialog')).toContainText('1/5');
     await expect(page.locator('.catalog-modal-body')).toHaveScreenshot(['retained', `${width}-${lang}-planned-passport.png`]);
     await page.keyboard.press('Escape'); await page.setViewportSize({ width, height: 900 });
     await page.goto('/plans?lang=' + lang);
     await expect(page.getByRole('article')).toHaveCount(1);
-    await expect(page.getByRole('region', { name: /My personal tasks|Tugas pribadiku/ })).toContainText(lang === 'en' ? 'One small task for your next step.' : 'Satu tugas kecil untuk langkah berikutnya.');
+    await expect(page.getByRole('region', { name: /My personal tasks/ })).toContainText('One small task for your next step.');
     // The original same-document Plans capture starts at the workspace, not its outer margin.
     await page.locator('.workspace').evaluate(element => window.scrollTo({ top: element.getBoundingClientRect().top + scrollY, behavior: 'instant' }));
     await expect(page.getByRole('main')).toHaveScreenshot(['retained', `${width}-${lang}-planned-plans.png`]);
     await expect(page.locator('.catalog-header')).toHaveScreenshot(['retained', `${width}-${lang}-planned-header.png`]);
     await expect(page.getByRole('main').locator('footer').last()).toHaveScreenshot(['retained', `${width}-${lang}-planned-footer.png`]);
-    await expect(page.getByRole('button', { name: lang === 'en' ? 'Download personal calendar' : 'Unduh kalender pribadi', exact: true })).toBeVisible();
-    await page.getByRole('button', { name: lang === 'en' ? 'Add plan' : 'Tambah rencana', exact: true }).click();
-    await expect(page.getByRole('dialog')).toContainText(lang === 'en' ? 'Find in the catalog' : 'Cari di katalog');
-    await expect(page.getByRole('dialog')).toContainText(lang === 'en' ? 'Add your own opportunity' : 'Tambahkan peluang sendiri');
+    await expect(page.getByRole('button', { name: 'Download personal calendar', exact: true })).toBeVisible();
+    await page.getByRole('button', { name: 'Add plan', exact: true }).click();
+    await expect(page.getByRole('dialog')).toContainText('Find in the catalog');
+    await expect(page.getByRole('dialog')).toContainText('Add your own opportunity');
   });
 
   test('duplicate saves and stale edits keep one award; another mock Clerk session loads confirmed goals', async ({ page, browser, studentA }) => {
@@ -177,25 +174,25 @@ test.describe('mock Clerk study goals with local D1', () => {
     await expect(page.getByRole('region', { name: 'Journey passport', exact: true })).toContainText('95 XP');
     await expect(page.locator('.home-hero')).toHaveScreenshot(['home', '1440-en-ready-hero.png']);
   });
-  for (const lang of ['id','en']) test(`Home submission next action opens the submitted filter ${lang}`, async ({ page, studentA }) => {
+  for (const lang of ['en']) test(`Home submission next action opens the submitted filter ${lang}`, async ({ page, studentA }) => {
     await signInStudent(page, studentA, lang, '/explore?lang=' + lang);
     await page.clock.setFixedTime(new Date('2026-07-01T05:00:00Z'));
-    await expect(page.getByRole('link', { name: lang === 'en' ? 'My plans' : 'Rencanaku', exact: true })).toBeVisible();
-    await page.getByRole('button', { name: (lang === 'en' ? 'Save ' : 'Simpan ') + 'MEXT Scholarship', exact: true }).click();
-    await expect(page.getByRole('status').filter({ hasText: lang === 'en' ? 'Saved.' : 'Tersimpan.' })).toBeVisible();
-    await page.getByRole('button', { name: (lang === 'en' ? 'Open plan ' : 'Buka rencana ') + 'MEXT Scholarship', exact: true }).click();
-    await page.getByRole('button', { name: lang === 'en' ? 'Record submission' : 'Catat pengiriman', exact: true }).click();
-    await page.getByLabel(lang === 'en' ? 'Date you submitted the application' : 'Tanggal kamu mengirim aplikasi', { exact: true }).fill('2026-07-01');
-    await page.getByRole('checkbox', { name: lang === 'en' ? /^I have submitted my application through the official portal\./ : /^Saya sudah mengirim aplikasi di portal resmi\./ }).check();
-    await page.getByRole('button', { name: lang === 'en' ? 'Save submission' : 'Simpan pengiriman', exact: true }).click();
-    await expect(page.getByRole('button', { name: lang === 'en' ? 'Correct submission status' : 'Koreksi status pengiriman', exact: true })).toBeVisible();
+    await expect(page.getByRole('link', { name: 'My plans', exact: true })).toBeVisible();
+    await page.getByRole('button', { name: 'Save ' + 'MEXT Scholarship', exact: true }).click();
+    await expect(page.getByRole('status').filter({ hasText: 'Saved.' })).toBeVisible();
+    await page.getByRole('button', { name: 'Open plan ' + 'MEXT Scholarship', exact: true }).click();
+    await page.getByRole('button', { name: 'Record submission', exact: true }).click();
+    await page.getByLabel('Date you submitted the application', { exact: true }).fill('2026-07-01');
+    await page.getByRole('checkbox', { name: (/^I have submitted my application through the official portal\./) }).check();
+    await page.getByRole('button', { name: 'Save submission', exact: true }).click();
+    await expect(page.getByRole('button', { name: 'Correct submission status', exact: true })).toBeVisible();
     await page.goto('/?lang=' + lang);
-    await page.getByRole('link', { name: lang === 'en' ? 'View submissions' : 'Lihat pengiriman', exact: true }).click();
+    await page.getByRole('link', { name: 'View submissions', exact: true }).click();
     await expect(page).toHaveURL(/\/plans\?.*status=submitted/);
-    await expect(page.getByRole('group', { name: lang === 'en' ? 'Plan status' : 'Status rencana', exact: true }).getByRole('button', { name: lang === 'en' ? 'Submitted' : 'Terkirim', exact: true })).toHaveAttribute('aria-pressed', 'true');
-    await page.getByRole('article').getByRole('link', { name: lang === 'en' ? 'Open plan' : 'Buka rencana', exact: true }).click();
-    await page.getByRole('button', { name: lang === 'en' ? 'Done for now' : 'Selesai untuk sekarang', exact: true }).click();
-    await expect(page.getByRole('group', { name: lang === 'en' ? 'Plan status' : 'Status rencana', exact: true }).getByRole('button', { name: lang === 'en' ? 'Submitted' : 'Terkirim', exact: true })).toHaveAttribute('aria-pressed', 'true');
+    await expect(page.getByRole('group', { name: 'Plan status', exact: true }).getByRole('button', { name: 'Submitted', exact: true })).toHaveAttribute('aria-pressed', 'true');
+    await page.getByRole('article').getByRole('link', { name: 'Open plan', exact: true }).click();
+    await page.getByRole('button', { name: 'Done for now', exact: true }).click();
+    await expect(page.getByRole('group', { name: 'Plan status', exact: true }).getByRole('button', { name: 'Submitted', exact: true })).toHaveAttribute('aria-pressed', 'true');
   });
 
   test('failed profile save retains the draft and confirmed Home values until retry succeeds', async ({ page, context, studentA }) => {
@@ -256,7 +253,6 @@ test.describe('mock Clerk study goals with local D1', () => {
     if (kind === 'profile') await fillProfile(page, 'Pending A');
     else {
       await page.goto('/settings?lang=en');
-      await page.getByRole('combobox', { name: 'Display language', exact: true }).selectOption('id');
       await page.getByRole('checkbox', { name: /^Reduce motion\b/ }).check();
     }
     const documentOrigin = await page.evaluate(() => performance.timeOrigin);
@@ -298,7 +294,6 @@ test.describe('mock Clerk study goals with local D1', () => {
       await expect(page.getByRole('status').filter({ hasText: 'Profile saved on the server.' })).toHaveCount(0);
       await page.reload(); await expect(page.getByRole('textbox', { name: 'Preferred name', exact: true })).toHaveValue('');
       await page.goto('/settings?lang=en');
-      await expect(page.getByRole('combobox', { name: 'Display language', exact: true })).toHaveValue('en');
       await expect(page.getByRole('checkbox', { name: /^Reduce motion\b/ })).not.toBeChecked();
       await expect(page.locator('html')).toHaveAttribute('lang','en'); await expect(page.locator('body')).toHaveAttribute('data-motion','on');
       if (phase === 'after-response') {
@@ -311,8 +306,7 @@ test.describe('mock Clerk study goals with local D1', () => {
           await expect(page.getByRole('checkbox', { name: 'Canada', exact: true })).toBeChecked();
         } else {
           await signInStudent(page, studentA, 'id', '/settings?lang=id');
-          await expect(page.getByRole('combobox', { name: 'Bahasa tampilan', exact: true })).toHaveValue('id');
-          await expect(page.getByRole('checkbox', { name: /^Kurangi animasi\b/ })).toBeChecked();
+          await expect(page.getByRole('checkbox', { name: /^Reduce motion\b/ })).toBeChecked();
           await expect(page.locator('body')).toHaveAttribute('data-motion', 'off');
         }
       }
@@ -342,19 +336,17 @@ test.describe('mock Clerk study goals with local D1', () => {
 
   test('failed preference saves keep choices without applying them or replaying writes on reconnect', async ({ page, context, studentA }) => {
     await login(page, studentA!); await page.goto('/settings?lang=en');
-    await page.getByRole('combobox', { name: 'Display language', exact: true }).selectOption('id');
     await page.getByRole('checkbox', { name: /^Reduce motion\b/ }).check();
     let writes = 0;
     await page.route('**/_serverFn/**', route => { if (preferencesWrite(route.request())) { writes++; return route.abort('failed'); } return route.continue(); });
     await page.getByRole('button', { name: 'Save preferences', exact: true }).click();
     await expect(page.getByRole('alert')).toContainText('Your choices are kept');
-    await expect(page.getByRole('combobox', { name: 'Display language', exact: true })).toHaveValue('id');
     await expect(page.getByRole('checkbox', { name: /^Reduce motion\b/ })).toBeChecked();
     await expect(page.locator('html')).toHaveAttribute('lang','en'); await expect(page.locator('body')).toHaveAttribute('data-motion','on');
     await context.setOffline(true); await context.setOffline(false);
-    await page.getByRole('combobox', { name: 'Display language', exact: true }).focus();
+    await page.getByRole('checkbox', { name: /^Reduce motion\b/ }).focus();
     expect(writes).toBe(1);
     await page.unrouteAll({ behavior: 'wait' }); await page.reload();
-    await expect(page.getByRole('combobox', { name: 'Display language', exact: true })).toHaveValue('en');
+    await expect(page.getByRole('checkbox', { name: /^Reduce motion\b/ })).not.toBeChecked();
   });
 });

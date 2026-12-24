@@ -15,23 +15,23 @@ test.describe('private downloads: mock Clerk sessions and isolated D1', () => {
   }
   async function prepare(page: Page, lang = 'en') {
     await page.goto('/explore?lang=' + lang);
-    await page.getByRole('button',{ name: (lang === 'en' ? 'Save ' : 'Simpan ') + 'MEXT Scholarship',exact: true }).click();
-    await expect(page.getByRole('status').filter({ hasText: lang === 'en' ? 'Saved.' : 'Tersimpan.' })).toBeVisible();
-    await page.goto('/plans?lang=' + lang); await page.getByRole('link',{ name: lang === 'en' ? 'Open plan' : 'Buka rencana',exact: true }).click();
+    await page.getByRole('button',{ name: 'Save ' + 'MEXT Scholarship',exact: true }).click();
+    await expect(page.getByRole('status').filter({ hasText: 'Saved.' })).toBeVisible();
+    await page.goto('/plans?lang=' + lang); await page.getByRole('link',{ name: 'Open plan',exact: true }).click();
     const plan = page.getByRole('dialog',{ name: 'MEXT Scholarship',exact: true });
-    await plan.getByRole('checkbox',{ name: lang === 'en' ? 'Review official requirements' : 'Pelajari syarat resmi',exact: true }).click();
+    await plan.getByRole('checkbox',{ name: 'Review official requirements',exact: true }).click();
     await expect(plan.getByRole('checkbox').first()).toBeEnabled();
-    await expect(plan.getByRole('checkbox',{ name: lang === 'en' ? 'Review official requirements' : 'Pelajari syarat resmi',exact: true })).toBeChecked();
-    const target = plan.getByLabel(lang === 'en' ? 'Personal preparation target' : 'Target persiapan pribadi',{ exact: true }).and(plan.locator('input'));
+    await expect(plan.getByRole('checkbox',{ name: 'Review official requirements',exact: true })).toBeChecked();
+    const target = plan.getByLabel('Personal preparation target',{ exact: true }).and(plan.locator('input'));
     await target.fill('2026-07-15'); await expect(target).toBeEnabled();
-    await plan.getByRole('textbox',{ name: lang === 'en' ? 'Notes to yourself' : 'Catatan untuk dirimu',exact: true }).fill('日本語, notes; path\\file\nSecond line.');
-    await plan.getByRole('button',{ name: lang === 'en' ? 'Save notes' : 'Simpan catatan',exact: true }).click();
-    await expect(plan.getByRole('status').filter({ hasText: lang === 'en' ? 'Notes saved to your account.' : 'Catatan tersimpan di akunmu.' })).toBeVisible();
-    await plan.getByRole('button',{ name: lang === 'en' ? 'Add task' : 'Tambah tugas',exact: true }).click();
+    await plan.getByRole('textbox',{ name: 'Notes to yourself',exact: true }).fill('日本語, notes; path\\file\nSecond line.');
+    await plan.getByRole('button',{ name: 'Save notes',exact: true }).click();
+    await expect(plan.getByRole('status').filter({ hasText: 'Notes saved to your account.' })).toBeVisible();
+    await plan.getByRole('button',{ name: 'Add task',exact: true }).click();
     let dialog = page.getByRole('dialog').last();
-    await dialog.getByRole('textbox',{ name: lang === 'en' ? 'Task title' : 'Nama tugas' }).fill('Ask for a reference');
-    await dialog.getByLabel(lang === 'en' ? 'Due date · optional' : 'Tanggal target · opsional',{ exact: true }).fill('2026-07-14');
-    await dialog.getByRole('button',{ name: lang === 'en' ? 'Save task' : 'Simpan tugas',exact: true }).click();
+    await dialog.getByRole('textbox',{ name: 'Task title' }).fill('Ask for a reference');
+    await dialog.getByLabel('Due date · optional',{ exact: true }).fill('2026-07-14');
+    await dialog.getByRole('button',{ name: 'Save task',exact: true }).click();
     await expect(page.getByRole('dialog')).toHaveCount(1); return plan;
   }
   async function addEvent(page: Page, title = 'Private A interview', timed = false) {
@@ -44,22 +44,22 @@ test.describe('private downloads: mock Clerk sessions and isolated D1', () => {
     if (timed) { await dialog.getByRole('checkbox',{ name: 'All day',exact: true }).uncheck(); await dialog.getByLabel('Start time *',{ exact: true }).fill('23:30'); await dialog.getByLabel('End time · optional',{ exact: true }).fill('00:15'); }
     await dialog.getByRole('button',{ name: 'Save event',exact: true }).click(); await expect(dialog).toHaveCount(0);
   }
-  for (const lang of ['id','en'] as const) for (const width of [390,1440]) test(`actual summary/template bytes, legacy appearance, nested focus and both entry points: ${width}-${lang}`,async ({ page, studentA }) => {
+  for (const lang of ['en'] as const) for (const width of [390,1440]) test(`actual summary/template bytes, legacy appearance, nested focus and both entry points: ${width}-${lang}`,async ({ page, studentA }) => {
     await page.setViewportSize({ width,height: 900 }); await page.emulateMedia({ reducedMotion: 'reduce' });
     await login(page,studentA,lang);
     await page.clock.setFixedTime(new Date('2026-07-01T05:00:00Z'));
     const plan = await prepare(page,lang);
     const response = page.waitForResponse(response => isPrivateRead(response.request()));
-    let file = await download(page,() => plan.getByRole('button',{ name: lang === 'en' ? 'Download plan summary' : 'Unduh ringkasan rencana',exact: true }).click());
-    expect(file.suggestedFilename()).toBe(lang === 'en' ? 'NextMajor_Plan_mext.txt' : 'NextMajor_Rencana_mext.txt');
+    let file = await download(page,() => plan.getByRole('button',{ name: 'Download plan summary',exact: true }).click());
+    expect(file.suggestedFilename()).toBe('NextMajor_Plan_mext.txt');
     expect(await text(file)).toBe(await readFile(`tests/reference/downloads/${file.suggestedFilename()}`,'utf8'));
     const privateResponse = await response; expect(privateResponse.headers()['cache-control']).toContain('private'); expect(privateResponse.headers()['cache-control']).toContain('no-store');
-    const trigger = plan.getByRole('button',{ name: lang === 'en' ? 'Need help with your essay?' : 'Butuh bantuan menulis esai?',exact: true });
-    await trigger.click(); const outline = page.getByRole('dialog',{ name: lang === 'en' ? 'Start with a real story.' : 'Mulai dari cerita yang nyata.',exact: true });
-    await expect(outline.getByRole('heading',{ name: lang === 'en' ? 'Start with a real story.' : 'Mulai dari cerita yang nyata.',exact: true })).toBeFocused();
+    const trigger = plan.getByRole('button',{ name: 'Need help with your essay?',exact: true });
+    await trigger.click(); const outline = page.getByRole('dialog',{ name: 'Start with a real story.',exact: true });
+    await expect(outline.getByRole('heading',{ name: 'Start with a real story.',exact: true })).toBeFocused();
     await expect(page.locator('[role="dialog"][inert]')).toHaveCount(1);
-    file = await download(page,() => outline.getByRole('button',{ name: lang === 'en' ? 'Download outline' : 'Unduh kerangka',exact: true }).click());
-    expect(file.suggestedFilename()).toBe(lang === 'en' ? 'NextMajor_Essay_Outline.txt' : 'NextMajor_Kerangka_Esai.txt');
+    file = await download(page,() => outline.getByRole('button',{ name: 'Download outline',exact: true }).click());
+    expect(file.suggestedFilename()).toBe('NextMajor_Essay_Outline.txt');
     expect(await text(file)).toBe(await readFile(`tests/reference/downloads/${file.suggestedFilename()}`,'utf8'));
     await expect(outline.getByRole('status')).not.toBeEmpty(); await page.keyboard.press('Escape'); await expect(trigger).toBeFocused();
     await page.keyboard.press('Escape');
@@ -67,12 +67,12 @@ test.describe('private downloads: mock Clerk sessions and isolated D1', () => {
     await page.goto('/plans?lang=' + lang);
     await expect(page.getByRole('article')).toHaveCount(1);
     await expect(page.getByRole('checkbox', { name: /Ask for a reference/ })).toBeVisible();
-    const entry = page.getByRole('button',{ name: lang === 'en' ? 'Open essay outline' : 'Buka kerangka esai',exact: true });
+    const entry = page.getByRole('button',{ name: 'Open essay outline',exact: true });
     await expect(entry.locator('..')).toHaveScreenshot(['downloads',`${width}-${lang}-tip.png`]);
     await entry.click();
     await page.evaluate(() => document.fonts.ready);
     await expect(outline.locator('.whitespace-pre-wrap')).toHaveScreenshot(['downloads',`${width}-${lang}-template.png`]);
-    await outline.getByRole('button',{ name: lang === 'en' ? 'Back' : 'Kembali',exact: true }).click(); await expect(entry).toBeFocused();
+    await outline.getByRole('button',{ name: 'Back',exact: true }).click(); await expect(entry).toBeFocused();
     await entry.click(); await expect(outline.getByRole('heading')).toBeFocused();
     await page.locator('[data-slot="dialog-overlay"]').click({ position: { x: 2, y: 2 } }); await expect(outline).toHaveCount(0); await expect(entry).toBeFocused();
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
@@ -85,7 +85,7 @@ test.describe('private downloads: mock Clerk sessions and isolated D1', () => {
     const file = await download(page,() => dialog.getByRole('button',{ name: 'Download outline',exact: true }).click());
     expect(await text(file)).toContain('STUDY ESSAY OUTLINE'); await expect(dialog.getByRole('status')).toContainText('ready to download');
   });
-  test('calendar month, individual event and Settings files contain confirmed owner data, all-day ends, timed local semantics and localized names',async ({ page, studentA }) => {
+  test('calendar month, individual event and Settings files contain confirmed owner data, all-day ends, timed local semantics and English names',async ({ page, studentA }) => {
     await login(page,studentA); await prepare(page); await page.goto('/calendar?lang=en&year=2026&month=7'); await addEvent(page);
     await page.getByRole('button',{ name: 'Show full month',exact: true }).click();
     let file = await download(page,() => page.getByRole('button',{ name: 'Download this month’s dates (.ics)',exact: true }).click());
@@ -96,9 +96,9 @@ test.describe('private downloads: mock Clerk sessions and isolated D1', () => {
     const card = personal(page).getByRole('article',{ name: 'Overnight interview',exact: true });
     file = await download(page,() => card.getByRole('button',{ name: 'Download .ics',exact: true }).click()); content = (await text(file)).replace(/\r\n[ \t]/g,'');
     expect(content.match(/BEGIN:VEVENT\r\n/g)).toHaveLength(1); expect(content).toContain('DTSTART:20260714T233000\r\nDTEND:20260715T001500'); expect(content).not.toContain('233000Z');
-    await page.goto('/settings?lang=id'); file = await download(page,() => page.getByRole('button',{ name: 'Unduh .ics',exact: true }).click());
-    expect(file.suggestedFilename()).toBe('NextMajor_Kalender_Pribadi.ics'); content = (await text(file)).replace(/\r\n[ \t]/g,'');
-    expect(content).toContain('SUMMARY:Acara pribadi: Overnight interview'); expect(content).not.toContain('SUMMARY:Jadwal resmi');
+    await page.goto('/settings?lang=id'); file = await download(page,() => page.getByRole('button',{ name: "Download .ics",exact: true }).click());
+    expect(file.suggestedFilename()).toBe("NextMajor_Personal_Calendar.ics"); content = (await text(file)).replace(/\r\n[ \t]/g,'');
+    expect(content).toContain('SUMMARY:Personal event: Overnight interview'); expect(content).not.toContain('SUMMARY:Official schedule');
     await page.goto('/settings?lang=en'); file = await download(page,() => page.getByRole('button',{ name: 'Download .ics',exact: true }).click()); expect(file.suggestedFilename()).toBe('NextMajor_Personal_Calendar.ics');
   });
   test('failed note saves retain the draft but only confirmed D1 notes reach summaries; failed reads do not download or replay',async ({ page,context, studentA }) => {

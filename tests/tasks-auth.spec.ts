@@ -11,8 +11,8 @@ test.use({ trace: 'off' });
 test.describe('tasks: mock Clerk and isolated local D1', () => {
   async function login(page: Page, student: string, lang = 'en', navigate = true) {
     await signInStudent(page, student, lang, navigate ? '/plans?lang=' + lang : undefined);
-    if (!navigate) await page.getByRole('link', { name: lang === 'en' ? 'Plans' : 'Rencana', exact: true }).click();
-    await expect(page.getByRole('region', { name: /My personal tasks|Tugas pribadiku/ })).toBeVisible();
+    if (!navigate) await page.getByRole('link', { name: 'Plans', exact: true }).click();
+    await expect(page.getByRole('region', { name: /My personal tasks/ })).toBeVisible();
   }
   test('a closed chooser task save refreshes the list without closing a newer chooser draft', async ({ page, studentA }) => {
     await login(page, studentA!);
@@ -43,25 +43,25 @@ test.describe('tasks: mock Clerk and isolated local D1', () => {
     } finally { release(); await page.unroute('**/_serverFn/**'); }
   });
 
-  const section = (page: Page) => page.getByRole('region', { name: /My personal tasks|Tugas pribadiku/ });
+  const section = (page: Page) => page.getByRole('region', { name: /My personal tasks/ });
   async function add(page: Page, title: string, { date = '', linked = false, lang = 'en', notes = '' } = {}) {
-    await section(page).getByRole('button', { name: lang === 'en' ? 'Add task' : 'Tambah tugas', exact: true }).click();
+    await section(page).getByRole('button', { name: 'Add task', exact: true }).click();
     const dialog = page.getByRole('dialog').last();
-    await dialog.getByRole('textbox', { name: lang === 'en' ? 'Task title' : 'Nama tugas' }).fill(title);
-    await dialog.getByLabel(lang === 'en' ? 'Due date · optional' : 'Tanggal target · opsional', { exact: true }).fill(date);
-    await dialog.getByRole('textbox', { name: lang === 'en' ? 'Notes · optional' : 'Catatan · opsional', exact: true }).fill(notes);
+    await dialog.getByRole('textbox', { name: 'Task title' }).fill(title);
+    await dialog.getByLabel('Due date · optional', { exact: true }).fill(date);
+    await dialog.getByRole('textbox', { name: 'Notes · optional', exact: true }).fill(notes);
     if (linked) await dialog.getByRole('combobox').selectOption({ label: 'MEXT Scholarship' });
-    await dialog.getByRole('button', { name: lang === 'en' ? 'Save task' : 'Simpan tugas', exact: true }).click();
+    await dialog.getByRole('button', { name: 'Save task', exact: true }).click();
     await expect(dialog).toHaveCount(0);
   }
   async function savePlan(page: Page, lang = 'en') {
     await page.goto('/explore?lang=' + lang);
-    await page.getByRole('button', { name: (lang === 'en' ? 'Save ' : 'Simpan ') + 'MEXT Scholarship', exact: true }).click();
-    await expect(page.getByRole('status').filter({ hasText: lang === 'en' ? 'Saved.' : 'Tersimpan.' })).toBeVisible();
-    await page.getByRole('link', { name: lang === 'en' ? 'Plans' : 'Rencana', exact: true }).click();
+    await page.getByRole('button', { name: 'Save ' + 'MEXT Scholarship', exact: true }).click();
+    await expect(page.getByRole('status').filter({ hasText: 'Saved.' })).toBeVisible();
+    await page.getByRole('link', { name: 'Plans', exact: true }).click();
   }
 
-  for (const lang of ['id', 'en'] as const) for (const width of [390, 1440]) {
+  for (const lang of ['en'] as const) for (const width of [390, 1440]) {
     test(`CRUD, filters, linked location, keyboard and legacy visuals ${width}-${lang}`, async ({ page, studentA }) => {
       await page.setViewportSize({ width, height: 900 });
       await page.emulateMedia({ reducedMotion: 'reduce' });
@@ -71,15 +71,15 @@ test.describe('tasks: mock Clerk and isolated local D1', () => {
       await add(page, 'Ask for a reference', { lang });
       await add(page, 'Research living costs', { date: '2026-06-01', lang });
       const tasks = section(page);
-      const complete = tasks.getByRole('checkbox', { name: (lang === 'en' ? 'Complete task: ' : 'Selesaikan tugas: ') + 'Research living costs', exact: true });
+      const complete = tasks.getByRole('checkbox', { name: 'Complete task: ' + 'Research living costs', exact: true });
       await complete.focus(); await page.keyboard.press('Space');
-      await expect(tasks.getByRole('status')).toHaveText(lang === 'en' ? 'Task complete.' : 'Tugas selesai.');
+      await expect(tasks.getByRole('status')).toHaveText('Task complete.');
       await expect(complete).toHaveCount(0);
-      await expect(tasks.getByRole('button', { name: lang === 'en' ? 'To do' : 'Belum selesai', exact: true })).toBeFocused();
+      await expect(tasks.getByRole('button', { name: 'To do', exact: true })).toBeFocused();
       await page.reload(); await expect(tasks.getByRole('checkbox')).toHaveCount(2);
       await page.evaluate(() => document.fonts.ready);
       await tasks.evaluate(element => element.scrollIntoView({ block: 'center', behavior: 'instant' }));
-      const top = page.getByRole('button', { name: lang === 'en' ? 'Back to top' : 'Kembali ke atas', exact: true });
+      const top = page.getByRole('button', { name: 'Back to top', exact: true });
       await expect(top).toBeVisible();
       await top.press('Enter');
       await expect(page.getByRole('main')).toBeFocused();
@@ -87,44 +87,44 @@ test.describe('tasks: mock Clerk and isolated local D1', () => {
       await expect(top).toBeHidden();
       await tasks.evaluate(element => element.scrollIntoView({ block: 'center', behavior: 'instant' }));
       await expect(tasks).toHaveScreenshot(['tasks', `${width}-${lang}-open.png`]);
-      for (const [filter, name] of [['done', lang === 'en' ? 'Completed' : 'Selesai'], ['all', lang === 'en' ? 'All' : 'Semua']]) {
+      for (const [filter, name] of [['done', 'Completed'], ['all', 'All']]) {
         const button = tasks.getByRole('button', { name, exact: true });
         await button.focus(); await page.keyboard.press('Space'); await expect(button).toBeFocused();
         await button.blur(); // Still references have no keyboard ring; focus is checked above.
         await expect(tasks).toHaveScreenshot(['tasks', `${width}-${lang}-${filter}.png`]);
       }
-      const edit = tasks.getByRole('button', { name: (lang === 'en' ? 'Edit task: ' : 'Ubah tugas: ') + 'Book my IELTS test', exact: true });
+      const edit = tasks.getByRole('button', { name: 'Edit task: ' + 'Book my IELTS test', exact: true });
       await edit.click();
       const dialog = page.getByRole('dialog');
       await expect(dialog).toHaveScreenshot(['tasks', `${width}-${lang}-edit.png`]);
       await page.keyboard.press('Escape'); await expect(edit).toBeFocused();
       const scholarship = page.getByRole('link', { name: 'MEXT Scholarship', exact: true });
       await scholarship.click();
-      const linked = page.getByRole('dialog').getByRole('region', { name: /My personal tasks|Tugas pribadiku/ });
+      const linked = page.getByRole('dialog').getByRole('region', { name: /My personal tasks/ });
       await expect(linked.getByRole('checkbox')).toHaveCount(1);
       await expect(linked).toHaveScreenshot(['tasks', `${width}-${lang}-linked.png`]);
-      await page.getByRole('dialog').getByRole('button', { name: lang === 'en' ? 'Done for now' : 'Selesai untuk sekarang', exact: true }).click();
+      await page.getByRole('dialog').getByRole('button', { name: 'Done for now', exact: true }).click();
       await expect(scholarship).toBeFocused();
-      await tasks.getByRole('button', { name: lang === 'en' ? 'All' : 'Semua', exact: true }).click();
-      const done = tasks.getByRole('checkbox', { name: (lang === 'en' ? 'Complete task: ' : 'Selesaikan tugas: ') + 'Research living costs', exact: true });
+      await tasks.getByRole('button', { name: 'All', exact: true }).click();
+      const done = tasks.getByRole('checkbox', { name: 'Complete task: ' + 'Research living costs', exact: true });
       await done.click(); await expect(done).toBeEnabled(); await expect(done).not.toBeChecked(); await expect(done).toBeFocused();
       await edit.click();
-      await dialog.getByRole('textbox', { name: lang === 'en' ? 'Task title' : 'Nama tugas' }).fill('Edited task');
-      await dialog.getByRole('textbox', { name: lang === 'en' ? 'Notes · optional' : 'Catatan · opsional', exact: true }).fill('New note 日本語 <b>literal</b>');
-      await dialog.getByRole('button', { name: lang === 'en' ? 'Save task' : 'Simpan tugas', exact: true }).click();
+      await dialog.getByRole('textbox', { name: 'Task title' }).fill('Edited task');
+      await dialog.getByRole('textbox', { name: 'Notes · optional', exact: true }).fill('New note 日本語 <b>literal</b>');
+      await dialog.getByRole('button', { name: 'Save task', exact: true }).click();
       await expect(dialog).toHaveCount(0); await page.reload();
-      await tasks.getByRole('button', { name: (lang === 'en' ? 'Edit task: ' : 'Ubah tugas: ') + 'Edited task', exact: true }).click();
-      await expect(dialog.getByRole('textbox', { name: lang === 'en' ? 'Notes · optional' : 'Catatan · opsional', exact: true })).toHaveValue('New note 日本語 <b>literal</b>');
+      await tasks.getByRole('button', { name: 'Edit task: ' + 'Edited task', exact: true }).click();
+      await expect(dialog.getByRole('textbox', { name: 'Notes · optional', exact: true })).toHaveValue('New note 日本語 <b>literal</b>');
       await page.keyboard.press('Escape');
-      await tasks.getByRole('button', { name: (lang === 'en' ? 'Delete task: ' : 'Hapus tugas: ') + 'Edited task', exact: true }).click();
-      await expect(dialog.getByRole('button', { name: lang === 'en' ? 'Cancel' : 'Batal', exact: true })).toBeFocused();
-      await dialog.getByRole('button', { name: lang === 'en' ? 'Delete' : 'Hapus', exact: true }).click();
-      await expect(tasks.getByRole('button', { name: lang === 'en' ? 'Add task' : 'Tambah tugas', exact: true })).toBeFocused();
+      await tasks.getByRole('button', { name: 'Delete task: ' + 'Edited task', exact: true }).click();
+      await expect(dialog.getByRole('button', { name: 'Cancel', exact: true })).toBeFocused();
+      await dialog.getByRole('button', { name: 'Delete', exact: true }).click();
+      await expect(tasks.getByRole('button', { name: 'Add task', exact: true })).toBeFocused();
       await page.reload(); await expect(tasks).not.toContainText('Edited task');
-      await tasks.getByRole('button', { name: lang === 'en' ? 'Completed' : 'Selesai', exact: true }).click();
+      await tasks.getByRole('button', { name: 'Completed', exact: true }).click();
       await add(page, 'Created from Completed', { lang });
-      await expect(tasks.getByRole('button', { name: lang === 'en' ? 'To do' : 'Belum selesai', exact: true })).toHaveAttribute('aria-pressed', 'true');
-      await expect(tasks.getByRole('checkbox', { name: (lang === 'en' ? 'Complete task: ' : 'Selesaikan tugas: ') + 'Created from Completed', exact: true })).toBeVisible();
+      await expect(tasks.getByRole('button', { name: 'To do', exact: true })).toHaveAttribute('aria-pressed', 'true');
+      await expect(tasks.getByRole('checkbox', { name: 'Complete task: ' + 'Created from Completed', exact: true })).toBeVisible();
       await expect(page.getByRole('button', { name: /0 XP/ })).toBeVisible();
       expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
     });

@@ -15,13 +15,13 @@ test('preparation tracks five real checks and returns to saved when all clear', 
 });
 
 test('the existing five reward levels retain their thresholds and display progress', () => {
-  expect(levelInfo(0)).toMatchObject({ level: 0, current: { id: 'Penjelajah', en: 'Explorer' }, percent: 0 });
+  expect(levelInfo(0)).toMatchObject({ level: 0, current: { name: 'Explorer' }, percent: 0 });
   expect(levelInfo(29)).toMatchObject({ level: 0, percent: 97 });
-  expect(levelInfo(30)).toMatchObject({ level: 1, current: { id: 'Punya arah' }, percent: 0 });
+  expect(levelInfo(30)).toMatchObject({ level: 1, current: { name: 'Finding direction' }, percent: 0 });
   expect(levelInfo(65)).toMatchObject({ level: 1, percent: 70 });
-  expect(levelInfo(80)).toMatchObject({ level: 2, current: { en: 'Opportunity seeker' }, percent: 0 });
-  expect(levelInfo(125)).toMatchObject({ level: 3, current: { en: 'Planner' }, percent: 0 });
-  expect(levelInfo(160)).toMatchObject({ level: 4, current: { en: 'Pathfinder' }, next: null, percent: 100 });
+  expect(levelInfo(80)).toMatchObject({ level: 2, current: { name: 'Opportunity seeker' }, percent: 0 });
+  expect(levelInfo(125)).toMatchObject({ level: 3, current: { name: 'Planner' }, percent: 0 });
+  expect(levelInfo(160)).toMatchObject({ level: 4, current: { name: 'Pathfinder' }, next: null, percent: 100 });
   expect(levelInfo(300)).toMatchObject({ level: 4, next: null, percent: 100 });
 });
 
