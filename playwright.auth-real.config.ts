@@ -11,9 +11,9 @@ try {
   if (!(error instanceof Error && 'code' in error && error.code === 'ENOENT')) throw error;
 }
 
-// Playwright reloads this config in workers. They must inherit the launcher's socket.
-if (process.env.TEST_WORKER_INDEX === undefined) {
-  const root = mkdtempSync(join(tmpdir(), 'nextmajor-ipc-'));
+// Only the Playwright parent owns cleanup. Workers inherit the socket.
+const root = process.env.TEST_WORKER_INDEX === undefined ? mkdtempSync(join(tmpdir(), 'nextmajor-ipc-')) : undefined;
+if (root) {
   process.env.NEXTMAJOR_REAL_SOCKET = join(root, 'control.sock');
   process.once('exit', () => rmSync(root, { recursive: true, force: true }));
 }
@@ -33,6 +33,8 @@ export default defineConfig({
   },
   webServer: developmentKeys() && {
     timeout: 120_000, gracefulShutdown: { signal: 'SIGTERM', timeout: 10_000 },
+    // Keep the launcher's mkdtemp build and D1 under this run even if SIGTERM skips its finally.
+    env: root ? { TMPDIR: root } : {},
     command: 'bun tests/fixtures/clerk-real/launch.ts',
     url: 'http://127.0.0.1:4399/assets/brand.svg', reuseExistingServer: false,
   },

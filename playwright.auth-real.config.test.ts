@@ -163,6 +163,38 @@ test('real runs start beside an orphan socket and clean only their own controls'
   } finally { rmSync(cwd, { recursive: true, force: true }); }
 });
 
+test('Playwright exit removes interrupted build and D1 state without touching sibling runs', () => {
+  const parent = mkdtempSync(join(tmpdir(), 'nextmajor-interrupt-'));
+  try {
+    const sibling = mkdtempSync(join(parent, 'nextmajor-real-'));
+    writeFileSync(join(sibling, 'state'), 'unrelated');
+    const launch = `
+      import { withRuntime } from './tests/fixtures/clerk-real/launch';
+      import { mkdirSync, writeFileSync } from 'node:fs';
+      await withRuntime(async root => {
+        mkdirSync(root + '/.wrangler/state', { recursive: true });
+        writeFileSync(root + '/.wrangler/state/db', 'owned');
+        writeFileSync(1, root);
+        process.kill(process.pid, 'SIGTERM');
+        await new Promise(() => {});
+      });
+    `;
+    const result = Bun.spawnSync(['node', '--input-type=module', '--eval', `
+      import { spawnSync } from 'node:child_process';
+      const { default: config } = await import(${JSON.stringify(config)});
+      const child = spawnSync('bun', ['--no-env-file', '--eval', ${JSON.stringify(launch)}], {
+        env: { ...process.env, ...config.webServer.env }, stdio: 'inherit',
+      });
+      if (child.signal !== 'SIGTERM') process.exit(1);
+    `], { env: { ...env, TMPDIR: parent } });
+    expect(result.exitCode, result.stderr.toString()).toBe(0);
+    const build = result.stdout.toString();
+    expect(build).toStartWith(parent + '/');
+    expect(existsSync(build)).toBe(false);
+    expect(readFileSync(join(sibling, 'state'), 'utf8')).toBe('unrelated');
+  } finally { rmSync(parent, { recursive: true, force: true }); }
+});
+
 test('real builds and D1 have a fresh temporary root even after a failed run', async () => {
   let previous = '';
   await expect(withRuntime(async root => {
