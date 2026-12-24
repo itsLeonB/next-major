@@ -1,0 +1,32 @@
+import { z } from 'zod';
+import { assetName, httpsURL, sourceID } from './source';
+
+const text = z.string().trim().min(1);
+export const verification = z.strictObject({
+  status: z.enum(['confirmed', 'unconfirmed', 'conflicting']),
+  sourceUrls: z.array(httpsURL).min(1),
+  lastCheckedAt: z.iso.date().optional(),
+  lastVerifiedAt: z.iso.date().optional(),
+}).superRefine((value, context) => {
+  if (value.lastVerifiedAt && (!value.lastCheckedAt || value.lastVerifiedAt > value.lastCheckedAt)) context.addIssue({ code: 'custom', message: 'Verification cannot be after the last check' });
+});
+export const providerRecord = z.strictObject({
+  name: text, website: httpsURL, country: sourceID.optional(), description: text.optional(), verification,
+});
+export const scholarshipRecord = z.strictObject({
+  name: text, primaryProvider: sourceID, additionalProviders: z.array(sourceID).optional(),
+  destinations: z.array(sourceID).min(1), eligibleNationalities: z.array(sourceID).optional(),
+  description: text, website: httpsURL, verification,
+  levels: z.array(z.enum(['S1', 'S2', 'S3'])).min(1), funding: text,
+  applicationMethod: z.enum(['separate-application', 'automatic-consideration', 'nomination', 'unknown']),
+  logo: assetName.optional(),
+});
+export type Provider = z.infer<typeof providerRecord> & { id: string };
+export type Scholarship = z.infer<typeof scholarshipRecord> & { id: string };
+export type CatalogEvidence = {
+  verification: z.infer<typeof verification>;
+  providers: Provider[];
+  destinations: string[];
+  eligibleNationalities?: string[];
+  applicationMethod: Scholarship['applicationMethod'];
+};

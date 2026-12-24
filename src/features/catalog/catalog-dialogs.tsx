@@ -52,10 +52,28 @@ export function OpportunityDetail({ id, language, finalFocus, onCalendar }: { id
       {reasons.length > 0 && <Alert role={undefined} className={cn(infoClass, 'mt-[17px] border-[#d9cbbd] bg-[#f4eee7] text-[#5d5149]')}><Icon name="check"/><p>{reasons.join(' · ')}. {t('Ini kesesuaian preferensi, bukan konfirmasi kelayakan.', 'These match your preferences; they do not confirm eligibility.')}</p></Alert>}
       <section className={sectionClass}><h3>{p.type === 'university' ? t('Kenali sebelum memilih','What to know before choosing') : t('Hal penting untuk diperiksa','Important points to check')}</h3><ul className="list-disc pl-[22px] text-[15px] text-muted-foreground [&>li]:my-[9px]">{p.requirements.map(r => <li key={r}>{r}</li>)}</ul></section>
       <section className={sectionClass}><h3>{t('Mulai dari sumber yang tepat','Start with the right source')}</h3><a href={p.url} target="_blank" rel="noopener noreferrer" aria-label={t('Situs resmi','Official website')} className="flex items-center justify-between gap-[15px] rounded-[10px] border border-[#b9a18c] bg-[#f7efe5] p-[15px] text-[15px] font-semibold text-[#594638] no-underline hover:border-[#977c65] hover:bg-[#eee1d2]"><span>{t('Buka ','Open ')}{p.type === 'university' ? t('informasi program resmi','official program information') : t('situs resmi program','official program website')}<small className="mt-[5px] block text-[13px] font-normal text-muted-foreground">{new URL(p.url).hostname} · {t('Dibuka di tab baru','Opens in a new tab')}</small></span><Icon name="external"/></a><p className="mt-[10px] text-[13px]!">{p.verifiedAt ? t('Ditinjau ','Reviewed ') + new Intl.DateTimeFormat(language === 'en' ? 'en-GB' : 'id-ID', { day: 'numeric', month: 'short', year: 'numeric' }).format(new Date(p.verifiedAt + 'T12:00:00')) + '. ' : ''}{t('Periksa pengumuman terbaru dan tenggat untuk jalur yang kamu pilih.','Check the latest announcements and deadlines for your chosen route.')}</p></section>
+      {p.catalog && <section className={sectionClass}>
+        <h3>{t('Bukti dan penyedia','Evidence and Providers')}</h3>
+        <VerificationSources value={p.catalog.verification} label="Opportunity" language={language}/>
+        {p.catalog.providers.map(provider => <div key={provider.id} className="mt-4">
+          <p className="font-semibold">{provider.name}</p>
+          <a href={provider.website} target="_blank" rel="noopener noreferrer" aria-label={t('Situs penyedia','Provider website')} className="text-primary underline underline-offset-4">{t('Situs penyedia','Provider website')}</a>
+          <VerificationSources value={provider.verification} label={provider.name} language={language}/>
+        </div>)}
+      </section>}
       {p.type === 'scholarship' && <section className={sectionClass}><h3>{t('Lihat jadwal beasiswa','View scholarship dates')}</h3><p>{t('Jadwal resmi yang terkonfirmasi, referensi 2026, dan target pribadimu tersedia di kalender.','Confirmed official dates, 2026 references, and your personal targets are available in the calendar.')}</p><Link to="/calendar" search={{ lang: language, motion, opportunity: id }} onClick={onCalendar} className="mt-3 inline-flex min-h-11 items-center justify-center gap-2 rounded-[9px] border border-[#baaa9e] bg-[#fffdfa] px-4 py-[10px] text-[14px] font-semibold text-[#5d5149] no-underline shadow-control hover:bg-[#f4eee7]"><Icon name="calendar"/>{t('Buka kalender beasiswa','Open scholarship calendar')}</Link></section>}
       {p.note && <Alert role={undefined} className={cn(infoClass, 'mt-[18px] border-[#edd1b0] bg-[#fff3e4] text-[#795235]')}><Icon name="info"/><p>{p.note}</p></Alert>}
     </>}
   </CatalogModal>;
+}
+function VerificationSources({ value, label, language }: { value: NonNullable<PublicOpportunity['catalog']>['verification']; label: string; language: Language }) {
+  const status = language === 'en' ? { confirmed: 'Confirmed', unconfirmed: 'Unconfirmed — check the sources before acting.', conflicting: 'Conflicting sources — check before acting.' } : { confirmed: 'Terkonfirmasi', unconfirmed: 'Belum terkonfirmasi — periksa sumber.', conflicting: 'Sumber bertentangan — periksa sebelum bertindak.' };
+  return <div className="mt-2 text-sm text-muted-foreground">
+    <p>{label}: {status[value.status]}</p>
+    {value.lastCheckedAt && <p>{language === 'en' ? 'Last checked' : 'Terakhir diperiksa'}: {value.lastCheckedAt}</p>}
+    {value.lastVerifiedAt && <p>{language === 'en' ? 'Last verified' : 'Terakhir diverifikasi'}: {value.lastVerifiedAt}</p>}
+    <ul className="mt-2 flex flex-col gap-2">{value.sourceUrls.map((url, index) => <li key={url}><a href={url} target="_blank" rel="noopener noreferrer" aria-label={`${label} source ${index + 1}`} className="text-primary underline underline-offset-4">{new URL(url).hostname} · {index + 1}</a></li>)}</ul>
+  </div>;
 }
 export function ComparisonDetail({ ids, language, finalFocus }: { ids: string[]; language: Language; finalFocus: RefObject<HTMLElement | null> }) {
   const { sessionId } = useStudent();

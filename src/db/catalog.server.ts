@@ -5,6 +5,8 @@ import { and, eq, inArray } from 'drizzle-orm';
 import { opportunities, catalogDocuments } from './schema';
 import { opportunitySource, countrySource, sourceID, type Language, type CatalogSearch } from '../features/catalog/source';
 import { z } from 'zod';
+import { staticCatalog } from '../features/catalog/static-catalog';
+import { readStaticOpportunity } from '../features/catalog/static-catalog.server';
 import { preferenceScore, type Profile } from '../features/goals/goals';
 
 type Row = typeof opportunities.$inferSelect;
@@ -24,7 +26,7 @@ export function localize(row: Row, language: Language) {
     verifiedAt: source.verifiedAt,
   };
 }
-export type PublicOpportunity = ReturnType<typeof localize>;
+export type PublicOpportunity = ReturnType<typeof localize> & { catalog?: import('../features/catalog/yaml-source').CatalogEvidence };
 
 export async function readCatalog(language: Language, filters: CatalogSearch, profile?: Profile) {
   const db = drizzle(env.DB);
@@ -36,7 +38,9 @@ export async function readCatalog(language: Language, filters: CatalogSearch, pr
   const countries = z.record(z.string(), countrySource).parse(documents.find(d => d.id === 'countries')?.source);
   const order = z.array(sourceID).min(1).parse(documents.find(d => d.id === 'opportunityOrder')?.source);
   const byID = new Map(rows.map(row => [row.id, row]));
-  const all = order.flatMap(id => { const row = byID.get(id); return row ? [localize(row, language)] : []; });
+  const published = new Map(staticCatalog.map(record => [record.id, record]));
+  const all = order.flatMap(id => { const record = published.get(id); const row = byID.get(id); return record ? [record] : row ? [localize(row, language)] : []; });
+  all.push(...staticCatalog.filter(record => !order.includes(record.id)));
   const locale = language === 'en' ? 'en-GB' : 'id-ID';
   const query = filters.q.toLocaleLowerCase(locale).trim();
   const key = filters.sort === 'qs' ? 'qsRankNumber' : filters.sort === 'the' ? 'theRankNumber' : null;
@@ -54,13 +58,13 @@ export async function readCatalog(language: Language, filters: CatalogSearch, pr
   return { items: matched.slice((page - 1) * 12, page * 12), total: matched.length, page, pages,
     countries: activeCountries, scholarships: all.filter(p => p.type === 'scholarship').length, universities: all.filter(p => p.type === 'university').length };
 }
-export async function readOpportunity(language: Language, id: string) {
+export async function readOpportunity(language: Language, id: string): Promise<PublicOpportunity> {
+  const published = await readStaticOpportunity(id);
+  if (published) return published;
   const [row] = await drizzle(env.DB).select().from(opportunities).where(and(eq(opportunities.id, id), eq(opportunities.active, true))).limit(1);
   if (!row) throw new Error('Opportunity unavailable');
   return localize(row, language);
 }
 export async function readComparison(language: Language, ids: string[]) {
-  const rows = await drizzle(env.DB).select().from(opportunities).where(and(inArray(opportunities.id, ids), eq(opportunities.active, true)));
-  if (rows.length !== ids.length) throw new Error('Opportunity unavailable');
-  return ids.map(id => localize(rows.find(row => row.id === id)!, language));
+  return Promise.all(ids.map(id => readOpportunity(language, id)));
 }

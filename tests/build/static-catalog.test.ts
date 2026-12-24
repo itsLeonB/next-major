@@ -1,0 +1,84 @@
+import { expect, test } from 'bun:test';
+import { mkdtemp, mkdir, readFile, readdir, rm, writeFile } from 'node:fs/promises';
+import { tmpdir } from 'node:os';
+import { join, resolve } from 'node:path';
+
+const provider = { name: 'Foreign, Commonwealth & Development Office', website: 'https://www.gov.uk/government/organisations/foreign-commonwealth-development-office', country: 'uk', verification: { status: 'confirmed', sourceUrls: ['https://www.chevening.org/scholarship/indonesia/'] } };
+const opportunity = { name: 'Chevening Scholarship', primaryProvider: 'fcdo', destinations: ['uk'], description: 'A fully funded one-year master’s degree in the UK.', website: 'https://www.chevening.org/scholarships/', levels: ['S2'], funding: 'Full funding', applicationMethod: 'separate-application', verification: { status: 'confirmed', sourceUrls: ['https://www.chevening.org/scholarships/'] } };
+
+async function fixture(run: (source: string, output: string) => Promise<void>) {
+  const root = await mkdtemp(join(tmpdir(), 'nextmajor-yaml-'));
+  const source = join(root, 'source');
+  await mkdir(join(source, 'providers'), { recursive: true });
+  await mkdir(join(source, 'scholarships/chevening'), { recursive: true });
+  await writeFile(join(source, 'providers/fcdo.yaml'), JSON.stringify(provider));
+  await writeFile(join(source, 'scholarships/chevening/opportunity.yaml'), JSON.stringify(opportunity));
+  try { await run(source, join(root, 'published')); } finally { await rm(root, { recursive: true, force: true }); }
+}
+async function build(source: string, output: string) {
+  const process = Bun.spawn(['bun', resolve('scripts/build-catalog.ts'), source, output], { stdout: 'pipe', stderr: 'pipe' });
+  return { code: await process.exited, stderr: await new Response(process.stderr).text() };
+}
+async function files(root: string): Promise<Record<string, string>> {
+  const result: Record<string, string> = {};
+  for (const entry of await readdir(root, { withFileTypes: true })) {
+    if (entry.isDirectory()) for (const [path, text] of Object.entries(await files(join(root, entry.name)))) result[entry.name + '/' + path] = text;
+    else result[entry.name] = await readFile(join(root, entry.name), 'utf8');
+  }
+  return result;
+}
+
+test('publishes a separate Provider and stable directory ID with matching discovery/detail versions, repeatably', () => fixture(async (source, output) => {
+  expect(await build(source, output)).toEqual({ code: 0, stderr: '' });
+  const first = await files(output);
+  const index = JSON.parse(first['v1/discovery.json']!);
+  expect(index.schemaVersion).toBe(1);
+  expect(index.entries.map((entry: { id: string }) => entry.id)).toEqual(['chevening']);
+  const entry = index.entries[0];
+  expect(entry.card.name).toBe('Chevening Scholarship');
+  expect(entry.card.requirements).toEqual([]);
+  const detail = JSON.parse(first[entry.detailPath.replace('/assets/catalog/', '')]!);
+  expect(detail.version).toBe(index.version);
+  expect(detail.opportunity.id).toBe('chevening');
+  expect(detail.opportunity.primaryProvider).toBe('fcdo');
+  expect(detail.providers[0].website).toBe(provider.website);
+  expect(detail.opportunity.verification.sourceUrls).toEqual(opportunity.verification.sourceUrls);
+  await writeFile(join(source, 'research-history.json'), '{"privateStudentNote":"PRIVATE_SENTINEL"}');
+  expect(await build(source, output)).toEqual({ code: 0, stderr: '' });
+  expect(await files(output)).toEqual(first);
+  expect(JSON.stringify(first)).not.toContain('PRIVATE_SENTINEL');
+}));
+
+for (const [name, change] of [
+  ['missing name', (value: Record<string, unknown>) => { delete value.name; }],
+  ['missing description', (value: Record<string, unknown>) => { delete value.description; }],
+  ['missing countries', (value: Record<string, unknown>) => { value.destinations = []; }],
+  ['unknown country', (value: Record<string, unknown>) => { value.destinations = ['not-a-country']; }],
+  ['inherited country key', (value: Record<string, unknown>) => { value.destinations = ['constructor']; }],
+  ['missing evidence', (value: Record<string, unknown>) => { value.verification = { status: 'confirmed', sourceUrls: [] }; }],
+  ['private data', (value: Record<string, unknown>) => { value.studentNotes = 'PRIVATE_SENTINEL'; }],
+  ['research history', (value: Record<string, unknown>) => { value.researchHistory = ['PRIVATE_SENTINEL']; }],
+  ['unresolved Provider', (value: Record<string, unknown>) => { value.primaryProvider = 'missing'; }],
+  ['duplicate references', (value: Record<string, unknown>) => { value.additionalProviders = ['fcdo']; }],
+] as const) test(`blocks ${name} before replacing a usable publication`, () => fixture(async (source, output) => {
+  expect((await build(source, output)).code).toBe(0);
+  const previous = await files(output);
+  const invalid: Record<string, unknown> = structuredClone(opportunity);
+  change(invalid);
+  await writeFile(join(source, 'scholarships/chevening/opportunity.yaml'), JSON.stringify(invalid));
+  expect((await build(source, output)).code).not.toBe(0);
+  expect(await files(output)).toEqual(previous);
+}));
+
+for (const duplicate of ['providers/fcdo.yml', 'scholarships/chevening/opportunity.yml']) test(`blocks duplicate IDs in ${duplicate}`, () => fixture(async (source, output) => {
+  expect((await build(source, output)).code).toBe(0);
+  const previous = await files(output);
+  await writeFile(join(source, duplicate), JSON.stringify(duplicate.startsWith('providers') ? provider : opportunity));
+  expect((await build(source, output)).code).not.toBe(0);
+  expect(await files(output)).toEqual(previous);
+}));
+
+test('blocks a Provider without an official website', () => fixture(async (source, output) => {
+  await writeFile(join(source, 'providers/fcdo.yaml'), JSON.stringify({ ...provider, website: '' }));
+  expect((await build(source, output)).code).not.toBe(0);
+}));
