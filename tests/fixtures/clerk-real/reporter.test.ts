@@ -7,11 +7,11 @@ import type { TestCase, TestResult } from '@playwright/test/reporter';
 const canaries = ['CANARY_TOKEN', 'student@canary.invalid', 'Authorization: Bearer CANARY', 'https://canary.invalid/private', 'trace_CANARY', 'ACTUAL_PRIVATE'];
 const secret = canaries.join(' ');
 const root = new URL('../../../', import.meta.url).pathname;
-function report(errors: TestResult['errors']) {
+function report(errors: TestResult['errors'], location?: TestCase['location']) {
   const lines: string[] = [];
   const originalError = console.error, originalLog = console.log;
   console.error = console.log = (...args) => { lines.push(args.join(' ')); };
-  try { new RealAuthReporter().onTestEnd({ title: 'synthetic' } as TestCase, { status: 'failed', errors } as TestResult); }
+  try { new RealAuthReporter().onTestEnd({ title: 'synthetic', location } as TestCase, { status: 'failed', errors } as TestResult); }
   finally { console.error = originalError; console.log = originalLog; }
   const output = lines.join('\n');
   for (const canary of canaries) expect(output).not.toContain(canary);
@@ -33,11 +33,12 @@ test('cleanup keeps every failed removal status without provider details or a ra
   const output = report([
     { message: `expect(locator).toHaveCount(expected) ${secret}`, stack: `Error: expect(locator).toHaveCount(expected) ${secret}\n    at ${root}tests/personal-calendar-auth.spec.ts:432:7` },
     { message: failure?.message, stack: failure?.stack },
-  ]);
+  ], { file: `${root}tests/personal-calendar-auth.spec.ts`, line: 35, column: 3 });
   expect(output).toContain('Real-auth user cleanup failed');
   expect(output).toContain('deleteUser status=503 category=other');
   expect(output).toContain('deleteUser status=429 category=other');
-  expect(output).toContain('tests/personal-calendar-auth.spec.ts:432:7');
+  expect(output).toContain('Test declared at tests/personal-calendar-auth.spec.ts:35:3');
+  expect(output).not.toContain('432:7');
   expect(output).toContain('assertion-count');
 });
 
@@ -84,36 +85,50 @@ test('lookup and removal failures both remain visible, with no change to ownersh
   expect(deleted).toEqual(['user_owned']);
 });
 
-test('all real feature spec positions survive, while arbitrary stack paths and messages do not', () => {
+test('only real feature spec declarations survive, never stack paths or messages', () => {
   const files = ['auth-real', 'personal-calendar-auth', 'private-opportunities-auth', 'goals-auth', 'tasks-auth', 'task-focus', 'plans-auth', 'plan-lifecycle-auth', 'downloads-auth', 'support-auth', 'shell-auth'];
   for (const file of files) {
     const message = `locator.click: Timeout 30000ms exceeded. ${secret}`;
-    const output = report([{ message, stack: `Error: ${message}\n    at ${root}tests/${file}.spec.ts:204:9\n    at /private/${secret}:123:4` }]);
-    expect(output).toContain(`tests/${file}.spec.ts:204:9`);
+    const output = report([{ message, stack: `Error: ${message}\n    at ${root}tests/${file}.spec.ts:204:9\n    at /private/${secret}:123:4` }],
+      { file: `${root}tests/${file}.spec.ts`, line: 23, column: 5 });
+    expect(output).toContain(`Test declared at tests/${file}.spec.ts:23:5`);
+    expect(output).not.toContain('204:9');
+    expect(output).not.toContain(root);
     expect(output).toContain('action-click');
   }
   expect(report([{ message: secret, stack: secret }])).toContain('other');
   const helpers = report([{ message: secret, stack: `Error: ${secret}\n    at ${root}tests/fixtures/clerk-real/fixtures.ts:46:9\n    at ${root}tests/fixtures/clerk-real/users.ts:45:3\n    at ${root}tests/fixtures/clerk-login.ts:15:2` }]);
-  expect(helpers).toContain('tests/fixtures/clerk-real/fixtures.ts:46:9');
-  expect(helpers).toContain('tests/fixtures/clerk-real/users.ts:45:3');
-  expect(helpers).toContain('tests/fixtures/clerk-login.ts:15:2');
+  expect(helpers).not.toContain('tests/fixtures/');
 });
 
 test('position-shaped private message text and spoofed frames never become locations', () => {
+  const file = `${root}tests/auth-real.spec.ts`;
   const privatePosition = '123456789012';
-  const message = `Received: users.ts:${privatePosition}:4\n    at ${root}tests/auth-real.spec.ts:${privatePosition}:4`;
-  for (const prefix of ['', 'Error: ']) {
-    const output = report([{ message, stack: `${prefix}${message}\n    at ${root}tests/auth-real.spec.ts:101:7` }]);
-    expect(output.includes(privatePosition)).toBe(false);
-    expect(output).toContain('tests/auth-real.spec.ts:101:7');
-  }
+  const frame = `    at ${file}:${privatePosition}:4`;
+  const message = `Received: users.ts:${privatePosition}:4\n${frame}`;
   for (const stack of [
-    `Unknown: ${message}\n    at ${root}tests/auth-real.spec.ts:101:7`,
-    `Error: ${secret}\n    at ${root}tests/auth-real.spec.ts:${privatePosition}:4`,
+    ...['', 'Error: ', 'Unknown: '].map(prefix => `${prefix}${message}\n${frame}\n    at ${file}:101:7`),
+    `Error: ${secret}\n${frame}`,
     `Error: ${message}\n    at /unrelated/tests/auth-real.spec.ts:${privatePosition}:4\nusers.ts:${privatePosition}:4`,
   ]) {
-    const output = report([{ message, stack }]);
-    expect(output.includes(privatePosition)).toBe(false);
-    expect(output).not.toContain('failed at');
+    const output = report([{ message, stack, location: { file, line: 8, column: 4 } }], { file, line: 42, column: 3 });
+    expect(output).not.toContain(privatePosition);
+    expect(output).not.toContain('101:7');
+    expect(output).not.toContain('8:4');
+    expect(output).toContain('Test declared at tests/auth-real.spec.ts:42:3');
+  }
+});
+
+test('missing, unrelated or invalid declarations leave only safe diagnostics', () => {
+  const valid = { file: `${root}tests/auth-real.spec.ts`, line: 12, column: 3 };
+  for (const location of [
+    undefined, { ...valid, file: '/unrelated/tests/auth-real.spec.ts' },
+    { ...valid, file: `${root}tests/unrelated.spec.ts` }, { ...valid, line: 123456789012 },
+    { ...valid, column: 0 }, { ...valid, line: 1.5 }, { ...valid, column: secret as unknown as number },
+  ]) {
+    const output = report([{ message: `expect(locator).toBeVisible() ${secret}`, stack: `Error: ${secret}\n    at ${valid.file}:101:7` }], location);
+    expect(output).toContain('Contract failed (assertion-visible)');
+    expect(output).not.toContain('Test declared at');
+    expect(output).not.toContain('.spec.ts');
   }
 });

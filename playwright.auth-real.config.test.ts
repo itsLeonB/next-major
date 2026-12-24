@@ -266,9 +266,9 @@ test('a teardown error remains visible alongside the original failure without pr
         await use('student');
         throw Error('Real-auth user cleanup failed: private diagnostic');
       } });
-      test('signup', async ({ user }) => {
+      test('signup private diagnostic', async ({ user }) => {
         console.warn('[Retry] private diagnostic');
-        throw Error('private diagnostic');
+        throw Error('private diagnostic\\nReceived:\\n    at ' + ${JSON.stringify(new URL('./tests/auth-real.spec.ts', import.meta.url).pathname)} + ':123456789012:4');
       });
     `);
     const result = Bun.spawnSync(['node', cli, 'test', '--reporter', reporter], { cwd: root, env });
@@ -276,7 +276,9 @@ test('a teardown error remains visible alongside the original failure without pr
     const output = result.stdout.toString() + result.stderr.toString();
     expect(output).toContain('tests started: 1');
     expect(output).toContain('Contract failed (other)');
+    expect(output).not.toContain('123456789012');
     expect(output).not.toContain('failed at');
+    expect(output).not.toContain('Test declared at');
     expect(output).toContain('Real-auth user cleanup failed');
     expect(output).not.toContain('private diagnostic');
   } finally { rmSync(root, { recursive: true, force: true }); }
