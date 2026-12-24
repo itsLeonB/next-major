@@ -23,3 +23,15 @@ test('build workspaces are distinct and remove generated inputs after success or
   await expect(access('src/routes/import-protection-check.tsx')).rejects.toThrow();
   expect(await readFile('src/routeTree.gen.ts', 'utf8')).toBe(originalTree);
 });
+
+test('a synchronous runner exit removes only its own build workspace', async () => {
+  const result = Bun.spawnSync(['bun', '--no-env-file', '--eval', `
+    import { writeSync } from 'node:fs';
+    import { withBuildWorkspace } from './tests/build/workspace';
+    await withBuildWorkspace(async root => { writeSync(1, root); process.exit(143); });
+  `]);
+  expect(result.exitCode).toBe(143);
+  const root = result.stdout.toString();
+  expect(root).toContain('/nextmajor-import-build-');
+  await expect(access(root)).rejects.toThrow();
+});

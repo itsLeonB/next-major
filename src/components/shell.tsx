@@ -1,9 +1,14 @@
 import { useLayoutEffect, useRef, type ReactNode } from 'react';
+import { useQuery } from '@tanstack/react-query';
+import { profileComplete } from '../features/goals/goals';
+import { goalsQuery } from '../features/goals/goals.queries';
+import { plansQuery } from '../features/plans/plans.queries';
+import { Badge } from './ui/badge';
 import { Guide } from './guide';
 import { Link, useLocation } from '@tanstack/react-router';
 import { Route } from '../routes/__root';
 import { Icon } from './icon';
-import { Button } from './ui/button';
+import { Button, buttonVariants } from './ui/button';
 import { Dialog, DialogTrigger, DialogContent, DialogHeader, DialogTitle, DialogDescription, DialogClose } from './ui/dialog';
 import { cn } from '../lib/utils';
 import { LoginDialog } from '../features/auth/login-dialog';
@@ -16,7 +21,10 @@ function Brand({ mobile = false }: { mobile?: boolean }) {
 }
 export function Shell({ children }: { children: ReactNode }) {
   const search = Route.useSearch();
-  const { sessionId } = useStudent();
+  const { sessionId, ready } = useStudent();
+  const plans = useQuery({ ...plansQuery(sessionId ?? ''), enabled: Boolean(sessionId && ready) });
+  const goals = useQuery({ ...goalsQuery(sessionId ?? ''), enabled: Boolean(sessionId && ready) });
+  const activeCount = sessionId && ready ? plans.data?.filter(plan => !plan.archived).length : 0;
   const { lang } = search;
   const pathname = useLocation({ select: location => location.pathname });
   const t = (id: string, en: string) => lang === 'en' ? en : id;
@@ -30,7 +38,7 @@ export function Shell({ children }: { children: ReactNode }) {
     const animation = main.current?.animate([{ opacity: .65, transform: 'translateY(4px)' }, { opacity: 1, transform: 'none' }], { duration: 220, easing: 'cubic-bezier(.2,.75,.25,1)' });
     return () => animation?.cancel();
   }, [view, search.motion]);
-  const navClass = 'flex min-h-[46px] items-center gap-3 rounded-xl px-[13px] py-[11px] text-[15px] leading-[1.55] font-semibold text-muted-foreground no-underline aria-[current=page]:bg-[#b84218] aria-[current=page]:text-white [@media(width<=760px)]:h-full [@media(width<=760px)]:min-h-0 [@media(width<=760px)]:min-w-0 [@media(width<=760px)]:flex-col [@media(width<=760px)]:justify-center [@media(width<=760px)]:gap-[3px]  [@media(width<=760px)]:rounded-[20px] [@media(width<=760px)]:px-px [@media(width<=760px)]:py-[5px] [@media(width<=760px)]:text-[11px] [@media(width<=760px)]:leading-[1.4] [@media(width<=760px)]:aria-[current=page]:bg-[#ffeadb] [@media(width<=760px)]:aria-[current=page]:text-[#a43b16] [@media(width<=760px)]:[&>span:last-child]:leading-[1.2] [@media(width<=760px)]:aria-[current=page]:shadow-[inset_0_0_0_1px_#e2ad8b,0_2px_5px_#6e401e12]';
+  const navClass = 'flex min-h-[46px] items-center gap-3 rounded-xl px-[13px] py-[11px] text-[15px] leading-[1.55] font-semibold text-muted-foreground no-underline aria-[current=page]:bg-[#b84218] aria-[current=page]:text-white [@media(width<=760px)]:h-full [@media(width<=760px)]:min-h-0 [@media(width<=760px)]:min-w-0 [@media(width<=760px)]:flex-col [@media(width<=760px)]:justify-center [@media(width<=760px)]:gap-[3px]  [@media(width<=760px)]:rounded-[20px] [@media(width<=760px)]:px-px [@media(width<=760px)]:py-[5px] [@media(width<=760px)]:text-[11px] [@media(width<=760px)]:leading-[1.4] [@media(width<=760px)]:aria-[current=page]:bg-[#ffeadb] [@media(width<=760px)]:aria-[current=page]:text-[#a43b16] [@media(width<=760px)]:[&>span:nth-child(2)]:leading-[1.2] [@media(width<=760px)]:aria-[current=page]:shadow-[inset_0_0_0_1px_#e2ad8b,0_2px_5px_#6e401e12]';
   const support = <><span><Icon name="coffee"/></span><span>Traktir</span></>;
   return <>
     <SavedPreferences/>
@@ -41,7 +49,10 @@ export function Shell({ children }: { children: ReactNode }) {
         <Link to="/" search={search} className={cn('nav-item', navClass, pathname === '/' && 'active')} aria-label={t('Perjalananku','My journey')} aria-current={pathname === '/' ? 'page' : undefined}><span><Icon name="route"/></span><span><span className="[@media(width<=760px)]:hidden">{t('Perjalanan','Journey')}</span><span className="min-[761px]:hidden">{t('Beranda','Journey')}</span></span></Link>
         <Link to="/explore" search={search} className={cn('nav-item', navClass, pathname === '/explore' && 'active')} aria-label={t('Jelajahi','Explore')} aria-current={pathname === '/explore' ? 'page' : undefined}><span><Icon name="compass"/></span><span>{t('Jelajahi','Explore')}</span></Link>
         <Link to="/calendar" search={{ lang, motion: search.motion }} className={cn('nav-item', navClass, pathname === '/calendar' && 'active')} aria-current={pathname === '/calendar' ? 'page' : undefined}><span><Icon name="calendar"/></span><span>{t('Kalender','Calendar')}</span></Link>
-        <Link to="/plans" search={search} className={cn("nav-item", navClass)} aria-current={pathname === '/plans' ? 'page' : undefined}><span><Icon name="folder"/></span><span>{t('Rencana','Plans')}</span></Link>
+        <Link to="/plans" search={search} className={cn('nav-item relative group', navClass)} aria-current={view === '/plans' ? 'page' : undefined} aria-label={t('Rencana','Plans')} aria-describedby={activeCount ? 'active-plan-count' : undefined}>
+          <span><Icon name="folder"/></span><span>{t('Rencana','Plans')}</span>
+          {!!activeCount && <Badge id="active-plan-count" className="absolute top-px left-[calc(50%+7px)] min-w-4 justify-center bg-[#ffe3cc] px-1 py-0 text-[11px] leading-[1.4] text-[#9b3515] group-aria-[current=page]:bg-[#fff0e4] group-aria-[current=page]:text-[#853415] min-[761px]:hidden">{activeCount}</Badge>}
+        </Link>
         <Link to="/support" search={search} aria-current={pathname === '/support' ? 'page' : undefined} className={cn("nav-item mobile-support min-[761px]:hidden", navClass)}>{support}</Link>
       </nav>
       <nav className="sidebar-bottom mt-auto flex flex-col gap-[6px] border-t border-border pt-[14px] [@media(width<=760px)]:hidden" aria-label={t('Dukungan dan panduan','Support and guide')}>
@@ -52,7 +63,7 @@ export function Shell({ children }: { children: ReactNode }) {
     <div className="workspace ml-[var(--rail)] [@media(width<=760px)]:ml-0">
       <header className="topbar [@media(height<=420px)]:relative [@media(height<=420px)]:top-auto sticky top-3 z-40 mt-3 mr-[var(--space)] ml-auto flex min-h-[60px] w-max max-w-[calc(100%-2*var(--space))] flex-wrap items-center gap-2 overflow-visible rounded-[22px] border border-white bg-[#fffdfa]/[.92] px-[9px] py-[7px] shadow-topbar backdrop-blur-[18px] backdrop-saturate-[115%] [@media(width<=760px)_and_(height>420px)]:top-[calc(8px+env(safe-area-inset-top,0px))] [@media(width<=760px)]:mx-[10px] [@media(width<=760px)]:mt-[calc(8px+env(safe-area-inset-top,0px))] [@media(width<=760px)]:w-auto [@media(width<=760px)]:max-w-none [@media(width<=760px)]:justify-between [@media(width<=760px)]:gap-[6px] [@media(360px<width<=760px)]:px-[10px] [@media(width<=360px)]:px-2 [@media(width<=360px)]:py-[6px]"><Brand mobile />
         <div className="topbar-right flex items-center gap-2 [@media(width<=760px)]:ml-auto [@media(width<=760px)]:min-w-0 [@media(width<=760px)]:flex-wrap [@media(width<=760px)]:justify-end [@media(width<=760px)]:gap-[6px]">
-          {sessionId ? <Link to="/plans" search={search} className="px-3 py-[10px] font-semibold">{t('Rencanaku', 'My plans')}</Link> : <LoginDialog trigger={<Button className="[@media(360px<width<=760px)]:px-3 [@media(width<=760px)]:py-[9px] [@media(width<=360px)]:px-2" />}>{t('Mulai','Get started')}</LoginDialog>}
+          {sessionId ? <Link to="/plans" search={search} className={buttonVariants()}>{goals.data && profileComplete(goals.data.profile) ? t('Lanjutkan', 'Continue') : t('Rencanaku', 'My plans')}</Link> : <LoginDialog trigger={<Button className="[@media(360px<width<=760px)]:px-3 [@media(width<=760px)]:py-[9px] [@media(width<=360px)]:px-2" />}>{t('Mulai','Get started')}</LoginDialog>}
           <Dialog>
             <DialogTrigger render={<Button variant="profile" aria-label={t('Menu akun','Account menu')} />}><Icon name="user"/></DialogTrigger>
             <DialogContent showCloseButton={false}>

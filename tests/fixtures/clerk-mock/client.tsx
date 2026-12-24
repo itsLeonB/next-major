@@ -1,38 +1,54 @@
-import { createContext, useContext, useEffect, useState, type ReactNode } from 'react';
+import { createContext, useContext, useEffect, useRef, useState, type ReactNode } from 'react';
 import { createIsomorphicFn } from '@tanstack/react-start';
 import { getCookie } from '@tanstack/react-start/server';
-import { cookieName, principal } from './principal';
+import { cookieName, principal, students } from './principal';
 
 const current = createIsomorphicFn()
   .server(() => principal(getCookie(cookieName)))
   .client(() => principal(document.cookie.split('; ').find(value => value.startsWith(cookieName + '='))?.slice(cookieName.length + 1)));
-type Identity = ReturnType<typeof principal>;
-export type FixtureController = { loaded: boolean; sessionId: string | null; activate(handle: string | null, loaded?: boolean): void };
-declare global { interface Window { __nextmajorFixture?: FixtureController } }
-const Context = createContext({ ...principal(undefined), isLoaded: true, signOut: async () => {} });
+declare global { interface Window { __nextmajorFixture?: { sessionId: string | null } } }
+const Context = createContext({ ...principal(undefined), signOut: async () => {} });
 export function ClerkProvider({ children }: { children: ReactNode }) {
-  const [identity, setIdentity] = useState<Identity>(current);
-  const [isLoaded, setLoaded] = useState(true);
+  const [identity, setIdentity] = useState(current);
   useEffect(() => {
     const channel = new BroadcastChannel('nextmajor-fixture');
-    const refresh = () => { setIdentity(current()); setLoaded(true); };
-    channel.onmessage = refresh;
-    window.__nextmajorFixture = {
-      loaded: isLoaded, sessionId: identity.sessionId,
-      activate(handle, loaded = true) {
-        document.cookie = `${cookieName}=${handle ?? ''}; Path=/; SameSite=Strict${handle === null ? '; Max-Age=0' : ''}`;
-        setIdentity(current()); setLoaded(loaded); channel.postMessage('identity-changed');
-      },
-    };
+    channel.onmessage = () => setIdentity(current());
+    window.__nextmajorFixture = { sessionId: identity.sessionId };
     return () => { delete window.__nextmajorFixture; channel.close(); };
-  }, [identity, isLoaded]);
-  async function signOut() { window.__nextmajorFixture!.activate(null); }
-  return <Context value={{ ...identity, isLoaded, signOut }}>{children}</Context>;
+  }, [identity]);
+  async function signOut() {
+    document.cookie = cookieName + '=; Path=/; SameSite=Strict; Max-Age=0';
+    setIdentity(current());
+    notify();
+  }
+  return <Context value={{ ...identity, signOut }}>{children}</Context>;
 }
-export const useAuth = () => useContext(Context);
-export const useClerk = useAuth;
-const forbidden = () => { throw new Error('Real auth journeys must use the real Clerk project'); };
-const attempt = { create: forbidden, finalize: forbidden, status: null, emailCode: { sendCode: forbidden, verifyCode: forbidden }, verifications: { sendEmailCode: forbidden, verifyEmailCode: forbidden } };
-// Public tests can render the form; no mock can complete an auth request.
-export function useSignIn() { return { signIn: attempt }; }
-export function useSignUp() { return { signUp: attempt }; }
+export const useClerk = () => useContext(Context);
+export const useAuth = () => ({ ...useClerk(), isLoaded: true });
+
+export function useSignIn() {
+  const handle = useRef<string | undefined>(undefined);
+  return { signIn: {
+    create({ identifier }: { identifier: string }) {
+      handle.current = students.find(({ email }) => email === identifier)?.handle;
+      return { error: !handle.current };
+    },
+    emailCode: {
+      sendCode: () => ({}),
+      verifyCode: ({ code }: { code: string }) => ({ error: code !== '424242' }),
+    },
+    status: 'complete',
+    finalize() {
+      if (!handle.current) throw Error('Unknown mock Student');
+      document.cookie = cookieName + '=' + handle.current + crypto.randomUUID() + '; Path=/; SameSite=Strict';
+      notify();
+      return {};
+    },
+  } };
+}
+function notify() {
+  const channel = new BroadcastChannel('nextmajor-fixture');
+  channel.postMessage('identity-changed');
+  channel.close();
+}
+export function useSignUp() { return { signUp: undefined }; }

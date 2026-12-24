@@ -1,5 +1,5 @@
 import { expect } from '@playwright/test';
-import { test } from './fixtures/clerk-mock/fixtures';
+import { test } from './fixtures/public/fixtures';
 
 // Motion values come from the pre-port majo-nod, nm19-reveal and list-change rules.
 test('Calendar mascot and filter motion retain their source poses, timing and sequence', async ({ page }) => {

@@ -1,5 +1,5 @@
 import { expect } from '@playwright/test';
-import { test } from './fixtures/clerk-mock/fixtures';
+import { test } from './fixtures/public/fixtures';
 import { readFileSync } from 'node:fs';
 
 for (const width of [390,1440]) for (const lang of ['id','en']) test('Support matches unchanged legacy regions and meal motion: ' + width + '-' + lang, async ({ page }) => {

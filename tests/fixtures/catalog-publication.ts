@@ -1,5 +1,5 @@
 import { reviewedCatalog } from '../../scripts/import-opportunity';
-import { publish, type PublicationMode } from './clerk-mock/control';
+import type { PublicationMode } from './d1-control';
 
 // Test data only. The fixture host uses the real maintainer entrypoint.
 export function publicationData(mode: PublicationMode) {
@@ -22,4 +22,3 @@ if (mode === 'update') {
 } else if (mode !== 'restore') throw new Error('Expected update, retire or restore');
 return data;
 }
-if (import.meta.main) await publish(process.argv[2] as PublicationMode);

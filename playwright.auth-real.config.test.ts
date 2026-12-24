@@ -1,9 +1,9 @@
 import { expect, test } from 'bun:test';
 import { signupUserId, cleanupUsers, runUsers } from './tests/fixtures/clerk-real/users';
 import { withRuntime } from './tests/fixtures/clerk-real/launch';
-import { mkdtempSync, writeFileSync, rmSync, readFileSync } from 'node:fs';
+import { cpSync, existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, statSync, symlinkSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
-import { join } from 'node:path';
+import { dirname, join } from 'node:path';
 
 const config = new URL('./playwright.auth-real.config.ts', import.meta.url).href;
 const setup = new URL('./tests/auth-real.setup.ts', import.meta.url).href;
@@ -13,6 +13,39 @@ function child(args: string[]) {
   const result = Bun.spawnSync(args, { env: args[0] === 'node' ? env : { PATH: env.PATH, HOME: env.HOME } });
   expect(result.exitCode, new TextDecoder().decode(result.stderr)).toBe(0);
 }
+
+test('real config loads optional root .env from another cwd and keeps explicit inputs', () => {
+  const root = mkdtempSync(join(tmpdir(), 'nextmajor-config-'));
+  try {
+    const cwd = join(root, 'tests');
+    mkdirSync(cwd);
+    symlinkSync(new URL('./node_modules', import.meta.url), join(root, 'node_modules'));
+    for (const file of ['package.json', 'playwright.auth-real.config.ts', 'tests/fixtures/clerk-real/credentials.ts', 'tests/fixtures/clerk-real/reporter.ts', 'tests/auth-real.setup.ts']) {
+      cpSync(file, join(root, file));
+    }
+    function check(present: boolean) {
+      const result = Bun.spawnSync(['node', '--input-type=module', '--eval', `
+        const { default: config } = await import('../playwright.auth-real.config.ts');
+        if (Boolean(config.webServer) !== ${present} || process.env.CLERK_SECRET_KEY !== 'sk_test_explicit') process.exit(1);
+      `], { cwd, env: { PATH: env.PATH, HOME: root, CLERK_SECRET_KEY: 'sk_test_explicit' } });
+      expect(result.exitCode).toBe(0);
+    }
+    check(false);
+    writeFileSync(join(root, '.env'), 'VITE_CLERK_PUBLISHABLE_KEY=pk_test_fixture\nCLERK_SECRET_KEY=sk_test_file\n');
+    check(true);
+    // Discovery evaluates the real config and spec, but starts no server or Clerk session.
+    writeFileSync(join(cwd, 'auth-real.spec.ts'), `
+      import { test } from '@playwright/test';
+      if (process.env.CLERK_SECRET_KEY !== 'sk_test_explicit' || process.env.VITE_CLERK_PUBLISHABLE_KEY !== 'pk_test_fixture') throw Error('Unexpected test inputs');
+      test('fixture inputs', () => {});
+    `);
+    const listed = Bun.spawnSync(['bun', 'run', 'test:auth-real', '--', '--list', '--reporter=list'], {
+      cwd: root, env: { PATH: env.PATH, HOME: root, CLERK_SECRET_KEY: 'sk_test_explicit' },
+    });
+    expect(listed.exitCode, listed.stderr.toString()).toBe(0);
+    expect(listed.stdout.toString()).toContain('fixture inputs');
+  } finally { rmSync(root, { recursive: true, force: true }); }
+});
 
 for (const code of [undefined, 'ENOENT', 'EACCES']) {
   test('real-only config environment loading: ' + (code ?? 'loaded'), () => {
@@ -31,14 +64,18 @@ for (const code of [undefined, 'ENOENT', 'EACCES']) {
       if (config) {
         assert.equal(config.testDir, './tests');
         assert.equal(config.globalSetup, './tests/auth-real.setup.ts');
-        assert.equal(config.testMatch, 'auth-real.spec.ts');
+        assert.deepEqual(config.testMatch, ['auth-real.spec.ts']);
+        assert.equal(config.snapshotPathTemplate, '{testDir}/reference/{arg}{ext}');
+        assert.equal(config.expect.toHaveScreenshot.animations, 'disabled');
+        assert.equal(config.expect.toHaveScreenshot.maxDiffPixels, 0);
+        assert.equal(config.use.deviceScaleFactor, 1);
         assert.deepEqual(config.projects.map(p => p.name), ['auth-real']);
         assert.equal(config.retries, 0);
         assert.equal(config.use.trace, 'off'); assert.equal(config.use.video, 'off'); assert.equal(config.use.screenshot, 'off');
         assert.equal(config.preserveOutput, 'never');
         assert.equal(config.webServer.reuseExistingServer, false);
         assert.equal(config.webServer.url, 'http://127.0.0.1:4399/assets/brand.svg');
-        assert.equal(config.webServer.command, 'bun --no-env-file tests/fixtures/clerk-real/launch.ts');
+        assert.equal(config.webServer.command, 'bun tests/fixtures/clerk-real/launch.ts');
       }
     `]);
   });
@@ -89,6 +126,75 @@ test('missing or production credentials stop before any browser work and name bo
   }
 });
 
+test('real runs start beside an orphan socket and clean only their own controls', () => {
+  const cwd = mkdtempSync(join(tmpdir(), 'nextmajor-orphan-'));
+  const runtime = new URL('./tests/fixtures/clerk-real/runtime.ts', import.meta.url).href;
+  try {
+    mkdirSync(join(cwd, '.auth-real'));
+    const orphan = join(cwd, '.auth-real/control.sock');
+    const interrupted = Bun.spawnSync(['node', '-e', `require('node:net').createServer().listen(process.argv[1], () => process.exit())`, orphan], { env });
+    expect(interrupted.exitCode).toBe(0);
+    const inode = statSync(orphan).ino;
+    const paths = new Set<string>();
+    for (const code of [0, 1]) {
+      const launch = `
+        const { runtimeSocket, withD1Controls, runtimeControl } = await import(${JSON.stringify(runtime)});
+        const socket = runtimeSocket();
+        await withD1Controls(socket, {}, async () => {}, async () => {
+          await runtimeControl('publish', 'restore');
+          console.log(socket);
+          if (${code}) process.exit(1);
+        });
+      `;
+      const result = Bun.spawnSync(['node', '--input-type=module', '--eval', `
+        import { spawnSync } from 'node:child_process';
+        await import(${JSON.stringify(config)});
+        const child = spawnSync('bun', ['--no-env-file', '--eval', ${JSON.stringify(launch)}], { stdio: 'inherit' });
+        process.exitCode = child.status;
+      `], { cwd, env: { ...env, TMPDIR: cwd } });
+      expect(result.exitCode).toBe(code);
+      const socket = result.stdout.toString().trim();
+      expect(socket.startsWith(cwd + '/')).toBe(true);
+      expect(existsSync(dirname(socket))).toBe(false);
+      expect(statSync(orphan).ino).toBe(inode);
+      paths.add(socket);
+    }
+    expect(paths.size).toBe(2);
+  } finally { rmSync(cwd, { recursive: true, force: true }); }
+});
+
+test('Playwright exit removes interrupted build and D1 state without touching sibling runs', () => {
+  const parent = mkdtempSync(join(tmpdir(), 'nextmajor-interrupt-'));
+  try {
+    const sibling = mkdtempSync(join(parent, 'nextmajor-real-'));
+    writeFileSync(join(sibling, 'state'), 'unrelated');
+    const launch = `
+      import { withRuntime } from './tests/fixtures/clerk-real/launch';
+      import { mkdirSync, writeFileSync } from 'node:fs';
+      await withRuntime(async root => {
+        mkdirSync(root + '/.wrangler/state', { recursive: true });
+        writeFileSync(root + '/.wrangler/state/db', 'owned');
+        writeFileSync(1, root);
+        process.kill(process.pid, 'SIGTERM');
+        await new Promise(() => {});
+      });
+    `;
+    const result = Bun.spawnSync(['node', '--input-type=module', '--eval', `
+      import { spawnSync } from 'node:child_process';
+      const { default: config } = await import(${JSON.stringify(config)});
+      const child = spawnSync('bun', ['--no-env-file', '--eval', ${JSON.stringify(launch)}], {
+        env: { ...process.env, ...config.webServer.env }, stdio: 'inherit',
+      });
+      if (child.signal !== 'SIGTERM') process.exit(1);
+    `], { env: { ...env, TMPDIR: parent } });
+    expect(result.exitCode, result.stderr.toString()).toBe(0);
+    const build = result.stdout.toString();
+    expect(build).toStartWith(parent + '/');
+    expect(existsSync(build)).toBe(false);
+    expect(readFileSync(join(sibling, 'state'), 'utf8')).toBe('unrelated');
+  } finally { rmSync(parent, { recursive: true, force: true }); }
+});
+
 test('real builds and D1 have a fresh temporary root even after a failed run', async () => {
   let previous = '';
   await expect(withRuntime(async root => {
@@ -131,10 +237,10 @@ for (const lookup of ['found', 'unrelated', 'failed'] as const) {
       async deleteUser(id) { deleted.push(id); },
     });
     await accounts.create('first');
-    await expect(accounts.create('second')).rejects.toThrow('lost response');
+    await expect(accounts.create('second')).rejects.toThrow('Clerk fixture createUser status=unknown category=other');
     expect(created.size).toBe(2);
     if (lookup === 'found') await accounts.cleanup();
-    else await expect(accounts.cleanup()).rejects.toThrow(/^Real-auth user cleanup failed$/);
+    else await expect(accounts.cleanup()).rejects.toThrow(/^Real-auth user cleanup failed/);
     expect(deleted).toEqual(lookup === 'found' ? ['user_known', 'user_lost'] : ['user_known']);
   });
 }
@@ -144,7 +250,7 @@ test('cleanup attempts all created IDs and discards provider diagnostics', async
   await expect(cleanupUsers(new Set(['first', 'second']), async id => {
     deleted.push(id);
     if (id === 'first') throw Error('sensitive');
-  })).rejects.toThrow(/^Real-auth user cleanup failed$/);
+  })).rejects.toThrow(/^Real-auth user cleanup failed: Clerk fixture deleteUser status=unknown category=other$/);
   expect(deleted).toEqual(['first', 'second']);
 });
 
@@ -160,16 +266,19 @@ test('a teardown error remains visible alongside the original failure without pr
         await use('student');
         throw Error('Real-auth user cleanup failed: private diagnostic');
       } });
-      test('signup', async ({ user }) => {
+      test('signup private diagnostic', async ({ user }) => {
         console.warn('[Retry] private diagnostic');
-        throw Error('private diagnostic');
+        throw Error('private diagnostic\\nReceived:\\n    at ' + ${JSON.stringify(new URL('./tests/auth-real.spec.ts', import.meta.url).pathname)} + ':123456789012:4');
       });
     `);
     const result = Bun.spawnSync(['node', cli, 'test', '--reporter', reporter], { cwd: root, env });
     expect(result.exitCode).toBe(1);
     const output = result.stdout.toString() + result.stderr.toString();
     expect(output).toContain('tests started: 1');
-    expect(output).toContain('Contract failed at auth-real.spec.ts:');
+    expect(output).toContain('Contract failed (other)');
+    expect(output).not.toContain('123456789012');
+    expect(output).not.toContain('failed at');
+    expect(output).not.toContain('Test declared at');
     expect(output).toContain('Real-auth user cleanup failed');
     expect(output).not.toContain('private diagnostic');
   } finally { rmSync(root, { recursive: true, force: true }); }

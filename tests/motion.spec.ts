@@ -1,5 +1,5 @@
 import { expect } from '@playwright/test';
-import { test } from './fixtures/clerk-mock/fixtures';
+import { catalogReady, test } from './fixtures/public/fixtures';
 
 test('the existing Explore mascot keeps its CSS motion timing and poses', async ({ page }) => {
   await page.emulateMedia({ reducedMotion: 'no-preference' });
@@ -21,6 +21,7 @@ test('the existing Explore mascot keeps its CSS motion timing and poses', async 
 test('filter selection and returning cards keep their existing motion', async ({ page }) => {
   await page.emulateMedia({ reducedMotion: 'no-preference' });
   await page.goto('/explore?lang=en');
+  await catalogReady(page);
   await page.getByRole('button', { name: 'University', exact: true }).click();
   const scholarship = page.getByRole('button', { name: 'Scholarship', exact: true });
   await scholarship.click();
@@ -33,6 +34,7 @@ for (const preference of ['device', 'app'] as const) {
   test('reduced motion works through the ' + preference + ' preference', async ({ page }) => {
     await page.emulateMedia({ reducedMotion: preference === 'device' ? 'reduce' : 'no-preference' });
     await page.goto('/explore?lang=en&motion=on');
+    await catalogReady(page);
     if (preference === 'app') {
       await page.getByRole('button', { name: 'Account menu', exact: true }).click();
       await page.getByRole('button', { name: 'Reduce motion', exact: true }).focus();
@@ -80,6 +82,7 @@ test('existing cards move from their live positions with the pre-port duration a
 
 test('keyboard dismissal restores focus to the detail trigger', async ({ page }) => {
   await page.goto('/explore?lang=en');
+  await catalogReady(page);
   const button = page.getByRole('article', { name: 'MEXT Scholarship', exact: true }).getByRole('button', { name: 'View details', exact: true });
   await button.focus();
   await page.keyboard.press('Enter');

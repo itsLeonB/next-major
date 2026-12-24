@@ -1,14 +1,14 @@
-import type { Page, Request } from '@playwright/test';
-import { test, expect, activateStudent, currentSessionId, studentA, studentB, sql } from './fixtures/clerk-mock/fixtures';
+import { expect, type Page, type Request } from '@playwright/test';
+import { test, signInStudent, sql, waitForLatestSession, currentSessionId, signOutStudent } from './fixtures/clerk-mock/fixtures';
 import { decodeServerFnRequest, encodeServerFnRequest } from './fixtures/server-fn-request';
 import { readServerFnError } from './fixtures/server-fn-response';
 
 const isLifecycle = (request: Request) => request.method() === 'POST' && request.url().includes('/_serverFn/') && Boolean(request.postData()?.includes('"action"'));
 
 test.use({ trace: 'off' });
-test.describe('Plan lifecycle features with mocked Clerk sessions and local D1', () => {
+test.describe('Plan lifecycle features with mock Clerk sessions and local D1', () => {
   async function login(page: Page, student: string, lang = 'en') {
-    await activateStudent(page, student, lang, '/explore?lang=' + lang);
+    await signInStudent(page, student, lang, '/explore?lang=' + lang);
   }
   async function createPlan(page: Page, lang = 'en') {
     await page.getByRole('button', { name: (lang === 'en' ? 'Save ' : 'Simpan ') + 'MEXT Scholarship', exact: true }).click();
@@ -18,7 +18,7 @@ test.describe('Plan lifecycle features with mocked Clerk sessions and local D1',
     await card.getByRole('link', { name: lang === 'en' ? 'Open plan' : 'Buka rencana', exact: true }).click();
     await expect(page.getByRole('dialog', { name: 'MEXT Scholarship', exact: true })).toBeVisible();
   }
-  for (const method of ['normal','comparison']) test(`Catalog ${method} save restores an archived owned Plan without new preparation rewards`, async ({ page }) => {
+  for (const method of ['normal','comparison']) test(`Catalog ${method} save restores an archived owned Plan without new preparation rewards`, async ({ page, studentA }) => {
     await login(page, studentA!); await createPlan(page);
     const original = new URL(page.url()).pathname;
     await page.getByRole('checkbox', { name: 'Review official requirements', exact: true }).click();
@@ -50,10 +50,138 @@ test.describe('Plan lifecycle features with mocked Clerk sessions and local D1',
     await expect(page.getByRole('checkbox', { name: 'Review official requirements', exact: true })).toBeChecked();
   });
 
-  test('retained unknown submission date renders in cards, archive and preparation in ID/EN', async ({ page }) => {
+  test('archive closes the Plan and restore returns focus while other Planner reads finish late', async ({ page, studentA }) => {
+    await login(page, studentA); await createPlan(page);
+    for (const archive of [true, false]) {
+      if (archive) await page.getByRole('button', { name: 'Archive', exact: true }).click();
+      else {
+        await expect(page).toHaveURL(/\/plans(?:\?|$)/);
+        await page.reload();
+        await page.locator('[data-plan-filter="archived"]').click();
+      }
+      const action = page.getByRole('button', { name: archive ? 'Archive plan' : 'Restore', exact: true });
+      await expect(action).toBeVisible();
+      let release!: () => void;
+      const gate = new Promise<void>(resolve => { release = resolve; });
+      let held = 0;
+      await page.route('**/_serverFn/**', async route => {
+        const request = route.request();
+        if (request.method() !== 'GET' || !decodeURIComponent(request.url()).includes('initiatingSessionId')) return route.continue();
+        const response = await route.fetch();
+        expect(response.status()).toBe(200);
+        expect((await response.body()).length).toBeGreaterThan(0);
+        if (!(await response.text()).includes('MEXT Scholarship')) { held++; await gate; }
+        await route.fulfill({ response });
+        const received = (await request.response())!;
+        expect(received.status()).toBe(200);
+        expect(await received.finished()).toBeNull();
+      });
+      try {
+        await action.click();
+        await expect.poll(() => held).toBeGreaterThan(0);
+        await expect(action).toHaveCount(0);
+      } finally { release(); await page.unrouteAll({ behavior: 'wait' }); }
+      await expect(page.getByRole('dialog')).toHaveCount(0);
+      if (!archive) {
+        const open = page.getByRole('link', { name: 'Open plan', exact: true });
+        await expect(open).toBeVisible();
+        await expect(open).toBeFocused();
+      }
+    }
+  });
+
+  test('closing a submitted Plan missing from Preparation focuses the selected filter', async ({ page, studentA }) => {
+    await login(page, studentA); await createPlan(page);
+    await page.getByRole('button', { name: 'Done for now', exact: true }).click();
+    await page.locator('[data-plan-filter="preparing"]').click();
+    await page.getByRole('link', { name: 'Open plan', exact: true }).click();
+    await submit(page);
+    await page.getByRole('button', { name: 'Done for now', exact: true }).click();
+    await expect(page.getByRole('dialog')).toHaveCount(0);
+    const preparing = page.locator('[data-plan-filter="preparing"]');
+    await expect(preparing).toHaveAttribute('aria-pressed', 'true');
+    await expect(preparing).toBeFocused();
+    await expect(page.getByRole('article').filter({ hasText: 'MEXT Scholarship' })).toHaveCount(0);
+  });
+
+  test('closing a restored archived Plan detail focuses the selected filter', async ({ page, studentA }) => {
+    await login(page, studentA); await createPlan(page);
+    await page.getByRole('button', { name: 'Archive', exact: true }).click();
+    await page.getByRole('dialog', { name: 'Save this for later?', exact: true }).getByRole('button', { name: 'Archive plan', exact: true }).click();
+    await expect(page.getByRole('dialog')).toHaveCount(0);
+    await page.locator('[data-plan-filter="archived"]').click();
+    await page.getByRole('link', { name: 'MEXT Scholarship', exact: true }).click();
+    const detail = page.getByRole('dialog', { name: 'MEXT Scholarship', exact: true });
+    await detail.getByRole('button', { name: 'Restore', exact: true }).click();
+    await expect(detail.getByRole('button', { name: 'Record submission', exact: true })).toBeVisible();
+    await detail.getByRole('button', { name: 'Done for now', exact: true }).click();
+    await expect(page.getByRole('dialog')).toHaveCount(0);
+    const archived = page.locator('[data-plan-filter="archived"]');
+    await expect(archived).toHaveAttribute('aria-pressed', 'true');
+    await expect(archived).toBeFocused();
+    await expect(page.getByRole('article').filter({ hasText: 'MEXT Scholarship' })).toHaveCount(0);
+  });
+
+  test('closing an unchanged Plan returns focus to its existing link', async ({ page, studentA }) => {
+    await login(page, studentA); await createPlan(page);
+    await page.getByRole('button', { name: 'Done for now', exact: true }).click();
+    await expect(page.getByRole('dialog')).toHaveCount(0);
+    await expect(page.getByRole('link', { name: 'MEXT Scholarship', exact: true })).toBeFocused();
+  });
+
+  test('late restore keeps a newer Submitted filter and focus', async ({ page, studentA }) => {
+    await login(page, studentA); await createPlan(page);
+    await page.getByRole('button', { name: 'Archive', exact: true }).click();
+    await page.getByRole('dialog', { name: 'Save this for later?', exact: true }).getByRole('button', { name: 'Archive plan', exact: true }).click();
+    await expect(page.getByRole('dialog')).toHaveCount(0);
+    await expect(page).toHaveURL(/\/plans(?:\?|$)/);
+    await page.reload();
+    await page.locator('[data-plan-filter="archived"]').click();
+    const restore = page.getByRole('button', { name: 'Restore', exact: true });
+    await expect(restore).toBeVisible();
+    let release!: () => void;
+    const gate = new Promise<void>(resolve => { release = resolve; });
+    let held = 0;
+    await page.route('**/_serverFn/**', async route => {
+      const request = route.request();
+      if (request.method() !== 'GET' || !decodeURIComponent(request.url()).includes('initiatingSessionId')) return route.continue();
+      const response = await route.fetch();
+      expect(response.status()).toBe(200);
+      expect((await response.body()).length).toBeGreaterThan(0);
+      if (!(await response.text()).includes('MEXT Scholarship')) { held++; await gate; }
+      await route.fulfill({ response });
+      const received = (await request.response())!;
+      expect(received.status()).toBe(200);
+      expect(await received.finished()).toBeNull();
+    });
+    const submitted = page.locator('[data-plan-filter="submitted"]');
+    try {
+      await restore.click();
+      await expect.poll(() => held).toBeGreaterThan(0);
+      await expect(restore).toHaveCount(0);
+      await submitted.click();
+      await expect(submitted).toHaveAttribute('aria-pressed', 'true');
+      await expect(submitted).toBeFocused();
+      release();
+      await expect(page.getByRole('status').filter({ hasText: 'Plan restored with its progress.' })).toBeVisible();
+      await expect(submitted).toHaveAttribute('aria-pressed', 'true');
+      await expect(submitted).toBeFocused();
+      await expect(page.getByRole('heading', { name: 'This chapter has not started yet.', exact: true })).toBeVisible();
+      await expect(page.getByRole('article').filter({ hasText: 'MEXT Scholarship' })).toHaveCount(0);
+    } finally { release(); await page.unrouteAll({ behavior: 'wait' }); }
+    await page.reload();
+    await page.locator('[data-plan-filter="all"]').click();
+    const card = page.getByRole('article').filter({ hasText: 'MEXT Scholarship' });
+    await expect(card.getByRole('link', { name: 'Open plan', exact: true })).toBeVisible();
+    await expect(card.getByRole('button', { name: 'Restore', exact: true })).toHaveCount(0);
+  });
+
+  test('retained unknown submission date renders in cards, archive and preparation in ID/EN', async ({ page, studentA }) => {
     await login(page, studentA!); await createPlan(page);
-    // Reproduce the retained pre-0004 row, not a new submission through the strict write API.
-    await sql("UPDATE plans SET state = 'submitted', submitted_at = ''");
+    // Seed only this run-owned Plan to reproduce the retained pre-0004 row.
+    const planId = new URL(page.url()).pathname.split('/').at(-1)!;
+    expect(planId).toMatch(/^[a-f0-9-]+$/i);
+    await sql(`UPDATE plans SET state = 'submitted', submitted_at = '' WHERE id = '${planId}'`);
     const errors: string[] = [];
     page.on('pageerror', error => errors.push(error.message));
     for (const lang of ['id', 'en']) {
@@ -63,7 +191,7 @@ test.describe('Plan lifecycle features with mocked Clerk sessions and local D1',
       await card.getByRole('link', { name: lang === 'en' ? 'Open plan' : 'Buka rencana', exact: true }).click();
       await expect(page.getByRole('status').filter({ hasText: lang === 'en' ? 'Submission recorded on Not set' : 'Pengiriman dicatat pada Belum ditentukan' })).toBeVisible();
     }
-    await sql('UPDATE plans SET archived = 1');
+    await sql(`UPDATE plans SET archived = 1 WHERE id = '${planId}'`);
     for (const lang of ['id', 'en']) {
       await page.goto('/plans?lang=' + lang);
       await page.locator('[data-plan-filter="archived"]').click();
@@ -86,11 +214,11 @@ test.describe('Plan lifecycle features with mocked Clerk sessions and local D1',
   }
 
   for (const lang of ['id', 'en'] as const) for (const width of [390, 1440]) {
-    test(`real import update → retirement → repeat retains Home/Plans/Calendar work: ${lang} ${width}`, async ({ page, managedPublication: publish }) => {
+    test(`real import update → retirement → repeat retains Home/Plans/Calendar work: ${lang} ${width}`, async ({ page, studentA, managedPublication: publish }) => {
       test.setTimeout(180_000);
       await page.setViewportSize({ width, height: 900 });
-      await page.clock.setFixedTime(new Date('2026-07-01T05:00:00Z'));
       await login(page, studentA!, lang); await createPlan(page, lang);
+      await page.clock.setFixedTime(new Date('2026-07-01T05:00:00Z'));
       const original = page.getByRole('dialog', { name: 'MEXT Scholarship', exact: true });
       await original.locator('input[name="cv"]').click(); await expect(original.locator('input[name="cv"]')).toBeEnabled();
       await expect(original.locator('input[name="cv"]')).toBeChecked();
@@ -102,6 +230,8 @@ test.describe('Plan lifecycle features with mocked Clerk sessions and local D1',
       await original.getByLabel(targetLabel, { exact: true }).and(original.locator('input')).fill('2026-07-15');
       await expect(original.getByLabel(targetLabel, { exact: true }).and(original.locator('input'))).toBeEnabled();
       await page.keyboard.press('Escape');
+      await expect(original).toHaveCount(0);
+      await expect(page.getByRole('link', { name: 'MEXT Scholarship', exact: true })).toBeFocused();
       const tasks = page.getByRole('region', { name: lang === 'en' ? /^My personal tasks\b/ : /^Tugas pribadiku\b/ });
       await tasks.getByRole('button', { name: lang === 'en' ? 'Add task' : 'Tambah tugas', exact: true }).click();
       let form = page.getByRole('dialog');
@@ -145,6 +275,8 @@ test.describe('Plan lifecycle features with mocked Clerk sessions and local D1',
       await submission.getByRole('button', { name: lang === 'en' ? 'Save submission' : 'Simpan pengiriman', exact: true }).click(); await expect(submission).toHaveCount(0);
       await page.getByRole('dialog', { name: 'Reviewed MEXT', exact: true }).getByRole('button', { name: lang === 'en' ? 'Archive' : 'Arsipkan', exact: true }).click();
       await page.getByRole('dialog', { name: lang === 'en' ? 'Save this for later?' : 'Simpan dulu untuk nanti?', exact: true }).getByRole('button', { name: lang === 'en' ? 'Archive plan' : 'Arsipkan rencana', exact: true }).click();
+      await expect(page.getByRole('dialog')).toHaveCount(0);
+      await expect(page).toHaveURL(/\/plans(?:\?|$)/);
       await publish('retire'); await page.reload();
       await page.locator('[data-plan-filter="archived"]').click();
       await page.getByRole('button', { name: lang === 'en' ? 'Restore' : 'Pulihkan', exact: true }).click();
@@ -155,11 +287,12 @@ test.describe('Plan lifecycle features with mocked Clerk sessions and local D1',
       await page.keyboard.press('Escape'); await expect(page.getByRole('button', { name: /75 XP/ })).toBeVisible();
       expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
     });
-    test(`targets, submission/undo, archive/restore, focus and original visuals: ${lang} ${width}`, async ({ page }) => {
+
+    test(`targets, submission/undo, archive/restore, focus and original visuals: ${lang} ${width}`, async ({ page, studentA }) => {
       await page.setViewportSize({ width, height: 900 });
       await page.emulateMedia({ reducedMotion: 'reduce' });
-      await page.clock.setFixedTime(new Date('2026-07-01T05:00:00Z'));
       await login(page, studentA!, lang); await createPlan(page, lang);
+      await page.clock.setFixedTime(new Date('2026-07-01T05:00:00Z'));
       const plan = page.getByRole('dialog', { name: 'MEXT Scholarship', exact: true });
       await plan.locator('input[name="cv"]').click();
       await expect(plan.locator('input[name="cv"]')).toBeEnabled();
@@ -217,6 +350,7 @@ test.describe('Plan lifecycle features with mocked Clerk sessions and local D1',
       await expect(archive.locator('.catalog-modal-body')).toHaveScreenshot(['lifecycle', `${width}-${lang}-archive-content.png`]);
       await archive.getByRole('button', { name: lang === 'en' ? 'Archive plan' : 'Arsipkan rencana', exact: true }).click();
       await expect(page.getByRole('dialog')).toHaveCount(0);
+      await expect(page).toHaveURL(/\/plans\?/);
       const filters = page.getByRole('group', { name: lang === 'en' ? 'Plan status' : 'Status rencana' });
       await expect(filters.getByRole('button', { name: lang === 'en' ? 'All' : 'Semua', exact: true })).toBeFocused();
       await filters.getByRole('button', { name: lang === 'en' ? 'Archive' : 'Arsip', exact: true }).click();
@@ -237,7 +371,7 @@ test.describe('Plan lifecycle features with mocked Clerk sessions and local D1',
     });
   }
 
-  test('confirmed lifecycle rewards and dialog/filter motion retain legacy timing; app motion-off keeps text', async ({ page }) => {
+  test('confirmed lifecycle rewards and dialog/filter motion retain legacy timing; app motion-off keeps text', async ({ page, studentA }) => {
     await page.emulateMedia({ reducedMotion: 'no-preference' });
     await login(page, studentA!); await createPlan(page);
     const submitted = await openSubmit(page);
@@ -270,7 +404,7 @@ test.describe('Plan lifecycle features with mocked Clerk sessions and local D1',
   });
 
   for (const action of ['target', 'submit', 'undo', 'archive']) {
-    test('failed ' + action + ' retains confirmed data and unsaved input, without offline replay', async ({ page, context }) => {
+    test('failed ' + action + ' retains confirmed data and unsaved input, without offline replay', async ({ page, context, studentA }) => {
       await login(page, studentA!); await createPlan(page);
       if (action === 'undo') await submit(page);
       await page.route('**/_serverFn/**', route => isLifecycle(route.request()) ? route.abort('failed') : route.continue());
@@ -298,7 +432,7 @@ test.describe('Plan lifecycle features with mocked Clerk sessions and local D1',
     });
   }
 
-  test('duplicate submission requests award once; direct foreign-owner, anonymous and forged-date writes fail', async ({ page, browser }) => {
+  test('duplicate submission requests award once; direct foreign-owner, anonymous and forged-date writes fail', async ({ page, browser, studentA, studentB }) => {
     await login(page, studentA!); await createPlan(page);
     const requestPromise = page.waitForRequest(isLifecycle);
     await submit(page);
@@ -320,8 +454,8 @@ test.describe('Plan lifecycle features with mocked Clerk sessions and local D1',
     await expect(page.getByLabel('Personal preparation target', { exact: true }).and(page.locator('input'))).toBeDisabled();
     await page.getByRole('button', { name: 'Done for now', exact: true }).click();
     await expect(page.getByRole('button', { name: /50 XP/ })).toBeVisible();
-    const other = await browser.newContext();
-    const anonymous = await browser.newContext();
+    const other = await browser.newContext({ baseURL: new URL(page.url()).origin, locale: 'en-GB', timezoneId: 'Asia/Jakarta' });
+    const anonymous = await browser.newContext({ baseURL: new URL(page.url()).origin, locale: 'en-GB', timezoneId: 'Asia/Jakarta' });
     try {
       const b = await other.newPage(); await login(b, studentB!);
       const initiatingSessionId = await currentSessionId(b);
@@ -337,7 +471,7 @@ test.describe('Plan lifecycle features with mocked Clerk sessions and local D1',
   });
 
   for (const phase of ['before-send', 'after-response']) {
-    test('late lifecycle result cannot enter another account: ' + phase, async ({ page, context }) => {
+    test('late lifecycle result cannot enter another account: ' + phase, async ({ page, context, studentA, studentB }) => {
       await login(page, studentA!); await createPlan(page);
       const timeOrigin = await page.evaluate(() => performance.timeOrigin);
       const switcher = await context.newPage();
@@ -352,28 +486,70 @@ test.describe('Plan lifecycle features with mocked Clerk sessions and local D1',
       try {
         await page.getByLabel('Personal preparation target', { exact: true }).and(page.locator('input')).fill('2027-01-10');
         await intercepted;
-        await switcher.getByRole('button', { name: 'Account menu', exact: true }).click();
-        await switcher.getByRole('button', { name: 'Sign out', exact: true }).click();
-        await expect(switcher.getByRole('button', { name: 'Get started', exact: true })).toBeVisible();
-        await activateStudent(switcher, studentB);
-        const session = await currentSessionId(switcher);
-        await expect.poll(() => currentSessionId(page)).toBe(session);
+        await signOutStudent(switcher);
+        await expect.poll(() => currentSessionId(page)).toBeNull();
+        await signInStudent(switcher, studentB);
+        await waitForLatestSession(page, switcher);
+        await expect(page.getByRole('dialog').getByRole('alert')).toContainText('Plan unavailable.');
+        await page.keyboard.press('Escape');
         expect(await page.evaluate(() => performance.timeOrigin)).toBe(timeOrigin);
         await expect(page.getByRole('dialog')).toHaveCount(0);
         const completed = page.waitForResponse(response => isLifecycle(response.request()));
-        release(); await completed;
+        release();
+        const response = await completed;
+        expect(response.status()).toBe(phase === 'after-response' ? 200 : 403);
+        expect(await response.finished()).toBeNull();
+        expect((await response.body()).length).toBeGreaterThan(0);
         expect(await page.evaluate(() => performance.timeOrigin)).toBe(timeOrigin);
         await expect(page.getByText('No saved plans yet.', { exact: true })).toBeVisible();
         await expect(page.getByText('2027-01-10')).toHaveCount(0);
         await expect(page.getByRole('button', { name: /0 XP/ })).toBeVisible();
+        if (phase === 'after-response') {
+          await page.unrouteAll({ behavior: 'wait' });
+          await signOutStudent(page); await login(page, studentA);
+          await page.goto('/plans?lang=en');
+          await page.getByRole('link', { name: 'Open plan', exact: true }).click();
+          await expect(page.getByLabel('Personal preparation target', { exact: true }).and(page.locator('input'))).toHaveValue('2027-01-10');
+        }
       } finally { release(); await page.unrouteAll({ behavior: 'wait' }); await switcher.close(); }
     });
   }
 
-  test('real browser local midnight differs from UTC: today saves, tomorrow fails at the server boundary', async ({ browser }) => {
+  test('expired mock session rejects a lifecycle change and preserves the confirmed target', async ({ page, context, studentA, accounts }) => {
+    await login(page, studentA);
+    const readPromise = page.waitForRequest(request => request.method() === 'GET' && request.url().includes('/_serverFn/') && decodeURIComponent(request.url()).includes('planId'));
+    await createPlan(page);
+    const read = await readPromise;
+    const target = page.getByLabel('Personal preparation target', { exact: true }).and(page.locator('input'));
+    const writePromise = page.waitForRequest(isLifecycle);
+    await target.fill('2027-01-10');
+    const write = await writePromise;
+    await expect(page.getByRole('status').filter({ hasText: 'Target updated' })).toBeVisible();
+    const session = await currentSessionId(page);
+    expect(session).toBeTruthy();
+    await accounts.revokeSession(session!);
+    const headers = { 'x-tsr-serverfn': 'true', 'content-type': 'application/json', origin: new URL(page.url()).origin };
+    expect((await context.request.get(read.url(), { headers })).status()).toBe(401);
+    const body = decodeServerFnRequest(write.postData()!);
+    body.data.targetDate = '2028-02-29';
+    const response = await context.request.post(write.url(), { headers, data: await encodeServerFnRequest(body) });
+    expect(response.status()).toBe(401);
+    expect(response.headers()['cache-control']).toContain('private');
+    expect(response.headers()['cache-control']).toContain('no-store');
+    expect((await readServerFnError(response)).message).toBe('Sign in required');
+    await page.reload();
+    await expect(page.getByRole('button', { name: 'Get started', exact: true })).toBeVisible();
+    await expect(page.getByRole('dialog')).toHaveCount(0);
+    await login(page, studentA);
+    await page.getByRole('link', { name: 'Plans', exact: true }).click();
+    await page.getByRole('link', { name: 'Open plan', exact: true }).click();
+    await expect(target).toHaveValue('2027-01-10');
+  });
+
+  test('real browser local midnight differs from UTC: today saves, tomorrow fails at the server boundary', async ({ browser, studentA, baseURL }) => {
     const now = new Date();
     const timeZone = now.getUTCHours() >= 10 ? 'Pacific/Kiritimati' : 'Etc/GMT+12';
-    const context = await browser.newContext({ timezoneId: timeZone });
+    const context = await browser.newContext({ baseURL, locale: 'en-GB', timezoneId: timeZone });
     try {
       const page = await context.newPage(); await login(page, studentA!); await createPlan(page);
       const local = await page.evaluate(() => {

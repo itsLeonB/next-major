@@ -1,13 +1,14 @@
 import { expect, type Page } from '@playwright/test';
-import { clerk, setupClerkTestingToken } from '@clerk/testing/playwright';
 
 export const verificationCode = '424242';
 
-// Real Clerk development sessions only. Each caller owns its page-readiness checks.
-export async function signInStudent(page: Page, email: string, language = 'en', url?: string) {
-  await setupClerkTestingToken({ page });
-  if (url) await page.goto(url);
-  await clerk.loaded({ page });
+export async function signOutStudent(page: Page) {
+  await page.getByRole('button', { name: 'Account menu', exact: true }).click();
+  await page.getByRole('button', { name: 'Sign out', exact: true }).click();
+  await expect(page.getByRole('button', { name: 'Get started', exact: true })).toBeVisible();
+}
+
+export async function submitEmailCode(page: Page, email: string, language: string) {
   const en = language === 'en';
   await page.getByRole('button', { name: en ? 'Get started' : 'Mulai', exact: true }).click();
   const dialog = page.getByRole('dialog');

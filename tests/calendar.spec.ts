@@ -1,8 +1,8 @@
 import { expect } from '@playwright/test';
-import { test } from './fixtures/clerk-mock/fixtures';
+import { catalogReady, test } from './fixtures/public/fixtures';
 import calendar from '../assets/calendar_events.json' with { type: 'json' };
 import programs from '../assets/programs.json' with { type: 'json' };
-import { sql, publish } from './fixtures/clerk-mock/control';
+import { sql, publish } from './fixtures/public/control';
 import { retryAfterRestore, withHeldHydration } from './fixtures/public-recovery';
 
 const seed = () => publish('restore');
@@ -93,6 +93,7 @@ test('Calendar and related Opportunity entry points use the integrated public de
   page.on('pageerror', error => errors.push(error.message));
   page.on('request', request => { if (request.url().includes('/_serverFn/') && request.method() !== 'GET') writes.push(request.url()); });
   await page.goto('/explore?lang=en');
+  await catalogReady(page);
   await page.getByRole('article', { name: 'MEXT Scholarship', exact: true }).getByRole('button', { name: 'View details', exact: true }).click();
   await page.getByRole('dialog').getByRole('link', { name: 'Open scholarship calendar', exact: true }).click();
   await expect(page).toHaveURL(/\/calendar\?.*opportunity=mext/);

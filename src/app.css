@@ -48,6 +48,13 @@
   @media (width <= 540px) { :root { --space:16px; } }
   @media (width <= 360px) { :root { --space:12px; } }
   html { font-family:var(--font-sans); line-height:1.55; scroll-padding-top:92px; }
+  @media (width <= 760px) {
+    html { scroll-padding-bottom:110px; }
+    /* The mobile Plans bar is 60px high. Leave 30px clear below it. */
+    html:has(.saved-plans) { scroll-padding-top:90px; }
+  }
+  /* Keep focused tasks above the fixed Plans control on desktop too. */
+  html:has(.saved-plans) { scroll-padding-bottom:110px; }
   body {
     color:var(--color-foreground);
     background:radial-gradient(ellipse at 96% 8%,#f8d8bf 0,transparent 65%) center top / 100% 1060px no-repeat,radial-gradient(ellipse at 0% 22%,#dce5eb 0,transparent 64%) center top / 100% 1240px no-repeat,#f0f2f2;

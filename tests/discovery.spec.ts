@@ -1,5 +1,5 @@
 import { expect } from '@playwright/test';
-import { test } from './fixtures/clerk-mock/fixtures';
+import { catalogReady, test } from './fixtures/public/fixtures';
 import programs from '../assets/programs.json' with { type: 'json' };
 import countries from '../assets/countries.json' with { type: 'json' };
 
@@ -117,6 +117,7 @@ for (const lang of ['id', 'en'] as const) {
       const source = programs.find(p => p.type === 'university' && !p.levels.length && 'theRank' in p && p.theRank)!;
       const text = lang === 'en' ? source.en : source;
       await page.goto('/explore?' + new URLSearchParams({ lang, q: source.name }));
+      await catalogReady(page);
       const card = page.getByRole('article', { name: source.name, exact: true });
       await expect(card).toContainText(lang === 'en' ? 'Check study levels with the university' : 'Cek jenjang di situs kampus');
       await card.getByRole('button', { name: lang === 'en' ? 'View details' : 'Lihat detail', exact: true }).click();
@@ -138,6 +139,7 @@ for (const lang of ['id','en']) {
     const writes: string[] = [];
     page.on('request', request => { if (request.url().includes('/_serverFn/') && request.method() !== 'GET') writes.push(request.url()); });
     await page.goto('/explore?lang=' + lang);
+    await catalogReady(page);
     await page.getByRole('article', { name: 'MEXT Scholarship', exact: true }).getByRole('button', { name: lang === 'en' ? 'View details' : 'Lihat detail', exact: true }).click();
     const save = page.getByRole('button', { name: lang === 'en' ? 'Save & start a plan' : 'Simpan & mulai rencana', exact: true });
     await save.click();

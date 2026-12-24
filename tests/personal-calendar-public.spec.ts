@@ -1,6 +1,6 @@
 import { expect } from '@playwright/test';
-import { test } from './fixtures/clerk-mock/fixtures';
-import { sql, publish } from './fixtures/clerk-mock/control';
+import { test } from './fixtures/public/fixtures';
+import { sql, publish } from './fixtures/public/control';
 
 for (const lang of ['id','en']) test(`guest event entry requires login and returns focus without saving: ${lang}`,async ({ page }) => {
   const writes: string[] = [];

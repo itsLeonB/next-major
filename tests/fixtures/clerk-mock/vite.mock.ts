@@ -1,20 +1,26 @@
-import { routeFileIgnorePattern } from '../../../scripts/route-files.ts';
-import { defineConfig } from 'vite';
-import { cloudflare } from '@cloudflare/vite-plugin';
-import { tanstackStart } from '@tanstack/react-start/plugin/vite';
-import react from '@vitejs/plugin-react';
-import tailwindcss from '@tailwindcss/vite';
-import { graph } from './graph.ts';
-import { observeDownloadPlugin } from './observe-download.ts';
+import { defineConfig, mergeConfig } from 'vite';
+import normal from '../../../vite.config.ts';
+import { observeDownloadPlugin } from '../download/observe-download.ts';
 
-export default defineConfig({
-  envDir: false, cacheDir: '.clerk-mock-proof/cache',
-  resolve: { alias: [
-    { find: /^@clerk\/tanstack-react-start$/, replacement: new URL('./client.tsx', import.meta.url).pathname },
-    { find: /^@clerk\/tanstack-react-start\/server$/, replacement: new URL('./server.ts', import.meta.url).pathname },
-    { find: '@', replacement: new URL('../../../src', import.meta.url).pathname },
-  ] },
-  define: { 'import.meta.env.VITE_CLERK_PUBLISHABLE_KEY': '"proof-not-a-key"' },
-  build: { outDir: '.clerk-mock-proof/mock' },
-  plugins: [observeDownloadPlugin(), cloudflare({ configPath: 'tests/fixtures/clerk-mock/wrangler.jsonc', viteEnvironment: { name: 'ssr' } }), tanstackStart({ router: { routeFileIgnorePattern }, importProtection: { behavior: 'error' } }), react(), tailwindcss(), graph('mock')],
-});
+// Refuse to write mock output (including Wrangler deploy metadata) in a checkout.
+if (process.env.NEXTMAJOR_FIXTURE_SOCKET !== process.cwd() + '/control.sock') throw Error('Mock build requires the isolated fixture runner');
+
+export default mergeConfig(normal, defineConfig({
+  envDir: false,
+  resolve: { alias: {
+    '@clerk/tanstack-react-start/server': new URL('./server.ts', import.meta.url).pathname,
+    '@clerk/tanstack-react-start': new URL('./client.tsx', import.meta.url).pathname,
+  } },
+  define: { 'import.meta.env.VITE_CLERK_PUBLISHABLE_KEY': '"mock-not-a-key"' },
+  plugins: [observeDownloadPlugin(), {
+    name: 'check-mock-resolution',
+    generateBundle() {
+      if (!['client', 'ssr'].includes(this.environment.name)) return;
+      const ids = [...this.getModuleIds()];
+      const mock = this.environment.name === 'client' ? 'client.tsx' : 'server.ts';
+      if (ids.some(id => id.includes('/@clerk/')) || !ids.some(id => id.endsWith('/tests/fixtures/clerk-mock/' + mock))) {
+        throw Error('Expected only mock Clerk in the ' + this.environment.name + ' build');
+      }
+    },
+  }],
+}));

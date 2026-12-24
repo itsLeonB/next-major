@@ -1,5 +1,5 @@
 import { expect } from '@playwright/test';
-import { test } from './fixtures/clerk-mock/fixtures';
+import { catalogReady, test } from './fixtures/public/fixtures';
 
 for (const lang of ['id', 'en'] as const) {
   test(`top-level login keeps its initial and return focus policy: ${lang}`, async ({ page }) => {
@@ -40,6 +40,7 @@ test.describe('touch login policy', () => {
       await expect(login).toHaveCount(0);
       await expect(opener).toBeFocused();
       await page.goto(`/explore?lang=${lang}`);
+      await catalogReady(page);
       const detail = page.getByRole('article', { name: 'MEXT Scholarship', exact: true }).getByRole('button', { name: lang === 'en' ? 'View details' : 'Lihat detail', exact: true });
       await detail.tap();
       const parent = page.getByRole('dialog');

@@ -24,14 +24,27 @@ test('D1 and build commands discover only their own suites', () => {
   }
 });
 
-test('Playwright discovers browser specs, not Bun tests', () => {
-  const result = Bun.spawnSync(['node', 'node_modules/@playwright/test/cli.js', 'test', '--list']);
-  const output = result.stdout.toString() + result.stderr.toString();
-  expect(result.exitCode, output).toBe(0);
-  expect(output).toContain('[public]');
-  expect(output).toContain('[features-mocked]');
-  expect(output).toContain('Total:');
-  expect(output).not.toMatch(/\.test\.tsx?:\d/);
-  expect(output).not.toContain('integration/');
-  expect(output).not.toContain('build/');
+test('Playwright splits every browser spec between public, features and real Clerk exactly once', async () => {
+  const bunList = Bun.spawnSync(['bun', 'node_modules/@playwright/test/cli.js', 'test', '--config', 'playwright.auth-real.config.ts', '--list', '--reporter=list']);
+  expect(bunList.exitCode).toBe(0);
+  expect(bunList.stdout.toString()).toContain('Total: 3 tests in 1 file');
+  const files = new Set<string>();
+  for (const project of ['public', 'features', 'auth-real']) {
+    const config = project === 'public' ? 'playwright.config.ts' : `playwright.${project}.config.ts`;
+    const result = Bun.spawnSync(['node', 'node_modules/@playwright/test/cli.js', 'test', '--config', config, '--list', '--reporter=list']);
+    const output = result.stdout.toString() + result.stderr.toString();
+    expect(result.exitCode, output).toBe(0);
+    expect(output).toContain('[' + project + ']');
+    expect(output).toContain('Total:');
+    if (project === 'auth-real') expect(output).toContain('Total: 3 tests in 1 file');
+    expect(output).not.toMatch(/\.test\.tsx?:\d|integration\/|build\//);
+    const specs = new Set([...output.matchAll(/› (.+?\.spec\.ts):\d+/g)].map(match => match[1]!));
+    for (const spec of specs) {
+      expect(files.has(spec), spec).toBe(false);
+      const suite = spec === 'auth-real.spec.ts' ? 'auth-real' : /(?:-auth|task-focus)\.spec\.ts$/.test(spec) ? 'features' : 'public';
+      expect(suite, spec).toBe(project);
+      files.add(spec);
+    }
+  }
+  for await (const spec of new Bun.Glob('**/*.spec.ts').scan('tests')) expect(files.has(spec), spec).toBe(true);
 }, 15_000);
