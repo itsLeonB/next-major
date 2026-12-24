@@ -6,6 +6,7 @@ import countries from '../assets/countries.json' with { type: 'json' };
 for (const lang of ['en'] as const) {
   test('the full public Catalog paginates real D1 Opportunities: ' + lang, async ({ page }) => {
     await page.goto('/explore?lang=' + lang);
+    await catalogReady(page);
     await expect(page.getByRole('status').first()).toHaveText(`${programs.length} opportunities`);
     const firstPage = programs.slice(0, 12);
     await expect(page.getByRole('article')).toHaveCount(firstPage.length);
@@ -17,9 +18,11 @@ for (const lang of ['en'] as const) {
     test(`search, filters, ranking order and reset: ${lang}-${viewport.width}`, async ({ page }) => {
       await page.setViewportSize(viewport);
       await page.goto('/explore?lang=' + lang);
+      await catalogReady(page);
       const search = page.getByRole('searchbox');
       await search.fill('  MEXT  ');
       await expect(page.getByRole('article', { name: 'MEXT Scholarship', exact: true })).toBeVisible();
+      await expect(page.getByRole('status')).toHaveText('1 opportunity');
       await expect(search).toBeFocused();
       await search.fill('<script>no-such-opportunity</script>');
       await expect(page.getByRole('article')).toHaveCount(0);
@@ -55,6 +58,7 @@ for (const lang of ['en'] as const) {
     test(`public comparisons retain selection across pages and enforce 2–3 choices: ${lang}-${viewport.width}`, async ({ page }) => {
       await page.setViewportSize(viewport);
       await page.goto('/explore?lang=' + lang);
+      await catalogReady(page);
       const choices = programs.slice(0, 4);
       const checkbox = (id: string) => page.getByRole('article', { name: programs.find(p => p.id === id)!.name, exact: true }).getByRole('checkbox');
       await checkbox(choices[0]!.id).focus(); await page.keyboard.press('Space');
@@ -89,6 +93,7 @@ for (const lang of ['en'] as const) {
       const writes: string[] = [];
       page.on('request', request => { if (request.url().includes('/_serverFn/') && request.method() !== 'GET') writes.push(request.url()); });
       await page.goto('/explore?lang=' + lang);
+      await catalogReady(page);
       const destinations = page.getByRole('button', { name: 'Destinations', exact: true });
       await destinations.click();
       const dialog = page.getByRole('dialog');

@@ -11,7 +11,7 @@
     "dev": "bun run assets && vite --host 127.0.0.1",
     "build": "bun run assets && vite build",
     "preview": "vite preview",
-    "typecheck": "wrangler types && tsc --noEmit",
+    "typecheck": "bun run assets && wrangler types && tsc --noEmit",
     "db:generate": "drizzle-kit generate",
     "db:migrate": "wrangler d1 migrations apply DB --local --force",
     "db:seed": "bun scripts/import-opportunity.ts",
