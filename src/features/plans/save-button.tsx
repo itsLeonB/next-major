@@ -11,7 +11,6 @@ import { plansQuery } from './plans.queries';
 
 export function SavePlanButton({ opportunityId, name, children }: { opportunityId: string; name: string; children?: ReactNode }) {
   const search = Route.useSearch();
-  const { lang } = search;
   const { sessionId, ready, account, refresh } = usePlanAccount();
   const navigate = useNavigate();
   const savedPlans = useQuery({ ...plansQuery(sessionId ?? ''), enabled: Boolean(sessionId && ready) });
@@ -28,14 +27,13 @@ export function SavePlanButton({ opportunityId, name, children }: { opportunityI
   const focus = usePendingFocus(mutation.isPending);
   const confirmed = savedPlans.data?.find(plan => plan.opportunityId === opportunityId) ?? (mutation.isSuccess && mutation.variables === sessionId ? mutation.data : undefined);
   const saved = confirmed?.archived ? undefined : confirmed;
-  const t = (id: string, en: string) => lang === 'en' ? en : id;
   const appearance = children ? { variant: 'default' as const } : { variant: 'save' as const, size: 'icon' as const, className: '[&_svg]:size-[19px]' };
-  const trigger = <Button {...appearance} disabled={!ready} aria-label={children ? undefined : t('Simpan ', 'Save ') + name} />;
+  const trigger = <Button {...appearance} disabled={!ready} aria-label={children ? undefined : 'Save ' + name} />;
   if (!sessionId) return <LoginDialog trigger={trigger}><Icon name="bookmark"/>{children}</LoginDialog>;
   return <div className="relative flex flex-col items-end">
-    <Button {...appearance} aria-label={children ? undefined : (saved ? t('Buka rencana ', 'Open plan ') : t('Simpan ', 'Save ')) + name} disabled={mutation.isPending} onClick={event => { focus.current = event.currentTarget; if (saved) void navigate({ to: '/plans/$planId', params: { planId: saved.id }, search }); else mutation.mutate(sessionId); }}><Icon name={saved ? 'check' : 'bookmark'}/>{children && (saved ? t('Buka rencana', 'Open plan') : children)}</Button>
-    {mutation.isPending && <span role="status">{t('Menyimpan…', 'Saving…')}</span>}
-    {mutation.isError && <span role="alert" className="max-w-48 text-sm">{t('Belum tersimpan. Periksa koneksi, lalu coba lagi.', 'Not saved. Check your connection and try again.')}</span>}
-    {mutation.isSuccess && mutation.variables === sessionId && <span role="status" className="text-sm">{t('Tersimpan. ', 'Saved. ')}<Link to="/plans" search={search} className="underline">{t('Buka rencana', 'Open plans')}</Link></span>}
+    <Button {...appearance} aria-label={children ? undefined : (saved ? 'Open plan ' : 'Save ') + name} disabled={mutation.isPending} onClick={event => { focus.current = event.currentTarget; if (saved) void navigate({ to: '/plans/$planId', params: { planId: saved.id }, search }); else mutation.mutate(sessionId); }}><Icon name={saved ? 'check' : 'bookmark'}/>{children && (saved ? 'Open plan' : children)}</Button>
+    {mutation.isPending && <span role="status">{'Saving…'}</span>}
+    {mutation.isError && <span role="alert" className="max-w-48 text-sm">{'Not saved. Check your connection and try again.'}</span>}
+    {mutation.isSuccess && mutation.variables === sessionId && <span role="status" className="text-sm">{'Saved. '}<Link to="/plans" search={search} className="underline">{'Open plans'}</Link></span>}
   </div>;
 }

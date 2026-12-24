@@ -9,7 +9,7 @@ export async function readGoals(binding: D1Database, studentId: string) {
   const db = drizzle(binding);
   const [[profile], [preferences]] = await db.batch([
     db.select({ name: studyProfiles.name, degree: studyProfiles.degree, field: studyProfiles.field, countries: studyProfiles.countries, version: studyProfiles.version }).from(studyProfiles).where(eq(studyProfiles.studentId, studentId)),
-    db.select({ language: studentPreferences.language, reducedMotion: studentPreferences.reducedMotion, version: studentPreferences.version }).from(studentPreferences).where(eq(studentPreferences.studentId, studentId)),
+    db.select({ reducedMotion: studentPreferences.reducedMotion, version: studentPreferences.version }).from(studentPreferences).where(eq(studentPreferences.studentId, studentId)),
   ]);
   return { profile: profile ?? emptyProfile, preferences: preferences ?? defaultPreferences };
 }
@@ -30,7 +30,8 @@ export async function writeProfile(binding: D1Database, studentId: string, profi
 }
 export async function writePreferences(binding: D1Database, studentId: string, preferences: Preferences) {
   const db = drizzle(binding);
-  const values = { ...preferences, studentId, version: preferences.version + 1 };
+  // Keep the required legacy column without using saved languages in the interface.
+  const values = { ...preferences, language: 'en' as const, studentId, version: preferences.version + 1 };
   const updated = preferences.version === 0
     ? await db.insert(studentPreferences).values(values).onConflictDoNothing().returning({ version: studentPreferences.version })
     : await db.update(studentPreferences).set(values).where(and(eq(studentPreferences.studentId, studentId), eq(studentPreferences.version, preferences.version))).returning({ version: studentPreferences.version });

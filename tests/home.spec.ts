@@ -1,7 +1,7 @@
 import { expect } from '@playwright/test';
 import { test } from './fixtures/public/fixtures';
 
-for (const lang of ['id','en']) for (const width of [390,1440]) {
+for (const lang of ['en']) for (const width of [390,1440]) {
   test('legacy public Home and generated poses: ' + width + '-' + lang, async ({ page }) => {
     await page.setViewportSize({ width, height: 900 });
     await page.emulateMedia({ reducedMotion: 'reduce' });
@@ -9,8 +9,8 @@ for (const lang of ['id','en']) for (const width of [390,1440]) {
     await page.goto('/?lang=' + lang);
     await page.evaluate(async () => { await document.fonts.ready; await Promise.all(Array.from(document.images).map(image => image.decode().catch(() => {}))); });
     await expect(page).toHaveScreenshot(['home', `${width}-${lang}-fresh-home.png`], { fullPage: true });
-    await page.getByRole('button', { name: lang === 'en' ? 'View achievements' : 'Lihat pencapaian', exact: true }).click();
-    await page.getByRole('button', { name: lang === 'en' ? 'Meet Majo’s expressions' : 'Kenali ekspresi Majo', exact: true }).click();
+    await page.getByRole('button', { name: 'View achievements', exact: true }).click();
+    await page.getByRole('button', { name: 'Meet Majo’s expressions', exact: true }).click();
     const buttons = page.locator('.pose-button');
     for (const [i, pose] of ['wave','search','study','plan','celebrate','rest'].entries()) {
       const button = buttons.nth(i);
@@ -22,11 +22,11 @@ for (const lang of ['id','en']) for (const width of [390,1440]) {
     const privateRequests: string[] = [];
     page.on('request', request => { if (request.url().includes('/_serverFn/') && (request.postData()?.includes('initiatingSessionId') || decodeURIComponent(request.url()).includes('initiatingSessionId'))) privateRequests.push(request.url()); });
     await page.goto('/profile?lang=' + lang);
-    await expect(page.getByRole('heading', { name: lang === 'en' ? 'Sign in to save your study goals.' : 'Masuk untuk menyimpan tujuan studimu.', exact: true })).toBeVisible();
-    await expect(page.getByRole('main')).toContainText(lang === 'en' ? 'not in this browser' : 'bukan di browser ini');
-    await page.getByRole('main').getByRole('link', { name: lang === 'en' ? 'Settings' : 'Pengaturan', exact: true }).click();
-    await page.getByRole('link', { name: lang === 'en' ? 'Ganti ke Bahasa Indonesia' : 'Switch to English', exact: true }).click();
-    await expect(page.locator('html')).toHaveAttribute('lang', lang === 'en' ? 'id' : 'en');
+    await expect(page.getByRole('heading', { name: 'Sign in to save your study goals.', exact: true })).toBeVisible();
+    await expect(page.getByRole('main')).toContainText('not in this browser');
+    await page.getByRole('main').getByRole('link', { name: 'Settings', exact: true }).click();
+    await page.getByRole('link', { name: 'Ganti ke Bahasa Indonesia', exact: true }).click();
+    await expect(page.locator('html')).toHaveAttribute('lang', 'id');
     await expect(page.getByRole('main')).not.toContainText(/JSON|ChatGPT|Delete account|Hapus akun/);
     expect(privateRequests).toEqual([]);
     expect(await page.evaluate(() => ({ local: localStorage.length, session: sessionStorage.length }))).toEqual({ local: 0, session: 0 });
@@ -53,12 +53,12 @@ for (const source of ['device','app']) test('Home greeting and gallery keep keyb
   await page.keyboard.press('Escape');
   await expect(page.getByRole('button', { name: 'View achievements', exact: true })).toBeFocused();
 });
-for (const lang of ['id','en']) test('generated mascot poses replay their CSS response and keep focus: ' + lang, async ({ page }) => {
+for (const lang of ['en']) test('generated mascot poses replay their CSS response and keep focus: ' + lang, async ({ page }) => {
   await page.emulateMedia({ reducedMotion: 'no-preference' });
   await page.goto('/?lang=' + lang + '&motion=on');
-  await page.getByRole('button', { name: lang === 'en' ? 'View achievements' : 'Lihat pencapaian', exact: true }).click();
-  await page.getByRole('button', { name: lang === 'en' ? 'Meet Majo’s expressions' : 'Kenali ekspresi Majo', exact: true }).click();
-  const pose = page.getByRole('button', { name: lang === 'en' ? 'Celebrate' : 'Merayakan', exact: true });
+  await page.getByRole('button', { name: 'View achievements', exact: true }).click();
+  await page.getByRole('button', { name: 'Meet Majo’s expressions', exact: true }).click();
+  const pose = page.getByRole('button', { name: 'Celebrate', exact: true });
   await pose.focus(); await page.keyboard.press('Enter');
   await expect(pose).toBeFocused();
   const figure = pose.locator('.majo-figure');
@@ -68,7 +68,7 @@ for (const lang of ['id','en']) test('generated mascot poses replay their CSS re
   await page.keyboard.press('Enter');
   expect(await figure.evaluate(el => el.getAnimations().some(animation => animation.playState === 'running'))).toBe(true);
   await expect(pose).toBeFocused();
-  await expect(page.getByRole('status').filter({ hasText: lang === 'en' ? 'Majo changed expression.' : 'Majo mengganti ekspresinya.' })).toHaveCount(1);
+  await expect(page.getByRole('status').filter({ hasText: 'Majo changed expression.' })).toHaveCount(1);
 });
 test('Home greeting retains legacy CSS timing without moving keyboard focus', async ({ page }) => {
   await page.emulateMedia({ reducedMotion: 'no-preference' });

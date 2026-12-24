@@ -3,7 +3,7 @@ import { test } from './fixtures/public/fixtures';
 import programs from '../assets/programs.json' with { type: 'json' };
 
 for (const [size, viewport] of Object.entries({ desktop: { width: 1440, height: 900 }, mobile: { width: 390, height: 844 } })) {
-  for (const lang of ['id', 'en']) {
+  for (const lang of ['en']) {
     test(`complete public page states match the actual pre-port build: ${size}-${lang}`, async ({ page }) => {
       await page.setViewportSize(viewport);
       await page.emulateMedia({ reducedMotion: 'reduce' });
@@ -20,40 +20,40 @@ for (const [size, viewport] of Object.entries({ desktop: { width: 1440, height: 
         await expect(page.getByRole('article')).toHaveCount(Math.min(12, programs.length));
       };
       await initial(); await capture('initial');
-      await page.getByRole('button', { name: lang === 'en' ? 'Filters' : 'Filter', exact: true }).click(); await capture('filters');
-      await page.getByLabel(lang === 'en' ? 'Destination' : 'Negara tujuan', { exact: true }).selectOption('japan');
-      await page.getByLabel(lang === 'en' ? 'Degree level' : 'Jenjang studi', { exact: true }).selectOption('S2');
-      await page.getByLabel(lang === 'en' ? 'Sort results' : 'Urutkan hasil', { exact: true }).selectOption('qs');
-      await page.getByRole('button', { name: lang === 'en' ? 'Apply filters' : 'Terapkan filter', exact: true }).click();
+      await page.getByRole('button', { name: 'Filters', exact: true }).click(); await capture('filters');
+      await page.getByLabel('Destination', { exact: true }).selectOption('japan');
+      await page.getByLabel('Degree level', { exact: true }).selectOption('S2');
+      await page.getByLabel('Sort results', { exact: true }).selectOption('qs');
+      await page.getByRole('button', { name: 'Apply filters', exact: true }).click();
       await expect(page.getByRole('form')).not.toBeVisible();
-      await expect(page.getByRole('status')).toHaveText(`${programs.filter(p => p.country === 'japan' && p.levels.some(level => level === 'S2')).length} ${lang === 'en' ? 'opportunities' : 'peluang'}`); await capture('filtered');
-      await page.getByRole('button', { name: lang === 'en' ? 'Clear all' : 'Hapus semua', exact: true }).click();
-      await expect(page.getByRole('status')).toHaveText(`${programs.length} ${lang === 'en' ? 'opportunities' : 'peluang'}`);
+      await expect(page.getByRole('status')).toHaveText(`${programs.filter(p => p.country === 'japan' && p.levels.some(level => level === 'S2')).length} opportunities`); await capture('filtered');
+      await page.getByRole('button', { name: 'Clear all', exact: true }).click();
+      await expect(page.getByRole('status')).toHaveText(`${programs.length} opportunities`);
       await page.getByRole('searchbox').fill('MEXT');
       const mextCount = programs.filter(p => [p.name, p.provider, p.summary, p.en.provider, p.en.summary].join(' ').toLowerCase().includes('mext')).length;
-      await expect(page.getByRole('status')).toHaveText(`${mextCount} ${lang === 'en' ? mextCount === 1 ? 'opportunity' : 'opportunities' : 'peluang'}`);
-      await page.getByRole('article', { name: 'MEXT Scholarship', exact: true }).getByRole('button', { name: lang === 'en' ? 'View details' : 'Lihat detail', exact: true }).click();
-      await expect(page.getByRole('dialog').getByRole('link', { name: lang === 'en' ? 'Official website' : 'Situs resmi', exact: true })).toBeVisible(); await capture('scholarship-detail');
+      await expect(page.getByRole('status')).toHaveText(`${mextCount} ${(mextCount === 1 ? 'opportunity' : 'opportunities')}`);
+      await page.getByRole('article', { name: 'MEXT Scholarship', exact: true }).getByRole('button', { name: 'View details', exact: true }).click();
+      await expect(page.getByRole('dialog').getByRole('link', { name: 'Official website', exact: true })).toBeVisible(); await capture('scholarship-detail');
       await page.keyboard.press('Escape');
       await page.getByRole('searchbox').fill('Massachusetts Institute');
       await expect(page.getByRole('article')).toHaveCount(1);
       await expect(page.getByRole('article')).toHaveAccessibleName('Massachusetts Institute of Technology (MIT)');
-      await page.getByRole('article').getByRole('button', { name: lang === 'en' ? 'View details' : 'Lihat detail', exact: true }).click();
-      await expect(page.getByRole('dialog').getByRole('link', { name: lang === 'en' ? 'Official website' : 'Situs resmi', exact: true })).toBeVisible(); await capture('university-detail');
+      await page.getByRole('article').getByRole('button', { name: 'View details', exact: true }).click();
+      await expect(page.getByRole('dialog').getByRole('link', { name: 'Official website', exact: true })).toBeVisible(); await capture('university-detail');
       await page.keyboard.press('Escape');
       await page.getByRole('searchbox').fill('');
       await expect(page.getByRole('article')).toHaveCount(Math.min(12, programs.length));
       await page.getByRole('article').nth(0).getByRole('checkbox').check();
       await page.getByRole('article').nth(1).getByRole('checkbox').check();
-      await page.getByRole('button', { name: lang === 'en' ? 'Compare (2)' : 'Bandingkan (2)', exact: true }).click();
+      await page.getByRole('button', { name: 'Compare (2)', exact: true }).click();
       await expect(page.getByRole('table')).toBeVisible(); await capture('comparison');
       await page.keyboard.press('Escape');
       await page.getByRole('searchbox').fill('no-such-opportunity-2026');
       await expect(page.getByRole('article')).toHaveCount(0); await capture('empty');
-      await page.getByRole('button', { name: lang === 'en' ? 'Destinations' : 'Negara tujuan', exact: true }).click();
+      await page.getByRole('button', { name: 'Destinations', exact: true }).click();
       await expect(page.getByRole('dialog')).toBeVisible(); await capture('destinations');
       await page.keyboard.press('Escape');
-      await page.getByRole('button', { name: lang === 'en' ? 'Clear comparison selection' : 'Bersihkan pilihan perbandingan', exact: true }).click();
+      await page.getByRole('button', { name: 'Clear comparison selection', exact: true }).click();
       await capture('empty-clean');
       await expect(page.locator('img[src="/assets/discovery/majo-rest.svg"]')).toHaveScreenshot(['discovery', `${size}-${lang}-empty-art.png`], { threshold: 0.3, maxDiffPixelRatio: 0.003, maxDiffPixels: undefined });
     });

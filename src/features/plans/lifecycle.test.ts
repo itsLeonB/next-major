@@ -3,11 +3,11 @@ import { isValidDate, localDay, canSubmit, lifecycleInput, displayPlanDate } fro
 
 test('date display matches source missing-date text without normalizing invalid dates', () => {
   for (const date of ['', '2026-02-30', 'not-a-date']) {
-    expect(displayPlanDate(date, 'id')).toBe('Belum ditentukan');
-    expect(displayPlanDate(date, 'en')).toBe('Not set');
+    expect(displayPlanDate(date)).toBe("Not set");
+    expect(displayPlanDate(date)).toBe('Not set');
   }
-  expect(displayPlanDate('2028-02-29', 'id')).toBe('29 Feb 2028');
-  expect(displayPlanDate('2028-02-29', 'en')).toBe('29 Feb 2028');
+  expect(displayPlanDate('2028-02-29')).toBe('29 Feb 2028');
+  expect(displayPlanDate('2028-02-29')).toBe('29 Feb 2028');
 });
 
 // Port of legacy model.test.cjs date/target/submission cases; no browser storage model.

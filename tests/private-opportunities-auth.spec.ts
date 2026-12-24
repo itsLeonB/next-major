@@ -8,38 +8,38 @@ test.use({ trace: 'off' });
 test.describe('private Opportunities: mock Clerk sessions and local D1', () => {
   async function login(page: Page, student: string, lang = 'en', sameDocument = false) {
     await signInStudent(page, student, lang, sameDocument ? undefined : '/explore?lang=' + lang);
-    await expect(page.getByRole('button', { name: lang === 'en' ? 'Account menu' : 'Menu akun', exact: true })).toBeVisible();
+    await expect(page.getByRole('button', { name: 'Account menu', exact: true })).toBeVisible();
   }
   async function open(page: Page, lang = 'en') {
-    await page.getByRole('button', { name: lang === 'en' ? 'Add it to My plans' : 'Tambahkan sendiri ke Rencanaku', exact: true }).click();
-    await expect(page.getByRole('form', { name: lang === 'en' ? 'Private opportunity' : 'Peluang pribadi' })).toBeVisible();
+    await page.getByRole('button', { name: 'Add it to My plans', exact: true }).click();
+    await expect(page.getByRole('form', { name: 'Private opportunity' })).toBeVisible();
   }
   async function fill(page: Page, name = 'My community scholarship') {
     const form = page.getByRole('form');
     await form.locator('[name="name"]').fill(name); await form.locator('[name="provider"]').fill('Community');
     await form.locator('[name="url"]').fill('https://example.org/'); await form.locator('[name="notes"]').fill('Keep my preparation');
   }
-  const save = (page: Page, lang = 'en') => page.getByRole('button', { name: lang === 'en' ? 'Save plan' : 'Simpan rencana', exact: true });
+  const save = (page: Page, lang = 'en') => page.getByRole('button', { name: 'Save plan', exact: true });
   async function create(page: Page) { await open(page); await fill(page); await save(page).click(); await expect(page).toHaveURL(/\/plans\//); await expect(page.getByRole('checkbox', { name: 'Review official requirements', exact: true })).toBeVisible(); }
 
-  for (const lang of ['id','en']) for (const width of [390,1440]) test(`create/edit/reload with legacy dialog, keyboard and reduced motion ${width}-${lang}`, async ({ page, studentA }) => {
+  for (const lang of ['en']) for (const width of [390,1440]) test(`create/edit/reload with legacy dialog, keyboard and reduced motion ${width}-${lang}`, async ({ page, studentA }) => {
     await page.setViewportSize({ width, height: 900 }); await page.emulateMedia({ reducedMotion: 'reduce' });
     await login(page, studentA!, lang);
     // The immutable reference opens this translucent dialog from the Plans chooser.
-    await page.getByRole('link', { name: lang === 'en' ? 'Plans' : 'Rencana', exact: true }).click();
-    await expect(page.getByRole('heading', { name: lang === 'en' ? 'My plans' : 'Rencanaku', exact: true })).toBeVisible();
-    await page.getByRole('button', { name: lang === 'en' ? 'Add plan' : 'Tambah rencana', exact: true }).click();
-    await page.getByRole('dialog').getByRole('button', { name: lang === 'en' ? /^Add your own opportunity\b/ : /^Tambahkan peluang sendiri\b/ }).click();
-    const creation = page.getByRole('dialog', { name: lang === 'en' ? 'Add your own opportunity' : 'Tambahkan peluang sendiri', exact: true });
-    await expect(creation.getByRole('form', { name: lang === 'en' ? 'Private opportunity' : 'Peluang pribadi' })).toBeVisible();
+    await page.getByRole('link', { name: 'Plans', exact: true }).click();
+    await expect(page.getByRole('heading', { name: 'My plans', exact: true })).toBeVisible();
+    await page.getByRole('button', { name: 'Add plan', exact: true }).click();
+    await page.getByRole('dialog').getByRole('button', { name: (/^Add your own opportunity\b/) }).click();
+    const creation = page.getByRole('dialog', { name: 'Add your own opportunity', exact: true });
+    await expect(creation.getByRole('form', { name: 'Private opportunity' })).toBeVisible();
     await page.evaluate(() => document.fonts.ready);
     await expect(creation).toHaveScreenshot(['private', `${width}-${lang}-create-dialog.png`]);
     await fill(page); await save(page, lang).focus(); await page.keyboard.press('Enter');
     await expect(page).toHaveURL(/\/plans\//); await expect(page.getByRole('dialog').getByRole('heading', { name: 'My community scholarship', exact: true })).toBeVisible();
-    const edit = page.getByRole('button', { name: lang === 'en' ? 'Edit information' : 'Ubah informasi', exact: true });
+    const edit = page.getByRole('button', { name: 'Edit information', exact: true });
     await edit.focus(); await page.keyboard.press('Enter');
     const editor = page.getByRole('dialog').last();
-    const title = editor.getByRole('heading', { name: lang === 'en' ? 'Edit your opportunity' : 'Ubah peluangmu', exact: true });
+    const title = editor.getByRole('heading', { name: 'Edit your opportunity', exact: true });
     await expect(title).toBeFocused();
     await title.blur(); // Still references have no focus ring; keyboard focus is checked above.
     await expect(editor).toHaveScreenshot(['private', `${width}-${lang}-edit-dialog.png`]);

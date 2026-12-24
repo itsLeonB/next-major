@@ -1,9 +1,9 @@
 import { expect } from '@playwright/test';
+import { decodeServerFnRequest, encodeServerFnRequest } from './fixtures/server-fn-request';
 import { test } from './fixtures/public/fixtures';
 import { sql, publish } from './fixtures/public/control';
 import calendar from '../assets/calendar_events.json' with { type: 'json' };
 import { retryAfterRestore, withHeldHydration } from './fixtures/public-recovery';
-
 
 const seed = () => publish('restore');
 
@@ -23,12 +23,14 @@ test('Calendar reads the stored public document through a validated GET server f
     for (const key of ['studentId','targetDate','submissionDate','awards','tasks','plans']) expect(body).not.toContain(`"${key}"`);
     const payload = sourceURL.searchParams.get('payload')!;
     expect(payload).toBeTruthy();
-    sourceURL.searchParams.set('payload', payload.replace('"en"', '"invalid-language"'));
+    const obsolete = decodeServerFnRequest(payload);
+    obsolete.data.language = 'id';
+    sourceURL.searchParams.set('payload', await encodeServerFnRequest(obsolete));
     const invalid = await request.get(sourceURL.toString(), { headers: { 'x-tsr-serverfn': 'true', origin: sourceURL.origin } });
     const rejected = await invalid.text();
     // Start sends function errors in a 200 response envelope; assert validation, not CSRF rejection.
     expect(invalid.status()).not.toBe(403); expect(rejected).toContain('"error"');
-    expect(rejected).toContain('invalid_value'); expect(rejected).toContain('language'); expect(rejected).not.toContain(marker);
+    expect(rejected).toContain('unrecognized_keys'); expect(rejected).toContain('language'); expect(rejected).not.toContain(marker);
     await page.getByLabel('Year', { exact: true }).selectOption('2026');
     await page.getByLabel('Month', { exact: true }).selectOption('7');
     await expect(page.getByRole('article', { name: calendar[0]!.title.en, exact: true })).toContainText(marker);

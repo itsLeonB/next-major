@@ -8,7 +8,7 @@ async function login(page: Page, email: string) {
   await setupClerkTestingToken({ page });
   await page.goto('/explore?lang=en');
   await clerk.loaded({ page });
-  await submitEmailCode(page, email, 'en');
+  await submitEmailCode(page, email);
 }
 
 async function privateAccess(page: Page) {

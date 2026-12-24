@@ -11,7 +11,6 @@ declare module '@tanstack/react-router' {
 }
 export function ComparisonSave({ ids }: { ids: string[] }) {
   const search = Route.useSearch();
-  const t = (id: string, en: string) => search.lang === 'en' ? en : id;
   const { sessionId, ready, account, refresh } = usePlanAccount();
   const navigate = useNavigate();
   const mutation = useMutation({
@@ -26,11 +25,11 @@ export function ComparisonSave({ ids }: { ids: string[] }) {
     },
   });
   const focus = usePendingFocus(mutation.isPending);
-  const text = t('Simpan pilihan & lanjutkan', 'Save choices & continue');
+  const text = 'Save choices & continue';
   if (!sessionId) return <LoginDialog trigger={<Button disabled={!ready}/>}>{text}</LoginDialog>;
   return <div className="flex flex-col items-end gap-1">
     <Button disabled={!ready || mutation.isPending} onClick={event => { focus.current = event.currentTarget; mutation.mutate(sessionId); }}>{text}</Button>
-    {mutation.isPending && <span role="status" className="text-sm">{t('Menyimpan…', 'Saving…')}</span>}
-    {mutation.isError && <span role="alert" className="max-w-72 text-sm">{t('Pilihan belum tersimpan. Coba lagi; pilihanmu tetap ada.', 'Choices not saved. Try again; your selection is still here.')}</span>}
+    {mutation.isPending && <span role="status" className="text-sm">{'Saving…'}</span>}
+    {mutation.isError && <span role="alert" className="max-w-72 text-sm">{'Choices not saved. Try again; your selection is still here.'}</span>}
   </div>;
 }
