@@ -184,7 +184,11 @@ test.describe('private Opportunities: real Clerk sessions and local D1', () => {
       await save(page).click(); await intercepted;
       await page.getByRole('dialog').last().getByRole('button', { name: 'Cancel', exact: true }).click();
       await expect(page.getByRole('dialog').getByRole('heading', { name: 'My community scholarship', exact: true })).toBeVisible();
-      const response = page.waitForResponse(response => isPrivateWrite(response.request())); release(); await response;
+      const completed = page.waitForResponse(response => isPrivateWrite(response.request())); release();
+      const response = await completed;
+      expect(response.status()).toBe(200);
+      expect(await response.finished()).toBeNull();
+      expect((await response.body()).length).toBeGreaterThan(0);
       await expect(page.getByRole('dialog').getByRole('heading', { name: 'Confirmed after close', exact: true })).toBeVisible();
       await expect(page.getByRole('form', { name: 'Private opportunity', exact: true })).toHaveCount(0);
       await expect(page.getByRole('status').filter({ hasText: 'Your personal opportunity is saved.' })).toHaveCount(0);
@@ -220,14 +224,27 @@ test.describe('private Opportunities: real Clerk sessions and local D1', () => {
       await signOutStudent(page);
       await login(page, studentB!, 'en', true);
       expect(await page.evaluate(() => performance.timeOrigin)).toBe(documentOrigin);
-      const finished = page.waitForResponse(response => isPrivateWrite(response.request())); release(); await (await finished).finished();
+      const completed = page.waitForResponse(response => isPrivateWrite(response.request())); release();
+      const response = await completed;
+      expect(response.status()).toBe(phase === 'after-response' ? 200 : 403);
+      expect(await response.finished()).toBeNull();
+      expect((await response.body()).length).toBeGreaterThan(0);
       expect(await page.evaluate(() => performance.timeOrigin)).toBe(documentOrigin);
       await page.getByRole('link', { name: 'Plans', exact: true }).click();
       await expect(page).toHaveURL(/\/plans(?:\?|$)/);
       await expect(page.getByRole('heading', { name: 'My plans', exact: true })).toBeVisible();
+      await expect(page.getByText('No saved plans yet.', { exact: true })).toBeVisible();
       await expect(page.getByRole('article')).toHaveCount(0);
       expect(await page.content()).not.toContain('A private late source'); await context.setOffline(true); await context.setOffline(false); await page.reload();
+      await expect(page.getByText('No saved plans yet.', { exact: true })).toBeVisible();
       await expect(page.getByRole('article')).toHaveCount(0);
+      if (phase === 'after-response') {
+        await page.unrouteAll({ behavior: 'wait' });
+        await signOutStudent(page); await login(page, studentA);
+        await page.goto('/plans?lang=en');
+        await expect(page.getByRole('article')).toHaveCount(1);
+        await expect(page.getByRole('article')).toContainText('A private late source');
+      }
     } finally { release(); }
   });
 });

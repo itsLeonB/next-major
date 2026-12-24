@@ -282,7 +282,11 @@ test.describe('real-Clerk study goals with local D1', () => {
       await signInStudent(page, studentB);
       expect(await page.evaluate(() => performance.timeOrigin)).toBe(documentOrigin);
       const completed = page.waitForResponse(response => write(response.request()));
-      release(); await (await completed).finished();
+      release();
+      const response = await completed;
+      expect(response.status()).toBe(phase === 'after-response' ? 200 : 403);
+      expect(await response.finished()).toBeNull();
+      expect((await response.body()).length).toBeGreaterThan(0);
       await page.unrouteAll({ behavior: 'wait' });
       expect(await page.evaluate(() => performance.timeOrigin)).toBe(documentOrigin);
       await expect(page.getByRole('main')).not.toContainText('Pending A');
@@ -296,6 +300,21 @@ test.describe('real-Clerk study goals with local D1', () => {
       await expect(page.getByRole('combobox', { name: 'Display language', exact: true })).toHaveValue('en');
       await expect(page.getByRole('checkbox', { name: /^Reduce motion\b/ })).not.toBeChecked();
       await expect(page.locator('html')).toHaveAttribute('lang','en'); await expect(page.locator('body')).toHaveAttribute('data-motion','on');
+      if (phase === 'after-response') {
+        await signOut(page);
+        if (kind === 'profile') {
+          await login(page, studentA); await page.goto('/profile?lang=en');
+          await expect(page.getByRole('textbox', { name: 'Preferred name', exact: true })).toHaveValue('Pending A');
+          await page.getByText('Choose destinations', { exact: false }).click();
+          await expect(page.getByRole('checkbox', { name: 'Japan', exact: true })).toBeChecked();
+          await expect(page.getByRole('checkbox', { name: 'Canada', exact: true })).toBeChecked();
+        } else {
+          await signInStudent(page, studentA, 'id', '/settings?lang=id');
+          await expect(page.getByRole('combobox', { name: 'Bahasa tampilan', exact: true })).toHaveValue('id');
+          await expect(page.getByRole('checkbox', { name: /^Kurangi animasi\b/ })).toBeChecked();
+          await expect(page.locator('body')).toHaveAttribute('data-motion', 'off');
+        }
+      }
     } finally { release(); await page.unrouteAll({ behavior: 'wait' }); }
   });
   for (const kind of ['profile', 'preferences'] as const) test(`expired Clerk session rejects ${kind} writes and clears private controls`, async ({ page, studentA, accounts }) => {

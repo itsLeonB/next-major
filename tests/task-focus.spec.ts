@@ -22,9 +22,14 @@ async function holdCompletion(page: Page) {
   await page.route('**/_serverFn/**', async route => {
     if (!write(route.request()) || !route.request().postData()?.includes('"completed"') || route.request().postData()?.includes('"fields"')) return route.continue();
     const response = await route.fetch();
+    expect(response.status()).toBe(200);
+    expect((await response.body()).length).toBeGreaterThan(0);
     reached();
     await gate;
     await route.fulfill({ response });
+    const received = (await route.request().response())!;
+    expect(received.status()).toBe(200);
+    expect(await received.finished()).toBeNull();
   });
   return { release, started };
 }
@@ -37,7 +42,13 @@ test('completion and reopening return focus only after filtered checkbox removal
   const gate = new Promise<void>(resolve => { release = resolve; });
   let reached!: () => void;
   const refreshing = new Promise<void>(resolve => { reached = resolve; });
-  await page.route(readURL, async route => { reached(); await gate; await route.continue(); });
+  await page.route(readURL, async route => {
+    reached(); await gate; await route.continue();
+    const response = (await route.request().response())!;
+    expect(response.status()).toBe(200);
+    expect(await response.finished()).toBeNull();
+    expect((await response.body()).length).toBeGreaterThan(0);
+  });
   try {
     await checkbox(page).focus();
     await page.keyboard.press('Space');
@@ -110,7 +121,13 @@ test('linked task removed by another tab uses Add task when there is no filter',
   const held = await holdCompletion(page);
   let releaseRead!: () => void;
   const reads = new Promise<void>(resolve => { releaseRead = resolve; });
-  await page.route(readURL, async route => { await reads; await route.continue(); });
+  await page.route(readURL, async route => {
+    await reads; await route.continue();
+    const response = (await route.request().response())!;
+    expect(response.status()).toBe(200);
+    expect(await response.finished()).toBeNull();
+    expect((await response.body()).length).toBeGreaterThan(0);
+  });
   const other = await context.newPage();
   try {
     await linked.getByRole('checkbox').click();
@@ -143,10 +160,18 @@ for (const change of ['sign-out', 'account-change'] as const) test(`late complet
     await selected.focus();
     const completed = page.waitForResponse(response => write(response.request()));
     held.release();
-    await (await completed).finished();
+    const response = await completed;
+    expect(response.status()).toBe(200);
+    expect(await response.finished()).toBeNull();
+    expect((await response.body()).length).toBeGreaterThan(0);
     await expect(selected).toBeFocused();
     await expect(page.getByRole('main')).not.toContainText('Focus task');
     expect(await page.evaluate(() => performance.timeOrigin)).toBe(origin);
+    await page.unrouteAll({ behavior: 'wait' });
+    if (change === 'account-change') await signOut(page);
+    await signInStudent(page, studentA, 'en', '/plans?lang=en');
+    await tasks(page).getByRole('button', { name: 'Completed', exact: true }).click();
+    await expect(checkbox(page)).toBeChecked();
   } finally { held.release(); await page.unrouteAll({ behavior: 'wait' }); }
 });
 

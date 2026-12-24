@@ -54,7 +54,7 @@ Use `bun run test:catalog-import` for the public Catalog importer alone. It chec
 
 Build tests copy inputs into a new temporary directory for each build. They link installed packages, but keep routes, generated trees, assets, output, and Vite caches separate from application builds. Cleanup removes temporary inputs on success and failure. `bun run check:imports` remains an alias for this suite.
 
-Each browser suite builds the app in a temporary directory and uses its own local D1 database. Playwright retries stay off. A public pass does not verify sign-in.
+Each browser suite builds the app in a temporary directory and uses its own local D1 database. All signed-in browser tests use the Clerk SDK and real development sessions. Playwright retries stay off. A public pass does not verify sign-in.
 
 Browser specs, fixtures, and saved references live in `tests/`. Pure unit tests sit beside their source, including test helpers and root configs. D1 tests live in `tests/integration/`; build tests live in `tests/build/`. Default Bun discovery excludes browser specs, D1 tests, and build tests. Route generation ignores `.test` and `.spec` files. Run `bun run test:discovery` to verify Bun and Playwright discovery without starting an application or D1. Default Playwright discovery lists only public tests.
 

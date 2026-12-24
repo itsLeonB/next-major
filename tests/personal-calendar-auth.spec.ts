@@ -127,7 +127,11 @@ test.describe('private Calendar: real Clerk sessions and local D1', () => {
       await dialog.getByRole('button',{ name: isTask ? 'Save task' : 'Save event',exact: true }).click(); await intercepted;
       await expect(page).toHaveURL(originalURL); await expect(dialog).toBeVisible();
       const complete = page.waitForResponse(response => write(response.request()));
-      release(); expect((await complete).ok()).toBe(true);
+      release();
+      const response = await complete;
+      expect(response.status()).toBe(200);
+      expect(await response.finished()).toBeNull();
+      expect((await response.body()).length).toBeGreaterThan(0);
       await expect(dialog).toHaveCount(0);
       if (mode === 'event' || mode === 'dated-task') {
         await expect(page.getByLabel('Month',{ exact: true })).toHaveValue('8');
@@ -243,10 +247,12 @@ test.describe('private Calendar: real Clerk sessions and local D1', () => {
     await expect(remove).toBeFocused(); await expect(remove).toBeEnabled();
     await expect(page.getByRole('article', { name: 'Education fair', exact: true, includeHidden: true }).getByText('Bring a CV.', { exact: true })).toBeAttached();
     await page.unroute('**/_serverFn/**'); await remove.click();
-    await expect(dialog).toHaveCount(0); await expect(eventCard(page)).toHaveCount(0);
+    await expect(dialog).toHaveCount(0);
     await expect(eventCard(page, 'Keep this event')).toBeVisible();
-    await page.reload(); await expect(eventCard(page)).toHaveCount(0);
+    await expect(eventCard(page)).toHaveCount(0);
+    await page.reload();
     await expect(eventCard(page, 'Keep this event')).toBeVisible();
+    await expect(eventCard(page)).toHaveCount(0);
   });
   test('expired real session cannot edit or delete a personal event', async ({ page, context, studentA, accounts }) => {
     test.setTimeout(180_000);
@@ -289,22 +295,38 @@ test.describe('private Calendar: real Clerk sessions and local D1', () => {
       const notes = dialog.getByLabel('Notes · optional',{ exact: true }); await notes.fill('First confirmed note'); await dialog.getByLabel('Start date',{ exact: false }).fill('2026-08-02'); await dialog.getByLabel('End date · optional',{ exact: true }).fill('2026-08-04'); await page.getByRole('button',{ name: 'Save event',exact: true }).click(); await intercepted;
       await page.keyboard.press('Escape'); await page.getByRole('button',{ name: /^15 Jul 2026,/ }).click(); await expect(page).toHaveURL(url => url.searchParams.get('day') === '2026-07-15'); const originalURL = page.url();
       await edit.click(); await notes.fill('Newer unsaved draft'); await notes.focus();
-      const completed = page.waitForResponse(response => isWrite(response.request())); release(); await completed;
+      const completed = page.waitForResponse(response => isWrite(response.request())); release();
+      const response = await completed;
+      expect(response.status()).toBe(200);
+      expect(await response.finished()).toBeNull();
+      expect((await response.body()).length).toBeGreaterThan(0);
       await expect(personal(page).getByRole('article',{ name: 'Education fair',exact: true,includeHidden: true })).toHaveCount(0); await expect(page).toHaveURL(originalURL); await expect(notes).toHaveValue('Newer unsaved draft'); await expect(notes).toBeFocused();
       await expect(page.getByRole('status').filter({ hasText: 'Event saved.' })).toHaveCount(0);
+      await page.unrouteAll({ behavior: 'wait' });
+      await page.goto('/calendar?lang=en&year=2026&month=8');
+      await eventCard(page).getByRole('button', { name: 'Edit event', exact: true }).click();
+      await expect(page.getByRole('dialog').getByLabel('Notes · optional', { exact: true })).toHaveValue('First confirmed note');
     } finally { release(); }
   });
   test('late deletion confirmation cannot close a newly opened confirmation for the same event',async ({ page, studentA }) => {
-    await login(page,studentA!); await add(page);
+    await login(page,studentA!); await add(page); await add(page, 'Keep this event');
     let release!: () => void,reached!: () => void; const gate = new Promise<void>(resolve => { release = resolve; }),intercepted = new Promise<void>(resolve => { reached = resolve; });
     await page.route('**/_serverFn/**',async route => { if (!isWrite(route.request())) return route.continue(); const response = await route.fetch(); reached(); await gate; await route.fulfill({ response }); });
     try {
       const remove = eventCard(page).getByRole('button',{ name: 'Delete event',exact: true }); await remove.click();
       const dialog = page.getByRole('dialog',{ name: 'Delete this event?',exact: true }); await dialog.getByRole('button',{ name: 'Delete',exact: true }).click(); await intercepted;
       await page.keyboard.press('Escape'); await remove.click();
-      const completed = page.waitForResponse(response => isWrite(response.request())); release(); await completed;
+      const completed = page.waitForResponse(response => isWrite(response.request())); release();
+      const response = await completed;
+      expect(response.status()).toBe(200);
+      expect(await response.finished()).toBeNull();
+      expect((await response.body()).length).toBeGreaterThan(0);
       await expect(personal(page).getByRole('article',{ name: 'Education fair',exact: true,includeHidden: true })).toHaveCount(0);
       await expect(dialog).toBeVisible(); await expect(dialog.getByRole('button',{ name: 'Cancel',exact: true })).toBeFocused(); await expect(page.getByRole('status').filter({ hasText: 'Event removed.' })).toHaveCount(0);
+      await page.unrouteAll({ behavior: 'wait' });
+      await page.reload();
+      await expect(eventCard(page, 'Keep this event')).toBeVisible();
+      await expect(eventCard(page)).toHaveCount(0);
     } finally { release(); }
   });
   test('late Calendar task save cannot close a newer editor or erase its draft',async ({ page, studentA }) => {
@@ -319,9 +341,17 @@ test.describe('private Calendar: real Clerk sessions and local D1', () => {
       const edit = eventCard(page,'Calendar task').getByRole('button',{ name: 'Edit task',exact: true }); await edit.click(); const notes = dialog.getByLabel('Notes · optional',{ exact: true }); await notes.fill('First confirmed task note'); await dialog.getByLabel('Due date · optional',{ exact: true }).fill('2026-08-04'); await dialog.getByRole('button',{ name: 'Save task',exact: true }).click(); await intercepted;
       await page.keyboard.press('Escape'); await page.getByRole('button',{ name: /^15 Jul 2026,/ }).click(); await expect(page).toHaveURL(url => url.searchParams.get('day') === '2026-07-15'); const originalURL = page.url();
       await edit.click(); await notes.fill('Newer task draft'); await notes.focus();
-      const completed = page.waitForResponse(response => isTaskWrite(response.request())); release(); await completed;
+      const completed = page.waitForResponse(response => isTaskWrite(response.request())); release();
+      const response = await completed;
+      expect(response.status()).toBe(200);
+      expect(await response.finished()).toBeNull();
+      expect((await response.body()).length).toBeGreaterThan(0);
       await expect(personal(page).getByRole('article',{ name: 'Calendar task',exact: true,includeHidden: true })).toHaveCount(0); await expect(page).toHaveURL(originalURL);
       await expect(notes).toHaveValue('Newer task draft'); await expect(notes).toBeFocused(); await expect(page.getByRole('status').filter({ hasText: 'Task saved.' })).toHaveCount(0);
+      await page.unrouteAll({ behavior: 'wait' });
+      await page.goto('/calendar?lang=en&year=2026&month=8');
+      await eventCard(page, 'Calendar task').getByRole('button', { name: 'Edit task', exact: true }).click();
+      await expect(page.getByRole('dialog').getByLabel('Notes · optional', { exact: true })).toHaveValue('First confirmed task note');
     } finally { release(); }
   });
   for (const phase of ['before-send','after-response']) test(`pending A event never enters B UI/cache or reconnect queue: ${phase}`,async ({ page,context, studentA, studentB }) => {
@@ -344,8 +374,9 @@ test.describe('private Calendar: real Clerk sessions and local D1', () => {
       const completed = page.waitForResponse(response => isWrite(response.request()));
       release();
       const response = await completed;
-      if (phase === 'after-response') expect(response.status()).toBe(200);
+      expect(response.status()).toBe(phase === 'after-response' ? 200 : 403);
       expect(await response.finished()).toBeNull();
+      expect((await response.body()).length).toBeGreaterThan(0);
       await expect(page).toHaveURL(bURL);
       await expect(search).toHaveValue('B chosen filter');
       await expect(page.getByRole('status').filter({ hasText: 'Event saved.' })).toHaveCount(0);
@@ -378,6 +409,10 @@ test.describe('private Calendar: real Clerk sessions and local D1', () => {
       await expect(eventCard(page, 'B control event')).toHaveCount(0);
       await search.fill('');
       await expect(eventCard(page, 'B control event')).toBeVisible();
+      if (phase === 'after-response') {
+        await signOut(page); await login(page, studentA);
+        await expect(eventCard(page, 'A late private event')).toBeVisible();
+      }
     } finally { release(); }
   });
   test('completed tasks and submitted/archived targets hide, while linked events keep their Plan label and saved filter',async ({ page, studentA }) => {

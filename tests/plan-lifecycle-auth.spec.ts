@@ -69,8 +69,13 @@ test.describe('Plan lifecycle features with real Clerk sessions and local D1', (
         const request = route.request();
         if (request.method() !== 'GET' || !decodeURIComponent(request.url()).includes('initiatingSessionId')) return route.continue();
         const response = await route.fetch();
+        expect(response.status()).toBe(200);
+        expect((await response.body()).length).toBeGreaterThan(0);
         if (!(await response.text()).includes('MEXT Scholarship')) { held++; await gate; }
         await route.fulfill({ response });
+        const received = (await request.response())!;
+        expect(received.status()).toBe(200);
+        expect(await received.finished()).toBeNull();
       });
       try {
         await action.click();
@@ -142,8 +147,13 @@ test.describe('Plan lifecycle features with real Clerk sessions and local D1', (
       const request = route.request();
       if (request.method() !== 'GET' || !decodeURIComponent(request.url()).includes('initiatingSessionId')) return route.continue();
       const response = await route.fetch();
+      expect(response.status()).toBe(200);
+      expect((await response.body()).length).toBeGreaterThan(0);
       if (!(await response.text()).includes('MEXT Scholarship')) { held++; await gate; }
       await route.fulfill({ response });
+      const received = (await request.response())!;
+      expect(received.status()).toBe(200);
+      expect(await received.finished()).toBeNull();
     });
     const submitted = page.locator('[data-plan-filter="submitted"]');
     try {
@@ -486,11 +496,22 @@ test.describe('Plan lifecycle features with real Clerk sessions and local D1', (
         expect(await page.evaluate(() => performance.timeOrigin)).toBe(timeOrigin);
         await expect(page.getByRole('dialog')).toHaveCount(0);
         const completed = page.waitForResponse(response => isLifecycle(response.request()));
-        release(); await completed;
+        release();
+        const response = await completed;
+        expect(response.status()).toBe(phase === 'after-response' ? 200 : 403);
+        expect(await response.finished()).toBeNull();
+        expect((await response.body()).length).toBeGreaterThan(0);
         expect(await page.evaluate(() => performance.timeOrigin)).toBe(timeOrigin);
         await expect(page.getByText('No saved plans yet.', { exact: true })).toBeVisible();
         await expect(page.getByText('2027-01-10')).toHaveCount(0);
         await expect(page.getByRole('button', { name: /0 XP/ })).toBeVisible();
+        if (phase === 'after-response') {
+          await page.unrouteAll({ behavior: 'wait' });
+          await signOutStudent(page); await login(page, studentA);
+          await page.goto('/plans?lang=en');
+          await page.getByRole('link', { name: 'Open plan', exact: true }).click();
+          await expect(page.getByLabel('Personal preparation target', { exact: true }).and(page.locator('input'))).toHaveValue('2027-01-10');
+        }
       } finally { release(); await page.unrouteAll({ behavior: 'wait' }); await switcher.close(); }
     });
   }
