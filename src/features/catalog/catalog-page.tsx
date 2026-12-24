@@ -1,7 +1,7 @@
 import { BackToTop } from '../../components/back-to-top';
 import { Empty } from '../../components/ui/empty';
 import { useEffect, useLayoutEffect, useRef, useState } from 'react';
-import { useQuery, useQueryErrorResetBoundary } from '@tanstack/react-query';
+import { useQuery, useQueryClient, useQueryErrorResetBoundary } from '@tanstack/react-query';
 import { useRouter } from '@tanstack/react-router';
 import { Route } from '../../routes/explore';
 import { animateListMove } from '../../lib/list-motion';
@@ -37,8 +37,10 @@ export function CatalogPage() {
   const { motion, q, country, degree, type, sort, page } = search;
   const filters = { q, country, degree, type, sort, page };
   const navigate = Route.useNavigate();
+  const client = useQueryClient();
   const catalog = useQuery(catalogQuery(filters, sessionId));
-  const data = catalog.data ?? discover(filters);
+  // Keep the public page visible while sign-in loads the Student’s preferred order.
+  const data = catalog.data ?? client.getQueryData(catalogQuery(filters).queryKey) ?? discover(filters);
   const failed = catalog.isError || (catalog.isPending && catalog.isFetched);
   const [query, setQuery] = useState(q);
   const [filtersOpen, setFiltersOpen] = useState(false);
