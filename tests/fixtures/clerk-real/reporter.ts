@@ -21,14 +21,14 @@ export default class RealAuthReporter implements Reporter {
     // Playwright can copy assertion text into stack frames. Trust only the declaration.
     const { file, line, column } = test.location ?? {};
     const path = typeof file === 'string' && file.startsWith(root) ? file.slice(root.length) : '';
-    if (/^tests\/(?:auth-real|personal-calendar-auth|private-opportunities-auth|goals-auth|tasks-auth|task-focus|plans-auth|plan-lifecycle-auth|downloads-auth|support-auth|shell-auth)\.spec\.ts$/.test(path)
+    if (path === 'tests/auth-real.spec.ts'
       && [line, column].every(value => Number.isSafeInteger(value) && value > 0 && value <= 1_000_000)) {
       console.log(`Test declared at ${path}:${line}:${column}`);
     }
     for (const error of result.errors) {
       if (error.message?.includes(credentialError)) console.error(credentialError);
       if (error.message?.includes(cleanupError)) console.error(cleanupError);
-      const diagnostics = error.message?.match(/Clerk fixture (?:createUser|getUserList|deleteUser|getSignup|getSession|revokeSession) status=(?:[1-5]\d{2}|unknown) category=other\b/g) ?? [];
+      const diagnostics = error.message?.match(/Clerk fixture (?:createUser|getUserList|deleteUser|getSignup) status=(?:[1-5]\d{2}|unknown) category=other\b/g) ?? [];
       for (const diagnostic of diagnostics) console.error(diagnostic);
       const message = error.message ?? '';
       const category = /\btoHaveCount\(/.test(message) ? 'assertion-count'

@@ -43,6 +43,3 @@ export async function runtimeControl(operation: 'sql' | 'publish', value: string
     req.end(JSON.stringify({ operation, value }));
   });
 }
-
-export const sql = (command: string) => runtimeControl('sql', command);
-export const publish = async (mode: PublicationMode) => { await runtimeControl('publish', mode); };

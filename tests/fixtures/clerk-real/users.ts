@@ -3,7 +3,7 @@ import { isClerkAPIResponseError } from '@clerk/backend/errors';
 
 export const cleanupError = 'Real-auth user cleanup failed';
 
-type Operation = 'createUser' | 'getUserList' | 'deleteUser' | 'getSignup' | 'getSession' | 'revokeSession';
+type Operation = 'createUser' | 'getUserList' | 'deleteUser' | 'getSignup';
 
 export function clerkFailure(operation: Operation, error: unknown) {
   const status = error && typeof error === 'object' && isClerkAPIResponseError(error) ? error.status : undefined;

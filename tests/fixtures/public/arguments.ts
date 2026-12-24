@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 
-export function parseArgs(args: string[]) {
-  let port = 4398, publicationCheck = false;
+export function parseArgs(args: string[], port = 4398) {
+  let publicationCheck = false;
   const playwright: string[] = [];
   for (let i = 0; i < args.length; i++) {
     const arg = args[i]!;

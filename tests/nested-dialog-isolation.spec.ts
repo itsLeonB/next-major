@@ -17,6 +17,7 @@ for (const lang of ['id', 'en'] as const) {
     test(`nested login Close and outside dismissal leave the parent open: ${lang}-${motion}`, async ({ page }) => {
       await page.emulateMedia({ reducedMotion: motion === 'device' ? 'reduce' : 'no-preference' });
       await page.goto(`/explore?lang=${lang}&motion=${motion === 'app' ? 'off' : 'on'}`);
+      await catalogReady(page);
       const opener = page.getByRole('article', { name: 'MEXT Scholarship', exact: true }).getByRole('button', { name: lang === 'en' ? 'View details' : 'Lihat detail', exact: true });
       await opener.click();
       const save = page.getByRole('button', { name: lang === 'en' ? 'Save & start a plan' : 'Simpan & mulai rencana', exact: true });
@@ -81,6 +82,7 @@ for (const lang of ['id', 'en'] as const) {
         await page.emulateMedia({ reducedMotion: motion === 'device' ? 'reduce' : 'no-preference' });
         await page.clock.install();
         await page.goto(`/explore?lang=${lang}&motion=${motion === 'app' ? 'off' : 'on'}`);
+        await catalogReady(page);
         const opener = page.getByRole('article', { name: 'MEXT Scholarship', exact: true }).getByRole('button', { name: lang === 'en' ? 'View details' : 'Lihat detail', exact: true });
         await opener.click();
         const parent = page.locator('[role="dialog"]:not([data-nested])');

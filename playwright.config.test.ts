@@ -2,14 +2,15 @@ import { expect, test } from 'bun:test';
 import { parseArgs } from './tests/fixtures/public/arguments';
 
 const config = new URL('./playwright.config.ts', import.meta.url).href;
-test('public config never loads keys, auth setup or default Wrangler state', () => {
+for (const project of ['public', 'features']) test(project + ' config never loads keys, auth setup or default Wrangler state', () => {
+  const features = project === 'features';
   const result = Bun.spawnSync(['node', '--input-type=module', '--eval', `
     import assert from 'node:assert/strict';
     import process from 'node:process';
     import { syncBuiltinESMExports } from 'node:module';
     process.loadEnvFile = () => { throw new Error('Must not load credentials'); };
     syncBuiltinESMExports();
-    const { default: config } = await import(${JSON.stringify(config)});
+    const { default: config } = await import(${JSON.stringify(features ? new URL('./playwright.features.config.ts', import.meta.url).href : config)});
     assert.equal(config.testDir, './tests');
     assert.equal(config.webServer, undefined);
     assert.equal(config.globalSetup, undefined);
@@ -21,10 +22,13 @@ test('public config never loads keys, auth setup or default Wrangler state', () 
     assert.equal(config.snapshotPathTemplate, '{testDir}/reference/{arg}{ext}');
     assert.equal(config.expect.toHaveScreenshot.maxDiffPixels, 0);
     assert.equal(config.expect.toHaveScreenshot.animations, 'disabled');
-    assert.deepEqual(config.projects.map(p => p.name), ['public']);
-    assert.equal(config.use.baseURL, 'http://127.0.0.1:4398');
+    assert.deepEqual(config.projects.map(p => p.name), ['${project}']);
+    assert.equal(config.use.baseURL, 'http://127.0.0.1:${features ? 4400 : 4398}');
     assert.equal(config.projects[0].dependencies, undefined);
-    assert.deepEqual(config.testIgnore, ['**/*-auth.spec.ts', '**/auth-real*.spec.ts', '**/task-focus.spec.ts']);
+    if (${features}) {
+      assert.deepEqual(config.testMatch, ['**/*-auth.spec.ts', '**/task-focus.spec.ts']);
+      assert.deepEqual(config.testIgnore, []);
+    } else assert.deepEqual(config.testIgnore, ['**/*-auth.spec.ts', '**/auth-real*.spec.ts', '**/task-focus.spec.ts']);
   `]);
   expect(result.exitCode, new TextDecoder().decode(result.stderr)).toBe(0);
 });

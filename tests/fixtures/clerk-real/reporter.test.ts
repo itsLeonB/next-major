@@ -33,17 +33,17 @@ test('cleanup keeps every failed removal status without provider details or a ra
   const output = report([
     { message: `expect(locator).toHaveCount(expected) ${secret}`, stack: `Error: expect(locator).toHaveCount(expected) ${secret}\n    at ${root}tests/personal-calendar-auth.spec.ts:432:7` },
     { message: failure?.message, stack: failure?.stack },
-  ], { file: `${root}tests/personal-calendar-auth.spec.ts`, line: 35, column: 3 });
+  ], { file: `${root}tests/auth-real.spec.ts`, line: 35, column: 3 });
   expect(output).toContain('Real-auth user cleanup failed');
   expect(output).toContain('deleteUser status=503 category=other');
   expect(output).toContain('deleteUser status=429 category=other');
-  expect(output).toContain('Test declared at tests/personal-calendar-auth.spec.ts:35:3');
+  expect(output).toContain('Test declared at tests/auth-real.spec.ts:35:3');
   expect(output).not.toContain('432:7');
   expect(output).toContain('assertion-count');
 });
 
 test('fixture operations retain only bounded integer HTTP status, never arbitrary codes or raw causes', async () => {
-  for (const operation of ['createUser', 'getUserList', 'deleteUser', 'getSignup', 'getSession', 'revokeSession'] as const) {
+  for (const operation of ['createUser', 'getUserList', 'deleteUser', 'getSignup'] as const) {
     for (const status of [401, 503, 99, 600, 429.5, NaN, Infinity]) {
       const source = new ClerkAPIResponseError(secret, { status, data: [{ code: secret, message: secret }] });
       let failure: Error | undefined;
@@ -57,11 +57,11 @@ test('fixture operations retain only bounded integer HTTP status, never arbitrar
       expect(output).toContain(`${operation} status=${safeStatus} category=other`);
     }
   }
-  await expect(clerkOperation('revokeSession', Promise.reject({ status: 429, code: secret, message: secret }))).rejects.toThrow('status=unknown category=other');
+  await expect(clerkOperation('deleteUser', Promise.reject({ status: 429, code: secret, message: secret }))).rejects.toThrow('status=unknown category=other');
   for (const unsafe of [null, undefined, secret, 429, { status: secret, errors: [{ code: secret }] }]) {
     await expect(clerkOperation('getSignup', Promise.reject(unsafe))).rejects.toThrow('status=unknown category=other');
   }
-  expect(await clerkOperation('getSession', Promise.resolve('unchanged'))).toBe('unchanged');
+  expect(await clerkOperation('getSignup', Promise.resolve('unchanged'))).toBe('unchanged');
 });
 
 test('lookup and removal failures both remain visible, with no change to ownership or retries', async () => {
@@ -85,13 +85,14 @@ test('lookup and removal failures both remain visible, with no change to ownersh
   expect(deleted).toEqual(['user_owned']);
 });
 
-test('only real feature spec declarations survive, never stack paths or messages', () => {
+test('only real auth spec declarations survive, never stack paths or messages', () => {
   const files = ['auth-real', 'personal-calendar-auth', 'private-opportunities-auth', 'goals-auth', 'tasks-auth', 'task-focus', 'plans-auth', 'plan-lifecycle-auth', 'downloads-auth', 'support-auth', 'shell-auth'];
   for (const file of files) {
     const message = `locator.click: Timeout 30000ms exceeded. ${secret}`;
     const output = report([{ message, stack: `Error: ${message}\n    at ${root}tests/${file}.spec.ts:204:9\n    at /private/${secret}:123:4` }],
       { file: `${root}tests/${file}.spec.ts`, line: 23, column: 5 });
-    expect(output).toContain(`Test declared at tests/${file}.spec.ts:23:5`);
+    if (file === 'auth-real') expect(output).toContain('Test declared at tests/auth-real.spec.ts:23:5');
+    else expect(output).not.toContain('Test declared at');
     expect(output).not.toContain('204:9');
     expect(output).not.toContain(root);
     expect(output).toContain('action-click');

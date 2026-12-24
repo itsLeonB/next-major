@@ -1,5 +1,5 @@
 import { expect } from '@playwright/test';
-import { test, sql } from './fixtures/public/fixtures';
+import { catalogReady, test, sql } from './fixtures/public/fixtures';
 
 for (const lang of ['id', 'en']) for (const width of [390, 1440]) {
   test(`actual import updates and retires public discovery/detail/compare/Calendar with focus: ${lang} ${width}`, async ({ page, managedPublication: publish }) => {
@@ -7,6 +7,7 @@ for (const lang of ['id', 'en']) for (const width of [390, 1440]) {
     await page.setViewportSize({ width, height: 900 });
     await publish('update');
     await page.goto('/explore?lang=' + lang);
+    await catalogReady(page);
     const card = page.getByRole('article', { name: 'Reviewed MEXT', exact: true });
     await expect(card).toContainText(lang === 'en' ? 'Latest reviewed card' : 'Ringkasan kartu terbaru');
     await expect(card).toContainText(lang === 'en' ? 'Last Japan' : 'Jepang terakhir');
@@ -53,6 +54,7 @@ for (const lang of ['id', 'en']) {
     const html = await request.get('/explore?lang=' + lang);
     expect(html.ok()).toBe(true); expect(await html.text()).toContain('MEXT Scholarship'); expect(await html.text()).not.toContain('Reviewed MEXT');
     await page.goto('/explore?lang=' + lang);
+    await catalogReady(page);
     const card = page.getByRole('article', { name: 'MEXT Scholarship', exact: true });
     await expect(card).toBeVisible();
     await card.getByRole('button', { name: lang === 'en' ? 'View details' : 'Lihat detail', exact: true }).click();

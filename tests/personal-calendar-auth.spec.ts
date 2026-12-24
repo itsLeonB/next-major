@@ -1,8 +1,7 @@
 import type { Page, Request } from '@playwright/test';
 import { expect } from '@playwright/test';
 import { watchListMove } from './fixtures/list-motion';
-import { test, signInStudent } from './fixtures/clerk-real/fixtures';
-import { signOutStudent as signOut } from './fixtures/clerk-login';
+import { test, signInStudent, signOutStudent as signOut } from './fixtures/clerk-mock/fixtures';
 import { decodeServerFnRequest, encodeServerFnRequest } from './fixtures/server-fn-request';
 import { readServerFnError } from './fixtures/server-fn-response';
 
@@ -11,7 +10,7 @@ const personal = (page: Page) => page.getByRole('region', { name: /Your personal
 const eventCard = (page: Page, title = 'Education fair') => personal(page).getByRole('article', { name: title, exact: true });
 const headers = (page: Page) => ({ 'content-type': 'application/json', 'x-tsr-serverfn': 'true', origin: new URL(page.url()).origin });
 test.use({ trace: 'off' });
-test.describe('private Calendar: real Clerk sessions and local D1', () => {
+test.describe('private Calendar: mock Clerk sessions and local D1', () => {
   async function login(page: Page, student: string, lang = 'en', navigate = true) {
     await signInStudent(page, student, lang, navigate ? '/calendar?lang=' + lang + '&year=2026&month=7' : undefined);
     await expect(page.getByRole('button', { name: lang === 'en' ? 'Account menu' : 'Menu akun', exact: true })).toBeVisible();
@@ -113,7 +112,7 @@ test.describe('private Calendar: real Clerk sessions and local D1', () => {
       await page.getByRole('region',{ name: /^My personal tasks\b/ }).getByRole('button',{ name: 'Add task',exact: true }).click();
       const dialog = page.getByRole('dialog'); await dialog.getByRole('textbox',{ name: 'Task title' }).fill('Education fair'); await dialog.getByLabel('Due date · optional',{ exact: true }).fill('2026-07-14'); await dialog.getByRole('combobox').selectOption({ label: 'MEXT Scholarship' }); await dialog.getByRole('button',{ name: 'Save task',exact: true }).click(); await expect(dialog).toHaveCount(0);
     } else { await page.goto('/calendar?lang=en&year=2026&month=7'); await add(page,'Education fair',{ linked: true }); }
-    await page.goto('/calendar?lang=en&motion=off&year=2026&month=7&day=2026-07-14&kind=personal&country=japan&saved=true&opportunity=mext');
+    await page.goto('/calendar?lang=en&motion=off&year=2026&month=7&day=2026-07-14&kind=personal&country=japan&saved=true&opportunity=mext&q=');
     const originalURL = page.url();
     await eventCard(page).getByRole('button',{ name: isTask ? 'Edit task' : 'Edit event',exact: true }).click();
     const dialog = page.getByRole('dialog');
@@ -254,8 +253,7 @@ test.describe('private Calendar: real Clerk sessions and local D1', () => {
     await expect(eventCard(page, 'Keep this event')).toBeVisible();
     await expect(eventCard(page)).toHaveCount(0);
   });
-  test('expired real session cannot edit or delete a personal event', async ({ page, context, studentA, accounts }) => {
-    test.setTimeout(180_000);
+  test('expired mock session cannot edit or delete a personal event', async ({ page, context, studentA, accounts }) => {
     await login(page, studentA); await add(page);
     const listed = page.waitForResponse(async response => response.request().method() === 'GET' && response.url().includes('/_serverFn/') && (await response.text()).includes('Education fair'));
     await page.reload(); const read = (await listed).request();
@@ -272,8 +270,7 @@ test.describe('private Calendar: real Clerk sessions and local D1', () => {
     await expect(dialog.getByRole('alert')).toContainText('Not removed.'); await page.unroute('**/_serverFn/**');
     const edit = decodeServerFnRequest<{ initiatingSessionId: string; fields: Record<string, unknown> }>(editRequest.postData()!);
     await accounts.revokeSession(edit.data.initiatingSessionId);
-    // A revoked Clerk session can keep its current JWT until it expires.
-    await expect.poll(async () => (await context.request.get(read.url(), { headers: headers(page) })).status(), { timeout: 95_000, intervals: [5000] }).toBe(401);
+    expect((await context.request.get(read.url(), { headers: headers(page) })).status()).toBe(401);
     edit.data.fields.notes = 'Must not replace my saved note';
     for (const [request, data] of [[editRequest, await encodeServerFnRequest(edit)], [deleteRequest, deleteRequest.postData()!]] as const) {
       const denied = await context.request.post(request.url(), { data, headers: headers(page) });
