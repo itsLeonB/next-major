@@ -19,7 +19,7 @@ for (const project of ['public', 'features']) test(project + ' config never load
     assert.equal(config.use.deviceScaleFactor, 1);
     assert.equal(config.use.locale, 'en-GB');
     for (const name of ['trace', 'video', 'screenshot']) assert.equal(config.use[name], 'off');
-    assert.equal(config.snapshotPathTemplate, '{testDir}/reference/{arg}{ext}');
+    assert.equal(config.snapshotPathTemplate, '{testDir}/{arg}{ext}');
     assert.equal(config.expect.toHaveScreenshot.maxDiffPixels, 0);
     assert.equal(config.expect.toHaveScreenshot.animations, 'disabled');
     assert.deepEqual(config.projects.map(p => p.name), ['${project}']);

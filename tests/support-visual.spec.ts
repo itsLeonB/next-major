@@ -9,16 +9,16 @@ for (const width of [390,1440]) for (const lang of ['en']) test('Support matches
   await page.goto('/support?lang=' + lang);
   await page.evaluate(async () => { await document.fonts.ready; await Promise.all(Array.from(document.images).map(image => image.decode().catch(() => {}))); });
   const prefix = `${width}-${lang}`;
-  await expect(page.getByRole('region', { name: 'What your support helps with', exact: true })).toHaveScreenshot(['support',`${prefix}-impact.png`]);
+  await expect(page.getByRole('region', { name: 'What your support helps with', exact: true })).toHaveScreenshot(['reference', 'support',`${prefix}-impact.png`]);
   for (const amount of [25000,15000,50000]) {
     await page.getByRole('group', { name: 'Suggested amounts', exact: true }).getByRole('button', { name: new RegExp((amount / 1000) + '.000') }).click();
     await page.locator('.support-mascot').evaluate((el: HTMLImageElement) => el.decode());
     await page.mouse.move(0,0);
-    await expect(page.locator('.coffee-layout')).toHaveScreenshot(['support',`${prefix}-${amount}.png`], { stylePath: 'tests/support-capture.css' });
+    await expect(page.locator('.coffee-layout')).toHaveScreenshot(['reference', 'support',`${prefix}-${amount}.png`], { stylePath: 'tests/support-capture.css' });
   }
   await page.evaluate(width => window.scrollTo(0, width === 390 ? 800 : 0), width);
   await page.getByRole('button', { name: 'About this demo QR', exact: true }).click();
-  await expect(page.getByRole('dialog')).toHaveScreenshot(['support',`${prefix}-demo-dialog.png`]);
+  await expect(page.getByRole('dialog')).toHaveScreenshot(['english', 'support', `${prefix}-demo-dialog.png`]);
   await page.keyboard.press('Escape');
   await page.emulateMedia({ reducedMotion: 'no-preference' });
   const reference = JSON.parse(readFileSync(new URL(`./reference/support/${prefix}-motion.json`,import.meta.url),'utf8'));
@@ -30,7 +30,7 @@ for (const width of [390,1440]) for (const lang of ['en']) test('Support matches
     expect(actual).toEqual(reference[scene]);
     for (const time of times) {
       await image.evaluate((el,time) => { el.getAnimations()[0].currentTime = time; }, time);
-      await expect(page.locator('.coffee-scene')).toHaveScreenshot(['support',`${prefix}-${scene}-${time}ms.png`], { animations: 'allow', stylePath: 'tests/support-capture.css' });
+      await expect(page.locator('.coffee-scene')).toHaveScreenshot(['reference', 'support',`${prefix}-${scene}-${time}ms.png`], { animations: 'allow', stylePath: 'tests/support-capture.css' });
     }
   }
 });

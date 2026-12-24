@@ -86,23 +86,23 @@ test.describe('tasks: mock Clerk and isolated local D1', () => {
       expect(await page.evaluate(() => window.scrollY)).toBe(0);
       await expect(top).toBeHidden();
       await tasks.evaluate(element => element.scrollIntoView({ block: 'center', behavior: 'instant' }));
-      await expect(tasks).toHaveScreenshot(['tasks', `${width}-${lang}-open.png`]);
+      await expect(tasks).toHaveScreenshot(['reference', 'tasks', `${width}-${lang}-open.png`]);
       for (const [filter, name] of [['done', 'Completed'], ['all', 'All']]) {
         const button = tasks.getByRole('button', { name, exact: true });
         await button.focus(); await page.keyboard.press('Space'); await expect(button).toBeFocused();
         await button.blur(); // Still references have no keyboard ring; focus is checked above.
-        await expect(tasks).toHaveScreenshot(['tasks', `${width}-${lang}-${filter}.png`]);
+        await expect(tasks).toHaveScreenshot(['reference', 'tasks', `${width}-${lang}-${filter}.png`]);
       }
       const edit = tasks.getByRole('button', { name: 'Edit task: ' + 'Book my IELTS test', exact: true });
       await edit.click();
       const dialog = page.getByRole('dialog');
-      await expect(dialog).toHaveScreenshot(['tasks', `${width}-${lang}-edit.png`]);
+      await expect(dialog).toHaveScreenshot(['reference', 'tasks', `${width}-${lang}-edit.png`]);
       await page.keyboard.press('Escape'); await expect(edit).toBeFocused();
       const scholarship = page.getByRole('link', { name: 'MEXT Scholarship', exact: true });
       await scholarship.click();
       const linked = page.getByRole('dialog').getByRole('region', { name: /My personal tasks/ });
       await expect(linked.getByRole('checkbox')).toHaveCount(1);
-      await expect(linked).toHaveScreenshot(['tasks', `${width}-${lang}-linked.png`]);
+      await expect(linked).toHaveScreenshot(['reference', 'tasks', `${width}-${lang}-linked.png`]);
       await page.getByRole('dialog').getByRole('button', { name: 'Done for now', exact: true }).click();
       await expect(scholarship).toBeFocused();
       await tasks.getByRole('button', { name: 'All', exact: true }).click();

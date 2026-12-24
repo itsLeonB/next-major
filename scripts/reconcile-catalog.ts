@@ -140,8 +140,13 @@ function reconcile(report: Awaited<ReturnType<typeof inventory>>, ledger: z.infe
     explained.add(exception.source);
   }
   // Only active listing IDs can carry over by identity; evidence needs an explicit decision.
-  const unchanged = report.inventory.listings!.records.filter(row => !explained.has(row.key) && targets.has(row.id)).map(row => row.key);
-  for (const source of unchanged) explained.add(source);
+  const unchanged: string[] = [];
+  for (const { id, key } of report.inventory.listings!.records) {
+    if (explained.has(key) || !targets.has(id)) continue;
+    unchanged.push(key);
+    explained.add(key);
+    destinationSources.get(id)?.add(key);
+  }
   return {
     targets: ledger.targets,
     mappings: ledger.mappings,

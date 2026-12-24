@@ -24,7 +24,7 @@ for (const [size, viewport] of Object.entries({ desktop: { width: 1440, height: 
             style.setProperty('transform', 'none', 'important');
           });
         }
-        await expect.soft(locator).toHaveScreenshot(size + '-' + lang + '-' + name + '.png', name === 'card' ? { threshold: 0.3, maxDiffPixelRatio: 0.01, maxDiffPixels: undefined } : {});
+        await expect.soft(locator).toHaveScreenshot([name === 'sidebar' ? 'english' : 'reference', size + '-' + lang + '-' + name + '.png'], name === 'card' ? { threshold: 0.3, maxDiffPixelRatio: 0.01, maxDiffPixels: undefined } : {});
       }
     });
   }

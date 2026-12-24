@@ -28,16 +28,28 @@ export function publicOpportunity(row: Row) {
 }
 export type PublicOpportunity = ReturnType<typeof publicOpportunity> & { catalog?: import('../features/catalog/yaml-source').CatalogEvidence };
 
-export async function readCatalog(filters: CatalogSearch, profile?: Profile) {
+async function readLegacyCatalog() {
   const db = drizzle(env.DB);
   const [rows, documents] = await db.batch([
     db.select().from(opportunities).where(eq(opportunities.active, true)),
     db.select().from(catalogDocuments).where(inArray(catalogDocuments.id, ['countries', 'opportunityOrder'])),
-  ]);
+  ]).catch(async (error: unknown) => {
+    const tables = await env.DB.prepare("SELECT name FROM sqlite_master WHERE type = 'table' AND name IN ('catalog_opportunities', 'catalog_documents')").all();
+    if (tables.results.length) throw error;
+    return [[], []] as const;
+  });
+  if (!rows.length && !documents.length) return;
   if (!rows.length) throw new Error('Catalog unavailable');
   const countries = z.record(z.string(), countrySource).parse(documents.find(d => d.id === 'countries')?.source);
   const order = z.array(sourceID).min(1).parse(documents.find(d => d.id === 'opportunityOrder')?.source);
-  const byID = new Map(rows.map(row => [row.id, row]));
+  return { rows, countries, order };
+}
+
+export async function readCatalog(filters: CatalogSearch, profile?: Profile) {
+  const legacy = await readLegacyCatalog();
+  const order = legacy?.order ?? [];
+  const countries = legacy?.countries ?? Object.fromEntries(staticCatalog.map(record => [record.countryID, { en: record.country, altEn: record.country }]));
+  const byID = new Map(legacy?.rows.map(row => [row.id, row] as const));
   const published = new Map(staticCatalog.map(record => [record.id, record]));
   const all = order.flatMap(id => { const record = published.get(id); const row = byID.get(id); return record ? [record] : row ? [publicOpportunity(row)] : []; });
   all.push(...staticCatalog.filter(record => !order.includes(record.id)));

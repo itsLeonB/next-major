@@ -80,6 +80,24 @@ test('report tracks splits, merges, rewritten IDs and reviewed exceptions but fl
   });
 });
 
+test('a rewrite into a retained ID also reports the merge, including split origins', async () => {
+  await withExample(async root => {
+    const path = join(root, 'ledger.json');
+    const rewrite = { sources: ['listings:rewrite'], targets: ['merge-a'], reason: 'Same offer.' };
+    const split = { sources: ['listings:split'], targets: ['merge-b', 'new'], reason: 'Separate offers.' };
+    await writeFile(path, JSON.stringify({ targets: ['merge-a', 'merge-b', 'new'], mappings: [rewrite, split], exceptions: [] }));
+    const result = report('--assets', root, '--ledger', path);
+    expect(result.exit, result.error).toBe(2); // Other records still lack decisions.
+    const { reconciliation } = JSON.parse(result.output);
+    expect(reconciliation.mergedTargets).toEqual([
+      { target: 'merge-a', sources: ['listings:rewrite', 'listings:merge-a'] },
+      { target: 'merge-b', sources: ['listings:split', 'listings:merge-b'] },
+    ]);
+    expect(reconciliation.rewrittenIds).toEqual([rewrite]);
+    expect(reconciliation.splits).toEqual([split]);
+  });
+});
+
 test('unchanged listing IDs do not silently account for missing evidence or history', async () => {
   await withExample(async root => {
     const path = join(root, 'ledger.json');

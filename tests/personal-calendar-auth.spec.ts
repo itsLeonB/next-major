@@ -68,13 +68,13 @@ test.describe('private Calendar: mock Clerk sessions and local D1', () => {
     const card = eventCard(page); await card.scrollIntoViewIfNeeded();
     await card.evaluate(element => { const y = element.getBoundingClientRect().y; (element as HTMLElement).style.position = 'relative'; (element as HTMLElement).style.top = `${Math.floor(y)-y}px`; });
     const box = await card.boundingBox(), provenance = await card.locator('.calendar-provenance').boundingBox();
-    expect(await page.screenshot({ animations: 'disabled', style: '.topbar{visibility:hidden}', clip: { x: box!.x,y: box!.y,width: box!.width,height: provenance!.y + provenance!.height - box!.y } })).toMatchSnapshot(['personal-calendar', `${width}-${lang}-content.png`]);
+    expect(await page.screenshot({ animations: 'disabled', style: '.topbar{visibility:hidden}', clip: { x: box!.x,y: box!.y,width: box!.width,height: provenance!.y + provenance!.height - box!.y } })).toMatchSnapshot(['reference', 'personal-calendar', `${width}-${lang}-content.png`]);
     const edit = card.getByRole('button', { name: 'Edit event',exact: true });
     await page.getByRole('button', { name: 'Personal', exact: true }).click();
     const title = card.getByRole('button', { name: 'Education fair', exact: true });
     await title.click(); dialog = page.getByRole('dialog');
     const popup = await dialog.boundingBox(), note = await dialog.getByLabel('Notes · optional',{ exact: true }).boundingBox();
-    expect(await page.screenshot({ animations: 'disabled',clip: { x: popup!.x,y: popup!.y,width: popup!.width,height: note!.y-popup!.y } })).toMatchSnapshot(['personal-calendar', `${width}-${lang}-edit-fields.png`]);
+    expect(await page.screenshot({ animations: 'disabled',clip: { x: popup!.x,y: popup!.y,width: popup!.width,height: note!.y-popup!.y } })).toMatchSnapshot(['reference', 'personal-calendar', `${width}-${lang}-edit-fields.png`]);
     await page.clock.setSystemTime(new Date());
     await page.keyboard.press('Escape'); await expect(title).toBeFocused();
     await edit.click(); await expect(dialog).toBeVisible();

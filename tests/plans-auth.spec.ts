@@ -32,7 +32,7 @@ test.describe('Plans features with mock Clerk sessions and local D1', () => {
       await page.reload();
       await expect(page.getByRole('article')).toHaveCount(1);
       await page.evaluate(() => document.fonts.ready);
-      await expect(page.getByRole('article')).toHaveScreenshot(['preparation', `${width}-${lang}-0-card.png`]);
+      await expect(page.getByRole('article')).toHaveScreenshot(['reference', 'preparation', `${width}-${lang}-0-card.png`]);
     });
   }
 
@@ -218,7 +218,7 @@ test.describe('Plans features with mock Clerk sessions and local D1', () => {
       const dialog = page.getByRole('dialog');
       const names = (['Review official requirements', 'CV or activity record ready', 'Academic documents ready', 'Essay or study plan ready', 'Additional documents reviewed']);
       const checklist = dialog.getByRole('group', { name: 'Preparation checklist', exact: true }).locator('.preparation-checks');
-      await expect(checklist).toHaveScreenshot(['preparation', `${width}-${lang}-0-checks.png`]);
+      await expect(checklist).toHaveScreenshot(['reference', 'preparation', `${width}-${lang}-0-checks.png`]);
       for (let index = 0; index < names.length; index++) {
         const checkbox = dialog.getByRole('checkbox', { name: names[index], exact: true });
         await checkbox.focus(); await page.keyboard.press('Space');
@@ -231,7 +231,7 @@ test.describe('Plans features with mock Clerk sessions and local D1', () => {
           await expect(award).toBeVisible();
           expect(await dialog.locator('.plan-confetti').evaluateAll(elements => elements.every(el => getComputedStyle(el).display === 'none'))).toBe(true);
           await expect(award).toBeHidden();
-          await expect(checklist).toHaveScreenshot(['preparation', `${width}-${lang}-${index + 1}-checks.png`]);
+          await expect(checklist).toHaveScreenshot(['reference', 'preparation', `${width}-${lang}-${index + 1}-checks.png`]);
         }
       }
       await expect(dialog.getByRole('progressbar', { name: 'Preparation progress', exact: true })).toHaveAttribute('aria-valuenow', '5');

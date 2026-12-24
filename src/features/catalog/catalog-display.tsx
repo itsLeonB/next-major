@@ -1,10 +1,11 @@
 import { Badge } from '../../components/ui/badge';
 import type { PublicOpportunity } from '../../db/catalog.server';
 
+import { degreeName } from '../goals/goals';
 import { cn } from '../../lib/utils';
 
 export function degreeText(opportunity: Pick<PublicOpportunity, 'levels'>) {
-  return opportunity.levels.length ? opportunity.levels.map(level => ({ S1: 'Bachelor’s', S2: 'Master’s', S3: 'PhD' }[level])).join(' / ') : 'Check study levels with the university';
+  return opportunity.levels.length ? opportunity.levels.map(degreeName).join(' / ') : 'Check study levels with the university';
 }
 export function Logo({ opportunity }: { opportunity: Pick<PublicOpportunity, 'logoPath' | 'logoLabel' | 'logoDark'> }) {
   return <div className={cn('institution-logo flex h-12 w-[116px] shrink-0 items-center rounded-lg bg-white p-[7px]', opportunity.logoDark && 'rounded-[7px] bg-[#233c59] px-[9px]' )}><img src={opportunity.logoPath} alt={opportunity.logoLabel} width="126" height="64" loading="lazy" referrerPolicy="no-referrer" className="h-auto max-h-full w-auto max-w-full object-contain object-left" /></div>;
