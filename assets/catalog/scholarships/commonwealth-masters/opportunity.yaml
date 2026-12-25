@@ -1,0 +1,16 @@
+name: Commonwealth Master’s Scholarships
+primaryProvider: csc
+additionalProviders:
+  - fcdo
+destinations:
+  - uk
+description: Funding for full-time taught Master’s study in the UK for candidates from eligible Commonwealth countries.
+website: https://cscuk.fcdo.gov.uk/scholarships/commonwealth-masters-scholarships/
+levels:
+  - S2
+funding: Tuition fees, approved airfare and a living allowance
+applicationMethod: nomination
+verification:
+  status: confirmed
+  sourceUrls:
+    - https://cscuk.fcdo.gov.uk/scholarships/commonwealth-masters-scholarships/
