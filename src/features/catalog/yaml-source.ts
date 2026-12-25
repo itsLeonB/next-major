@@ -38,6 +38,14 @@ export const roundEvidence = z.strictObject({
 
 export const providerRecord = z.strictObject({
   name: text, website: httpsURL, country: sourceID.optional(), description: text.optional(), verification,
+  logo: assetName.optional(),
+  university: z.strictObject({
+    city: text.optional(),
+    rankings: z.array(z.strictObject({
+      system: z.enum(['qs', 'the']), rank: text, rankNumber: z.number().int().positive(),
+      year: z.number().int().min(1900).max(2200), source: httpsURL,
+    })).refine(values => new Set(values.map(value => value.system)).size === values.length, 'Duplicate ranking system').optional(),
+  }).optional(),
 });
 export const scholarshipRecord = z.strictObject({
   name: text, primaryProvider: sourceID, additionalProviders: z.array(sourceID).optional(),
@@ -50,9 +58,10 @@ export const scholarshipRecord = z.strictObject({
 export type Provider = z.infer<typeof providerRecord> & { id: string };
 export type Scholarship = z.infer<typeof scholarshipRecord> & { id: string };
 export type CatalogEvidence = {
+  kind: 'provider' | 'opportunity';
   verification: z.infer<typeof verification>;
-  providers: Provider[];
+  providers: (Provider & { logoPath?: string; countryName?: string })[];
   destinations: string[];
   eligibleNationalities?: string[];
-  applicationMethod: Scholarship['applicationMethod'];
+  applicationMethod?: Scholarship['applicationMethod'];
 };

@@ -104,8 +104,8 @@ test('discovers one YAML Scholarship alongside legacy results and loads its evid
     const indexResponse = await request.get('/assets/catalog/v1/discovery.json');
     expect(indexResponse.ok()).toBe(true);
     const index = await indexResponse.json();
-    expect(index.entries.map((entry: { id: string }) => entry.id)).toEqual(['chevening']);
-    const detailPath = index.entries[0].detailPath;
+    expect(index.entries.map((entry: { id: string }) => entry.id)).toContain('chevening');
+    const detailPath = index.entries.find((entry: { id: string }) => entry.id === 'chevening').detailPath;
     const detailResponse = page.waitForResponse(response => new URL(response.url()).pathname === detailPath);
     await card.getByRole('button', { name: 'View details', exact: true }).click();
     expect((await detailResponse).ok()).toBe(true);

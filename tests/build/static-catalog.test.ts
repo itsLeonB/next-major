@@ -59,6 +59,7 @@ for (const [name, change] of [
   ['private data', (value: Record<string, unknown>) => { value.studentNotes = 'PRIVATE_SENTINEL'; }],
   ['research history', (value: Record<string, unknown>) => { value.researchHistory = ['PRIVATE_SENTINEL']; }],
   ['unresolved Provider', (value: Record<string, unknown>) => { value.primaryProvider = 'missing'; }],
+  ['unresolved additional Provider', (value: Record<string, unknown>) => { value.additionalProviders = ['missing']; }],
   ['duplicate references', (value: Record<string, unknown>) => { value.additionalProviders = ['fcdo']; }],
 ] as const) test(`blocks ${name} before replacing a usable publication`, () => fixture(async (source, output) => {
   expect((await build(source, output)).code).toBe(0);
@@ -182,6 +183,66 @@ for (const [name, evidence] of [
   expect((await build(source, output)).code).toBe(0);
   const previous = await files(output);
   await writeFile(join(source, 'scholarships/chevening/opportunity.yaml'), JSON.stringify({ ...opportunity, verification: evidence }));
+  expect((await build(source, output)).code).not.toBe(0);
+  expect(await files(output)).toEqual(previous);
+}));
+
+test('publishes a standalone University without inventing admissions, even without Scholarships', () => fixture(async (source, output) => {
+  await rm(join(source, 'scholarships'), { recursive: true });
+  await mkdir(join(source, 'scholarships'));
+  await writeFile(join(source, 'providers/example-university.yaml'), JSON.stringify({
+    name: 'Example University', website: 'https://example.edu/', logo: 'oxford.png', country: 'uk',
+    description: 'A university in Example City.', verification: provider.verification,
+    university: { city: 'Example City', rankings: [{ system: 'qs', rank: '4', rankNumber: 4, year: 2027, source: 'https://example.edu/ranking' }] },
+  }));
+  expect(await build(source, output)).toEqual({ code: 0, stderr: '' });
+  const published = await files(output);
+  const index = JSON.parse(published['v1/discovery.json']!);
+  expect(index.entries.map((entry: { id: string }) => entry.id)).toEqual(['example-university']);
+  const detail = JSON.parse(published[index.entries[0].detailPath.replace('/assets/catalog/', '')]!);
+  expect(detail.provider.id).toBe('example-university');
+  expect(detail.opportunity).toBeUndefined();
+  expect(detail.card).toMatchObject({ type: 'university', city: 'Example City', qsRank: '4', levels: [], requirements: [], url: 'https://example.edu/' });
+  expect(detail.card.catalog.applicationMethod).toBeUndefined();
+  expect(detail.card.funding).toBe('');
+}));
+
+test('rebuilds every listing when a shared primary or additional Provider changes', () => fixture(async (source, output) => {
+  await writeFile(join(source, 'providers/partner.yaml'), JSON.stringify({ ...provider, name: 'Partner' }));
+  await mkdir(join(source, 'scholarships/second'));
+  await writeFile(join(source, 'scholarships/second/opportunity.yaml'), JSON.stringify({ ...opportunity, name: 'Second Scholarship', primaryProvider: 'partner', additionalProviders: ['fcdo'] }));
+  expect((await build(source, output)).code).toBe(0);
+  const first = await files(output);
+  await writeFile(join(source, 'providers/fcdo.yaml'), JSON.stringify({ ...provider, name: 'Updated shared Provider', website: 'https://example.org/', description: 'Shared description', logo: 'oxford.png' }));
+  expect(await build(source, output)).toEqual({ code: 0, stderr: '' });
+  const published = await files(output);
+  const index = JSON.parse(published['v1/discovery.json']!);
+  expect(index.version).not.toBe(JSON.parse(first['v1/discovery.json']!).version);
+  expect(index.entries).toHaveLength(2);
+  for (const entry of index.entries) {
+    expect(entry.card.provider).toContain('Updated shared Provider');
+    const detail = JSON.parse(published[entry.detailPath.replace('/assets/catalog/', '')]!);
+    expect(detail.providers.find((value: { id: string }) => value.id === 'fcdo')).toMatchObject({ name: 'Updated shared Provider', website: 'https://example.org/', description: 'Shared description', logo: 'oxford.png' });
+  }
+}));
+
+test('publishes a University with only a name, official website, type and evidence', () => fixture(async (source, output) => {
+  await writeFile(join(source, 'providers/minimal.yaml'), JSON.stringify({ name: 'Minimal University', website: 'https://example.edu/', university: {}, verification: provider.verification }));
+  expect((await build(source, output)).code).toBe(0);
+  const published = await files(output);
+  const entry = JSON.parse(published['v1/discovery.json']!).entries.find((value: { id: string }) => value.id === 'minimal');
+  expect(entry.card).toMatchObject({ name: 'Minimal University', type: 'university', country: '', levels: [], summary: '' });
+}));
+
+for (const [name, change] of [
+  ['private Provider ID', async (source: string) => { await rename(join(source, 'providers/fcdo.yaml'), join(source, 'providers/manual-fcdo.yaml')); }],
+  ['Provider/Opportunity ID collision', async (source: string) => { await writeFile(join(source, 'providers/chevening.yaml'), JSON.stringify({ ...provider, university: {} })); }],
+  ['invalid Provider country', async (source: string) => { await writeFile(join(source, 'providers/fcdo.yaml'), JSON.stringify({ ...provider, country: 'unknown' })); }],
+  ['missing Provider logo', async (source: string) => { await writeFile(join(source, 'providers/fcdo.yaml'), JSON.stringify({ ...provider, logo: 'nonexistent-logo.png' })); }],
+] as const) test(`blocks ${name} before replacing a usable publication`, () => fixture(async (source, output) => {
+  expect((await build(source, output)).code).toBe(0);
+  const previous = await files(output);
+  await change(source);
   expect((await build(source, output)).code).not.toBe(0);
   expect(await files(output)).toEqual(previous);
 }));

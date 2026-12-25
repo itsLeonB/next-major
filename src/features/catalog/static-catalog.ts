@@ -11,7 +11,7 @@ export async function fetchStaticOpportunity(id: string, signal?: AbortSignal): 
   if (!path) throw new Error('Opportunity unavailable');
   const response = await fetch(path, { signal });
   if (!response.ok) throw new Error('Opportunity unavailable');
-  const detail = await response.json() as { schemaVersion: number; version: string; opportunity: { id: string }; card: PublicOpportunity };
-  if (detail.schemaVersion !== discovery.schemaVersion || detail.version !== discovery.version || detail.opportunity.id !== id) throw new Error('Catalog version mismatch');
+  const detail = await response.json() as { schemaVersion: number; version: string; opportunity?: { id: string }; provider?: { id: string }; card: PublicOpportunity };
+  if (detail.schemaVersion !== discovery.schemaVersion || detail.version !== discovery.version || (detail.opportunity?.id ?? detail.provider?.id) !== id || detail.card.id !== id) throw new Error('Catalog version mismatch');
   return detail.card;
 }
