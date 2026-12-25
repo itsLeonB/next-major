@@ -1,5 +1,6 @@
 import { Alert } from '../../components/ui/alert';
 import { useRef, type ReactNode, type RefObject } from 'react';
+import type { ApplicationRound } from './yaml-source';
 import { VerificationSources } from './verification-sources';
 import { useQuery } from '@tanstack/react-query';
 import { Link } from '@tanstack/react-router';
@@ -51,7 +52,7 @@ export function OpportunityDetail({ id, finalFocus, onCalendar }: { id: string; 
       {p.catalog && p.catalog.verification.status !== 'confirmed' && <Alert role={undefined} className={cn(infoClass, 'mb-5 border-[#edd1b0] bg-[#fff3e4] text-[#795235]')}><Icon name="info"/><p>{p.catalog.verification.status === 'conflicting' ? 'Conflicting facts — check both sources below before acting.' : 'Unconfirmed facts — check official sources before acting.'}</p></Alert>}
       <p className="mb-5 text-[16px] text-[#4b5d6a]">{p.summary}</p>
       <CatalogGeography opportunity={p}/>
-      {p.catalog?.kind === 'opportunity' && <p className="my-4 text-muted-foreground">No upcoming Application Round is listed. This does not mean applications are closed.</p>}
+      {p.catalog?.kind === 'opportunity' && <RoundDetails rounds={p.catalog.rounds}/>}
       {p.catalog?.admissions && p.catalog.admissions.length > 0 && <section className={sectionClass}><h3>Admission Opportunities</h3><RelatedLinks records={p.catalog.admissions} onNavigate={onCalendar}/><p>These are the listed processes, not a complete list of University admissions.</p></section>}
       {p.catalog?.kind === 'opportunity' && p.type === 'scholarship' && <section className={sectionClass}>
         <h3>Eligible Universities</h3>
@@ -83,6 +84,32 @@ export function OpportunityDetail({ id, finalFocus, onCalendar }: { id: string; 
     </>}
   </CatalogModal>;
 }
+function RoundDetails({ rounds }: { rounds?: ApplicationRound[] }) {
+  if (!rounds?.length) return <p className="my-4 text-muted-foreground">No upcoming Application Round is listed. This does not mean applications are closed.</p>;
+  return <section className={sectionClass}>
+    <h3>Application Rounds</h3>
+    {rounds.map(round => <section key={round.id} aria-label={round.name} className="grid gap-1 border-t py-4 text-[15px] wrap-anywhere">
+      <h4 className="mb-1 text-base font-bold">{round.name}</h4>
+      <p><strong>Application window:</strong> {round.applicationWindow
+        ? (round.applicationWindow.opens ?? 'Unknown') + ' to ' + (round.applicationWindow.closes ?? 'Unknown')
+        : 'Unknown'}</p>
+      <p><strong>Study intake:</strong> {round.studyIntake ?? 'Unknown'}</p>
+      {round.eligibility && <p><strong>Eligibility:</strong> {round.eligibility}</p>}
+      {round.funding && <p><strong>Funding:</strong> {round.funding}</p>}
+      {Boolean(round.documents?.length) && <p><strong>Documents:</strong> {round.documents?.join(', ')}</p>}
+      {round.selectionProcess && <p><strong>Selection process:</strong> {round.selectionProcess}</p>}
+      {round.officialExistenceSources.map((url, index) => <a key={url} href={url} target="_blank" rel="noopener noreferrer" className="mt-1 text-sm text-primary underline underline-offset-4">Official announcement {index + 1} · {new URL(url).hostname}</a>)}
+      <VerificationSources value={round.verification} label="Round facts"/>
+      {round.routes?.map(route => <section key={route.id} aria-label={route.name} className="mt-4">
+        <h5 className="mb-1 font-bold">{route.name} route</h5>
+        {route.requirements && <p><strong>Requirements:</strong> {route.requirements}</p>}
+        <p><strong>Deadline:</strong> {route.deadline ?? 'Unknown'}</p>
+        <VerificationSources value={route.verification} label="Route facts"/>
+      </section>)}
+    </section>)}
+  </section>;
+}
+
 function RelatedLinks({ records, onNavigate }: { records: { id: string; name: string }[]; onNavigate?: () => void }) {
   const { motion } = RootRoute.useSearch();
   return <ul>{records.map(record => <li key={record.id}><Link to="/explore" search={{ ...catalogSearch.parse({ detail: record.id }), motion }} onClick={onNavigate} className="inline-flex min-h-11 items-center text-primary underline underline-offset-4">{record.name}</Link></li>)}</ul>;
@@ -98,7 +125,7 @@ export function ComparisonDetail({ ids, finalFocus }: { ids: string[];  finalFoc
     ['Type', p => p.catalogSummary?.kind === 'admission' ? 'Admission Opportunity' : p.catalog?.kind === 'provider' ? 'University · institution profile' : p.type === 'university' ? 'University · admissions information' : 'Scholarship · funding program'],
     ['Destination', p => p.catalogSummary?.kind === 'university' ? 'Not an Opportunity' : p.catalogSummary ? countryNames(p.catalogSummary.destinations) + (p.catalogSummary.destinationsComplete ? '' : ' (list may be incomplete)') : p.country], ['Degree level', p => degreeText(p) + (p.studyType ? ' · ' + p.studyType : '')],
     ['Funding', p => p.funding || 'Not listed'], ['What to check', p => p.catalog?.kind === 'provider' ? p.catalog.admissions?.length ? 'See listed admission processes.' : 'No admissions are listed yet.' : p.requirements[0]!],
-    ['Schedule', p => p.catalog?.kind === 'provider' ? p.catalog.admissions?.length ? 'Check each admission process.' : 'No admissions are listed yet.' : p.catalog ? 'No upcoming Application Round is listed.' : 'Depends on the official program and application route'],
+    ['Schedule', p => p.catalog?.kind === 'provider' ? p.catalog.admissions?.length ? 'Check each admission process.' : 'No admissions are listed yet.' : p.catalog?.rounds?.length ? 'See Application Rounds in details.' : p.catalog ? 'No upcoming Application Round is listed.' : 'Depends on the official program and application route'],
     ['Your preferences', p => preferenceReasons(p, goals.data?.profile ?? emptyProfile).join(' · ') || 'No matching preferences yet'],
   ];
   return <CatalogModal wide finalFocus={finalFocus} title={'More informed choices.'} description={`Compare ${ids.length} opportunities, then save your choices for a closer look.`} footer={<><DialogClose render={<Button variant="outline"/>}>{'Review again'}</DialogClose>{list && <ComparisonSave ids={ids}/>}</>}>

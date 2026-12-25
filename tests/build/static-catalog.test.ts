@@ -1,5 +1,5 @@
 import { expect, test } from 'bun:test';
-import { mkdtemp, mkdir, readFile, readdir, rename, rm, writeFile } from 'node:fs/promises';
+import { cp, mkdtemp, mkdir, readFile, readdir, rename, rm, writeFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join, resolve } from 'node:path';
 
@@ -19,6 +19,66 @@ async function build(source: string, output: string) {
   const process = Bun.spawn(['bun', resolve('scripts/build-catalog.ts'), source, output], { stdout: 'pipe', stderr: 'pipe' });
   return { code: await process.exited, stderr: await new Response(process.stderr).text() };
 }
+const roundsFixture = 'tests/fixtures/catalog-rounds';
+async function publishRounds(source: string, output: string) {
+  expect(await build(source, output)).toEqual({ code: 0, stderr: '' });
+  const published = await files(output);
+  expect(published['v1/discovery.json']).not.toContain('"rounds"');
+  const { version } = JSON.parse(published['v1/discovery.json']!);
+  return { version, rounds: (id: string) => JSON.parse(published[`v1/${version}/${id}.json`]!).card.catalog.rounds };
+}
+
+test('keeps historical Round terms and scoped IDs when a later Round changes', () => fixture(async (source, output) => {
+  await cp('assets/catalog/scholarships/commonwealth-masters', join(source, 'scholarships/commonwealth-masters'), { recursive: true });
+  await cp('assets/catalog/providers', join(source, 'providers'), { recursive: true });
+  await cp('assets/catalog/admissions', join(source, 'admissions'), { recursive: true });
+  await cp(roundsFixture, source, { recursive: true });
+  const first = await publishRounds(source, output);
+  expect(first.rounds('oxford-graduate')).toMatchObject([{ id: '2024', name: 'Sample 2024 admission', verification: { status: 'unconfirmed' } }]);
+  const [past, later] = first.rounds('commonwealth-masters');
+  expect(past).toMatchObject({ id: '2024', eligibility: 'Final-year students', funding: 'Tuition only', documents: ['Transcript', 'Reference letter'], selectionProcess: 'Panel review' });
+  expect(past.verification).toMatchObject({ status: 'confirmed', lastCheckedAt: '2023-10-15', lastVerifiedAt: '2023-10-12' });
+  expect(past.routes).toMatchObject([
+    { id: 'embassy', requirements: 'Local endorsement', deadline: '2023-11-01', verification: { status: 'unconfirmed', officialSourceUrls: [], lastCheckedAt: '2023-10-16' } },
+    { id: 'university', requirements: 'Supervisor approval', deadline: '2023-12-10', verification: { status: 'conflicting', lastCheckedAt: '2023-11-22', lastVerifiedAt: '2023-11-10',
+      conflicts: [{ previousValue: '2023-12-10', claims: [{ value: '2023-12-11' }, { value: '2023-12-14' }] }] } },
+  ]);
+  expect(past.routes[0].verification.lastVerifiedAt).toBeUndefined();
+  expect(later).toMatchObject({ id: '2025', verification: { status: 'conflicting', conflicts: [{ previousValue: 'Travel grant' }] } });
+  expect(later.applicationWindow).toBeUndefined();
+  const path = join(source, 'scholarships/commonwealth-masters/rounds/2025.yaml');
+  await writeFile(path, (await readFile(path, 'utf8')) + 'eligibility: Graduates\ndocuments: [Diploma]\nselectionProcess: Interview\n');
+  const updated = await publishRounds(source, output);
+  expect(updated.version).not.toBe(first.version);
+  expect(updated.rounds('commonwealth-masters')[0]).toEqual(past);
+  expect(updated.rounds('commonwealth-masters')[1].eligibility).toBe('Graduates');
+}));
+
+test('rejects duplicate, unannounced or invalid Rounds without replacing the last publication', () => fixture(async (source, output) => {
+  const path = join(source, 'scholarships/chevening/rounds');
+  await mkdir(path);
+  const round = { name: 'Award', officialExistenceSources: ['https://provider.example/announcement'], verification: provider.verification };
+  const route = { id: 'embassy', name: 'Embassy', verification: provider.verification };
+  await writeFile(join(path, 'award.yaml'), JSON.stringify(round));
+  expect((await build(source, output)).code).toBe(0);
+  const previous = await files(output);
+  for (const [file, record] of [
+    ['award.yml', round],
+    ['other.yaml', { ...round, officialExistenceSources: undefined }],
+    ['other.yaml', { ...round, officialExistenceSources: [] }],
+    ['other.yaml', { ...round, studentNotes: 'PRIVATE_SENTINEL' }],
+    ['other.yaml', { ...round, routes: [{ ...route, studentNotes: 'PRIVATE_SENTINEL' }] }],
+    ['other.yaml', { ...round, routes: [route, route] }],
+    ['other.yaml', { ...round, routes: [{ ...route, deadline: '2023-02-29' }] }],
+    ['other.yaml', { ...round, applicationWindow: { opens: '2024-02', closes: '2024-01-31' } }],
+  ] as const) {
+    await writeFile(join(path, file), JSON.stringify(record));
+    expect((await build(source, output)).code).not.toBe(0);
+    expect(await files(output)).toEqual(previous);
+    await rm(join(path, file));
+  }
+}));
+
 async function files(root: string): Promise<Record<string, string>> {
   const result: Record<string, string> = {};
   for (const entry of await readdir(root, { withFileTypes: true })) {

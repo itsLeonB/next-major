@@ -1,0 +1,5 @@
+name: Sample 2024 admission
+officialExistenceSources: [https://provider.example/admission]
+verification:
+  status: unconfirmed
+  sourceUrls: [https://secondary.example/admission]

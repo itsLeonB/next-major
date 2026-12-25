@@ -36,6 +36,19 @@ export const roundEvidence = z.strictObject({
   officialExistenceSources: z.array(httpsURL).min(1), verification,
 });
 
+const publishedDate = z.iso.date().or(z.string().regex(/^\d{4}(-(0[1-9]|1[0-2]))?$/));
+export const roundRecord = roundEvidence.extend({
+  name: text,
+  applicationWindow: z.strictObject({ opens: publishedDate.optional(), closes: publishedDate.optional() })
+    .refine(({ opens, closes }) => !opens || !closes || opens <= closes || opens.startsWith(closes), 'Application window closes before it opens').optional(),
+  studyIntake: publishedDate.optional(),
+  routes: z.array(z.strictObject({
+    id: sourceID, name: text, requirements: text.optional(), deadline: publishedDate.optional(), verification,
+  })).refine(routes => new Set(routes.map(route => route.id)).size === routes.length, 'Duplicate Route ID').optional(),
+  eligibility: text.optional(), funding: text.optional(), documents: z.array(text).optional(), selectionProcess: text.optional(),
+});
+export type ApplicationRound = z.infer<typeof roundRecord> & { id: string };
+
 export const providerRecord = z.strictObject({
   name: text, website: httpsURL, country: sourceID.optional(), description: text.optional(), verification,
   logo: assetName.optional(),
@@ -75,6 +88,7 @@ export type CatalogSummary = {
 };
 export type CatalogEvidence = {
   kind: 'provider' | 'opportunity';
+  rounds?: ApplicationRound[];
   verification: z.infer<typeof verification>;
   providers: (Provider & { logoPath?: string; countryName?: string })[];
   eligibleUniversities?: { id: string; name: string }[];
