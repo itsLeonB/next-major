@@ -9,8 +9,9 @@ import { Badge } from '../../components/ui/badge';
 import { Icon } from '../../components/icon';
 import { cn } from '../../lib/utils';
 import { opportunityQuery, comparisonQuery } from './catalog.queries';
-import { degreeText, Logo, rankings } from './catalog-display';
+import { CatalogGeography, countryNames, degreeText, listingType, Logo, rankings } from './catalog-display';
 
+import { catalogSearch } from './source';
 import type { PublicOpportunity } from '../../db/catalog.server';
 import { SavePlanButton } from '../plans/save-button';
 import { ComparisonSave } from '../plans/comparison-save';
@@ -45,10 +46,19 @@ export function OpportunityDetail({ id, finalFocus, onCalendar }: { id: string; 
   const reasons = p ? preferenceReasons(p, goals.data?.profile ?? emptyProfile) : [];
   return <CatalogModal finalFocus={finalFocus} title={p?.name || 'Loading opportunities…'} description={p ? [p.city, p.country, p.levels.map(level => degreeText({ levels: [level] })).join(' / ')].filter(Boolean).join(' · ') : ''} footer={<><DialogClose render={<Button variant="outline"/>}>{'Back'}</DialogClose>{p && <SavePlanButton opportunityId={id} name={p.name}>{'Save & start a plan'}</SavePlanButton>}</>}>
     {!p ? <QueryFeedback  error={query.isError} retry={() => void query.refetch()}/> : <>
-      <div className="mb-5 flex flex-wrap items-center gap-[18px]"><Logo opportunity={p}/><div><Badge>{p.type === 'university' ? 'University' : 'Scholarship'}</Badge><p className="mt-[7px] text-[14px] text-muted-foreground">{p.provider} · {p.country}</p></div></div>
+      <div className="mb-5 flex flex-wrap items-center gap-[18px]"><Logo opportunity={p}/><div><Badge>{listingType(p)}</Badge><p className="mt-[7px] text-[14px] text-muted-foreground">{p.provider} · {p.country}</p></div></div>
       <p className="mb-5 text-[16px] text-[#4b5d6a]">{p.summary}</p>
+      <CatalogGeography opportunity={p}/>
+      {p.catalog?.kind === 'opportunity' && <p className="my-4 text-muted-foreground">No upcoming Application Round is listed. This does not mean applications are closed.</p>}
+      {p.catalog?.admissions && p.catalog.admissions.length > 0 && <section className={sectionClass}><h3>Admission Opportunities</h3><RelatedLinks records={p.catalog.admissions} onNavigate={onCalendar}/><p>These are the listed processes, not a complete list of University admissions.</p></section>}
+      {p.catalog?.kind === 'opportunity' && p.type === 'scholarship' && <section className={sectionClass}>
+        <h3>Eligible Universities</h3>
+        {p.catalog.eligibleUniversities?.length ? <RelatedLinks records={p.catalog.eligibleUniversities} onNavigate={onCalendar}/> : <p>Eligible Universities are not listed. This does not rule out other Universities.</p>}
+        {Boolean(p.catalog.eligibleUniversities?.length) && !p.catalog.eligibleUniversitiesComplete && <p>This University list may be incomplete; other Universities are not ruled out.</p>}
+        {Boolean(p.catalog.relatedAdmissions?.length) && <><h3>Related Admission Opportunities</h3><RelatedLinks records={p.catalog.relatedAdmissions!} onNavigate={onCalendar}/><p>These links do not rule out other admission processes. Check the official scholarship conditions.</p></>}
+      </section>}
       {rankings(p).length > 0 && <div className="my-3 grid gap-2">{rankings(p).map(r => <Alert role={undefined} key={r.key} className={infoClass}><Icon name="school"/><p><a href={r.url} target="_blank" rel="noopener noreferrer" className="text-[#9a3717] underline underline-offset-[3px]">{r.label} {r.year}</a> · <strong>{r.rank}</strong></p></Alert>)}<p className="text-[13px] text-muted-foreground">{'Rankings do not determine eligibility or admission chances.'}</p></div>}
-      {standaloneUniversity ? <p className="my-5 text-muted-foreground">No admissions are listed yet. This does not mean admissions are closed.</p> : <div className="my-5 grid grid-cols-2 gap-[18px] rounded-xl bg-[#f7f3ee] p-[18px] [&_small]:mb-[5px] [&_small]:block [&_small]:text-[13px] [&_small]:text-muted-foreground [&_strong]:text-[15px] [&_strong]:leading-[1.5] [@media(width<=540px)]:gap-4 [@media(width<=540px)]:p-4"><div><small>{'Degree level'}</small><strong>{degreeText(p)}{p.studyType ? ' · ' + p.studyType : ''}</strong></div><div><small>{'Application dates'}</small><strong>{'Check official dates'}</strong></div><div className="col-span-full"><small>{p.type === 'university' ? 'Fees & study support' : 'Funding coverage'}</small><strong>{p.funding}</strong></div></div>}
+      {standaloneUniversity ? !p.catalog?.admissions?.length && <p className="my-5 text-muted-foreground">No admissions are listed yet. This does not mean admissions are closed.</p> : <div className="my-5 grid grid-cols-2 gap-[18px] rounded-xl bg-[#f7f3ee] p-[18px] [&_small]:mb-[5px] [&_small]:block [&_small]:text-[13px] [&_small]:text-muted-foreground [&_strong]:text-[15px] [&_strong]:leading-[1.5] [@media(width<=540px)]:gap-4 [@media(width<=540px)]:p-4"><div><small>{'Degree level'}</small><strong>{degreeText(p)}{p.studyType ? ' · ' + p.studyType : ''}</strong></div><div><small>{'Application dates'}</small><strong>{'Check official dates'}</strong></div>{p.catalogSummary?.kind !== 'admission' && <div className="col-span-full"><small>{p.type === 'university' ? 'Fees & study support' : 'Funding coverage'}</small><strong>{p.funding}</strong></div>}</div>}
       {reasons.length > 0 && <Alert role={undefined} className={cn(infoClass, 'mt-[17px] border-[#d9cbbd] bg-[#f4eee7] text-[#5d5149]')}><Icon name="check"/><p>{reasons.join(' · ')}. {'These match your preferences; they do not confirm eligibility.'}</p></Alert>}
       {!standaloneUniversity && <section className={sectionClass}><h3>{p.type === 'university' ? 'What to know before choosing' : 'Important points to check'}</h3><ul className="list-disc pl-[22px] text-[15px] text-muted-foreground [&>li]:my-[9px]">{p.requirements.map(r => <li key={r}>{r}</li>)}</ul></section>}
       <section className={sectionClass}><h3>{'Start with the right source'}</h3><a href={p.url} target="_blank" rel="noopener noreferrer" aria-label={'Official website'} className="flex items-center justify-between gap-[15px] rounded-[10px] border border-[#b9a18c] bg-[#f7efe5] p-[15px] text-[15px] font-semibold text-[#594638] no-underline hover:border-[#977c65] hover:bg-[#eee1d2]"><span>{'Open '}{standaloneUniversity ? 'university website' : p.type === 'university' ? 'official program information' : 'official program website'}<small className="mt-[5px] block text-[13px] font-normal text-muted-foreground">{new URL(p.url).hostname} · {'Opens in a new tab'}</small></span><Icon name="external"/></a><p className="mt-[10px] text-[13px]!">{p.verifiedAt ? 'Reviewed ' + new Intl.DateTimeFormat('en-GB', { day: 'numeric', month: 'short', year: 'numeric' }).format(new Date(p.verifiedAt + 'T12:00:00')) + '. ' : ''}{standaloneUniversity ? 'Check the university website for study information.' : 'Check the latest announcements and deadlines for your chosen route.'}</p></section>
@@ -59,16 +69,20 @@ export function OpportunityDetail({ id, finalFocus, onCalendar }: { id: string; 
           <h4 className="font-semibold">{provider.name}</h4>
           {!standaloneUniversity && <p className="text-sm text-muted-foreground">{index === 0 ? 'Primary Provider' : 'Additional Provider'}</p>}
           {provider.logoPath && <Logo opportunity={{ logoPath: provider.logoPath, logoLabel: provider.name, logoDark: undefined }}/>}
-          {provider.countryName && <p className="text-sm text-muted-foreground">{provider.countryName}</p>}
+          {provider.countryName && <p className="text-sm text-muted-foreground">Provider country: {provider.countryName}</p>}
           {provider.description && <p className="text-sm text-muted-foreground">{provider.description}</p>}
           <a href={provider.website} target="_blank" rel="noopener noreferrer" aria-label="Provider website" className="inline-flex min-h-11 items-center text-primary underline underline-offset-4">Provider website<span className="sr-only"> (opens in a new tab)</span></a>
           <VerificationSources value={provider.verification} label={provider.name}/>
         </li>)}</ul>
       </section>}
-      {p.type === 'scholarship' && <section className={sectionClass}><h3>{'View scholarship dates'}</h3><p>{'Confirmed official dates, 2026 references, and your personal targets are available in the calendar.'}</p><Link to="/calendar" search={{ motion, opportunity: id }} onClick={onCalendar} className="mt-3 inline-flex min-h-11 items-center justify-center gap-2 rounded-[9px] border border-[#baaa9e] bg-[#fffdfa] px-4 py-[10px] text-[14px] font-semibold text-[#5d5149] no-underline shadow-control hover:bg-[#f4eee7]"><Icon name="calendar"/>{'Open scholarship calendar'}</Link></section>}
+      {p.type === 'scholarship' && <section className={sectionClass}><h3>{'View scholarship dates'}</h3><p>{p.catalog ? 'Check the Calendar for listed dates and your personal targets. A missing date does not mean applications are closed.' : 'Confirmed official dates, 2026 references, and your personal targets are available in the calendar.'}</p><Link to="/calendar" search={{ motion, opportunity: id }} onClick={onCalendar} className="mt-3 inline-flex min-h-11 items-center justify-center gap-2 rounded-[9px] border border-[#baaa9e] bg-[#fffdfa] px-4 py-[10px] text-[14px] font-semibold text-[#5d5149] no-underline shadow-control hover:bg-[#f4eee7]"><Icon name="calendar"/>{'Open scholarship calendar'}</Link></section>}
       {p.note && <Alert role={undefined} className={cn(infoClass, 'mt-[18px] border-[#edd1b0] bg-[#fff3e4] text-[#795235]')}><Icon name="info"/><p>{p.note}</p></Alert>}
     </>}
   </CatalogModal>;
+}
+function RelatedLinks({ records, onNavigate }: { records: { id: string; name: string }[]; onNavigate?: () => void }) {
+  const { motion } = RootRoute.useSearch();
+  return <ul>{records.map(record => <li key={record.id}><Link to="/explore" search={{ ...catalogSearch.parse({ detail: record.id }), motion }} onClick={onNavigate} className="inline-flex min-h-11 items-center text-primary underline underline-offset-4">{record.name}</Link></li>)}</ul>;
 }
 function VerificationSources({ value, label }: { value: NonNullable<PublicOpportunity['catalog']>['verification']; label: string }) {
   const status = { confirmed: 'Confirmed', unconfirmed: 'Unconfirmed — check the sources before acting.', conflicting: 'Conflicting sources — check before acting.' };
@@ -87,10 +101,10 @@ export function ComparisonDetail({ ids, finalFocus }: { ids: string[];  finalFoc
   const rows: [string, (p: PublicOpportunity) => string][] = [
     ['QS rank', p => p.qsRank ? `${p.qsYear} · ${p.qsRank}` : 'Not listed'],
     ...(list?.some(p => p.theRank) ? [['THE rank', (p: PublicOpportunity) => p.theRank ? `${p.theYear} · ${p.theRank}` : 'Not listed'] as [string, (p: PublicOpportunity) => string]] : []),
-    ['Type', p => p.catalog?.kind === 'provider' ? 'University · institution profile' : p.type === 'university' ? 'University · admissions information' : 'Scholarship · funding program'],
-    ['Destination', p => p.country], ['Degree level', p => degreeText(p) + (p.studyType ? ' · ' + p.studyType : '')],
-    ['Funding', p => p.funding || 'Not listed'], ['What to check', p => p.catalog?.kind === 'provider' ? 'No admissions are listed yet.' : p.requirements[0]!],
-    ['Schedule', p => p.catalog?.kind === 'provider' ? 'No admissions are listed yet.' : 'Depends on the official program and application route'],
+    ['Type', p => p.catalogSummary?.kind === 'admission' ? 'Admission Opportunity' : p.catalog?.kind === 'provider' ? 'University · institution profile' : p.type === 'university' ? 'University · admissions information' : 'Scholarship · funding program'],
+    ['Destination', p => p.catalogSummary?.kind === 'university' ? 'Not an Opportunity' : p.catalogSummary ? countryNames(p.catalogSummary.destinations) + (p.catalogSummary.destinationsComplete ? '' : ' (list may be incomplete)') : p.country], ['Degree level', p => degreeText(p) + (p.studyType ? ' · ' + p.studyType : '')],
+    ['Funding', p => p.funding || 'Not listed'], ['What to check', p => p.catalog?.kind === 'provider' ? p.catalog.admissions?.length ? 'See listed admission processes.' : 'No admissions are listed yet.' : p.requirements[0]!],
+    ['Schedule', p => p.catalog?.kind === 'provider' ? p.catalog.admissions?.length ? 'Check each admission process.' : 'No admissions are listed yet.' : p.catalog ? 'No upcoming Application Round is listed.' : 'Depends on the official program and application route'],
     ['Your preferences', p => preferenceReasons(p, goals.data?.profile ?? emptyProfile).join(' · ') || 'No matching preferences yet'],
   ];
   return <CatalogModal wide finalFocus={finalFocus} title={'More informed choices.'} description={`Compare ${ids.length} opportunities, then save your choices for a closer look.`} footer={<><DialogClose render={<Button variant="outline"/>}>{'Review again'}</DialogClose>{list && <ComparisonSave ids={ids}/>}</>}>

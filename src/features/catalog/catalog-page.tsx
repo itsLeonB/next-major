@@ -34,7 +34,7 @@ export function CatalogPage() {
   const { sessionId } = useStudent();
   const goals = useQuery({ ...goalsQuery(sessionId ?? ''), enabled: Boolean(sessionId) });
   const search = Route.useSearch();
-  const { motion, q, country, degree, type, sort, page } = search;
+  const { motion, q, country, degree, type, sort, page, detail } = search;
   const filters = { q, country, degree, type, sort, page };
   const navigate = Route.useNavigate();
   const client = useQueryClient();
@@ -47,7 +47,7 @@ export function CatalogPage() {
   const [choices, setChoices] = useState<Pick<CatalogSearch, 'country' | 'degree' | 'sort'>>({ country, degree, sort });
   const countrySelect = useRef<HTMLSelectElement>(null);
   const changeChoice = (key: 'country' | 'degree' | 'sort', value: string) => setChoices(catalogSearch.parse({ ...choices, [key]: value }));
-  const [detailID, setDetailID] = useState<string | null>(null);
+  const [detailID, setDetailID] = useState<string | null>(detail ?? null);
   const [destinationsOpen, setDestinationsOpen] = useState(false);
   const [comparing, setComparing] = useState<string[]>([]);
   const [comparisonOpen, setComparisonOpen] = useState(false);
@@ -62,6 +62,10 @@ export function CatalogPage() {
   const searchInput = useRef<HTMLInputElement>(null);
   const filterButton = useRef<HTMLButtonElement>(null);
   const focusReturn = useRef<HTMLElement>(null);
+  useEffect(() => {
+    setDetailID(detail ?? null);
+    if (detail) focusReturn.current = searchInput.current;
+  }, [detail]);
   const previous = useRef(new Map<string, { x: number; y: number }>());
   const countText = `${data.total} ${data.total === 1 ? 'opportunity' : 'opportunities'}`;
   useEffect(() => setQuery(q), [q]);
@@ -120,7 +124,7 @@ export function CatalogPage() {
       {applied.length > 0 && <div aria-label={'Applied filters'} className="mt-3 flex flex-wrap items-center gap-2">{applied.map(item => <button key={item.key} className="flex min-h-11 items-center justify-between gap-3 rounded-lg border border-[#cbbbad] bg-muted px-3 py-2 text-[14px] text-[#594638] hover:bg-[#e8ddd1] [&_.icon]:size-4" aria-label={'Remove filter ' + item.label} onClick={() => void update({ [item.key]: '', page: 1 }).then(() => { filterButton.current?.focus(); setAnnouncement('Filters updated.'); })}>{item.label}<Icon name="close"/></button>)}<Button variant="ghost" onClick={() => void reset()} className="px-0 font-[650] text-[#9a3717]">{'Clear all'}</Button></div>}
     </section>
     <div className="my-[18px] flex items-center justify-between gap-3 [@media(width<=540px)]:flex-col [@media(width<=540px)]:items-stretch [@media(width<=540px)]:gap-3">
-      <ToggleGroup aria-label={'Opportunity type'} value={[type]} onValueChange={values => { const value = values[0]; if (value === 'all' || value === 'scholarship' || value === 'university') void update({ type: value, page: 1 }); }}><ToggleGroupItem value="all">{'All'}</ToggleGroupItem><ToggleGroupItem value="scholarship">{'Scholarship'}</ToggleGroupItem><ToggleGroupItem value="university">{'University'}</ToggleGroupItem></ToggleGroup>
+      <ToggleGroup aria-label={'Opportunity type'} value={[type]} onValueChange={values => { const value = values[0]; if (value === 'all' || value === 'scholarship' || value === 'admission' || value === 'university') void update({ type: value, page: 1 }); }}><ToggleGroupItem value="all">{'All'}</ToggleGroupItem><ToggleGroupItem value="scholarship">{'Scholarship'}</ToggleGroupItem><ToggleGroupItem value="admission">{'Admission'}</ToggleGroupItem><ToggleGroupItem value="university">{'University'}</ToggleGroupItem></ToggleGroup>
       <span role="status" className="text-[13px] text-muted-foreground">{countText}</span>
     </div>
     {catalog.isPending && !failed && <section aria-busy="true" aria-label="Loading opportunities">Loading more opportunities…</section>}
@@ -136,7 +140,7 @@ export function CatalogPage() {
     {!comparing.length && <BackToTop focusTarget={searchInput} className="right-[18px] bottom-5 z-30"/>}
     {(limitMessage || toastMessage) && <ToastProvider timeout={4200}><CatalogToast message={limitMessage || toastMessage} limit={Boolean(limitMessage)}/></ToastProvider>}
     <div aria-live="polite" aria-atomic="true" className="sr-only">{announcement}</div>
-    <Dialog open={detailID !== null} onOpenChange={open => { if (!open) setDetailID(null); }}>{detailID && <OpportunityDetail id={detailID} finalFocus={focusReturn}/>}</Dialog>
+    <Dialog open={detailID !== null} onOpenChange={open => { if (!open) { setDetailID(null); if (detail) void navigate({ search: previous => ({ ...previous, detail: undefined }), replace: true }); } }}>{detailID && <OpportunityDetail key={detailID} id={detailID} finalFocus={focusReturn}/>}</Dialog>
     <Dialog open={comparisonOpen} onOpenChange={setComparisonOpen}>{comparisonOpen && <ComparisonDetail ids={comparing} finalFocus={focusReturn}/>}</Dialog>
     <Dialog open={destinationsOpen} onOpenChange={setDestinationsOpen}>{destinationsOpen && <CountriesDialog countries={data.countries} finalFocus={focusReturn} onSelect={id => { setDestinationsOpen(false); void update({ country: id, page: 1 }).then(() => { window.scrollTo({ top: 0, behavior: 'instant' }); document.getElementById('main')?.focus({ preventScroll: true }); }); }}/>}</Dialog>
   </div>;

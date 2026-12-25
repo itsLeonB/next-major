@@ -1,0 +1,24 @@
+name: Clarendon Scholarships
+primaryProvider: oxford-university
+destinations:
+  - uk
+destinationsComplete: true
+eligibleNationalities: []
+eligibleUniversities:
+  - oxford-university
+eligibleUniversitiesComplete: true
+relatedAdmissions:
+  - oxford-graduate
+description: Funding for a new master's or DPhil at Oxford. Apply for graduate study by the relevant course funding deadline for automatic consideration; no separate scholarship form is required.
+website: https://www.ox.ac.uk/admissions/graduate/fees-and-funding/funding/clarendon/applicants
+levels:
+  - S2
+  - S3
+funding: Course fees and a grant for living expenses
+applicationMethod: automatic-consideration
+logo: oxford.png
+verification:
+  status: unconfirmed
+  sourceUrls:
+    - https://www.ox.ac.uk/admissions/graduate/fees-and-funding/funding/clarendon/applicants
+  lastCheckedAt: '2026-12-25'
