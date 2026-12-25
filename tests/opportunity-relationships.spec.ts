@@ -5,6 +5,7 @@ for (const width of [1440, 390]) test('linked automatic funding and graduate adm
   await page.goto('/explore?q=Clarendon');
   await catalogReady(page);
   const card = page.getByRole('article', { name: 'Clarendon Scholarships', exact: true });
+  await expect(card.getByText('Unconfirmed — check the sources before acting.')).toBeVisible();
   await expect(card).toContainText('Automatic consideration');
   await expect(card).toContainText('Study destinations: United Kingdom');
   await expect(card).toContainText('Provider country: United Kingdom');

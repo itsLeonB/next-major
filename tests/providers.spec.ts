@@ -36,6 +36,20 @@ for (const width of [1440, 390]) test('University profile keeps institutional fa
   await expect(table).toContainText('See listed admission processes.');
 });
 
+test('a standalone University lists no admission process', async ({ page }) => {
+  await page.goto('/explore?q=Sample%20University');
+  await catalogReady(page);
+  const card = page.getByRole('article', { name: 'Sample University', exact: true });
+  await expect(card.getByText('Conflicting sources — check before acting.')).toBeVisible();
+  await expect(card).not.toContainText('Application dates');
+  await card.getByRole('button', { name: 'View details' }).click();
+  const dialog = page.getByRole('dialog');
+  await expect(dialog).toContainText('No admissions are listed yet. This does not mean admissions are closed.');
+  await expect(dialog).not.toContainText('Application dates');
+  await expect(dialog).not.toContainText('Application Round');
+  await expect(dialog.getByRole('link', { name: 'Official website', exact: true })).toHaveAttribute('href', 'https://university.example/');
+});
+
 test('two scholarships show their shared Provider and distinguish primary from additional Providers', async ({ page, request }) => {
   await page.goto('/explore?q=Foreign%2C%20Commonwealth');
   await catalogReady(page);

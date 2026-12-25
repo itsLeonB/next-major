@@ -6,9 +6,11 @@ import { Card, CardHeader, CardTitle, CardDescription, CardContent, CardFooter }
 import { Badge } from '../../components/ui/badge';
 import { Icon } from '../../components/icon';
 import { CatalogGeography, listingType, Logo, degreeText, RankingBadges } from './catalog-display';
+import { verificationLabel } from './verification-sources';
 import { SavePlanButton } from '../plans/save-button';
 
 export function CatalogCard({ opportunity: p, compared, onCompare, onDetail, reasons = [] }: { reasons?: string[]; opportunity: PublicOpportunity;  compared: boolean; onCompare: () => void; onDetail: (event: MouseEvent<HTMLButtonElement>) => void }) {
+  const status = p.catalogSummary?.verificationStatus;
   const university = p.type === 'university' && p.catalogSummary?.kind !== 'admission';
   const provider = !university && p.provider.trim().toLowerCase() !== p.name.trim().toLowerCase();
   return <Card role="article" aria-labelledby={'name-' + p.id} data-opportunity={p.id} className="motion-element min-w-0 [&_.institution-logo]:max-w-[calc(100%-52px)] backdrop-blur-[10px] backdrop-saturate-[104%] [@media(width<=760px)]:[backdrop-filter:blur(6px)] motion-safe:animate-reveal">
@@ -21,6 +23,7 @@ export function CatalogCard({ opportunity: p, compared, onCompare, onDetail, rea
     <CardContent>
       <div className="my-3 flex flex-wrap items-center gap-[6px]">{university ? <RankingBadges opportunity={p}/> : p.fundingTag && <Badge>{p.fundingTag}</Badge>}</div>
       <div className="mb-4 grid gap-2 text-[14px] text-study [&_p]:flex [&_p]:items-start [&_p]:gap-2 [&_.icon]:mt-[2px] [&_.icon]:size-[17px] [&_.icon]:text-[#596e78]"><p><Icon name="school"/><span>{degreeText(p)}{p.studyType ? ' · ' + p.studyType : ''}</span></p>{university && <p><Icon name="location"/><span>{[p.city, p.country].filter(Boolean).join(', ')}</span></p>}</div>
+      {status && status !== 'confirmed' && <p className="mb-3 text-sm font-semibold text-foreground">{verificationLabel[status]}</p>}
       <CatalogGeography opportunity={p}/>
       {!university && <p className="mb-4 text-[14px] text-muted-foreground">{p.cardSummary}</p>}
       {reasons.length > 0 && <div className="mb-4 flex items-start gap-[6px] text-[13px] text-[#5d5149] [&_.icon]:mt-[2px] [&_.icon]:size-4"><Icon name="check"/><span>{reasons.join(' · ')}</span></div>}

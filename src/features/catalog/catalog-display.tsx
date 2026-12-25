@@ -1,13 +1,10 @@
-import countries from '../../../assets/countries.json';
+import { countryNames } from './country-names';
 import { Badge } from '../../components/ui/badge';
 import type { PublicOpportunity } from '../../db/catalog.server';
 
 import { degreeName } from '../goals/goals';
 import { cn } from '../../lib/utils';
 
-export function countryNames(ids: string[]) {
-  return ids.map(id => (countries as Record<string, { en: string }>)[id]?.en ?? id).join(', ');
-}
 export const applicationMethodText = {
   'separate-application': 'Separate application',
   'automatic-consideration': 'Automatic consideration — no separate scholarship application',

@@ -47,9 +47,16 @@ for (const width of [390, 1440]) test('Round terms, Route deadlines and independ
 
 test('Calendar marks confirmed days but never invents a day for partial dates', async ({ page }) => {
   await page.goto('/calendar?year=2030&month=7&q=Interviews');
-  await page.getByRole('button', { name: '2 Jul 2030, 1 dated events' }).click();
-  await expect(page.getByRole('region', { name: 'Sample rolling award' })).toContainText('Interviews: 2030-07-02 to 2030-07-05');
-  await expect(page.getByRole('region', { name: 'Sample 2024 award' })).toHaveCount(0);
+  const award = page.getByRole('region', { name: 'Sample rolling award' });
+  for (const day of [2, 3, 5]) {
+    const date = page.getByRole('button', { name: day + ' Jul 2030, 1 dated events', exact: true });
+    await date.click();
+    await expect(date).toHaveAttribute('aria-pressed', 'true');
+    await expect(award).toContainText('Interviews: 2030-07-02 to 2030-07-05');
+    await expect(page.getByRole('region', { name: 'Sample 2024 award' })).toHaveCount(0);
+  }
+  await page.getByRole('button', { name: '6 Jul 2030, 0 dated events', exact: true }).click();
+  await expect(award).toHaveCount(0);
   await page.getByRole('button', { name: 'Next month' }).click();
   await expect(page.getByRole('button', { name: '1 Aug 2030, 0 dated events', exact: true })).toBeVisible();
   await expect(page.getByRole('region', { name: 'Sample rolling award' })).toContainText('Results: 2030-08');

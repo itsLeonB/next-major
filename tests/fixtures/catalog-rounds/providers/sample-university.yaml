@@ -1,0 +1,7 @@
+name: Sample University
+website: https://university.example/
+university: {}
+verification:
+  status: conflicting
+  sourceUrls: [https://university.example/, https://university.example/about]
+  officialSourceUrls: [https://university.example/, https://university.example/about]

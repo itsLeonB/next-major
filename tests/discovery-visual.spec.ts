@@ -1,5 +1,5 @@
 import { expect } from '@playwright/test';
-import { test } from './fixtures/public/fixtures';
+import { test, yamlOnlyListings } from './fixtures/public/fixtures';
 import programs from '../assets/programs.json' with { type: 'json' };
 
 for (const [size, viewport] of Object.entries({ desktop: { width: 1440, height: 900 }, mobile: { width: 390, height: 844 } })) {
@@ -29,7 +29,7 @@ for (const [size, viewport] of Object.entries({ desktop: { width: 1440, height: 
       await expect(page.getByRole('form')).not.toBeVisible();
       await expect(page.getByRole('status')).toHaveText(`${programs.filter(p => p.country === 'japan' && p.levels.some(level => level === 'S2')).length} opportunities`); await capture('filtered');
       await page.getByRole('button', { name: 'Clear all', exact: true }).click();
-      await expect(page.getByRole('status')).toHaveText(`${programs.length} opportunities`);
+      await expect(page.getByRole('status')).toHaveText(`${programs.length + yamlOnlyListings.length} opportunities`);
       await page.getByRole('searchbox').fill('MEXT');
       const mextCount = programs.filter(p => [p.name, p.provider, p.summary, p.en.provider, p.en.summary].join(' ').toLowerCase().includes('mext')).length;
       await expect(page.getByRole('status')).toHaveText(`${mextCount} ${(mextCount === 1 ? 'opportunity' : 'opportunities')}`);

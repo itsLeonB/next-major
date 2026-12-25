@@ -1,14 +1,12 @@
 import countrySource from '../../../assets/countries.json';
 import { preferenceScore, type Profile } from '../goals/goals';
 import type { CatalogSearch } from './source';
+import { countryNames } from './country-names';
 import { staticCatalog } from './static-catalog';
 
 const staticCountries = countrySource;
 function destinations(p: (typeof staticCatalog)[number]) {
   return p.catalogSummary?.kind !== 'university' && p.catalogSummary ? p.catalogSummary.destinations : [p.countryID];
-}
-function countryNames(ids: string[]) {
-  return ids.map(id => (countrySource as Record<string, { en: string }>)[id]?.en ?? id).join(' ');
 }
 
 export function discover(filters: CatalogSearch, all = staticCatalog, countries: Record<string, { en: string; altEn?: string }> = staticCountries, profile?: Profile) {
@@ -16,7 +14,7 @@ export function discover(filters: CatalogSearch, all = staticCatalog, countries:
   const query = filters.q.toLocaleLowerCase(locale).trim();
   const key = filters.sort === 'qs' ? 'qsRankNumber' : filters.sort === 'the' ? 'theRankNumber' : null;
   const matched = all.filter(p =>
-    (!query || [p.name, p.provider, p.rankingAliases?.join(' ') || '', p.country, p.summary, countryNames(destinations(p)), countryNames(p.catalogSummary?.eligibleNationalities ?? []), countryNames(p.catalogSummary?.providerCountries ?? [])].join(' ').toLocaleLowerCase(locale).includes(query)) &&
+    (!query || [p.name, p.provider, p.rankingAliases?.join(' ') || '', p.country, p.summary, countryNames(destinations(p), ' '), countryNames(p.catalogSummary?.eligibleNationalities ?? [], ' '), countryNames(p.catalogSummary?.providerCountries ?? [], ' ')].join(' ').toLocaleLowerCase(locale).includes(query)) &&
     (!filters.country || destinations(p).includes(filters.country)) && (!filters.degree || p.levels.includes(filters.degree)) &&
     (filters.type === 'all' || (p.catalogSummary?.kind ?? p.type) === filters.type)
   ).sort((a, b) => filters.sort === 'name' ? a.name.localeCompare(b.name, locale) : key ? (a[key] ?? Infinity) - (b[key] ?? Infinity) || a.name.localeCompare(b.name, locale) : profile ? preferenceScore(b, profile) - preferenceScore(a, profile) : 0);
