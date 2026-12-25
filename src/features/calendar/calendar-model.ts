@@ -8,7 +8,11 @@ export function normalizeCalendar(raw: unknown) {
 export type CalendarEvent = ReturnType<typeof normalizeCalendar>[number];
 // Only confirmed days can mark the grid. Keep partial and disputed dates in the agenda.
 export function roundSchedule(round: ApplicationRound) {
-  const references: (string | { name: string })[] = [];
+  const references: ({ start: string; end: string } | { name: string })[] = [];
+  const months = (start: string, end = start) => ({
+    start: start.length === 4 ? start + '-01' : start.slice(0, 7),
+    end: end.length === 4 ? end + '-12' : end.slice(0, 7),
+  });
   const day = (value?: PublishedDate) => typeof value === 'string' ? value : value?.date;
   const events = [round, ...round.routes ?? []].flatMap(record => {
     const dates = 'officialExistenceSources' in record
@@ -20,12 +24,13 @@ export function roundSchedule(round: ApplicationRound) {
         const start = day(item.period.start), end = day(item.period.end);
         if (!start && !end) references.push(item);
         else if (validDate(start) && validDate(end) && start <= end) periods.push({ start, end });
+        else if (start && end) references.push(months(start, end));
         else dates.push(item.period.start, item.period.end);
       } else if (item.date) dates.push(item.date);
       else references.push(item);
     }
     const days = dates.map(day);
-    for (const date of days) if (date && date.length < 10) references.push(date);
+    for (const date of days) if (date && date.length < 10) references.push(months(date));
     if (record.verification.status !== 'confirmed') return [];
     return periods.concat(days.filter(validDate).map(start => ({ start, end: start })));
   });

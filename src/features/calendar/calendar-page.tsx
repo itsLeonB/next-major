@@ -103,7 +103,7 @@ function CalendarView({ data, privateData }: { data: CalendarData; privateData?:
   const exportDates = (events: DownloadDate[]) => { downloadFile({ filename,content: calendarICS(events),type: 'text/calendar;charset=utf-8' }); setDownloadMessage(previous => ({ message: 'The calendar file is ready to import into your calendar app.',sequence: (previous?.sequence ?? 0) + 1 })); };
   const prefix = day || `${year}-${String(month).padStart(2, '0')}`;
   const references = day ? [] : schedules.flatMap(item => item.rounds.flatMap(round => round.references))
-    .filter(reference => typeof reference === 'string' ? prefix.startsWith(reference) : term && matches(reference.name));
+    .filter(reference => 'name' in reference ? term && matches(reference.name) : reference.start <= prefix && prefix <= reference.end);
   const catalogCount = references.length + catalogDays.filter(event => event.start.slice(0, prefix.length) <= prefix && event.end.slice(0, prefix.length) >= prefix).length;
   const upcoming = nextDate([...filtered,...privateFiltered,...catalogDays], today);
   const years = [...new Set([2026, 2027, Number(today.slice(0, 4)) - 1, Number(today.slice(0, 4)), Number(today.slice(0, 4)) + 1, Number(today.slice(0, 4)) + 2, year, ...catalogDays.flatMap(event => [Number(event.start.slice(0, 4)), Number(event.end.slice(0, 4))]), ...personal.flatMap(event => [event.year, Number(event.end.slice(0,4))]), ...data.events.flatMap(event => [event.year, Number(event.end.slice(0, 4)) || event.year])])].filter(value => value >= 1900 && value <= 2200).sort((a, b) => a - b);
