@@ -47,10 +47,10 @@ test('keeps historical Round terms and scoped IDs when a later Round changes', (
       conflicts: [{ previousValue: '2023-12-10', claims: [{ value: '2023-12-11' }, { value: '2023-12-14' }] }] } },
   ]);
   expect(past.routes[0].verification.lastVerifiedAt).toBeUndefined();
-  expect(later).toMatchObject({ id: '2025', verification: { status: 'conflicting', conflicts: [{ previousValue: 'Travel grant' }] } });
+  expect(later).toMatchObject({ id: '2025', verification: { status: 'conflicting', conflicts: [{ previousValue: 'Travel grant' }, { previousValue: false }, { previousValue: ['Passport', 'Transcript'] }] } });
   expect(later.applicationWindow).toBeUndefined();
   const path = join(source, 'scholarships/commonwealth-masters/rounds/2025.yaml');
-  await writeFile(path, (await readFile(path, 'utf8')) + 'eligibility: Graduates\ndocuments: [Diploma]\nselectionProcess: Interview\n');
+  await writeFile(path, (await readFile(path, 'utf8')) + 'eligibility: Graduates\nselectionProcess: Interview\n');
   const updated = await publishRounds(source, output);
   expect(updated.version).not.toBe(first.version);
   expect(updated.rounds('commonwealth-masters')[0]).toEqual(past);
@@ -205,6 +205,39 @@ test('never confirms an Opportunity from its Provider or secondary evidence', ()
   await writeFile(path, JSON.stringify({ ...opportunity, verification: { ...verification, status: 'confirmed' } }));
   expect((await build(source, output)).code).not.toBe(0);
   expect(await files(output)).toEqual(published);
+}));
+
+test('publishes typed retained facts only when their content matches the owning record', () => fixture(async (source, output) => {
+  const urls = ['https://a.example/', 'https://b.example/'];
+  const disputed = (field: string, previousValue: unknown, actual: unknown, alternative: unknown) => ({ status: 'conflicting', sourceUrls: urls, officialSourceUrls: urls,
+    conflicts: [{ field, previousValue, claims: [{ sourceUrl: urls[0], value: actual }, { sourceUrl: urls[1], value: alternative }] }] });
+  const dir = join(source, 'scholarships/chevening/rounds');
+  await mkdir(dir);
+  const ranking = { system: 'qs', rank: '10', rankNumber: 10, year: 2030, source: urls[0] };
+  const university = { rankings: [ranking] }, changed = { rankings: [{ ...ranking, rankNumber: 11 }] };
+  const writeProvider = (prior: unknown) => writeFile(join(source, 'providers/fcdo.yaml'), JSON.stringify({ ...provider, university,
+    verification: disputed('university', prior, university, changed) }));
+  await writeProvider(changed);
+  expect((await build(source, output)).code).not.toBe(0);
+  await writeProvider(university);
+  const round = { name: 'Award', officialExistenceSources: urls };
+  for (const [field, actual, other] of [
+    ['rolling', true, false], ['documents', ['Passport', 'Transcript'], ['Transcript', 'Passport']],
+    ['applicationWindow', { opens: '2030' }, { opens: '2030-01' }],
+    ['milestones', [{ name: 'Review', date: '2030' }], [{ name: 'Review', date: '2031' }]],
+  ] as const) {
+    const write = (previous: unknown) => writeFile(join(dir, 'award.yaml'), JSON.stringify({ ...round, [field]: actual, verification: disputed(field, previous, actual, other) }));
+    await write(actual);
+    expect((await publishRounds(source, output)).rounds('chevening')[0].verification.conflicts[0].previousValue).toEqual(actual);
+    await write(other);
+    expect((await build(source, output)).code).not.toBe(0);
+    await write(String(actual));
+    expect((await build(source, output)).code).not.toBe(0);
+  }
+  const documents = ['Passport'];
+  await writeFile(join(dir, 'award.yaml'), JSON.stringify({ ...round, documents,
+    verification: disputed('documents', documents, documents, documents) }));
+  expect((await build(source, output)).code).not.toBe(0);
 }));
 
 test('publishes retained Round and Route dates only at their original precision, time and zone', () => fixture(async (source, output) => {

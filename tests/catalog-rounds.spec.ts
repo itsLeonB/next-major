@@ -37,6 +37,11 @@ for (const width of [390, 1440]) test('Round terms, Route deadlines and independ
   await expect(later).toContainText('Funding — prior value retained: Travel grant');
   await expect(later.getByRole('link').filter({ hasText: 'Full travel costs' })).toHaveAttribute('href', 'https://provider.example/guide');
   await expect(later.getByRole('link').filter({ hasText: 'Half travel costs' })).toHaveAttribute('href', 'https://provider.example/fees');
+  await expect(later).toContainText('Application status: Unknown');
+  await expect(later).toContainText('Rolling — prior value retained: false');
+  await expect(later).toContainText('Documents — prior value retained: Passport, Transcript');
+  await expect(later.getByRole('link', { name: 'Round facts Rolling claim 1' })).toContainText('true');
+  await expect(later.getByRole('link', { name: 'Round facts Documents claim 2' })).toContainText('Transcript');
   await expect(later).not.toContainText('Panel review');
   await page.goto('/explore?q=Oxford&detail=oxford-graduate');
   const admission = dialog.getByRole('region', { name: 'Sample 2024 admission' });
@@ -60,6 +65,17 @@ test('Calendar marks confirmed days but never invents a day for partial dates', 
   await page.getByRole('button', { name: 'Next month' }).click();
   await expect(page.getByRole('button', { name: '1 Aug 2030, 0 dated events', exact: true })).toBeVisible();
   await expect(page.getByRole('region', { name: 'Sample rolling award' })).toContainText('Results: 2030-08');
+});
+
+test('Calendar counts partial periods once per covered month without marking days', async ({ page }) => {
+  for (const [year, month, count] of [[2030, 6, 0], [2030, 7, 1], [2030, 8, 1], [2030, 9, 1], [2030, 10, 0],
+    [2030, 12, 1], [2031, 1, 1], [2031, 2, 1], [2032, 6, 1], [2033, 1, 1], [2033, 3, 0]] as const) {
+    await page.goto(`/calendar?year=${year}&month=${month}&q=Direct%20admission`);
+    await expect(page.getByRole('region', { name: 'Direct admission' })).toContainText('Summer assessment: 2030-07 to 2030-09');
+    await expect(page.getByText('No official dates or references for this selection.')).toHaveCount(1 - count);
+    await expect(page.getByRole('status').filter({ hasText: `${count} dates and references` })).toHaveCount(1);
+    await expect(page.getByRole('button', { name: /, [1-9]\d* dated events/ })).toHaveCount(0);
+  }
 });
 
 test('Calendar counts a future Round once across its window and milestones', async ({ page }) => {
