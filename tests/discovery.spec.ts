@@ -165,7 +165,7 @@ for (const lang of ['en']) {
 }
 
 test('route validation handles malformed inputs, unknown countries, page limits and empty search safely', async ({ page }) => {
-  await page.goto('/explore?lang=en&type=invalid&sort=invalid&degree=S9&country=../outside&page=-4&q=%3Cscript%3Ebad%3C/script%3E');
+  await page.goto('/explore?lang=en&detail=!!&type=invalid&sort=invalid&degree=S9&country=../outside&page=-4&q=%3Cscript%3Ebad%3C/script%3E');
   await expect(page.getByRole('article')).toHaveCount(0);
   await expect(page.getByRole('searchbox')).toHaveValue('<script>bad</script>');
   await page.goto('/explore?lang=en&country=not-a-country');

@@ -62,6 +62,22 @@ test('Calendar marks confirmed days but never invents a day for partial dates', 
   await expect(page.getByRole('region', { name: 'Sample rolling award' })).toContainText('Results: 2030-08');
 });
 
+test('Calendar counts a future Round once across its window and milestones', async ({ page }) => {
+  await page.clock.install({ time: new Date('2030-06-01T12:00:00Z') });
+  await page.goto('/calendar?year=2030&month=7');
+  await expect(page.getByRole('button', { name: '2 Jul 2030, 1 dated events', exact: true })).toBeVisible();
+  await expect(page.getByText('1 active or upcoming official schedules', { exact: true })).toBeVisible();
+});
+
+test('Calendar keeps partial and undated references off the grid', async ({ page }) => {
+  for (const [year, q, label] of [[2030, 'Results', 'Results: 2030-08'], [2031, '', 'Orientation: 2031'], [2032, 'Award ceremony', 'Award ceremony: Unknown']] as const) {
+    await page.goto('/calendar?year=' + year + '&month=8&q=' + encodeURIComponent(q));
+    await expect(page.getByRole('region', { name: 'Sample rolling award' })).toContainText(label);
+    await expect(page.getByRole('button', { name: '1 Aug ' + year + ', 0 dated events', exact: true })).toBeVisible();
+    await expect(page.getByText('No official dates or references for this selection.')).toHaveCount(0);
+  }
+});
+
 test.use({ timezoneId: 'America/Los_Angeles' });
 for (const path of ['/explore?detail=commonwealth-masters', '/calendar?opportunity=commonwealth-masters']) {
   test('published precision and live Tokyo boundaries in ' + path, async ({ page }) => {

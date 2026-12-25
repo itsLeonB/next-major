@@ -207,6 +207,34 @@ test('never confirms an Opportunity from its Provider or secondary evidence', ()
   expect(await files(output)).toEqual(published);
 }));
 
+test('publishes retained Round and Route dates only at their original precision, time and zone', () => fixture(async (source, output) => {
+  const urls = ['https://a.example/', 'https://b.example/'];
+  const claims = urls.map((sourceUrl, i) => ({ sourceUrl, value: i ? '2030-07-04' : '2030-07-05' }));
+  const disputed = (field: string, previousValue: unknown) => ({ status: 'conflicting', sourceUrls: urls, officialSourceUrls: urls,
+    conflicts: [{ field, previousValue, claims }] });
+  const opens = { date: '2030-06' }, closes = '2030-07-02';
+  const deadline = { date: '2030-07-03', time: '09:00', timeZone: 'Asia/Tokyo' };
+  const route = { id: 'direct', name: 'Direct', deadline, verification: disputed('Deadline', deadline) };
+  const round = { name: 'Award', officialExistenceSources: urls, applicationWindow: { opens, closes },
+    verification: disputed('applicationWindow.closes', closes), routes: [route,
+      { id: 'local', name: 'Local', deadline: { date: deadline.date }, verification: disputed('deadline', deadline.date) }] };
+  const dir = join(source, 'scholarships/chevening/rounds');
+  await mkdir(dir);
+  const write = (value: unknown) => writeFile(join(dir, 'award.yaml'), JSON.stringify(value));
+  await write(round);
+  expect((await publishRounds(source, output)).rounds('chevening')[0]).toMatchObject(round);
+  await write({ ...round, verification: disputed('applicationWindow.opens', opens) });
+  expect((await build(source, output)).code).toBe(0);
+  for (const prior of [deadline.date, { ...deadline, time: '10:00' }, { ...deadline, timeZone: 'UTC' }]) {
+    await write({ ...round, routes: [{ ...route, verification: disputed('deadline', prior) }] });
+    expect((await build(source, output)).code).not.toBe(0);
+  }
+  for (const field of ['applicationWindow.opens', 'applicationWindow.closes', 'applicationWindow.constructor']) {
+    await write({ ...round, verification: disputed(field, '2030-06-01') });
+    expect((await build(source, output)).code).not.toBe(0);
+  }
+}));
+
 test('blocks replacement of retained facts on Providers, Opportunities, Rounds and Routes', () => fixture(async (source, output) => {
   const urls = ['https://a.example/', 'https://b.example/'];
   const disputed = (field: string, previousValue: string) => ({ status: 'conflicting', sourceUrls: urls, officialSourceUrls: urls,

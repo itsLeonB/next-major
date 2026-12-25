@@ -3,7 +3,7 @@ import type { ApplicationRound, PublishedDate } from './yaml-source';
 
 type Schedule = ApplicationRound | NonNullable<ApplicationRound['routes']>[number];
 
-function display(value?: PublishedDate) {
+export function display(value?: PublishedDate) {
   if (!value) return 'Unknown';
   return typeof value === 'string' ? value : [value.date, value.time, value.timeZone].filter(Boolean).join(' ');
 }

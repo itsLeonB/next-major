@@ -1,3 +1,4 @@
+import { display } from './application-dates';
 import type { Verification } from './yaml-source';
 
 export const verificationLabel = { confirmed: 'Confirmed', unconfirmed: 'Unconfirmed — check the sources before acting.', conflicting: 'Conflicting sources — check before acting.' };
@@ -16,7 +17,7 @@ export function VerificationSources({ value, label }: { value: Verification; lab
       {' · '}{official.has(new URL(url).href) ? 'Official source' : 'Secondary source'}
     </li>)}</ul>
     {value.conflicts?.map(conflict => <div key={conflict.field} className="mt-3">
-      <p className="font-semibold text-foreground">{conflict.field}{conflict.previousValue ? ` — prior value retained: ${conflict.previousValue}` : ' — no prior value recorded'}</p>
+      <p className="font-semibold text-foreground">{conflict.field}{conflict.previousValue ? ` — prior value retained: ${display(conflict.previousValue)}` : ' — no prior value recorded'}</p>
       <ul className="mt-2 flex list-disc flex-col gap-2 pl-5">{conflict.claims.map((claim, index) => <li key={`${claim.sourceUrl}-${index}`}>
         <a href={claim.sourceUrl} target="_blank" rel="noopener noreferrer" aria-label={`${label} ${conflict.field} claim ${index + 1}`} className="text-primary underline underline-offset-4">{claim.value} · {new URL(claim.sourceUrl).hostname}</a>
       </li>)}</ul>

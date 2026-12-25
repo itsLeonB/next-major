@@ -3,13 +3,20 @@ import { z } from 'zod';
 import { assetName, httpsURL, sourceID } from './source';
 
 const text = z.string().trim().min(1);
+const precision = z.iso.date().or(z.string().regex(/^\d{4}(-(0[1-9]|1[0-2]))?$/));
+const dateInput = precision.or(z.strictObject({
+  date: precision, time: z.string().regex(/^([01]\d|2[0-3]):[0-5]\d(:[0-5]\d)?$/).optional(), timeZone: text.regex(/^(?:[A-Za-z][\w+./-]*|[+-]\d{2}(?::?\d{2})?)$/).optional(),
+}));
+export type PublishedDate = z.infer<typeof dateInput>;
+
 export const verification = z.strictObject({
   status: z.enum(['confirmed', 'unconfirmed', 'conflicting']),
   sourceUrls: z.array(httpsURL).min(1),
   // Unclassified evidence stays secondary; a related record cannot confirm this one.
   officialSourceUrls: z.array(httpsURL).default([]),
   conflicts: z.array(z.strictObject({
-    field: text.regex(/^[a-zA-Z][a-zA-Z0-9]*$/), previousValue: text.optional(),
+    field: text.regex(/^(?:[a-zA-Z][a-zA-Z0-9]*|applicationWindow\.(opens|closes))$/),
+    previousValue: text.or(dateInput).optional(),
     claims: z.array(z.strictObject({ sourceUrl: httpsURL, value: text })).min(2),
   })).min(1).optional(),
   lastCheckOutcome: z.enum(['unchanged', 'failed', 'verified', 'conflicting']).optional(),
@@ -33,24 +40,34 @@ export const verification = z.strictObject({
   if (value.lastVerifiedAt && (!value.lastCheckedAt || value.lastVerifiedAt > value.lastCheckedAt)) context.addIssue({ code: 'custom', message: 'Verification cannot be after the last check' });
 });
 export type Verification = z.infer<typeof verification>;
-function retainsPriorFacts(record: { verification: Verification; [key: string]: unknown }) {
+function retainsPriorFacts(record: {
+  verification: Verification;
+  applicationWindow?: { opens?: PublishedDate; closes?: PublishedDate };
+  [key: string]: unknown;
+}) {
   return record.verification.conflicts?.every(({ field, previousValue }) => {
     const key = field.charAt(0).toLowerCase() + field.slice(1);
-    return previousValue === undefined || (Object.hasOwn(record, key) && record[key] === previousValue);
+    const nested = key === 'applicationWindow.opens' || key === 'applicationWindow.closes';
+    if (nested && !Object.hasOwn(record, 'officialExistenceSources')) return false;
+    if (previousValue === undefined) return true;
+    const current = key === 'applicationWindow.opens' ? record.applicationWindow?.opens
+      : key === 'applicationWindow.closes' ? record.applicationWindow?.closes
+      : Object.hasOwn(record, key) ? record[key] : undefined;
+    if (current === previousValue) return true;
+    if (!nested && key !== 'studyIntake' && key !== 'opens' && key !== 'deadline') return false;
+    const actual = dateInput.safeParse(current);
+    if (!actual.success) return false;
+    const date = typeof actual.data === 'string' ? { date: actual.data } : actual.data;
+    const prior = typeof previousValue === 'string' ? { date: previousValue } : previousValue;
+    return date.date === prior.date && date.time === prior.time && date.timeZone === prior.timeZone;
   }) ?? true;
 }
-const retainedFactError = 'A disputed field must retain its previous text value';
+const retainedFactError = 'A disputed field must retain its previous value';
 
 // Round existence needs its own official evidence, even when the record's facts conflict.
 const roundEvidence = z.strictObject({
   officialExistenceSources: z.array(httpsURL).min(1), verification,
 });
-
-const precision = z.iso.date().or(z.string().regex(/^\d{4}(-(0[1-9]|1[0-2]))?$/));
-const dateInput = precision.or(z.strictObject({
-  date: precision, time: z.string().regex(/^([01]\d|2[0-3]):[0-5]\d(:[0-5]\d)?$/).optional(), timeZone: text.regex(/^(?:[A-Za-z][\w+./-]*|[+-]\d{2}(?::?\d{2})?)$/).optional(),
-}));
-export type PublishedDate = z.infer<typeof dateInput>;
 
 // Build only: bound every possible instant. These limits are not published cutoffs.
 function bounds(value: PublishedDate, local = false) {
