@@ -37,6 +37,11 @@ for (const width of [390, 1440]) test('Round terms, Route deadlines and independ
   await expect(later).toContainText('Funding — prior value retained: Travel grant');
   await expect(later.getByRole('link').filter({ hasText: 'Full travel costs' })).toHaveAttribute('href', 'https://provider.example/guide');
   await expect(later.getByRole('link').filter({ hasText: 'Half travel costs' })).toHaveAttribute('href', 'https://provider.example/fees');
+  await expect(later).toContainText('Application status: Unknown');
+  await expect(later).toContainText('Rolling — prior value retained: false');
+  await expect(later).toContainText('Documents — prior value retained: Passport, Transcript');
+  await expect(later.getByRole('link', { name: 'Round facts Rolling claim 1' })).toContainText('true');
+  await expect(later.getByRole('link', { name: 'Round facts Documents claim 2' })).toContainText('Transcript');
   await expect(later).not.toContainText('Panel review');
   await page.goto('/explore?q=Oxford&detail=oxford-graduate');
   const admission = dialog.getByRole('region', { name: 'Sample 2024 admission' });

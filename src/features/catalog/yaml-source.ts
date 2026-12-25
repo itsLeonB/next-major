@@ -1,4 +1,5 @@
 /// <reference lib="esnext.temporal" />
+import { isDeepStrictEqual } from 'node:util';
 import { z } from 'zod';
 import { assetName, httpsURL, sourceID } from './source';
 
@@ -8,66 +9,6 @@ const dateInput = precision.or(z.strictObject({
   date: precision, time: z.string().regex(/^([01]\d|2[0-3]):[0-5]\d(:[0-5]\d)?$/).optional(), timeZone: text.regex(/^(?:[A-Za-z][\w+./-]*|[+-]\d{2}(?::?\d{2})?)$/).optional(),
 }));
 export type PublishedDate = z.infer<typeof dateInput>;
-
-export const verification = z.strictObject({
-  status: z.enum(['confirmed', 'unconfirmed', 'conflicting']),
-  sourceUrls: z.array(httpsURL).min(1),
-  // Unclassified evidence stays secondary; a related record cannot confirm this one.
-  officialSourceUrls: z.array(httpsURL).default([]),
-  conflicts: z.array(z.strictObject({
-    field: text.regex(/^(?:[a-zA-Z][a-zA-Z0-9]*|applicationWindow\.(opens|closes))$/),
-    previousValue: text.or(dateInput).optional(),
-    claims: z.array(z.strictObject({ sourceUrl: httpsURL, value: text })).min(2),
-  })).min(1).optional(),
-  lastCheckOutcome: z.enum(['unchanged', 'failed', 'verified', 'conflicting']).optional(),
-  lastCheckedAt: z.iso.date().optional(),
-  lastVerifiedAt: z.iso.date().optional(),
-}).superRefine((value, context) => {
-  const sources = new Set(value.sourceUrls.map(url => new URL(url).href));
-  if (value.officialSourceUrls.some(url => !sources.has(new URL(url).href))) context.addIssue({ code: 'custom', message: 'Official evidence must also appear in sourceUrls' });
-  if (value.status === 'confirmed' && !value.officialSourceUrls.length) context.addIssue({ code: 'custom', message: 'Confirmation requires official evidence for this record' });
-  const official = new Set(value.officialSourceUrls.map(url => new URL(url).href));
-  if (value.status === 'conflicting' && official.size < 2) context.addIssue({ code: 'custom', message: 'Conflicting evidence requires two distinct official source URLs' });
-  if (value.conflicts && value.status !== 'conflicting') context.addIssue({ code: 'custom', message: 'Disputed facts require conflicting status' });
-  for (const conflict of value.conflicts ?? []) {
-    const urls = conflict.claims.map(claim => new URL(claim.sourceUrl).href);
-    if (new Set(urls).size < 2 || urls.some(url => !official.has(url))) context.addIssue({ code: 'custom', message: 'Conflict claims require two distinct official sources' });
-    if (new Set(conflict.claims.map(claim => claim.value)).size < 2) context.addIssue({ code: 'custom', message: 'Conflict claims must disagree' });
-  }
-  if (value.lastCheckOutcome && !value.lastCheckedAt) context.addIssue({ code: 'custom', message: 'A check outcome requires a check date' });
-  if (value.lastCheckOutcome === 'verified' && (value.status !== 'confirmed' || value.lastVerifiedAt !== value.lastCheckedAt)) context.addIssue({ code: 'custom', message: 'Successful official verification requires confirmed status and matching dates' });
-  if (value.lastCheckOutcome === 'conflicting' && value.status !== 'conflicting') context.addIssue({ code: 'custom', message: 'Conflicting check requires conflicting status' });
-  if (value.lastVerifiedAt && (!value.lastCheckedAt || value.lastVerifiedAt > value.lastCheckedAt)) context.addIssue({ code: 'custom', message: 'Verification cannot be after the last check' });
-});
-export type Verification = z.infer<typeof verification>;
-function retainsPriorFacts(record: {
-  verification: Verification;
-  applicationWindow?: { opens?: PublishedDate; closes?: PublishedDate };
-  [key: string]: unknown;
-}) {
-  return record.verification.conflicts?.every(({ field, previousValue }) => {
-    const key = field.charAt(0).toLowerCase() + field.slice(1);
-    const nested = key === 'applicationWindow.opens' || key === 'applicationWindow.closes';
-    if (nested && !Object.hasOwn(record, 'officialExistenceSources')) return false;
-    if (previousValue === undefined) return true;
-    const current = key === 'applicationWindow.opens' ? record.applicationWindow?.opens
-      : key === 'applicationWindow.closes' ? record.applicationWindow?.closes
-      : Object.hasOwn(record, key) ? record[key] : undefined;
-    if (current === previousValue) return true;
-    if (!nested && key !== 'studyIntake' && key !== 'opens' && key !== 'deadline') return false;
-    const actual = dateInput.safeParse(current);
-    if (!actual.success) return false;
-    const date = typeof actual.data === 'string' ? { date: actual.data } : actual.data;
-    const prior = typeof previousValue === 'string' ? { date: previousValue } : previousValue;
-    return date.date === prior.date && date.time === prior.time && date.timeZone === prior.timeZone;
-  }) ?? true;
-}
-const retainedFactError = 'A disputed field must retain its previous value';
-
-// Round existence needs its own official evidence, even when the record's facts conflict.
-const roundEvidence = z.strictObject({
-  officialExistenceSources: z.array(httpsURL).min(1), verification,
-});
 
 // Build only: bound every possible instant. These limits are not published cutoffs.
 function bounds(value: PublishedDate, local = false) {
@@ -93,10 +34,78 @@ function ordered(start?: PublishedDate, end?: PublishedDate) {
 }
 const period = z.strictObject({ start: publishedDate.optional(), end: publishedDate.optional() })
   .refine(({ start, end }) => ordered(start, end), 'Period ends before it starts');
-const schedule = {
-  rolling: z.boolean().optional(),
-  milestones: z.array(z.strictObject({ name: text, period }).or(z.strictObject({ name: text, date: publishedDate.optional() }))).optional(),
-};
+const milestones = z.array(z.strictObject({ name: text, period }).or(z.strictObject({ name: text, date: publishedDate.optional() })));
+const schedule = { rolling: z.boolean().optional(), milestones: milestones.optional() };
+const applicationWindow = z.strictObject({ opens: publishedDate.optional(), closes: publishedDate.optional() })
+  .refine(({ opens, closes }) => ordered(opens, closes), 'Application window closes before it opens');
+const university = z.strictObject({
+  city: text.optional(),
+  rankings: z.array(z.strictObject({
+    system: z.enum(['qs', 'the']), rank: text, rankNumber: z.number().int().positive(),
+    year: z.number().int().min(1900).max(2200), source: httpsURL,
+  })).refine(values => new Set(values.map(value => value.system)).size === values.length, 'Duplicate ranking system').optional(),
+});
+const fact = z.union([text, z.boolean(), z.array(text), publishedDate, applicationWindow, milestones, university]);
+export type Fact = z.infer<typeof fact>;
+
+export const verification = z.strictObject({
+  status: z.enum(['confirmed', 'unconfirmed', 'conflicting']),
+  sourceUrls: z.array(httpsURL).min(1),
+  // Unclassified evidence stays secondary; a related record cannot confirm this one.
+  officialSourceUrls: z.array(httpsURL).default([]),
+  conflicts: z.array(z.strictObject({
+    field: text.regex(/^(?:[a-zA-Z][a-zA-Z0-9]*|applicationWindow\.(opens|closes))$/),
+    previousValue: fact.optional(),
+    claims: z.array(z.strictObject({ sourceUrl: httpsURL, value: fact })).min(2),
+  })).min(1).optional(),
+  lastCheckOutcome: z.enum(['unchanged', 'failed', 'verified', 'conflicting']).optional(),
+  lastCheckedAt: z.iso.date().optional(),
+  lastVerifiedAt: z.iso.date().optional(),
+}).superRefine((value, context) => {
+  const sources = new Set(value.sourceUrls.map(url => new URL(url).href));
+  if (value.officialSourceUrls.some(url => !sources.has(new URL(url).href))) context.addIssue({ code: 'custom', message: 'Official evidence must also appear in sourceUrls' });
+  if (value.status === 'confirmed' && !value.officialSourceUrls.length) context.addIssue({ code: 'custom', message: 'Confirmation requires official evidence for this record' });
+  const official = new Set(value.officialSourceUrls.map(url => new URL(url).href));
+  if (value.status === 'conflicting' && official.size < 2) context.addIssue({ code: 'custom', message: 'Conflicting evidence requires two distinct official source URLs' });
+  if (value.conflicts && value.status !== 'conflicting') context.addIssue({ code: 'custom', message: 'Disputed facts require conflicting status' });
+  for (const conflict of value.conflicts ?? []) {
+    const urls = conflict.claims.map(claim => new URL(claim.sourceUrl).href);
+    if (new Set(urls).size < 2 || urls.some(url => !official.has(url))) context.addIssue({ code: 'custom', message: 'Conflict claims require two distinct official sources' });
+    if (conflict.claims.every(claim => isDeepStrictEqual(claim.value, conflict.claims[0]!.value))) context.addIssue({ code: 'custom', message: 'Conflict claims must disagree' });
+  }
+  if (value.lastCheckOutcome && !value.lastCheckedAt) context.addIssue({ code: 'custom', message: 'A check outcome requires a check date' });
+  if (value.lastCheckOutcome === 'verified' && (value.status !== 'confirmed' || value.lastVerifiedAt !== value.lastCheckedAt)) context.addIssue({ code: 'custom', message: 'Successful official verification requires confirmed status and matching dates' });
+  if (value.lastCheckOutcome === 'conflicting' && value.status !== 'conflicting') context.addIssue({ code: 'custom', message: 'Conflicting check requires conflicting status' });
+  if (value.lastVerifiedAt && (!value.lastCheckedAt || value.lastVerifiedAt > value.lastCheckedAt)) context.addIssue({ code: 'custom', message: 'Verification cannot be after the last check' });
+});
+export type Verification = z.infer<typeof verification>;
+function retainsPriorFacts(record: {
+  verification: Verification;
+  applicationWindow?: { opens?: PublishedDate; closes?: PublishedDate };
+  [key: string]: unknown;
+}) {
+  return record.verification.conflicts?.every(({ field, previousValue }) => {
+    const key = field.charAt(0).toLowerCase() + field.slice(1);
+    const nested = key === 'applicationWindow.opens' || key === 'applicationWindow.closes';
+    if (nested && !Object.hasOwn(record, 'officialExistenceSources')) return false;
+    if (previousValue === undefined) return true;
+    const current = key === 'applicationWindow.opens' ? record.applicationWindow?.opens
+      : key === 'applicationWindow.closes' ? record.applicationWindow?.closes
+      : Object.hasOwn(record, key) ? record[key] : undefined;
+    if (isDeepStrictEqual(current, previousValue)) return true;
+    if (!nested && key !== 'studyIntake' && key !== 'opens' && key !== 'deadline') return false;
+    const date = typeof current === 'string' ? { date: current } : current;
+    const prior = typeof previousValue === 'string' ? { date: previousValue } : previousValue;
+    return isDeepStrictEqual(date, prior);
+  }) ?? true;
+}
+const retainedFactError = 'A disputed field must retain its previous value';
+
+// Round existence needs its own official evidence, even when the record's facts conflict.
+const roundEvidence = z.strictObject({
+  officialExistenceSources: z.array(httpsURL).min(1), verification,
+});
+
 function applicationBounds(opens?: PublishedDate, closes?: PublishedDate) {
   return { opens: opens && bounds(opens), closes: closes && bounds(closes) };
 }
@@ -108,8 +117,7 @@ const route = z.strictObject({
   .transform(route => ({ ...route, applicationBounds: applicationBounds(route.opens, route.deadline) }));
 export const roundRecord = roundEvidence.extend({
   ...schedule, name: text,
-  applicationWindow: z.strictObject({ opens: publishedDate.optional(), closes: publishedDate.optional() })
-    .refine(({ opens, closes }) => ordered(opens, closes), 'Application window closes before it opens').optional(),
+  applicationWindow: applicationWindow.optional(),
   studyIntake: publishedDate.optional(),
   routes: z.array(route).refine(routes => new Set(routes.map(route => route.id)).size === routes.length, 'Duplicate Route ID').optional(),
   eligibility: text.optional(), funding: text.optional(), documents: z.array(text).optional(), selectionProcess: text.optional(),
@@ -119,13 +127,7 @@ export type ApplicationRound = z.infer<typeof roundRecord> & { id: string };
 export const providerRecord = z.strictObject({
   name: text, website: httpsURL, country: sourceID.optional(), description: text.optional(), verification,
   logo: assetName.optional(),
-  university: z.strictObject({
-    city: text.optional(),
-    rankings: z.array(z.strictObject({
-      system: z.enum(['qs', 'the']), rank: text, rankNumber: z.number().int().positive(),
-      year: z.number().int().min(1900).max(2200), source: httpsURL,
-    })).refine(values => new Set(values.map(value => value.system)).size === values.length, 'Duplicate ranking system').optional(),
-  }).optional(),
+  university: university.optional(),
 }).refine(retainsPriorFacts, retainedFactError);
 const admission = z.strictObject({
   name: text, primaryProvider: sourceID, additionalProviders: z.array(sourceID).optional(),

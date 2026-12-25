@@ -10,4 +10,16 @@ verification:
       claims:
         - { sourceUrl: https://provider.example/guide, value: Full travel costs }
         - { sourceUrl: https://provider.example/fees, value: Half travel costs }
+    - field: Rolling
+      previousValue: false
+      claims:
+        - { sourceUrl: https://provider.example/guide, value: true }
+        - { sourceUrl: https://provider.example/fees, value: false }
+    - field: Documents
+      previousValue: [Passport, Transcript]
+      claims:
+        - { sourceUrl: https://provider.example/guide, value: [Passport] }
+        - { sourceUrl: https://provider.example/fees, value: [Transcript] }
+rolling: false
+documents: [Passport, Transcript]
 funding: Travel grant
