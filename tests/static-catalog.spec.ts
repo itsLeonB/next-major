@@ -19,6 +19,9 @@ for (const status of ['confirmed', 'unconfirmed', 'conflicting'] as const) test(
   await catalogReady(page);
   await page.getByRole('article', { name: 'Chevening Scholarship', exact: true }).getByRole('button', { name: 'View details', exact: true }).click();
   const dialog = page.getByRole('dialog');
+  if (status !== 'confirmed') await expect(dialog.getByText(status === 'conflicting'
+    ? 'Conflicting facts — check both sources below before acting.'
+    : 'Unconfirmed facts — check official sources before acting.', { exact: true })).toBeVisible();
   await expect(dialog).toContainText('Last checked: 2026-12-24');
   await expect(dialog).toContainText('Last successful official verification: 2020-01-01');
   await expect(dialog).toContainText('Last check result: Failed');
