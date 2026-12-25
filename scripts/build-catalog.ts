@@ -3,7 +3,7 @@ import { mkdir, mkdtemp, readdir, readFile, rename, rm, writeFile } from 'node:f
 import { dirname, join } from 'node:path';
 import { parse } from 'yaml';
 import countries from '../assets/countries.json' with { type: 'json' };
-import { providerRecord, scholarshipRecord, type Provider, type Scholarship } from '../src/features/catalog/yaml-source';
+import { admissionRecord, providerRecord, scholarshipRecord, type Admission, type Provider, type Scholarship } from '../src/features/catalog/yaml-source';
 import { sourceID } from '../src/features/catalog/source';
 import type { PublicOpportunity } from '../src/db/catalog.server';
 import { staticLogo } from './catalog-assets';
@@ -25,33 +25,48 @@ export async function buildCatalog(source = 'assets/catalog', output = 'assets/c
       countryName: (countries as Record<string, { en: string }>)[record.country ?? '']?.en,
     });
   }
-  const opportunities: Scholarship[] = [];
-  for (const directory of (await readdir(join(source, 'scholarships'))).sort()) {
-    const id = sourceID.parse(directory);
-    if (providers.has(id)) throw new Error(`Duplicate Catalog ID: ${id}`);
-    if (id.startsWith('manual-')) throw new Error('Private Opportunity IDs cannot enter the Catalog');
-    const path = join(source, 'scholarships', directory);
-    const files = await records(path);
-    if (files.length !== 1 || !/^opportunity\.ya?ml$/.test(files[0]!)) throw new Error(`Expected one Opportunity record for ${id}; duplicate IDs or unsupported Round files`);
-    const record = scholarshipRecord.parse(await yaml(join(path, files[0]!)));
-    const refs = [record.primaryProvider, ...(record.additionalProviders ?? [])];
-    if (new Set(refs).size !== refs.length) throw new Error(`Duplicate Provider reference: ${id}`);
-    for (const ref of refs) if (!providers.has(ref)) throw new Error(`Unresolved Provider: ${ref}`);
-    opportunities.push({ id, ...record });
+  const opportunities: (Admission | Scholarship)[] = [];
+  const sourceDirectories = await readdir(source);
+  for (const kind of ['scholarship', 'admission'] as const) {
+    const category = kind === 'admission' ? 'admissions' : 'scholarships';
+    if (!sourceDirectories.includes(category)) continue;
+    for (const directory of (await readdir(join(source, category))).sort()) {
+      const id = sourceID.parse(directory);
+      if (providers.has(id) || opportunities.some(opportunity => opportunity.id === id)) throw new Error(`Duplicate Catalog ID: ${id}`);
+      if (id.startsWith('manual-')) throw new Error('Private Opportunity IDs cannot enter the Catalog');
+      const path = join(source, category, directory);
+      const files = await records(path);
+      if (files.length !== 1 || !/^opportunity\.ya?ml$/.test(files[0]!)) throw new Error(`Expected one Opportunity record for ${id}; duplicate IDs or unsupported Round files`);
+      const input = await yaml(join(path, files[0]!));
+      const record = kind === 'scholarship'
+        ? { ...scholarshipRecord.parse(input), id, kind }
+        : { ...admissionRecord.parse(input), id, kind };
+      const refs = [record.primaryProvider, ...(record.additionalProviders ?? [])];
+      if (new Set(refs).size !== refs.length) throw new Error(`Duplicate Provider reference: ${id}`);
+      for (const ref of refs) if (!providers.has(ref)) throw new Error(`Unresolved Provider: ${ref}`);
+      opportunities.push(record);
+    }
+  }
+  for (const opportunity of opportunities) {
+    if (opportunity.kind === 'admission' && !providers.get(opportunity.primaryProvider)?.university) throw new Error(`Admission requires a University primary Provider: ${opportunity.id}`);
+    if (opportunity.kind !== 'scholarship') continue;
+    for (const ref of opportunity.eligibleUniversities ?? []) if (!providers.get(ref)?.university) throw new Error(`Expected eligible University: ${ref}`);
+    for (const ref of opportunity.relatedAdmissions ?? []) if (!opportunities.some(record => record.id === ref && record.kind === 'admission')) throw new Error(`Expected related Admission Opportunity: ${ref}`);
   }
   if (!opportunities.length && ![...providers.values()].some(provider => provider.university)) throw new Error('Expected at least one Catalog listing');
   for (const provider of providers.values()) if (provider.country && !Object.hasOwn(countries, provider.country)) throw new Error(`Unknown Provider country: ${provider.country}`);
   for (const opportunity of opportunities) for (const country of [...opportunity.destinations, ...(opportunity.eligibleNationalities ?? [])]) if (!Object.hasOwn(countries, country)) throw new Error(`Unknown country: ${country}`);
 
+  const link = (record: { id: string; name: string }) => ({ id: record.id, name: record.name });
   const version = createHash('sha256').update(JSON.stringify({ providers: [...providers.values()], opportunities })).digest('hex').slice(0, 16);
   const details = opportunities.map(opportunity => {
     const related = [opportunity.primaryProvider, ...(opportunity.additionalProviders ?? [])].map(id => providers.get(id)!);
     const countryID = opportunity.destinations[0]!;
     const country = (countries as Record<string, { en: string }>)[countryID]!.en;
     const card: PublicOpportunity = {
-      id: opportunity.id, name: opportunity.name, provider: related.map(provider => provider.name).join(' · '), type: 'scholarship',
+      id: opportunity.id, name: opportunity.name, provider: related.map(provider => provider.name).join(' · '), type: opportunity.kind === 'admission' ? 'university' : 'scholarship',
       countryID, country, levels: opportunity.levels,
-      funding: opportunity.funding, fundingTag: opportunity.funding,
+      funding: opportunity.kind === 'scholarship' ? opportunity.funding : '', fundingTag: opportunity.kind === 'scholarship' ? opportunity.funding : '',
       summary: opportunity.description, cardSummary: opportunity.description,
       requirements: ['Check current eligibility and application requirements on the official website.'],
       studyType: '', url: opportunity.website, logoLabel: opportunity.name,
@@ -60,7 +75,21 @@ export async function buildCatalog(source = 'assets/catalog', output = 'assets/c
       qsRank: undefined, qsRankNumber: undefined, qsYear: undefined, qsSource: undefined,
       theRank: undefined, theRankNumber: undefined, theYear: undefined, theSource: undefined,
       verifiedAt: opportunity.verification.lastVerifiedAt,
-      catalog: { kind: 'opportunity', verification: opportunity.verification, providers: related, destinations: opportunity.destinations, eligibleNationalities: opportunity.eligibleNationalities, applicationMethod: opportunity.applicationMethod },
+      catalogSummary: {
+        kind: opportunity.kind, destinations: opportunity.destinations, destinationsComplete: opportunity.destinationsComplete,
+        providerCountries: [...new Set(related.flatMap(provider => provider.country ? [provider.country] : []))],
+        eligibleNationalities: opportunity.eligibleNationalities,
+        applicationMethod: opportunity.kind === 'scholarship' ? opportunity.applicationMethod : 'separate-application',
+      },
+      catalog: { kind: 'opportunity', verification: opportunity.verification, providers: related, destinations: opportunity.destinations,
+        eligibleNationalities: opportunity.eligibleNationalities,
+        ...(opportunity.kind === 'scholarship' ? {
+          applicationMethod: opportunity.applicationMethod,
+          eligibleUniversities: opportunity.eligibleUniversities?.map(id => link(providers.get(id)!)),
+          eligibleUniversitiesComplete: opportunity.eligibleUniversitiesComplete,
+          relatedAdmissions: opportunity.relatedAdmissions?.map(id => link(opportunities.find(record => record.id === id)!)),
+        } : {}),
+      },
     };
     return { schemaVersion: 1, version, opportunity, providers: related, card };
   });
@@ -78,7 +107,10 @@ export async function buildCatalog(source = 'assets/catalog', output = 'assets/c
       qsRank: qs?.rank, qsRankNumber: qs?.rankNumber, qsYear: qs?.year, qsSource: qs?.source,
       theRank: the?.rank, theRankNumber: the?.rankNumber, theYear: the?.year, theSource: the?.source,
       verifiedAt: provider.verification.lastVerifiedAt,
-      catalog: { kind: 'provider', verification: provider.verification, providers: [provider], destinations: [] },
+      catalogSummary: { kind: 'university', destinations: [], destinationsComplete: false, providerCountries: provider.country ? [provider.country] : [] },
+      catalog: { kind: 'provider', verification: provider.verification, providers: [provider], destinations: [],
+        admissions: opportunities.filter(opportunity => opportunity.kind === 'admission' && [opportunity.primaryProvider, ...(opportunity.additionalProviders ?? [])].includes(provider.id)).map(link),
+      },
     };
     return { schemaVersion: 1, version, provider, providers: [provider], card };
   });

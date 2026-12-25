@@ -251,3 +251,67 @@ test('blocks a Provider without an official website', () => fixture(async (sourc
   await writeFile(join(source, 'providers/fcdo.yaml'), JSON.stringify({ ...provider, website: '' }));
   expect((await build(source, output)).code).not.toBe(0);
 }));
+
+
+for (const applicationMethod of ['separate-application', 'automatic-consideration', 'nomination', 'unknown']) test(`publishes the explicit funding method: ${applicationMethod}`, () => fixture(async (source, output) => {
+  await writeFile(join(source, 'scholarships/chevening/opportunity.yaml'), JSON.stringify({ ...opportunity, applicationMethod }));
+  expect((await build(source, output)).code).toBe(0);
+  const published = await files(output);
+  const [entry] = JSON.parse(published['v1/discovery.json']!).entries;
+  expect(entry.card.catalogSummary.applicationMethod).toBe(applicationMethod);
+  const detail = JSON.parse(published[entry.detailPath.replace('/assets/catalog/', '')]!);
+  expect(detail.opportunity.applicationMethod).toBe(applicationMethod);
+}));
+
+test('rejects admissions with a non-University primary Provider before replacing the release', () => fixture(async (source, output) => {
+  expect((await build(source, output)).code).toBe(0);
+  const previous = await files(output);
+  await mkdir(join(source, 'admissions/graduate'), { recursive: true });
+  const { funding: _funding, applicationMethod: _method, ...admission } = opportunity;
+  await writeFile(join(source, 'admissions/graduate/opportunity.yaml'), JSON.stringify(admission));
+  expect((await build(source, output)).code).not.toBe(0);
+  expect(await files(output)).toEqual(previous);
+}));
+
+test('rejects identities shared between admissions and scholarships', () => fixture(async (source, output) => {
+  expect((await build(source, output)).code).toBe(0);
+  const previous = await files(output);
+  await writeFile(join(source, 'providers/university.yaml'), JSON.stringify({ ...provider, university: {} }));
+  await mkdir(join(source, 'admissions/chevening'), { recursive: true });
+  const { funding: _funding, applicationMethod: _method, ...admission } = opportunity;
+  await writeFile(join(source, 'admissions/chevening/opportunity.yaml'), JSON.stringify({ ...admission, primaryProvider: 'university' }));
+  expect((await build(source, output)).code).not.toBe(0);
+  expect(await files(output)).toEqual(previous);
+}));
+
+for (const [field, id] of [
+  ['eligibleUniversities', 'fcdo'], ['eligibleUniversities', 'chevening'], ['eligibleUniversities', 'missing'],
+  ['relatedAdmissions', 'fcdo'], ['relatedAdmissions', 'chevening'], ['relatedAdmissions', 'missing'],
+] as const) test(`blocks wrong or dangling ${field}: ${id} without replacing the release`, () => fixture(async (source, output) => {
+  expect((await build(source, output)).code).toBe(0);
+  const previous = await files(output);
+  await writeFile(join(source, 'scholarships/chevening/opportunity.yaml'), JSON.stringify({ ...opportunity, [field]: [id] }));
+  expect((await build(source, output)).code).not.toBe(0);
+  expect(await files(output)).toEqual(previous);
+}));
+
+test('publishes admission processes and linked automatic funding as distinct Opportunities without Rounds', () => fixture(async (source, output) => {
+  await writeFile(join(source, 'providers/university.yaml'), JSON.stringify({ ...provider, name: 'University', country: 'uk', university: {} }));
+  await mkdir(join(source, 'admissions/graduate'), { recursive: true });
+  const { funding: _funding, applicationMethod: _method, ...common } = opportunity;
+  const admission = { ...common, name: 'Graduate admissions', primaryProvider: 'university', destinations: ['uk', 'japan'] };
+  await writeFile(join(source, 'admissions/graduate/opportunity.yaml'), JSON.stringify(admission));
+  await writeFile(join(source, 'scholarships/chevening/opportunity.yaml'), JSON.stringify({ ...opportunity, primaryProvider: 'university', applicationMethod: 'automatic-consideration', eligibleUniversities: ['university'], relatedAdmissions: ['graduate'], eligibleNationalities: ['indonesia'] }));
+  expect(await build(source, output)).toEqual({ code: 0, stderr: '' });
+  const published = await files(output);
+  const index = JSON.parse(published['v1/discovery.json']!);
+  expect(index.entries.map((entry: { id: string }) => entry.id).sort()).toEqual(['chevening', 'graduate', 'university']);
+  const admissionEntry = index.entries.find((entry: { id: string }) => entry.id === 'graduate');
+  expect(admissionEntry.card.catalogSummary).toMatchObject({ kind: 'admission', destinations: ['uk', 'japan'], providerCountries: ['uk'], destinationsComplete: false });
+  const entry = index.entries.find((entry: { id: string }) => entry.id === 'chevening');
+  const detail = JSON.parse(published[entry.detailPath.replace('/assets/catalog/', '')]!);
+  expect(detail.card.catalog.eligibleUniversities).toEqual([{ id: 'university', name: 'University' }]);
+  expect(detail.card.catalog.relatedAdmissions).toEqual([{ id: 'graduate', name: 'Graduate admissions' }]);
+  expect(detail.card.catalogSummary).toMatchObject({ applicationMethod: 'automatic-consideration', eligibleNationalities: ['indonesia'] });
+  expect(detail.opportunity.rounds).toBeUndefined();
+}));

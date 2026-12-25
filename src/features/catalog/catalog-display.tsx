@@ -1,9 +1,32 @@
+import countries from '../../../assets/countries.json';
 import { Badge } from '../../components/ui/badge';
 import type { PublicOpportunity } from '../../db/catalog.server';
 
 import { degreeName } from '../goals/goals';
 import { cn } from '../../lib/utils';
 
+export function countryNames(ids: string[]) {
+  return ids.map(id => (countries as Record<string, { en: string }>)[id]?.en ?? id).join(', ');
+}
+export const applicationMethodText = {
+  'separate-application': 'Separate application',
+  'automatic-consideration': 'Automatic consideration — no separate scholarship application',
+  nomination: 'Nomination', unknown: 'Unknown — check the official source',
+};
+export function listingType(p: PublicOpportunity) {
+  return p.catalogSummary?.kind === 'admission' ? 'Admission Opportunity' : p.type === 'university' ? 'University' : 'Scholarship';
+}
+export function CatalogGeography({ opportunity: p }: { opportunity: PublicOpportunity }) {
+  const summary = p.catalogSummary;
+  if (!summary || summary.kind === 'university') return null;
+  return <div className="my-3 grid gap-2 text-sm text-muted-foreground">
+    <p>Study destinations: {countryNames(summary.destinations)}</p>
+    {!summary.destinationsComplete && <p>Destination list may be incomplete; other destinations are not ruled out.</p>}
+    <p>Provider country: {countryNames(summary.providerCountries) || 'Unknown'}</p>
+    <p>Nationality rules: {summary.eligibleNationalities === undefined ? 'Unknown — check the official source' : summary.eligibleNationalities.length ? countryNames(summary.eligibleNationalities) : 'No nationality restrictions'}</p>
+    <p>Application method: {applicationMethodText[summary.applicationMethod ?? 'unknown']}</p>
+  </div>;
+}
 export function degreeText(opportunity: Pick<PublicOpportunity, 'levels'>) {
   return opportunity.levels.length ? opportunity.levels.map(degreeName).join(' / ') : 'Check study levels with the university';
 }

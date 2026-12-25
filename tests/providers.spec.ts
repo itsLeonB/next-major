@@ -1,6 +1,6 @@
 import { catalogReady, expect, test } from './fixtures/public/fixtures';
 
-for (const width of [1440, 390]) test('University profile has no invented admissions at ' + width, async ({ page, request }) => {
+for (const width of [1440, 390]) test('University profile keeps institutional facts separate from listed admission processes at ' + width, async ({ page, request }) => {
   await page.setViewportSize({ width, height: 900 });
   await page.goto('/explore?q=University%20of%20Oxford');
   await catalogReady(page);
@@ -9,7 +9,8 @@ for (const width of [1440, 390]) test('University profile has no invented admiss
   await expect(card).toContainText('Oxford, United Kingdom');
   await card.getByRole('button', { name: 'View details', exact: true }).click();
   const dialog = page.getByRole('dialog');
-  await expect(dialog).toContainText('No admissions are listed yet. This does not mean admissions are closed.');
+  await expect(dialog.getByRole('link', { name: 'Oxford graduate admissions', exact: true })).toBeVisible();
+  await expect(dialog).not.toContainText('No admissions are listed yet.');
   await expect(dialog).not.toContainText('Application dates');
   await expect(dialog).not.toContainText('Fees & study support');
   await expect(dialog.getByRole('link', { name: 'Official website', exact: true })).toHaveAttribute('href', 'https://www.ox.ac.uk/');
@@ -32,7 +33,7 @@ for (const width of [1440, 390]) test('University profile has no invented admiss
   await page.getByRole('button', { name: 'Compare (2)', exact: true }).click();
   const table = page.getByRole('dialog').getByRole('table');
   await expect(table).toContainText('University · institution profile');
-  await expect(table).toContainText('No admissions are listed yet.');
+  await expect(table).toContainText('See listed admission processes.');
 });
 
 test('two scholarships show their shared Provider and distinguish primary from additional Providers', async ({ page, request }) => {

@@ -40,7 +40,8 @@ export type CountrySource = z.infer<typeof countrySource>;
 export const catalogInput = z.strictObject({});
 export const catalogSearch = z.object({
   q: z.string().max(250).catch('').default(''), country: sourceID.or(z.literal('')).catch('').default(''),
-  degree: degree.or(z.literal('')).catch('').default(''), type: z.enum(['all', 'scholarship', 'university']).catch('all').default('all'),
+  degree: degree.or(z.literal('')).catch('').default(''), type: z.enum(['all', 'scholarship', 'admission', 'university']).catch('all').default('all'),
+  detail: sourceID.optional(),
   sort: z.enum(['recommended', 'name', 'qs', 'the']).catch('recommended').default('recommended'),
   page: z.coerce.number().int().min(1).max(100_000).catch(1).default(1),
 });
