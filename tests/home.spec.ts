@@ -16,7 +16,7 @@ test('public Home stays usable while legacy Catalog stalls, fails, and recovers'
     await expect(page.getByRole('status').filter({ hasText: 'Loading more destinations…' })).toBeVisible();
     await page.getByRole('button', { name: 'Explore all destinations', exact: true }).click();
     await expect(page.getByRole('dialog')).toContainText('United Kingdom');
-    await expect(page.getByRole('dialog')).toContainText('1 opportunity to explore');
+    await expect(page.getByRole('dialog')).toContainText('5 opportunities to explore');
     await page.keyboard.press('Escape');
     await page.getByRole('button', { name: 'View achievements', exact: true }).click();
     await expect(page.getByRole('dialog')).toBeVisible();

@@ -1,6 +1,10 @@
 import { expect } from '@playwright/test';
-import { test } from './fixtures/public/fixtures';
+import { test, yamlOnlyListings } from './fixtures/public/fixtures';
 import programs from '../assets/programs.json' with { type: 'json' };
+
+const listings = [...programs, ...yamlOnlyListings];
+const universities = listings.filter(p => p.type === 'university');
+const scholarships = listings.filter(p => p.type === 'scholarship');
 
 for (const lang of ['en']) {
   for (const pending of [false, true]) {
@@ -17,14 +21,19 @@ for (const lang of ['en']) {
           await expect(page.getByRole('region', { name: 'Loading opportunities' })).toHaveAttribute('aria-busy', 'true');
           release();
         }
-        const universities = programs.filter(p => p.type === 'university');
         await expect(page.getByRole('article')).toHaveCount(Math.min(12, universities.length));
         await expect(university).toBeFocused();
         await expect(page.getByRole('status')).toHaveText(`${universities.length} opportunities`);
         await page.keyboard.press('ArrowLeft');
+        const admission = page.getByRole('button', { name: 'Admission', exact: true });
+        await expect(admission).toBeFocused();
+        await page.keyboard.press('Space');
+        await expect(page.getByRole('article')).toHaveCount(1);
+        await expect(page.getByRole('status')).toHaveText('1 opportunity');
+        await expect(admission).toBeFocused();
+        await page.keyboard.press('ArrowLeft');
         await expect(page.getByRole('button', { name: 'Scholarship', exact: true })).toBeFocused();
         await page.keyboard.press('Space');
-        const scholarships = programs.filter(p => p.type === 'scholarship');
         await expect(page.getByRole('article')).toHaveCount(Math.min(12, scholarships.length));
         await expect(page.getByRole('status')).toHaveText(`${scholarships.length} opportunities`);
       } finally { release(); }
@@ -44,7 +53,6 @@ test('a pending filter does not take focus back from another control', async ({ 
     const journey = page.getByRole('link', { name: 'My journey', exact: true });
     await journey.focus();
     release();
-    const universities = programs.filter(p => p.type === 'university');
     await expect(page.getByRole('status')).toHaveText(`${universities.length} opportunities`);
     await expect(journey).toBeFocused();
   } finally { release(); }
