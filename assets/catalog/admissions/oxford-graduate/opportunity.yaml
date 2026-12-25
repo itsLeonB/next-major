@@ -13,4 +13,7 @@ verification:
   status: unconfirmed
   sourceUrls:
     - https://www.ox.ac.uk/admissions/graduate/application-guide
+  officialSourceUrls:
+    - https://www.ox.ac.uk/admissions/graduate/application-guide
   lastCheckedAt: '2026-12-25'
+  lastCheckOutcome: failed

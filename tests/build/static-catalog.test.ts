@@ -3,8 +3,8 @@ import { mkdtemp, mkdir, readFile, readdir, rename, rm, writeFile } from 'node:f
 import { tmpdir } from 'node:os';
 import { join, resolve } from 'node:path';
 
-const provider = { name: 'Foreign, Commonwealth & Development Office', website: 'https://www.gov.uk/government/organisations/foreign-commonwealth-development-office', country: 'uk', verification: { status: 'confirmed', sourceUrls: ['https://www.chevening.org/scholarship/indonesia/'] } };
-const opportunity = { name: 'Chevening Scholarship', primaryProvider: 'fcdo', destinations: ['uk'], description: 'A fully funded one-year master’s degree in the UK.', website: 'https://www.chevening.org/scholarships/', levels: ['S2'], funding: 'Full funding', applicationMethod: 'separate-application', verification: { status: 'confirmed', sourceUrls: ['https://www.chevening.org/scholarships/'] } };
+const provider = { name: 'Foreign, Commonwealth & Development Office', website: 'https://www.gov.uk/government/organisations/foreign-commonwealth-development-office', country: 'uk', verification: { status: 'confirmed', sourceUrls: ['https://www.chevening.org/scholarship/indonesia/'], officialSourceUrls: ['https://www.chevening.org/scholarship/indonesia/'] } };
+const opportunity = { name: 'Chevening Scholarship', primaryProvider: 'fcdo', destinations: ['uk'], description: 'A fully funded one-year master’s degree in the UK.', website: 'https://www.chevening.org/scholarships/', levels: ['S2'], funding: 'Full funding', applicationMethod: 'separate-application', verification: { status: 'confirmed', sourceUrls: ['https://www.chevening.org/scholarships/'], officialSourceUrls: ['https://www.chevening.org/scholarships/'] } };
 
 async function fixture(run: (source: string, output: string) => Promise<void>) {
   const root = await mkdtemp(join(tmpdir(), 'nextmajor-yaml-'));
@@ -99,7 +99,7 @@ test('blocks duplicate YAML keys before replacing a usable publication', () => f
 test('conflicting evidence needs two distinct source URLs', () => fixture(async (source, output) => {
   const path = join(source, 'scholarships/chevening/opportunity.yaml');
   const publish = async (sourceUrls: string[]) => {
-    await writeFile(path, JSON.stringify({ ...opportunity, verification: { status: 'conflicting', sourceUrls } }));
+    await writeFile(path, JSON.stringify({ ...opportunity, verification: { status: 'conflicting', sourceUrls, officialSourceUrls: sourceUrls } }));
     return build(source, output);
   };
   const distinct = ['https://www.CHEVENING.org:443', opportunity.website];
@@ -113,6 +113,78 @@ test('conflicting evidence needs two distinct source URLs', () => fixture(async 
     expect((await publish(sourceUrls)).code).not.toBe(0);
     expect(await files(output)).toEqual(previous);
   }
+}));
+
+test('never confirms an Opportunity from its Provider or secondary evidence', () => fixture(async (source, output) => {
+  const path = join(source, 'scholarships/chevening/opportunity.yaml');
+  const verification = { status: 'unconfirmed', sourceUrls: ['https://example.org/scholarships'] };
+  await writeFile(path, JSON.stringify({ ...opportunity, verification }));
+  expect((await build(source, output)).code).toBe(0);
+  const published = await files(output);
+  const [entry] = JSON.parse(published['v1/discovery.json']!).entries;
+  const detail = JSON.parse(published[entry.detailPath.replace('/assets/catalog/', '')]!);
+  expect(detail.card.catalog.verification.status).toBe('unconfirmed');
+  expect(detail.card.catalog.verification.officialSourceUrls).toEqual([]);
+  expect(detail.providers[0].verification.status).toBe('confirmed');
+  await writeFile(path, JSON.stringify({ ...opportunity, verification: { ...verification, status: 'confirmed' } }));
+  expect((await build(source, output)).code).not.toBe(0);
+  expect(await files(output)).toEqual(published);
+}));
+
+test('publishes conflicting claims and the retained prior fact without choosing a source', () => fixture(async (source, output) => {
+  const sourceUrls = ['https://www.chevening.org/scholarships/', 'https://www.chevening.org/scholarship/indonesia/'];
+  const conflicts = [{ field: 'funding', previousValue: 'Full funding', claims: [
+    { sourceUrl: sourceUrls[0], value: 'Full funding' }, { sourceUrl: sourceUrls[1], value: 'Partial funding' },
+  ] }];
+  await writeFile(join(source, 'scholarships/chevening/opportunity.yaml'), JSON.stringify({ ...opportunity,
+    verification: { status: 'conflicting', sourceUrls, officialSourceUrls: sourceUrls, conflicts,
+      lastCheckedAt: '2026-12-24', lastVerifiedAt: '2020-01-01' },
+  }));
+  expect(await build(source, output)).toEqual({ code: 0, stderr: '' });
+  const published = await files(output);
+  const [entry] = JSON.parse(published['v1/discovery.json']!).entries;
+  const detail = JSON.parse(published[entry.detailPath.replace('/assets/catalog/', '')]!);
+  expect(detail.card.funding).toBe('Full funding');
+  expect(detail.card.catalog.verification.conflicts).toEqual(conflicts);
+  expect(detail.card.catalog.verification.lastVerifiedAt).toBe('2020-01-01');
+}));
+
+test('publishes unchanged, failed and successful checks separately from old official verification', () => fixture(async (source, output) => {
+  for (const [lastCheckOutcome, lastCheckedAt, lastVerifiedAt] of [
+    ['unchanged', '2026-12-20', '2020-01-01'],
+    ['failed', '2026-12-21', '2020-01-01'],
+    ['verified', '2026-12-22', '2026-12-22'],
+  ]) {
+    await writeFile(join(source, 'scholarships/chevening/opportunity.yaml'), JSON.stringify({ ...opportunity,
+      verification: { ...opportunity.verification, lastCheckOutcome, lastCheckedAt, lastVerifiedAt },
+    }));
+    expect(await build(source, output)).toEqual({ code: 0, stderr: '' });
+    const published = await files(output);
+    const [entry] = JSON.parse(published['v1/discovery.json']!).entries;
+    const detail = JSON.parse(published[entry.detailPath.replace('/assets/catalog/', '')]!);
+    expect(detail.card.funding).toBe('Full funding');
+    expect(detail.card.catalog.verification).toMatchObject({ status: 'confirmed', lastCheckOutcome, lastCheckedAt, lastVerifiedAt });
+    expect(detail.providers[0].verification.lastCheckedAt).toBeUndefined();
+  }
+}));
+
+for (const [name, evidence] of [
+  ['conflict without two official sources', { status: 'conflicting', sourceUrls: ['https://a.example/', 'https://b.example/'], officialSourceUrls: ['https://a.example/'] }],
+  ['official link not cited', { ...opportunity.verification, officialSourceUrls: ['https://other.example/'] }],
+  ['verification after check', { ...opportunity.verification, lastCheckedAt: '2026-12-20', lastVerifiedAt: '2026-12-21' }],
+  ['verification without check', { ...opportunity.verification, lastVerifiedAt: '2026-12-20' }],
+  ['check outcome without date', { ...opportunity.verification, lastCheckOutcome: 'failed' }],
+  ['successful check without matching verification', { ...opportunity.verification, lastCheckOutcome: 'verified', lastCheckedAt: '2026-12-20', lastVerifiedAt: '2020-01-01' }],
+  ['conflict outcome with confirmed facts', { ...opportunity.verification, lastCheckOutcome: 'conflicting', lastCheckedAt: '2026-12-20' }],
+  ['uncited conflict claim', { status: 'conflicting', sourceUrls: ['https://a.example/', 'https://b.example/'], officialSourceUrls: ['https://a.example/', 'https://b.example/'], conflicts: [{ field: 'funding', claims: [{ sourceUrl: 'https://a.example/', value: 'Full' }, { sourceUrl: 'https://c.example/', value: 'Partial' }] }] }],
+  ['identical conflict claims', { status: 'conflicting', sourceUrls: ['https://a.example/', 'https://b.example/'], officialSourceUrls: ['https://a.example/', 'https://b.example/'], conflicts: [{ field: 'funding', claims: [{ sourceUrl: 'https://a.example/', value: 'Full' }, { sourceUrl: 'https://b.example/', value: 'Full' }] }] }],
+  ['conflict claims with confirmed status', { ...opportunity.verification, conflicts: [{ field: 'funding', claims: [{ sourceUrl: opportunity.website, value: 'Full' }, { sourceUrl: 'https://b.example/', value: 'Partial' }] }] }],
+] as const) test(`blocks invalid evidence: ${name}`, () => fixture(async (source, output) => {
+  expect((await build(source, output)).code).toBe(0);
+  const previous = await files(output);
+  await writeFile(join(source, 'scholarships/chevening/opportunity.yaml'), JSON.stringify({ ...opportunity, verification: evidence }));
+  expect((await build(source, output)).code).not.toBe(0);
+  expect(await files(output)).toEqual(previous);
 }));
 
 test('publishes a standalone University without inventing admissions, even without Scholarships', () => fixture(async (source, output) => {

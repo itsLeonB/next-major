@@ -21,4 +21,7 @@ verification:
   status: unconfirmed
   sourceUrls:
     - https://www.ox.ac.uk/admissions/graduate/fees-and-funding/funding/clarendon/applicants
+  officialSourceUrls:
+    - https://www.ox.ac.uk/admissions/graduate/fees-and-funding/funding/clarendon/applicants
   lastCheckedAt: '2026-12-25'
+  lastCheckOutcome: failed

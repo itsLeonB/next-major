@@ -1,5 +1,6 @@
 import { Alert } from '../../components/ui/alert';
 import { useRef, type ReactNode, type RefObject } from 'react';
+import { VerificationSources } from './verification-sources';
 import { useQuery } from '@tanstack/react-query';
 import { Link } from '@tanstack/react-router';
 import { Route as RootRoute } from '../../routes/__root';
@@ -47,6 +48,7 @@ export function OpportunityDetail({ id, finalFocus, onCalendar }: { id: string; 
   return <CatalogModal finalFocus={finalFocus} title={p?.name || 'Loading opportunities…'} description={p ? [p.city, p.country, p.levels.map(level => degreeText({ levels: [level] })).join(' / ')].filter(Boolean).join(' · ') : ''} footer={<><DialogClose render={<Button variant="outline"/>}>{'Back'}</DialogClose>{p && <SavePlanButton opportunityId={id} name={p.name}>{'Save & start a plan'}</SavePlanButton>}</>}>
     {!p ? <QueryFeedback  error={query.isError} retry={() => void query.refetch()}/> : <>
       <div className="mb-5 flex flex-wrap items-center gap-[18px]"><Logo opportunity={p}/><div><Badge>{listingType(p)}</Badge><p className="mt-[7px] text-[14px] text-muted-foreground">{p.provider} · {p.country}</p></div></div>
+      {p.catalog && p.catalog.verification.status !== 'confirmed' && <Alert role={undefined} className={cn(infoClass, 'mb-5 border-[#edd1b0] bg-[#fff3e4] text-[#795235]')}><Icon name="info"/><p>{p.catalog.verification.status === 'conflicting' ? 'Conflicting facts — check both sources below before acting.' : 'Unconfirmed facts — check official sources before acting.'}</p></Alert>}
       <p className="mb-5 text-[16px] text-[#4b5d6a]">{p.summary}</p>
       <CatalogGeography opportunity={p}/>
       {p.catalog?.kind === 'opportunity' && <p className="my-4 text-muted-foreground">No upcoming Application Round is listed. This does not mean applications are closed.</p>}
@@ -61,7 +63,8 @@ export function OpportunityDetail({ id, finalFocus, onCalendar }: { id: string; 
       {standaloneUniversity ? !p.catalog?.admissions?.length && <p className="my-5 text-muted-foreground">No admissions are listed yet. This does not mean admissions are closed.</p> : <div className="my-5 grid grid-cols-2 gap-[18px] rounded-xl bg-[#f7f3ee] p-[18px] [&_small]:mb-[5px] [&_small]:block [&_small]:text-[13px] [&_small]:text-muted-foreground [&_strong]:text-[15px] [&_strong]:leading-[1.5] [@media(width<=540px)]:gap-4 [@media(width<=540px)]:p-4"><div><small>{'Degree level'}</small><strong>{degreeText(p)}{p.studyType ? ' · ' + p.studyType : ''}</strong></div><div><small>{'Application dates'}</small><strong>{'Check official dates'}</strong></div>{p.catalogSummary?.kind !== 'admission' && <div className="col-span-full"><small>{p.type === 'university' ? 'Fees & study support' : 'Funding coverage'}</small><strong>{p.funding}</strong></div>}</div>}
       {reasons.length > 0 && <Alert role={undefined} className={cn(infoClass, 'mt-[17px] border-[#d9cbbd] bg-[#f4eee7] text-[#5d5149]')}><Icon name="check"/><p>{reasons.join(' · ')}. {'These match your preferences; they do not confirm eligibility.'}</p></Alert>}
       {!standaloneUniversity && <section className={sectionClass}><h3>{p.type === 'university' ? 'What to know before choosing' : 'Important points to check'}</h3><ul className="list-disc pl-[22px] text-[15px] text-muted-foreground [&>li]:my-[9px]">{p.requirements.map(r => <li key={r}>{r}</li>)}</ul></section>}
-      <section className={sectionClass}><h3>{'Start with the right source'}</h3><a href={p.url} target="_blank" rel="noopener noreferrer" aria-label={'Official website'} className="flex items-center justify-between gap-[15px] rounded-[10px] border border-[#b9a18c] bg-[#f7efe5] p-[15px] text-[15px] font-semibold text-[#594638] no-underline hover:border-[#977c65] hover:bg-[#eee1d2]"><span>{'Open '}{standaloneUniversity ? 'university website' : p.type === 'university' ? 'official program information' : 'official program website'}<small className="mt-[5px] block text-[13px] font-normal text-muted-foreground">{new URL(p.url).hostname} · {'Opens in a new tab'}</small></span><Icon name="external"/></a><p className="mt-[10px] text-[13px]!">{p.verifiedAt ? 'Reviewed ' + new Intl.DateTimeFormat('en-GB', { day: 'numeric', month: 'short', year: 'numeric' }).format(new Date(p.verifiedAt + 'T12:00:00')) + '. ' : ''}{standaloneUniversity ? 'Check the university website for study information.' : 'Check the latest announcements and deadlines for your chosen route.'}</p></section>
+      <section className={sectionClass}><h3>{'Start with the right source'}</h3><a href={p.url} target="_blank" rel="noopener noreferrer" aria-label={'Official website'} className="flex items-center justify-between gap-[15px] rounded-[10px] border border-[#b9a18c] bg-[#f7efe5] p-[15px] text-[15px] font-semibold text-[#594638] no-underline hover:border-[#977c65] hover:bg-[#eee1d2]"><span>{'Open '}{standaloneUniversity ? 'university website' : p.type === 'university' ? 'official program information' : 'official program website'}<small className="mt-[5px] block text-[13px] font-normal text-muted-foreground">{new URL(p.url).hostname} · {'Opens in a new tab'}</small></span><Icon name="external"/></a><p className="mt-[10px] text-[13px]!">{p.verifiedAt && !p.catalog ? 'Reviewed ' + new Intl.DateTimeFormat('en-GB', { day: 'numeric', month: 'short', year: 'numeric' }).format(new Date(p.verifiedAt + 'T12:00:00')) + '. ' : ''}{standaloneUniversity ? 'Check the university website for study information.' : 'Check the latest announcements and deadlines for your chosen route.'}</p></section>
+
       {p.catalog && <section className={sectionClass}>
         <h3>Evidence and Providers</h3>
         {!standaloneUniversity && <VerificationSources value={p.catalog.verification} label="Opportunity"/>}
@@ -83,15 +86,6 @@ export function OpportunityDetail({ id, finalFocus, onCalendar }: { id: string; 
 function RelatedLinks({ records, onNavigate }: { records: { id: string; name: string }[]; onNavigate?: () => void }) {
   const { motion } = RootRoute.useSearch();
   return <ul>{records.map(record => <li key={record.id}><Link to="/explore" search={{ ...catalogSearch.parse({ detail: record.id }), motion }} onClick={onNavigate} className="inline-flex min-h-11 items-center text-primary underline underline-offset-4">{record.name}</Link></li>)}</ul>;
-}
-function VerificationSources({ value, label }: { value: NonNullable<PublicOpportunity['catalog']>['verification']; label: string }) {
-  const status = { confirmed: 'Confirmed', unconfirmed: 'Unconfirmed — check the sources before acting.', conflicting: 'Conflicting sources — check before acting.' };
-  return <div className="mt-2 text-sm text-muted-foreground">
-    <p>{label}: {status[value.status]}</p>
-    {value.lastCheckedAt && <p>Last checked: {value.lastCheckedAt}</p>}
-    {value.lastVerifiedAt && <p>Last verified: {value.lastVerifiedAt}</p>}
-    <ul className="mt-2 flex flex-col gap-2">{value.sourceUrls.map((url, index) => <li key={url}><a href={url} target="_blank" rel="noopener noreferrer" aria-label={`${label} source ${index + 1}`} className="text-primary underline underline-offset-4">{new URL(url).hostname} · {index + 1}</a></li>)}</ul>
-  </div>;
 }
 export function ComparisonDetail({ ids, finalFocus }: { ids: string[];  finalFocus: RefObject<HTMLElement | null> }) {
   const { sessionId } = useStudent();

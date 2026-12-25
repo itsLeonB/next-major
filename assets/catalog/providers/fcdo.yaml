@@ -6,5 +6,8 @@ verification:
   sourceUrls:
     - https://www.gov.uk/government/organisations/foreign-commonwealth-development-office
     - https://www.chevening.org/scholarship/indonesia/
+  officialSourceUrls:
+    - https://www.gov.uk/government/organisations/foreign-commonwealth-development-office
+    - https://www.chevening.org/scholarship/indonesia/
   lastCheckedAt: '2026-12-24'
   lastVerifiedAt: '2026-12-24'
