@@ -6,7 +6,7 @@ import { Route } from '../../routes/calendar';
 import { animateListMove } from '../../lib/list-motion';
 import { calendarQuery } from './calendar.queries';
 import { calendarSearch, type CalendarSearch } from './calendar-source';
-import { inMonth, roundEvents, localToday, markers, nextDate, shiftMonth, validDate, formatDate } from './calendar-model';
+import { inMonth, roundSchedule, localToday, markers, nextDate, shiftMonth, validDate, formatDate } from './calendar-model';
 import { CalendarHeader } from './calendar-header';
 import { CalendarCard } from './calendar-card';
 import { CalendarGrid, calendarLabel, calendarSelect, calendarTextButton } from './calendar-grid';
@@ -79,14 +79,17 @@ function CalendarView({ data, privateData }: { data: CalendarData; privateData?:
   const term = query.trim().toLocaleLowerCase('en-GB');
   const savedPlan = (opportunityId: string) => privateData?.plans.some(plan => plan.opportunityId === opportunityId && !plan.archived);
   const matches = (name: string) => name.toLocaleLowerCase('en-GB').includes(term);
-  const schedules = data.schedules.filter(item => kind !== 'personal' && (!saved || !privateData || savedPlan(item.id))
+  const allSchedules = data.schedules.map(item => ({ ...item, rounds: item.rounds.map(round => ({ ...round, ...roundSchedule(round) })) }));
+  const activeSchedules = data.events.filter(event => event.kind === 'official' && event.end >= today).length
+    + allSchedules.flatMap(item => item.rounds).filter(round => round.events.some(event => event.end >= today)).length;
+  const schedules = allSchedules.filter(item => kind !== 'personal' && (!saved || !privateData || savedPlan(item.id))
     && (!country || item.destinations.includes(country)))
     .map(item => ({ ...item, rounds: item.rounds.filter(round => !term || matches(item.name) || matches(item.provider)
       || [round, ...round.routes ?? []].some(record => matches(record.name) || record.milestones?.some(event => matches(event.name)))) }));
-  const catalogDays = schedules.flatMap(item => item.rounds.flatMap(round => roundEvents(round).map((date, index) => ({
+  const catalogDays = schedules.flatMap(item => item.rounds.flatMap(round => round.events.map((date, index) => ({
     kind: 'official' as const, id: `catalog:${item.id}:${round.id}:${index}`, subtype: 'event' as const, ...date,
   }))));
-  const agendaRounds = schedules.map(item => ({ ...item, rounds: day ? item.rounds.filter(round => roundEvents(round).some(({ start, end }) => start <= day && day <= end)) : item.rounds }))
+  const agendaRounds = schedules.map(item => ({ ...item, rounds: day ? item.rounds.filter(round => round.events.some(({ start, end }) => start <= day && day <= end)) : item.rounds }))
     .filter(item => item.rounds.length);
   const filtered = data.events.filter(event => kind !== 'personal' && (!saved || !privateData || savedPlan(event.programId)) && (!country || event.opportunity.countryID === country) && (!term || `${event.opportunity.name} ${event.opportunity.provider} ${event.title} ${event.note}`.toLocaleLowerCase('en-GB').includes(term)));
   const matchesPersonal = (event: import('./private-calendar').PersonalDate) => kind !== 'official' && (!country || event.plan?.source.country === country) && (!saved || (event.plan && !event.plan.archived)) && (!term || `${event.plan?.source.name ?? ''} ${((event.plan?.source.en.provider)) ?? ''} ${event.title} ${event.location} ${event.note}`.toLocaleLowerCase('en-GB').includes(term));
@@ -99,7 +102,9 @@ function CalendarView({ data, privateData }: { data: CalendarData; privateData?:
   const filename = `NextMajor_Calendar_${year}-${String(month).padStart(2,'0')}.ics`;
   const exportDates = (events: DownloadDate[]) => { downloadFile({ filename,content: calendarICS(events),type: 'text/calendar;charset=utf-8' }); setDownloadMessage(previous => ({ message: 'The calendar file is ready to import into your calendar app.',sequence: (previous?.sequence ?? 0) + 1 })); };
   const prefix = day || `${year}-${String(month).padStart(2, '0')}`;
-  const catalogCount = catalogDays.filter(event => event.start.slice(0, prefix.length) <= prefix && event.end.slice(0, prefix.length) >= prefix).length;
+  const references = day ? [] : schedules.flatMap(item => item.rounds.flatMap(round => round.references))
+    .filter(reference => typeof reference === 'string' ? prefix.startsWith(reference) : term && matches(reference.name));
+  const catalogCount = references.length + catalogDays.filter(event => event.start.slice(0, prefix.length) <= prefix && event.end.slice(0, prefix.length) >= prefix).length;
   const upcoming = nextDate([...filtered,...privateFiltered,...catalogDays], today);
   const years = [...new Set([2026, 2027, Number(today.slice(0, 4)) - 1, Number(today.slice(0, 4)), Number(today.slice(0, 4)) + 1, Number(today.slice(0, 4)) + 2, year, ...catalogDays.flatMap(event => [Number(event.start.slice(0, 4)), Number(event.end.slice(0, 4))]), ...personal.flatMap(event => [event.year, Number(event.end.slice(0,4))]), ...data.events.flatMap(event => [event.year, Number(event.end.slice(0, 4)) || event.year])])].filter(value => value >= 1900 && value <= 2200).sort((a, b) => a - b);
   const remember = () => {
@@ -148,7 +153,7 @@ function CalendarView({ data, privateData }: { data: CalendarData; privateData?:
   const addAction = (className?: string, empty = false, returnFocus?: React.RefObject<HTMLButtonElement | null>) => privateData ? <Button ref={returnFocus} variant="outline" className={className} onClick={event => addEvent(event.currentTarget)}><Icon name="plus"/>{empty ? 'Add a personal event' : 'Add event'}</Button> : <LoginDialog trigger={<Button variant="outline" className={className}/>}><Icon name="plus"/>{empty ? 'Add a personal event' : 'Add event'}</LoginDialog>;
   if (!today) return <CalendarLoading/>;
   return <div ref={agenda}>
-    <CalendarHeader  count={data.events.filter(event => event.kind === 'official' && event.end >= today).length} personalCount={privateData ? personal.length : undefined} action={privateData ? <Button className="[@media(width<=540px)]:w-full" onClick={event => addEvent(event.currentTarget)}><Icon name="plus"/>{'Add event'}</Button> : undefined}/>
+    <CalendarHeader count={activeSchedules} personalCount={privateData ? personal.length : undefined} action={privateData ? <Button className="[@media(width<=540px)]:w-full" onClick={event => addEvent(event.currentTarget)}><Icon name="plus"/>{'Add event'}</Button> : undefined}/>
     <section className="mb-[22px] min-w-0" aria-label={'Calendar filters'}>
       <div className="calendar-search-line grid grid-cols-[minmax(0,1fr)_auto] items-end gap-2"><div className="min-w-0"><label htmlFor="calendarSearch" className={calendarLabel}>{'Search the calendar'}</label><div className="flex min-h-12 min-w-0 items-center gap-[9px] rounded-xl border border-[#a09184] bg-card bg-[linear-gradient(110deg,#ffffffb3,transparent)] px-3 shadow-control focus-within:outline-3 focus-within:outline-[#2768ad] focus-within:outline-offset-3 [&>.icon]:text-muted-foreground"><Icon name="search"/><Input ref={searchInput} id="calendarSearch" type="search" autoComplete="off" maxLength={200} value={query} placeholder={'Opportunities, tasks, or events'} onChange={event => void update({ q: event.target.value, opportunity: '' })}/></div></div><Button ref={filterButton} variant="outline" className="h-12 gap-[7px] py-[10px] [@media(width<=540px)]:gap-[6px] [@media(width<=540px)]:[&_svg]:size-[18px]" aria-expanded={filtersOpen} aria-controls="calendarFilterPanel" onClick={() => { remember(); setChoice(country); setSavedChoice(saved); setFiltersOpen(!filtersOpen); }}><Icon name="filter"/>{'Filters'}{(country || (privateData && saved)) && <span aria-hidden="true" className="rounded-[5px] bg-muted px-[6px] text-[12px]">{Number(Boolean(country)) + Number(Boolean(privateData && saved))}</span>}</Button></div>
       {filtersOpen && <form id="calendarFilterPanel" aria-label={'Calendar filter choices'} className={cn('motion-element mt-[14px] grid grid-cols-[minmax(0,1fr)_auto] items-end gap-[14px] rounded-2xl border border-white/[.94] bg-card bg-[linear-gradient(110deg,#ffffffb3,transparent)] p-4 shadow-control backdrop-blur-[12px] backdrop-saturate-[104%] motion-safe:animate-calendar-filter [@media(width<=760px)]:grid-cols-1 [@media(width<=540px)]:gap-[13px] [@media(width<=540px)]:p-[14px]',privateData && 'grid-cols-[minmax(0,1fr)_minmax(0,1.2fr)] [&>[data-slot=field-group]>div:last-child]:col-span-full [@media(760px<width<=1100px)]:grid-cols-2')} onSubmit={event => { event.preventDefault(); remember(); setFiltersOpen(false); void update({ country: choice, saved: savedChoice }).then(() => { filterButton.current?.focus(); setAnnouncement('Filters applied.'); }); }}><FieldGroup className="contents"><Field className="block min-w-0"><label className={calendarLabel} htmlFor="calendarCountry">{'Destination'}</label><select ref={countrySelect} id="calendarCountry" className={cn(calendarSelect, 'min-h-[46px] py-[11px]')} value={choice} onChange={event => setChoice(event.target.value)}><option value="">{'All destinations'}</option>{[...countries].sort((a, b) => a.name.localeCompare(b.name, 'en-GB')).map(value => <option key={value.id} value={value.id}>{value.name}</option>)}</select></Field>{privateData && <Field className="contents"><label className="flex min-h-[46px] items-center gap-[9px] text-[14px]"><input type="checkbox" className="size-[18px] accent-[#9a3717]" checked={savedChoice} onChange={event => setSavedChoice(event.target.checked)}/>{'Saved opportunities only'}</label></Field>}<div className="flex flex-wrap items-center justify-end gap-2"><Button type="button" variant="ghost" onClick={() => { setChoice(''); setSavedChoice(false); countrySelect.current?.focus(); }}>{'Reset choices'}</Button><Button type="submit">{'Apply filters'}</Button></div></FieldGroup></form>}

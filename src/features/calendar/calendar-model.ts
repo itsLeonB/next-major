@@ -7,10 +7,10 @@ export function normalizeCalendar(raw: unknown) {
 }
 export type CalendarEvent = ReturnType<typeof normalizeCalendar>[number];
 // Only confirmed days can mark the grid. Keep partial and disputed dates in the agenda.
-export function roundEvents(round: ApplicationRound) {
+export function roundSchedule(round: ApplicationRound) {
+  const references: (string | { name: string })[] = [];
   const day = (value?: PublishedDate) => typeof value === 'string' ? value : value?.date;
-  return [round, ...round.routes ?? []].flatMap(record => {
-    if (record.verification.status !== 'confirmed') return [];
+  const events = [round, ...round.routes ?? []].flatMap(record => {
     const dates = 'officialExistenceSources' in record
       ? [record.applicationWindow?.opens, record.applicationWindow?.closes, record.studyIntake]
       : [record.opens, record.deadline];
@@ -18,12 +18,18 @@ export function roundEvents(round: ApplicationRound) {
     for (const item of record.milestones ?? []) {
       if ('period' in item) {
         const start = day(item.period.start), end = day(item.period.end);
-        if (validDate(start) && validDate(end) && start <= end) periods.push({ start, end });
+        if (!start && !end) references.push(item);
+        else if (validDate(start) && validDate(end) && start <= end) periods.push({ start, end });
         else dates.push(item.period.start, item.period.end);
-      } else dates.push(item.date);
+      } else if (item.date) dates.push(item.date);
+      else references.push(item);
     }
-    return periods.concat(dates.map(day).filter(validDate).map(start => ({ start, end: start })));
+    const days = dates.map(day);
+    for (const date of days) if (date && date.length < 10) references.push(date);
+    if (record.verification.status !== 'confirmed') return [];
+    return periods.concat(days.filter(validDate).map(start => ({ start, end: start })));
   });
+  return { events, references };
 }
 export function localToday(date = new Date()) {
   return `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, '0')}-${String(date.getDate()).padStart(2, '0')}`;
