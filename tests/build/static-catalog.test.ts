@@ -2,6 +2,7 @@ import { expect, test } from 'bun:test';
 import { cp, mkdtemp, mkdir, readFile, readdir, rename, rm, writeFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join, resolve } from 'node:path';
+import { parse } from 'yaml';
 
 const provider = { name: 'Foreign, Commonwealth & Development Office', website: 'https://www.gov.uk/government/organisations/foreign-commonwealth-development-office', country: 'uk', verification: { status: 'confirmed', sourceUrls: ['https://www.chevening.org/scholarship/indonesia/'], officialSourceUrls: ['https://www.chevening.org/scholarship/indonesia/'] } };
 const opportunity = { name: 'Chevening Scholarship', primaryProvider: 'fcdo', destinations: ['uk'], description: 'A fully funded one-year master’s degree in the UK.', website: 'https://www.chevening.org/scholarships/', levels: ['S2'], funding: 'Full funding', applicationMethod: 'separate-application', verification: { status: 'confirmed', sourceUrls: ['https://www.chevening.org/scholarships/'], officialSourceUrls: ['https://www.chevening.org/scholarships/'] } };
@@ -14,6 +15,16 @@ async function fixture(run: (source: string, output: string) => Promise<void>) {
   await writeFile(join(source, 'providers/fcdo.yaml'), JSON.stringify(provider));
   await writeFile(join(source, 'scholarships/chevening/opportunity.yaml'), JSON.stringify(opportunity));
   try { await run(source, join(root, 'published')); } finally { await rm(root, { recursive: true, force: true }); }
+}
+function reviewFixture(run: (root: string, output: string, source: string) => Promise<void>) {
+  return fixture(async (source, output) => {
+    const root = join(source, '..');
+    const catalog = join(root, 'assets/catalog');
+    await mkdir(join(root, 'assets'));
+    await rename(source, catalog);
+    await git(root, 'init', '-q');
+    await run(root, output, catalog);
+  });
 }
 async function build(source: string, output: string) {
   const process = Bun.spawn(['bun', resolve('scripts/build-catalog.ts'), source, output], { stdout: 'pipe', stderr: 'pipe' });
@@ -38,11 +49,7 @@ async function review(cwd: string, base: string, head: string, output: string) {
   return { code, stdout, stderr };
 }
 
-test('reviews exact committed Catalog revisions, not misleading PR prose or the working tree', () => fixture(async (source, output) => {
-  const root = join(source, '..');
-  await mkdir(join(root, 'assets'));
-  await rename(source, join(root, 'assets/catalog'));
-  await git(root, 'init', '-q');
+test('reviews exact committed Catalog revisions, not misleading PR prose or the working tree', () => reviewFixture(async (root, output) => {
   const base = await commit(root, 'Known base');
   const path = join(root, 'assets/catalog/scholarships/chevening/opportunity.yaml');
   await writeFile(path, JSON.stringify({ ...opportunity, funding: 'Tuition only' }));
@@ -59,27 +66,80 @@ test('reviews exact committed Catalog revisions, not misleading PR prose or the 
   expect(raw).toContain('Full funding');
   expect(raw).not.toContain('invalid uncommitted');
   expect(raw.trim()).toBe(await git(root, 'diff', '--binary', '--full-index', '--no-ext-diff', '--no-textconv', '--find-renames', '-l0', base, head, '--', 'assets/catalog', ':(exclude)assets/catalog/generated'));
-  await git(root, 'update-ref', 'refs/heads/review-base', base);
-  await git(root, 'update-ref', 'refs/heads/review-head', head);
-  expect((await review(root, 'review-base', 'review-head', output)).code).toBe(0);
-  await git(root, 'update-ref', 'refs/heads/review-base', head);
-  expect((await review(root, 'review-base', 'review-head', output)).code).toBe(0);
-  expect(JSON.parse(await readFile(join(output, 'report.json'), 'utf8'))).toMatchObject({ base: head, head, modifications: [] });
-  expect(await readFile(join(output, 'raw.diff'), 'utf8')).toBe('');
-  await writeFile(path, JSON.stringify({ ...opportunity, funding: 'No funding' }));
-  const later = await commit(root, 'Only a spelling fix again');
-  await git(root, 'update-ref', 'refs/heads/review-head', later);
-  expect((await review(root, 'review-base', 'review-head', output)).code).toBe(0);
-  const refreshed = JSON.parse(await readFile(join(output, 'report.json'), 'utf8'));
-  expect(refreshed).toMatchObject({ base: head, head: later });
-  expect(refreshed.modifications[0].fields[0]).toMatchObject({ path: '/funding', before: { value: 'Tuition only' }, after: { value: 'No funding' } });
 }));
 
-test('reports nested fields, evidence, identities, removals, conflicts and verification-only checks without a listing cap', () => fixture(async (source, output) => {
-  const root = join(source, '..');
-  await mkdir(join(root, 'assets'));
-  await rename(source, join(root, 'assets/catalog'));
-  source = join(root, 'assets/catalog');
+test('Catalog workflow reviews changes on either branch without a manual rerun', () => reviewFixture(async (root, _output, source) => {
+  const workflow = parse(await readFile('.github/workflows/catalog-review.yml', 'utf8'));
+  expect(workflow.on).toEqual({ pull_request_target: { types: ['opened', 'reopened', 'synchronize', 'edited'] }, push: { branches: ['**'] } });
+  expect(workflow.permissions).toEqual({ contents: 'read', 'pull-requests': 'read' });
+  const steps = workflow.jobs.review.steps;
+  expect(steps[0].with).toEqual({ ref: '${{ github.event.repository.default_branch }}', 'persist-credentials': false });
+  const upload = steps.at(-1);
+  expect(upload.uses).toStartWith('actions/upload-artifact@');
+  expect(upload.if).toBe('always()');
+  expect(upload.with.path).toBe('${{ runner.temp }}/catalog-reviews');
+  expect(upload.with.name).toBe('catalog-reviews-${{ github.run_id }}-${{ github.run_attempt }}');
+
+  await git(root, 'switch', '-c', 'target');
+  const initial = await commit(root, 'Base');
+  await git(root, 'branch', 'proposal');
+  await git(root, 'remote', 'add', 'origin', root);
+  // Git supplies the events locally. Only GitHub's read API needs a stand-in.
+  const hooks = join(root, '.git/hooks');
+  await writeFile(join(hooks, 'gh'), `#!/bin/bash
+set -eu
+if [[ -f .git/move-during-review && -d .git/pr-43-$(git rev-parse target)-$(git rev-parse proposal) ]]; then
+  git update-ref refs/heads/proposal "$(<.git/move-during-review)"
+fi
+pr=$(printf '{"number":43,"state":"open","base":{"sha":"%s"},"head":{"sha":"%s"}}' "$(git rev-parse target)" "$(git rev-parse proposal)")
+case "$*" in
+  'api repos/test/catalog/pulls/43') echo "$pr" ;;
+  'api repos/test/catalog/pulls '*base=target*) echo "[$pr]" ;;
+  *) exit 1 ;;
+esac
+`, { mode: 0o755 });
+  await writeFile(join(hooks, 'post-commit'), `#!/bin/bash
+set -euo pipefail
+export PATH="$PWD/.git/hooks:$PATH" RUNNER_TEMP="$PWD/.git" GITHUB_REPOSITORY=test/catalog
+export GITHUB_REF_NAME=$(git branch --show-current)
+if [[ $GITHUB_REF_NAME == target ]]; then export GITHUB_EVENT_NAME=push; else export GITHUB_EVENT_NAME=pull_request_target PR_NUMBER=43; fi
+${steps.at(-2).run.replace('scripts/review-catalog.ts', resolve('scripts/review-catalog.ts'))}
+`, { mode: 0o755 });
+  const path = join(source, 'scholarships/chevening/opportunity.yaml');
+  const reports = join(root, '.git/catalog-reviews');
+  const check = async (base: string, head: string, funding: string) => {
+    const directory = join(reports, 'pr-43-' + base + '-' + head);
+    expect(JSON.parse(await readFile(join(directory, 'report.json'), 'utf8'))).toMatchObject({ base, head });
+    expect(await readFile(join(directory, 'report.md'), 'utf8')).toContain('Validation: PASS');
+    expect(await readFile(join(directory, 'raw.diff'), 'utf8')).toContain(funding);
+  };
+  await git(root, 'switch', 'proposal');
+  await writeFile(path, JSON.stringify({ ...opportunity, funding: 'Tuition only' }));
+  const proposal = await commit(root, 'Proposal');
+  await check(initial, proposal, 'Tuition only');
+  await git(root, 'switch', 'target');
+  await writeFile(path, JSON.stringify({ ...opportunity, funding: 'New baseline' }));
+  const target = await commit(root, 'Base moves');
+  await check(target, proposal, 'New baseline');
+  await git(root, 'switch', 'proposal');
+  await writeFile(path, JSON.stringify({ ...opportunity, funding: 'Stipend only' }));
+  const updated = await commit(root, 'Proposal moves');
+  await check(target, updated, 'Stipend only');
+  await writeFile(path, JSON.stringify({ ...opportunity, primaryProvider: 'missing' }));
+  const invalid = await commit(root, 'Break a reference');
+  const directory = join(reports, 'pr-43-' + target + '-' + invalid);
+  expect(await readFile(join(directory, 'report.md'), 'utf8')).toContain('FAIL: do not publish');
+  expect(await readFile(join(directory, 'raw.diff'), 'utf8')).toContain('missing');
+
+  // The proposal moves back to the invalid commit while a valid report is pending.
+  await writeFile(join(root, '.git/move-during-review'), invalid);
+  await writeFile(path, JSON.stringify(opportunity));
+  await commit(root, 'Fix reference');
+  expect(await git(root, 'rev-parse', 'proposal')).toBe(invalid);
+  expect(await readdir(reports)).toHaveLength(4);
+}));
+
+test('reports nested fields, evidence, identities, removals, conflicts and verification-only checks without a listing cap', () => reviewFixture(async (root, output, source) => {
   const rounds = join(source, 'scholarships/chevening/rounds');
   await mkdir(rounds);
   const evidence = { ...provider.verification, lastCheckedAt: '2026-01-02', lastVerifiedAt: '2026-01-01' };
@@ -87,9 +147,8 @@ test('reports nested fields, evidence, identities, removals, conflicts and verif
     milestones: [{ name: 'Interview', period: { start: '2027-02', end: '2027-03' } }, { name: 'Results', date: '2027-04' }] };
   const round = { name: 'Confirmed Round', officialExistenceSources: ['https://official.example/round'], verification: evidence,
     routes: [route], milestones: [{ name: 'Application', date: '2026-12' }] };
-  for (const id of ['nested', 'conflict', 'checked', 'retired']) await writeFile(join(rounds, `${id}.yaml`), JSON.stringify(round));
+  for (const id of ['nested', 'conflict', 'checked', 'retired', 'evidence']) await writeFile(join(rounds, `${id}.yaml`), JSON.stringify(round));
   await writeFile(join(source, 'providers/removed.yaml'), JSON.stringify({ ...provider, name: 'Removed Provider' }));
-  await git(root, 'init', '-q');
   const base = await commit(root, 'Known nested base');
   await rename(join(source, 'providers/fcdo.yaml'), join(source, 'providers/agency.yaml'));
   await writeFile(join(source, 'scholarships/chevening/opportunity.yaml'), JSON.stringify({ ...opportunity, primaryProvider: 'agency' }));
@@ -102,6 +161,7 @@ test('reports nested fields, evidence, identities, removals, conflicts and verif
   await writeFile(join(rounds, 'conflict.yaml'), JSON.stringify({ ...round, routes: [{ ...route, verification: conflictEvidence }] }));
   await writeFile(join(rounds, 'checked.yaml'), JSON.stringify({ ...round, verification: { ...evidence, lastCheckedAt: '2026-01-05', lastCheckOutcome: 'unchanged' } }));
   for (let i = 0; i < 105; i++) await writeFile(join(source, `providers/added-${i}.yaml`), JSON.stringify({ ...provider, name: `Added ${i}` }));
+  await writeFile(join(rounds, 'evidence.yaml'), JSON.stringify({ ...round, officialExistenceSources: ['https://official.example/updated'] }));
   const head = await commit(root, 'No changes worth reviewing');
   expect(await review(root, base, head, output)).toMatchObject({ code: 0, stderr: '' });
   const report = JSON.parse(await readFile(join(output, 'report.json'), 'utf8'));
@@ -112,7 +172,9 @@ test('reports nested fields, evidence, identities, removals, conflicts and verif
   expect(report.identityChanges[0]).toMatchObject({ beforePath: 'assets/catalog/providers/fcdo.yaml', afterPath: 'assets/catalog/providers/agency.yaml', before: provider, after: provider });
   expect(report.conflicts).toHaveLength(1);
   expect(report.conflicts[0].after.routes[0].verification).toEqual(conflictEvidence);
-  expect(report.verificationOnly).toHaveLength(2);
+  expect(report.verificationOnly).toHaveLength(3);
+  const updated = report.verificationOnly.find((entry: { afterPath: string }) => entry.afterPath.endsWith('/evidence.yaml'));
+  expect(updated.fields[0]).toMatchObject({ path: '/officialExistenceSources/0', before: { value: 'https://official.example/round' }, after: { value: 'https://official.example/updated' } });
   const checked = report.verificationOnly.find((entry: { afterPath: string }) => entry.afterPath.endsWith('/checked.yaml'));
   expect(checked.fields.map((field: { path: string }) => field.path)).toEqual(['/verification/lastCheckOutcome', '/verification/lastCheckedAt']);
   const nested = report.modifications.find((entry: { afterPath: string }) => entry.afterPath.endsWith('/nested.yaml'));
@@ -134,6 +196,31 @@ test('reports nested fields, evidence, identities, removals, conflicts and verif
   expect(rechecked.conflicts).toHaveLength(1);
   expect(rechecked.verificationOnly).toHaveLength(1);
 }), 15000);
+
+test('reports date precision changes at the scalar and each added or removed leaf', () => reviewFixture(async (root, output, source) => {
+  const rounds = join(source, 'scholarships/chevening/rounds');
+  await mkdir(rounds);
+  const date = '2026-03-01';
+  const precise = { date, time: '12:00', timeZone: 'UTC' };
+  const round = { name: 'Round', officialExistenceSources: ['https://official.example/round'], verification: provider.verification };
+  for (const [id, closes] of [['added', date], ['removed', precise]]) {
+    await writeFile(join(rounds, id + '.yaml'), JSON.stringify({ ...round, applicationWindow: { closes } }));
+  }
+  const base = await commit(root, 'Original dates');
+  await writeFile(join(rounds, 'added.yaml'), JSON.stringify({ ...round, applicationWindow: { closes: precise } }));
+  await writeFile(join(rounds, 'removed.yaml'), JSON.stringify({ ...round, applicationWindow: { closes: date } }));
+  const head = await commit(root, 'Change date precision');
+  expect(await review(root, base, head, output)).toMatchObject({ code: 0, stderr: '' });
+  const [added, removed] = JSON.parse(await readFile(join(output, 'report.json'), 'utf8')).modifications;
+  const path = '/applicationWindow/closes';
+  expect(added.fields[0]).toMatchObject({ path, before: { value: date }, after: { value: precise } });
+  expect(removed.fields[0]).toMatchObject({ path, before: { value: precise }, after: { value: date } });
+  for (const [key, value] of Object.entries(precise)) {
+    const leaf = { present: true, value, evidence: provider.verification };
+    expect(added.fields).toContainEqual({ path: path + '/' + key, before: { present: false }, after: leaf });
+    expect(removed.fields).toContainEqual({ path: path + '/' + key, before: leaf, after: { present: false } });
+  }
+}));
 
 test('demonstrates manage-catalog discovery, correction, conflict and no-change proposals through actual revisions', async () => {
   const proposals = JSON.parse(await readFile('tests/fixtures/catalog-proposals.json', 'utf8'));
@@ -183,17 +270,12 @@ test('demonstrates manage-catalog discovery, correction, conflict and no-change 
   } finally { await rm(root, { recursive: true, force: true }); }
 });
 
-test('marks Opportunity and scoped Round renames as identity changes and reports Route removal', () => fixture(async (source, output) => {
-  const root = join(source, '..');
-  await mkdir(join(root, 'assets'));
-  await rename(source, join(root, 'assets/catalog'));
-  source = join(root, 'assets/catalog');
+test('marks Opportunity and scoped Round renames as identity changes and reports Route removal', () => reviewFixture(async (root, output, source) => {
   const oldPath = join(source, 'scholarships/chevening');
   await mkdir(join(oldPath, 'rounds'));
   const route = { id: 'embassy', name: 'Embassy', verification: provider.verification };
   const round = { name: 'Round', officialExistenceSources: ['https://official.example/round'], verification: provider.verification, routes: [route] };
   await writeFile(join(oldPath, 'rounds/old.yaml'), JSON.stringify(round));
-  await git(root, 'init', '-q');
   const base = await commit(root, 'Known identities');
   const newPath = join(source, 'scholarships/award');
   await rename(oldPath, newPath);
@@ -209,16 +291,25 @@ test('marks Opportunity and scoped Round renames as identity changes and reports
   expect(report.modifications[0].fields).toContainEqual({ path: '/routes/0/id', before: { present: true, value: 'embassy', evidence: provider.verification }, after: { present: false } });
   expect(report.modifications[0].before.routes).toEqual([route]);
   expect(report.modifications[0].after.routes).toEqual([]);
+
+  const direct = { ...route, id: 'direct', name: 'Direct' };
+  const path = join(newPath, 'rounds/new.yaml');
+  await writeFile(path, JSON.stringify({ ...round, routes: [route, direct] }));
+  const both = await commit(root, 'Two Routes');
+  await writeFile(path, JSON.stringify({ ...round, routes: [direct, route] }));
+  const reordered = await commit(root, 'Reorder Routes');
+  expect((await review(root, both, reordered, output)).code).toBe(0);
+  expect(JSON.parse(await readFile(join(output, 'report.json'), 'utf8')).identityChanges).toEqual([]);
+  await writeFile(path, JSON.stringify({ ...round, routes: [{ ...direct, id: 'direct-new' }, route] }));
+  const changed = await commit(root, 'Change one Route ID');
+  expect((await review(root, reordered, changed, output)).code).toBe(0);
+  const result = JSON.parse(await readFile(join(output, 'report.json'), 'utf8'));
+  expect(result.identityChanges[0].fields[0]).toMatchObject({ path: '/routes/0/id', before: { value: 'direct' }, after: { value: 'direct-new' } });
 }));
 
-test('shows full-Catalog validation errors without credentials or replacing a usable release', () => fixture(async (source, output) => {
-  const root = join(source, '..');
-  await mkdir(join(root, 'assets'));
-  await rename(source, join(root, 'assets/catalog'));
-  source = join(root, 'assets/catalog');
+test('shows full-Catalog validation errors without credentials or replacing a usable release', () => reviewFixture(async (root, output, source) => {
   expect((await build(source, output)).code).toBe(0);
   const previous = await files(output);
-  await git(root, 'init', '-q');
   const base = await commit(root, 'Valid release');
   // This invalid Provider is unrelated to the edited Opportunity.
   await writeFile(join(source, 'providers/unused.yaml'), JSON.stringify({ ...provider, country: 'unknown' }));

@@ -36,12 +36,22 @@ function fields(before: Value | undefined, after: Value | undefined, path = '', 
     if (length) return Array.from({ length }, (_, index) => fields(before?.[index], after?.[index], `${path}/${index}`, oldEvidence, newEvidence)).flat();
   }
   const side = (value: Value | undefined, evidence: Evidence): Side => value === undefined ? { present: false } : { present: true, value, evidence };
-  return [{ path, before: side(before, oldEvidence), after: side(after, newEvidence) }];
+  const result = [{ path, before: side(before, oldEvidence), after: side(after, newEvidence) }];
+  // Keep the scalar transition and also enumerate the container's leaves.
+  if (before !== undefined && after !== undefined) {
+    if (before && typeof before === 'object' && Object.keys(before).length) result.push(...fields(before, undefined, path, oldEvidence));
+    if (after && typeof after === 'object' && Object.keys(after).length) result.push(...fields(undefined, after, path, undefined, newEvidence));
+  }
+  return result;
 }
 function conflicting(value: Value | undefined): boolean {
   if (!value || typeof value !== 'object') return false;
   if (object(value) && object(value.verification) && value.verification.status === 'conflicting') return true;
   return Object.values(value).some(conflicting);
+}
+function routeIds(record: Value | undefined) {
+  const routes = object(record) && Array.isArray(record.routes) ? record.routes : [];
+  return new Set(routes.filter(object).map(route => route.id));
 }
 function identity(path: string) {
   return path.replace(/\.ya?ml$/, '').replace(/\/opportunity$/, '');
@@ -99,10 +109,15 @@ export async function reviewCatalog(baseRef: string, headRef: string, output: st
       const before = old.records.get(path);
       const after = next.records.get(newPath);
       const changes = fields(before, after);
-      const renamed = identity(path) !== identity(newPath);
+      const oldIds = routeIds(before);
+      const newIds = routeIds(after);
+      const renamed = identity(path) !== identity(newPath) ||
+        ([...oldIds].some(id => !newIds.has(id)) && [...newIds].some(id => !oldIds.has(id)));
       if (!changes.length && !renamed) continue;
       const entry = { beforePath: before === undefined ? null : path, afterPath: after === undefined ? null : newPath, before: before ?? null, after: after ?? null, fields: changes };
-      const group = renamed ? 'identityChanges' : before === undefined ? 'additions' : after === undefined ? 'removals' : changes.every(field => field.path.split('/').includes('verification')) ? 'verificationOnly' : 'modifications';
+      const verificationOnly = changes.every(field =>
+        field.path.startsWith('/officialExistenceSources/') || field.path.split('/').includes('verification'));
+      const group = renamed ? 'identityChanges' : before === undefined ? 'additions' : after === undefined ? 'removals' : verificationOnly ? 'verificationOnly' : 'modifications';
       groups[group].push(entry);
       if (conflicting(before) || conflicting(after)) groups.conflicts.push(entry);
     }
