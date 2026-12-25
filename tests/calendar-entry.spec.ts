@@ -71,8 +71,8 @@ for (const lang of ['en'] as const) {
 
   test('Opportunity entry retains the public name when Calendar has no records: ' + lang, async ({ page }) => {
     await page.clock.install({ time: new Date('2026-07-01T05:00:00Z') });
-    await enterFromDetail(page, lang, 'Oxford Clarendon');
-    await expect(page.getByRole('searchbox')).toHaveValue('Oxford Clarendon');
+    await enterFromDetail(page, lang, 'Clarendon Scholarships');
+    await expect(page.getByRole('searchbox')).toHaveValue('Clarendon Scholarships');
     await expect(page.getByRole('article')).toHaveCount(0);
     await expect(page.getByLabel('Month', { exact: true })).toHaveValue('7');
     await expect(page.getByRole('status')).toContainText('0 dates and references');

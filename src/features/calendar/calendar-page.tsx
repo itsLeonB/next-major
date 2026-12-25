@@ -6,7 +6,7 @@ import { Route } from '../../routes/calendar';
 import { animateListMove } from '../../lib/list-motion';
 import { calendarQuery } from './calendar.queries';
 import { calendarSearch, type CalendarSearch } from './calendar-source';
-import { inMonth, localToday, markers, nextDate, shiftMonth, validDate, formatDate } from './calendar-model';
+import { inMonth, roundDays, localToday, markers, nextDate, shiftMonth, validDate, formatDate } from './calendar-model';
 import { CalendarHeader } from './calendar-header';
 import { CalendarCard } from './calendar-card';
 import { CalendarGrid, calendarLabel, calendarSelect, calendarTextButton } from './calendar-grid';
@@ -18,7 +18,7 @@ import { Icon } from '../../components/icon';
 import { cn } from '../../lib/utils';
 import { ToggleGroup, ToggleGroupItem } from '../../components/ui/toggle-group';
 import { Dialog } from '../../components/ui/dialog';
-import { OpportunityDetail } from '../catalog/catalog-dialogs';
+import { OpportunityDetail, RoundDetails } from '../catalog/catalog-dialogs';
 import { useStudent } from '../auth/auth-provider';
 import { LoginDialog } from '../auth/login-dialog';
 import { usePlanAccount } from '../plans/use-plan-account';
@@ -78,6 +78,16 @@ function CalendarView({ data, privateData }: { data: CalendarData; privateData?:
   const query = q || (opportunity ? data.opportunities.find(item => item.id === opportunity)?.name || '' : '');
   const term = query.trim().toLocaleLowerCase('en-GB');
   const savedPlan = (opportunityId: string) => privateData?.plans.some(plan => plan.opportunityId === opportunityId && !plan.archived);
+  const matches = (name: string) => name.toLocaleLowerCase('en-GB').includes(term);
+  const schedules = data.schedules.filter(item => kind !== 'personal' && (!saved || !privateData || savedPlan(item.id))
+    && (!country || item.destinations.includes(country)))
+    .map(item => ({ ...item, rounds: item.rounds.filter(round => !term || matches(item.name) || matches(item.provider)
+      || [round, ...round.routes ?? []].some(record => matches(record.name) || record.milestones?.some(event => matches(event.name)))) }));
+  const catalogDays = schedules.flatMap(item => item.rounds.flatMap(round => roundDays(round).map((date, index) => ({
+    kind: 'official' as const, id: `catalog:${item.id}:${round.id}:${index}`, start: date, end: date,
+  }))));
+  const agendaRounds = schedules.map(item => ({ ...item, rounds: day ? item.rounds.filter(round => roundDays(round).includes(day)) : item.rounds }))
+    .filter(item => item.rounds.length);
   const filtered = data.events.filter(event => kind !== 'personal' && (!saved || !privateData || savedPlan(event.programId)) && (!country || event.opportunity.countryID === country) && (!term || `${event.opportunity.name} ${event.opportunity.provider} ${event.title} ${event.note}`.toLocaleLowerCase('en-GB').includes(term)));
   const matchesPersonal = (event: import('./private-calendar').PersonalDate) => kind !== 'official' && (!country || event.plan?.source.country === country) && (!saved || (event.plan && !event.plan.archived)) && (!term || `${event.plan?.source.name ?? ''} ${((event.plan?.source.en.provider)) ?? ''} ${event.title} ${event.location} ${event.note}`.toLocaleLowerCase('en-GB').includes(term));
   const privateFiltered = personal.filter(matchesPersonal);
@@ -88,8 +98,10 @@ function CalendarView({ data, privateData }: { data: CalendarData; privateData?:
   const list = [...(day ? markers(exact, day) : [...exact]).sort((a, b) => a.start.localeCompare(b.start)), ...visible.filter(event => event.kind === 'reference')];
   const filename = `NextMajor_Calendar_${year}-${String(month).padStart(2,'0')}.ics`;
   const exportDates = (events: DownloadDate[]) => { downloadFile({ filename,content: calendarICS(events),type: 'text/calendar;charset=utf-8' }); setDownloadMessage(previous => ({ message: 'The calendar file is ready to import into your calendar app.',sequence: (previous?.sequence ?? 0) + 1 })); };
-  const upcoming = nextDate([...filtered,...privateFiltered], today);
-  const years = [...new Set([2026, 2027, Number(today.slice(0, 4)) - 1, Number(today.slice(0, 4)), Number(today.slice(0, 4)) + 1, Number(today.slice(0, 4)) + 2, year, ...personal.flatMap(event => [event.year, Number(event.end.slice(0,4))]), ...data.events.flatMap(event => [event.year, Number(event.end.slice(0, 4)) || event.year])])].filter(value => value >= 1900 && value <= 2200).sort((a, b) => a - b);
+  const prefix = day || `${year}-${String(month).padStart(2, '0')}`;
+  const catalogCount = catalogDays.filter(event => event.start.startsWith(prefix)).length;
+  const upcoming = nextDate([...filtered,...privateFiltered,...catalogDays], today);
+  const years = [...new Set([2026, 2027, Number(today.slice(0, 4)) - 1, Number(today.slice(0, 4)), Number(today.slice(0, 4)) + 1, Number(today.slice(0, 4)) + 2, year, ...catalogDays.map(event => Number(event.start.slice(0, 4))), ...personal.flatMap(event => [event.year, Number(event.end.slice(0,4))]), ...data.events.flatMap(event => [event.year, Number(event.end.slice(0, 4)) || event.year])])].filter(value => value >= 1900 && value <= 2200).sort((a, b) => a - b);
   const remember = () => {
     previous.current = new Map(Array.from(agenda.current?.querySelectorAll<HTMLElement>('[data-calendar-event]') || []).map(element => {
       const rect = element.getBoundingClientRect(); return [element.dataset.calendarEvent!, { x: rect.x + scrollX, y: rect.y + scrollY }];
@@ -144,10 +156,17 @@ function CalendarView({ data, privateData }: { data: CalendarData; privateData?:
       {country && <div className="mt-3 flex flex-wrap gap-2" aria-label={'Applied filters'}><button className="flex min-h-11 items-center gap-3 rounded-lg border border-[#cbbbad] bg-muted px-3 py-2 text-[14px] text-[#594638] hover:bg-[#e8ddd1] [&_.icon]:size-4" aria-label={'Remove filter ' + (countries.find(value => value.id === country)?.name || country)} onClick={() => void update({ country: '' }).then(() => filterButton.current?.focus())}>{countries.find(value => value.id === country)?.name || country}<Icon name="close"/></button></div>}
       {privateData && saved && <button className={calendarTextButton} aria-label={'Remove saved opportunities filter'} onClick={() => void update({ saved: false }).then(() => filterButton.current?.focus())}>{'Saved opportunities'} ×</button>}
     </section>
-    <CalendarGrid  year={year} month={month} today={today} selectedDate={day} events={dated} personal={Boolean(privateData)} years={years} upcoming={upcoming} onMonth={changeMonth} onDay={selectDay} onToday={() => { const [year, month] = today.split('-').map(Number); changeMonth(year!, month!); }} onUpcoming={goUpcoming}><div className="calendar-export-row mt-2">{privateData ? <PersonalCalendarDownload filename={filename} disabled={privateData.pending || privateData.error || !dated.length} className="min-h-11 px-0 text-left text-[14px]" select={dates => [...exact,...dates.filter(event => matchesPersonal(event) && inMonth(event,year,month))]}><Icon name="download"/>{'Download this month’s dates (.ics)'}</PersonalCalendarDownload> : <button className="inline-flex min-h-11 items-center gap-[7px] py-2 text-left text-[14px] font-[650] text-[#9b3515] hover:underline disabled:opacity-50" disabled={!exact.length} onClick={() => exportDates(exact)}><Icon name="download"/>{'Download this month’s dates (.ics)'}</button>}</div></CalendarGrid>
+    <CalendarGrid  year={year} month={month} today={today} selectedDate={day} events={[...dated, ...catalogDays]} personal={Boolean(privateData)} years={years} upcoming={upcoming} onMonth={changeMonth} onDay={selectDay} onToday={() => { const [year, month] = today.split('-').map(Number); changeMonth(year!, month!); }} onUpcoming={goUpcoming}><div className="calendar-export-row mt-2">{privateData ? <PersonalCalendarDownload filename={filename} disabled={privateData.pending || privateData.error || !dated.length} className="min-h-11 px-0 text-left text-[14px]" select={dates => [...exact,...dates.filter(event => matchesPersonal(event) && inMonth(event,year,month))]}><Icon name="download"/>{'Download this month’s dates (.ics)'}</PersonalCalendarDownload> : <button className="inline-flex min-h-11 items-center gap-[7px] py-2 text-left text-[14px] font-[650] text-[#9b3515] hover:underline disabled:opacity-50" disabled={!exact.length} onClick={() => exportDates(exact)}><Icon name="download"/>{'Download this month’s dates (.ics)'}</button>}</div></CalendarGrid>
     {day && <div className="my-5 flex flex-wrap items-center justify-between gap-x-[18px] gap-y-3 rounded-xl border border-[#d4dfd2] bg-[#edf4e9] px-5 py-[18px] [@media(width<=600px)]:p-[17px]"><div className="grid min-w-0 gap-1"><strong className="text-[18px]">{formatDate(day)}</strong><span className="text-[14px] text-muted-foreground">{'Dates for your selected day'}</span></div>{privateData && <Button onClick={event => addEvent(event.currentTarget)}><Icon name="plus"/>{'Add event on this date'}</Button>}<button className={calendarTextButton} onClick={() => void update({ day: '' }).then(() => document.getElementById('calendarMonthTitle')?.focus({ preventScroll: true }))}>{'Show full month'}</button></div>}
-    {kind !== 'personal' && <section className="mt-[26px] min-w-0" aria-labelledby="calendarAgendaTitle"><div className="mt-7 mb-4 flex flex-wrap items-start justify-between gap-3"><div><h2 id="calendarAgendaTitle" className="mb-[5px] text-[1.25rem] leading-[1.25] font-bold tracking-[-.025em] [@media(width<=540px)]:text-[1.1875rem]">{'Official dates and references'}</h2><p className="text-[14px] leading-[1.6] text-muted-foreground">{day ? 'Official dates for your selected day and references for the same month.' : 'See this month’s schedules. Archived references show approximate months.'}</p></div></div>
+    {kind !== 'personal' && (!catalogCount || list.length > 0) && <section className="mt-[26px] min-w-0" aria-labelledby="calendarAgendaTitle"><div className="mt-7 mb-4 flex flex-wrap items-start justify-between gap-3"><div><h2 id="calendarAgendaTitle" className="mb-[5px] text-[1.25rem] leading-[1.25] font-bold tracking-[-.025em] [@media(width<=540px)]:text-[1.1875rem]">{'Official dates and references'}</h2><p className="text-[14px] leading-[1.6] text-muted-foreground">{day ? 'Official dates for your selected day and references for the same month.' : 'See this month’s schedules. Archived references show approximate months.'}</p></div></div>
       <div className="calendar-agenda-grid grid grid-cols-2 gap-4 [@media(760px<width<=1100px)]:grid-cols-1 [@media(width<=600px)]:grid-cols-1">{list.length ? list.map(event => <CalendarCard key={event.id} event={event}  today={today} onDownload={() => exportDates([event])} onDetail={action => { focusReturn.current = action.currentTarget; setDetail(event.programId); }}/>) : <Empty ref={emptyPanel} className="col-span-full rounded-[14px] border border-dashed border-[#cbd6c7] bg-[#f5f8f1] p-6 text-muted-foreground [@media(width<=600px)]:px-[18px] [@media(width<=600px)]:py-5"><h3 className="mb-2 text-[18px] leading-[1.4] font-bold text-[#2c4836]">{'No official dates or references for this selection.'}</h3><p className="mb-[14px] max-w-[650px] text-[14px] leading-[1.65]">{'Try another month or source.'}</p>{(query || country || kind !== 'all') ? <Button variant="outline" onClick={reset}>{'Reset filters'}</Button> : upcoming ? <Button variant="outline" onClick={goUpcoming}>{'Go to the next date'}</Button> : null}</Empty>}</div>
+    </section>}
+    {agendaRounds.length > 0 && <section aria-label="Catalog milestones" className="mt-6 grid gap-4">
+      <h2 className="text-xl font-bold">Application dates and milestones{!day && ' · All years'}</h2>
+      {agendaRounds.map(item => <section key={item.id} aria-label={item.name} className="rounded-2xl bg-card p-5 shadow-card">
+        <h3 className="text-lg font-bold">{item.name}</h3>
+        <RoundDetails rounds={item.rounds} calendar/>
+      </section>)}
     </section>}
     {kind !== 'official' && <section className="calendar-personal-section mt-[26px] min-w-0" aria-labelledby="calendarPersonalTitle"><div className="mt-7 mb-4 flex flex-wrap items-start justify-between gap-3"><div className="min-w-0 flex-1 [@media(width<=760px)]:basis-full"><h2 id="calendarPersonalTitle" className="mb-[5px] text-[1.25rem] leading-[1.25] font-bold tracking-[-.025em] [@media(width<=540px)]:text-[1.1875rem]">{'Your personal dates'}</h2><p className="text-[14px] leading-[1.6] text-muted-foreground">{'Events you add, unfinished tasks, and plan targets.'}</p></div>{addAction('min-h-11 text-[14px]',false,addButton)}</div>
       {privateData?.pending && <p role="status">{'Loading personal dates…'}</p>}
@@ -159,7 +178,7 @@ function CalendarView({ data, privateData }: { data: CalendarData; privateData?:
     <Footer />
     {downloadMessage && <DownloadFeedback key={downloadMessage.sequence} message={downloadMessage.message}/>}
     {privateData && <><Dialog open={editor !== null} onOpenChange={open => { if (!open) setEditor(null); }}>{editor && <EventEditor key={editor.id} sessionId={privateData.sessionId} account={account} eventId={editor.id} event={editor.event} date={editor.date} finalFocus={focusReturn} onSaved={date => { if (currentEditor.current !== editor) return; if (editor.event && editor.event.date !== date) focusReturn.current = addButton.current; goToSavedDate(date); setEditor(null); setAnnouncement('Event saved.'); }}/>}</Dialog><Dialog open={removing !== null} onOpenChange={open => { if (!open) setRemoving(null); }}>{removing && <EventDelete key={removing.event.id} sessionId={privateData.sessionId} account={account} event={removing.event} finalFocus={focusReturn} onSaved={() => { if (currentRemoving.current !== removing) return; focusReturn.current = addButton.current; setRemoving(null); setAnnouncement('Event removed.'); }}/>}</Dialog><Dialog open={taskEditor !== null} onOpenChange={open => { if (!open) setTaskEditor(null); }}>{taskEditor && <TaskEditor key={taskEditor.task.id} sessionId={privateData.sessionId} account={account} taskId={taskEditor.task.id} task={taskEditor.task} finalFocus={focusReturn} onSaved={task => { if (currentTaskEditor.current !== taskEditor) return; if (task.completed || !task.dueDate || task.dueDate !== taskEditor.task.dueDate) focusReturn.current = addButton.current; if (!task.completed && task.dueDate) goToSavedDate(task.dueDate); setTaskEditor(null); setAnnouncement('Task saved.'); }}/>}</Dialog></>}
-    <p role="status" className="sr-only">{announcement} {`${list.length + personalList.length} dates and references`}{day ? ` · ${formatDate(day)}` : ''}</p>
+    <p role="status" className="sr-only">{announcement} {`${list.length + personalList.length + catalogCount} dates and references`}{day ? ` · ${formatDate(day)}` : ''}</p>
     <Dialog open={detail !== null} onOpenChange={open => { if (!open) setDetail(null); }}>{detail && <OpportunityDetail id={detail} finalFocus={focusReturn} onCalendar={() => setDetail(null)}/>}</Dialog>
   </div>;
 }

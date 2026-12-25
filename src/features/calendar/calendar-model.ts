@@ -1,3 +1,4 @@
+import type { ApplicationRound } from '../catalog/yaml-source';
 import { calendarDate, calendarSource } from './calendar-source';
 
 export const validDate = (value: unknown): value is string => calendarDate.safeParse(value).success;
@@ -5,6 +6,17 @@ export function normalizeCalendar(raw: unknown) {
   return calendarSource.array().parse(raw).map(event => ({ ...event, start: event.kind === 'official' ? event.start! : '', end: event.kind === 'official' ? event.end || event.start! : '', months: event.kind === 'reference' ? event.months! : [] }));
 }
 export type CalendarEvent = ReturnType<typeof normalizeCalendar>[number];
+// Only confirmed days can mark the grid. Keep partial and disputed dates in the agenda.
+export function roundDays(round: ApplicationRound) {
+  return [round, ...round.routes ?? []].flatMap(record => {
+    if (record.verification.status !== 'confirmed') return [];
+    const dates = 'officialExistenceSources' in record
+      ? [record.applicationWindow?.opens, record.applicationWindow?.closes, record.studyIntake]
+      : [record.opens, record.deadline];
+    dates.push(...record.milestones?.flatMap(item => 'period' in item ? [item.period.start, item.period.end] : [item.date]) ?? []);
+    return dates.map(value => typeof value === 'string' ? value : value?.date).filter(validDate);
+  });
+}
 export function localToday(date = new Date()) {
   return `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, '0')}-${String(date.getDate()).padStart(2, '0')}`;
 }

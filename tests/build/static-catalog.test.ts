@@ -35,7 +35,10 @@ test('keeps historical Round terms and scoped IDs when a later Round changes', (
   await cp(roundsFixture, source, { recursive: true });
   const first = await publishRounds(source, output);
   expect(first.rounds('oxford-graduate')).toMatchObject([{ id: '2024', name: 'Sample 2024 admission', verification: { status: 'unconfirmed' } }]);
-  const [past, later] = first.rounds('commonwealth-masters');
+  const [past, later, rolling] = first.rounds('commonwealth-masters');
+  expect(rolling).toMatchObject({ rolling: true, applicationWindow: { opens: { date: '2030-07-01', time: '09:00', timeZone: 'Asia/Tokyo' } },
+    milestones: [{ name: 'Interviews', period: { start: '2030-07-02', end: '2030-07-05' } }, { name: 'Results', date: '2030-08' }] });
+  expect(rolling.routes[0].milestones).toEqual([{ name: 'Orientation', date: '2031' }, { name: 'Final review', period: { start: '2030-09' } }, { name: 'Award ceremony' }]);
   expect(past).toMatchObject({ id: '2024', eligibility: 'Final-year students', funding: 'Tuition only', documents: ['Transcript', 'Reference letter'], selectionProcess: 'Panel review' });
   expect(past.verification).toMatchObject({ status: 'confirmed', lastCheckedAt: '2023-10-15', lastVerifiedAt: '2023-10-12' });
   expect(past.routes).toMatchObject([
@@ -64,6 +67,15 @@ test('rejects duplicate, unannounced or invalid Rounds without replacing the las
   const previous = await files(output);
   for (const [file, record] of [
     ['award.yml', round],
+    ['other.yaml', { ...round, milestones: [{ name: 'Review', period: { start: '2027', end: '2026-11' } }] }],
+    ['other.yaml', { ...round, milestones: [{ name: 'Review', date: { date: '2026-02-29' } }] }],
+    ['other.yaml', { ...round, routes: [{ ...route, milestones: [{ name: 'Interview', date: { date: '2026-03-08', time: '02:30', timeZone: 'America/New_York' } }] }] }],
+    ['other.yaml', { ...round, studyIntake: { date: '2026', timeZone: 'Invalid/Zone' } }],
+    ['other.yaml', { ...round, studyIntake: { date: '2026', timeZone: '2026-09-01T12:00+01:00' } }],
+    ['other.yaml', { ...round, routes: [{ ...route, opens: '2026-08', deadline: '2026-07' }] }],
+    ['other.yaml', { ...round, applicationWindow: {
+      opens: { date: '2026-07-01', time: '08:00', timeZone: 'UTC' }, closes: { date: '2026-07-01', time: '12:00', timeZone: 'Asia/Tokyo' },
+    } }],
     ['other.yaml', { ...round, officialExistenceSources: undefined }],
     ['other.yaml', { ...round, officialExistenceSources: [] }],
     ['other.yaml', { ...round, studentNotes: 'PRIVATE_SENTINEL' }],

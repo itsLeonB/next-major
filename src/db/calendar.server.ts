@@ -6,6 +6,8 @@ import { z } from 'zod';
 import { catalogDocuments, opportunities } from './schema';
 import { publicOpportunity } from './catalog.server';
 import { countrySource } from '../features/catalog/source';
+import { staticCatalog } from '../features/catalog/static-catalog';
+import { readStaticOpportunity } from '../features/catalog/static-catalog.server';
 import { normalizeCalendar } from '../features/calendar/calendar-model';
 
 export async function readCalendar() {
@@ -29,6 +31,18 @@ export async function readCalendar() {
       opportunity: { id: p.id, name: p.name, provider: p.provider, countryID: p.countryID, country: p.country,
         logoPath: p.logoPath, logoLabel: p.logoLabel, logoDark: p.logoDark } };
   });
-  return { events: items, opportunities: rows.map(row => { const p = publicOpportunity(row); return { id: p.id, name: p.name }; }), countries: Object.entries(countries).filter(([id]) => items.some(event => event.opportunity.countryID === id)).map(([id, country]) => ({ id, name: country.en })) };
+  const schedules = await Promise.all(staticCatalog.filter(item => item.catalogSummary?.hasRounds).map(async item => {
+    const rounds = (await readStaticOpportunity(item.id))?.catalog?.rounds;
+    if (!rounds) throw new Error('Calendar Rounds unavailable');
+    return { id: item.id, name: item.name, provider: item.provider, destinations: item.catalogSummary!.destinations, rounds };
+  }));
+  const names = new Map(rows.map(row => [row.id, publicOpportunity(row).name]));
+  for (const item of staticCatalog) names.set(item.id, item.name);
+  return {
+    schedules, events: items, opportunities: Array.from(names, ([id, name]) => ({ id, name })),
+    countries: Object.entries(countries)
+      .filter(([id]) => items.some(event => event.opportunity.countryID === id) || schedules.some(item => item.destinations.includes(id)))
+      .map(([id, country]) => ({ id, name: country.en })),
+  };
 }
 export type PublicCalendarEvent = Awaited<ReturnType<typeof readCalendar>>['events'][number];
