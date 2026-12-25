@@ -229,6 +229,11 @@ test('publishes typed retained facts only when their content matches the owning 
     const write = (previous: unknown) => writeFile(join(dir, 'award.yaml'), JSON.stringify({ ...round, [field]: actual, verification: disputed(field, previous, actual, other) }));
     await write(actual);
     expect((await publishRounds(source, output)).rounds('chevening')[0].verification.conflicts[0].previousValue).toEqual(actual);
+    if (field === 'applicationWindow' || field === 'milestones') {
+      const equivalent = field === 'applicationWindow' ? { opens: { date: '2030' } } : [{ name: 'Review', date: { date: '2030' } }];
+      await write(equivalent);
+      expect((await publishRounds(source, output)).rounds('chevening')[0].verification.conflicts[0].previousValue).toEqual(equivalent);
+    }
     await write(other);
     expect((await build(source, output)).code).not.toBe(0);
     await write(String(actual));
@@ -238,6 +243,41 @@ test('publishes typed retained facts only when their content matches the owning 
   await writeFile(join(dir, 'award.yaml'), JSON.stringify({ ...round, documents,
     verification: disputed('documents', documents, documents, documents) }));
   expect((await build(source, output)).code).not.toBe(0);
+}));
+
+test('requires conflicting claims to match the disputed field even without a prior fact', () => fixture(async (source, output) => {
+  const urls = ['https://a.example/', 'https://b.example/'];
+  const dir = join(source, 'scholarships/chevening/rounds');
+  await mkdir(dir);
+  const write = (field: string, first: unknown, second: unknown) => writeFile(join(dir, 'award.yaml'), JSON.stringify({
+    name: 'Award', officialExistenceSources: urls, rolling: false,
+    verification: { status: 'conflicting', sourceUrls: urls, officialSourceUrls: urls,
+      conflicts: [{ field, claims: [{ sourceUrl: urls[0], value: first }, { sourceUrl: urls[1], value: second }] }] },
+  }));
+  await write('rolling', false, true);
+  const published = await publishRounds(source, output);
+  expect(published.rounds('chevening')[0].rolling).toBe(false);
+  const day = '2030-07-04';
+  const timed = { date: day, time: '09:00', timeZone: 'Asia/Tokyo' };
+  for (const other of ['2030-07', '2030-07-05', timed]) {
+    await write('applicationWindow.closes', day, other);
+    expect((await build(source, output)).code).toBe(0);
+  }
+  await write('studyIntake', timed, { ...timed, timeZone: 'UTC' });
+  expect((await build(source, output)).code).toBe(0);
+  const previous = await files(output);
+  for (const [field, first, second] of [
+    ['applicationWindow.closes', day, { date: day }], ['studyIntake', '2030', { date: '2030' }],
+    ['applicationWindow', { closes: day }, { closes: { date: day } }],
+    ['milestones', [{ name: 'Review', date: day }], [{ name: 'Review', date: { date: day } }]],
+    ['milestones', [{ name: 'Review', period: { start: day } }], [{ name: 'Review', period: { start: { date: day } } }]],
+    ['rolling', false, 'false'], ['documents', ['Passport'], 'Transcript'],
+    ['studyIntake', '2030', 'not a date'], ['constructor', 'A', 'B'], ['deadline', '2030', '2031'],
+  ] as const) {
+    await write(field, first, second);
+    expect((await build(source, output)).code).not.toBe(0);
+    expect(await files(output)).toEqual(previous);
+  }
 }));
 
 test('publishes retained Round and Route dates only at their original precision, time and zone', () => fixture(async (source, output) => {

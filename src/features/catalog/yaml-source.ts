@@ -71,7 +71,6 @@ export const verification = z.strictObject({
   for (const conflict of value.conflicts ?? []) {
     const urls = conflict.claims.map(claim => new URL(claim.sourceUrl).href);
     if (new Set(urls).size < 2 || urls.some(url => !official.has(url))) context.addIssue({ code: 'custom', message: 'Conflict claims require two distinct official sources' });
-    if (conflict.claims.every(claim => isDeepStrictEqual(claim.value, conflict.claims[0]!.value))) context.addIssue({ code: 'custom', message: 'Conflict claims must disagree' });
   }
   if (value.lastCheckOutcome && !value.lastCheckedAt) context.addIssue({ code: 'custom', message: 'A check outcome requires a check date' });
   if (value.lastCheckOutcome === 'verified' && (value.status !== 'confirmed' || value.lastVerifiedAt !== value.lastCheckedAt)) context.addIssue({ code: 'custom', message: 'Successful official verification requires confirmed status and matching dates' });
@@ -79,27 +78,35 @@ export const verification = z.strictObject({
   if (value.lastVerifiedAt && (!value.lastCheckedAt || value.lastVerifiedAt > value.lastCheckedAt)) context.addIssue({ code: 'custom', message: 'Verification cannot be after the last check' });
 });
 export type Verification = z.infer<typeof verification>;
-function retainsPriorFacts(record: {
-  verification: Verification;
-  applicationWindow?: { opens?: PublishedDate; closes?: PublishedDate };
-  [key: string]: unknown;
-}) {
-  return record.verification.conflicts?.every(({ field, previousValue }) => {
+// Compare validated facts only. A bare date and { date } publish the same precision.
+function comparable(value: unknown): unknown {
+  if (Array.isArray(value)) return value.map(comparable);
+  if (!value || typeof value !== 'object') return value;
+  const entries = Object.entries(value);
+  if (entries.length === 1 && entries[0]![0] === 'date') return entries[0]![1];
+  return Object.fromEntries(entries.map(([key, item]) => [key, comparable(item)]));
+}
+function validConflicts(shape: Record<string, z.ZodType>) {
+  return (record: {
+    verification: Verification;
+    applicationWindow?: { opens?: PublishedDate; closes?: PublishedDate };
+    [key: string]: unknown;
+  }) => record.verification.conflicts?.every(({ field, previousValue, claims }) => {
     const key = field.charAt(0).toLowerCase() + field.slice(1);
     const nested = key === 'applicationWindow.opens' || key === 'applicationWindow.closes';
-    if (nested && !Object.hasOwn(record, 'officialExistenceSources')) return false;
+    if (!Object.hasOwn(shape, nested ? 'applicationWindow' : key)) return false;
+    const schema = nested ? publishedDate : shape[key]!;
+    if (!claims.every(claim => schema.safeParse(claim.value).success)) return false;
+    const first = comparable(claims[0]!.value);
+    if (claims.every(claim => isDeepStrictEqual(comparable(claim.value), first))) return false;
     if (previousValue === undefined) return true;
     const current = key === 'applicationWindow.opens' ? record.applicationWindow?.opens
       : key === 'applicationWindow.closes' ? record.applicationWindow?.closes
       : Object.hasOwn(record, key) ? record[key] : undefined;
-    if (isDeepStrictEqual(current, previousValue)) return true;
-    if (!nested && key !== 'studyIntake' && key !== 'opens' && key !== 'deadline') return false;
-    const date = typeof current === 'string' ? { date: current } : current;
-    const prior = typeof previousValue === 'string' ? { date: previousValue } : previousValue;
-    return isDeepStrictEqual(date, prior);
+    return schema.safeParse(previousValue).success && isDeepStrictEqual(comparable(current), comparable(previousValue));
   }) ?? true;
 }
-const retainedFactError = 'A disputed field must retain its previous value';
+const conflictError = 'Claims must disagree on a valid field and retain its previous value';
 
 // Round existence needs its own official evidence, even when the record's facts conflict.
 const roundEvidence = z.strictObject({
@@ -109,26 +116,28 @@ const roundEvidence = z.strictObject({
 function applicationBounds(opens?: PublishedDate, closes?: PublishedDate) {
   return { opens: opens && bounds(opens), closes: closes && bounds(closes) };
 }
-const route = z.strictObject({
+const routeFields = z.strictObject({
   ...schedule, id: sourceID, name: text, requirements: text.optional(), verification,
   opens: publishedDate.optional(), deadline: publishedDate.optional(),
-}).refine(({ opens, deadline }) => ordered(opens, deadline), 'Route deadline precedes opening')
-  .refine(retainsPriorFacts, retainedFactError)
+}).refine(({ opens, deadline }) => ordered(opens, deadline), 'Route deadline precedes opening');
+const route = routeFields.refine(validConflicts(routeFields.shape), conflictError)
   .transform(route => ({ ...route, applicationBounds: applicationBounds(route.opens, route.deadline) }));
-export const roundRecord = roundEvidence.extend({
+const roundFields = roundEvidence.extend({
   ...schedule, name: text,
   applicationWindow: applicationWindow.optional(),
   studyIntake: publishedDate.optional(),
   routes: z.array(route).refine(routes => new Set(routes.map(route => route.id)).size === routes.length, 'Duplicate Route ID').optional(),
   eligibility: text.optional(), funding: text.optional(), documents: z.array(text).optional(), selectionProcess: text.optional(),
-}).refine(retainsPriorFacts, retainedFactError).transform(round => ({ ...round, applicationBounds: applicationBounds(round.applicationWindow?.opens, round.applicationWindow?.closes) }));
+});
+export const roundRecord = roundFields.refine(validConflicts(roundFields.shape), conflictError).transform(round => ({ ...round, applicationBounds: applicationBounds(round.applicationWindow?.opens, round.applicationWindow?.closes) }));
 export type ApplicationRound = z.infer<typeof roundRecord> & { id: string };
 
-export const providerRecord = z.strictObject({
+const providerFields = z.strictObject({
   name: text, website: httpsURL, country: sourceID.optional(), description: text.optional(), verification,
   logo: assetName.optional(),
   university: university.optional(),
-}).refine(retainsPriorFacts, retainedFactError);
+});
+export const providerRecord = providerFields.refine(validConflicts(providerFields.shape), conflictError);
 const admission = z.strictObject({
   name: text, primaryProvider: sourceID, additionalProviders: z.array(sourceID).optional(),
   destinations: z.array(sourceID).min(1), destinationsComplete: z.boolean().default(false),
@@ -137,14 +146,15 @@ const admission = z.strictObject({
   levels: z.array(z.enum(['S1', 'S2', 'S3'])).min(1),
   logo: assetName.optional(),
 });
-export const admissionRecord = admission.refine(retainsPriorFacts, retainedFactError);
-export const scholarshipRecord = admission.extend({
+export const admissionRecord = admission.refine(validConflicts(admission.shape), conflictError);
+const scholarship = admission.extend({
   funding: text,
   eligibleUniversities: z.array(sourceID).optional(),
   eligibleUniversitiesComplete: z.boolean().default(false),
   relatedAdmissions: z.array(sourceID).optional(),
   applicationMethod: z.enum(['separate-application', 'automatic-consideration', 'nomination', 'unknown']),
-}).refine(retainsPriorFacts, retainedFactError);
+});
+export const scholarshipRecord = scholarship.refine(validConflicts(scholarship.shape), conflictError);
 export type Provider = z.infer<typeof providerRecord> & { id: string };
 export type Scholarship = z.infer<typeof scholarshipRecord> & { id: string; kind: 'scholarship' };
 export type Admission = z.infer<typeof admissionRecord> & { id: string; kind: 'admission' };
