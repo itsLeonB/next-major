@@ -5,12 +5,37 @@ const text = z.string().trim().min(1);
 export const verification = z.strictObject({
   status: z.enum(['confirmed', 'unconfirmed', 'conflicting']),
   sourceUrls: z.array(httpsURL).min(1),
+  // Unclassified evidence stays secondary; a related record cannot confirm this one.
+  officialSourceUrls: z.array(httpsURL).default([]),
+  conflicts: z.array(z.strictObject({
+    field: text, previousValue: text.optional(),
+    claims: z.array(z.strictObject({ sourceUrl: httpsURL, value: text })).min(2),
+  })).min(1).optional(),
+  lastCheckOutcome: z.enum(['unchanged', 'failed', 'verified', 'conflicting']).optional(),
   lastCheckedAt: z.iso.date().optional(),
   lastVerifiedAt: z.iso.date().optional(),
 }).superRefine((value, context) => {
-  if (value.status === 'conflicting' && new Set(value.sourceUrls.map(url => URL.parse(url)?.href)).size < 2) context.addIssue({ code: 'custom', message: 'Conflicting evidence requires two distinct source URLs' });
+  const sources = new Set(value.sourceUrls.map(url => new URL(url).href));
+  if (value.officialSourceUrls.some(url => !sources.has(new URL(url).href))) context.addIssue({ code: 'custom', message: 'Official evidence must also appear in sourceUrls' });
+  if (value.status === 'confirmed' && !value.officialSourceUrls.length) context.addIssue({ code: 'custom', message: 'Confirmation requires official evidence for this record' });
+  if (value.status === 'conflicting' && new Set(value.officialSourceUrls.map(url => new URL(url).href)).size < 2) context.addIssue({ code: 'custom', message: 'Conflicting evidence requires two distinct official source URLs' });
+  if (value.conflicts && value.status !== 'conflicting') context.addIssue({ code: 'custom', message: 'Disputed facts require conflicting status' });
+  for (const conflict of value.conflicts ?? []) {
+    const urls = conflict.claims.map(claim => new URL(claim.sourceUrl).href);
+    if (new Set(urls).size < 2 || urls.some(url => !sources.has(url))) context.addIssue({ code: 'custom', message: 'Conflict claims require two distinct cited sources' });
+    if (new Set(conflict.claims.map(claim => claim.value)).size < 2) context.addIssue({ code: 'custom', message: 'Conflict claims must disagree' });
+  }
+  if (value.lastCheckOutcome && !value.lastCheckedAt) context.addIssue({ code: 'custom', message: 'A check outcome requires a check date' });
+  if (value.lastCheckOutcome === 'verified' && (value.status !== 'confirmed' || value.lastVerifiedAt !== value.lastCheckedAt)) context.addIssue({ code: 'custom', message: 'Successful official verification requires confirmed status and matching dates' });
+  if (value.lastCheckOutcome === 'conflicting' && value.status !== 'conflicting') context.addIssue({ code: 'custom', message: 'Conflicting check requires conflicting status' });
   if (value.lastVerifiedAt && (!value.lastCheckedAt || value.lastVerifiedAt > value.lastCheckedAt)) context.addIssue({ code: 'custom', message: 'Verification cannot be after the last check' });
 });
+export type Verification = z.infer<typeof verification>;
+// Round existence needs its own official evidence, even when the record's facts conflict.
+export const roundEvidence = z.strictObject({
+  officialExistenceSources: z.array(httpsURL).min(1), verification,
+});
+
 export const providerRecord = z.strictObject({
   name: text, website: httpsURL, country: sourceID.optional(), description: text.optional(), verification,
   logo: assetName.optional(),

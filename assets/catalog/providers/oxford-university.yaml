@@ -18,6 +18,8 @@ university:
       source: https://www.timeshighereducation.com/world-university-rankings/university-oxford
 verification:
   status: unconfirmed
+  officialSourceUrls:
+    - https://www.ox.ac.uk/
   sourceUrls:
     - https://www.ox.ac.uk/
     - https://www.topuniversities.com/universities/university-oxford
