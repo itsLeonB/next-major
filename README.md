@@ -9,6 +9,22 @@
 - A maintainer checks evidence before merging agent updates to catch unsupported claims.
 - [Catalog review rationale](docs/adr/0003-catalog-management.md): review without a separate content management system.
 
+## Review a Catalog proposal
+
+From the repository root, compare the target branch with the proposal:
+
+```sh
+bun run catalog:review origin/main HEAD /tmp/catalog-review
+```
+
+Replace `origin/main` with the proposal’s target branch. Fetch current refs before each review, then rerun when either ref changes. The command resolves both refs to exact commits; it ignores uncommitted files and commit messages. No automatic review workflow exists in this repository.
+
+Read `/tmp/catalog-review/report.md` and its linked `raw.diff` before approval. `report.json` has `schemaVersion: 1`, exact `base` and `head` commits, validation results and uncapped change lists. Each field uses a JSON Pointer, old/new values and the nearest record’s evidence, including check dates. Array paths use zero-based indexes; `present: false` means absent, not `null`.
+
+Additions, removals, identity changes, factual edits and verification-only edits have separate lists. The conflicts list also includes changes from other lists when either version contains conflicting evidence. Git-detected file renames identify identity changes; unmatched moves remain explicit removals and additions. Full before/after records and the raw diff retain the source details. Generated assets do not form part of the source comparison.
+
+Exit `0` means both complete Catalogs pass the publication validator. Exit `1` means validation or command failure: check the report’s errors or command stderr. Reports never publish assets or use production credentials. `bun run build` also validates the complete working Catalog through `scripts/prepare-assets.ts` before publication.
+
 ## What local checks cannot prove
 
 - Mock sign-in checks app behavior, not real identity verification or email delivery.

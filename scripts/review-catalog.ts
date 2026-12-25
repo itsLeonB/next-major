@@ -1,0 +1,125 @@
+import { mkdir, mkdtemp, rm, writeFile } from 'node:fs/promises';
+import { tmpdir } from 'node:os';
+import { dirname, join, resolve } from 'node:path';
+import { isDeepStrictEqual } from 'node:util';
+import { parse } from 'yaml';
+import { buildCatalog } from './build-catalog';
+
+type Value = null | boolean | number | string | Value[] | { [key: string]: Value };
+type Evidence = Value | undefined;
+type Side = { present: boolean; value?: Value; evidence?: Evidence };
+type Field = { path: string; before: Side; after: Side };
+type Change = { beforePath: string | null; afterPath: string | null; before: Value; after: Value; fields: Field[] };
+function json(value: unknown) { return JSON.stringify(value, null, 2).replaceAll('`', '\\u0060'); }
+const catalog = 'assets/catalog';
+const paths = [catalog, `:(exclude)${catalog}/generated`];
+
+async function git(...args: string[]) {
+  const child = Bun.spawn(['git', ...args], { stdout: 'pipe', stderr: 'pipe' });
+  const [stdout, stderr, code] = await Promise.all([new Response(child.stdout).text(), new Response(child.stderr).text(), child.exited]);
+  if (code) throw new Error(`git ${args[0]} failed: ${stderr}`);
+  return stdout;
+}
+function object(value: Value | undefined): value is { [key: string]: Value } {
+  return value !== null && typeof value === 'object' && !Array.isArray(value);
+}
+function fields(before: Value | undefined, after: Value | undefined, path = '', oldEvidence?: Evidence, newEvidence?: Evidence): Field[] {
+  if (isDeepStrictEqual(before, after)) return [];
+  if (object(before) && before.verification) oldEvidence = before.verification;
+  if (object(after) && after.verification) newEvidence = after.verification;
+  if ((object(before) || before === undefined) && (object(after) || after === undefined) && (before || after)) {
+    const keys = [...new Set([...Object.keys(before ?? {}), ...Object.keys(after ?? {})])].sort();
+    if (keys.length) return keys.flatMap(key => fields(before?.[key], after?.[key], `${path}/${key.replaceAll('~', '~0').replaceAll('/', '~1')}`, oldEvidence, newEvidence));
+  }
+  if ((Array.isArray(before) || before === undefined) && (Array.isArray(after) || after === undefined) && (before || after)) {
+    const length = Math.max(before?.length ?? 0, after?.length ?? 0);
+    if (length) return Array.from({ length }, (_, index) => fields(before?.[index], after?.[index], `${path}/${index}`, oldEvidence, newEvidence)).flat();
+  }
+  const side = (value: Value | undefined, evidence: Evidence): Side => value === undefined ? { present: false } : { present: true, value, evidence };
+  return [{ path, before: side(before, oldEvidence), after: side(after, newEvidence) }];
+}
+function conflicting(value: Value | undefined): boolean {
+  if (!value || typeof value !== 'object') return false;
+  if (object(value) && object(value.verification) && value.verification.status === 'conflicting') return true;
+  return Object.values(value).some(conflicting);
+}
+function identity(path: string) {
+  return path.replace(/\.ya?ml$/, '').replace(/\/opportunity$/, '');
+}
+
+async function snapshot(revision: string, directory: string) {
+  const records = new Map<string, Value>();
+  const errors: string[] = [];
+  const tree = await git('ls-tree', '-r', '-z', revision, '--', catalog);
+  for (const entry of tree.split('\0').filter(Boolean)) {
+    const separator = entry.indexOf('\t');
+    const meta = entry.slice(0, separator);
+    const path = entry.slice(separator + 1);
+    if (path.startsWith(`${catalog}/generated/`)) continue;
+    if (!meta.startsWith('100644 ') && !meta.startsWith('100755 ')) {
+      errors.push(`${path}: expected a regular file`);
+      continue;
+    }
+    const raw = await git('show', `${revision}:${path}`);
+    const target = join(directory, path);
+    await mkdir(dirname(target), { recursive: true });
+    await writeFile(target, raw);
+    if (/\.ya?ml$/.test(path)) {
+      try { records.set(path, parse(raw, { uniqueKeys: true }) as Value); }
+      catch (error) { errors.push(`${path}: ${String(error)}`); }
+    }
+  }
+  try { await buildCatalog(join(directory, catalog), join(directory, 'validated')); }
+  catch (error) { errors.push(String(error)); }
+  return { records, validation: { valid: errors.length === 0, errors } };
+}
+
+export async function reviewCatalog(baseRef: string, headRef: string, output: string) {
+  // Pin both refs before reading any content; never execute code from a proposal.
+  const base = (await git('rev-parse', '--verify', '--end-of-options', `${baseRef}^{commit}`)).trim();
+  const head = (await git('rev-parse', '--verify', '--end-of-options', `${headRef}^{commit}`)).trim();
+  const scratch = await mkdtemp(join(tmpdir(), 'nextmajor-review-'));
+  try {
+    const old = await snapshot(base, join(scratch, 'base'));
+    const next = await snapshot(head, join(scratch, 'head'));
+    const raw = await git('diff', '--binary', '--full-index', '--no-ext-diff', '--no-textconv', '--find-renames', '-l0', base, head, '--', ...paths);
+    const names = (await git('diff', '--name-status', '-z', '--find-renames', '-l0', base, head, '--', ...paths)).split('\0');
+    const renames = new Map<string, string>();
+    for (let i = 0; i < names.length && names[i];) {
+      const status = names[i++]!;
+      const from = names[i++]!;
+      if (status.startsWith('R')) renames.set(from, names[i++]!);
+    }
+    const groups = { additions: [] as Change[], removals: [] as Change[], identityChanges: [] as Change[], conflicts: [] as Change[], verificationOnly: [] as Change[], modifications: [] as Change[] };
+    const used = new Set(renames.values());
+    for (const path of [...new Set([...old.records.keys(), ...next.records.keys()])].sort()) {
+      if (used.has(path)) continue;
+      const newPath = renames.get(path) ?? path;
+      if (newPath !== path) used.add(newPath);
+      const before = old.records.get(path);
+      const after = next.records.get(newPath);
+      const changes = fields(before, after);
+      const renamed = identity(path) !== identity(newPath);
+      if (!changes.length && !renamed) continue;
+      const entry = { beforePath: before === undefined ? null : path, afterPath: after === undefined ? null : newPath, before: before ?? null, after: after ?? null, fields: changes };
+      const group = renamed ? 'identityChanges' : before === undefined ? 'additions' : after === undefined ? 'removals' : changes.every(field => field.path.split('/').includes('verification')) ? 'verificationOnly' : 'modifications';
+      groups[group].push(entry);
+      if (conflicting(before) || conflicting(after)) groups.conflicts.push(entry);
+    }
+    const report = { schemaVersion: 1, base, head, rawDiff: 'raw.diff', validation: { base: old.validation, head: next.validation }, ...groups };
+    await mkdir(output, { recursive: true });
+    await writeFile(join(output, 'raw.diff'), raw);
+    await writeFile(join(output, 'report.json'), JSON.stringify(report, null, 2) + '\n');
+    await writeFile(join(output, 'report.md'), `# Catalog review\n\nBase: \`${base}\`\n\nHead: \`${head}\`\n\n[Raw diff](raw.diff) · [Full report](report.json)\n\n` +
+      `Validation: ${old.validation.valid && next.validation.valid ? 'PASS' : 'FAIL: do not publish'}\n\n` +
+      Object.entries(report.validation).map(([side, result]) => `## ${side} validation\n\n${result.valid ? 'PASS' : '````json\n' + json(result.errors) + '\n````'}\n\n`).join('') +
+      Object.entries(groups).map(([name, entries]) => `## ${name} (${entries.length})\n\n` + entries.map(entry => '````json\n' + json(entry) + '\n````\n\n').join('')).join(''));
+    return old.validation.valid && next.validation.valid;
+  } finally { await rm(scratch, { recursive: true, force: true }); }
+}
+
+if (import.meta.main) {
+  const [base, head, output] = process.argv.slice(2);
+  if (!base || !head || !output || process.argv.length !== 5) throw new Error('Usage: bun run catalog:review <base> <head> <output-directory>');
+  if (!await reviewCatalog(base, head, resolve(output))) process.exitCode = 1;
+}
