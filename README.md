@@ -11,6 +11,8 @@
 
 ## Review a Catalog proposal
 
+Start `/manage-catalog` with an operation (`discover`, `update` or `verify`), research scope and target branch. The [manage-catalog skill](.agents/skills/manage-catalog/SKILL.md) guides evidence collection, check dates and review handoff. Agents propose; either maintainer reviews and merges.
+
 From the repository root, compare the target branch with the proposal:
 
 ```sh

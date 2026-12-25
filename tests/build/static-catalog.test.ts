@@ -135,6 +135,54 @@ test('reports nested fields, evidence, identities, removals, conflicts and verif
   expect(rechecked.verificationOnly).toHaveLength(1);
 }), 15000);
 
+test('demonstrates manage-catalog discovery, correction, conflict and no-change proposals through actual revisions', async () => {
+  const proposals = JSON.parse(await readFile('tests/fixtures/catalog-proposals.json', 'utf8'));
+  const root = await mkdtemp(join(tmpdir(), 'nextmajor-proposals-'));
+  const output = join(root, 'review');
+  try {
+    await git(root, 'init', '-q');
+    const revisions: string[] = [];
+    for (const [name, records] of Object.entries(proposals)) {
+      for (const [path, record] of Object.entries(records as Record<string, unknown>)) {
+        const target = join(root, 'assets/catalog', path);
+        await mkdir(join(target, '..'), { recursive: true });
+        await writeFile(target, JSON.stringify(record, null, 2));
+      }
+      revisions.push(await commit(root, name));
+    }
+    const [base, head] = revisions as [string, string];
+    expect(await review(root, base, head, output)).toMatchObject({ code: 0, stderr: '' });
+    const report = JSON.parse(await readFile(join(output, 'report.json'), 'utf8'));
+    expect(report).toMatchObject({ schemaVersion: 1, base, head, validation: { base: { valid: true }, head: { valid: true } }, removals: [], identityChanges: [] });
+    expect(report.additions).toHaveLength(2);
+    const university = report.additions.find((entry: { afterPath: string }) => entry.afterPath.endsWith('/sakura.yaml'));
+    expect(university.after).toMatchObject({ name: 'さくら大学', description: 'A university in Japan.', website: 'https://sakura.example.jp/大学', university: {} });
+    expect(university.fields.find((field: { path: string }) => field.path === '/description').after.evidence).toMatchObject({ status: 'confirmed', sourceUrls: ['https://sakura.example.jp/大学'], lastVerifiedAt: '2026-02-02' });
+    const lead = report.additions.find((entry: { afterPath: string }) => entry.afterPath.includes('/scholarships/lead/'));
+    expect(lead.after.verification).toMatchObject({ status: 'unconfirmed', officialSourceUrls: [], sourceUrls: ['https://news.example/award'] });
+    expect(lead.after.verification.lastVerifiedAt).toBeUndefined();
+    expect(report.modifications).toHaveLength(1);
+    expect(report.modifications[0].fields).toContainEqual({ path: '/funding', before: { present: true, value: 'Full funding', evidence: proposals.base['scholarships/example-award/opportunity.yaml'].verification }, after: { present: true, value: 'Tuition only', evidence: proposals.proposal['scholarships/example-award/opportunity.yaml'].verification } });
+    expect(report.conflicts).toHaveLength(1);
+    const conflict = report.conflicts[0];
+    expect(conflict.before.applicationWindow.closes).toBe('2026-03-01');
+    expect(conflict.after.applicationWindow.closes).toBe('2026-03-01');
+    expect(conflict.after.verification).toMatchObject({ status: 'conflicting', lastCheckOutcome: 'conflicting', lastCheckedAt: '2026-02-02', lastVerifiedAt: '2026-01-01', conflicts: [{ field: 'applicationWindow.closes', previousValue: '2026-03-01', claims: [{ sourceUrl: 'https://provider.example/ja/round', value: '2026-03-02' }, { sourceUrl: 'https://provider.example/en/round', value: '2026-03-03' }] }] });
+    expect(report.verificationOnly).toHaveLength(3);
+    const checked = report.verificationOnly.find((entry: { afterPath: string }) => entry.afterPath.endsWith('/agency.yaml'));
+    expect(checked.after.verification).toMatchObject({ lastCheckOutcome: 'verified', lastCheckedAt: '2026-02-02', lastVerifiedAt: '2026-02-02' });
+    expect(checked.fields.every((field: { path: string }) => field.path.startsWith('/verification/'))).toBe(true);
+    const failed = report.verificationOnly.find((entry: { afterPath: string }) => entry.afterPath.endsWith('/unavailable.yaml'));
+    expect(failed.after.verification).toMatchObject({ lastCheckOutcome: 'failed', lastCheckedAt: '2026-02-02', lastVerifiedAt: '2026-01-01' });
+    const raw = await readFile(join(output, 'raw.diff'), 'utf8');
+    expect(raw).toContain('+  "funding": "Tuition only"');
+    expect(raw).toContain('2026-03-03');
+    expect(raw).not.toContain('-    "closes": "2026-03-01"');
+    const markdown = await readFile(join(output, 'report.md'), 'utf8');
+    for (const value of [base, head, 'さくら大学', 'Tuition only', '2026-03-03', 'verificationOnly (3)', 'https://news.example/award']) expect(markdown).toContain(value);
+  } finally { await rm(root, { recursive: true, force: true }); }
+});
+
 test('marks Opportunity and scoped Round renames as identity changes and reports Route removal', () => fixture(async (source, output) => {
   const root = join(source, '..');
   await mkdir(join(root, 'assets'));
