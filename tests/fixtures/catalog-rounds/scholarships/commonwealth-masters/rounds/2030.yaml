@@ -1,0 +1,32 @@
+name: Sample rolling award
+officialExistenceSources: [https://provider.example/rolling]
+verification: &confirmed
+  status: confirmed
+  sourceUrls: [https://provider.example/rolling]
+  officialSourceUrls: [https://provider.example/rolling]
+rolling: true
+applicationWindow:
+  opens: { date: 2030-07-01, time: '09:00', timeZone: Asia/Tokyo }
+  closes: { date: 2030-07-01, time: '10:00', timeZone: Asia/Tokyo }
+milestones:
+  - name: Interviews
+    period: { start: 2030-07-02, end: 2030-07-05 }
+  - name: Results
+    date: '2030-08'
+routes:
+  - id: direct
+    name: Direct
+    rolling: true
+    verification: *confirmed
+    milestones:
+      - name: Orientation
+        date: '2031'
+      - name: Final review
+        period: { start: '2030-09' }
+      - name: Award ceremony
+  - id: local
+    name: Local
+    rolling: true
+    opens: '2030-07'
+    deadline: '2030-09'
+    verification: *confirmed

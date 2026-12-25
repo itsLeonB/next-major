@@ -39,10 +39,10 @@ test('Calendar reads the stored public document through a validated GET server f
 });
 
 test('Opportunity entry resolves a no-record name from the public D1 Catalog', async ({ page }) => {
-  await sql("UPDATE catalog_opportunities SET source = json_set(source, '$.name', 'Published Clarendon name') WHERE id = 'clarendon'");
+  await sql("UPDATE catalog_opportunities SET source = json_set(source, '$.name', 'Published DAAD name') WHERE id = 'daad-epos'");
   try {
-    await page.goto('/calendar?lang=en&opportunity=clarendon');
-    await expect(page.getByRole('searchbox')).toHaveValue('Published Clarendon name');
+    await page.goto('/calendar?lang=en&opportunity=daad-epos');
+    await expect(page.getByRole('searchbox')).toHaveValue('Published DAAD name');
     await expect(page.getByRole('article')).toHaveCount(0);
   } finally { await seed(); }
 });

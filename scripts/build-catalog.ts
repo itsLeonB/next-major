@@ -88,7 +88,7 @@ export async function buildCatalog(source = 'assets/catalog', output = 'assets/c
       theRank: undefined, theRankNumber: undefined, theYear: undefined, theSource: undefined,
       verifiedAt: opportunity.verification.lastVerifiedAt,
       catalogSummary: {
-        kind: opportunity.kind, destinations: opportunity.destinations, destinationsComplete: opportunity.destinationsComplete,
+        kind: opportunity.kind, hasRounds: opportunity.rounds?.length ? true : undefined, destinations: opportunity.destinations, destinationsComplete: opportunity.destinationsComplete,
         providerCountries: [...new Set(related.flatMap(provider => provider.country ? [provider.country] : []))],
         eligibleNationalities: opportunity.eligibleNationalities,
         applicationMethod: opportunity.kind === 'scholarship' ? opportunity.applicationMethod : 'separate-application',

@@ -1,6 +1,7 @@
 import { Alert } from '../../components/ui/alert';
 import { useRef, type ReactNode, type RefObject } from 'react';
 import type { ApplicationRound } from './yaml-source';
+import { ApplicationDates } from './application-dates';
 import { VerificationSources } from './verification-sources';
 import { useQuery } from '@tanstack/react-query';
 import { Link } from '@tanstack/react-router';
@@ -84,26 +85,25 @@ export function OpportunityDetail({ id, finalFocus, onCalendar }: { id: string; 
     </>}
   </CatalogModal>;
 }
-function RoundDetails({ rounds }: { rounds?: ApplicationRound[] }) {
+export function RoundDetails({ rounds, calendar = false }: { rounds?: ApplicationRound[]; calendar?: boolean }) {
   if (!rounds?.length) return <p className="my-4 text-muted-foreground">No upcoming Application Round is listed. This does not mean applications are closed.</p>;
   return <section className={sectionClass}>
     <h3>Application Rounds</h3>
     {rounds.map(round => <section key={round.id} aria-label={round.name} className="grid gap-1 border-t py-4 text-[15px] wrap-anywhere">
       <h4 className="mb-1 text-base font-bold">{round.name}</h4>
-      <p><strong>Application window:</strong> {round.applicationWindow
-        ? (round.applicationWindow.opens ?? 'Unknown') + ' to ' + (round.applicationWindow.closes ?? 'Unknown')
-        : 'Unknown'}</p>
-      <p><strong>Study intake:</strong> {round.studyIntake ?? 'Unknown'}</p>
+      <ApplicationDates record={round}/>
+      {!calendar && <>
       {round.eligibility && <p><strong>Eligibility:</strong> {round.eligibility}</p>}
       {round.funding && <p><strong>Funding:</strong> {round.funding}</p>}
       {Boolean(round.documents?.length) && <p><strong>Documents:</strong> {round.documents?.join(', ')}</p>}
       {round.selectionProcess && <p><strong>Selection process:</strong> {round.selectionProcess}</p>}
       {round.officialExistenceSources.map((url, index) => <a key={url} href={url} target="_blank" rel="noopener noreferrer" className="mt-1 text-sm text-primary underline underline-offset-4">Official announcement {index + 1} · {new URL(url).hostname}</a>)}
+      </>}
       <VerificationSources value={round.verification} label="Round facts"/>
       {round.routes?.map(route => <section key={route.id} aria-label={route.name} className="mt-4">
         <h5 className="mb-1 font-bold">{route.name} route</h5>
-        {route.requirements && <p><strong>Requirements:</strong> {route.requirements}</p>}
-        <p><strong>Deadline:</strong> {route.deadline ?? 'Unknown'}</p>
+        {!calendar && route.requirements && <p><strong>Requirements:</strong> {route.requirements}</p>}
+        <ApplicationDates record={route}/>
         <VerificationSources value={route.verification} label="Route facts"/>
       </section>)}
     </section>)}

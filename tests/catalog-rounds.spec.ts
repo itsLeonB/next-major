@@ -6,6 +6,7 @@ for (const width of [390, 1440]) test('Round terms, Route deadlines and independ
   const dialog = page.getByRole('dialog');
   const past = dialog.getByRole('region', { name: 'Sample 2024 award' });
   await expect(past).toBeVisible();
+  await expect(past.getByText('Application status: Closed', { exact: true })).toBeVisible();
   await expect(dialog).not.toContainText('No upcoming Application Round');
   for (const text of ['Application window: 2023-10-01 to 2023-12-31', 'Study intake: 2024-09', 'Final-year students',
     'Tuition only', 'Transcript', 'Reference letter', 'Panel review', 'Round facts: Confirmed',
@@ -19,6 +20,8 @@ for (const width of [390, 1440]) test('Round terms, Route deadlines and independ
   await expect(embassy).toContainText('Last checked: 2023-10-16');
   await expect(embassy).not.toContainText('Last successful official verification');
   const university = past.getByRole('region', { name: 'University' });
+  await expect(university).toContainText('Application status: Unknown');
+  await expect(university).not.toContainText('Application status: Closed');
   await expect(university).toContainText('Supervisor approval');
   await expect(university).toContainText('Deadline: 2023-12-10');
   await expect(university).toContainText('Route facts: Conflicting sources');
@@ -41,3 +44,44 @@ for (const width of [390, 1440]) test('Round terms, Route deadlines and independ
   await expect(admission).toContainText('Secondary evidence — check official sources before acting.');
   await expect(dialog).not.toContainText('Sample 2024 award');
 });
+
+test('Calendar marks confirmed days but never invents a day for partial dates', async ({ page }) => {
+  await page.goto('/calendar?year=2030&month=7&q=Interviews');
+  await page.getByRole('button', { name: '2 Jul 2030, 1 dated events' }).click();
+  await expect(page.getByRole('region', { name: 'Sample rolling award' })).toContainText('Interviews: 2030-07-02 to 2030-07-05');
+  await expect(page.getByRole('region', { name: 'Sample 2024 award' })).toHaveCount(0);
+  await page.getByRole('button', { name: 'Next month' }).click();
+  await expect(page.getByRole('button', { name: '1 Aug 2030, 0 dated events', exact: true })).toBeVisible();
+  await expect(page.getByRole('region', { name: 'Sample rolling award' })).toContainText('Results: 2030-08');
+});
+
+test.use({ timezoneId: 'America/Los_Angeles' });
+for (const path of ['/explore?detail=commonwealth-masters', '/calendar?opportunity=commonwealth-masters']) {
+  test('published precision and live Tokyo boundaries in ' + path, async ({ page }) => {
+    await page.clock.install({ time: new Date('2030-06-30T23:58:00Z') });
+    await page.goto(path);
+    const round = page.getByRole('region', { name: 'Sample rolling award' });
+    const disputed = page.getByRole('region', { name: 'Sample 2024 award' }).getByRole('region', { name: 'University', exact: true });
+    await expect(disputed).toContainText('Application status: Unknown');
+    await expect(disputed).toContainText('Deadline — prior value retained: 2023-12-10');
+    await expect(disputed.getByRole('link').filter({ hasText: '2023-12-11' })).toHaveAttribute('href', 'https://provider.example/deadlines');
+    await expect(disputed.getByRole('link').filter({ hasText: '2023-12-14' })).toHaveAttribute('href', 'https://provider.example/faq');
+    const status = round.getByRole('paragraph').filter({ hasText: /^Application status:/ }).first();
+    await expect(status).toHaveText('Application status: Upcoming');
+    for (const label of ['Rolling admissions', '2030-07-01 09:00 Asia/Tokyo to 2030-07-01 10:00 Asia/Tokyo',
+      'Interviews: 2030-07-02 to 2030-07-05', 'Results: 2030-08']) await expect(round).toContainText(label);
+    const direct = round.getByRole('region', { name: 'Direct' });
+    for (const label of ['Rolling admissions', 'Application status: Unknown', 'Orientation: 2031', 'Final review: 2030-09 to Unknown', 'Award ceremony: Unknown']) await expect(direct).toContainText(label);
+    await expect(direct).not.toContainText('2031-');
+    await page.clock.pauseAt(new Date('2030-06-30T23:59:00Z'));
+    await page.clock.fastForward(60_000);
+    await expect(status).toHaveText('Application status: Open');
+    await page.clock.fastForward(3_600_000);
+    await expect(status).toHaveText('Application status: Closed');
+    const local = round.getByRole('region', { name: 'Local' });
+    await expect(local).toContainText('Application status: Unknown');
+    await page.clock.fastForward(40 * 86_400_000);
+    await expect(local).toContainText('Application status: Open');
+    await expect(direct).toContainText('Application status: Unknown');
+  });
+}

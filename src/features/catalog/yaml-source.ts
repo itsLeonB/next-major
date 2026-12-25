@@ -1,3 +1,4 @@
+/// <reference lib="esnext.temporal" />
 import { z } from 'zod';
 import { assetName, httpsURL, sourceID } from './source';
 
@@ -36,17 +37,56 @@ export const roundEvidence = z.strictObject({
   officialExistenceSources: z.array(httpsURL).min(1), verification,
 });
 
-const publishedDate = z.iso.date().or(z.string().regex(/^\d{4}(-(0[1-9]|1[0-2]))?$/));
+const precision = z.iso.date().or(z.string().regex(/^\d{4}(-(0[1-9]|1[0-2]))?$/));
+const dateInput = precision.or(z.strictObject({
+  date: precision, time: z.string().regex(/^([01]\d|2[0-3]):[0-5]\d(:[0-5]\d)?$/).optional(), timeZone: text.regex(/^(?:[A-Za-z][\w+./-]*|[+-]\d{2}(?::?\d{2})?)$/).optional(),
+}));
+export type PublishedDate = z.infer<typeof dateInput>;
+
+// Build only: bound every possible instant. These limits are not published cutoffs.
+function bounds(value: PublishedDate, local = false) {
+  const { date, time, timeZone } = typeof value === 'string' ? { date: value } : value;
+  const first = Temporal.PlainDate.from(date + (date.length === 4 ? '-01-01' : date.length === 7 ? '-01' : ''));
+  const after = first.add(date.length === 4 ? { years: 1 } : date.length === 7 ? { months: 1 } : { days: 1 });
+  const instant = (day: Temporal.PlainDate, zone: string) => (time
+    ? day.toPlainDateTime(time).toZonedDateTime(zone, { disambiguation: 'reject' })
+    : day.toZonedDateTime(zone)).epochMilliseconds;
+  // Without a zone, wait until every civil time zone agrees.
+  const zone = timeZone ?? (local ? 'UTC' : undefined);
+  return { earliest: instant(first, zone ?? '+14:00'), latest: time
+    ? instant(after.subtract({ days: 1 }), zone ?? '-12:00') : instant(after, zone ?? '-12:00') };
+}
+const publishedDate = dateInput.refine(value => {
+  try { bounds(value); return true; } catch { return false; }
+}, 'Invalid local time or time zone');
+function ordered(start?: PublishedDate, end?: PublishedDate) {
+  if (!start || !end) return true;
+  const local = !(typeof start === 'object' && start.timeZone || typeof end === 'object' && end.timeZone);
+  const first = bounds(start, local).earliest, last = bounds(end, local).latest;
+  return typeof end === 'object' && end.time ? first <= last : first < last;
+}
+const period = z.strictObject({ start: publishedDate.optional(), end: publishedDate.optional() })
+  .refine(({ start, end }) => ordered(start, end), 'Period ends before it starts');
+const schedule = {
+  rolling: z.boolean().optional(),
+  milestones: z.array(z.strictObject({ name: text, period }).or(z.strictObject({ name: text, date: publishedDate.optional() }))).optional(),
+};
+function applicationBounds(opens?: PublishedDate, closes?: PublishedDate) {
+  return { opens: opens && bounds(opens), closes: closes && bounds(closes) };
+}
+const route = z.strictObject({
+  ...schedule, id: sourceID, name: text, requirements: text.optional(), verification,
+  opens: publishedDate.optional(), deadline: publishedDate.optional(),
+}).refine(({ opens, deadline }) => ordered(opens, deadline), 'Route deadline precedes opening')
+  .transform(route => ({ ...route, applicationBounds: applicationBounds(route.opens, route.deadline) }));
 export const roundRecord = roundEvidence.extend({
-  name: text,
+  ...schedule, name: text,
   applicationWindow: z.strictObject({ opens: publishedDate.optional(), closes: publishedDate.optional() })
-    .refine(({ opens, closes }) => !opens || !closes || opens <= closes || opens.startsWith(closes), 'Application window closes before it opens').optional(),
+    .refine(({ opens, closes }) => ordered(opens, closes), 'Application window closes before it opens').optional(),
   studyIntake: publishedDate.optional(),
-  routes: z.array(z.strictObject({
-    id: sourceID, name: text, requirements: text.optional(), deadline: publishedDate.optional(), verification,
-  })).refine(routes => new Set(routes.map(route => route.id)).size === routes.length, 'Duplicate Route ID').optional(),
+  routes: z.array(route).refine(routes => new Set(routes.map(route => route.id)).size === routes.length, 'Duplicate Route ID').optional(),
   eligibility: text.optional(), funding: text.optional(), documents: z.array(text).optional(), selectionProcess: text.optional(),
-});
+}).transform(round => ({ ...round, applicationBounds: applicationBounds(round.applicationWindow?.opens, round.applicationWindow?.closes) }));
 export type ApplicationRound = z.infer<typeof roundRecord> & { id: string };
 
 export const providerRecord = z.strictObject({
@@ -79,6 +119,7 @@ export type Provider = z.infer<typeof providerRecord> & { id: string };
 export type Scholarship = z.infer<typeof scholarshipRecord> & { id: string; kind: 'scholarship' };
 export type Admission = z.infer<typeof admissionRecord> & { id: string; kind: 'admission' };
 export type CatalogSummary = {
+  hasRounds?: boolean;
   kind: 'admission' | 'scholarship' | 'university';
   destinations: string[];
   destinationsComplete: boolean;
