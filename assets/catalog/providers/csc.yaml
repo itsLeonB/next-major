@@ -1,0 +1,8 @@
+name: Commonwealth Scholarship Commission in the UK
+website: https://cscuk.fcdo.gov.uk/
+country: uk
+description: Provides UK government scholarships for international development.
+verification:
+  status: confirmed
+  sourceUrls:
+    - https://cscuk.fcdo.gov.uk/scholarships/commonwealth-masters-scholarships/
