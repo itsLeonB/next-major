@@ -5,6 +5,8 @@ on:
     types: [opened, reopened, synchronize, edited]
   push:
     branches: ['**']
+  schedule:
+    - cron: '17 * * * *'
 
 permissions:
   contents: read
@@ -31,6 +33,8 @@ jobs:
           pulls="repos/$GITHUB_REPOSITORY/pulls"
           if [[ $GITHUB_EVENT_NAME == push ]]; then
             numbers=$(gh api "$pulls" --method GET --paginate -f state=open -f base="$GITHUB_REF_NAME" | jq -r '.[].number')
+          elif [[ $GITHUB_EVENT_NAME == schedule ]]; then
+            numbers=$(gh api "$pulls" --method GET --paginate -f state=open | jq -r '.[].number')
           else
             numbers=$PR_NUMBER
           fi

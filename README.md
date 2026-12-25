@@ -13,7 +13,9 @@
 
 Start `/manage-catalog` with an operation (`discover`, `update` or `verify`), research scope and target branch. The [manage-catalog skill](.agents/skills/manage-catalog/SKILL.md) guides evidence collection, check dates and review handoff. Agents propose; either maintainer reviews and merges.
 
-In **Actions → Catalog review**, download the artifact for your PR update or the latest push to its target branch. The workflow uses the default branch’s validator. Open the folder named `pr-<number>-<base SHA>-<head SHA>`. Only use a PASS if both commits still match the PR. If either commit changes, wait for the new report before approval.
+In **Actions → Catalog review**, download the artifact for your PR update, target branch push or scheduled run. A push won’t trigger review if the target branch lacks the workflow. The default branch schedules a refresh for all open PRs at 17 minutes past each hour. GitHub can delay or skip runs, so there’s no guaranteed refresh time.
+
+The workflow uses the default branch’s validator. Open the folder named `pr-<number>-<base SHA>-<head SHA>`. Only use a PASS if both commits still match the PR. If either commit changes, wait for the new report before approval.
 
 To compare locally, fetch current refs and run:
 

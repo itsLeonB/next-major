@@ -69,8 +69,17 @@ test('reviews exact committed Catalog revisions, not misleading PR prose or the 
 }));
 
 test('Catalog workflow reviews changes on either branch without a manual rerun', () => reviewFixture(async (root, _output, source) => {
-  const workflow = parse(await readFile('.github/workflows/catalog-review.yml', 'utf8'));
-  expect(workflow.on).toEqual({ pull_request_target: { types: ['opened', 'reopened', 'synchronize', 'edited'] }, push: { branches: ['**'] } });
+  const file = '.github/workflows/catalog-review.yml';
+  await git(root, 'switch', '-c', 'target');
+  const initial = await commit(root, 'Base');
+  await git(root, 'branch', 'proposal');
+  await git(root, 'switch', '-c', 'default');
+  await mkdir(join(root, '.github/workflows'), { recursive: true });
+  await cp(file, join(root, file));
+  await commit(root, 'Enable Catalog review');
+  const workflow = parse(await git(root, 'show', 'default:' + file));
+  expect(workflow.on.pull_request_target.types).toEqual(['opened', 'reopened', 'synchronize', 'edited']);
+  expect(workflow.on.push.branches).toEqual(['**']);
   expect(workflow.permissions).toEqual({ contents: 'read', 'pull-requests': 'read' });
   const steps = workflow.jobs.review.steps;
   expect(steps[0].with).toEqual({ ref: '${{ github.event.repository.default_branch }}', 'persist-credentials': false });
@@ -80,11 +89,7 @@ test('Catalog workflow reviews changes on either branch without a manual rerun',
   expect(upload.with.path).toBe('${{ runner.temp }}/catalog-reviews');
   expect(upload.with.name).toBe('catalog-reviews-${{ github.run_id }}-${{ github.run_attempt }}');
 
-  await git(root, 'switch', '-c', 'target');
-  const initial = await commit(root, 'Base');
-  await git(root, 'branch', 'proposal');
   await git(root, 'remote', 'add', 'origin', root);
-  // Git supplies the events locally. Only GitHub's read API needs a stand-in.
   const hooks = join(root, '.git/hooks');
   await writeFile(join(hooks, 'gh'), `#!/bin/bash
 set -eu
@@ -94,17 +99,26 @@ fi
 pr=$(printf '{"number":43,"state":"open","base":{"sha":"%s"},"head":{"sha":"%s"}}' "$(git rev-parse target)" "$(git rev-parse proposal)")
 case "$*" in
   'api repos/test/catalog/pulls/43') echo "$pr" ;;
-  'api repos/test/catalog/pulls '*base=target*) echo "[$pr]" ;;
+  'api repos/test/catalog/pulls --method GET --paginate -f state=open'|'api repos/test/catalog/pulls --method GET --paginate -f state=open -f base=target') echo "[$pr]" ;;
   *) exit 1 ;;
 esac
 `, { mode: 0o755 });
-  await writeFile(join(hooks, 'post-commit'), `#!/bin/bash
-set -euo pipefail
-export PATH="$PWD/.git/hooks:$PATH" RUNNER_TEMP="$PWD/.git" GITHUB_REPOSITORY=test/catalog
-export GITHUB_REF_NAME=$(git branch --show-current)
-if [[ $GITHUB_REF_NAME == target ]]; then export GITHUB_EVENT_NAME=push; else export GITHUB_EVENT_NAME=pull_request_target PR_NUMBER=43; fi
-${steps.at(-2).run.replace('scripts/review-catalog.ts', resolve('scripts/review-catalog.ts'))}
-`, { mode: 0o755 });
+  const dispatch = async (event: 'push' | 'pull_request_target' | 'schedule') => {
+    const ref = event === 'push' ? 'target' : 'default';
+    if (!await git(root, 'ls-tree', ref, file)) return;
+    const config = parse(await git(root, 'show', ref + ':' + file));
+    expect(config.on[event]).toBeDefined();
+    await git(root, 'switch', 'default');
+    const run = config.jobs.review.steps.at(-2).run.replace('scripts/review-catalog.ts', resolve('scripts/review-catalog.ts'));
+    const child = Bun.spawn(['bash', '-eo', 'pipefail', '-c', run], {
+      cwd: root, env: {
+        PATH: hooks + ':' + process.env.PATH, HOME: process.env.HOME, RUNNER_TEMP: join(root, '.git'),
+        GITHUB_REPOSITORY: 'test/catalog', GITHUB_REF_NAME: ref, GITHUB_EVENT_NAME: event,
+        PR_NUMBER: event === 'pull_request_target' ? '43' : '',
+      },
+    });
+    return child.exited;
+  };
   const path = join(source, 'scholarships/chevening/opportunity.yaml');
   const reports = join(root, '.git/catalog-reviews');
   const check = async (base: string, head: string, funding: string) => {
@@ -116,27 +130,42 @@ ${steps.at(-2).run.replace('scripts/review-catalog.ts', resolve('scripts/review-
   await git(root, 'switch', 'proposal');
   await writeFile(path, JSON.stringify({ ...opportunity, funding: 'Tuition only' }));
   const proposal = await commit(root, 'Proposal');
+  expect(await dispatch('pull_request_target')).toBe(0);
   await check(initial, proposal, 'Tuition only');
   await git(root, 'switch', 'target');
   await writeFile(path, JSON.stringify({ ...opportunity, funding: 'New baseline' }));
-  const target = await commit(root, 'Base moves');
+  const legacy = await commit(root, 'Base moves without a workflow');
+  expect(await dispatch('push')).toBeUndefined();
+  expect(await readdir(reports)).toHaveLength(1);
+  expect(workflow.on.schedule).toEqual([{ cron: '17 * * * *' }]);
+  expect(await dispatch('schedule')).toBe(0);
+  await check(legacy, proposal, 'New baseline');
+  await git(root, 'switch', 'target');
+  await git(root, 'checkout', 'default', '--', file);
+  const target = await commit(root, 'Target now has the push workflow');
+  expect(await dispatch('push')).toBe(0);
   await check(target, proposal, 'New baseline');
   await git(root, 'switch', 'proposal');
   await writeFile(path, JSON.stringify({ ...opportunity, funding: 'Stipend only' }));
   const updated = await commit(root, 'Proposal moves');
+  expect(await dispatch('pull_request_target')).toBe(0);
   await check(target, updated, 'Stipend only');
+  await git(root, 'switch', 'proposal');
   await writeFile(path, JSON.stringify({ ...opportunity, primaryProvider: 'missing' }));
   const invalid = await commit(root, 'Break a reference');
+  expect(await dispatch('pull_request_target')).toBe(1);
   const directory = join(reports, 'pr-43-' + target + '-' + invalid);
   expect(await readFile(join(directory, 'report.md'), 'utf8')).toContain('FAIL: do not publish');
   expect(await readFile(join(directory, 'raw.diff'), 'utf8')).toContain('missing');
 
   // The proposal moves back to the invalid commit while a valid report is pending.
+  await git(root, 'switch', 'proposal');
   await writeFile(join(root, '.git/move-during-review'), invalid);
   await writeFile(path, JSON.stringify(opportunity));
   await commit(root, 'Fix reference');
+  expect(await dispatch('schedule')).toBe(1);
   expect(await git(root, 'rev-parse', 'proposal')).toBe(invalid);
-  expect(await readdir(reports)).toHaveLength(4);
+  expect(await readdir(reports)).toHaveLength(5);
 }));
 
 test('reports nested fields, evidence, identities, removals, conflicts and verification-only checks without a listing cap', () => reviewFixture(async (root, output, source) => {
