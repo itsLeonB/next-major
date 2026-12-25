@@ -44,7 +44,10 @@ await withBuildWorkspace(async scratch => {
       for (const path of ['tests/fixtures/clerk-mock', 'tests/fixtures/download']) {
         await cp(path, join(scratch, path), { recursive: true });
       }
-    } else await cp(config, join(scratch, config));
+    } else {
+      await cp(config, join(scratch, config));
+      await cp('tests/fixtures/catalog-rounds', join(scratch, 'assets/catalog'), { recursive: true });
+    }
     await command(['bun', '--no-env-file', 'scripts/prepare-assets.ts'], scratch);
     await command(['node', 'node_modules/vite/bin/vite.js', 'build', '--configLoader', 'native', '--config', config], scratch);
     // Exercise actual workerd outbound dispatch without making an HTTP request.

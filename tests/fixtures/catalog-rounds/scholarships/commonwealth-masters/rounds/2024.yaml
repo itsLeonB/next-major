@@ -1,0 +1,41 @@
+name: Sample 2024 award
+officialExistenceSources: [https://provider.example/announcement]
+applicationWindow:
+  opens: 2023-10-01
+  closes: 2023-12-31
+studyIntake: 2024-09
+eligibility: Final-year students
+funding: Tuition only
+documents: [Transcript, Reference letter]
+selectionProcess: Panel review
+verification:
+  status: confirmed
+  sourceUrls: [https://provider.example/award]
+  officialSourceUrls: [https://provider.example/award]
+  lastCheckedAt: 2023-10-15
+  lastVerifiedAt: 2023-10-12
+routes:
+  - id: embassy
+    name: Embassy
+    requirements: Local endorsement
+    deadline: 2023-11-01
+    verification:
+      status: unconfirmed
+      sourceUrls: [https://secondary.example/embassy]
+      lastCheckedAt: 2023-10-16
+  - id: university
+    name: University
+    requirements: Supervisor approval
+    deadline: 2023-12-10
+    verification:
+      status: conflicting
+      lastCheckedAt: 2023-11-22
+      lastVerifiedAt: 2023-11-10
+      sourceUrls: [https://provider.example/deadlines, https://provider.example/faq]
+      officialSourceUrls: [https://provider.example/deadlines, https://provider.example/faq]
+      conflicts:
+        - field: Deadline
+          previousValue: 2023-12-10
+          claims:
+            - { sourceUrl: https://provider.example/deadlines, value: 2023-12-11 }
+            - { sourceUrl: https://provider.example/faq, value: 2023-12-14 }

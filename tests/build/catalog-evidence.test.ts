@@ -4,7 +4,6 @@ import { roundEvidence, verification } from '../../src/features/catalog/yaml-sou
 const official = 'https://provider.example/round';
 const secondary = 'https://secondary.example/route';
 
-// Representative contracts until #34 publishes Rounds and Routes through the Catalog build.
 test('a confirmed Round does not confirm a nested Route or supply its check dates', () => {
   const representative = {
     officialExistenceSources: [official],

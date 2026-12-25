@@ -3,7 +3,7 @@ import { mkdir, mkdtemp, readdir, readFile, rename, rm, writeFile } from 'node:f
 import { dirname, join } from 'node:path';
 import { parse } from 'yaml';
 import countries from '../assets/countries.json' with { type: 'json' };
-import { admissionRecord, providerRecord, scholarshipRecord, type Admission, type Provider, type Scholarship } from '../src/features/catalog/yaml-source';
+import { roundRecord, type ApplicationRound, admissionRecord, providerRecord, scholarshipRecord, type Admission, type Provider, type Scholarship } from '../src/features/catalog/yaml-source';
 import { sourceID } from '../src/features/catalog/source';
 import type { PublicOpportunity } from '../src/db/catalog.server';
 import { staticLogo } from './catalog-assets';
@@ -12,6 +12,18 @@ async function records(directory: string) {
   return (await readdir(directory)).filter(name => /\.ya?ml$/.test(name)).sort();
 }
 async function yaml(path: string) { return parse(await readFile(path, 'utf8'), { uniqueKeys: true }); }
+
+async function readRounds(path: string) {
+  if (!(await readdir(path)).includes('rounds')) return;
+  const directory = join(path, 'rounds');
+  const rounds: ApplicationRound[] = [];
+  for (const file of await records(directory)) {
+    const id = sourceID.parse(file.replace(/\.ya?ml$/, ''));
+    if (rounds.some(round => round.id === id)) throw new Error(`Duplicate Round ID in ${path}: ${id}`);
+    rounds.push({ id, ...roundRecord.parse(await yaml(join(directory, file))) });
+  }
+  return rounds.length ? rounds : undefined;
+}
 
 export async function buildCatalog(source = 'assets/catalog', output = 'assets/catalog/generated') {
   const providers = new Map<string, Provider & { logoPath?: string; countryName?: string }>();
@@ -25,7 +37,7 @@ export async function buildCatalog(source = 'assets/catalog', output = 'assets/c
       countryName: (countries as Record<string, { en: string }>)[record.country ?? '']?.en,
     });
   }
-  const opportunities: (Admission | Scholarship)[] = [];
+  const opportunities: ((Admission | Scholarship) & { rounds?: ApplicationRound[] })[] = [];
   const sourceDirectories = await readdir(source);
   for (const kind of ['scholarship', 'admission'] as const) {
     const category = kind === 'admission' ? 'admissions' : 'scholarships';
@@ -36,7 +48,7 @@ export async function buildCatalog(source = 'assets/catalog', output = 'assets/c
       if (id.startsWith('manual-')) throw new Error('Private Opportunity IDs cannot enter the Catalog');
       const path = join(source, category, directory);
       const files = await records(path);
-      if (files.length !== 1 || !/^opportunity\.ya?ml$/.test(files[0]!)) throw new Error(`Expected one Opportunity record for ${id}; duplicate IDs or unsupported Round files`);
+      if (files.length !== 1 || !/^opportunity\.ya?ml$/.test(files[0]!)) throw new Error(`Expected one Opportunity record for ${id}; put Round files in rounds/`);
       const input = await yaml(join(path, files[0]!));
       const record = kind === 'scholarship'
         ? { ...scholarshipRecord.parse(input), id, kind }
@@ -44,7 +56,7 @@ export async function buildCatalog(source = 'assets/catalog', output = 'assets/c
       const refs = [record.primaryProvider, ...(record.additionalProviders ?? [])];
       if (new Set(refs).size !== refs.length) throw new Error(`Duplicate Provider reference: ${id}`);
       for (const ref of refs) if (!providers.has(ref)) throw new Error(`Unresolved Provider: ${ref}`);
-      opportunities.push(record);
+      opportunities.push({ ...record, rounds: await readRounds(path) });
     }
   }
   for (const opportunity of opportunities) {
@@ -81,7 +93,7 @@ export async function buildCatalog(source = 'assets/catalog', output = 'assets/c
         eligibleNationalities: opportunity.eligibleNationalities,
         applicationMethod: opportunity.kind === 'scholarship' ? opportunity.applicationMethod : 'separate-application',
       },
-      catalog: { kind: 'opportunity', verification: opportunity.verification, providers: related, destinations: opportunity.destinations,
+      catalog: { kind: 'opportunity', rounds: opportunity.rounds, verification: opportunity.verification, providers: related, destinations: opportunity.destinations,
         eligibleNationalities: opportunity.eligibleNationalities,
         ...(opportunity.kind === 'scholarship' ? {
           applicationMethod: opportunity.applicationMethod,

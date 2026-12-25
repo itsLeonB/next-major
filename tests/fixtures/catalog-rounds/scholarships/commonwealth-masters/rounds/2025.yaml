@@ -1,0 +1,13 @@
+name: Sample 2025 award
+officialExistenceSources: [https://provider.example/2025]
+verification:
+  status: conflicting
+  sourceUrls: [https://provider.example/guide, https://provider.example/fees]
+  officialSourceUrls: [https://provider.example/guide, https://provider.example/fees]
+  conflicts:
+    - field: Funding
+      previousValue: Travel grant
+      claims:
+        - { sourceUrl: https://provider.example/guide, value: Full travel costs }
+        - { sourceUrl: https://provider.example/fees, value: Half travel costs }
+funding: Travel grant
