@@ -9,7 +9,7 @@ export const verification = z.strictObject({
   // Unclassified evidence stays secondary; a related record cannot confirm this one.
   officialSourceUrls: z.array(httpsURL).default([]),
   conflicts: z.array(z.strictObject({
-    field: text, previousValue: text.optional(),
+    field: text.regex(/^[a-zA-Z][a-zA-Z0-9]*$/), previousValue: text.optional(),
     claims: z.array(z.strictObject({ sourceUrl: httpsURL, value: text })).min(2),
   })).min(1).optional(),
   lastCheckOutcome: z.enum(['unchanged', 'failed', 'verified', 'conflicting']).optional(),
@@ -19,11 +19,12 @@ export const verification = z.strictObject({
   const sources = new Set(value.sourceUrls.map(url => new URL(url).href));
   if (value.officialSourceUrls.some(url => !sources.has(new URL(url).href))) context.addIssue({ code: 'custom', message: 'Official evidence must also appear in sourceUrls' });
   if (value.status === 'confirmed' && !value.officialSourceUrls.length) context.addIssue({ code: 'custom', message: 'Confirmation requires official evidence for this record' });
-  if (value.status === 'conflicting' && new Set(value.officialSourceUrls.map(url => new URL(url).href)).size < 2) context.addIssue({ code: 'custom', message: 'Conflicting evidence requires two distinct official source URLs' });
+  const official = new Set(value.officialSourceUrls.map(url => new URL(url).href));
+  if (value.status === 'conflicting' && official.size < 2) context.addIssue({ code: 'custom', message: 'Conflicting evidence requires two distinct official source URLs' });
   if (value.conflicts && value.status !== 'conflicting') context.addIssue({ code: 'custom', message: 'Disputed facts require conflicting status' });
   for (const conflict of value.conflicts ?? []) {
     const urls = conflict.claims.map(claim => new URL(claim.sourceUrl).href);
-    if (new Set(urls).size < 2 || urls.some(url => !sources.has(url))) context.addIssue({ code: 'custom', message: 'Conflict claims require two distinct cited sources' });
+    if (new Set(urls).size < 2 || urls.some(url => !official.has(url))) context.addIssue({ code: 'custom', message: 'Conflict claims require two distinct official sources' });
     if (new Set(conflict.claims.map(claim => claim.value)).size < 2) context.addIssue({ code: 'custom', message: 'Conflict claims must disagree' });
   }
   if (value.lastCheckOutcome && !value.lastCheckedAt) context.addIssue({ code: 'custom', message: 'A check outcome requires a check date' });
@@ -32,8 +33,16 @@ export const verification = z.strictObject({
   if (value.lastVerifiedAt && (!value.lastCheckedAt || value.lastVerifiedAt > value.lastCheckedAt)) context.addIssue({ code: 'custom', message: 'Verification cannot be after the last check' });
 });
 export type Verification = z.infer<typeof verification>;
+function retainsPriorFacts(record: { verification: Verification; [key: string]: unknown }) {
+  return record.verification.conflicts?.every(({ field, previousValue }) => {
+    const key = field.charAt(0).toLowerCase() + field.slice(1);
+    return previousValue === undefined || (Object.hasOwn(record, key) && record[key] === previousValue);
+  }) ?? true;
+}
+const retainedFactError = 'A disputed field must retain its previous text value';
+
 // Round existence needs its own official evidence, even when the record's facts conflict.
-export const roundEvidence = z.strictObject({
+const roundEvidence = z.strictObject({
   officialExistenceSources: z.array(httpsURL).min(1), verification,
 });
 
@@ -78,6 +87,7 @@ const route = z.strictObject({
   ...schedule, id: sourceID, name: text, requirements: text.optional(), verification,
   opens: publishedDate.optional(), deadline: publishedDate.optional(),
 }).refine(({ opens, deadline }) => ordered(opens, deadline), 'Route deadline precedes opening')
+  .refine(retainsPriorFacts, retainedFactError)
   .transform(route => ({ ...route, applicationBounds: applicationBounds(route.opens, route.deadline) }));
 export const roundRecord = roundEvidence.extend({
   ...schedule, name: text,
@@ -86,7 +96,7 @@ export const roundRecord = roundEvidence.extend({
   studyIntake: publishedDate.optional(),
   routes: z.array(route).refine(routes => new Set(routes.map(route => route.id)).size === routes.length, 'Duplicate Route ID').optional(),
   eligibility: text.optional(), funding: text.optional(), documents: z.array(text).optional(), selectionProcess: text.optional(),
-}).transform(round => ({ ...round, applicationBounds: applicationBounds(round.applicationWindow?.opens, round.applicationWindow?.closes) }));
+}).refine(retainsPriorFacts, retainedFactError).transform(round => ({ ...round, applicationBounds: applicationBounds(round.applicationWindow?.opens, round.applicationWindow?.closes) }));
 export type ApplicationRound = z.infer<typeof roundRecord> & { id: string };
 
 export const providerRecord = z.strictObject({
@@ -99,8 +109,8 @@ export const providerRecord = z.strictObject({
       year: z.number().int().min(1900).max(2200), source: httpsURL,
     })).refine(values => new Set(values.map(value => value.system)).size === values.length, 'Duplicate ranking system').optional(),
   }).optional(),
-});
-export const admissionRecord = z.strictObject({
+}).refine(retainsPriorFacts, retainedFactError);
+const admission = z.strictObject({
   name: text, primaryProvider: sourceID, additionalProviders: z.array(sourceID).optional(),
   destinations: z.array(sourceID).min(1), destinationsComplete: z.boolean().default(false),
   eligibleNationalities: z.array(sourceID).optional(),
@@ -108,17 +118,19 @@ export const admissionRecord = z.strictObject({
   levels: z.array(z.enum(['S1', 'S2', 'S3'])).min(1),
   logo: assetName.optional(),
 });
-export const scholarshipRecord = admissionRecord.extend({
+export const admissionRecord = admission.refine(retainsPriorFacts, retainedFactError);
+export const scholarshipRecord = admission.extend({
   funding: text,
   eligibleUniversities: z.array(sourceID).optional(),
   eligibleUniversitiesComplete: z.boolean().default(false),
   relatedAdmissions: z.array(sourceID).optional(),
   applicationMethod: z.enum(['separate-application', 'automatic-consideration', 'nomination', 'unknown']),
-});
+}).refine(retainsPriorFacts, retainedFactError);
 export type Provider = z.infer<typeof providerRecord> & { id: string };
 export type Scholarship = z.infer<typeof scholarshipRecord> & { id: string; kind: 'scholarship' };
 export type Admission = z.infer<typeof admissionRecord> & { id: string; kind: 'admission' };
 export type CatalogSummary = {
+  verificationStatus?: Verification['status'];
   hasRounds?: boolean;
   kind: 'admission' | 'scholarship' | 'university';
   destinations: string[];

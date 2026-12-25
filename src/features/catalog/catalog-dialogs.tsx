@@ -12,7 +12,8 @@ import { Badge } from '../../components/ui/badge';
 import { Icon } from '../../components/icon';
 import { cn } from '../../lib/utils';
 import { opportunityQuery, comparisonQuery } from './catalog.queries';
-import { CatalogGeography, countryNames, degreeText, listingType, Logo, rankings } from './catalog-display';
+import { countryNames } from './country-names';
+import { CatalogGeography, degreeText, listingType, Logo, rankings } from './catalog-display';
 
 import { catalogSearch } from './source';
 import type { PublicOpportunity } from '../../db/catalog.server';
@@ -50,7 +51,7 @@ export function OpportunityDetail({ id, finalFocus, onCalendar }: { id: string; 
   return <CatalogModal finalFocus={finalFocus} title={p?.name || 'Loading opportunities…'} description={p ? [p.city, p.country, p.levels.map(level => degreeText({ levels: [level] })).join(' / ')].filter(Boolean).join(' · ') : ''} footer={<><DialogClose render={<Button variant="outline"/>}>{'Back'}</DialogClose>{p && <SavePlanButton opportunityId={id} name={p.name}>{'Save & start a plan'}</SavePlanButton>}</>}>
     {!p ? <QueryFeedback  error={query.isError} retry={() => void query.refetch()}/> : <>
       <div className="mb-5 flex flex-wrap items-center gap-[18px]"><Logo opportunity={p}/><div><Badge>{listingType(p)}</Badge><p className="mt-[7px] text-[14px] text-muted-foreground">{p.provider} · {p.country}</p></div></div>
-      {p.catalog && p.catalog.verification.status !== 'confirmed' && <Alert role={undefined} className={cn(infoClass, 'mb-5 border-[#edd1b0] bg-[#fff3e4] text-[#795235]')}><Icon name="info"/><p>{p.catalog.verification.status === 'conflicting' ? 'Conflicting facts — check both sources below before acting.' : 'Unconfirmed facts — check official sources before acting.'}</p></Alert>}
+      {p.catalog && p.catalog.verification.status !== 'confirmed' && <Alert role={undefined} className="mb-5 flex items-start gap-2"><Icon name="info"/><p className="font-semibold text-foreground">{p.catalog.verification.status === 'conflicting' ? 'Conflicting facts — check both sources below before acting.' : 'Unconfirmed facts — check official sources before acting.'}</p></Alert>}
       <p className="mb-5 text-[16px] text-[#4b5d6a]">{p.summary}</p>
       <CatalogGeography opportunity={p}/>
       {p.catalog?.kind === 'opportunity' && <RoundDetails rounds={p.catalog.rounds}/>}

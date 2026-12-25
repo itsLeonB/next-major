@@ -88,6 +88,7 @@ export async function buildCatalog(source = 'assets/catalog', output = 'assets/c
       theRank: undefined, theRankNumber: undefined, theYear: undefined, theSource: undefined,
       verifiedAt: opportunity.verification.lastVerifiedAt,
       catalogSummary: {
+        verificationStatus: opportunity.verification.status,
         kind: opportunity.kind, hasRounds: opportunity.rounds?.length ? true : undefined, destinations: opportunity.destinations, destinationsComplete: opportunity.destinationsComplete,
         providerCountries: [...new Set(related.flatMap(provider => provider.country ? [provider.country] : []))],
         eligibleNationalities: opportunity.eligibleNationalities,
@@ -119,7 +120,7 @@ export async function buildCatalog(source = 'assets/catalog', output = 'assets/c
       qsRank: qs?.rank, qsRankNumber: qs?.rankNumber, qsYear: qs?.year, qsSource: qs?.source,
       theRank: the?.rank, theRankNumber: the?.rankNumber, theYear: the?.year, theSource: the?.source,
       verifiedAt: provider.verification.lastVerifiedAt,
-      catalogSummary: { kind: 'university', destinations: [], destinationsComplete: false, providerCountries: provider.country ? [provider.country] : [] },
+      catalogSummary: { kind: 'university', verificationStatus: provider.verification.status, destinations: [], destinationsComplete: false, providerCountries: provider.country ? [provider.country] : [] },
       catalog: { kind: 'provider', verification: provider.verification, providers: [provider], destinations: [],
         admissions: opportunities.filter(opportunity => opportunity.kind === 'admission' && [opportunity.primaryProvider, ...(opportunity.additionalProviders ?? [])].includes(provider.id)).map(link),
       },

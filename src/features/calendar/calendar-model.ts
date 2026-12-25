@@ -1,4 +1,4 @@
-import type { ApplicationRound } from '../catalog/yaml-source';
+import type { ApplicationRound, PublishedDate } from '../catalog/yaml-source';
 import { calendarDate, calendarSource } from './calendar-source';
 
 export const validDate = (value: unknown): value is string => calendarDate.safeParse(value).success;
@@ -7,14 +7,22 @@ export function normalizeCalendar(raw: unknown) {
 }
 export type CalendarEvent = ReturnType<typeof normalizeCalendar>[number];
 // Only confirmed days can mark the grid. Keep partial and disputed dates in the agenda.
-export function roundDays(round: ApplicationRound) {
+export function roundEvents(round: ApplicationRound) {
+  const day = (value?: PublishedDate) => typeof value === 'string' ? value : value?.date;
   return [round, ...round.routes ?? []].flatMap(record => {
     if (record.verification.status !== 'confirmed') return [];
     const dates = 'officialExistenceSources' in record
       ? [record.applicationWindow?.opens, record.applicationWindow?.closes, record.studyIntake]
       : [record.opens, record.deadline];
-    dates.push(...record.milestones?.flatMap(item => 'period' in item ? [item.period.start, item.period.end] : [item.date]) ?? []);
-    return dates.map(value => typeof value === 'string' ? value : value?.date).filter(validDate);
+    const periods: { start: string; end: string }[] = [];
+    for (const item of record.milestones ?? []) {
+      if ('period' in item) {
+        const start = day(item.period.start), end = day(item.period.end);
+        if (validDate(start) && validDate(end) && start <= end) periods.push({ start, end });
+        else dates.push(item.period.start, item.period.end);
+      } else dates.push(item.date);
+    }
+    return periods.concat(dates.map(day).filter(validDate).map(start => ({ start, end: start })));
   });
 }
 export function localToday(date = new Date()) {
@@ -43,7 +51,7 @@ export function inMonth(event: DatedEvent & { year: number; months: number[] }, 
   return event.start <= last && event.end >= first;
 }
 export function markers<T extends DatedEvent>(events: T[], date: string) {
-  return events.filter(event => event.kind !== 'reference' && (event.kind === 'personal' && event.subtype === 'event' ? event.start <= date && event.end >= date : event.start === date || event.end === date));
+  return events.filter(event => event.kind !== 'reference' && (event.subtype === 'event' ? event.start <= date && event.end >= date : event.start === date || event.end === date));
 }
 export function nextDate(events: DatedEvent[], at: string) {
   return events.flatMap(event => event.kind === 'reference' ? [] : [event.start, event.end]).filter(date => date >= at).sort()[0] || '';

@@ -76,6 +76,9 @@ test('rejects duplicate, unannounced or invalid Rounds without replacing the las
     ['other.yaml', { ...round, applicationWindow: {
       opens: { date: '2026-07-01', time: '08:00', timeZone: 'UTC' }, closes: { date: '2026-07-01', time: '12:00', timeZone: 'Asia/Tokyo' },
     } }],
+    ...[undefined, []].map(officialExistenceSources => ['other.yaml', { ...round, officialExistenceSources,
+      verification: { status: 'conflicting', sourceUrls: [provider.website, opportunity.website], officialSourceUrls: [provider.website, opportunity.website] },
+    }] as const),
     ['other.yaml', { ...round, officialExistenceSources: undefined }],
     ['other.yaml', { ...round, officialExistenceSources: [] }],
     ['other.yaml', { ...round, studentNotes: 'PRIVATE_SENTINEL' }],
@@ -195,12 +198,40 @@ test('never confirms an Opportunity from its Provider or secondary evidence', ()
   const published = await files(output);
   const [entry] = JSON.parse(published['v1/discovery.json']!).entries;
   const detail = JSON.parse(published[entry.detailPath.replace('/assets/catalog/', '')]!);
+  expect(entry.card.catalogSummary.verificationStatus).toBe('unconfirmed');
   expect(detail.card.catalog.verification.status).toBe('unconfirmed');
   expect(detail.card.catalog.verification.officialSourceUrls).toEqual([]);
   expect(detail.providers[0].verification.status).toBe('confirmed');
   await writeFile(path, JSON.stringify({ ...opportunity, verification: { ...verification, status: 'confirmed' } }));
   expect((await build(source, output)).code).not.toBe(0);
   expect(await files(output)).toEqual(published);
+}));
+
+test('blocks replacement of retained facts on Providers, Opportunities, Rounds and Routes', () => fixture(async (source, output) => {
+  const urls = ['https://a.example/', 'https://b.example/'];
+  const disputed = (field: string, previousValue: string) => ({ status: 'conflicting', sourceUrls: urls, officialSourceUrls: urls,
+    conflicts: [{ field, previousValue, claims: urls.map((sourceUrl, i) => ({ sourceUrl, value: i ? 'New' : 'Other' })) }] });
+  const round = { name: 'Award', officialExistenceSources: urls, verification: provider.verification };
+  const rounds = 'scholarships/chevening/rounds';
+  await mkdir(join(source, rounds));
+  expect((await build(source, output)).code).toBe(0);
+  const previous = await files(output);
+  for (const [file, record] of [
+    ['providers/fcdo.yaml', { ...provider, verification: disputed('name', 'Former name') }],
+    ['scholarships/chevening/opportunity.yaml', { ...opportunity, verification: disputed('funding', 'Tuition') }],
+    ['scholarships/chevening/opportunity.yaml', { ...opportunity, verification: disputed('levels', 'S2') }],
+    ['scholarships/chevening/opportunity.yaml', { ...opportunity, verification: disputed('verification.status', 'conflicting') }],
+    ['scholarships/chevening/opportunity.yaml', { ...opportunity, verification: disputed('__proto__', 'unsafe') }],
+    [rounds + '/award.yaml', { ...round, funding: 'New', verification: disputed('Funding', 'Travel grant') }],
+    [rounds + '/award.yaml', { ...round, routes: [{ id: 'university', name: 'University', deadline: '2023-12-14', verification: disputed('Deadline', '2023-12-10') }] }],
+  ] as const) {
+    const path = join(source, file);
+    await writeFile(path, JSON.stringify(record));
+    expect((await build(source, output)).code).not.toBe(0);
+    expect(await files(output)).toEqual(previous);
+    if (file.startsWith(rounds)) await rm(path);
+    else await writeFile(path, JSON.stringify(file.startsWith('providers') ? provider : opportunity));
+  }
 }));
 
 test('publishes conflicting claims and the retained prior fact without choosing a source', () => fixture(async (source, output) => {
@@ -248,6 +279,7 @@ for (const [name, evidence] of [
   ['check outcome without date', { ...opportunity.verification, lastCheckOutcome: 'failed' }],
   ['successful check without matching verification', { ...opportunity.verification, lastCheckOutcome: 'verified', lastCheckedAt: '2026-12-20', lastVerifiedAt: '2020-01-01' }],
   ['conflict outcome with confirmed facts', { ...opportunity.verification, lastCheckOutcome: 'conflicting', lastCheckedAt: '2026-12-20' }],
+  ['secondary conflict claims', { status: 'conflicting', sourceUrls: ['https://a.example/', 'https://b.example/', 'https://c.example/', 'https://d.example/'], officialSourceUrls: ['https://a.example/', 'https://b.example/'], conflicts: [{ field: 'funding', claims: [{ sourceUrl: 'https://c.example/', value: 'Full' }, { sourceUrl: 'https://d.example/', value: 'Partial' }] }] }],
   ['uncited conflict claim', { status: 'conflicting', sourceUrls: ['https://a.example/', 'https://b.example/'], officialSourceUrls: ['https://a.example/', 'https://b.example/'], conflicts: [{ field: 'funding', claims: [{ sourceUrl: 'https://a.example/', value: 'Full' }, { sourceUrl: 'https://c.example/', value: 'Partial' }] }] }],
   ['identical conflict claims', { status: 'conflicting', sourceUrls: ['https://a.example/', 'https://b.example/'], officialSourceUrls: ['https://a.example/', 'https://b.example/'], conflicts: [{ field: 'funding', claims: [{ sourceUrl: 'https://a.example/', value: 'Full' }, { sourceUrl: 'https://b.example/', value: 'Full' }] }] }],
   ['conflict claims with confirmed status', { ...opportunity.verification, conflicts: [{ field: 'funding', claims: [{ sourceUrl: opportunity.website, value: 'Full' }, { sourceUrl: 'https://b.example/', value: 'Partial' }] }] }],

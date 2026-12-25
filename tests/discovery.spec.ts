@@ -1,18 +1,20 @@
 import { expect } from '@playwright/test';
-import { catalogReady, test } from './fixtures/public/fixtures';
+import { catalogReady, test, yamlOnlyListings } from './fixtures/public/fixtures';
 import programs from '../assets/programs.json' with { type: 'json' };
 import countries from '../assets/countries.json' with { type: 'json' };
 
+const listings = [...programs.map(p => p.id === 'clarendon' ? { name: 'Clarendon Scholarships' } : p), ...yamlOnlyListings];
+
 for (const lang of ['en'] as const) {
-  test('the full public Catalog paginates real D1 Opportunities: ' + lang, async ({ page }) => {
+  test('the public Catalog paginates D1 and YAML listings: ' + lang, async ({ page }) => {
     await page.goto('/explore?lang=' + lang);
     await catalogReady(page);
-    await expect(page.getByRole('status').first()).toHaveText(`${programs.length} opportunities`);
-    const firstPage = programs.slice(0, 12);
+    await expect(page.getByRole('status').first()).toHaveText(`${listings.length} opportunities`);
+    const firstPage = listings.slice(0, 12);
     await expect(page.getByRole('article')).toHaveCount(firstPage.length);
     for (const source of firstPage) await expect(page.getByRole('article', { name: source.name, exact: true })).toBeVisible();
     await page.getByRole('button', { name: 'Next', exact: true }).click();
-    for (const source of programs.slice(12, 24)) await expect(page.getByRole('article', { name: source.name, exact: true })).toBeVisible();
+    for (const source of listings.slice(12, 24)) await expect(page.getByRole('article', { name: source.name, exact: true })).toBeVisible();
   });
   for (const viewport of [{ width: 1440, height: 900 }, { width: 390, height: 844 }]) {
     test(`search, filters, ranking order and reset: ${lang}-${viewport.width}`, async ({ page }) => {
@@ -46,7 +48,7 @@ for (const lang of ['en'] as const) {
       await page.getByRole('button', { name: 'Remove filter ' + 'Japan', exact: true }).click();
       await expect(filter).toBeFocused();
       await page.getByRole('button', { name: 'Clear all', exact: true }).click();
-      await expect(page.getByRole('status')).toContainText(String(programs.length));
+      await expect(page.getByRole('status')).toContainText(String(listings.length));
       await expect(search).toBeFocused();
       await filter.click();
       await page.getByLabel('Destination', { exact: true }).selectOption('uk');
@@ -169,11 +171,11 @@ test('route validation handles malformed inputs, unknown countries, page limits 
   await page.goto('/explore?lang=en&country=not-a-country');
   await expect(page.getByRole('status')).toHaveText('0 opportunities');
   await page.goto('/explore?lang=en&page=100000');
-  const last = programs.slice(Math.floor((programs.length - 1) / 12) * 12);
+  const last = listings.slice(Math.floor((listings.length - 1) / 12) * 12);
   await expect(page.getByRole('article')).toHaveCount(last.length);
   for (const p of last) await expect(page.getByRole('article', { name: p.name, exact: true })).toBeVisible();
   await expect(page.getByRole('button', { name: 'Next', exact: true })).toBeDisabled();
   await page.goto('/explore?lang=en&page=NaN&q=' + 'x'.repeat(251));
-  await expect(page.getByRole('status')).toHaveText(`${programs.length} opportunities`);
+  await expect(page.getByRole('status')).toHaveText(`${listings.length} opportunities`);
   await expect(page.getByRole('searchbox')).toHaveValue('');
 });

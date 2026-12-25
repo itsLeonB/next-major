@@ -6,7 +6,7 @@ import { Route } from '../../routes/calendar';
 import { animateListMove } from '../../lib/list-motion';
 import { calendarQuery } from './calendar.queries';
 import { calendarSearch, type CalendarSearch } from './calendar-source';
-import { inMonth, roundDays, localToday, markers, nextDate, shiftMonth, validDate, formatDate } from './calendar-model';
+import { inMonth, roundEvents, localToday, markers, nextDate, shiftMonth, validDate, formatDate } from './calendar-model';
 import { CalendarHeader } from './calendar-header';
 import { CalendarCard } from './calendar-card';
 import { CalendarGrid, calendarLabel, calendarSelect, calendarTextButton } from './calendar-grid';
@@ -83,10 +83,10 @@ function CalendarView({ data, privateData }: { data: CalendarData; privateData?:
     && (!country || item.destinations.includes(country)))
     .map(item => ({ ...item, rounds: item.rounds.filter(round => !term || matches(item.name) || matches(item.provider)
       || [round, ...round.routes ?? []].some(record => matches(record.name) || record.milestones?.some(event => matches(event.name)))) }));
-  const catalogDays = schedules.flatMap(item => item.rounds.flatMap(round => roundDays(round).map((date, index) => ({
-    kind: 'official' as const, id: `catalog:${item.id}:${round.id}:${index}`, start: date, end: date,
+  const catalogDays = schedules.flatMap(item => item.rounds.flatMap(round => roundEvents(round).map((date, index) => ({
+    kind: 'official' as const, id: `catalog:${item.id}:${round.id}:${index}`, subtype: 'event' as const, ...date,
   }))));
-  const agendaRounds = schedules.map(item => ({ ...item, rounds: day ? item.rounds.filter(round => roundDays(round).includes(day)) : item.rounds }))
+  const agendaRounds = schedules.map(item => ({ ...item, rounds: day ? item.rounds.filter(round => roundEvents(round).some(({ start, end }) => start <= day && day <= end)) : item.rounds }))
     .filter(item => item.rounds.length);
   const filtered = data.events.filter(event => kind !== 'personal' && (!saved || !privateData || savedPlan(event.programId)) && (!country || event.opportunity.countryID === country) && (!term || `${event.opportunity.name} ${event.opportunity.provider} ${event.title} ${event.note}`.toLocaleLowerCase('en-GB').includes(term)));
   const matchesPersonal = (event: import('./private-calendar').PersonalDate) => kind !== 'official' && (!country || event.plan?.source.country === country) && (!saved || (event.plan && !event.plan.archived)) && (!term || `${event.plan?.source.name ?? ''} ${((event.plan?.source.en.provider)) ?? ''} ${event.title} ${event.location} ${event.note}`.toLocaleLowerCase('en-GB').includes(term));
@@ -99,9 +99,9 @@ function CalendarView({ data, privateData }: { data: CalendarData; privateData?:
   const filename = `NextMajor_Calendar_${year}-${String(month).padStart(2,'0')}.ics`;
   const exportDates = (events: DownloadDate[]) => { downloadFile({ filename,content: calendarICS(events),type: 'text/calendar;charset=utf-8' }); setDownloadMessage(previous => ({ message: 'The calendar file is ready to import into your calendar app.',sequence: (previous?.sequence ?? 0) + 1 })); };
   const prefix = day || `${year}-${String(month).padStart(2, '0')}`;
-  const catalogCount = catalogDays.filter(event => event.start.startsWith(prefix)).length;
+  const catalogCount = catalogDays.filter(event => event.start.slice(0, prefix.length) <= prefix && event.end.slice(0, prefix.length) >= prefix).length;
   const upcoming = nextDate([...filtered,...privateFiltered,...catalogDays], today);
-  const years = [...new Set([2026, 2027, Number(today.slice(0, 4)) - 1, Number(today.slice(0, 4)), Number(today.slice(0, 4)) + 1, Number(today.slice(0, 4)) + 2, year, ...catalogDays.map(event => Number(event.start.slice(0, 4))), ...personal.flatMap(event => [event.year, Number(event.end.slice(0,4))]), ...data.events.flatMap(event => [event.year, Number(event.end.slice(0, 4)) || event.year])])].filter(value => value >= 1900 && value <= 2200).sort((a, b) => a - b);
+  const years = [...new Set([2026, 2027, Number(today.slice(0, 4)) - 1, Number(today.slice(0, 4)), Number(today.slice(0, 4)) + 1, Number(today.slice(0, 4)) + 2, year, ...catalogDays.flatMap(event => [Number(event.start.slice(0, 4)), Number(event.end.slice(0, 4))]), ...personal.flatMap(event => [event.year, Number(event.end.slice(0,4))]), ...data.events.flatMap(event => [event.year, Number(event.end.slice(0, 4)) || event.year])])].filter(value => value >= 1900 && value <= 2200).sort((a, b) => a - b);
   const remember = () => {
     previous.current = new Map(Array.from(agenda.current?.querySelectorAll<HTMLElement>('[data-calendar-event]') || []).map(element => {
       const rect = element.getBoundingClientRect(); return [element.dataset.calendarEvent!, { x: rect.x + scrollX, y: rect.y + scrollY }];
