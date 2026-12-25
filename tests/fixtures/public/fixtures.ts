@@ -5,9 +5,9 @@ export { expect, sql };
 const origin = () => `http://127.0.0.1:${process.env.NEXTMAJOR_NORMAL_PORT || 4398}`;
 // These public fixtures have no matching legacy D1 listing.
 export const yamlOnlyListings = [
-  { name: 'Commonwealth Master’s Scholarships' },
-  { name: 'Oxford graduate admissions' },
-  { name: 'Sample University' },
+  { name: 'Commonwealth Master’s Scholarships', type: 'scholarship' },
+  { name: 'Oxford graduate admissions', type: 'admission' },
+  { name: 'Sample University', type: 'university' },
 ];
 export async function catalogReady(page: Page) {
   // The SSR buttons are visible but none is in the tab order until hydration.
