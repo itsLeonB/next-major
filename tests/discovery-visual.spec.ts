@@ -4,7 +4,7 @@ import programs from '../assets/programs.json' with { type: 'json' };
 
 for (const [size, viewport] of Object.entries({ desktop: { width: 1440, height: 900 }, mobile: { width: 390, height: 844 } })) {
   for (const lang of ['en']) {
-    test(`complete public page states match the actual pre-port build: ${size}-${lang}`, async ({ page }) => {
+    test(`complete discovery pages match Catalog and retained references: ${size}-${lang}`, async ({ page }) => {
       await page.setViewportSize(viewport);
       await page.emulateMedia({ reducedMotion: 'reduce' });
       await page.clock.install({ time: new Date('2026-07-01T05:00:00Z') });
@@ -12,7 +12,9 @@ for (const [size, viewport] of Object.entries({ desktop: { width: 1440, height: 
         await page.clock.fastForward(4500);
         await page.evaluate(() => { window.scrollTo({ top: 0, behavior: 'instant' }); (document.activeElement as HTMLElement | null)?.blur(); });
         await page.evaluate(async () => { await document.fonts.ready; await Promise.all(Array.from(document.images).filter(img => img.getBoundingClientRect().top < innerHeight && img.getBoundingClientRect().bottom > 0).map(img => img.decode())); });
-        const baseline = ['initial', 'filters', 'comparison'].includes(state) ? 'english' : 'reference';
+        const currentCatalog = ['initial', 'filters', 'comparison'].includes(state)
+          || (size === 'mobile' && ['university-detail', 'empty'].includes(state));
+        const baseline = currentCatalog ? 'current-catalog' : 'reference';
         await expect.soft(page).toHaveScreenshot([baseline, 'discovery', `${size}-${lang}-${state}.png`], { fullPage: true, threshold: 0.2, maxDiffPixelRatio: 0.005, maxDiffPixels: undefined });
         expect.soft(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), state + ': no page overflow').toBe(true);
       };
@@ -20,7 +22,10 @@ for (const [size, viewport] of Object.entries({ desktop: { width: 1440, height: 
         await page.goto('/explore?lang=' + lang);
         await expect(page.getByRole('article')).toHaveCount(Math.min(12, programs.length));
       };
-      await initial(); await capture('initial');
+      await initial();
+      await expect(page.getByRole('button', { name: 'Admission', exact: true })).toBeVisible();
+      await expect(page.getByRole('article', { name: 'Clarendon Scholarships' })).toContainText('Study destinations: United Kingdom');
+      await capture('initial');
       await page.getByRole('button', { name: 'Filters', exact: true }).click(); await capture('filters');
       await page.getByLabel('Destination', { exact: true }).selectOption('japan');
       await page.getByLabel('Degree level', { exact: true }).selectOption('S2');
@@ -40,7 +45,9 @@ for (const [size, viewport] of Object.entries({ desktop: { width: 1440, height: 
       await expect(page.getByRole('article')).toHaveCount(1);
       await expect(page.getByRole('article')).toHaveAccessibleName('Massachusetts Institute of Technology (MIT)');
       await page.getByRole('article').getByRole('button', { name: 'View details', exact: true }).click();
-      await expect(page.getByRole('dialog').getByRole('link', { name: 'Official website', exact: true })).toBeVisible(); await capture('university-detail');
+      await expect(page.getByRole('dialog').getByRole('link', { name: 'Official website', exact: true })).toBeVisible();
+      await expect(page.getByRole('dialog')).toContainText('Cambridge · United States');
+      await capture('university-detail');
       await page.keyboard.press('Escape');
       await page.getByRole('searchbox').fill('');
       await expect(page.getByRole('article')).toHaveCount(Math.min(12, programs.length));
