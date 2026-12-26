@@ -1,0 +1,13 @@
+name: Wrocław University of Science and Technology
+website: https://pwr.edu.pl/en/
+country: poland
+description: Hosts university study in Poland and publishes graduate course and admission information.
+university: {}
+verification:
+  status: confirmed
+  sourceUrls:
+    - https://rekrutacja.pwr.edu.pl/wp-content/uploads/2026/04/prospectus_2026_27.pdf
+  officialSourceUrls:
+    - https://rekrutacja.pwr.edu.pl/wp-content/uploads/2026/04/prospectus_2026_27.pdf
+  lastCheckedAt: 2026-11-27
+  lastVerifiedAt: 2026-11-27
