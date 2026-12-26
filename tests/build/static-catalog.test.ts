@@ -1,5 +1,5 @@
 import { expect, test } from 'bun:test';
-import { cp, mkdtemp, mkdir, readFile, readdir, rename, rm, writeFile } from 'node:fs/promises';
+import { cp, mkdtemp, mkdir, readFile, readdir, rename, rm, symlink, writeFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join, resolve } from 'node:path';
 import { parse } from 'yaml';
@@ -22,6 +22,8 @@ function reviewFixture(run: (root: string, output: string, source: string) => Pr
     const catalog = join(root, 'assets/catalog');
     await mkdir(join(root, 'assets'));
     await rename(source, catalog);
+    await writeFile(join(root, 'assets/countries.json'), JSON.stringify({ uk: { en: 'United Kingdom' } }));
+    await writeFile(join(root, 'assets/logos_embedded.json'), '{}');
     await git(root, 'init', '-q');
     await run(root, output, catalog);
   });
@@ -66,6 +68,95 @@ test('reviews exact committed Catalog revisions, not misleading PR prose or the 
   expect(raw).toContain('Full funding');
   expect(raw).not.toContain('invalid uncommitted');
   expect(raw.trim()).toBe(await git(root, 'diff', '--binary', '--full-index', '--no-ext-diff', '--no-textconv', '--find-renames', '-l0', base, head, '--', 'assets/catalog', ':(exclude)assets/catalog/generated'));
+}));
+
+test('validates new logo registry entries and country support at each pinned revision', () => reviewFixture(async (root, output, source) => {
+  const base = await commit(root, 'Base support');
+  const logo = { data_uri: 'data:image/png;base64,aGVsbG8=' };
+  await writeFile(join(root, 'assets/logos_embedded.json'), JSON.stringify({ 'proposal-only.png': logo }));
+  await writeFile(join(root, 'assets/countries.json'), JSON.stringify({ 'proposal-only': { en: 'Proposal country' } }));
+  await writeFile(join(source, 'providers/fcdo.yaml'), JSON.stringify({ ...provider, country: 'proposal-only', logo: 'proposal-only.png' }));
+  await writeFile(join(source, 'scholarships/chevening/opportunity.yaml'), JSON.stringify({ ...opportunity, destinations: ['proposal-only'], logo: 'proposal-only.png' }));
+  await mkdir(join(root, 'scripts'));
+  await writeFile(join(root, 'scripts/build-catalog.ts'), 'throw new Error("untrusted code ran")');
+  const head = await commit(root, 'Add new support and use it');
+  // Neither the working tree nor proposal code may supply validation data or logic.
+  await writeFile(join(root, 'assets/countries.json'), '{}');
+  await writeFile(join(root, 'assets/logos_embedded.json'), '{}');
+  expect(await review(root, base, head, output)).toMatchObject({ code: 0, stderr: '' });
+  const report = JSON.parse(await readFile(join(output, 'report.json'), 'utf8'));
+  expect(report.validation).toMatchObject({ base: { valid: true }, head: { valid: true } });
+  const raw = await readFile(join(output, 'raw.diff'), 'utf8');
+  expect(raw).toContain('diff --git a/assets/countries.json');
+  expect(raw).toContain('diff --git a/assets/logos_embedded.json');
+  expect(raw).toContain('data:image/png;base64,aGVsbG8=');
+  expect(raw).not.toContain('untrusted code ran');
+}));
+
+test('fails only the pinned side with missing, malformed or invalid supporting data', () => reviewFixture(async (root, output, source) => {
+  const base = await commit(root, 'Valid support');
+  const countries = join(root, 'assets/countries.json');
+  const logos = join(root, 'assets/logos_embedded.json');
+  const validCountries = await readFile(countries, 'utf8');
+  const inspect = async (head: string) => {
+    expect((await review(root, base, head, output)).code).toBe(1);
+    const report = JSON.parse(await readFile(join(output, 'report.json'), 'utf8'));
+    expect(report.validation.base.valid).toBe(true);
+    expect(report.validation.head.valid).toBe(false);
+    expect(report.validation.head.errors.length).toBeGreaterThan(0);
+  };
+  for (const file of [countries, logos]) {
+    const original = await readFile(file, 'utf8');
+    for (const raw of [null, '{invalid JSON', '[]', '{"uk":null}', '{"uk":{}}']) {
+      if (raw === null) await rm(file); else await writeFile(file, raw);
+      await inspect(await commit(root, 'Invalid support'));
+      await writeFile(file, original);
+    }
+  }
+  await writeFile(countries, '{}');
+  const unknownCountry = await commit(root, 'Remove referenced country');
+  await inspect(unknownCountry);
+  expect((await review(root, unknownCountry, base, output)).code).toBe(1);
+  expect(JSON.parse(await readFile(join(output, 'report.json'), 'utf8')).validation).toMatchObject({ base: { valid: false }, head: { valid: true } });
+  await writeFile(countries, validCountries);
+  await writeFile(join(source, 'providers/fcdo.yaml'), JSON.stringify({ ...provider, logo: 'proposal-only.svg' }));
+  for (const registry of [{}, { 'proposal-only.svg': { data_uri: 'not an image' } },
+    { 'proposal-only.svg': { data_uri: 'data:image/svg+xml;base64,' + Buffer.from('<svg onload="alert(1)"/>').toString('base64') } }]) {
+    await writeFile(logos, JSON.stringify(registry));
+    await inspect(await commit(root, 'Invalid referenced logo'));
+  }
+  for (const file of [countries, logos]) {
+    await rm(file);
+    await symlink('/etc/passwd', file);
+    await inspect(await commit(root, 'Symlink support is not data'));
+    expect(JSON.parse(await readFile(join(output, 'report.json'), 'utf8')).validation.head.errors.join('\n')).toContain('expected a regular file');
+    await rm(file);
+    await writeFile(file, file === countries ? validCountries : '{}');
+  }
+}));
+
+test('classifies non-record rename endpoints as additions or removals while keeping record identity changes', () => reviewFixture(async (root, output, source) => {
+  const notes = 'assets/catalog/proposal.txt';
+  const added = 'assets/catalog/providers/added.yaml';
+  const removed = 'assets/catalog/providers/removed.yaml';
+  const archive = 'assets/catalog/archive.txt';
+  const before = 'assets/catalog/providers/before.yaml';
+  const after = 'assets/catalog/providers/after.yaml';
+  await writeFile(join(root, notes), JSON.stringify({ ...provider, name: 'New Provider' }));
+  await writeFile(join(root, removed), JSON.stringify({ ...provider, name: 'Removed Provider' }));
+  await writeFile(join(root, before), JSON.stringify({ ...provider, name: 'Renamed Provider' }));
+  const base = await commit(root, 'Record and non-record sources');
+  for (const [from, to] of [[notes, added], [removed, archive], [before, after]] as const) await rename(join(root, from), join(root, to));
+  await writeFile(join(source, 'providers/fcdo.yaml'), JSON.stringify({ ...provider, name: 'Changed independently' }));
+  const head = await commit(root, 'Rename across record boundaries');
+  const names = await git(root, 'diff', '--name-status', '--find-renames', '-l0', base, head);
+  for (const [from, to] of [[notes, added], [removed, archive], [before, after]] as const) expect(names).toContain(`R100\t${from}\t${to}`);
+  expect((await review(root, base, head, output)).code).toBe(0);
+  const report = JSON.parse(await readFile(join(output, 'report.json'), 'utf8'));
+  expect(report.additions).toMatchObject([{ beforePath: null, afterPath: added, after: { name: 'New Provider' } }]);
+  expect(report.removals).toMatchObject([{ beforePath: removed, afterPath: null, before: { name: 'Removed Provider' } }]);
+  expect(report.identityChanges).toMatchObject([{ beforePath: before, afterPath: after }]);
+  expect(report.modifications).toMatchObject([{ afterPath: 'assets/catalog/providers/fcdo.yaml', after: { name: 'Changed independently' } }]);
 }));
 
 test('Catalog workflow reviews changes on either branch without a manual rerun', () => reviewFixture(async (root, _output, source) => {
@@ -256,6 +347,9 @@ test('demonstrates manage-catalog discovery, correction, conflict and no-change 
   const root = await mkdtemp(join(tmpdir(), 'nextmajor-proposals-'));
   const output = join(root, 'review');
   try {
+    await mkdir(join(root, 'assets'));
+    await cp('assets/countries.json', join(root, 'assets/countries.json'));
+    await writeFile(join(root, 'assets/logos_embedded.json'), '{}');
     await git(root, 'init', '-q');
     const revisions: string[] = [];
     for (const [name, records] of Object.entries(proposals)) {

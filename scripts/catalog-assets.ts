@@ -2,9 +2,9 @@ import { assetName } from '../src/features/catalog/source';
 import logos from '../assets/logos_embedded.json' with { type: 'json' };
 
 const extensions: Record<string, string> = { 'image/png': 'png', 'image/jpeg': 'jpg', 'image/webp': 'webp', 'image/svg+xml': 'svg' };
-export function staticLogo(name: string) {
+export function staticLogo(name: string, registry: Record<string, { data_uri: string }> = logos) {
   assetName.parse(name);
-  const logo = (logos as Record<string, { data_uri: string }>)[name];
+  const logo = Object.hasOwn(registry, name) ? registry[name] : undefined;
   if (!logo) throw new Error(`Missing static logo: ${name}`);
   const match = /^data:(image\/[a-z+]+);base64,([A-Za-z0-9+/=\s]+)$/.exec(logo.data_uri);
   const extension = match && extensions[match[1]!];

@@ -3,6 +3,7 @@ import { tmpdir } from 'node:os';
 import { dirname, join, resolve } from 'node:path';
 import { isDeepStrictEqual } from 'node:util';
 import { parse } from 'yaml';
+import { z } from 'zod';
 import { buildCatalog } from './build-catalog';
 
 type Value = null | boolean | number | string | Value[] | { [key: string]: Value };
@@ -12,7 +13,8 @@ type Field = { path: string; before: Side; after: Side };
 type Change = { beforePath: string | null; afterPath: string | null; before: Value; after: Value; fields: Field[] };
 function json(value: unknown) { return JSON.stringify(value, null, 2).replaceAll('`', '\\u0060'); }
 const catalog = 'assets/catalog';
-const paths = [catalog, `:(exclude)${catalog}/generated`];
+const supportPaths = ['assets/countries.json', 'assets/logos_embedded.json'];
+const paths = [catalog, `:(exclude)${catalog}/generated`, ...supportPaths];
 
 async function git(...args: string[]) {
   const child = Bun.spawn(['git', ...args], { stdout: 'pipe', stderr: 'pipe' });
@@ -60,7 +62,8 @@ function identity(path: string) {
 async function snapshot(revision: string, directory: string) {
   const records = new Map<string, Value>();
   const errors: string[] = [];
-  const tree = await git('ls-tree', '-r', '-z', revision, '--', catalog);
+  const support = new Map<string, string>();
+  const tree = await git('ls-tree', '-r', '-z', revision, '--', catalog, ...supportPaths);
   for (const entry of tree.split('\0').filter(Boolean)) {
     const separator = entry.indexOf('\t');
     const meta = entry.slice(0, separator);
@@ -71,6 +74,10 @@ async function snapshot(revision: string, directory: string) {
       continue;
     }
     const raw = await git('show', `${revision}:${path}`);
+    if (supportPaths.includes(path)) {
+      support.set(path, raw);
+      continue;
+    }
     const target = join(directory, path);
     await mkdir(dirname(target), { recursive: true });
     await writeFile(target, raw);
@@ -79,7 +86,16 @@ async function snapshot(revision: string, directory: string) {
       catch (error) { errors.push(`${path}: ${String(error)}`); }
     }
   }
-  try { await buildCatalog(join(directory, catalog), join(directory, 'validated')); }
+  try {
+    const data = (path: string) => {
+      const raw = support.get(path);
+      if (raw === undefined) throw new Error(`Missing support data: ${path}`);
+      return JSON.parse(raw);
+    };
+    const countries = z.record(z.string(), z.object({ en: z.string().min(1) })).parse(data(supportPaths[0]!));
+    const logos = z.record(z.string(), z.object({ data_uri: z.string() })).parse(data(supportPaths[1]!));
+    await buildCatalog(join(directory, catalog), join(directory, 'validated'), { countries, logos });
+  }
   catch (error) { errors.push(String(error)); }
   return { records, validation: { valid: errors.length === 0, errors } };
 }
@@ -98,7 +114,10 @@ export async function reviewCatalog(baseRef: string, headRef: string, output: st
     for (let i = 0; i < names.length && names[i];) {
       const status = names[i++]!;
       const from = names[i++]!;
-      if (status.startsWith('R')) renames.set(from, names[i++]!);
+      if (status.startsWith('R')) {
+        const to = names[i++]!;
+        if (old.records.has(from) && next.records.has(to)) renames.set(from, to);
+      }
     }
     const groups = { additions: [] as Change[], removals: [] as Change[], identityChanges: [] as Change[], conflicts: [] as Change[], verificationOnly: [] as Change[], modifications: [] as Change[] };
     const used = new Set(renames.values());
