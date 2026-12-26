@@ -1,0 +1,44 @@
+name: CityUHK AC Entrance Scholarships · MScPACG Corporate Governance
+primaryProvider: uni-city-university-hong-kong-cityuhk
+levels: [S2]
+destinations: [hongkong]
+destinationsComplete: true
+eligibleUniversities: [uni-city-university-hong-kong-cityuhk]
+eligibleUniversitiesComplete: true
+website: &list https://www.cb.cityu.edu.hk/masters/admissions/tuition-fees-scholarship
+description: CityUHK automatically considers admitted students in the Corporate Governance stream of the MSc Professional Accounting and Corporate Governance, subject to funding and annual approval. No separate application. The stream focuses on accounting and governance, not technology, despite one shared Accounting Information Systems course.
+funding: The College of Business lists HKD 348,000 in programme tuition without a fee year. It does not specify the scholarship amount or payment period.
+applicationMethod: automatic-consideration
+verification:
+  status: confirmed
+  sourceUrls: &sources
+    - *list
+    - &programme https://www.cb.cityu.edu.hk/en/masters/our-programmes/department-of-accountancy/msc-professional-accounting-and-corporate-governance
+  officialSourceUrls: *sources
+  lastCheckedAt: 2026-12-10
+  lastVerifiedAt: 2026-12-10
+studyOptions:
+  - id: corporate-governance
+    degreeLevel: S2
+    destinationCountry: hongkong
+    studyMode: coursework
+    subject: Accounting
+    sourceUrl: *programme
+    findings:
+      degreeLevel: &stream
+        confidence: confirmed
+        result: pass
+        sources: &terms
+          - { url: *list, checkedAt: 2026-12-10 }
+          - { url: *programme, checkedAt: 2026-12-10 }
+      destinationCountry: *stream
+      studyMode: *stream
+      subject: *stream
+      nationality:
+        confidence: unknown
+        gap: Automatic consideration does not confirm Indonesian eligibility. Check nationality and residence rules for this stream.
+        sources: *terms
+      fullFunding:
+        confidence: unknown
+        gap: Check the award amount, duration, tuition and living costs including rent for the same intake.
+        sources: *terms
