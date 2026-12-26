@@ -1,0 +1,14 @@
+name: National Science and Technology Council
+website: https://www.nstc.gov.tw/?l=en
+country: taiwan
+description: Taiwan's National Science and Technology Council (國家科學及技術委員會). It ceased administering the MOST Taiwan Scholarship on 21 April 2025. Separate from the Ministry of Education and Ministry of Foreign Affairs; not a University.
+verification:
+  status: confirmed
+  sourceUrls:
+    - https://www.cgu.edu.tw/oia/Subject/Detail/66429?nodeId=10736
+    - https://www.cgu.edu.tw/oia/ServerFile/Get/1a4911cb-7cd9-4b06-bf6a-cc989318b767?nodeId=10736&sId=66429&isCms=False
+    - https://oia.nycu.edu.tw/oia/en/app/data/view?id=854&module=nycu0012&serno=e7c94bd5-8226-473c-98cf-6a5bcccdc45a
+  officialSourceUrls:
+    - https://www.cgu.edu.tw/oia/ServerFile/Get/1a4911cb-7cd9-4b06-bf6a-cc989318b767?nodeId=10736&sId=66429&isCms=False
+    - https://oia.nycu.edu.tw/oia/en/app/data/view?id=854&module=nycu0012&serno=e7c94bd5-8226-473c-98cf-6a5bcccdc45a
+  lastCheckedAt: 2026-12-04

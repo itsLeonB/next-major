@@ -1,0 +1,92 @@
+name: Study Scholarships for STEM Disciplines
+primaryProvider: daad
+levels: [S2]
+destinations: [germany]
+destinationsComplete: true
+website: &call https://www2.daad.de/deutschland/stipendium/datenbank/en/21148-scholarship-database?detail=57742130
+description: DAAD supports tuition-free, full-time master’s study on campus at state or state-recognised German universities. Apply through the DAAD portal and separately to the university. Check the Indonesian deadline with DAAD.
+eligibleFields: [Mathematics, Computer Science, Natural Sciences, Engineering]
+funding: For study starting in 2027, EUR 992 monthly, EUR 460 annually for study expenses and insurance payments. DAAD does not pay tuition.
+applicationMethod: separate-application
+verification:
+  status: unconfirmed
+  sourceUrls: &sources
+    - *call
+    - &indonesia https://www.daad-indonesia.org/en/find-funding/daad-scholarships-for-indonesia/
+  officialSourceUrls: *sources
+  lastCheckedAt: 2026-12-15
+studyOptions:
+  - id: computer-science
+    roundId: stem-2027-28
+    degreeLevel: S2
+    destinationCountry: germany
+    subject: Computer Science
+    teachingLanguage: English
+    sourceUrl: *call
+    findings:
+      degreeLevel: &study
+        confidence: confirmed
+        result: pass
+        sources: &terms [{ url: *call, checkedAt: 2026-12-15 }]
+      destinationCountry: *study
+      subject: *study
+      teachingLanguage: *study
+      nationality:
+        countries: [indonesia]
+        result: pass
+        confidence: confirmed
+        sources: &access
+          - { url: *indonesia, checkedAt: 2026-12-15 }
+          - { url: *call, checkedAt: 2026-12-15 }
+      residence:
+        result: pass
+        confidence: confirmed
+        rule: Applicants need not live in Germany. DAAD excludes applicants who have lived there for more than 15 months at the deadline.
+        sources: *terms
+      noPriorTies:
+        result: pass
+        confidence: assumed
+        rule: DAAD requires a first degree recognised in Germany, not a German degree.
+        assumption: The call and Indonesian listing indicate that an Indonesian degree can qualify without prior foreign ties.
+        gap: Confirm recognition and any country-specific conditions.
+        sources: *access
+      attendance:
+        result: pass
+        confidence: assumed
+        steps:
+          - { name: DAAD portal and separate university application, presence: remote }
+          - { name: Selection interview, presence: remote }
+        assumption: Online submission and a virtual interview could allow application from Indonesia or abroad.
+        gap: DAAD may require an on-site interview. Check the location and any university attendance requirements.
+        sources: *terms
+      noDeparture:
+        terms: checked-silence
+        result: pass
+        confidence: assumed
+        assumption: The public call shows no obligation to leave Germany after study.
+        gap: Check the signed scholarship conditions, which were unavailable.
+        sources: *terms
+      fullFunding:
+        result: pass
+        confidence: assumed
+        assumption: At EUR 252 monthly rent in Saarbrücken, the stipend exceeds estimated monthly costs of EUR 935.72. The semester ticket replaces all local transport costs.
+        gap: Rooms cost EUR 252–337 and can take one to two semesters. Check advance rent, deposit, interim housing and taxes. Higher rent can remove the margin.
+        sources:
+          - { url: *call, checkedAt: 2026-12-15 }
+          - { url: https://www.uni-saarland.de/en/study/programmes/master/informatics.html, checkedAt: 2026-12-15 }
+          - { url: https://www.uni-saarland.de/en/global/welcome-center/preparing/financing/cost-of-living.html, checkedAt: 2026-12-15 }
+          - { url: https://www.stw-saarland.de/en/living/guckelsberg-dormitory/, checkedAt: 2026-12-15 }
+          - { url: https://www.uni-saarland.de/en/study/organisation/fees/semester-fee.html, checkedAt: 2026-12-15 }
+          - { url: https://www.uni-saarland.de/en/global/welcome-center/accommodation/dormitories-studierendenwerk.html, checkedAt: 2026-12-15 }
+        assessment:
+          place: Saarbrücken
+          period: Six months at the summer 2027 semester fee, not a confirmed intake
+          currency: EUR
+          stipend: 5952
+          tuition: 0
+          tuitionWaiver: 0
+          housing: 1512
+          livingExcludingHousing: 3690
+          mandatoryFees: 412.30
+          taxes: 0
+          limits: Uses Saarland’s 2024 monthly budget of EUR 1114 less EUR 410 rent and EUR 89 transport. Keeps health costs. Assumes no tax and excludes extra allowances. This example does not confirm course coverage or later prices.
