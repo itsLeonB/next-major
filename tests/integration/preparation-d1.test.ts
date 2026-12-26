@@ -3,8 +3,8 @@ import { test, expect, beforeAll, afterAll } from 'bun:test';
 import { mkdir, mkdtemp, cp, readFile, writeFile } from 'node:fs/promises';
 import { join } from 'node:path';
 import { getPlatformProxy } from 'wrangler';
-import { saveCatalogPlans, selectPlans, recordCheck, writeNotes, readProgress } from '../../src/db/plans.store.server';
-import { importOpportunity } from '../../scripts/import-opportunity';
+import { recordCheck, writeNotes, readProgress } from '../../src/db/plans.store.server';
+import { saveCatalogPlans, selectPlans, lookup } from './fixtures/static-plans';
 import { seedPreRetirementCatalog } from './fixtures/pre-retirement-catalog';
 
 let proxy: Awaited<ReturnType<typeof getPlatformProxy<Env>>>;
@@ -26,7 +26,6 @@ beforeAll(async () => {
   await seedPreRetirementCatalog(db);
   await db.prepare("INSERT INTO plans (id, student_id, opportunity_id, last_source, logo_path, created_at) SELECT 'preparation-migration', 'migration-owner', id, source, logo_path, '2026-07-01' FROM catalog_opportunities WHERE id = 'mext'").run();
   expect(migrate().exitCode).toBe(0);
-  await importOpportunity(db);
   expect((await selectPlans(db, 'migration-owner'))[0]).toMatchObject({ id: 'preparation-migration', notes: '', notesVersion: 0, checks: { eligibility: false, cv: false, academic: false, statement: false, reference: false } });
   expect(migrate().exitCode).toBe(0);
 }, 60_000);
@@ -114,10 +113,8 @@ test('invalid comparison cannot partly write; Catalog update and retirement reta
   const [plan] = (await saveCatalogPlans(db, 'catalog', ['mext']))!.plans;
   await writeNotes(db, 'catalog', plan.id, 'Retain my work', 0);
   await recordCheck(db, 'catalog', plan.id, 'eligibility', true);
-  await db.prepare("UPDATE catalog_opportunities SET source = json_set(source, '$.name', 'Updated MEXT') WHERE id = 'mext'").run();
-  expect((await selectPlans(db, 'catalog', plan.id))[0]).toMatchObject({ source: { name: 'Updated MEXT' }, notes: 'Retain my work', progress: { completed: 1 } });
-  await db.prepare("DELETE FROM catalog_opportunities WHERE id = 'mext'").run();
-  expect((await saveCatalogPlans(db, 'catalog', ['mext']))!.plans[0]).toMatchObject({ id: plan.id, source: { name: 'MEXT Scholarship' }, notes: 'Retain my work', progress: { completed: 1 } });
+  const updated = async () => ({ ...(await lookup('mext'))!, name: 'Updated MEXT' });
+  expect((await selectPlans(db, 'catalog', plan.id, updated))[0]).toMatchObject({ source: { name: 'Updated MEXT' }, notes: 'Retain my work', progress: { completed: 1 } });
+  expect((await selectPlans(db, 'catalog', plan.id, async () => undefined))[0]).toMatchObject({ id: plan.id, unavailable: true, source: { name: 'Japanese Government (MEXT) Scholarship' }, notes: 'Retain my work', progress: { completed: 1 } });
   expect(await readProgress(db, 'catalog')).toMatchObject({ xp: 25 });
-  await importOpportunity(db);
 });

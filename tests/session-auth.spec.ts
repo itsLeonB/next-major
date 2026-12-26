@@ -21,14 +21,14 @@ async function signedIn(page: Page) {
 }
 async function writeAndReadPlan(page: Page) {
   await page.getByRole('link', { name: 'Explore', exact: true }).click();
-  const save = page.getByRole('button', { name: 'Save MEXT Scholarship', exact: true });
+  const save = page.getByRole('button', { name: 'Save Chevening Scholarship', exact: true });
   const saved = page.waitForResponse(response => response.request().method() === 'POST' && Boolean(response.request().postData()?.includes('opportunityId')));
   await save.click();
   const response = await saved;
   expect(response.status()).toBe(200); noStore(response);
   await expect(page.getByRole('status').filter({ hasText: 'Saved.' })).toBeVisible();
   await page.getByRole('link', { name: 'Plans', exact: true }).click();
-  const card = page.getByRole('article').filter({ has: page.getByRole('link', { name: 'MEXT Scholarship', exact: true }) });
+  const card = page.getByRole('article').filter({ has: page.getByRole('link', { name: 'Chevening Scholarship', exact: true }) });
   const read = page.waitForResponse(response => privateRead(response.request()));
   await card.getByRole('link', { name: 'Open plan', exact: true }).click();
   const readResponse = await read;

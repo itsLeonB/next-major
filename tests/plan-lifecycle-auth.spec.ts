@@ -11,12 +11,12 @@ test.describe('Plan lifecycle features with mock Clerk sessions and local D1', (
     await signInStudent(page, student, lang, '/explore?lang=' + lang);
   }
   async function createPlan(page: Page, lang = 'en') {
-    await page.getByRole('button', { name: 'Save ' + 'MEXT Scholarship', exact: true }).click();
+    await page.getByRole('button', { name: 'Save ' + 'Chevening Scholarship', exact: true }).click();
     await expect(page.getByRole('status').filter({ hasText: 'Saved.' })).toBeVisible();
     await page.getByRole('link', { name: 'Plans', exact: true }).click();
-    const card = page.getByRole('article').filter({ has: page.getByRole('link', { name: 'MEXT Scholarship', exact: true }) });
+    const card = page.getByRole('article').filter({ has: page.getByRole('link', { name: 'Chevening Scholarship', exact: true }) });
     await card.getByRole('link', { name: 'Open plan', exact: true }).click();
-    await expect(page.getByRole('dialog', { name: 'MEXT Scholarship', exact: true })).toBeVisible();
+    await expect(page.getByRole('dialog', { name: 'Chevening Scholarship', exact: true })).toBeVisible();
   }
   for (const method of ['normal','comparison']) test(`Catalog ${method} save restores an archived owned Plan without new preparation rewards`, async ({ page, studentA }) => {
     await login(page, studentA!); await createPlan(page);
@@ -32,19 +32,19 @@ test.describe('Plan lifecycle features with mock Clerk sessions and local D1', (
     await expect(page.getByRole('button', { name: 'Archive plan', exact: true })).toHaveCount(0);
     await page.goto('/explore?lang=en');
     if (method === 'normal') {
-      await page.getByRole('button', { name: 'Save MEXT Scholarship', exact: true }).click();
+      await page.getByRole('button', { name: 'Save Chevening Scholarship', exact: true }).click();
       await expect(page.getByRole('status').filter({ hasText: 'Saved.' })).toBeVisible();
       await page.getByRole('link', { name: 'Plans', exact: true }).click();
     } else {
-      await page.getByRole('checkbox', { name: 'Compare MEXT Scholarship', exact: true }).check();
-      await page.getByRole('checkbox', { name: 'Compare Australia Awards', exact: true }).check();
+      await page.getByRole('checkbox', { name: 'Compare Chevening Scholarship', exact: true }).check();
+      await page.getByRole('checkbox', { name: 'Compare Australia Awards Scholarships — Indonesia', exact: true }).check();
       await page.getByRole('button', { name: 'Compare (2)', exact: true }).click();
       await page.getByRole('button', { name: 'Save choices & continue', exact: true }).click();
       await expect(page).toHaveURL(/\/plans\?/);
     }
-    await expect(page.getByRole('article').filter({ hasText: 'MEXT Scholarship' })).toContainText('1/5');
+    await expect(page.getByRole('article').filter({ hasText: 'Chevening Scholarship' })).toContainText('1/5');
     await expect(page.getByRole('button', { name: method === 'normal' ? /25 XP/ : /45 XP/ })).toBeVisible();
-    await page.getByRole('article').filter({ hasText: 'MEXT Scholarship' }).getByRole('link', { name: 'Open plan', exact: true }).click();
+    await page.getByRole('article').filter({ hasText: 'Chevening Scholarship' }).getByRole('link', { name: 'Open plan', exact: true }).click();
     expect(new URL(page.url()).pathname).toBe(original);
     await expect(page.getByRole('textbox', { name: 'Notes to yourself', exact: true })).toHaveValue('Keep archived preparation');
     await expect(page.getByRole('checkbox', { name: 'Review official requirements', exact: true })).toBeChecked();
@@ -70,7 +70,7 @@ test.describe('Plan lifecycle features with mock Clerk sessions and local D1', (
         const response = await route.fetch();
         expect(response.status()).toBe(200);
         expect((await response.body()).length).toBeGreaterThan(0);
-        if (!(await response.text()).includes('MEXT Scholarship')) { held++; await gate; }
+        if (!(await response.text()).includes('Chevening Scholarship')) { held++; await gate; }
         await route.fulfill({ response });
         const received = (await request.response())!;
         expect(received.status()).toBe(200);
@@ -101,7 +101,7 @@ test.describe('Plan lifecycle features with mock Clerk sessions and local D1', (
     const preparing = page.locator('[data-plan-filter="preparing"]');
     await expect(preparing).toHaveAttribute('aria-pressed', 'true');
     await expect(preparing).toBeFocused();
-    await expect(page.getByRole('article').filter({ hasText: 'MEXT Scholarship' })).toHaveCount(0);
+    await expect(page.getByRole('article').filter({ hasText: 'Chevening Scholarship' })).toHaveCount(0);
   });
 
   test('closing a restored archived Plan detail focuses the selected filter', async ({ page, studentA }) => {
@@ -110,8 +110,8 @@ test.describe('Plan lifecycle features with mock Clerk sessions and local D1', (
     await page.getByRole('dialog', { name: 'Save this for later?', exact: true }).getByRole('button', { name: 'Archive plan', exact: true }).click();
     await expect(page.getByRole('dialog')).toHaveCount(0);
     await page.locator('[data-plan-filter="archived"]').click();
-    await page.getByRole('link', { name: 'MEXT Scholarship', exact: true }).click();
-    const detail = page.getByRole('dialog', { name: 'MEXT Scholarship', exact: true });
+    await page.getByRole('link', { name: 'Chevening Scholarship', exact: true }).click();
+    const detail = page.getByRole('dialog', { name: 'Chevening Scholarship', exact: true });
     await detail.getByRole('button', { name: 'Restore', exact: true }).click();
     await expect(detail.getByRole('button', { name: 'Record submission', exact: true })).toBeVisible();
     await detail.getByRole('button', { name: 'Done for now', exact: true }).click();
@@ -119,14 +119,14 @@ test.describe('Plan lifecycle features with mock Clerk sessions and local D1', (
     const archived = page.locator('[data-plan-filter="archived"]');
     await expect(archived).toHaveAttribute('aria-pressed', 'true');
     await expect(archived).toBeFocused();
-    await expect(page.getByRole('article').filter({ hasText: 'MEXT Scholarship' })).toHaveCount(0);
+    await expect(page.getByRole('article').filter({ hasText: 'Chevening Scholarship' })).toHaveCount(0);
   });
 
   test('closing an unchanged Plan returns focus to its existing link', async ({ page, studentA }) => {
     await login(page, studentA); await createPlan(page);
     await page.getByRole('button', { name: 'Done for now', exact: true }).click();
     await expect(page.getByRole('dialog')).toHaveCount(0);
-    await expect(page.getByRole('link', { name: 'MEXT Scholarship', exact: true })).toBeFocused();
+    await expect(page.getByRole('link', { name: 'Chevening Scholarship', exact: true })).toBeFocused();
   });
 
   test('late restore keeps a newer Submitted filter and focus', async ({ page, studentA }) => {
@@ -148,7 +148,7 @@ test.describe('Plan lifecycle features with mock Clerk sessions and local D1', (
       const response = await route.fetch();
       expect(response.status()).toBe(200);
       expect((await response.body()).length).toBeGreaterThan(0);
-      if (!(await response.text()).includes('MEXT Scholarship')) { held++; await gate; }
+      if (!(await response.text()).includes('Chevening Scholarship')) { held++; await gate; }
       await route.fulfill({ response });
       const received = (await request.response())!;
       expect(received.status()).toBe(200);
@@ -167,11 +167,11 @@ test.describe('Plan lifecycle features with mock Clerk sessions and local D1', (
       await expect(submitted).toHaveAttribute('aria-pressed', 'true');
       await expect(submitted).toBeFocused();
       await expect(page.getByRole('heading', { name: 'This chapter has not started yet.', exact: true })).toBeVisible();
-      await expect(page.getByRole('article').filter({ hasText: 'MEXT Scholarship' })).toHaveCount(0);
+      await expect(page.getByRole('article').filter({ hasText: 'Chevening Scholarship' })).toHaveCount(0);
     } finally { release(); await page.unrouteAll({ behavior: 'wait' }); }
     await page.reload();
     await page.locator('[data-plan-filter="all"]').click();
-    const card = page.getByRole('article').filter({ hasText: 'MEXT Scholarship' });
+    const card = page.getByRole('article').filter({ hasText: 'Chevening Scholarship' });
     await expect(card.getByRole('link', { name: 'Open plan', exact: true })).toBeVisible();
     await expect(card.getByRole('button', { name: 'Restore', exact: true })).toHaveCount(0);
   });
@@ -186,7 +186,7 @@ test.describe('Plan lifecycle features with mock Clerk sessions and local D1', (
     page.on('pageerror', error => errors.push(error.message));
     for (const lang of ['en']) {
       await page.goto('/plans?lang=' + lang);
-      const card = page.getByRole('article').filter({ hasText: 'MEXT Scholarship' });
+      const card = page.getByRole('article').filter({ hasText: 'Chevening Scholarship' });
       await expect(card).toContainText('Submitted Not set');
       await card.getByRole('link', { name: 'Open plan', exact: true }).click();
       await expect(page.getByRole('status').filter({ hasText: 'Submission recorded on Not set' })).toBeVisible();
@@ -195,7 +195,7 @@ test.describe('Plan lifecycle features with mock Clerk sessions and local D1', (
     for (const lang of ['en']) {
       await page.goto('/plans?lang=' + lang);
       await page.locator('[data-plan-filter="archived"]').click();
-      await expect(page.getByRole('article').filter({ hasText: 'MEXT Scholarship' })).toContainText('Submitted Not set');
+      await expect(page.getByRole('article').filter({ hasText: 'Chevening Scholarship' })).toContainText('Submitted Not set');
     }
     expect(errors).toEqual([]);
   });
@@ -214,12 +214,12 @@ test.describe('Plan lifecycle features with mock Clerk sessions and local D1', (
   }
 
   for (const lang of ['en'] as const) for (const width of [390, 1440]) {
-    test(`real import update → retirement → repeat retains Home/Plans/Calendar work: ${lang} ${width}`, async ({ page, studentA, managedPublication: publish }) => {
+    test(`static release → retirement → rollback retains Home/Plans/Calendar work: ${lang} ${width}`, async ({ page, studentA, managedPublication: publish }) => {
       test.setTimeout(180_000);
       await page.setViewportSize({ width, height: 900 });
       await login(page, studentA!, lang); await createPlan(page, lang);
       await page.clock.setFixedTime(new Date('2026-07-01T05:00:00Z'));
-      const original = page.getByRole('dialog', { name: 'MEXT Scholarship', exact: true });
+      const original = page.getByRole('dialog', { name: 'Chevening Scholarship', exact: true });
       await original.locator('input[name="cv"]').click(); await expect(original.locator('input[name="cv"]')).toBeEnabled();
       await expect(original.locator('input[name="cv"]')).toBeChecked();
       const notesLabel = 'Notes to yourself';
@@ -231,13 +231,13 @@ test.describe('Plan lifecycle features with mock Clerk sessions and local D1', (
       await expect(original.getByLabel(targetLabel, { exact: true }).and(original.locator('input'))).toBeEnabled();
       await page.keyboard.press('Escape');
       await expect(original).toHaveCount(0);
-      await expect(page.getByRole('link', { name: 'MEXT Scholarship', exact: true })).toBeFocused();
+      await expect(page.getByRole('link', { name: 'Chevening Scholarship', exact: true })).toBeFocused();
       const tasks = page.getByRole('region', { name: (/^My personal tasks\b/) });
       await tasks.getByRole('button', { name: 'Add task', exact: true }).click();
       let form = page.getByRole('dialog');
       await form.getByRole('textbox', { name: 'Task title' }).fill('Retained linked task');
       await form.getByLabel('Due date · optional', { exact: true }).fill('2026-07-15');
-      await form.getByRole('combobox').selectOption({ label: 'MEXT Scholarship' });
+      await form.getByRole('combobox').selectOption({ label: 'Chevening Scholarship' });
       await form.getByRole('button', { name: 'Save task', exact: true }).click(); await expect(form).toHaveCount(0);
       await page.goto(`/calendar?lang=${lang}&year=2026&month=7`);
       const personal = page.getByRole('region', { name: 'Your personal dates', exact: true });
@@ -245,35 +245,43 @@ test.describe('Plan lifecycle features with mock Clerk sessions and local D1', (
       form = page.getByRole('dialog');
       await form.getByRole('textbox', { name: 'Event title' }).fill('Retained linked event');
       await form.getByLabel('Start date', { exact: false }).fill('2026-07-15');
-      await form.getByRole('combobox').selectOption({ label: 'MEXT Scholarship' });
+      await form.getByRole('combobox').selectOption({ label: 'Chevening Scholarship' });
       await form.getByRole('button', { name: 'Save event', exact: true }).click(); await expect(form).toHaveCount(0);
-      for (const mode of ['update', 'retire', 'retire'] as const) {
+      for (const mode of ['update', 'retire', 'restore'] as const) {
         await publish(mode);
+        const name = mode === 'update' ? 'Reviewed Chevening' : 'Chevening Scholarship';
+        const index = await (await page.request.get('/assets/catalog/v1/discovery.json')).json();
+        const entry = index.entries.find((item: { id: string }) => item.id === 'chevening');
+        if (mode === 'retire') expect(entry).toBeUndefined();
+        else {
+          const detail = await (await page.request.get(entry.detailPath)).json();
+          expect(detail).toMatchObject({ version: index.version, card: { name } });
+        }
         await page.goto('/?lang=' + lang);
-        await expect(page.getByRole('heading', { name: 'Reviewed MEXT', exact: true })).toBeVisible();
+        await expect(page.getByRole('heading', { name, exact: true })).toBeVisible();
         await page.goto('/plans?lang=' + lang);
-        const card = page.getByRole('article').filter({ hasText: 'Reviewed MEXT' });
-        await expect(card).toContainText('Last Japan');
+        const card = page.getByRole('article').filter({ hasText: name });
+        await expect(card).toContainText('United Kingdom');
         await card.getByRole('link', { name: 'Open plan', exact: true }).click();
-        const plan = page.getByRole('dialog', { name: 'Reviewed MEXT', exact: true });
-        await expect(plan.getByRole('link', { name: /Check official requirements|Periksa persyaratan resmi/ })).toHaveAttribute('href', 'https://www.studyinjapan.go.jp/en/planning/scholarships/mext-scholarships/');
+        const plan = page.getByRole('dialog', { name, exact: true });
+        await expect(plan.getByRole('link', { name: /Check official requirements/ })).toHaveAttribute('href', 'https://www.chevening.org/scholarship/indonesia/');
         if (mode === 'retire') await expect(plan.getByRole('status').filter({ hasText: 'No longer in the Catalog' })).toBeVisible();
         await expect(plan.getByRole('textbox', { name: notesLabel, exact: true })).toHaveValue('Keep retirement 日本語 notes');
         await expect(plan.locator('input[name="cv"]')).toBeChecked();
         await expect(plan.getByLabel(targetLabel, { exact: true }).and(plan.locator('input'))).toHaveValue('2026-07-15');
         await page.keyboard.press('Escape');
-        await page.goto(`/calendar?lang=${lang}&year=2026&month=7&kind=personal&country=japan`);
-        await expect(personal.getByRole('article', { name: 'Reviewed MEXT', exact: true })).toBeVisible();
-        await expect(personal.getByRole('article', { name: 'Retained linked task', exact: true })).toContainText('Reviewed MEXT');
-        await expect(personal.getByRole('article', { name: 'Retained linked event', exact: true })).toContainText('Reviewed MEXT');
-        await expect(page.getByRole('button', { name: 'Remove filter ' + 'Last Japan', exact: true })).toBeVisible();
+        await page.goto(`/calendar?lang=${lang}&year=2026&month=7&kind=personal&country=uk`);
+        await expect(personal.getByRole('article', { name, exact: true })).toBeVisible();
+        await expect(personal.getByRole('article', { name: 'Retained linked task', exact: true })).toContainText(name);
+        await expect(personal.getByRole('article', { name: 'Retained linked event', exact: true })).toContainText(name);
+        await expect(page.getByRole('button', { name: 'Remove filter ' + 'United Kingdom', exact: true })).toBeVisible();
       }
       await page.goto('/plans?lang=' + lang);
       await page.getByRole('link', { name: 'Open plan', exact: true }).click();
       const submission = await openSubmit(page, lang);
       await submission.getByRole('checkbox').check();
       await submission.getByRole('button', { name: 'Save submission', exact: true }).click(); await expect(submission).toHaveCount(0);
-      await page.getByRole('dialog', { name: 'Reviewed MEXT', exact: true }).getByRole('button', { name: 'Archive', exact: true }).click();
+      await page.getByRole('dialog', { name: 'Chevening Scholarship', exact: true }).getByRole('button', { name: 'Archive', exact: true }).click();
       await page.getByRole('dialog', { name: 'Save this for later?', exact: true }).getByRole('button', { name: 'Archive plan', exact: true }).click();
       await expect(page.getByRole('dialog')).toHaveCount(0);
       await expect(page).toHaveURL(/\/plans(?:\?|$)/);
@@ -293,7 +301,7 @@ test.describe('Plan lifecycle features with mock Clerk sessions and local D1', (
       await page.emulateMedia({ reducedMotion: 'reduce' });
       await login(page, studentA!, lang); await createPlan(page, lang);
       await page.clock.setFixedTime(new Date('2026-07-01T05:00:00Z'));
-      const plan = page.getByRole('dialog', { name: 'MEXT Scholarship', exact: true });
+      const plan = page.getByRole('dialog', { name: 'Chevening Scholarship', exact: true });
       await plan.locator('input[name="cv"]').click();
       await expect(plan.locator('input[name="cv"]')).toBeEnabled();
       await expect(plan.locator('input[name="cv"]')).toBeChecked();
@@ -307,7 +315,7 @@ test.describe('Plan lifecycle features with mock Clerk sessions and local D1', (
       expect(response.ok()).toBe(true); expect(response.headers()['cache-control']).toContain('private'); expect(response.headers()['cache-control']).toContain('no-store');
       await expect(target).toBeEnabled();
       await page.reload();
-      const currentPlan = page.getByRole('dialog', { name: 'MEXT Scholarship', exact: true });
+      const currentPlan = page.getByRole('dialog', { name: 'Chevening Scholarship', exact: true });
       await expect(currentPlan.getByLabel('Personal preparation target', { exact: true }).and(currentPlan.locator('input'))).toHaveValue('2026-07-10');
       await expect(currentPlan.getByRole('group', { name: 'Personal preparation target', exact: true })).toHaveScreenshot(['reference', 'lifecycle', `${width}-${lang}-target-target.png`]);
       await expect(currentPlan.getByRole('region', { name: 'Application submission', exact: true })).toHaveScreenshot(['reference', 'lifecycle', `${width}-${lang}-target-submission-box.png`]);
@@ -408,7 +416,7 @@ test.describe('Plan lifecycle features with mock Clerk sessions and local D1', (
       await login(page, studentA!); await createPlan(page);
       if (action === 'undo') await submit(page);
       await page.route('**/_serverFn/**', route => isLifecycle(route.request()) ? route.abort('failed') : route.continue());
-      let form = page.getByRole('dialog', { name: 'MEXT Scholarship', exact: true });
+      let form = page.getByRole('dialog', { name: 'Chevening Scholarship', exact: true });
       if (action === 'target') await form.getByLabel('Personal preparation target', { exact: true }).and(form.locator('input')).fill('2027-01-10');
       if (action === 'submit') { form = await openSubmit(page); await form.getByLabel('Date you submitted the application', { exact: true }).fill('2020-01-01'); await form.getByRole('checkbox').check(); await form.getByRole('button', { name: 'Save submission', exact: true }).click(); }
       if (action === 'undo') await form.getByRole('button', { name: 'Correct submission status', exact: true }).click();
@@ -426,7 +434,7 @@ test.describe('Plan lifecycle features with mock Clerk sessions and local D1', (
       page.on('request', request => { if (isLifecycle(request)) replayed++; });
       await context.setOffline(true); await context.setOffline(false);
       await page.reload();
-      await expect(page.getByRole('dialog', { name: 'MEXT Scholarship', exact: true })).toBeVisible();
+      await expect(page.getByRole('dialog', { name: 'Chevening Scholarship', exact: true })).toBeVisible();
       expect(replayed).toBe(0);
       if (action === 'target') await expect(page.getByLabel('Personal preparation target', { exact: true }).and(page.locator('input'))).toHaveValue('');
     });
@@ -463,7 +471,7 @@ test.describe('Plan lifecycle features with mock Clerk sessions and local D1', (
       const headers = { 'x-tsr-serverfn': 'true', 'content-type': 'application/json', origin: new URL(request.url()).origin };
       for (const change of [{ action: 'target', targetDate: '2027-01-10' }, { action: 'submit', submittedAt: '2020-01-01', timeZone: 'UTC', confirmed: true }, { action: 'undo' }, { action: 'archive', archived: true }, { action: 'archive', archived: false }]) {
         const response = await other.request.post(request.url(), { headers, data: await encodeServerFnRequest({ ...body, data: { initiatingSessionId, planId: body.data.planId, ...change } }) });
-        expect(response.status()).toBe(404); expect(response.headers()['cache-control']).toContain('no-store'); expect(await response.text()).not.toContain('MEXT');
+        expect(response.status()).toBe(404); expect(response.headers()['cache-control']).toContain('no-store'); expect(await response.text()).not.toContain('Chevening');
       }
       const guest = await anonymous.request.post(request.url(), { headers, data: request.postData()! });
       expect(guest.status()).toBe(401);

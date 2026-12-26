@@ -15,7 +15,7 @@ function urls(value: unknown): string[] {
 }
 const unique = (values: string[]) => [...new Set(values)].sort();
 
-export async function migrateUniversities(assets = 'assets', catalog = 'assets/catalog', reportPath = 'assets/catalog-migration/universities.json') {
+export async function migrateUniversities(assets = 'docs/research/catalog-archive', catalog = 'assets/catalog', reportPath = 'docs/research/catalog-archive/reports/universities.json') {
   const inputs: { file: string; digest: string }[] = [];
   async function document(file: string) {
     const text = await readFile(join(assets, file), 'utf8');

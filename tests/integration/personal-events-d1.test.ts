@@ -4,8 +4,8 @@ import { mkdir, mkdtemp, readdir, readFile, writeFile, cp } from 'node:fs/promis
 import { join } from 'node:path';
 import { getPlatformProxy } from 'wrangler';
 import { createEventRecord, selectEvents, editEventRecord, deleteEventRecord } from '../../src/db/personal-events.store.server';
-import { saveCatalogPlans, selectPlans, readProgress } from '../../src/db/plans.store.server';
-import { importOpportunity } from '../../scripts/import-opportunity';
+import { readProgress } from '../../src/db/plans.store.server';
+import { saveCatalogPlans, selectPlans, lookup } from './fixtures/static-plans';
 let proxy: Awaited<ReturnType<typeof getPlatformProxy<Env>>>;
 let db: D1Database;
 beforeAll(async () => {
@@ -13,14 +13,13 @@ beforeAll(async () => {
   const path = await mkdtemp('/tmp/next-major-spec-1/issue-11-d1-');
   const baseline = join(path,'baseline'); await mkdir(baseline);
   for (const file of (await readdir('drizzle')).filter(file => file.endsWith('.sql'))) {
-    if (!(await readFile('drizzle/' + file,'utf8')).includes('CREATE TABLE `personal_events`')) await cp('drizzle/' + file,join(baseline,file));
+    if (file < '0008') await cp('drizzle/' + file,join(baseline,file));
   }
   const config = JSON.parse(await readFile('wrangler.jsonc','utf8')); config.d1_databases[0].migrations_dir = baseline;
   const configPath = join(path,'wrangler.json'); await writeFile(configPath,JSON.stringify(config));
   const migrate = (extra: string[] = []) => migrateD1(path, extra);
   expect(migrate(['--config',configPath]).exitCode).toBe(0);
   proxy = await getPlatformProxy<Env>({ persist: { path: join(path, 'v3') } }); db = proxy.env.DB;
-  await importOpportunity(db);
   await saveCatalogPlans(db,'populated-event-migration',['mext']);
   const retained = await db.prepare('SELECT * FROM plans').all();
   expect(migrate().exitCode).toBe(0);
@@ -97,25 +96,18 @@ test('concurrent event cap is 500; retries, edits and removal still work at the 
   expect(await deleteEventRecord(db,'event-cap',first,1)).toEqual({ status: 'saved' });
   expect(await createEventRecord(db,'event-cap',crypto.randomUUID(),fields)).toMatchObject({ status: 'saved' });
 });
-test('Catalog update, retirement and repeated imports preserve events, links, plans, tasks and all public source fields', async () => {
+test('Catalog retirement and rollback preserve events, links, Plans and tasks', async () => {
   const { createTaskRecord,selectTasks } = await import('../../src/db/tasks.store.server');
-  const { readFile } = await import('node:fs/promises');
-  const programs = JSON.parse(await readFile('assets/programs.json','utf8'));
   const [plan] = (await saveCatalogPlans(db,'event-retention',['mext']))!.plans;
   await createEventRecord(db,'event-retention',crypto.randomUUID(),{ ...fields,planId: plan.id });
   await createTaskRecord(db,'event-retention',crypto.randomUUID(),{ title: 'Retain task',notes: 'Keep',dueDate: '2028-02-29',planId: plan.id,completed: false });
   const before = { events: await selectEvents(db,'event-retention'),plans: await selectPlans(db,'event-retention'),tasks: await selectTasks(db,'event-retention') };
-  await importOpportunity(db);
   expect(await selectEvents(db,'event-retention')).toEqual(before.events);
-  await db.prepare('DELETE FROM catalog_opportunities WHERE id = ?').bind('mext').run();
-  expect(await selectPlans(db,'event-retention')).toMatchObject([{ id: plan.id,source: { name: before.plans[0]!.source.name } }]);
+  expect(await selectPlans(db,'event-retention', undefined, async () => undefined)).toMatchObject([{ id: plan.id, unavailable: true, source: { name: before.plans[0]!.source.name } }]);
   expect(await selectEvents(db,'event-retention')).toEqual(before.events);
-  await importOpportunity(db); await importOpportunity(db);
   expect(await selectEvents(db,'event-retention')).toEqual(before.events);
   expect(await selectPlans(db,'event-retention')).toEqual(before.plans);
   expect(await selectTasks(db,'event-retention')).toEqual(before.tasks);
-  const rows = await db.prepare('SELECT source FROM catalog_opportunities ORDER BY id').all<{ source: string }>();
-  expect(rows.results.map(row => JSON.parse(row.source))).toEqual([...programs].sort((a,b) => a.id.localeCompare(b.id)));
 });
 test('Calendar and event links use the landed private Opportunity Plan contract, not the public Catalog', async () => {
   const { createPrivate } = await import('../../src/db/private-opportunities.store.server');
@@ -124,10 +116,9 @@ test('Calendar and event links use the landed private Opportunity Plan contract,
   const id = crypto.randomUUID();
   expect(await createEventRecord(db,'private-event-owner',id,{ ...fields,planId: plan.id })).toMatchObject({ status: 'saved' });
   expect(await createEventRecord(db,'private-other',crypto.randomUUID(),{ ...fields,planId: plan.id })).toEqual({ status: 'unavailable' });
-  await importOpportunity(db);
   const dates = personalDates(await selectPlans(db,'private-event-owner'),[],await selectEvents(db,'private-event-owner'));
   expect(dates).toHaveLength(2);
   expect(dates.every(date => date.plan?.source.name === 'My private grant')).toBe(true);
   expect(await selectEvents(db,'private-other')).toEqual([]);
-  expect((await db.prepare('SELECT id FROM catalog_opportunities WHERE id = ?').bind(plan.opportunityId).all()).results).toEqual([]);
+  expect(await lookup(plan.opportunityId)).toBeUndefined();
 });

@@ -9,8 +9,10 @@ function report(...args: string[]) {
 }
 
 test('maintainer can reproduce the legacy inventory without changing the Catalog', async () => {
-  const files = (await readdir('assets')).filter(file => file.endsWith('.json'));
-  const before = await Promise.all(files.map(file => readFile(join('assets', file), 'utf8')));
+  const files = (await readdir('docs/research/catalog-archive')).filter(file => file.endsWith('.json'));
+  expect(files).toHaveLength(10);
+  for (const file of files) if (file !== 'countries.json') expect(await Bun.file('assets/' + file).exists()).toBe(false);
+  const before = await Promise.all(files.map(file => readFile(join('docs/research/catalog-archive', file), 'utf8')));
   const first = report();
   expect(first.exit, first.error).toBe(0);
   const data = JSON.parse(first.output);
@@ -27,7 +29,7 @@ test('maintainer can reproduce the legacy inventory without changing the Catalog
   expect(data.issues.missingReferences).toEqual([]);
   expect(data.issues.ambiguousRelationships).toContainEqual(expect.objectContaining({ source: 'calendar:lpdp-round2-2026' }));
   expect(report().output).toBe(first.output);
-  expect(await Promise.all(files.map(file => readFile(join('assets', file), 'utf8')))).toEqual(before);
+  expect(await Promise.all(files.map(file => readFile(join('docs/research/catalog-archive', file), 'utf8')))).toEqual(before);
 });
 
 async function withExample(run: (root: string) => Promise<void>) {

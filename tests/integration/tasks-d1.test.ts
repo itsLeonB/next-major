@@ -4,8 +4,8 @@ import { mkdir, mkdtemp, cp, readFile, writeFile } from 'node:fs/promises';
 import { join } from 'node:path';
 import { getPlatformProxy } from 'wrangler';
 import { createTaskRecord, selectTasks, editTaskRecord, completeTaskRecord, deleteTaskRecord } from '../../src/db/tasks.store.server';
-import { saveCatalogPlans, selectPlans, readProgress } from '../../src/db/plans.store.server';
-import { importOpportunity } from '../../scripts/import-opportunity';
+import { readProgress } from '../../src/db/plans.store.server';
+import { saveCatalogPlans, selectPlans } from './fixtures/static-plans';
 import { seedPreRetirementCatalog } from './fixtures/pre-retirement-catalog';
 
 let proxy: Awaited<ReturnType<typeof getPlatformProxy<Env>>>;
@@ -27,7 +27,6 @@ beforeAll(async () => {
   await seedPreRetirementCatalog(db);
   await db.prepare('INSERT INTO plans (id, student_id, opportunity_id, last_source, logo_path, created_at) SELECT ?, ?, id, source, logo_path, ? FROM catalog_opportunities WHERE id=?').bind(crypto.randomUUID(), 'migration-owner', '2026-07-01', 'mext').run();
   expect(migrate().exitCode).toBe(0);
-  await importOpportunity(db);
   expect(await selectPlans(db, 'migration-owner')).toHaveLength(1);
   expect(migrate().exitCode).toBe(0);
   expect(await selectTasks(db, 'migration-owner')).toEqual([]);

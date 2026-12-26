@@ -1,5 +1,5 @@
 import { readFileSync } from 'node:fs';
-import type { PublicOpportunity } from '../../../src/db/catalog.server';
+import type { PublicOpportunity } from '../../../src/features/catalog/source';
 
 const index = JSON.parse(readFileSync(process.env.NEXTMAJOR_PUBLIC_INDEX ?? 'public/assets/catalog/v1/discovery.json', 'utf8')) as { entries: { card: PublicOpportunity }[] };
 export const listings = index.entries.map(entry => entry.card);

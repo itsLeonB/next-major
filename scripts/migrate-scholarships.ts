@@ -52,7 +52,7 @@ async function existing(path: string): Promise<unknown | undefined> {
   catch (error) { if ((error as NodeJS.ErrnoException).code === 'ENOENT') return; throw error; }
 }
 
-export async function migrateScholarships(assets = 'assets', catalog = 'assets/catalog', reportPath = 'assets/migration/scholarships.json') {
+export async function migrateScholarships(assets = 'docs/research/catalog-archive', catalog = 'assets/catalog', reportPath = 'docs/research/catalog-archive/reports/scholarships.json') {
   const inputs: { file: string; digest: string }[] = [];
   async function json(file: string): Promise<unknown> {
     const text = await readFile(join(assets, file), 'utf8');
@@ -146,7 +146,7 @@ export async function migrateScholarships(assets = 'assets', catalog = 'assets/c
 }
 
 if (import.meta.main) {
-  const { values } = parseArgs({ options: { assets: { type: 'string', default: 'assets' }, catalog: { type: 'string', default: 'assets/catalog' }, report: { type: 'string', default: 'assets/migration/scholarships.json' } } });
+  const { values } = parseArgs({ options: { assets: { type: 'string', default: 'docs/research/catalog-archive' }, catalog: { type: 'string', default: 'assets/catalog' }, report: { type: 'string', default: 'docs/research/catalog-archive/reports/scholarships.json' } } });
   const report = await migrateScholarships(values.assets, values.catalog, values.report);
   console.log(`Reconciled ${report.baseline} scholarship listings; ${report.unexplainedLoss.length} unexplained losses. Report: ${values.report}`);
 }

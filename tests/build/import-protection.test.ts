@@ -43,7 +43,6 @@ for (const [module, name, call] of [
   ['db/tasks.store.server', 'selectTasks', "selectTasks(null as never, 'not-an-owner')"],
   ['db/personal-events.store.server', 'selectEvents', "selectEvents(null as never, 'not-an-owner')"],
   ['db/private-opportunities.store.server', 'createPrivate', "createPrivate(null as never, 'not-an-owner', null as never)"],
-  ['db/catalog-publication.server', 'publishCatalog', 'publishCatalog(null as never, [], {})'],
 ]) {
   test(`production build rejects the server-only browser import: ${module}`, async () => {
     await withBuildWorkspace(async root => {

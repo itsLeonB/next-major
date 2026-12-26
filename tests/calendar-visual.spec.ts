@@ -3,7 +3,7 @@ import { test } from './fixtures/public/fixtures';
 
 for (const [size, viewport] of Object.entries({ desktop: { width: 1440, height: 900 }, mobile: { width: 390, height: 844 } })) {
   for (const lang of ['en']) {
-    test('Calendar uses the actual pre-port date grid: ' + size + ' ' + lang, async ({ page }) => {
+    test('Calendar shows the static Catalog date grid: ' + size + ' ' + lang, async ({ page }) => {
       await page.setViewportSize(viewport);
       await page.emulateMedia({ reducedMotion: 'reduce' });
       await page.clock.install({ time: new Date('2026-07-01T05:00:00Z') });
@@ -16,14 +16,14 @@ for (const [size, viewport] of Object.entries({ desktop: { width: 1440, height: 
         await grid.evaluate(element => element.scrollIntoView({ block: 'center', behavior: 'instant' }));
         // Match the reference capture's integer raster origin, not the surrounding private controls.
         await grid.evaluate(element => { const y = element.getBoundingClientRect().y, style = (element as HTMLElement).style; style.position = 'relative'; style.top = `${Math.floor(y) - y}px`; });
-        try { await expect(grid).toHaveScreenshot(['reference', 'calendar', `${size}-${lang}-${state}-grid.png`]); }
+        try { await expect(grid).toHaveScreenshot(['current-catalog', 'calendar', `${size}-${lang}-${state}-grid.png`]); }
         finally { await grid.evaluate(element => { const style = (element as HTMLElement).style; style.removeProperty('position'); style.removeProperty('top'); }); }
       };
       await captureGrid('initial');
       await page.getByLabel('Month', { exact: true }).selectOption('4');
       await page.evaluate(() => (document.activeElement as HTMLElement | null)?.blur());
       await captureGrid('reference');
-      await page.getByRole('button', { name: '7 Apr 2026, 1 dated events', exact: true }).click();
+      await page.getByRole('button', { name: '7 Apr 2026, 2 dated events', exact: true }).click();
       await page.evaluate(() => (document.activeElement as HTMLElement | null)?.blur());
       await captureGrid('selected');
       await page.getByLabel('Year', { exact: true }).selectOption('2027');

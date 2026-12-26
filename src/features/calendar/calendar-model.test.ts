@@ -1,6 +1,6 @@
 import { test, expect } from 'bun:test';
 import { validDate, normalizeCalendar, status, inMonth, markers, nextDate, formatDate, localToday, shiftMonth } from './calendar-model';
-import calendar from '../../../assets/calendar_events.json' with { type: 'json' };
+import calendar from '../../../docs/research/catalog-archive/calendar_events.json' with { type: 'json' };
 
 const official = calendar.find(event => event.id === 'lpdp-round2-2026')!;
 const events = normalizeCalendar(calendar);

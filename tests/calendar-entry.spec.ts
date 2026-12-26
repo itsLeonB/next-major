@@ -1,7 +1,7 @@
 import { expect, type Page } from '@playwright/test';
 import { catalogReady, test } from './fixtures/public/fixtures';
-import programs from '../assets/programs.json' with { type: 'json' };
-import calendar from '../assets/calendar_events.json' with { type: 'json' };
+import programs from '../docs/research/catalog-archive/programs.json' with { type: 'json' };
+import calendar from '../docs/research/catalog-archive/calendar_events.json' with { type: 'json' };
 
 type Language = 'id' | 'en';
 async function enterFromDetail(page: Page, lang: Language, name: string) {

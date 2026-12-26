@@ -12,7 +12,7 @@ export function runtimeSocket() {
 const commandError = 'Real-auth runtime command failed';
 
 export async function withD1Controls(socket: string, db: D1Database, publish: (mode: PublicationMode) => Promise<void>, run: () => Promise<void>) {
-  const { server } = createD1Control(db, publish, { errorMessage: () => commandError });
+  const { server } = createD1Control(() => db, publish, { errorMessage: () => commandError });
   try {
     await new Promise<void>((accept, reject) => { server.once('error', reject); server.listen(socket, accept); });
     await chmod(socket, 0o600);

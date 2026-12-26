@@ -71,6 +71,13 @@
       "when": 1796963269245,
       "tag": "0009_clear_red_wolf",
       "breakpoints": true
+    },
+    {
+      "idx": 10,
+      "version": "6",
+      "when": 1798256194858,
+      "tag": "0010_private-planner",
+      "breakpoints": true
     }
   ]
 }

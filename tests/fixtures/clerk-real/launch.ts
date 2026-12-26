@@ -6,7 +6,7 @@ import { credentialError, developmentKeys } from './credentials';
 export async function withRuntime(run: (root: string) => Promise<void>) {
   const root = await mkdtemp(join(tmpdir(), 'nextmajor-real-'));
   try {
-    // Wrangler and the Catalog importer both use cwd-relative state. Never copy local config secrets.
+    // Wrangler uses cwd-relative state. Never copy local config secrets.
     for (const file of ['assets', 'src', 'drizzle', 'scripts', 'package.json', 'tsconfig.json', 'vite.config.ts', 'wrangler.jsonc']) {
       await cp(file, join(root, file), { recursive: true });
     }
@@ -38,7 +38,6 @@ if (import.meta.main) {
     }
     await command(['bun', '--no-env-file', 'scripts/prepare-assets.ts']);
     await command(['node', 'node_modules/wrangler/bin/wrangler.js', 'd1', 'migrations', 'apply', 'DB', '--local', '--persist-to', '.wrangler/state']);
-    await command(['bun', '--no-env-file', 'scripts/import-opportunity.ts']);
     await command([...vite, 'build', '--configLoader', 'native'], { VITE_CLERK_PUBLISHABLE_KEY: keys.publishableKey });
     await command([...vite, 'preview', '--configLoader', 'native', '--host', '127.0.0.1', '--port', '4399', '--strictPort'], {
       CLOUDFLARE_INCLUDE_PROCESS_ENV: 'true', CLERK_SECRET_KEY: keys.secretKey, VITE_CLERK_PUBLISHABLE_KEY: keys.publishableKey,

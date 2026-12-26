@@ -34,9 +34,18 @@ export const opportunitySource = z.looseObject({
     if (record[`${key}Rank`] && (!record[`${key}Year`] || !record[`${key}Source`] || !record[`${key}RankNumber`])) context.addIssue({ code: 'custom', message: `Incomplete ${key} ranking` });
   }
 });
-export const countrySource = z.looseObject({ name: z.string().min(1), en: z.string().min(1), tagline: z.string().optional(), taglineEn: z.string().optional(), alt: z.string().optional(), altEn: z.string().optional() });
 export type OpportunitySource = z.infer<typeof opportunitySource>;
-export type CountrySource = z.infer<typeof countrySource>;
+export type PublicOpportunity = {
+  id: string; name: string; provider: string; type: 'university' | 'scholarship';
+  countryID: string; country: string; levels: ('S1' | 'S2' | 'S3')[];
+  funding: string; fundingTag: string; summary: string; cardSummary: string; requirements: string[];
+  studyType?: string; note?: string; url: string; logoLabel: string; logoPath: string; logoDark?: boolean;
+  city?: string; rankingAliases?: string[]; verifiedAt?: string;
+  qsRank?: string; qsRankNumber?: number; qsYear?: number; qsSource?: string;
+  theRank?: string; theRankNumber?: number; theYear?: number; theSource?: string;
+  catalog?: import('./yaml-source').CatalogEvidence;
+  catalogSummary?: import('./yaml-source').CatalogSummary;
+};
 export const catalogInput = z.strictObject({});
 export const catalogSearch = z.object({
   q: z.string().max(250).catch('').default(''), country: sourceID.or(z.literal('')).catch('').default(''),
