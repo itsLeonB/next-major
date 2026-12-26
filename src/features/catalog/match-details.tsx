@@ -1,9 +1,8 @@
 import type { CatalogEvidence } from './yaml-source';
 import type { StudyMatch } from './study-match';
-import { countryNames } from './country-names';
-import { degreeText } from './catalog-display';
+import { StudyTerms } from './catalog-display';
 
-const labels = { degreeLevel: 'Degree level', destinationCountry: 'Destination', subject: 'Subject', teachingLanguage: 'Teaching language' };
+const labels = { studyMode: 'Master’s study', degreeProgramId: 'Degree program', degreeLevel: 'Degree level', destinationCountry: 'Destination', subject: 'Subject', teachingLanguage: 'Teaching language' };
 
 export function MatchDetails({ match, catalog }: { match: StudyMatch; catalog: CatalogEvidence }) {
   const option = catalog.studyOptions?.find(item => item.id === match.id);
@@ -13,7 +12,8 @@ export function MatchDetails({ match, catalog }: { match: StudyMatch; catalog: C
   const findings = { ...catalog.sharedFindings, ...option.findings };
   return <section aria-label={match.label} className="my-5 grid gap-2 text-[15px] wrap-anywhere">
     <h3 className="text-[17px] font-bold">{match.label}</h3>
-    <p>{[degreeText({ levels: [option.degreeLevel] }), countryNames([option.destinationCountry]), option.subject, option.teachingLanguage, round?.name, route?.name].filter(Boolean).join(' · ')}</p>
+    <StudyTerms option={match}/>
+    {round && <p>{[round.name, route?.name].filter(Boolean).join(' · ')}</p>}
     {option.pastTerms && <div>
       <strong>{option.pastTerms.year} terms · No new application confirmed</strong>
       <p>Assumption: {option.pastTerms.assumption}</p>

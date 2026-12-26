@@ -1,6 +1,7 @@
 /// <reference lib="esnext.temporal" />
 import { isDeepStrictEqual } from 'node:util';
 import { z } from 'zod';
+import { subjects } from './study';
 import { assetName, httpsURL, sourceID } from './source';
 
 const text = z.string().trim().min(1);
@@ -173,10 +174,11 @@ const finding = z.discriminatedUnion('confidence', [
   z.strictObject({ confidence: z.literal('conflicting'), gap: text.optional(), sources: sources.refine(items =>
     new Set(items.map(item => new URL(item.url).href)).size >= 2, 'Conflict needs two sources') }),
 ]);
-const findings = z.partialRecord(z.enum(['degreeLevel', 'destinationCountry', 'subject', 'teachingLanguage']), finding);
+const findings = z.partialRecord(z.enum(['degreeLevel', 'destinationCountry', 'subject', 'teachingLanguage', 'studyMode', 'degreeProgramId']), finding);
 const studyOption = z.strictObject({
   id: sourceID, degreeProgramId: sourceID.optional(), degreeLevel: level, destinationCountry: sourceID,
-  subject: text.optional(), teachingLanguage: text.optional(), roundId: sourceID.optional(), routeId: sourceID.optional(),
+  studyMode: z.enum(['coursework', 'research']).optional(), sourceUrl: httpsURL.optional(),
+  subject: z.enum(subjects).optional(), teachingLanguage: text.optional(), roundId: sourceID.optional(), routeId: sourceID.optional(),
   findings: findings.optional(),
   pastTerms: z.strictObject({ year: z.number().int().min(1900).max(new Date().getUTCFullYear()), ...support }).optional(),
 });
@@ -196,6 +198,7 @@ export type Provider = z.infer<typeof providerRecord> & { id: string };
 export type Scholarship = z.infer<typeof scholarshipRecord> & { id: string; kind: 'scholarship' };
 export type Admission = z.infer<typeof admissionRecord> & { id: string; kind: 'admission' };
 export type OptionSummary = Omit<StudyOption, 'findings' | 'pastTerms'> & {
+  degreeProgramName?: string;
   pastYear?: number;
   confidence: Partial<Record<keyof NonNullable<StudyOption['findings']>, 'confirmed' | 'assumed'>>;
 };
