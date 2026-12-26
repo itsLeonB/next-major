@@ -1,0 +1,33 @@
+name: University of Cape Town
+website: https://uct.ac.za
+country: southafrica
+description: Explore study options at University of Cape Town in Rondebosch, South Africa. Check degree levels, requirements, fees and application dates with the university.
+verification:
+  status: unconfirmed
+  sourceUrls:
+    - https://github.com/Olcmyk/university-rankings-tracker/blob/main/2027%20QS%20World%20University%20Rankings%201.1%20(For%20qs.com).xlsx
+    - https://ror.org/03p74gp79
+    - https://uct.ac.za
+    - https://www.qs.com/insights/qs-world-university-rankings-2027-results-table-excel
+    - https://www.timeshighereducation.com/cms-academic/sites/default/files/styles/medium/public/migrated_institution_logos/logo_uct_transparent_round.gif?itok=0V1-QXA7
+    - https://www.timeshighereducation.com/world-university-rankings/2027/world-ranking
+    - https://www.timeshighereducation.com/world-university-rankings/university-cape-town
+    - https://www.topuniversities.com/rankings-release-summaries/world-university-rankings-2027-release-summary
+    - https://www.topuniversities.com/student-info/choosing-university/worlds-top-100-universities
+    - https://www.topuniversities.com/world-university-rankings
+  officialSourceUrls:
+    - https://uct.ac.za
+logo: uni-ror-03p74gp79.webp
+university:
+  city: Rondebosch
+  rankings:
+    - system: qs
+      rank: "184"
+      rankNumber: 184
+      year: 2027
+      source: https://www.topuniversities.com/world-university-rankings
+    - system: the
+      rank: =147
+      rankNumber: 147
+      year: 2027
+      source: https://www.timeshighereducation.com/world-university-rankings/university-cape-town

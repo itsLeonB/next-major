@@ -1,0 +1,27 @@
+name: King Abdulaziz University (KAU)
+website: https://www.kau.edu.sa/
+country: saudiarabia
+description: Explore study options at King Abdulaziz University (KAU) in Jeddah, Saudi Arabia. Check degree levels, requirements, fees and application dates with the university.
+verification:
+  status: unconfirmed
+  sourceUrls:
+    - https://github.com/Olcmyk/university-rankings-tracker/blob/main/2027%20QS%20World%20University%20Rankings%201.1%20(For%20qs.com).xlsx
+    - https://ror.org/02ma4wv74
+    - https://www.kau.edu.sa/
+    - https://www.kau.edu.sa/_next/static/media/dga.27i-mkl0_drvn.svg
+    - https://www.qs.com/insights/qs-world-university-rankings-2027-results-table-excel
+    - https://www.timeshighereducation.com/world-university-rankings/2027/world-ranking
+    - https://www.topuniversities.com/rankings-release-summaries/world-university-rankings-2027-release-summary
+    - https://www.topuniversities.com/student-info/choosing-university/worlds-top-100-universities
+    - https://www.topuniversities.com/world-university-rankings
+  officialSourceUrls:
+    - https://www.kau.edu.sa/
+logo: uni-ror-02ma4wv74.webp
+university:
+  city: Jeddah
+  rankings:
+    - system: qs
+      rank: "200"
+      rankNumber: 200
+      year: 2027
+      source: https://www.topuniversities.com/world-university-rankings

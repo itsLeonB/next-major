@@ -1,0 +1,34 @@
+name: KFUPM
+website: https://www.kfupm.edu.sa/
+country: saudiarabia
+description: Explore study options at KFUPM in Dhahran, Saudi Arabia. Check programmes, entry requirements, fees, and application dates on the university website.
+verification:
+  status: unconfirmed
+  sourceUrls:
+    - https://github.com/Olcmyk/university-rankings-tracker/blob/main/2027%20QS%20World%20University%20Rankings%201.1%20(For%20qs.com).xlsx
+    - https://ror.org/03yez3163
+    - https://www.kfupm.edu.sa/
+    - https://www.qs.com/insights/qs-world-university-rankings-2027-results-table-excel
+    - https://www.timeshighereducation.com/world-university-rankings/2027/world-ranking
+    - https://www.timeshighereducation.com/world-university-rankings/kfupm
+    - https://www.topuniversities.com/rankings-release-summaries/world-university-rankings-2027-release-summary
+    - https://www.topuniversities.com/sites/default/files/250616011103pm115163linkedin-48x48.jpg
+    - https://www.topuniversities.com/student-info/choosing-university/worlds-top-100-universities
+    - https://www.topuniversities.com/universities/kfupm
+    - https://www.topuniversities.com/world-university-rankings
+  officialSourceUrls:
+    - https://www.kfupm.edu.sa/
+logo: qs-kfupm.jpg
+university:
+  city: Dhahran
+  rankings:
+    - system: qs
+      rank: "63"
+      rankNumber: 63
+      year: 2027
+      source: https://www.topuniversities.com/universities/kfupm
+    - system: the
+      rank: =176
+      rankNumber: 176
+      year: 2027
+      source: https://www.timeshighereducation.com/world-university-rankings/kfupm

@@ -1,0 +1,33 @@
+name: The Hebrew University of Jerusalem
+website: https://new.huji.ac.il/en
+country: israel
+description: Explore study options at The Hebrew University of Jerusalem in Jerusalem, Israel. Check degree levels, requirements, fees and application dates with the university.
+verification:
+  status: unconfirmed
+  sourceUrls:
+    - https://en.huji.ac.il/profiles/openscholar/themes/os_bootstrap/images/logo_ltr.png
+    - https://github.com/Olcmyk/university-rankings-tracker/blob/main/2027%20QS%20World%20University%20Rankings%201.1%20(For%20qs.com).xlsx
+    - https://new.huji.ac.il/en
+    - https://ror.org/03qxff017
+    - https://www.qs.com/insights/qs-world-university-rankings-2027-results-table-excel
+    - https://www.timeshighereducation.com/world-university-rankings/2027/world-ranking
+    - https://www.timeshighereducation.com/world-university-rankings/hebrew-university-jerusalem
+    - https://www.topuniversities.com/rankings-release-summaries/world-university-rankings-2027-release-summary
+    - https://www.topuniversities.com/student-info/choosing-university/worlds-top-100-universities
+    - https://www.topuniversities.com/world-university-rankings
+  officialSourceUrls:
+    - https://new.huji.ac.il/en
+logo: uni-ror-03qxff017.webp
+university:
+  city: Jerusalem
+  rankings:
+    - system: qs
+      rank: =218
+      rankNumber: 218
+      year: 2027
+      source: https://www.topuniversities.com/world-university-rankings
+    - system: the
+      rank: =296
+      rankNumber: 296
+      year: 2027
+      source: https://www.timeshighereducation.com/world-university-rankings/hebrew-university-jerusalem

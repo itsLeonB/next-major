@@ -1,0 +1,27 @@
+name: Universiti Teknologi Malaysia
+website: https://www.utm.my
+country: malaysia
+description: Explore study options at Universiti Teknologi Malaysia in Johor Bahru, Malaysia. Check degree levels, requirements, fees and application dates with the university.
+verification:
+  status: unconfirmed
+  sourceUrls:
+    - https://github.com/Olcmyk/university-rankings-tracker/blob/main/2027%20QS%20World%20University%20Rankings%201.1%20(For%20qs.com).xlsx
+    - https://ror.org/026w31v75
+    - https://www.qs.com/insights/qs-world-university-rankings-2027-results-table-excel
+    - https://www.timeshighereducation.com/world-university-rankings/2027/world-ranking
+    - https://www.topuniversities.com/rankings-release-summaries/world-university-rankings-2027-release-summary
+    - https://www.topuniversities.com/student-info/choosing-university/worlds-top-100-universities
+    - https://www.topuniversities.com/world-university-rankings
+    - https://www.utm.my
+    - https://www.utm.my/wp-content/uploads/2022/10/LOGO-UTM.png
+  officialSourceUrls:
+    - https://www.utm.my
+logo: uni-ror-026w31v75.webp
+university:
+  city: Johor Bahru
+  rankings:
+    - system: qs
+      rank: =158
+      rankNumber: 158
+      year: 2027
+      source: https://www.topuniversities.com/world-university-rankings

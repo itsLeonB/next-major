@@ -1,0 +1,28 @@
+name: Medical University of Vienna
+website: https://www.meduniwien.ac.at
+country: austria
+description: Explore study options at Medical University of Vienna in Vienna, Austria. Check degree levels, requirements, fees and application dates with the university.
+verification:
+  status: unconfirmed
+  sourceUrls:
+    - https://github.com/Olcmyk/university-rankings-tracker/blob/main/2027%20QS%20World%20University%20Rankings%201.1%20(For%20qs.com).xlsx
+    - https://ror.org/05n3x4p02
+    - https://www.meduniwien.ac.at
+    - https://www.meduniwien.ac.at/web/_assets/23c048c4e278024490c6ac1b855e5de4/IMG/favicon.ico
+    - https://www.qs.com/insights/qs-world-university-rankings-2027-results-table-excel
+    - https://www.timeshighereducation.com/world-university-rankings/2027/world-ranking
+    - https://www.timeshighereducation.com/world-university-rankings/medical-university-vienna
+    - https://www.topuniversities.com/rankings-release-summaries/world-university-rankings-2027-release-summary
+    - https://www.topuniversities.com/student-info/choosing-university/worlds-top-100-universities
+    - https://www.topuniversities.com/world-university-rankings
+  officialSourceUrls:
+    - https://www.meduniwien.ac.at
+logo: uni-ror-05n3x4p02.webp
+university:
+  city: Vienna
+  rankings:
+    - system: the
+      rank: =180
+      rankNumber: 180
+      year: 2027
+      source: https://www.timeshighereducation.com/world-university-rankings/medical-university-vienna

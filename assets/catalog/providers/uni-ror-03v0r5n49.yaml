@@ -1,0 +1,27 @@
+name: Indian Institute of Technology Madras (IITM)
+website: https://www.iitm.ac.in/
+country: india
+description: Explore study options at Indian Institute of Technology Madras (IITM) in Chennai, India. Check degree levels, requirements, fees and application dates with the university.
+verification:
+  status: unconfirmed
+  sourceUrls:
+    - https://github.com/Olcmyk/university-rankings-tracker/blob/main/2027%20QS%20World%20University%20Rankings%201.1%20(For%20qs.com).xlsx
+    - https://ror.org/03v0r5n49
+    - https://www.iitm.ac.in/
+    - https://www.iitm.ac.in/themes/custom/iitm/assets/images/iitm_logo.png
+    - https://www.qs.com/insights/qs-world-university-rankings-2027-results-table-excel
+    - https://www.timeshighereducation.com/world-university-rankings/2027/world-ranking
+    - https://www.topuniversities.com/rankings-release-summaries/world-university-rankings-2027-release-summary
+    - https://www.topuniversities.com/student-info/choosing-university/worlds-top-100-universities
+    - https://www.topuniversities.com/world-university-rankings
+  officialSourceUrls:
+    - https://www.iitm.ac.in/
+logo: uni-ror-03v0r5n49.webp
+university:
+  city: Chennai
+  rankings:
+    - system: qs
+      rank: "170"
+      rankNumber: 170
+      year: 2027
+      source: https://www.topuniversities.com/world-university-rankings

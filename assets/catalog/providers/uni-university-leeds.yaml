@@ -1,0 +1,34 @@
+name: University of Leeds
+website: https://www.leeds.ac.uk/
+country: uk
+description: Explore study options at University of Leeds in Leeds, United Kingdom. Check programmes, entry requirements, fees, and application dates on the university website.
+verification:
+  status: unconfirmed
+  sourceUrls:
+    - https://github.com/Olcmyk/university-rankings-tracker/blob/main/2027%20QS%20World%20University%20Rankings%201.1%20(For%20qs.com).xlsx
+    - https://ror.org/024mrxd33
+    - https://www.leeds.ac.uk/
+    - https://www.qs.com/insights/qs-world-university-rankings-2027-results-table-excel
+    - https://www.timeshighereducation.com/world-university-rankings/2027/world-ranking
+    - https://www.timeshighereducation.com/world-university-rankings/university-leeds
+    - https://www.topuniversities.com/rankings-release-summaries/world-university-rankings-2027-release-summary
+    - https://www.topuniversities.com/sites/default/files/250929041939pm876425Logo-200x200-v2-48x48.jpg
+    - https://www.topuniversities.com/student-info/choosing-university/worlds-top-100-universities
+    - https://www.topuniversities.com/universities/university-leeds
+    - https://www.topuniversities.com/world-university-rankings
+  officialSourceUrls:
+    - https://www.leeds.ac.uk/
+logo: qs-university-leeds.jpg
+university:
+  city: Leeds
+  rankings:
+    - system: qs
+      rank: =77
+      rankNumber: 77
+      year: 2027
+      source: https://www.topuniversities.com/universities/university-leeds
+    - system: the
+      rank: =113
+      rankNumber: 113
+      year: 2027
+      source: https://www.timeshighereducation.com/world-university-rankings/university-leeds

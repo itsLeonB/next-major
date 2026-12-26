@@ -1,0 +1,28 @@
+name: Kyung Hee University
+website: https://www.kyunghee.edu/
+country: korea
+description: Explore study options at Kyung Hee University in Seoul, South Korea. Check degree levels, requirements, fees and application dates with the university.
+verification:
+  status: unconfirmed
+  sourceUrls:
+    - https://github.com/Olcmyk/university-rankings-tracker/blob/main/2027%20QS%20World%20University%20Rankings%201.1%20(For%20qs.com).xlsx
+    - https://ror.org/01zqcg218
+    - https://www.kyunghee.edu/
+    - https://www.qs.com/insights/qs-world-university-rankings-2027-results-table-excel
+    - https://www.timeshighereducation.com/cms-academic/sites/default/files/styles/medium/public/migrated_institution_logos/logo_kyungheeuni.jpg?itok=MPz514R0
+    - https://www.timeshighereducation.com/world-university-rankings/2027/world-ranking
+    - https://www.timeshighereducation.com/world-university-rankings/kyung-hee-university
+    - https://www.topuniversities.com/rankings-release-summaries/world-university-rankings-2027-release-summary
+    - https://www.topuniversities.com/student-info/choosing-university/worlds-top-100-universities
+    - https://www.topuniversities.com/world-university-rankings
+  officialSourceUrls:
+    - https://www.kyunghee.edu/
+logo: uni-ror-01zqcg218.webp
+university:
+  city: Seoul
+  rankings:
+    - system: the
+      rank: =237
+      rankNumber: 237
+      year: 2027
+      source: https://www.timeshighereducation.com/world-university-rankings/kyung-hee-university

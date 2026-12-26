@@ -1,0 +1,27 @@
+name: American University of Beirut (AUB)
+website: https://aub.edu.lb
+country: lebanon
+description: Explore study options at American University of Beirut (AUB) in Beirut, Lebanon. Check degree levels, requirements, fees and application dates with the university.
+verification:
+  status: unconfirmed
+  sourceUrls:
+    - https://aub.edu.lb
+    - https://aub.edu.lb/Style%20Library/AUB/images/American%20University%20of%20Beirut-AUB.png
+    - https://github.com/Olcmyk/university-rankings-tracker/blob/main/2027%20QS%20World%20University%20Rankings%201.1%20(For%20qs.com).xlsx
+    - https://ror.org/04pznsd21
+    - https://www.qs.com/insights/qs-world-university-rankings-2027-results-table-excel
+    - https://www.timeshighereducation.com/world-university-rankings/2027/world-ranking
+    - https://www.topuniversities.com/rankings-release-summaries/world-university-rankings-2027-release-summary
+    - https://www.topuniversities.com/student-info/choosing-university/worlds-top-100-universities
+    - https://www.topuniversities.com/world-university-rankings
+  officialSourceUrls:
+    - https://aub.edu.lb
+logo: uni-ror-04pznsd21.webp
+university:
+  city: Beirut
+  rankings:
+    - system: qs
+      rank: =223
+      rankNumber: 223
+      year: 2027
+      source: https://www.topuniversities.com/world-university-rankings

@@ -1,0 +1,28 @@
+name: Johannes Gutenberg University of Mainz
+website: https://www.uni-mainz.de
+country: germany
+description: Explore study options at Johannes Gutenberg University of Mainz in Mainz, Germany. Check degree levels, requirements, fees and application dates with the university.
+verification:
+  status: unconfirmed
+  sourceUrls:
+    - https://github.com/Olcmyk/university-rankings-tracker/blob/main/2027%20QS%20World%20University%20Rankings%201.1%20(For%20qs.com).xlsx
+    - https://ror.org/023b0x485
+    - https://www.qs.com/insights/qs-world-university-rankings-2027-results-table-excel
+    - https://www.timeshighereducation.com/world-university-rankings/2027/world-ranking
+    - https://www.timeshighereducation.com/world-university-rankings/johannes-gutenberg-university-mainz
+    - https://www.topuniversities.com/rankings-release-summaries/world-university-rankings-2027-release-summary
+    - https://www.topuniversities.com/student-info/choosing-university/worlds-top-100-universities
+    - https://www.topuniversities.com/world-university-rankings
+    - https://www.uni-mainz.de
+    - https://www.uni-mainz.de/favicon.ico
+  officialSourceUrls:
+    - https://www.uni-mainz.de
+logo: uni-ror-023b0x485.webp
+university:
+  city: Mainz
+  rankings:
+    - system: the
+      rank: =296
+      rankNumber: 296
+      year: 2027
+      source: https://www.timeshighereducation.com/world-university-rankings/johannes-gutenberg-university-mainz

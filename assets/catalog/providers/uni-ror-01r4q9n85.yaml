@@ -1,0 +1,33 @@
+name: University of Macau
+website: https://www.um.edu.mo
+country: macao
+description: Explore study options at University of Macau in Macao, Macao. Check degree levels, requirements, fees and application dates with the university.
+verification:
+  status: unconfirmed
+  sourceUrls:
+    - https://github.com/Olcmyk/university-rankings-tracker/blob/main/2027%20QS%20World%20University%20Rankings%201.1%20(For%20qs.com).xlsx
+    - https://ror.org/01r4q9n85
+    - https://www.qs.com/insights/qs-world-university-rankings-2027-results-table-excel
+    - https://www.timeshighereducation.com/cms-academic/sites/default/files/styles/medium/public/migrated_institution_logos/university-of-macau-logo.jpg?itok=etJguQMU
+    - https://www.timeshighereducation.com/world-university-rankings/2027/world-ranking
+    - https://www.timeshighereducation.com/world-university-rankings/university-macau
+    - https://www.topuniversities.com/rankings-release-summaries/world-university-rankings-2027-release-summary
+    - https://www.topuniversities.com/student-info/choosing-university/worlds-top-100-universities
+    - https://www.topuniversities.com/world-university-rankings
+    - https://www.um.edu.mo
+  officialSourceUrls:
+    - https://www.um.edu.mo
+logo: uni-ror-01r4q9n85.webp
+university:
+  city: Macao
+  rankings:
+    - system: qs
+      rank: "267"
+      rankNumber: 267
+      year: 2027
+      source: https://www.topuniversities.com/world-university-rankings
+    - system: the
+      rank: =154
+      rankNumber: 154
+      year: 2027
+      source: https://www.timeshighereducation.com/world-university-rankings/university-macau

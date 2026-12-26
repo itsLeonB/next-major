@@ -1,0 +1,27 @@
+name: Hokkaido University
+website: https://www.global.hokudai.ac.jp/
+country: japan
+description: Explore study options at Hokkaido University in Sapporo, Japan. Check degree levels, requirements, fees and application dates with the university.
+verification:
+  status: unconfirmed
+  sourceUrls:
+    - https://github.com/Olcmyk/university-rankings-tracker/blob/main/2027%20QS%20World%20University%20Rankings%201.1%20(For%20qs.com).xlsx
+    - https://ror.org/02e16g702
+    - https://www.global.hokudai.ac.jp/
+    - https://www.global.hokudai.ac.jp/wp/wp-content/uploads/2025/10/Faculty-of-Medicine-logo-1-512x512.png
+    - https://www.qs.com/insights/qs-world-university-rankings-2027-results-table-excel
+    - https://www.timeshighereducation.com/world-university-rankings/2027/world-ranking
+    - https://www.topuniversities.com/rankings-release-summaries/world-university-rankings-2027-release-summary
+    - https://www.topuniversities.com/student-info/choosing-university/worlds-top-100-universities
+    - https://www.topuniversities.com/world-university-rankings
+  officialSourceUrls:
+    - https://www.global.hokudai.ac.jp/
+logo: uni-ror-02e16g702.webp
+university:
+  city: Sapporo
+  rankings:
+    - system: qs
+      rank: =179
+      rankNumber: 179
+      year: 2027
+      source: https://www.topuniversities.com/world-university-rankings

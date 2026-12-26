@@ -1,0 +1,28 @@
+name: Tufts University
+website: https://www.tufts.edu
+country: usa
+description: Explore study options at Tufts University in Medford, United States. Check degree levels, requirements, fees and application dates with the university.
+verification:
+  status: unconfirmed
+  sourceUrls:
+    - https://github.com/Olcmyk/university-rankings-tracker/blob/main/2027%20QS%20World%20University%20Rankings%201.1%20(For%20qs.com).xlsx
+    - https://ror.org/05wvpxv85
+    - https://www.qs.com/insights/qs-world-university-rankings-2027-results-table-excel
+    - https://www.timeshighereducation.com/world-university-rankings/2027/world-ranking
+    - https://www.timeshighereducation.com/world-university-rankings/tufts-university
+    - https://www.topuniversities.com/rankings-release-summaries/world-university-rankings-2027-release-summary
+    - https://www.topuniversities.com/student-info/choosing-university/worlds-top-100-universities
+    - https://www.topuniversities.com/world-university-rankings
+    - https://www.tufts.edu
+    - https://www.tufts.edu/themes/custom/tuftsedu_theme/logo.svg
+  officialSourceUrls:
+    - https://www.tufts.edu
+logo: uni-ror-05wvpxv85.webp
+university:
+  city: Medford
+  rankings:
+    - system: the
+      rank: =209
+      rankNumber: 209
+      year: 2027
+      source: https://www.timeshighereducation.com/world-university-rankings/tufts-university

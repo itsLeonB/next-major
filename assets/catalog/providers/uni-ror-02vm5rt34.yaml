@@ -1,0 +1,33 @@
+name: Vanderbilt University
+website: https://www.vanderbilt.edu/
+country: usa
+description: Explore study options at Vanderbilt University in Nashville, United States. Check degree levels, requirements, fees and application dates with the university.
+verification:
+  status: unconfirmed
+  sourceUrls:
+    - https://cdn.vanderbilt.edu/vu-futurevu/static/img/favicons/favicon-on-dark.png
+    - https://github.com/Olcmyk/university-rankings-tracker/blob/main/2027%20QS%20World%20University%20Rankings%201.1%20(For%20qs.com).xlsx
+    - https://ror.org/02vm5rt34
+    - https://www.qs.com/insights/qs-world-university-rankings-2027-results-table-excel
+    - https://www.timeshighereducation.com/world-university-rankings/2027/world-ranking
+    - https://www.timeshighereducation.com/world-university-rankings/vanderbilt-university
+    - https://www.topuniversities.com/rankings-release-summaries/world-university-rankings-2027-release-summary
+    - https://www.topuniversities.com/student-info/choosing-university/worlds-top-100-universities
+    - https://www.topuniversities.com/world-university-rankings
+    - https://www.vanderbilt.edu/
+  officialSourceUrls:
+    - https://www.vanderbilt.edu/
+logo: uni-ror-02vm5rt34.webp
+university:
+  city: Nashville
+  rankings:
+    - system: qs
+      rank: "265"
+      rankNumber: 265
+      year: 2027
+      source: https://www.topuniversities.com/world-university-rankings
+    - system: the
+      rank: "92"
+      rankNumber: 92
+      year: 2027
+      source: https://www.timeshighereducation.com/world-university-rankings/vanderbilt-university

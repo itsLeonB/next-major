@@ -1,0 +1,34 @@
+name: University of California, Berkeley (UCB)
+website: https://www.berkeley.edu/
+country: usa
+description: Explore study options at University of California, Berkeley (UCB) in Berkeley, United States. Check programmes, entry requirements, fees, and application dates on the university website.
+verification:
+  status: unconfirmed
+  sourceUrls:
+    - https://github.com/Olcmyk/university-rankings-tracker/blob/main/2027%20QS%20World%20University%20Rankings%201.1%20(For%20qs.com).xlsx
+    - https://ror.org/01an7q238
+    - https://www.berkeley.edu/
+    - https://www.qs.com/insights/qs-world-university-rankings-2027-results-table-excel
+    - https://www.timeshighereducation.com/world-university-rankings/2027/world-ranking
+    - https://www.timeshighereducation.com/world-university-rankings/university-california-berkeley
+    - https://www.topuniversities.com/rankings-release-summaries/world-university-rankings-2027-release-summary
+    - https://www.topuniversities.com/sites/default/files/university-of-california-berkeley-ucb_84_small.jpg
+    - https://www.topuniversities.com/student-info/choosing-university/worlds-top-100-universities
+    - https://www.topuniversities.com/universities/university-california-berkeley-ucb
+    - https://www.topuniversities.com/world-university-rankings
+  officialSourceUrls:
+    - https://www.berkeley.edu/
+logo: qs-university-california-berkeley-ucb.jpg
+university:
+  city: Berkeley
+  rankings:
+    - system: qs
+      rank: =20
+      rankNumber: 20
+      year: 2027
+      source: https://www.topuniversities.com/universities/university-california-berkeley-ucb
+    - system: the
+      rank: =9
+      rankNumber: 9
+      year: 2027
+      source: https://www.timeshighereducation.com/world-university-rankings/university-california-berkeley

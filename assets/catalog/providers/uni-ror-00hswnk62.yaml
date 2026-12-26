@@ -1,0 +1,33 @@
+name: Queen's University Belfast
+website: https://www.qub.ac.uk
+country: uk
+description: Explore study options at Queen's University Belfast in Belfast, United Kingdom. Check degree levels, requirements, fees and application dates with the university.
+verification:
+  status: unconfirmed
+  sourceUrls:
+    - https://github.com/Olcmyk/university-rankings-tracker/blob/main/2027%20QS%20World%20University%20Rankings%201.1%20(For%20qs.com).xlsx
+    - https://ror.org/00hswnk62
+    - https://www.qs.com/insights/qs-world-university-rankings-2027-results-table-excel
+    - https://www.qub.ac.uk
+    - https://www.timeshighereducation.com/cms-academic/sites/default/files/styles/medium/public/2024-11/Queen%E2%80%99s%20Red%20Logo%20-%20Stacked.jpg?itok=vxHn5gx6
+    - https://www.timeshighereducation.com/world-university-rankings/2027/world-ranking
+    - https://www.timeshighereducation.com/world-university-rankings/queens-university-belfast
+    - https://www.topuniversities.com/rankings-release-summaries/world-university-rankings-2027-release-summary
+    - https://www.topuniversities.com/student-info/choosing-university/worlds-top-100-universities
+    - https://www.topuniversities.com/world-university-rankings
+  officialSourceUrls:
+    - https://www.qub.ac.uk
+logo: uni-ror-00hswnk62.webp
+university:
+  city: Belfast
+  rankings:
+    - system: qs
+      rank: =174
+      rankNumber: 174
+      year: 2027
+      source: https://www.topuniversities.com/world-university-rankings
+    - system: the
+      rank: =196
+      rankNumber: 196
+      year: 2027
+      source: https://www.timeshighereducation.com/world-university-rankings/queens-university-belfast

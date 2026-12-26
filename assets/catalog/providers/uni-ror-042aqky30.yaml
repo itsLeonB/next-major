@@ -1,0 +1,33 @@
+name: Technische Universität Dresden
+website: https://tu-dresden.de
+country: germany
+description: Explore study options at Technische Universität Dresden in Dresden, Germany. Check degree levels, requirements, fees and application dates with the university.
+verification:
+  status: unconfirmed
+  sourceUrls:
+    - https://github.com/Olcmyk/university-rankings-tracker/blob/main/2027%20QS%20World%20University%20Rankings%201.1%20(For%20qs.com).xlsx
+    - https://ror.org/042aqky30
+    - https://tu-dresden.de
+    - https://www.qs.com/insights/qs-world-university-rankings-2027-results-table-excel
+    - https://www.timeshighereducation.com/world-university-rankings/2027/world-ranking
+    - https://www.timeshighereducation.com/world-university-rankings/tu-dresden
+    - https://www.topuniversities.com/rankings-release-summaries/world-university-rankings-2027-release-summary
+    - https://www.topuniversities.com/sites/default/files/profiles/logos/260129053723am237362TUD-Logos-final-RGB-TUD-Logo-vertikal-blau-de-200x200.jpg
+    - https://www.topuniversities.com/student-info/choosing-university/worlds-top-100-universities
+    - https://www.topuniversities.com/world-university-rankings
+  officialSourceUrls:
+    - https://tu-dresden.de
+logo: uni-ror-042aqky30.webp
+university:
+  city: Dresden
+  rankings:
+    - system: qs
+      rank: =185
+      rankNumber: 185
+      year: 2027
+      source: https://www.topuniversities.com/world-university-rankings
+    - system: the
+      rank: =168
+      rankNumber: 168
+      year: 2027
+      source: https://www.timeshighereducation.com/world-university-rankings/tu-dresden

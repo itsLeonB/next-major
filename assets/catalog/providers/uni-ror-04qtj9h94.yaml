@@ -1,0 +1,33 @@
+name: Technical University of Denmark
+website: https://dtu.dk
+country: denmark
+description: Explore study options at Technical University of Denmark in Kongens Lyngby, Denmark. Check degree levels, requirements, fees and application dates with the university.
+verification:
+  status: unconfirmed
+  sourceUrls:
+    - https://dtu.dk
+    - https://github.com/Olcmyk/university-rankings-tracker/blob/main/2027%20QS%20World%20University%20Rankings%201.1%20(For%20qs.com).xlsx
+    - https://ror.org/04qtj9h94
+    - https://upload.wikimedia.org/wikipedia/commons/2/2a/Danmarks_Tekniske_Universitet_(logo).svg
+    - https://www.qs.com/insights/qs-world-university-rankings-2027-results-table-excel
+    - https://www.timeshighereducation.com/world-university-rankings/2027/world-ranking
+    - https://www.timeshighereducation.com/world-university-rankings/technical-university-denmark
+    - https://www.topuniversities.com/rankings-release-summaries/world-university-rankings-2027-release-summary
+    - https://www.topuniversities.com/student-info/choosing-university/worlds-top-100-universities
+    - https://www.topuniversities.com/world-university-rankings
+  officialSourceUrls:
+    - https://dtu.dk
+logo: uni-ror-04qtj9h94.webp
+university:
+  city: Kongens Lyngby
+  rankings:
+    - system: qs
+      rank: "105"
+      rankNumber: 105
+      year: 2027
+      source: https://www.topuniversities.com/world-university-rankings
+    - system: the
+      rank: "110"
+      rankNumber: 110
+      year: 2027
+      source: https://www.timeshighereducation.com/world-university-rankings/technical-university-denmark

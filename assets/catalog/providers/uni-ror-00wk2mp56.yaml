@@ -1,0 +1,28 @@
+name: Beihang University
+website: https://buaa.edu.cn
+country: china
+description: Explore study options at Beihang University in Beijing, China. Check degree levels, requirements, fees and application dates with the university.
+verification:
+  status: unconfirmed
+  sourceUrls:
+    - https://buaa.edu.cn
+    - https://buaa.edu.cn/images/logo.png
+    - https://github.com/Olcmyk/university-rankings-tracker/blob/main/2027%20QS%20World%20University%20Rankings%201.1%20(For%20qs.com).xlsx
+    - https://ror.org/00wk2mp56
+    - https://www.qs.com/insights/qs-world-university-rankings-2027-results-table-excel
+    - https://www.timeshighereducation.com/world-university-rankings/2027/world-ranking
+    - https://www.timeshighereducation.com/world-university-rankings/beihang-university
+    - https://www.topuniversities.com/rankings-release-summaries/world-university-rankings-2027-release-summary
+    - https://www.topuniversities.com/student-info/choosing-university/worlds-top-100-universities
+    - https://www.topuniversities.com/world-university-rankings
+  officialSourceUrls:
+    - https://buaa.edu.cn
+logo: uni-ror-00wk2mp56.webp
+university:
+  city: Beijing
+  rankings:
+    - system: the
+      rank: =185
+      rankNumber: 185
+      year: 2027
+      source: https://www.timeshighereducation.com/world-university-rankings/beihang-university

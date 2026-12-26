@@ -1,0 +1,27 @@
+name: Universidade Estadual de Campinas (Unicamp)
+website: https://www.unicamp.br
+country: brazil
+description: Explore study options at Universidade Estadual de Campinas (Unicamp) in Campinas, Brazil. Check degree levels, requirements, fees and application dates with the university.
+verification:
+  status: unconfirmed
+  sourceUrls:
+    - https://github.com/Olcmyk/university-rankings-tracker/blob/main/2027%20QS%20World%20University%20Rankings%201.1%20(For%20qs.com).xlsx
+    - https://ror.org/04wffgt70
+    - https://www.qs.com/insights/qs-world-university-rankings-2027-results-table-excel
+    - https://www.timeshighereducation.com/world-university-rankings/2027/world-ranking
+    - https://www.topuniversities.com/rankings-release-summaries/world-university-rankings-2027-release-summary
+    - https://www.topuniversities.com/student-info/choosing-university/worlds-top-100-universities
+    - https://www.topuniversities.com/world-university-rankings
+    - https://www.unicamp.br
+    - https://www.unicamp.br/wp-content/themes/bx-unicamp-multisite/assets/img/logo-unicamp.svg
+  officialSourceUrls:
+    - https://www.unicamp.br
+logo: uni-ror-04wffgt70.webp
+university:
+  city: Campinas
+  rankings:
+    - system: qs
+      rank: =277
+      rankNumber: 277
+      year: 2027
+      source: https://www.topuniversities.com/world-university-rankings

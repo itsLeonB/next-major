@@ -1,0 +1,33 @@
+name: University of Groningen
+website: https://www.rug.nl
+country: netherlands
+description: Explore study options at University of Groningen in Groningen, Netherlands. Check degree levels, requirements, fees and application dates with the university.
+verification:
+  status: unconfirmed
+  sourceUrls:
+    - https://github.com/Olcmyk/university-rankings-tracker/blob/main/2027%20QS%20World%20University%20Rankings%201.1%20(For%20qs.com).xlsx
+    - https://ror.org/012p63287
+    - https://www.qs.com/insights/qs-world-university-rankings-2027-results-table-excel
+    - https://www.rug.nl
+    - https://www.rug.nl/_definition/shared/images/logo--en.svg
+    - https://www.timeshighereducation.com/world-university-rankings/2027/world-ranking
+    - https://www.timeshighereducation.com/world-university-rankings/university-groningen
+    - https://www.topuniversities.com/rankings-release-summaries/world-university-rankings-2027-release-summary
+    - https://www.topuniversities.com/student-info/choosing-university/worlds-top-100-universities
+    - https://www.topuniversities.com/world-university-rankings
+  officialSourceUrls:
+    - https://www.rug.nl
+logo: uni-ror-012p63287.webp
+university:
+  city: Groningen
+  rankings:
+    - system: qs
+      rank: "157"
+      rankNumber: 157
+      year: 2027
+      source: https://www.topuniversities.com/world-university-rankings
+    - system: the
+      rank: "87"
+      rankNumber: 87
+      year: 2027
+      source: https://www.timeshighereducation.com/world-university-rankings/university-groningen

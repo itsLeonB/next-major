@@ -1,0 +1,28 @@
+name: The Education University of Hong Kong
+website: https://www.eduhk.hk/
+country: hongkong
+description: Explore study options at The Education University of Hong Kong in Tai Po, Hong Kong SAR. Check degree levels, requirements, fees and application dates with the university.
+verification:
+  status: unconfirmed
+  sourceUrls:
+    - https://github.com/Olcmyk/university-rankings-tracker/blob/main/2027%20QS%20World%20University%20Rankings%201.1%20(For%20qs.com).xlsx
+    - https://ror.org/000t0f062
+    - https://www.eduhk.hk/
+    - https://www.qs.com/insights/qs-world-university-rankings-2027-results-table-excel
+    - https://www.timeshighereducation.com/cms-academic/sites/default/files/styles/medium/public/2024-09/eduhk_logo.png?itok=5-wVyxfL
+    - https://www.timeshighereducation.com/world-university-rankings/2027/world-ranking
+    - https://www.timeshighereducation.com/world-university-rankings/education-university-hong-kong
+    - https://www.topuniversities.com/rankings-release-summaries/world-university-rankings-2027-release-summary
+    - https://www.topuniversities.com/student-info/choosing-university/worlds-top-100-universities
+    - https://www.topuniversities.com/world-university-rankings
+  officialSourceUrls:
+    - https://www.eduhk.hk/
+logo: uni-ror-000t0f062.webp
+university:
+  city: Tai Po
+  rankings:
+    - system: the
+      rank: =212
+      rankNumber: 212
+      year: 2027
+      source: https://www.timeshighereducation.com/world-university-rankings/education-university-hong-kong

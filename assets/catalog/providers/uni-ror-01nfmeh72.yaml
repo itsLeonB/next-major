@@ -1,0 +1,28 @@
+name: University of Tasmania
+website: https://www.utas.edu.au
+country: australia
+description: Explore study options at University of Tasmania in Hobart, Australia. Check degree levels, requirements, fees and application dates with the university.
+verification:
+  status: unconfirmed
+  sourceUrls:
+    - https://github.com/Olcmyk/university-rankings-tracker/blob/main/2027%20QS%20World%20University%20Rankings%201.1%20(For%20qs.com).xlsx
+    - https://ror.org/01nfmeh72
+    - https://www.google.com/s2/favicons?domain=www.utas.edu.au&sz=128
+    - https://www.qs.com/insights/qs-world-university-rankings-2027-results-table-excel
+    - https://www.timeshighereducation.com/world-university-rankings/2027/world-ranking
+    - https://www.timeshighereducation.com/world-university-rankings/university-tasmania
+    - https://www.topuniversities.com/rankings-release-summaries/world-university-rankings-2027-release-summary
+    - https://www.topuniversities.com/student-info/choosing-university/worlds-top-100-universities
+    - https://www.topuniversities.com/world-university-rankings
+    - https://www.utas.edu.au
+  officialSourceUrls:
+    - https://www.utas.edu.au
+logo: uni-ror-01nfmeh72.webp
+university:
+  city: Hobart
+  rankings:
+    - system: the
+      rank: =277
+      rankNumber: 277
+      year: 2027
+      source: https://www.timeshighereducation.com/world-university-rankings/university-tasmania

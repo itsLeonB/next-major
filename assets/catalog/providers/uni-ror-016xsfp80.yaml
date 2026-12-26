@@ -1,0 +1,33 @@
+name: Radboud University
+website: https://www.ru.nl
+country: netherlands
+description: Explore study options at Radboud University in Nijmegen, Netherlands. Check degree levels, requirements, fees and application dates with the university.
+verification:
+  status: unconfirmed
+  sourceUrls:
+    - https://github.com/Olcmyk/university-rankings-tracker/blob/main/2027%20QS%20World%20University%20Rankings%201.1%20(For%20qs.com).xlsx
+    - https://ror.org/016xsfp80
+    - https://www.qs.com/insights/qs-world-university-rankings-2027-results-table-excel
+    - https://www.ru.nl
+    - https://www.timeshighereducation.com/cms-academic/sites/default/files/styles/medium/public/migrated_institution_logos/logo_radboud_university.jpg?itok=iCQIr9C_
+    - https://www.timeshighereducation.com/world-university-rankings/2027/world-ranking
+    - https://www.timeshighereducation.com/world-university-rankings/radboud-university-nijmegen
+    - https://www.topuniversities.com/rankings-release-summaries/world-university-rankings-2027-release-summary
+    - https://www.topuniversities.com/student-info/choosing-university/worlds-top-100-universities
+    - https://www.topuniversities.com/world-university-rankings
+  officialSourceUrls:
+    - https://www.ru.nl
+logo: uni-ror-016xsfp80.webp
+university:
+  city: Nijmegen
+  rankings:
+    - system: qs
+      rank: =283
+      rankNumber: 283
+      year: 2027
+      source: https://www.topuniversities.com/world-university-rankings
+    - system: the
+      rank: =161
+      rankNumber: 161
+      year: 2027
+      source: https://www.timeshighereducation.com/world-university-rankings/radboud-university-nijmegen

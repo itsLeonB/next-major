@@ -1,0 +1,33 @@
+name: Universität Hamburg
+website: https://www.uni-hamburg.de/
+country: germany
+description: Explore study options at Universität Hamburg in Hamburg, Germany. Check degree levels, requirements, fees and application dates with the university.
+verification:
+  status: unconfirmed
+  sourceUrls:
+    - https://assets.rrz.uni-hamburg.de/assets/uhh-logo-16dab7756eecc70a7649a242498868c6bb37872e5eae6023b38026faeef923c3.svg
+    - https://github.com/Olcmyk/university-rankings-tracker/blob/main/2027%20QS%20World%20University%20Rankings%201.1%20(For%20qs.com).xlsx
+    - https://ror.org/00g30e956
+    - https://www.qs.com/insights/qs-world-university-rankings-2027-results-table-excel
+    - https://www.timeshighereducation.com/world-university-rankings/2027/world-ranking
+    - https://www.timeshighereducation.com/world-university-rankings/university-hamburg
+    - https://www.topuniversities.com/rankings-release-summaries/world-university-rankings-2027-release-summary
+    - https://www.topuniversities.com/student-info/choosing-university/worlds-top-100-universities
+    - https://www.topuniversities.com/world-university-rankings
+    - https://www.uni-hamburg.de/
+  officialSourceUrls:
+    - https://www.uni-hamburg.de/
+logo: uni-ror-00g30e956.webp
+university:
+  city: Hamburg
+  rankings:
+    - system: qs
+      rank: =209
+      rankNumber: 209
+      year: 2027
+      source: https://www.topuniversities.com/world-university-rankings
+    - system: the
+      rank: =129
+      rankNumber: 129
+      year: 2027
+      source: https://www.timeshighereducation.com/world-university-rankings/university-hamburg

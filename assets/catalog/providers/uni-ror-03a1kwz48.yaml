@@ -1,0 +1,33 @@
+name: Eberhard Karls Universität Tübingen
+website: https://uni-tuebingen.de/
+country: germany
+description: Explore study options at Eberhard Karls Universität Tübingen in Tübingen, Germany. Check degree levels, requirements, fees and application dates with the university.
+verification:
+  status: unconfirmed
+  sourceUrls:
+    - https://github.com/Olcmyk/university-rankings-tracker/blob/main/2027%20QS%20World%20University%20Rankings%201.1%20(For%20qs.com).xlsx
+    - https://ror.org/03a1kwz48
+    - https://uni-tuebingen.de/
+    - https://uni-tuebingen.de/_assets/7d66ab3e4599366251c5af46f0e770b9/Images/Logo_Universitaet_Tuebingen.svg
+    - https://www.qs.com/insights/qs-world-university-rankings-2027-results-table-excel
+    - https://www.timeshighereducation.com/world-university-rankings/2027/world-ranking
+    - https://www.timeshighereducation.com/world-university-rankings/university-tubingen
+    - https://www.topuniversities.com/rankings-release-summaries/world-university-rankings-2027-release-summary
+    - https://www.topuniversities.com/student-info/choosing-university/worlds-top-100-universities
+    - https://www.topuniversities.com/world-university-rankings
+  officialSourceUrls:
+    - https://uni-tuebingen.de/
+logo: uni-ror-03a1kwz48.webp
+university:
+  city: Tübingen
+  rankings:
+    - system: qs
+      rank: =230
+      rankNumber: 230
+      year: 2027
+      source: https://www.topuniversities.com/world-university-rankings
+    - system: the
+      rank: =101
+      rankNumber: 101
+      year: 2027
+      source: https://www.timeshighereducation.com/world-university-rankings/university-tubingen

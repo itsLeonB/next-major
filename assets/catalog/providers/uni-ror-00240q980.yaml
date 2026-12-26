@@ -1,0 +1,33 @@
+name: Università di Padova
+website: https://www.unipd.it
+country: italy
+description: Explore study options at Università di Padova in Padua, Italy. Check degree levels, requirements, fees and application dates with the university.
+verification:
+  status: unconfirmed
+  sourceUrls:
+    - https://github.com/Olcmyk/university-rankings-tracker/blob/main/2027%20QS%20World%20University%20Rankings%201.1%20(For%20qs.com).xlsx
+    - https://ror.org/00240q980
+    - https://www.qs.com/insights/qs-world-university-rankings-2027-results-table-excel
+    - https://www.timeshighereducation.com/world-university-rankings/2027/world-ranking
+    - https://www.timeshighereducation.com/world-university-rankings/university-padua
+    - https://www.topuniversities.com/rankings-release-summaries/world-university-rankings-2027-release-summary
+    - https://www.topuniversities.com/student-info/choosing-university/worlds-top-100-universities
+    - https://www.topuniversities.com/world-university-rankings
+    - https://www.unipd.it
+    - https://www.unipd.it/favicon.ico?favicon.fe08e1ad.ico
+  officialSourceUrls:
+    - https://www.unipd.it
+logo: uni-ror-00240q980.webp
+university:
+  city: Padua
+  rankings:
+    - system: qs
+      rank: "204"
+      rankNumber: 204
+      year: 2027
+      source: https://www.topuniversities.com/world-university-rankings
+    - system: the
+      rank: =224
+      rankNumber: 224
+      year: 2027
+      source: https://www.timeshighereducation.com/world-university-rankings/university-padua

@@ -1,0 +1,33 @@
+name: Queen Mary University of London
+website: https://www.qmul.ac.uk/
+country: uk
+description: Explore study options at Queen Mary University of London in London, United Kingdom. Check degree levels, requirements, fees and application dates with the university.
+verification:
+  status: unconfirmed
+  sourceUrls:
+    - https://github.com/Olcmyk/university-rankings-tracker/blob/main/2027%20QS%20World%20University%20Rankings%201.1%20(For%20qs.com).xlsx
+    - https://ror.org/026zzn846
+    - https://www.qmul.ac.uk/
+    - https://www.qs.com/insights/qs-world-university-rankings-2027-results-table-excel
+    - https://www.timeshighereducation.com/world-university-rankings/2027/world-ranking
+    - https://www.timeshighereducation.com/world-university-rankings/queen-mary-university-london
+    - https://www.topuniversities.com/rankings-release-summaries/world-university-rankings-2027-release-summary
+    - https://www.topuniversities.com/sites/default/files/profiles/logos/260210092842am735637Queen-Mary-200x200-200x200.jpg
+    - https://www.topuniversities.com/student-info/choosing-university/worlds-top-100-universities
+    - https://www.topuniversities.com/world-university-rankings
+  officialSourceUrls:
+    - https://www.qmul.ac.uk/
+logo: uni-ror-026zzn846.webp
+university:
+  city: London
+  rankings:
+    - system: qs
+      rank: "103"
+      rankNumber: 103
+      year: 2027
+      source: https://www.topuniversities.com/world-university-rankings
+    - system: the
+      rank: =129
+      rankNumber: 129
+      year: 2027
+      source: https://www.timeshighereducation.com/world-university-rankings/queen-mary-university-london

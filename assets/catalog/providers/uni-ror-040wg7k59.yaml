@@ -1,0 +1,33 @@
+name: Chalmers University of Technology
+website: https://www.chalmers.se
+country: sweden
+description: Explore study options at Chalmers University of Technology in Gothenburg, Sweden. Check degree levels, requirements, fees and application dates with the university.
+verification:
+  status: unconfirmed
+  sourceUrls:
+    - https://github.com/Olcmyk/university-rankings-tracker/blob/main/2027%20QS%20World%20University%20Rankings%201.1%20(For%20qs.com).xlsx
+    - https://ror.org/040wg7k59
+    - https://www.chalmers.se
+    - https://www.chalmers.se/favicon-32x32.png
+    - https://www.qs.com/insights/qs-world-university-rankings-2027-results-table-excel
+    - https://www.timeshighereducation.com/world-university-rankings/2027/world-ranking
+    - https://www.timeshighereducation.com/world-university-rankings/chalmers-university-technology
+    - https://www.topuniversities.com/rankings-release-summaries/world-university-rankings-2027-release-summary
+    - https://www.topuniversities.com/student-info/choosing-university/worlds-top-100-universities
+    - https://www.topuniversities.com/world-university-rankings
+  officialSourceUrls:
+    - https://www.chalmers.se
+logo: uni-ror-040wg7k59.webp
+university:
+  city: Gothenburg
+  rankings:
+    - system: qs
+      rank: =174
+      rankNumber: 174
+      year: 2027
+      source: https://www.topuniversities.com/world-university-rankings
+    - system: the
+      rank: =257
+      rankNumber: 257
+      year: 2027
+      source: https://www.timeshighereducation.com/world-university-rankings/chalmers-university-technology

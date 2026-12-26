@@ -1,0 +1,33 @@
+name: Universite libre de Bruxelles
+website: https://www.ulb.be
+country: belgium
+description: Explore study options at Universite libre de Bruxelles in Brussels, Belgium. Check degree levels, requirements, fees and application dates with the university.
+verification:
+  status: unconfirmed
+  sourceUrls:
+    - https://github.com/Olcmyk/university-rankings-tracker/blob/main/2027%20QS%20World%20University%20Rankings%201.1%20(For%20qs.com).xlsx
+    - https://ror.org/01r9htc13
+    - https://www.qs.com/insights/qs-world-university-rankings-2027-results-table-excel
+    - https://www.timeshighereducation.com/world-university-rankings/2027/world-ranking
+    - https://www.timeshighereducation.com/world-university-rankings/universite-libre-de-bruxelles
+    - https://www.topuniversities.com/rankings-release-summaries/world-university-rankings-2027-release-summary
+    - https://www.topuniversities.com/student-info/choosing-university/worlds-top-100-universities
+    - https://www.topuniversities.com/world-university-rankings
+    - https://www.ulb.be
+    - https://www.ulb.be/uas/ulbout/NOM_PROPRIETE_LOGO_MOBILE/ulb-mobile.svg
+  officialSourceUrls:
+    - https://www.ulb.be
+logo: uni-ror-01r9htc13.webp
+university:
+  city: Brussels
+  rankings:
+    - system: qs
+      rank: "248"
+      rankNumber: 248
+      year: 2027
+      source: https://www.topuniversities.com/world-university-rankings
+    - system: the
+      rank: =252
+      rankNumber: 252
+      year: 2027
+      source: https://www.timeshighereducation.com/world-university-rankings/universite-libre-de-bruxelles

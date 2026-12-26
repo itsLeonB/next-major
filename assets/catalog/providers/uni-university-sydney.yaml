@@ -1,0 +1,34 @@
+name: The University of Sydney
+website: https://www.sydney.edu.au/
+country: australia
+description: Explore study options at The University of Sydney in Sydney, Australia. Check programmes, entry requirements, fees, and application dates on the university website.
+verification:
+  status: unconfirmed
+  sourceUrls:
+    - https://github.com/Olcmyk/university-rankings-tracker/blob/main/2027%20QS%20World%20University%20Rankings%201.1%20(For%20qs.com).xlsx
+    - https://ror.org/0384j8v12
+    - https://www.qs.com/insights/qs-world-university-rankings-2027-results-table-excel
+    - https://www.sydney.edu.au/
+    - https://www.timeshighereducation.com/world-university-rankings/2027/world-ranking
+    - https://www.timeshighereducation.com/world-university-rankings/university-sydney
+    - https://www.topuniversities.com/rankings-release-summaries/world-university-rankings-2027-release-summary
+    - https://www.topuniversities.com/sites/default/files/the-university-of-sydney_592560cf2aeae70239af4cd0_small.jpg
+    - https://www.topuniversities.com/student-info/choosing-university/worlds-top-100-universities
+    - https://www.topuniversities.com/universities/university-sydney
+    - https://www.topuniversities.com/world-university-rankings
+  officialSourceUrls:
+    - https://www.sydney.edu.au/
+logo: qs-university-sydney.jpg
+university:
+  city: Sydney
+  rankings:
+    - system: qs
+      rank: "28"
+      rankNumber: 28
+      year: 2027
+      source: https://www.topuniversities.com/universities/university-sydney
+    - system: the
+      rank: =51
+      rankNumber: 51
+      year: 2027
+      source: https://www.timeshighereducation.com/world-university-rankings/university-sydney

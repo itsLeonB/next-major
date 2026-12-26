@@ -1,0 +1,33 @@
+name: Hamad Bin Khalifa University (HBKU)
+website: https://www.hbku.edu.qa/
+country: qatar
+description: Explore study options at Hamad Bin Khalifa University (HBKU) in Doha, Qatar. Check degree levels, requirements, fees and application dates with the university.
+verification:
+  status: unconfirmed
+  sourceUrls:
+    - https://github.com/Olcmyk/university-rankings-tracker/blob/main/2027%20QS%20World%20University%20Rankings%201.1%20(For%20qs.com).xlsx
+    - https://ror.org/03eyq4y97
+    - https://www.google.com/s2/favicons?domain=www.hbku.edu.qa&sz=128
+    - https://www.hbku.edu.qa/
+    - https://www.qs.com/insights/qs-world-university-rankings-2027-results-table-excel
+    - https://www.timeshighereducation.com/world-university-rankings/2027/world-ranking
+    - https://www.timeshighereducation.com/world-university-rankings/hamad-bin-khalifa-university
+    - https://www.topuniversities.com/rankings-release-summaries/world-university-rankings-2027-release-summary
+    - https://www.topuniversities.com/student-info/choosing-university/worlds-top-100-universities
+    - https://www.topuniversities.com/world-university-rankings
+  officialSourceUrls:
+    - https://www.hbku.edu.qa/
+logo: uni-ror-03eyq4y97.webp
+university:
+  city: Doha
+  rankings:
+    - system: qs
+      rank: =213
+      rankNumber: 213
+      year: 2027
+      source: https://www.topuniversities.com/world-university-rankings
+    - system: the
+      rank: =126
+      rankNumber: 126
+      year: 2027
+      source: https://www.timeshighereducation.com/world-university-rankings/hamad-bin-khalifa-university

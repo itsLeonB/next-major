@@ -1,0 +1,34 @@
+name: The Hong Kong University of Science and Technology
+website: https://hkust.edu.hk/
+country: hongkong
+description: Explore study options at The Hong Kong University of Science and Technology in Hong Kong, Hong Kong. Check programmes, entry requirements, fees, and application dates on the university website.
+verification:
+  status: unconfirmed
+  sourceUrls:
+    - https://github.com/Olcmyk/university-rankings-tracker/blob/main/2027%20QS%20World%20University%20Rankings%201.1%20(For%20qs.com).xlsx
+    - https://hkust.edu.hk/
+    - https://ror.org/00q4vv597
+    - https://www.qs.com/insights/qs-world-university-rankings-2027-results-table-excel
+    - https://www.timeshighereducation.com/world-university-rankings/2027/world-ranking
+    - https://www.timeshighereducation.com/world-university-rankings/hong-kong-university-science-and-technology
+    - https://www.topuniversities.com/rankings-release-summaries/world-university-rankings-2027-release-summary
+    - https://www.topuniversities.com/sites/default/files/the-hong-kong-university-of-science-and-technology_269_small.jpg
+    - https://www.topuniversities.com/student-info/choosing-university/worlds-top-100-universities
+    - https://www.topuniversities.com/universities/hong-kong-university-science-technology
+    - https://www.topuniversities.com/world-university-rankings
+  officialSourceUrls:
+    - https://hkust.edu.hk/
+logo: qs-hong-kong-university-science-technology.jpg
+university:
+  city: Hong Kong
+  rankings:
+    - system: qs
+      rank: "33"
+      rankNumber: 33
+      year: 2027
+      source: https://www.topuniversities.com/universities/hong-kong-university-science-technology
+    - system: the
+      rank: "58"
+      rankNumber: 58
+      year: 2027
+      source: https://www.timeshighereducation.com/world-university-rankings/hong-kong-university-science-and-technology

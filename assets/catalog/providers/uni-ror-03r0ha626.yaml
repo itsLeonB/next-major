@@ -1,0 +1,28 @@
+name: University of Utah
+website: https://www.utah.edu
+country: usa
+description: Explore study options at University of Utah in Salt Lake City, United States. Check degree levels, requirements, fees and application dates with the university.
+verification:
+  status: unconfirmed
+  sourceUrls:
+    - https://github.com/Olcmyk/university-rankings-tracker/blob/main/2027%20QS%20World%20University%20Rankings%201.1%20(For%20qs.com).xlsx
+    - https://ror.org/03r0ha626
+    - https://www.qs.com/insights/qs-world-university-rankings-2027-results-table-excel
+    - https://www.timeshighereducation.com/world-university-rankings/2027/world-ranking
+    - https://www.timeshighereducation.com/world-university-rankings/university-utah
+    - https://www.topuniversities.com/rankings-release-summaries/world-university-rankings-2027-release-summary
+    - https://www.topuniversities.com/sites/default/files/profiles/logos/university-of-utah_645_large.jpg
+    - https://www.topuniversities.com/student-info/choosing-university/worlds-top-100-universities
+    - https://www.topuniversities.com/world-university-rankings
+    - https://www.utah.edu
+  officialSourceUrls:
+    - https://www.utah.edu
+logo: uni-ror-03r0ha626.webp
+university:
+  city: Salt Lake City
+  rankings:
+    - system: the
+      rank: =242
+      rankNumber: 242
+      year: 2027
+      source: https://www.timeshighereducation.com/world-university-rankings/university-utah

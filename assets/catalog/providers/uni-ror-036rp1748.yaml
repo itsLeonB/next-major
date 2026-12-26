@@ -1,0 +1,33 @@
+name: Universidade de São Paulo
+website: https://www5.usp.br
+country: brazil
+description: Explore study options at Universidade de São Paulo in São Paulo, Brazil. Check degree levels, requirements, fees and application dates with the university.
+verification:
+  status: unconfirmed
+  sourceUrls:
+    - https://github.com/Olcmyk/university-rankings-tracker/blob/main/2027%20QS%20World%20University%20Rankings%201.1%20(For%20qs.com).xlsx
+    - https://ror.org/036rp1748
+    - https://www.qs.com/insights/qs-world-university-rankings-2027-results-table-excel
+    - https://www.timeshighereducation.com/world-university-rankings/2027/world-ranking
+    - https://www.timeshighereducation.com/world-university-rankings/university-sao-paulo
+    - https://www.topuniversities.com/rankings-release-summaries/world-university-rankings-2027-release-summary
+    - https://www.topuniversities.com/student-info/choosing-university/worlds-top-100-universities
+    - https://www.topuniversities.com/world-university-rankings
+    - https://www5.usp.br
+    - https://www5.usp.br/wp-content/uploads/usp-2018.png?x80753
+  officialSourceUrls:
+    - https://www5.usp.br
+logo: uni-ror-036rp1748.webp
+university:
+  city: São Paulo
+  rankings:
+    - system: qs
+      rank: "133"
+      rankNumber: 133
+      year: 2027
+      source: https://www.topuniversities.com/world-university-rankings
+    - system: the
+      rank: =141
+      rankNumber: 141
+      year: 2027
+      source: https://www.timeshighereducation.com/world-university-rankings/university-sao-paulo

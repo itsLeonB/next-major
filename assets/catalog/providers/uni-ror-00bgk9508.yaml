@@ -1,0 +1,27 @@
+name: Politecnico di Torino
+website: https://www.polito.it
+country: italy
+description: Explore study options at Politecnico di Torino in Turin, Italy. Check degree levels, requirements, fees and application dates with the university.
+verification:
+  status: unconfirmed
+  sourceUrls:
+    - https://github.com/Olcmyk/university-rankings-tracker/blob/main/2027%20QS%20World%20University%20Rankings%201.1%20(For%20qs.com).xlsx
+    - https://ror.org/00bgk9508
+    - https://www.polito.it
+    - https://www.polito.it/themes/custom/polito_customizations/polito_logo_desktop.svg?v=1764328093
+    - https://www.qs.com/insights/qs-world-university-rankings-2027-results-table-excel
+    - https://www.timeshighereducation.com/world-university-rankings/2027/world-ranking
+    - https://www.topuniversities.com/rankings-release-summaries/world-university-rankings-2027-release-summary
+    - https://www.topuniversities.com/student-info/choosing-university/worlds-top-100-universities
+    - https://www.topuniversities.com/world-university-rankings
+  officialSourceUrls:
+    - https://www.polito.it
+logo: uni-ror-00bgk9508.webp
+university:
+  city: Turin
+  rankings:
+    - system: qs
+      rank: =206
+      rankNumber: 206
+      year: 2027
+      source: https://www.topuniversities.com/world-university-rankings

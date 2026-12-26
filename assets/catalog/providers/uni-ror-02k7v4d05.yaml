@@ -1,0 +1,33 @@
+name: University of Bern
+website: https://www.unibe.ch
+country: switzerland
+description: Explore study options at University of Bern in Bern, Switzerland. Check degree levels, requirements, fees and application dates with the university.
+verification:
+  status: unconfirmed
+  sourceUrls:
+    - https://github.com/Olcmyk/university-rankings-tracker/blob/main/2027%20QS%20World%20University%20Rankings%201.1%20(For%20qs.com).xlsx
+    - https://ror.org/02k7v4d05
+    - https://upload.wikimedia.org/wikipedia/commons/0/04/Logo_Universit%C3%A4t_Bern.svg
+    - https://www.qs.com/insights/qs-world-university-rankings-2027-results-table-excel
+    - https://www.timeshighereducation.com/world-university-rankings/2027/world-ranking
+    - https://www.timeshighereducation.com/world-university-rankings/university-bern
+    - https://www.topuniversities.com/rankings-release-summaries/world-university-rankings-2027-release-summary
+    - https://www.topuniversities.com/student-info/choosing-university/worlds-top-100-universities
+    - https://www.topuniversities.com/world-university-rankings
+    - https://www.unibe.ch
+  officialSourceUrls:
+    - https://www.unibe.ch
+logo: uni-ror-02k7v4d05.webp
+university:
+  city: Bern
+  rankings:
+    - system: qs
+      rank: =191
+      rankNumber: 191
+      year: 2027
+      source: https://www.topuniversities.com/world-university-rankings
+    - system: the
+      rank: =121
+      rankNumber: 121
+      year: 2027
+      source: https://www.timeshighereducation.com/world-university-rankings/university-bern

@@ -1,0 +1,33 @@
+name: Indian Institute of Science (IISc) Bangalore
+website: https://www.iisc.ac.in/
+country: india
+description: Explore study options at Indian Institute of Science (IISc) Bangalore in Bengaluru, India. Check degree levels, requirements, fees and application dates with the university.
+verification:
+  status: unconfirmed
+  sourceUrls:
+    - https://github.com/Olcmyk/university-rankings-tracker/blob/main/2027%20QS%20World%20University%20Rankings%201.1%20(For%20qs.com).xlsx
+    - https://ror.org/04dese585
+    - https://www.iisc.ac.in/
+    - https://www.iisc.ac.in/wp-content/uploads/2016/06/logo-iisc.png
+    - https://www.qs.com/insights/qs-world-university-rankings-2027-results-table-excel
+    - https://www.timeshighereducation.com/world-university-rankings/2027/world-ranking
+    - https://www.timeshighereducation.com/world-university-rankings/indian-institute-science
+    - https://www.topuniversities.com/rankings-release-summaries/world-university-rankings-2027-release-summary
+    - https://www.topuniversities.com/student-info/choosing-university/worlds-top-100-universities
+    - https://www.topuniversities.com/world-university-rankings
+  officialSourceUrls:
+    - https://www.iisc.ac.in/
+logo: uni-ror-04dese585.webp
+university:
+  city: Bengaluru
+  rankings:
+    - system: qs
+      rank: =221
+      rankNumber: 221
+      year: 2027
+      source: https://www.topuniversities.com/world-university-rankings
+    - system: the
+      rank: =254
+      rankNumber: 254
+      year: 2027
+      source: https://www.timeshighereducation.com/world-university-rankings/indian-institute-science

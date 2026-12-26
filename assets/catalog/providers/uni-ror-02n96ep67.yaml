@@ -1,0 +1,28 @@
+name: East China Normal University
+website: https://www.ecnu.edu.cn
+country: china
+description: Explore study options at East China Normal University in Shanghai, China. Check degree levels, requirements, fees and application dates with the university.
+verification:
+  status: unconfirmed
+  sourceUrls:
+    - https://github.com/Olcmyk/university-rankings-tracker/blob/main/2027%20QS%20World%20University%20Rankings%201.1%20(For%20qs.com).xlsx
+    - https://ror.org/02n96ep67
+    - https://www.ecnu.edu.cn
+    - https://www.ecnu.edu.cn/images/logo.svg
+    - https://www.qs.com/insights/qs-world-university-rankings-2027-results-table-excel
+    - https://www.timeshighereducation.com/world-university-rankings/2027/world-ranking
+    - https://www.timeshighereducation.com/world-university-rankings/east-china-normal-university
+    - https://www.topuniversities.com/rankings-release-summaries/world-university-rankings-2027-release-summary
+    - https://www.topuniversities.com/student-info/choosing-university/worlds-top-100-universities
+    - https://www.topuniversities.com/world-university-rankings
+  officialSourceUrls:
+    - https://www.ecnu.edu.cn
+logo: uni-ror-02n96ep67.webp
+university:
+  city: Shanghai
+  rankings:
+    - system: the
+      rank: =242
+      rankNumber: 242
+      year: 2027
+      source: https://www.timeshighereducation.com/world-university-rankings/east-china-normal-university

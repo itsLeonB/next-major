@@ -1,0 +1,34 @@
+name: University of Pennsylvania
+website: https://www.upenn.edu/
+country: usa
+description: Explore study options at University of Pennsylvania in Philadelphia, United States. Check programmes, entry requirements, fees, and application dates on the university website.
+verification:
+  status: unconfirmed
+  sourceUrls:
+    - https://github.com/Olcmyk/university-rankings-tracker/blob/main/2027%20QS%20World%20University%20Rankings%201.1%20(For%20qs.com).xlsx
+    - https://ror.org/00b30xv10
+    - https://www.qs.com/insights/qs-world-university-rankings-2027-results-table-excel
+    - https://www.timeshighereducation.com/world-university-rankings/2027/world-ranking
+    - https://www.timeshighereducation.com/world-university-rankings/university-pennsylvania
+    - https://www.topuniversities.com/rankings-release-summaries/world-university-rankings-2027-release-summary
+    - https://www.topuniversities.com/sites/default/files/university-of-pennsylvania_495_small.jpg
+    - https://www.topuniversities.com/student-info/choosing-university/worlds-top-100-universities
+    - https://www.topuniversities.com/universities/university-pennsylvania
+    - https://www.topuniversities.com/world-university-rankings
+    - https://www.upenn.edu/
+  officialSourceUrls:
+    - https://www.upenn.edu/
+logo: qs-university-pennsylvania.jpg
+university:
+  city: Philadelphia
+  rankings:
+    - system: qs
+      rank: "15"
+      rankNumber: 15
+      year: 2027
+      source: https://www.topuniversities.com/universities/university-pennsylvania
+    - system: the
+      rank: "14"
+      rankNumber: 14
+      year: 2027
+      source: https://www.timeshighereducation.com/world-university-rankings/university-pennsylvania

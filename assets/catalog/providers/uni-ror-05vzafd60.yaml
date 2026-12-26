@@ -1,0 +1,33 @@
+name: Georgetown University
+website: https://www.georgetown.edu
+country: usa
+description: Explore study options at Georgetown University in Washington, United States. Check degree levels, requirements, fees and application dates with the university.
+verification:
+  status: unconfirmed
+  sourceUrls:
+    - https://github.com/Olcmyk/university-rankings-tracker/blob/main/2027%20QS%20World%20University%20Rankings%201.1%20(For%20qs.com).xlsx
+    - https://ror.org/05vzafd60
+    - https://upload.wikimedia.org/wikipedia/commons/9/99/Georgetown_University_Logotype.svg
+    - https://www.georgetown.edu
+    - https://www.qs.com/insights/qs-world-university-rankings-2027-results-table-excel
+    - https://www.timeshighereducation.com/world-university-rankings/2027/world-ranking
+    - https://www.timeshighereducation.com/world-university-rankings/georgetown-university
+    - https://www.topuniversities.com/rankings-release-summaries/world-university-rankings-2027-release-summary
+    - https://www.topuniversities.com/student-info/choosing-university/worlds-top-100-universities
+    - https://www.topuniversities.com/world-university-rankings
+  officialSourceUrls:
+    - https://www.georgetown.edu
+logo: uni-ror-05vzafd60.webp
+university:
+  city: Washington
+  rankings:
+    - system: qs
+      rank: =289
+      rankNumber: 289
+      year: 2027
+      source: https://www.topuniversities.com/world-university-rankings
+    - system: the
+      rank: =196
+      rankNumber: 196
+      year: 2027
+      source: https://www.timeshighereducation.com/world-university-rankings/georgetown-university

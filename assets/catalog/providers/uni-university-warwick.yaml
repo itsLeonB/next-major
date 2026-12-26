@@ -1,0 +1,34 @@
+name: University of Warwick
+website: https://warwick.ac.uk/
+country: uk
+description: Explore study options at University of Warwick in Coventry, United Kingdom. Check programmes, entry requirements, fees, and application dates on the university website.
+verification:
+  status: unconfirmed
+  sourceUrls:
+    - https://github.com/Olcmyk/university-rankings-tracker/blob/main/2027%20QS%20World%20University%20Rankings%201.1%20(For%20qs.com).xlsx
+    - https://ror.org/01a77tt86
+    - https://warwick.ac.uk/
+    - https://www.qs.com/insights/qs-world-university-rankings-2027-results-table-excel
+    - https://www.timeshighereducation.com/world-university-rankings/2027/world-ranking
+    - https://www.timeshighereducation.com/world-university-rankings/university-warwick
+    - https://www.topuniversities.com/rankings-release-summaries/world-university-rankings-2027-release-summary
+    - https://www.topuniversities.com/sites/default/files/260608020352pm889787UoW-Profile-Avatars-Facebook-Lavender-48x48.jpg
+    - https://www.topuniversities.com/student-info/choosing-university/worlds-top-100-universities
+    - https://www.topuniversities.com/universities/university-warwick
+    - https://www.topuniversities.com/world-university-rankings
+  officialSourceUrls:
+    - https://warwick.ac.uk/
+logo: qs-university-warwick.jpg
+university:
+  city: Coventry
+  rankings:
+    - system: qs
+      rank: =68
+      rankNumber: 68
+      year: 2027
+      source: https://www.topuniversities.com/universities/university-warwick
+    - system: the
+      rank: =113
+      rankNumber: 113
+      year: 2027
+      source: https://www.timeshighereducation.com/world-university-rankings/university-warwick

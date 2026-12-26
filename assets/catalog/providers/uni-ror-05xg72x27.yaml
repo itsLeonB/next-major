@@ -1,0 +1,33 @@
+name: Norwegian University of Science And Technology
+website: https://www.ntnu.edu
+country: norway
+description: Explore study options at Norwegian University of Science And Technology in Trondheim, Norway. Check degree levels, requirements, fees and application dates with the university.
+verification:
+  status: unconfirmed
+  sourceUrls:
+    - https://github.com/Olcmyk/university-rankings-tracker/blob/main/2027%20QS%20World%20University%20Rankings%201.1%20(For%20qs.com).xlsx
+    - https://ror.org/05xg72x27
+    - https://www.ntnu.edu
+    - https://www.ntnu.edu/o/ntnu-theme/images/ntnu-logo-web-v1.svg
+    - https://www.qs.com/insights/qs-world-university-rankings-2027-results-table-excel
+    - https://www.timeshighereducation.com/world-university-rankings/2027/world-ranking
+    - https://www.timeshighereducation.com/world-university-rankings/norwegian-university-science-and-technology
+    - https://www.topuniversities.com/rankings-release-summaries/world-university-rankings-2027-release-summary
+    - https://www.topuniversities.com/student-info/choosing-university/worlds-top-100-universities
+    - https://www.topuniversities.com/world-university-rankings
+  officialSourceUrls:
+    - https://www.ntnu.edu
+logo: uni-ror-05xg72x27.webp
+university:
+  city: Trondheim
+  rankings:
+    - system: qs
+      rank: "264"
+      rankNumber: 264
+      year: 2027
+      source: https://www.topuniversities.com/world-university-rankings
+    - system: the
+      rank: =299
+      rankNumber: 299
+      year: 2027
+      source: https://www.timeshighereducation.com/world-university-rankings/norwegian-university-science-and-technology

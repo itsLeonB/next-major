@@ -1,0 +1,28 @@
+name: University of Massachusetts
+website: https://www.massachusetts.edu/
+country: usa
+description: Explore study options at University of Massachusetts in Boston, United States. Check degree levels, requirements, fees and application dates with the university.
+verification:
+  status: unconfirmed
+  sourceUrls:
+    - https://github.com/Olcmyk/university-rankings-tracker/blob/main/2027%20QS%20World%20University%20Rankings%201.1%20(For%20qs.com).xlsx
+    - https://ror.org/0260j1g46
+    - https://www.massachusetts.edu/
+    - https://www.massachusetts.edu/themes/custom/umass/static/favicons/apple-touch-icon.png
+    - https://www.qs.com/insights/qs-world-university-rankings-2027-results-table-excel
+    - https://www.timeshighereducation.com/world-university-rankings/2027/world-ranking
+    - https://www.timeshighereducation.com/world-university-rankings/university-massachusetts
+    - https://www.topuniversities.com/rankings-release-summaries/world-university-rankings-2027-release-summary
+    - https://www.topuniversities.com/student-info/choosing-university/worlds-top-100-universities
+    - https://www.topuniversities.com/world-university-rankings
+  officialSourceUrls:
+    - https://www.massachusetts.edu/
+logo: uni-ror-0260j1g46.webp
+university:
+  city: Boston
+  rankings:
+    - system: the
+      rank: =143
+      rankNumber: 143
+      year: 2027
+      source: https://www.timeshighereducation.com/world-university-rankings/university-massachusetts

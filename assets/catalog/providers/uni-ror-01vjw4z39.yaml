@@ -1,0 +1,28 @@
+name: Southern Medical University
+website: https://www.smu.edu.cn
+country: china
+description: Explore study options at Southern Medical University in Guangzhou, China. Check degree levels, requirements, fees and application dates with the university.
+verification:
+  status: unconfirmed
+  sourceUrls:
+    - https://github.com/Olcmyk/university-rankings-tracker/blob/main/2027%20QS%20World%20University%20Rankings%201.1%20(For%20qs.com).xlsx
+    - https://ror.org/01vjw4z39
+    - https://www.qs.com/insights/qs-world-university-rankings-2027-results-table-excel
+    - https://www.smu.edu.cn
+    - https://www.smu.edu.cn/images/24/12/19/1nbycjcao9/logo_pc.png
+    - https://www.timeshighereducation.com/world-university-rankings/2027/world-ranking
+    - https://www.timeshighereducation.com/world-university-rankings/southern-medical-university
+    - https://www.topuniversities.com/rankings-release-summaries/world-university-rankings-2027-release-summary
+    - https://www.topuniversities.com/student-info/choosing-university/worlds-top-100-universities
+    - https://www.topuniversities.com/world-university-rankings
+  officialSourceUrls:
+    - https://www.smu.edu.cn
+logo: uni-ror-01vjw4z39.webp
+university:
+  city: Guangzhou
+  rankings:
+    - system: the
+      rank: =284
+      rankNumber: 284
+      year: 2027
+      source: https://www.timeshighereducation.com/world-university-rankings/southern-medical-university

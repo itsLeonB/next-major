@@ -1,0 +1,33 @@
+name: Xi’an Jiaotong University
+website: https://www.xjtu.edu.cn
+country: china
+description: Explore study options at Xi’an Jiaotong University in Xi'an, China. Check degree levels, requirements, fees and application dates with the university.
+verification:
+  status: unconfirmed
+  sourceUrls:
+    - https://github.com/Olcmyk/university-rankings-tracker/blob/main/2027%20QS%20World%20University%20Rankings%201.1%20(For%20qs.com).xlsx
+    - https://ror.org/017zhmm22
+    - https://www.qs.com/insights/qs-world-university-rankings-2027-results-table-excel
+    - https://www.timeshighereducation.com/world-university-rankings/2027/world-ranking
+    - https://www.timeshighereducation.com/world-university-rankings/xian-jiaotong-university
+    - https://www.topuniversities.com/rankings-release-summaries/world-university-rankings-2027-release-summary
+    - https://www.topuniversities.com/student-info/choosing-university/worlds-top-100-universities
+    - https://www.topuniversities.com/world-university-rankings
+    - https://www.xjtu.edu.cn
+    - https://www.xjtu.edu.cn/img/logo_pic99.png
+  officialSourceUrls:
+    - https://www.xjtu.edu.cn
+logo: uni-ror-017zhmm22.webp
+university:
+  city: Xi'an
+  rankings:
+    - system: qs
+      rank: =296
+      rankNumber: 296
+      year: 2027
+      source: https://www.topuniversities.com/world-university-rankings
+    - system: the
+      rank: =196
+      rankNumber: 196
+      year: 2027
+      source: https://www.timeshighereducation.com/world-university-rankings/xian-jiaotong-university

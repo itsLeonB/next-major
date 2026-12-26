@@ -1,0 +1,33 @@
+name: University of Rochester
+website: https://www.rochester.edu
+country: usa
+description: Explore study options at University of Rochester in Rochester, United States. Check degree levels, requirements, fees and application dates with the university.
+verification:
+  status: unconfirmed
+  sourceUrls:
+    - https://github.com/Olcmyk/university-rankings-tracker/blob/main/2027%20QS%20World%20University%20Rankings%201.1%20(For%20qs.com).xlsx
+    - https://ror.org/022kthw22
+    - https://www.qs.com/insights/qs-world-university-rankings-2027-results-table-excel
+    - https://www.rochester.edu
+    - https://www.rochester.edu/assets/images/brand/logos/primary_horizontal_navy.svg
+    - https://www.timeshighereducation.com/world-university-rankings/2027/world-ranking
+    - https://www.timeshighereducation.com/world-university-rankings/university-rochester
+    - https://www.topuniversities.com/rankings-release-summaries/world-university-rankings-2027-release-summary
+    - https://www.topuniversities.com/student-info/choosing-university/worlds-top-100-universities
+    - https://www.topuniversities.com/world-university-rankings
+  officialSourceUrls:
+    - https://www.rochester.edu
+logo: uni-ror-022kthw22.webp
+university:
+  city: Rochester
+  rankings:
+    - system: qs
+      rank: "251"
+      rankNumber: 251
+      year: 2027
+      source: https://www.topuniversities.com/world-university-rankings
+    - system: the
+      rank: =136
+      rankNumber: 136
+      year: 2027
+      source: https://www.timeshighereducation.com/world-university-rankings/university-rochester

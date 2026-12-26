@@ -1,0 +1,28 @@
+name: Goethe University Frankfurt
+website: https://www.uni-frankfurt.de
+country: germany
+description: Explore study options at Goethe University Frankfurt in Frankfurt am Main, Germany. Check degree levels, requirements, fees and application dates with the university.
+verification:
+  status: unconfirmed
+  sourceUrls:
+    - https://github.com/Olcmyk/university-rankings-tracker/blob/main/2027%20QS%20World%20University%20Rankings%201.1%20(For%20qs.com).xlsx
+    - https://ror.org/04cvxnb49
+    - https://upload.wikimedia.org/wikipedia/commons/1/1e/Logo-Goethe-University-Frankfurt-am-Main.svg
+    - https://www.qs.com/insights/qs-world-university-rankings-2027-results-table-excel
+    - https://www.timeshighereducation.com/world-university-rankings/2027/world-ranking
+    - https://www.timeshighereducation.com/world-university-rankings/goethe-university-frankfurt
+    - https://www.topuniversities.com/rankings-release-summaries/world-university-rankings-2027-release-summary
+    - https://www.topuniversities.com/student-info/choosing-university/worlds-top-100-universities
+    - https://www.topuniversities.com/world-university-rankings
+    - https://www.uni-frankfurt.de
+  officialSourceUrls:
+    - https://www.uni-frankfurt.de
+logo: uni-ror-04cvxnb49.webp
+university:
+  city: Frankfurt am Main
+  rankings:
+    - system: the
+      rank: "193"
+      rankNumber: 193
+      year: 2027
+      source: https://www.timeshighereducation.com/world-university-rankings/goethe-university-frankfurt

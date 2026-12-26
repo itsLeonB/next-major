@@ -1,0 +1,34 @@
+name: Monash University
+website: https://www.monash.edu/
+country: australia
+description: Explore study options at Monash University in Melbourne, Australia. Check programmes, entry requirements, fees, and application dates on the university website.
+verification:
+  status: unconfirmed
+  sourceUrls:
+    - https://github.com/Olcmyk/university-rankings-tracker/blob/main/2027%20QS%20World%20University%20Rankings%201.1%20(For%20qs.com).xlsx
+    - https://ror.org/02bfwt286
+    - https://www.monash.edu/
+    - https://www.qs.com/insights/qs-world-university-rankings-2027-results-table-excel
+    - https://www.timeshighereducation.com/world-university-rankings/2027/world-ranking
+    - https://www.timeshighereducation.com/world-university-rankings/monash-university
+    - https://www.topuniversities.com/rankings-release-summaries/world-university-rankings-2027-release-summary
+    - https://www.topuniversities.com/sites/default/files/monash-university_412_small.jpg
+    - https://www.topuniversities.com/student-info/choosing-university/worlds-top-100-universities
+    - https://www.topuniversities.com/universities/monash-university
+    - https://www.topuniversities.com/world-university-rankings
+  officialSourceUrls:
+    - https://www.monash.edu/
+logo: qs-monash-university.jpg
+university:
+  city: Melbourne
+  rankings:
+    - system: qs
+      rank: "31"
+      rankNumber: 31
+      year: 2027
+      source: https://www.topuniversities.com/universities/monash-university
+    - system: the
+      rank: "61"
+      rankNumber: 61
+      year: 2027
+      source: https://www.timeshighereducation.com/world-university-rankings/monash-university

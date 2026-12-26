@@ -1,0 +1,28 @@
+name: Aalborg University
+website: https://www.aau.dk
+country: denmark
+description: Explore study options at Aalborg University in Aalborg, Denmark. Check degree levels, requirements, fees and application dates with the university.
+verification:
+  status: unconfirmed
+  sourceUrls:
+    - https://github.com/Olcmyk/university-rankings-tracker/blob/main/2027%20QS%20World%20University%20Rankings%201.1%20(For%20qs.com).xlsx
+    - https://ror.org/04m5j1k67
+    - https://www.aau.dk
+    - https://www.qs.com/insights/qs-world-university-rankings-2027-results-table-excel
+    - https://www.timeshighereducation.com/cms-academic/sites/default/files/styles/medium/public/migrated_institution_logos/aalborg-university-logo.png?itok=NP5EoCkJ
+    - https://www.timeshighereducation.com/world-university-rankings/2027/world-ranking
+    - https://www.timeshighereducation.com/world-university-rankings/aalborg-university
+    - https://www.topuniversities.com/rankings-release-summaries/world-university-rankings-2027-release-summary
+    - https://www.topuniversities.com/student-info/choosing-university/worlds-top-100-universities
+    - https://www.topuniversities.com/world-university-rankings
+  officialSourceUrls:
+    - https://www.aau.dk
+logo: uni-ror-04m5j1k67.webp
+university:
+  city: Aalborg
+  rankings:
+    - system: the
+      rank: =224
+      rankNumber: 224
+      year: 2027
+      source: https://www.timeshighereducation.com/world-university-rankings/aalborg-university

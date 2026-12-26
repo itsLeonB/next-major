@@ -1,0 +1,35 @@
+name: University of Chicago
+website: https://www.uchicago.edu/
+country: usa
+description: Explore study options at University of Chicago in Chicago, United States. Check programmes, entry requirements, fees, and application dates on the university website.
+verification:
+  status: unconfirmed
+  sourceUrls:
+    - https://bpb-us-w2.wpmucdn.com/voices.uchicago.edu/dist/9/4361/files/2023/09/UChicago_Shield_1Color_Maroon_RGB.png
+    - https://github.com/Olcmyk/university-rankings-tracker/blob/main/2027%20QS%20World%20University%20Rankings%201.1%20(For%20qs.com).xlsx
+    - https://ror.org/024mw5h28
+    - https://www.qs.com/insights/qs-world-university-rankings-2027-results-table-excel
+    - https://www.timeshighereducation.com/world-university-rankings/2027/world-ranking
+    - https://www.timeshighereducation.com/world-university-rankings/university-chicago
+    - https://www.topuniversities.com/rankings-release-summaries/world-university-rankings-2027-release-summary
+    - https://www.topuniversities.com/sites/default/files/university-of-chicago_120_small.jpg
+    - https://www.topuniversities.com/student-info/choosing-university/worlds-top-100-universities
+    - https://www.topuniversities.com/universities/university-chicago
+    - https://www.topuniversities.com/world-university-rankings
+    - https://www.uchicago.edu/
+  officialSourceUrls:
+    - https://www.uchicago.edu/
+logo: qs-university-chicago.jpg
+university:
+  city: Chicago
+  rankings:
+    - system: qs
+      rank: "24"
+      rankNumber: 24
+      year: 2027
+      source: https://www.topuniversities.com/universities/university-chicago
+    - system: the
+      rank: "16"
+      rankNumber: 16
+      year: 2027
+      source: https://www.timeshighereducation.com/world-university-rankings/university-chicago
