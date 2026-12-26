@@ -1,0 +1,16 @@
+name: Copenhagen Business School
+website: https://www.cbs.dk/en/study-programmes/master-programmes/application-and-admission
+country: denmark
+description: University in Denmark that offers master's degrees and administers Danish government scholarships for full-degree master's students.
+university: {}
+verification:
+  status: confirmed
+  sourceUrls:
+    - https://www.cbs.dk/en/study-programmes/master-programmes/application-and-admission
+    - https://www.cbs.dk/sites/default/files/2025-11/master_english_taught_programmes_2.pdf
+  officialSourceUrls:
+    - https://www.cbs.dk/en/study-programmes/master-programmes/application-and-admission
+    - https://www.cbs.dk/sites/default/files/2025-11/master_english_taught_programmes_2.pdf
+  lastCheckedAt: '2026-11-25'
+  lastVerifiedAt: '2026-11-25'
+  lastCheckOutcome: verified
