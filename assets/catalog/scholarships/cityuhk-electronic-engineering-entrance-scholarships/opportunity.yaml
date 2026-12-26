@@ -1,0 +1,71 @@
+name: CityUHK Electronic Engineering Entrance Scholarships for MSc Programmes
+primaryProvider: uni-city-university-hong-kong-cityuhk
+eligibleUniversities: [uni-city-university-hong-kong-cityuhk]
+levels: [S2]
+destinations: [hongkong]
+website: &list https://www.ee.cityu.edu.hk/home/students_scholarship_recipients1516.html
+description: CityUHK lists 2015/16 recipients in Electronic Information Engineering and Multimedia Information Technology. The list does not establish current eligibility or a new intake.
+funding: The department lists HKD 10,000 per recipient in 2015/16. The payment schedule and any tuition waiver remain unclear.
+applicationMethod: unknown
+verification:
+  status: unconfirmed
+  sourceUrls: &sources
+    - *list
+    - &record https://scholars.cityu.edu.hk/en/prizes/the-department-of-electronic-engineering-entrance-scholarships-fo/
+    - &eie https://www.ee.cityu.edu.hk/current_students/taught_postgraduate/curriculum
+    - &mit https://www.ee.cityu.edu.hk/current_students/taught_postgraduate/mscmit_curriculum
+    - &budget https://www.eur.nl/sites/corporate/files/China_-_City_University_2016-2017.pdf
+    - &language https://www.cityu.edu.hk/see/-/media/project/cityuhk/academic/see/student-life-and-learning/integrated-enrichment-programme/inbound-exchange/see-inbound-exchange-information-sheet_2026-27.pdf?hash=66105768AC965CAD88AEB41914699485&rev=c470e68d85bb4c24bc07c4a3204d156f
+  officialSourceUrls: *sources
+  lastCheckedAt: 2026-12-11
+studyOptions:
+  - id: technology-msc-2015
+    degreeLevel: S2
+    destinationCountry: hongkong
+    studyMode: coursework
+    subject: Technology
+    teachingLanguage: English
+    sourceUrl: *list
+    pastTerms:
+      year: 2015
+      assumption: The 2015/16 recipient list shows the scope of past awards only.
+      gap: Check whether CityUHK still offers this award and which courses qualify.
+      sources: &history [{ url: *list, checkedAt: 2026-12-11 }]
+    findings:
+      degreeLevel: &study
+        confidence: confirmed
+        result: pass
+        sources: *history
+      destinationCountry: *study
+      subject: *study
+      studyMode:
+        confidence: assumed
+        result: pass
+        assumption: Both MSc curricula list taught technical courses.
+        gap: Confirm the course structure for 2015/16.
+        sources:
+          - { url: *eie, checkedAt: 2026-12-11 }
+          - { url: *mit, checkedAt: 2026-12-11 }
+      teachingLanguage:
+        confidence: assumed
+        result: pass
+        assumption: CityUHK names English as its default teaching language in 2026/27. No exception surfaced for these MSc courses.
+        gap: Confirm the language for the 2015/16 courses. The later rule allows exceptions.
+        sources:
+          - { url: *language, checkedAt: 2026-12-11 }
+          - { url: *list, checkedAt: 2026-12-11 }
+      nationality:
+        confidence: unknown
+        gap: The recipient list gives no rules for Indonesian applicants or where they must apply.
+        sources: *history
+      noDeparture:
+        confidence: unknown
+        gap: The recipient list does not give the award conditions after graduation.
+        sources: *history
+      fullFunding:
+        confidence: conflicting
+        gap: The indexed CityUHK record says “Tuition Fee 100%”. It does not explain how this relates to the listed HKD 10,000. Even with tuition paid and HKD 10,000 as total cash, the award falls HKD 44,000 short of a 12-month estimate before housing. CityUHK estimated HKD 4,500 monthly excluding rent for exchange students in 2016/17, not for MSc students in 2015/16. Check duration, housing, fees and taxes. This estimate does not prove a shortfall for every recipient.
+        sources:
+          - { url: *list, checkedAt: 2026-12-11 }
+          - { url: *record, checkedAt: 2026-12-11 }
+          - { url: *budget, checkedAt: 2026-12-11 }
