@@ -1,0 +1,57 @@
+name: CityUHK Management Outstanding Academic Performance Scholarships (Taught Postgraduate Programs)
+primaryProvider: uni-city-university-hong-kong-cityuhk
+levels: [S2]
+destinations: [hongkong]
+destinationsComplete: true
+eligibleUniversities: [uni-city-university-hong-kong-cityuhk]
+eligibleUniversitiesComplete: true
+eligibleFields: [MA Global Business Management, MSc Organizational Management]
+website: &award https://www.linkedin.com/posts/cityu-mgt_departmentofmanagement-collegeofbusiness-activity-7059070860392894465-rBot
+description: In 2023 the Department of Management offered two awards for top performers in the MA Global Business Management or MSc Organizational Management. Students needed good conduct and at least 12 credit units in Semesters A and B.
+funding: Each HKD 20,000 award fell HKD 343,400 short of a different CityUHK master’s budget for 2023/24. This comparison does not establish costs for either eligible course.
+applicationMethod: unknown
+verification:
+  status: unconfirmed
+  sourceUrls: &sources
+    - *award
+    - &budget https://www.cb.cityu.edu.hk/dao/mscbda_qab/programme/fee/
+  officialSourceUrls: *sources
+  lastCheckedAt: 2026-12-10
+studyOptions:
+  - id: taught-management-2023
+    degreeLevel: S2
+    destinationCountry: hongkong
+    subject: Management
+    studyMode: coursework
+    sourceUrl: *award
+    pastTerms:
+      year: 2023
+      assumption: The 2023 announcement is the latest evidence for these two taught management courses.
+      gap: Check whether the department still offers the award and on what terms.
+      sources: &terms [{ url: *award, checkedAt: 2026-12-10 }]
+    findings:
+      degreeLevel: &study
+        result: pass
+        confidence: confirmed
+        sources: *terms
+      destinationCountry: *study
+      subject: *study
+      studyMode: *study
+      fullFunding:
+        result: fail
+        confidence: confirmed
+        sources:
+          - { url: *award, checkedAt: 2026-12-10 }
+          - { url: *budget, checkedAt: 2026-12-10 }
+        assessment:
+          place: CityUHK, Hong Kong
+          period: 2023 award against a 12-month 2023/24 non-local student estimate
+          currency: HKD
+          stipend: 20000
+          tuitionWaiver: 0
+          tuition: 267000
+          housing: 60000
+          livingExcludingHousing: 36400
+          taxes: 0
+          mandatoryFees: 0
+          limits: Only the shortfall against another master’s budget is certain. The estimate includes rent and meals but excludes insurance, membership fees, deposits, taxes and other expenses. Costs for the two eligible courses remain unknown.
