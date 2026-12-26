@@ -67,6 +67,16 @@ test('Calendar marks confirmed days but never invents a day for partial dates', 
   await expect(page.getByRole('region', { name: 'Sample rolling award' })).toContainText('Results: 2030-08');
 });
 
+test('Calendar offers reference years without inventing days or downloads', async ({ page }) => {
+  await page.clock.setFixedTime(new Date('2026-01-01T00:00:00Z'));
+  await page.goto('/calendar?year=2030&month=1&q=Placement');
+  const year = page.getByLabel('Year', { exact: true });
+  for (const option of ['2033', '2032']) await expect(year.getByRole('option', { name: option })).toHaveCount(1);
+  await year.selectOption('2033');
+  await expect(page.getByRole('button', { name: '1 Jan 2033, 0 dated events', exact: true })).toBeVisible();
+  await expect(page.getByRole('button', { name: 'Download this month’s dates (.ics)' })).toBeDisabled();
+});
+
 test('Calendar counts partial periods once per covered month without marking days', async ({ page }) => {
   for (const [year, month, count] of [[2030, 6, 0], [2030, 7, 1], [2030, 8, 1], [2030, 9, 1], [2030, 10, 0],
     [2030, 12, 1], [2031, 1, 1], [2031, 2, 1], [2032, 6, 1], [2033, 1, 1], [2033, 3, 0]] as const) {
