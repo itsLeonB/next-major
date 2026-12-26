@@ -1,0 +1,17 @@
+name: Tzu Chi University
+website: https://tcueng.tcu.edu.tw/?page_id=2206
+country: taiwan
+description: Hosts graduate study in Taiwan and offers scholarships for students in its Biomedical Science All-English Credit Program.
+university: {}
+verification:
+  status: confirmed
+  sourceUrls:
+    - https://tcueng.tcu.edu.tw/?page_id=2206
+    - https://tcueng.tcu.edu.tw/?page_id=2074
+    - https://oga.tcu.edu.tw/wp-content/uploads/2026/04/Tzu-Chi-University-Biomedical-Science-All-English-Credit-Program-ScholarshipFellowship-Regulations.pdf
+  officialSourceUrls:
+    - https://tcueng.tcu.edu.tw/?page_id=2206
+    - https://tcueng.tcu.edu.tw/?page_id=2074
+    - https://oga.tcu.edu.tw/wp-content/uploads/2026/04/Tzu-Chi-University-Biomedical-Science-All-English-Credit-Program-ScholarshipFellowship-Regulations.pdf
+  lastCheckedAt: 2026-11-30
+  lastVerifiedAt: 2026-11-30
