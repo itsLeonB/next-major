@@ -1,6 +1,6 @@
 import { createHash } from 'node:crypto';
 import { mkdir, mkdtemp, readdir, readFile, rename, rm, writeFile } from 'node:fs/promises';
-import { dirname, join } from 'node:path';
+import { basename, dirname, join } from 'node:path';
 import { parse } from 'yaml';
 import countries from '../assets/countries.json' with { type: 'json' };
 import { roundRecord, type ApplicationRound, admissionRecord, providerRecord, scholarshipRecord, type Admission, type Provider, type Scholarship } from '../src/features/catalog/yaml-source';
@@ -26,6 +26,11 @@ async function readRounds(path: string) {
 }
 
 export async function readCatalog(source: string) {
+  for (const path of await readdir(source, { recursive: true })) {
+    if (/\.ya?ml$/i.test(path) && !/^(providers\/[^/]+|(admissions|scholarships)\/[^/]+\/(opportunity|rounds\/[^/]+))\.ya?ml$/.test(path)) {
+      throw new Error('Unexpected Catalog YAML path: ' + path);
+    }
+  }
   const providers = new Map<string, Provider & { logoPath?: string; countryName?: string }>();
   for (const file of await records(join(source, 'providers'))) {
     const id = sourceID.parse(file.replace(/\.ya?ml$/, ''));
@@ -75,7 +80,6 @@ export async function readCatalog(source: string) {
 export async function buildCatalog(source = 'assets/catalog', output = 'assets/catalog/generated') {
   const { providers, opportunities } = await readCatalog(source);
   const link = (record: { id: string; name: string }) => ({ id: record.id, name: record.name });
-  const version = createHash('sha256').update(JSON.stringify({ providers: [...providers.values()], opportunities })).digest('hex').slice(0, 16);
   const details = opportunities.map(opportunity => {
     const related = [opportunity.primaryProvider, ...(opportunity.additionalProviders ?? [])].map(id => providers.get(id)!);
     const countryID = opportunity.destinations[0]!;
@@ -109,7 +113,7 @@ export async function buildCatalog(source = 'assets/catalog', output = 'assets/c
         } : {}),
       },
     };
-    return { schemaVersion: 1, version, opportunity, providers: related, card };
+    return { schemaVersion: 1, opportunity, providers: related, card };
   });
   const universities = [...providers.values()].filter(provider => provider.university).map(provider => {
     const countryID = provider.country ?? '';
@@ -130,9 +134,10 @@ export async function buildCatalog(source = 'assets/catalog', output = 'assets/c
         admissions: opportunities.filter(opportunity => opportunity.kind === 'admission' && [opportunity.primaryProvider, ...(opportunity.additionalProviders ?? [])].includes(provider.id)).map(link),
       },
     };
-    return { schemaVersion: 1, version, provider, providers: [provider], card };
+    return { schemaVersion: 1, provider, providers: [provider], card };
   });
   const listings = [...details, ...universities];
+  const version = createHash('sha256').update(JSON.stringify(listings)).digest('hex').slice(0, 16);
   const index = { schemaVersion: 1, version, entries: listings.map(detail => {
     const { catalog: _catalog, ...card } = detail.card;
     return { id: card.id, detailPath: `/assets/catalog/v1/${version}/${card.id}.json`, card: { ...card, requirements: [] } };
@@ -143,10 +148,21 @@ export async function buildCatalog(source = 'assets/catalog', output = 'assets/c
   try {
     await mkdir(join(staging, 'v1', version), { recursive: true });
     await writeFile(join(staging, 'v1/discovery.json'), JSON.stringify(index) + '\n');
-    for (const detail of listings) await writeFile(join(staging, 'v1', version, detail.card.id + '.json'), JSON.stringify(detail) + '\n');
-    await rm(output, { recursive: true, force: true });
-    await rename(staging, output);
+    for (const detail of listings) await writeFile(join(staging, 'v1', version, detail.card.id + '.json'), JSON.stringify({ ...detail, version }) + '\n');
+    await replacePublication(staging, output);
   } finally { await rm(staging, { recursive: true, force: true }); }
+}
+
+export async function replacePublication(staging: string, output: string) {
+  const previous = staging + '-previous';
+  const exists = (await readdir(dirname(output))).includes(basename(output));
+  if (exists) await rename(output, previous);
+  try { await rename(staging, output); }
+  catch (error) {
+    if (exists) await rename(previous, output);
+    throw error;
+  }
+  if (exists) await rm(previous, { recursive: true });
 }
 
 if (import.meta.main) await buildCatalog(process.argv[2], process.argv[3]);

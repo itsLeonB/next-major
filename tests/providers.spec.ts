@@ -13,7 +13,7 @@ for (const width of [1440, 390]) test('University profile keeps institutional fa
   await expect(dialog).not.toContainText('No admissions are listed yet.');
   await expect(dialog).not.toContainText('Application dates');
   await expect(dialog).not.toContainText('Fees & study support');
-  await expect(dialog.getByRole('link', { name: 'Official website', exact: true })).toHaveAttribute('href', 'https://www.ox.ac.uk/');
+  await expect(dialog.getByRole('link', { name: 'Official website', exact: true })).toHaveAttribute('href', 'https://www.ox.ac.uk/admissions');
   await expect(dialog).toContainText('QS World University Rankings');
   await expect(dialog).toContainText('Times Higher Education World University Rankings');
   await expect(dialog.getByRole('img', { name: 'University of Oxford', exact: true })).toHaveCount(2);

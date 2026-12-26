@@ -71,7 +71,7 @@ function CalendarView({ data, privateData }: { data: CalendarData; privateData?:
   const linked = data.events.filter(event => event.programId === opportunity);
   const next = nextDate(linked, today);
   const day = routeDay || (search.year === undefined && search.month === undefined && opportunity ? next : '');
-  const linkedDate = next || (linked[0]?.kind === 'reference' ? `${linked[0].year}-${String(linked[0].months[0]).padStart(2, '0')}-01` : linked[0]?.start) || today;
+  const linkedDate = next || linked[0]?.start || today;
   const anchor = day || (opportunity ? linkedDate : today);
   const year = day ? Number(day.slice(0, 4)) : search.year ?? Number(anchor.slice(0, 4));
   const month = day ? Number(day.slice(5, 7)) : search.month ?? Number(anchor.slice(5, 7));
@@ -90,15 +90,14 @@ function CalendarView({ data, privateData }: { data: CalendarData; privateData?:
   }))));
   const agendaRounds = schedules.map(item => ({ ...item, rounds: day ? item.rounds.filter(round => round.events.some(({ start, end }) => start <= day && day <= end)) : item.rounds }))
     .filter(item => item.rounds.length);
-  const filtered = data.events.filter(event => kind !== 'personal' && (!saved || !privateData || savedPlan(event.programId)) && (!country || event.opportunity.countryID === country) && (!term || `${event.opportunity.name} ${event.opportunity.provider} ${event.title} ${event.note}`.toLocaleLowerCase('en-GB').includes(term)));
+  const filtered = data.events.filter(event => kind !== 'personal' && (!saved || !privateData || savedPlan(event.programId)) && (!country || data.schedules.some(item => item.id === event.programId && item.destinations.includes(country))) && (!term || `${event.opportunity.name} ${event.opportunity.provider} ${event.title} ${event.note}`.toLocaleLowerCase('en-GB').includes(term)));
   const matchesPersonal = (event: import('./private-calendar').PersonalDate) => kind !== 'official' && (!country || event.plan?.source.country === country) && (!saved || (event.plan && !event.plan.archived)) && (!term || `${event.plan?.source.name ?? ''} ${((event.plan?.source.en.provider)) ?? ''} ${event.title} ${event.location} ${event.note}`.toLocaleLowerCase('en-GB').includes(term));
   const privateFiltered = personal.filter(matchesPersonal);
   const personalList = privateFiltered.filter(event => inMonth(event, year, month) && (!day || markers([event], day).length)).sort((a,b) => a.start.localeCompare(b.start));
-  const visible = filtered.filter(event => inMonth(event, year, month));
-  const exact = visible.filter(event => event.kind === 'official');
+  const exact = filtered.filter(event => inMonth(event, year, month));
   // Download cards repeat published Milestones. Count and mark each date from its Round only.
   const dated = privateFiltered.filter(event => inMonth(event, year, month));
-  const list = [...(day ? markers(exact, day) : [...exact]).sort((a, b) => a.start.localeCompare(b.start)), ...visible.filter(event => event.kind === 'reference')];
+  const list = (day ? markers(exact, day) : [...exact]).sort((a, b) => a.start.localeCompare(b.start));
   const filename = `NextMajor_Calendar_${year}-${String(month).padStart(2,'0')}.ics`;
   const exportDates = (events: DownloadDate[]) => { downloadFile({ filename,content: calendarICS(events),type: 'text/calendar;charset=utf-8' }); setDownloadMessage(previous => ({ message: 'The calendar file is ready to import into your calendar app.',sequence: (previous?.sequence ?? 0) + 1 })); };
   const prefix = day || `${year}-${String(month).padStart(2, '0')}`;

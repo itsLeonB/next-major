@@ -6,7 +6,7 @@ async function bytes(download: Download) {
   expect(await download.failure()).toBeNull();
   return readFile((await download.path())!,'utf8');
 }
-for (const lang of ['en'] as const) for (const width of [390,1440]) test(`public Calendar downloads actual legacy bytes and local dates without private data: ${width}-${lang}`, async ({ page }) => {
+for (const lang of ['en'] as const) for (const width of [390,1440]) test(`public Calendar downloads approved Milestones and local dates without private data: ${width}-${lang}`, async ({ page }) => {
   await page.setViewportSize({ width,height: 900 }); await page.emulateMedia({ reducedMotion: 'reduce' });
   await page.clock.setFixedTime(new Date('2026-07-01T05:00:00Z'));
   await page.goto(`/calendar?lang=${lang}&year=2026&month=7`);

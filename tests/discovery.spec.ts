@@ -1,12 +1,11 @@
 import { expect } from '@playwright/test';
-import { catalogReady, test, yamlOnlyListings } from './fixtures/public/fixtures';
-import programs from '../assets/programs.json' with { type: 'json' };
+import { catalogReady, test } from './fixtures/public/fixtures';
+import { listings, destinations as countriesOf } from './fixtures/public/catalog';
 import countries from '../assets/countries.json' with { type: 'json' };
 
-const listings = [...programs.map(p => p.id === 'clarendon' ? { name: 'Clarendon Scholarships' } : p), ...yamlOnlyListings];
 
 for (const lang of ['en'] as const) {
-  test('the public Catalog paginates D1 and YAML listings: ' + lang, async ({ page }) => {
+  test('the public Catalog paginates approved YAML listings: ' + lang, async ({ page }) => {
     await page.goto('/explore?lang=' + lang);
     await catalogReady(page);
     await expect(page.getByRole('status').first()).toHaveText(`${listings.length} opportunities`);
@@ -23,7 +22,7 @@ for (const lang of ['en'] as const) {
       await catalogReady(page);
       const search = page.getByRole('searchbox');
       await search.fill('  MEXT  ');
-      await expect(page.getByRole('article', { name: 'MEXT Scholarship', exact: true })).toBeVisible();
+      await expect(page.getByRole('article', { name: 'Japanese Government (MEXT) Scholarship', exact: true })).toBeVisible();
       await expect(page.getByRole('status')).toHaveText('1 opportunity');
       await expect(search).toBeFocused();
       await search.fill('<script>no-such-opportunity</script>');
@@ -38,7 +37,7 @@ for (const lang of ['en'] as const) {
       await page.getByLabel('Degree level', { exact: true }).selectOption('S2');
       await page.getByLabel('Sort results', { exact: true }).selectOption('qs');
       await page.getByRole('button', { name: 'Apply filters', exact: true }).click();
-      const expected = programs.filter(p => p.country === 'japan' && p.levels.some(level => level === 'S2')).sort((a,b) => ((('qsRankNumber' in a ? a.qsRankNumber : Infinity) ?? Infinity) - (('qsRankNumber' in b ? b.qsRankNumber : Infinity) ?? Infinity)) || a.name.localeCompare(b.name, 'en-GB'));
+      const expected = listings.filter(p => countriesOf(p).includes('japan') && p.levels.some(level => level === 'S2')).sort((a,b) => ((('qsRankNumber' in a ? a.qsRankNumber : Infinity) ?? Infinity) - (('qsRankNumber' in b ? b.qsRankNumber : Infinity) ?? Infinity)) || a.name.localeCompare(b.name, 'en-GB'));
       await expect(page.getByRole('status')).toHaveText(`${expected.length} opportunities`);
       await expect(filter).toBeFocused();
       await expect(filter).toHaveAttribute('aria-expanded', 'false');
@@ -61,8 +60,8 @@ for (const lang of ['en'] as const) {
       await page.setViewportSize(viewport);
       await page.goto('/explore?lang=' + lang);
       await catalogReady(page);
-      const choices = programs.slice(0, 4);
-      const checkbox = (id: string) => page.getByRole('article', { name: programs.find(p => p.id === id)!.name, exact: true }).getByRole('checkbox');
+      const choices = listings.slice(0, 4);
+      const checkbox = (id: string) => page.getByRole('article', { name: listings.find(p => p.id === id)!.name, exact: true }).getByRole('checkbox');
       await checkbox(choices[0]!.id).focus(); await page.keyboard.press('Space');
       const tray = page.getByRole('complementary', { name: 'Comparison selection' });
       await expect(tray.getByRole('button', { name: 'Compare', exact: true })).toBeDisabled();
@@ -80,7 +79,7 @@ for (const lang of ['en'] as const) {
       await expect(dialog.getByRole('heading', { name: 'More informed choices.', exact: true })).toBeFocused();
       for (const source of choices.slice(0,3)) {
         await expect(dialog.getByRole('columnheader', { name: source.name })).toBeVisible();
-        const content = (source.en);
+        const content = source;
         await expect(dialog.getByRole('cell', { name: content.funding, exact: true })).toBeVisible();
         await expect(dialog.getByRole('link', { name: new RegExp(source.name.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')) })).toHaveAttribute('href', source.url);
       }
@@ -99,9 +98,9 @@ for (const lang of ['en'] as const) {
       const destinations = page.getByRole('button', { name: 'Destinations', exact: true });
       await destinations.click();
       const dialog = page.getByRole('dialog');
-      await expect(dialog.getByRole('heading', { level: 3 })).toHaveCount(new Set(programs.map(p => p.country)).size);
+      await expect(dialog.getByRole('heading', { level: 3 })).toHaveCount(new Set(listings.flatMap(countriesOf)).size);
       await dialog.getByRole('button').filter({ has: page.getByRole('heading', { name: (countries.usa.en), exact: true }) }).click();
-      const expected = programs.filter(p => p.country === 'usa');
+      const expected = listings.filter(p => countriesOf(p).includes('usa'));
       await expect(page.getByRole('status')).toContainText(String(expected.length));
       await expect(page.getByRole('main')).toBeFocused();
       for (const sort of ['name','the','qs','recommended'] as const) {
@@ -121,8 +120,8 @@ for (const lang of ['en'] as const) {
 
     test(`university rankings, unknown levels, official links and source notes: ${lang}-${viewport.width}`, async ({ page }) => {
       await page.setViewportSize(viewport);
-      const source = programs.find(p => p.type === 'university' && !p.levels.length && 'theRank' in p && p.theRank)!;
-      const text = (source.en);
+      const source = listings.find(p => p.id === 'oxford-university')!;
+      const text = source;
       await page.goto('/explore?' + new URLSearchParams({ lang, q: source.name }));
       await catalogReady(page);
       const card = page.getByRole('article', { name: source.name, exact: true });
@@ -130,13 +129,13 @@ for (const lang of ['en'] as const) {
       await card.getByRole('button', { name: 'View details', exact: true }).click();
       const dialog = page.getByRole('dialog');
       await expect(dialog.getByText(text.summary, { exact: true })).toBeVisible();
-      for (const requirement of text.requirements) await expect(dialog.getByText(requirement, { exact: true })).toBeVisible();
-      if ('note' in text && text.note) await expect(dialog.getByText(text.note, { exact: true })).toBeVisible();
+      await expect(dialog).toContainText('University of Oxford');
+      await expect(dialog.getByRole('link', { name: 'Provider website', exact: true })).toHaveAttribute('href', source.url);
       const link = dialog.getByRole('link', { name: 'Official website', exact: true });
       await expect(link).toHaveAttribute('href', source.url); await expect(link).toHaveAttribute('target', '_blank');
       await expect(link).toHaveAttribute('rel', 'noopener noreferrer');
-      if ('qsSource' in source) await expect(dialog.getByRole('link', { name: /QS World University Rankings/ })).toHaveAttribute('href', source.qsSource!);
-      if ('theSource' in source) await expect(dialog.getByRole('link', { name: /Times Higher Education World University Rankings/ })).toHaveAttribute('href', source.theSource!);
+      if (source.qsSource) await expect(dialog.getByRole('link', { name: /QS World University Rankings/ })).toHaveAttribute('href', source.qsSource!);
+      if (source.theSource) await expect(dialog.getByRole('link', { name: /Times Higher Education World University Rankings/ })).toHaveAttribute('href', source.theSource!);
     });
   }
 }
@@ -147,7 +146,7 @@ for (const lang of ['en']) {
     page.on('request', request => { if (request.url().includes('/_serverFn/') && request.method() !== 'GET') writes.push(request.url()); });
     await page.goto('/explore?lang=' + lang);
     await catalogReady(page);
-    await page.getByRole('article', { name: 'MEXT Scholarship', exact: true }).getByRole('button', { name: 'View details', exact: true }).click();
+    await page.getByRole('article').first().getByRole('button', { name: 'View details', exact: true }).click();
     const save = page.getByRole('button', { name: 'Save & start a plan', exact: true });
     await save.click();
     await expect(page.getByRole('dialog').last()).toContainText('Sign in with an email code');

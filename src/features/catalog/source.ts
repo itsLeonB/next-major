@@ -46,6 +46,5 @@ export const catalogSearch = z.object({
   page: z.coerce.number().int().min(1).max(100_000).catch(1).default(1),
 });
 export type CatalogSearch = z.infer<typeof catalogSearch>;
-export const catalogReadInput = catalogInput.extend({ filters: catalogSearch });
 export const detailInput = catalogInput.extend({ id: sourceID });
 export const comparisonInput = catalogInput.extend({ ids: z.array(sourceID).min(2).max(3).refine(ids => new Set(ids).size === ids.length, 'Duplicate comparison ID') });

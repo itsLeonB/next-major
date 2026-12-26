@@ -23,7 +23,7 @@ for (const lang of ['en']) {
   }
   test('saving requires login, preserves the Catalog and restores focus: ' + lang, async ({ page }) => {
     await page.goto('/explore?lang=' + lang);
-    const save = page.getByRole('button', { name: 'Save ' + 'MEXT Scholarship', exact: true });
+    const save = page.getByRole('button', { name: 'Save ' + 'ADB–Japan Scholarship Program', exact: true });
     await save.focus();
     await page.keyboard.press('Enter');
     const dialog = page.getByRole('dialog');
@@ -36,7 +36,7 @@ for (const lang of ['en']) {
     }
     await page.keyboard.press('Escape');
     await expect(save).toBeFocused();
-    await expect(page.getByRole('article', { name: 'MEXT Scholarship', exact: true })).toBeVisible();
+    await expect(page.getByRole('article', { name: 'ADB–Japan Scholarship Program', exact: true })).toBeVisible();
   });
 
   test('Plans entry point stays private and has no-store HTML: ' + lang, async ({ page }) => {

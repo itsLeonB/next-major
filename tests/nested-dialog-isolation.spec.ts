@@ -18,7 +18,7 @@ for (const lang of ['en'] as const) {
       await page.emulateMedia({ reducedMotion: motion === 'device' ? 'reduce' : 'no-preference' });
       await page.goto(`/explore?lang=${lang}&motion=${motion === 'app' ? 'off' : 'on'}`);
       await catalogReady(page);
-      const opener = page.getByRole('article', { name: 'MEXT Scholarship', exact: true }).getByRole('button', { name: 'View details', exact: true });
+      const opener = page.getByRole('article', { name: 'ADB–Japan Scholarship Program', exact: true }).getByRole('button', { name: 'View details', exact: true });
       await opener.click();
       const save = page.getByRole('button', { name: 'Save & start a plan', exact: true });
       for (const dismissal of ['close', 'outside']) {
@@ -42,7 +42,7 @@ for (const lang of ['en'] as const) {
         }
         await expect(child).toHaveCount(0);
         await expect(save).toBeFocused();
-        await expect(page.getByRole('dialog', { name: 'MEXT Scholarship', exact: true })).toBeVisible();
+        await expect(page.getByRole('dialog', { name: 'ADB–Japan Scholarship Program', exact: true })).toBeVisible();
       }
       await page.keyboard.press('Escape');
       await expect(opener).toBeFocused();
@@ -83,7 +83,7 @@ for (const lang of ['en'] as const) {
         await page.clock.install();
         await page.goto(`/explore?lang=${lang}&motion=${motion === 'app' ? 'off' : 'on'}`);
         await catalogReady(page);
-        const opener = page.getByRole('article', { name: 'MEXT Scholarship', exact: true }).getByRole('button', { name: 'View details', exact: true });
+        const opener = page.getByRole('article', { name: 'ADB–Japan Scholarship Program', exact: true }).getByRole('button', { name: 'View details', exact: true });
         await opener.click();
         const parent = page.locator('[role="dialog"]:not([data-nested])');
         await parent.evaluate(async element => { await Promise.all(element.getAnimations().map(animation => animation.finished)); });

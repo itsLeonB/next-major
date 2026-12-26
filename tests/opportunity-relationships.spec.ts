@@ -50,7 +50,7 @@ test('independent scholarships keep separate application steps and do not imply 
   await expect(dialog.getByRole('link', { name: 'Official website', exact: true })).toHaveAttribute('href', 'https://www.chevening.org/scholarship/indonesia/');
 });
 
-test('University profiles link to their admission processes without changing unrelated legacy listings', async ({ page }) => {
+test('University profiles link to their admission processes in the same release', async ({ page }) => {
   await page.goto('/explore?q=University%20of%20Oxford');
   await catalogReady(page);
   const card = page.getByRole('article', { name: 'University of Oxford', exact: true });

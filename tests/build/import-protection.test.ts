@@ -33,7 +33,7 @@ export const Route = createFileRoute('/discovery-probe.${suffix}')({ component: 
 }, 120_000);
 
 for (const [module, name, call] of [
-  ['db/catalog.server', 'readOpportunity', "readOpportunity('en')"],
+  ['features/catalog/static-catalog.server', 'readStaticOpportunity', "readStaticOpportunity('mext')"],
   ['db/calendar.server', 'readCalendar', "readCalendar('en')"],
   ['features/auth/session.server', 'readSession', 'readSession()'],
   ['features/plans/plans.server', 'listPlans', "listPlans('not-a-session')"],
