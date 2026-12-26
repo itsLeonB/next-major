@@ -22,7 +22,18 @@ async function fixture(run: (root: string, catalog: string, migrate: () => Promi
   } finally { await rm(root, { recursive: true, force: true }); }
 }
 
+const cscRoundIds = ['csu-silk-road-2027', 'indonesia-2027', 'pku-graduate-2026'];
+
 test('rebuilds reviewed historical Rounds without advancing checks, copying terms or publishing PDF estimates', () => fixture(async (root, catalog, migrate) => {
+  const output = join(root, 'published');
+  const index = Bun.file(join(output, 'v1/discovery.json'));
+  const detail = async (id: string) => {
+    const { version } = await index.json();
+    return (await Bun.file(join(output, 'v1', version, id + '.json')).json()).card.catalog.rounds;
+  };
+  await buildCatalog(catalog, output);
+  const official = await detail('chinese-government-scholarship');
+  expect(official.map(({ id }: { id: string }) => id)).toEqual(cscRoundIds);
   const report = Bun.file(join(root, 'report.json'));
   await migrate();
   const first = await report.text();
@@ -39,14 +50,11 @@ test('rebuilds reviewed historical Rounds without advancing checks, copying term
   expect(events).toHaveLength(38);
   expect(events.filter((event: { round?: string }) => event.round)).toHaveLength(13);
   expect(events).toContainEqual(expect.objectContaining({ target: 'chinese-government-scholarship', review: expect.any(String), record: expect.objectContaining({ id: 'pdf-csc-feb', year: 2026, months: [2] }) }));
-  const output = join(root, 'published');
   await buildCatalog(catalog, output);
-  const index = Bun.file(join(output, 'v1/discovery.json'));
   const { version, entries } = await index.json();
   const targets = new Set(events.filter((event: { round?: string }) => event.round).map((event: { target: string }) => event.target));
   expect(entries.filter((entry: { id: string; card: { catalogSummary: { hasRounds?: boolean } } }) =>
     targets.has(entry.id) && entry.card.catalogSummary.hasRounds)).toHaveLength(10);
-  const detail = async (id: string) => (await Bun.file(join(output, 'v1', version, id + '.json')).json()).card.catalog.rounds;
   const [si] = await detail('si-global-professionals');
   expect(si).toMatchObject({ id: '2027', verification: { lastCheckedAt: '2026-12-03', status: 'confirmed' },
     applicationWindow: { opens: '2027-02-08', closes: { date: '2027-02-24', time: '14:59', timeZone: 'CET' } } });
@@ -58,7 +66,7 @@ test('rebuilds reviewed historical Rounds without advancing checks, copying term
   expect(kip.applicationWindow).toBeUndefined();
   expect(kip.milestones[2].period).toEqual({ start: { date: '2026-03-25', time: '15:30', timeZone: 'Asia/Jakarta' },
     end: { date: '2026-04-07', time: '14:30', timeZone: 'Asia/Jakarta' } });
-  expect(await detail('chinese-government-scholarship')).toBeUndefined();
+  expect(await detail('chinese-government-scholarship')).toEqual(official);
   expect((await detail('tanoto-teladan'))[0].applicationWindow).toEqual({ opens: '2026-07-01', closes: '2026-09-07' });
   await migrate();
   expect(await report.text()).toBe(first);
@@ -79,6 +87,12 @@ test('keeps changed official evidence and broken links in review, not the public
   const lpdp = 'scholarships/lpdp/rounds/2026-2.yaml';
   const existing = join(catalog, lpdp);
   const missing = join(catalog, 'scholarships/kip-kuliah/rounds/2026.yaml');
+  const cscDir = join(catalog, 'scholarships/chinese-government-scholarship');
+  const opportunity = Bun.file(join(cscDir, 'opportunity.yaml'));
+  const scheme = Bun.YAML.parse(await opportunity.text()) as Record<string, unknown>;
+  delete scheme.studyOptions;
+  await Bun.write(opportunity, Bun.YAML.stringify(scheme));
+  for (const id of cscRoundIds) await rm(join(cscDir, 'rounds', id + '.yaml'));
   await rm(missing);
   await writeFile(report, 'Approved report');
   const stale = Bun.spawnSync(command);
@@ -95,6 +109,8 @@ test('keeps changed official evidence and broken links in review, not the public
   const output = join(root, 'published');
   await buildCatalog(catalog, output);
   const { version } = await Bun.file(join(output, 'v1/discovery.json')).json();
+  const csc = await Bun.file(join(output, 'v1', version, 'chinese-government-scholarship.json')).json();
+  expect(csc.card.catalog.rounds).toBeUndefined();
   expect((await Bun.file(join(output, 'v1', version, 'lpdp.json')).json()).opportunity.rounds).toBeUndefined();
   await writeFile(join(catalog, 'scholarships/clarendon/opportunity.yaml'),
     (await Bun.file('assets/catalog/scholarships/clarendon/opportunity.yaml').text()).replace('oxford-graduate', 'missing-admission'));

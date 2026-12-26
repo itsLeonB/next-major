@@ -9,7 +9,7 @@ eligibleUniversities:
 eligibleUniversitiesComplete: true
 relatedAdmissions:
   - oxford-graduate
-description: Funding for a new master's or DPhil at Oxford. Apply for graduate study by the relevant course funding deadline for automatic consideration; no separate scholarship form is required.
+description: Funding for a new master's or DPhil at Oxford. Apply for graduate study by the relevant course funding deadline for automatic consideration; no separate scholarship form is required. Oxford selects for academic merit and potential.
 website: https://www.ox.ac.uk/admissions/graduate/fees-and-funding/funding/clarendon/applicants
 levels:
   - S2
@@ -21,7 +21,100 @@ verification:
   status: unconfirmed
   sourceUrls:
     - https://www.ox.ac.uk/admissions/graduate/fees-and-funding/funding/clarendon/applicants
+    - &law https://www.law.ox.ac.uk/admissions/scholarships-index/other-sources-funding-index/clarendon-scholarships
   officialSourceUrls:
+    - *law
     - https://www.ox.ac.uk/admissions/graduate/fees-and-funding/funding/clarendon/applicants
   lastCheckedAt: '2026-12-25'
   lastCheckOutcome: failed
+studyOptions:
+  - id: full-time-taught-masters
+    degreeLevel: S2
+    destinationCountry: uk
+    subject: Technology
+    teachingLanguage: English
+    studyMode: coursework
+    sourceUrl: *law
+    pastTerms: &history
+      year: 2025
+      assumption: Use the reported 2025–26 full-time grant as a guide, not a current offer.
+      gap: Confirm the 2027–28 amount and payment dates with Oxford.
+      sources: &budget
+        - &about { url: https://www.ox.ac.uk/admissions/graduate/fees-and-funding/funding/clarendon/about, checkedAt: 2026-11-12 }
+        - { url: https://www.scholarshipscentral.com/blog/clarendon-scholarship, checkedAt: 2026-11-27 }
+        - { url: https://www.wadham.ox.ac.uk/documents/1529/2627_Oxford_Financial_Assistance_Guidance_Notes_for_Students.pdf, checkedAt: 2026-11-27 }
+    findings: &masters
+      degreeLevel: &graduate
+        confidence: confirmed
+        result: pass
+        sources: &rules
+          - *about
+          - { url: *law, checkedAt: 2026-11-27 }
+      destinationCountry: *graduate
+      studyMode: *graduate
+      subject:
+        confidence: assumed
+        result: pass
+        assumption: Oxford sets no general subject restriction, so degree-bearing technology courses should qualify.
+        gap: Check course admission and any partner restrictions.
+        sources: *rules
+      teachingLanguage:
+        confidence: assumed
+        result: pass
+        assumption: Expect English instruction at Oxford in the UK.
+        gap: Check the teaching language of the chosen course.
+        sources: *rules
+      nationality: { countries: [], confidence: confirmed, result: pass, sources: *rules }
+      residence:
+        confidence: confirmed
+        result: pass
+        rule: Oxford sets no ordinary residence restriction.
+        sources: *rules
+      noPriorTies:
+        confidence: assumed
+        result: pass
+        rule: New graduate applicants of any nationality or residence can qualify.
+        assumption: The general award rules show no other required foreign tie.
+        gap: Check course and partner conditions.
+        sources: *rules
+      attendance:
+        confidence: assumed
+        result: pass
+        steps: [{ name: Graduate application, presence: remote }]
+        assumption: Automatic consideration without a separate form suggests applicants can apply from Indonesia or abroad.
+        gap: Check interview and attendance rules for the course.
+        sources: *rules
+      noDeparture:
+        confidence: assumed
+        result: pass
+        terms: checked-silence
+        assumption: The public award terms show no duty to leave the UK.
+        gap: Check the individual offer and any partner conditions. The current offer-holder terms were unavailable.
+        sources: *rules
+      fullFunding:
+        confidence: assumed
+        result: pass
+        assumption: Oxford covers course fees during fee liability. The reported 2025–26 grant exceeds Oxford’s lower 2026–27 budget over twelve months.
+        gap: Confirm the current grant, paid months, tax treatment and college housing. Part-time terms need separate checks.
+        sources: *budget
+        assessment:
+          place: Oxford
+          period: One full-time year at 2026–27 costs using the reported 2025–26 minimum
+          currency: GBP
+          stipend: 20780
+          tuition: 0
+          tuitionWaiver: 0
+          housing: 9900
+          livingExcludingHousing: 6960
+          taxes: 0
+          mandatoryFees: 0
+          limits: Tuition is net of full cover. Includes utilities in rent. Assumes no deductions or extra fees. Higher rent, travel and visa costs can reduce the margin.
+  - id: full-time-research-masters
+    degreeLevel: S2
+    destinationCountry: uk
+    subject: Technology
+    teachingLanguage: English
+    studyMode: research
+    sourceUrl: *law
+    pastTerms: *history
+    findings: *masters
