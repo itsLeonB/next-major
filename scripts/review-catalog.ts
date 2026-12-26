@@ -5,6 +5,7 @@ import { isDeepStrictEqual } from 'node:util';
 import { parse } from 'yaml';
 import { z } from 'zod';
 import { buildCatalog } from './build-catalog';
+import { staticLogo } from './catalog-assets';
 
 type Value = null | boolean | number | string | Value[] | { [key: string]: Value };
 type Evidence = Value | undefined;
@@ -25,24 +26,29 @@ async function git(...args: string[]) {
 function object(value: Value | undefined): value is { [key: string]: Value } {
   return value !== null && typeof value === 'object' && !Array.isArray(value);
 }
-function fields(before: Value | undefined, after: Value | undefined, path = '', oldEvidence?: Evidence, newEvidence?: Evidence): Field[] {
+function fields(isCatalog: boolean, before: Value | undefined, after: Value | undefined, path = '', oldEvidence?: Evidence, newEvidence?: Evidence): Field[] {
   if (isDeepStrictEqual(before, after)) return [];
-  if (object(before) && before.verification) oldEvidence = before.verification;
-  if (object(after) && after.verification) newEvidence = after.verification;
+  if (isCatalog && object(before) && before.verification) oldEvidence = before.verification;
+  if (isCatalog && object(after) && after.verification) newEvidence = after.verification;
   if ((object(before) || before === undefined) && (object(after) || after === undefined) && (before || after)) {
     const keys = [...new Set([...Object.keys(before ?? {}), ...Object.keys(after ?? {})])].sort();
-    if (keys.length) return keys.flatMap(key => fields(before?.[key], after?.[key], `${path}/${key.replaceAll('~', '~0').replaceAll('/', '~1')}`, oldEvidence, newEvidence));
+    if (keys.length) return keys.flatMap(key => fields(
+      isCatalog,
+      before && Object.hasOwn(before, key) ? before[key] : undefined,
+      after && Object.hasOwn(after, key) ? after[key] : undefined,
+      `${path}/${key.replaceAll('~', '~0').replaceAll('/', '~1')}`, oldEvidence, newEvidence,
+    ));
   }
   if ((Array.isArray(before) || before === undefined) && (Array.isArray(after) || after === undefined) && (before || after)) {
     const length = Math.max(before?.length ?? 0, after?.length ?? 0);
-    if (length) return Array.from({ length }, (_, index) => fields(before?.[index], after?.[index], `${path}/${index}`, oldEvidence, newEvidence)).flat();
+    if (length) return Array.from({ length }, (_, index) => fields(isCatalog, before?.[index], after?.[index], `${path}/${index}`, oldEvidence, newEvidence)).flat();
   }
   const side = (value: Value | undefined, evidence: Evidence): Side => value === undefined ? { present: false } : { present: true, value, evidence };
   const result = [{ path, before: side(before, oldEvidence), after: side(after, newEvidence) }];
   // Keep the scalar transition and also enumerate the container's leaves.
   if (before !== undefined && after !== undefined) {
-    if (before && typeof before === 'object' && Object.keys(before).length) result.push(...fields(before, undefined, path, oldEvidence));
-    if (after && typeof after === 'object' && Object.keys(after).length) result.push(...fields(undefined, after, path, undefined, newEvidence));
+    if (before && typeof before === 'object' && Object.keys(before).length) result.push(...fields(isCatalog, before, undefined, path, oldEvidence));
+    if (after && typeof after === 'object' && Object.keys(after).length) result.push(...fields(isCatalog, undefined, after, path, undefined, newEvidence));
   }
   return result;
 }
@@ -62,7 +68,6 @@ function identity(path: string) {
 async function snapshot(revision: string, directory: string) {
   const records = new Map<string, Value>();
   const errors: string[] = [];
-  const support = new Map<string, string>();
   const tree = await git('ls-tree', '-r', '-z', revision, '--', catalog, ...supportPaths);
   for (const entry of tree.split('\0').filter(Boolean)) {
     const separator = entry.indexOf('\t');
@@ -75,7 +80,8 @@ async function snapshot(revision: string, directory: string) {
     }
     const raw = await git('show', `${revision}:${path}`);
     if (supportPaths.includes(path)) {
-      support.set(path, raw);
+      try { records.set(path, JSON.parse(raw)); }
+      catch (error) { errors.push(`${path}: ${String(error)}`); }
       continue;
     }
     const target = join(directory, path);
@@ -88,12 +94,16 @@ async function snapshot(revision: string, directory: string) {
   }
   try {
     const data = (path: string) => {
-      const raw = support.get(path);
-      if (raw === undefined) throw new Error(`Missing support data: ${path}`);
-      return JSON.parse(raw);
+      const value = records.get(path);
+      if (value === undefined) throw new Error(`Missing or unreadable support data: ${path}`);
+      return value;
     };
     const countries = z.record(z.string(), z.object({ en: z.string().min(1) })).parse(data(supportPaths[0]!));
-    const logos = z.record(z.string(), z.object({ data_uri: z.string() })).parse(data(supportPaths[1]!));
+    const registry = data(supportPaths[1]!);
+    if (!object(registry)) throw new Error('Expected a logo registry object');
+    const logos = z.record(z.string(), z.object({ data_uri: z.string() })).parse(registry);
+    // Zod drops __proto__ from its output. Check every original key.
+    for (const name of Object.keys(registry)) staticLogo(name, logos);
     await buildCatalog(join(directory, catalog), join(directory, 'validated'), { countries, logos });
   }
   catch (error) { errors.push(String(error)); }
@@ -116,7 +126,7 @@ export async function reviewCatalog(baseRef: string, headRef: string, output: st
       const from = names[i++]!;
       if (status.startsWith('R')) {
         const to = names[i++]!;
-        if (old.records.has(from) && next.records.has(to)) renames.set(from, to);
+        if (!supportPaths.includes(from) && !supportPaths.includes(to) && old.records.has(from) && next.records.has(to)) renames.set(from, to);
       }
     }
     const groups = { additions: [] as Change[], removals: [] as Change[], identityChanges: [] as Change[], conflicts: [] as Change[], verificationOnly: [] as Change[], modifications: [] as Change[] };
@@ -127,18 +137,19 @@ export async function reviewCatalog(baseRef: string, headRef: string, output: st
       if (newPath !== path) used.add(newPath);
       const before = old.records.get(path);
       const after = next.records.get(newPath);
-      const changes = fields(before, after);
+      const isCatalog = !supportPaths.includes(path);
+      const changes = fields(isCatalog, before, after);
       const oldIds = routeIds(before);
       const newIds = routeIds(after);
-      const renamed = identity(path) !== identity(newPath) ||
-        ([...oldIds].some(id => !newIds.has(id)) && [...newIds].some(id => !oldIds.has(id)));
+      const renamed = isCatalog && (identity(path) !== identity(newPath) ||
+        ([...oldIds].some(id => !newIds.has(id)) && [...newIds].some(id => !oldIds.has(id))));
       if (!changes.length && !renamed) continue;
       const entry = { beforePath: before === undefined ? null : path, afterPath: after === undefined ? null : newPath, before: before ?? null, after: after ?? null, fields: changes };
-      const verificationOnly = changes.every(field =>
+      const verificationOnly = isCatalog && changes.every(field =>
         field.path.startsWith('/officialExistenceSources/') || field.path.split('/').includes('verification'));
       const group = renamed ? 'identityChanges' : before === undefined ? 'additions' : after === undefined ? 'removals' : verificationOnly ? 'verificationOnly' : 'modifications';
       groups[group].push(entry);
-      if (conflicting(before) || conflicting(after)) groups.conflicts.push(entry);
+      if (isCatalog && (conflicting(before) || conflicting(after))) groups.conflicts.push(entry);
     }
     const report = { schemaVersion: 1, base, head, rawDiff: 'raw.diff', validation: { base: old.validation, head: next.validation }, ...groups };
     await mkdir(output, { recursive: true });

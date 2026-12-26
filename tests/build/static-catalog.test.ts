@@ -96,6 +96,50 @@ test('validates new logo registry entries and country support at each pinned rev
   expect(raw).not.toContain('untrusted code ran');
 }));
 
+for (const [reason, name, data_uri] of [
+  ['invalid name', '../bad.png', 'data:image/png;base64,YQ=='],
+  ['a key dropped by schema parsing', '__proto__', 'data:image/png;base64,YQ=='],
+  ['unsupported MIME', 'bad.gif', 'data:image/gif;base64,YQ=='],
+  ['unsafe SVG', 'bad.svg', 'data:image/svg+xml;base64,' + Buffer.from('<svg onload="alert(1)"/>').toString('base64')],
+] as const) test(`rejects an unused logo with ${reason}`, () => reviewFixture(async (root, output) => {
+  const base = await commit(root, 'Valid support');
+  await writeFile(join(root, 'assets/logos_embedded.json'), JSON.stringify({ [name]: { data_uri } }));
+  const head = await commit(root, 'Invalid unused logo');
+  expect((await review(root, base, head, output)).code).toBe(1);
+  const report = JSON.parse(await readFile(join(output, 'report.json'), 'utf8'));
+  expect(report.validation).toMatchObject({ base: { valid: true }, head: { valid: false } });
+  expect(report.validation.head.errors.length).toBeGreaterThan(0);
+  expect(await readFile(join(output, 'report.md'), 'utf8')).toContain('FAIL: do not publish');
+  expect(await readFile(join(output, 'raw.diff'), 'utf8')).toContain(name);
+}));
+
+test('reports registry-only changes by file and escaped pointer without Catalog evidence', () => reviewFixture(async (root, output) => {
+  const countries = 'assets/countries.json';
+  const logos = 'assets/logos_embedded.json';
+  const oldLogo = { data_uri: 'data:image/png;base64,YQ==' };
+  const newLogo = { data_uri: 'data:image/png;base64,Yg==' };
+  await writeFile(join(root, countries), JSON.stringify({ uk: { en: 'UK' }, old: { en: 'Old' } }));
+  await writeFile(join(root, logos), JSON.stringify({ verification: oldLogo }));
+  const base = await commit(root, 'Support before');
+  await writeFile(join(root, countries), JSON.stringify({ uk: { en: 'United Kingdom' }, 'a~/b': { en: 'New' } }));
+  await writeFile(join(root, logos), JSON.stringify({ verification: newLogo }));
+  const head = await commit(root, 'Change support only');
+  expect((await review(root, base, head, output)).code).toBe(0);
+  const report = JSON.parse(await readFile(join(output, 'report.json'), 'utf8'));
+  expect(report.identityChanges).toEqual([]);
+  expect(report.modifications).toMatchObject([
+    { beforePath: countries, afterPath: countries }, { beforePath: logos, afterPath: logos },
+  ]);
+  expect(report.modifications[0].fields).toEqual([
+    { path: '/a~0~1b/en', before: { present: false }, after: { present: true, value: 'New' } },
+    { path: '/old/en', before: { present: true, value: 'Old' }, after: { present: false } },
+    { path: '/uk/en', before: { present: true, value: 'UK' }, after: { present: true, value: 'United Kingdom' } },
+  ]);
+  expect(report.modifications[1].fields).toEqual([
+    { path: '/verification/data_uri', before: { present: true, value: oldLogo.data_uri }, after: { present: true, value: newLogo.data_uri } },
+  ]);
+}));
+
 for (const file of ['countries.json', 'logos_embedded.json']) {
   for (const [name, raw] of [
     ['missing file', null], ['malformed JSON', '{invalid JSON'], ['array', '[]'], ['null entry', '{"uk":null}'], ['empty entry', '{"uk":{}}'],
@@ -178,7 +222,21 @@ test('classifies non-record rename endpoints as additions or removals while keep
   expect(report.modifications).toMatchObject([{ afterPath: 'assets/catalog/providers/fcdo.yaml', after: { name: 'Changed independently' } }]);
 }));
 
-test('Catalog workflow reviews changes on either branch without a manual rerun', () => reviewFixture(async (root, _output, source) => {
+test('Catalog workflow requires the default-branch validator before it can produce reports', () => reviewFixture(async (root) => {
+  const file = '.github/workflows/catalog-review.yml';
+  await mkdir(join(root, '.github/workflows'), { recursive: true });
+  await cp(file, join(root, file));
+  const bootstrap = await commit(root, 'Workflow without validator');
+  const workflow = parse(await git(root, 'show', bootstrap + ':' + file));
+  expect(workflow.on).toEqual({ schedule: [{ cron: '17 * * * *' }] });
+  const job = workflow.jobs['validate-catalog-revisions'];
+  expect(job.name).toBe('Validate Catalog revisions');
+  const check = Bun.spawn(['bash', '-eo', 'pipefail', '-c', job.steps[1].run], { cwd: root, stderr: 'pipe' });
+  expect(await check.exited).toBe(1);
+  expect(await new Response(check.stderr).text()).toContain('Catalog review not ready');
+}));
+
+async function workflowFixture(root: string, source: string) {
   const file = '.github/workflows/catalog-review.yml';
   await git(root, 'switch', '-c', 'target');
   const initial = await commit(root, 'Base');
@@ -188,11 +246,9 @@ test('Catalog workflow reviews changes on either branch without a manual rerun',
   await cp(file, join(root, file));
   await commit(root, 'Enable Catalog review');
   const workflow = parse(await git(root, 'show', 'default:' + file));
-  expect(workflow.on.pull_request_target.types).toEqual(['opened', 'reopened', 'synchronize', 'edited']);
-  expect(workflow.on.push.branches).toEqual(['**']);
   expect(workflow.permissions).toEqual({ contents: 'read', 'pull-requests': 'read' });
-  const steps = workflow.jobs.review.steps;
-  expect(steps[0].with).toEqual({ ref: '${{ github.event.repository.default_branch }}', 'persist-credentials': false });
+  const steps = workflow.jobs['validate-catalog-revisions'].steps;
+  expect(steps[0].with).toEqual({ ref: '${{ github.sha }}', 'persist-credentials': false });
   const upload = steps.at(-1);
   expect(upload.uses).toStartWith('actions/upload-artifact@');
   expect(upload.if).toBe('always()');
@@ -209,22 +265,17 @@ fi
 pr=$(printf '{"number":43,"state":"open","base":{"sha":"%s"},"head":{"sha":"%s"}}' "$(git rev-parse target)" "$(git rev-parse proposal)")
 case "$*" in
   'api repos/test/catalog/pulls/43') echo "$pr" ;;
-  'api repos/test/catalog/pulls --method GET --paginate -f state=open'|'api repos/test/catalog/pulls --method GET --paginate -f state=open -f base=target') echo "[$pr]" ;;
+  'api repos/test/catalog/pulls --method GET --paginate -f state=open') echo "[$pr]" ;;
   *) exit 1 ;;
 esac
 `, { mode: 0o755 });
-  const dispatch = async (event: 'push' | 'pull_request_target' | 'schedule') => {
-    const ref = event === 'push' ? 'target' : 'default';
-    if (!await git(root, 'ls-tree', ref, file)) return;
-    const config = parse(await git(root, 'show', ref + ':' + file));
-    expect(config.on[event]).toBeDefined();
+  const schedule = async () => {
     await git(root, 'switch', 'default');
-    const run = config.jobs.review.steps.at(-2).run.replace('scripts/review-catalog.ts', resolve('scripts/review-catalog.ts'));
+    const run = steps.at(-2).run.replace('scripts/review-catalog.ts', resolve('scripts/review-catalog.ts'));
     const child = Bun.spawn(['bash', '-eo', 'pipefail', '-c', run], {
       cwd: root, env: {
         PATH: hooks + ':' + process.env.PATH, HOME: process.env.HOME, RUNNER_TEMP: join(root, '.git'),
-        GITHUB_REPOSITORY: 'test/catalog', GITHUB_REF_NAME: ref, GITHUB_EVENT_NAME: event,
-        PR_NUMBER: event === 'pull_request_target' ? '43' : '',
+        GITHUB_REPOSITORY: 'test/catalog', GITHUB_EVENT_NAME: 'schedule',
       },
     });
     return child.exited;
@@ -238,33 +289,33 @@ esac
     expect(await readFile(join(directory, 'raw.diff'), 'utf8')).toContain(funding);
   };
   await git(root, 'switch', 'proposal');
+  return { initial, path, reports, check, schedule };
+}
+
+test('Catalog workflow reviews changes on either branch without a manual rerun', () => reviewFixture(async (root, _output, source) => {
+  const { initial, path, check, schedule } = await workflowFixture(root, source);
   await writeFile(path, JSON.stringify({ ...opportunity, funding: 'Tuition only' }));
   const proposal = await commit(root, 'Proposal');
-  expect(await dispatch('pull_request_target')).toBe(0);
+  expect(await schedule()).toBe(0);
   await check(initial, proposal, 'Tuition only');
   await git(root, 'switch', 'target');
   await writeFile(path, JSON.stringify({ ...opportunity, funding: 'New baseline' }));
   const legacy = await commit(root, 'Base moves without a workflow');
-  expect(await dispatch('push')).toBeUndefined();
-  expect(await readdir(reports)).toHaveLength(1);
-  expect(workflow.on.schedule).toEqual([{ cron: '17 * * * *' }]);
-  expect(await dispatch('schedule')).toBe(0);
+  expect(await schedule()).toBe(0);
   await check(legacy, proposal, 'New baseline');
-  await git(root, 'switch', 'target');
-  await git(root, 'checkout', 'default', '--', file);
-  const target = await commit(root, 'Target now has the push workflow');
-  expect(await dispatch('push')).toBe(0);
-  await check(target, proposal, 'New baseline');
   await git(root, 'switch', 'proposal');
   await writeFile(path, JSON.stringify({ ...opportunity, funding: 'Stipend only' }));
   const updated = await commit(root, 'Proposal moves');
-  expect(await dispatch('pull_request_target')).toBe(0);
-  await check(target, updated, 'Stipend only');
-  await git(root, 'switch', 'proposal');
+  expect(await schedule()).toBe(0);
+  await check(legacy, updated, 'Stipend only');
+}));
+
+test('Catalog workflow retains failed reports but discards stale pairs', () => reviewFixture(async (root, _output, source) => {
+  const { initial, path, reports, schedule } = await workflowFixture(root, source);
   await writeFile(path, JSON.stringify({ ...opportunity, primaryProvider: 'missing' }));
   const invalid = await commit(root, 'Break a reference');
-  expect(await dispatch('pull_request_target')).toBe(1);
-  const directory = join(reports, 'pr-43-' + target + '-' + invalid);
+  expect(await schedule()).toBe(1);
+  const directory = join(reports, 'pr-43-' + initial + '-' + invalid);
   expect(await readFile(join(directory, 'report.md'), 'utf8')).toContain('FAIL: do not publish');
   expect(await readFile(join(directory, 'raw.diff'), 'utf8')).toContain('missing');
 
@@ -273,9 +324,9 @@ esac
   await writeFile(join(root, '.git/move-during-review'), invalid);
   await writeFile(path, JSON.stringify(opportunity));
   await commit(root, 'Fix reference');
-  expect(await dispatch('schedule')).toBe(1);
+  expect(await schedule()).toBe(1);
   expect(await git(root, 'rev-parse', 'proposal')).toBe(invalid);
-  expect(await readdir(reports)).toHaveLength(5);
+  expect(await readdir(reports)).toHaveLength(1);
 }));
 
 test('reports nested fields, evidence, identities, removals, conflicts and verification-only checks without a listing cap', () => reviewFixture(async (root, output, source) => {
