@@ -619,12 +619,15 @@ async function publishRounds(source: string, output: string) {
 
 test('keeps historical Round terms and scoped IDs when a later Round changes', () => fixture(async (source, output) => {
   await cp('assets/catalog/scholarships/commonwealth-masters', join(source, 'scholarships/commonwealth-masters'), { recursive: true });
-  for (const file of ['csc.yaml', 'fcdo.yaml', 'oxford-university.yaml']) await cp(join('assets/catalog/providers', file), join(source, 'providers', file));
+  for (const file of ['csc.yaml', 'fcdo.yaml', 'oxford-university.yaml', 'uni-university-glasgow.yaml']) await cp(join('assets/catalog/providers', file), join(source, 'providers', file));
   await cp('assets/catalog/admissions', join(source, 'admissions'), { recursive: true });
   await cp(roundsFixture, source, { recursive: true });
   const first = await publishRounds(source, output);
   expect(first.rounds('oxford-graduate')).toMatchObject([{ id: '2024', name: 'Sample 2024 admission', verification: { status: 'unconfirmed' } }]);
-  const [past, later, rolling] = first.rounds('commonwealth-masters');
+  const round = (catalog: typeof first, id: string) => catalog.rounds('commonwealth-masters').find((item: ApplicationRound) => item.id === id);
+  const past = round(first, '2024');
+  const later = round(first, '2025');
+  const rolling = round(first, '2030');
   expect(rolling).toMatchObject({ rolling: true, applicationWindow: { opens: { date: '2030-07-01', time: '09:00', timeZone: 'Asia/Tokyo' } },
     milestones: [{ name: 'Interviews', period: { start: '2030-07-02', end: '2030-07-05' } }, { name: 'Results', date: '2030-08' }] });
   expect(rolling.routes[0].milestones).toEqual([{ name: 'Orientation', date: '2031' }, { name: 'Final review', period: { start: '2030-09' } }, { name: 'Award ceremony' }]);
@@ -642,8 +645,8 @@ test('keeps historical Round terms and scoped IDs when a later Round changes', (
   await writeFile(path, (await readFile(path, 'utf8')) + 'eligibility: Graduates\nselectionProcess: Interview\n');
   const updated = await publishRounds(source, output);
   expect(updated.version).not.toBe(first.version);
-  expect(updated.rounds('commonwealth-masters')[0]).toEqual(past);
-  expect(updated.rounds('commonwealth-masters')[1].eligibility).toBe('Graduates');
+  expect(round(updated, '2024')).toEqual(past);
+  expect(round(updated, '2025').eligibility).toBe('Graduates');
 }));
 
 test('built Catalog Milestone UIDs survive reordering and date corrections across scoped exports', () => fixture(async (source, output) => {
