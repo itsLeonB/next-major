@@ -1,0 +1,24 @@
+name: UNSW international RTP 2027
+officialExistenceSources: &notice
+  - https://www.unsw.edu.au/research/hdr/scholarships
+verification:
+  status: confirmed
+  sourceUrls: *notice
+  officialSourceUrls: *notice
+  lastCheckedAt: 2026-11-08
+  lastVerifiedAt: 2026-11-08
+eligibility: International higher degree research applicants at UNSW.
+funding: AUD 39,991 per year, tuition scholarship and single overseas student health cover. Up to two years for a research master’s.
+routes:
+  - id: unsw
+    name: UNSW Sydney
+    requirements: Contact a supervisor, complete a pre-admission interview and submit the research application online.
+    deadline: 2027-04-16
+    verification:
+      status: confirmed
+      lastCheckedAt: 2026-11-08
+      lastVerifiedAt: 2026-11-08
+      sourceUrls: &steps
+        - https://www.unsw.edu.au/research/hdr/scholarships
+        - https://www.unsw.edu.au/research/hdr/application
+      officialSourceUrls: *steps

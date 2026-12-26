@@ -1,0 +1,20 @@
+name: Peking University Advanced Graduate Program 2026
+officialExistenceSources: &notice
+  - https://www.isd.pku.edu.cn/en/detail.php?id=819
+verification: &verified
+  status: confirmed
+  sourceUrls: *notice
+  officialSourceUrls: *notice
+  lastCheckedAt: 2026-11-29
+  lastVerifiedAt: 2026-11-29
+eligibility: Apply for full-time self-funded international graduate admission. Joint training candidates do not qualify. Other Chinese government or PKU scholarships are incompatible except one-time non-renewable merit awards.
+funding: Full or partial tuition waiver, living stipend, housing and medical insurance. Two to three years for a master’s.
+routes:
+  - id: type-b
+    name: PKU Type B
+    requirements: Submit the PKU scholarship application by 09:00 Beijing time on 9 March. Also complete the CSC application (agency 10001) by the end of 17 March Beijing time.
+    deadline: { date: 2026-03-09, time: '09:00', timeZone: Asia/Shanghai }
+    milestones:
+      - name: CSC submission deadline (end of day in Beijing)
+        date: 2026-03-17
+    verification: *verified
