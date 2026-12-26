@@ -6,6 +6,35 @@ async function bytes(download: Download) {
   expect(await download.failure()).toBeNull();
   return readFile((await download.path())!,'utf8');
 }
+test('Catalog-only Calendar download includes confirmed dates once with their official source', async ({ page }) => {
+  const month = page.getByRole('button', { name: 'Download this month’s dates (.ics)' });
+  await page.goto('/calendar?year=2030&month=7&q=Interviews');
+  await expect(month).toBeEnabled();
+  const pending = page.waitForEvent('download');
+  await month.click();
+  const file = (await bytes(await pending)).replace(/\r\n[ \t]/g, '');
+  const ids = file.match(/^UID:nextmajor-calendar-catalog_[a-z0-9_-]+@nextmajor\.local/gm);
+  expect(new Set(ids).size).toBe(3);
+  expect(file.match(/BEGIN:VEVENT/g)).toHaveLength(3);
+  expect(file).toContain('DTSTART;VALUE=DATE:20300702\r\nDTEND;VALUE=DATE:20300706');
+  expect(file).toContain('Interviews');
+  expect(file).toContain('09:00 Asia/Tokyo');
+  expect(file).toContain('10:00 Asia/Tokyo');
+  expect(file.match(/^URL:https:\/\/provider\.example\/rolling/gm)).toHaveLength(3);
+  expect(file).not.toMatch(/Personal|Results|Orientation/);
+  await page.goto('/calendar?year=2023&month=12&q=Commonwealth');
+  const december = page.waitForEvent('download');
+  await month.click();
+  const closing = (await bytes(await december)).replace(/\r\n[ \t]/g, '');
+  expect(closing.match(/BEGIN:VEVENT/g)).toHaveLength(1);
+  expect(closing).toContain('DTSTART;VALUE=DATE:20231231');
+  expect(closing).not.toContain('20231210');
+  for (const [year, monthNumber] of [[2023, 11], [2030, 8]]) {
+    await page.goto('/calendar?year=' + year + '&month=' + monthNumber + '&q=Commonwealth');
+    await expect(month).toBeDisabled();
+  }
+});
+
 for (const lang of ['en'] as const) for (const width of [390,1440]) test(`public Calendar downloads actual legacy bytes and local dates without private data: ${width}-${lang}`, async ({ page }) => {
   await page.setViewportSize({ width,height: 900 }); await page.emulateMedia({ reducedMotion: 'reduce' });
   await page.clock.setFixedTime(new Date('2026-07-01T05:00:00Z'));

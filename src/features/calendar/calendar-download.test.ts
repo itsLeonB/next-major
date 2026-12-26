@@ -30,6 +30,13 @@ test('target identities cannot inject calendar properties through a malformed so
   const rows = personalDates([{ ...plan,opportunityId: 'bad\nUID:injected' }],[],[]);
   expect(calendarICS(rows,now)).not.toContain('BEGIN:VEVENT');
 });
+test('Catalog UIDs keep full source IDs distinct without accepting oversized segments', () => {
+  const id = 'a'.repeat(180);
+  const route = (suffix: string) => ({ ...official, id: 'catalog_' + id + '_' + id + '_' + suffix + '_deadline' });
+  const text = unfold(calendarICS([route('direct'), route('local'), route('direct'), route(id + 'a')], now));
+  expect(text.match(/BEGIN:VEVENT/g)).toHaveLength(2);
+  for (const suffix of ['direct', 'local']) expect(text).toContain('UID:nextmajor-calendar-' + route(suffix).id + '@nextmajor.local');
+});
 test('official date exports retain historical cycles and exclude reference months, duplicates and invalid/reversed ranges', () => {
   const reference = { ...official,id: 'reference',kind: 'reference' as const,datePrecision: 'month' as const,months: [7] };
   const text = unfold(calendarICS([official,official,reference,{ ...official,id: 'impossible',start: '2027-02-29' },{ ...official,id: 'reverse',start: '2027-01-01' }],now));
