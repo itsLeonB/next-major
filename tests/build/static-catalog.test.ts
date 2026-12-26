@@ -93,46 +93,62 @@ test('validates new logo registry entries and country support at each pinned rev
   expect(raw).not.toContain('untrusted code ran');
 }));
 
-test('fails only the pinned side with missing, malformed or invalid supporting data', () => reviewFixture(async (root, output, source) => {
-  const base = await commit(root, 'Valid support');
-  const countries = join(root, 'assets/countries.json');
-  const logos = join(root, 'assets/logos_embedded.json');
-  const validCountries = await readFile(countries, 'utf8');
-  const inspect = async (head: string) => {
+for (const file of ['countries.json', 'logos_embedded.json']) {
+  for (const [name, raw] of [
+    ['missing file', null], ['malformed JSON', '{invalid JSON'], ['array', '[]'], ['null entry', '{"uk":null}'], ['empty entry', '{"uk":{}}'],
+  ] as const) test(`fails only the pinned head with ${name} in ${file}`, () => reviewFixture(async (root, output) => {
+    const base = await commit(root, 'Valid support');
+    const path = join(root, 'assets', file);
+    if (raw === null) await rm(path); else await writeFile(path, raw);
+    const head = await commit(root, 'Invalid support');
     expect((await review(root, base, head, output)).code).toBe(1);
     const report = JSON.parse(await readFile(join(output, 'report.json'), 'utf8'));
     expect(report.validation.base.valid).toBe(true);
     expect(report.validation.head.valid).toBe(false);
     expect(report.validation.head.errors.length).toBeGreaterThan(0);
-  };
-  for (const file of [countries, logos]) {
-    const original = await readFile(file, 'utf8');
-    for (const raw of [null, '{invalid JSON', '[]', '{"uk":null}', '{"uk":{}}']) {
-      if (raw === null) await rm(file); else await writeFile(file, raw);
-      await inspect(await commit(root, 'Invalid support'));
-      await writeFile(file, original);
-    }
-  }
-  await writeFile(countries, '{}');
+  }));
+}
+
+test('fails only the pinned side with an unknown referenced country, including an invalid base', () => reviewFixture(async (root, output) => {
+  const base = await commit(root, 'Valid support');
+  await writeFile(join(root, 'assets/countries.json'), '{}');
   const unknownCountry = await commit(root, 'Remove referenced country');
-  await inspect(unknownCountry);
+  expect((await review(root, base, unknownCountry, output)).code).toBe(1);
+  const report = JSON.parse(await readFile(join(output, 'report.json'), 'utf8'));
+  expect(report.validation.base.valid).toBe(true);
+  expect(report.validation.head.valid).toBe(false);
+  expect(report.validation.head.errors.length).toBeGreaterThan(0);
   expect((await review(root, unknownCountry, base, output)).code).toBe(1);
   expect(JSON.parse(await readFile(join(output, 'report.json'), 'utf8')).validation).toMatchObject({ base: { valid: false }, head: { valid: true } });
-  await writeFile(countries, validCountries);
+}));
+
+for (const [name, registry] of [
+  ['missing', {}], ['non-image', { 'proposal-only.svg': { data_uri: 'not an image' } }],
+  ['unsafe SVG', { 'proposal-only.svg': { data_uri: 'data:image/svg+xml;base64,' + Buffer.from('<svg onload="alert(1)"/>').toString('base64') } }],
+] as const) test(`fails only the pinned head with a ${name} referenced logo`, () => reviewFixture(async (root, output, source) => {
+  const base = await commit(root, 'Valid support');
   await writeFile(join(source, 'providers/fcdo.yaml'), JSON.stringify({ ...provider, logo: 'proposal-only.svg' }));
-  for (const registry of [{}, { 'proposal-only.svg': { data_uri: 'not an image' } },
-    { 'proposal-only.svg': { data_uri: 'data:image/svg+xml;base64,' + Buffer.from('<svg onload="alert(1)"/>').toString('base64') } }]) {
-    await writeFile(logos, JSON.stringify(registry));
-    await inspect(await commit(root, 'Invalid referenced logo'));
-  }
-  for (const file of [countries, logos]) {
-    await rm(file);
-    await symlink('/etc/passwd', file);
-    await inspect(await commit(root, 'Symlink support is not data'));
-    expect(JSON.parse(await readFile(join(output, 'report.json'), 'utf8')).validation.head.errors.join('\n')).toContain('expected a regular file');
-    await rm(file);
-    await writeFile(file, file === countries ? validCountries : '{}');
-  }
+  await writeFile(join(root, 'assets/logos_embedded.json'), JSON.stringify(registry));
+  const head = await commit(root, 'Invalid referenced logo');
+  expect((await review(root, base, head, output)).code).toBe(1);
+  const report = JSON.parse(await readFile(join(output, 'report.json'), 'utf8'));
+  expect(report.validation.base.valid).toBe(true);
+  expect(report.validation.head.valid).toBe(false);
+  expect(report.validation.head.errors.length).toBeGreaterThan(0);
+}));
+
+for (const file of ['countries.json', 'logos_embedded.json']) test(`fails only the pinned head with symlink support in ${file}`, () => reviewFixture(async (root, output) => {
+  const base = await commit(root, 'Valid support');
+  const path = join(root, 'assets', file);
+  await rm(path);
+  await symlink('/etc/passwd', path);
+  const head = await commit(root, 'Symlink support is not data');
+  expect((await review(root, base, head, output)).code).toBe(1);
+  const report = JSON.parse(await readFile(join(output, 'report.json'), 'utf8'));
+  expect(report.validation.base.valid).toBe(true);
+  expect(report.validation.head.valid).toBe(false);
+  expect(report.validation.head.errors.length).toBeGreaterThan(0);
+  expect(report.validation.head.errors.join('\n')).toContain('expected a regular file');
 }));
 
 test('classifies non-record rename endpoints as additions or removals while keeping record identity changes', () => reviewFixture(async (root, output, source) => {
