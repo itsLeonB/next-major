@@ -3,7 +3,7 @@ import { mkdir, mkdtemp, readdir, readFile, rename, rm, writeFile } from 'node:f
 import { basename, dirname, join } from 'node:path';
 import { parse } from 'yaml';
 import defaultCountries from '../assets/countries.json' with { type: 'json' };
-import { programRecord, type DegreeProgram, type PublishedProgram, roundRecord, type ApplicationRound, admissionRecord, providerRecord, scholarshipRecord, type Admission, type Provider, type Scholarship } from '../src/features/catalog/yaml-source';
+import { programRecord, type DegreeProgram, type OptionSummary, type PublishedProgram, roundRecord, type ApplicationRound, admissionRecord, providerRecord, scholarshipRecord, type Admission, type Provider, type Scholarship } from '../src/features/catalog/yaml-source';
 import { sourceID } from '../src/features/catalog/source';
 import type { PublicOpportunity } from '../src/features/catalog/source';
 import { staticLogo } from './catalog-assets';
@@ -82,6 +82,21 @@ export async function readCatalog(source: string, { countries = defaultCountries
   for (const opportunity of opportunities) {
     if (opportunity.kind === 'admission' && !providers.get(opportunity.primaryProvider)?.university) throw new Error(`Admission requires a University primary Provider: ${opportunity.id}`);
     if (opportunity.kind !== 'scholarship') continue;
+    const optionIds = new Set<string>();
+    for (const option of opportunity.studyOptions ?? []) {
+      if (optionIds.has(option.id)) throw new Error('Duplicate Study Option: ' + option.id);
+      optionIds.add(option.id);
+      if (!opportunity.destinations.includes(option.destinationCountry) || !opportunity.levels.includes(option.degreeLevel)) throw new Error('Invalid Study Option terms: ' + option.id);
+      const round = opportunity.rounds?.find(item => item.id === option.roundId);
+      if (option.roundId && !round) throw new Error('Unknown Study Option Round: ' + option.roundId);
+      if (option.routeId && !round?.routes?.some(route => route.id === option.routeId)) throw new Error('Unknown Study Option Route: ' + option.routeId);
+      if (option.degreeProgramId) {
+        const course = programs.get(option.degreeProgramId);
+        if (!course || !opportunity.degreePrograms?.includes(course.id) || course.level !== option.degreeLevel ||
+          !course.studyLocations.includes(option.destinationCountry) || (option.subject && !course.subjects.includes(option.subject)) ||
+          (option.teachingLanguage && !course.teachingLanguages.includes(option.teachingLanguage))) throw new Error('Incompatible Degree Program: ' + option.degreeProgramId);
+      }
+    }
     for (const ref of opportunity.eligibleUniversities ?? []) if (!providers.get(ref)?.university) throw new Error(`Expected eligible University: ${ref}`);
     for (const ref of opportunity.relatedAdmissions ?? []) if (!opportunities.some(record => record.id === ref && record.kind === 'admission')) throw new Error(`Expected related Admission Opportunity: ${ref}`);
   }
@@ -120,6 +135,14 @@ export async function buildCatalog(source = 'assets/catalog', output = 'assets/c
       verifiedAt: opportunity.verification.lastVerifiedAt,
       catalogSummary: {
         verificationStatus: opportunity.verification.status,
+        discontinued: opportunity.kind === 'scholarship' ? opportunity.discontinued : undefined,
+        studyOptions: opportunity.kind === 'scholarship' ? opportunity.studyOptions?.map(({ findings, pastTerms, ...terms }) => {
+          const confidence: OptionSummary['confidence'] = {};
+          for (const [key, finding] of Object.entries({ ...opportunity.sharedFindings, ...findings })) {
+            if ('result' in finding && finding.result === 'pass') confidence[key as keyof typeof confidence] = finding.confidence;
+          }
+          return { ...terms, pastYear: pastTerms?.year, confidence };
+        }) : undefined,
         kind: opportunity.kind, hasRounds: opportunity.rounds?.length ? true : undefined, destinations: opportunity.destinations, destinationsComplete: opportunity.destinationsComplete,
         providerCountries: [...new Set(related.flatMap(provider => provider.country ? [provider.country] : []))],
         eligibleNationalities: opportunity.eligibleNationalities,
@@ -131,6 +154,7 @@ export async function buildCatalog(source = 'assets/catalog', output = 'assets/c
         ...(opportunity.kind === 'scholarship' ? {
           applicationMethod: opportunity.applicationMethod,
           eligibleFields: opportunity.eligibleFields,
+          sharedFindings: opportunity.sharedFindings, studyOptions: opportunity.studyOptions,
           eligibleUniversities: opportunity.eligibleUniversities?.map(id => link(providers.get(id)!)),
           eligibleUniversitiesComplete: opportunity.eligibleUniversitiesComplete,
           relatedAdmissions: opportunity.relatedAdmissions?.map(id => link(opportunities.find(record => record.id === id)!)),

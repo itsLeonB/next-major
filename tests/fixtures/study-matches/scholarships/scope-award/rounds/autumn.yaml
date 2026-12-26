@@ -1,0 +1,10 @@
+name: autumn intake
+officialExistenceSources: [https://college.example/autumn]
+verification: { status: unconfirmed, sourceUrls: [https://college.example/autumn] }
+routes:
+  - id: campus
+    name: Campus application
+    verification: { status: unconfirmed, sourceUrls: [https://college.example/campus] }
+  - id: partner
+    name: Partner nomination
+    verification: { status: unconfirmed, sourceUrls: [https://college.example/partner] }

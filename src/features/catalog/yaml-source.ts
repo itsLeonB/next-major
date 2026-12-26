@@ -164,7 +164,26 @@ const admission = z.strictObject({
   logo: assetName.optional(),
 });
 export const admissionRecord = admission.refine(validConflicts(admission.shape), conflictError);
+const sources = z.array(z.strictObject({ url: httpsURL, checkedAt: z.iso.date() })).min(1);
+const support = { assumption: text, gap: text, sources };
+const finding = z.discriminatedUnion('confidence', [
+  z.strictObject({ confidence: z.literal('confirmed'), result: z.enum(['pass', 'fail']), sources }),
+  z.strictObject({ confidence: z.literal('assumed'), result: z.literal('pass'), ...support }),
+  z.strictObject({ confidence: z.literal('unknown'), gap: text, sources: sources.optional() }),
+  z.strictObject({ confidence: z.literal('conflicting'), gap: text.optional(), sources: sources.refine(items =>
+    new Set(items.map(item => new URL(item.url).href)).size >= 2, 'Conflict needs two sources') }),
+]);
+const findings = z.partialRecord(z.enum(['degreeLevel', 'destinationCountry', 'subject', 'teachingLanguage']), finding);
+const studyOption = z.strictObject({
+  id: sourceID, degreeProgramId: sourceID.optional(), degreeLevel: level, destinationCountry: sourceID,
+  subject: text.optional(), teachingLanguage: text.optional(), roundId: sourceID.optional(), routeId: sourceID.optional(),
+  findings: findings.optional(),
+  pastTerms: z.strictObject({ year: z.number().int().min(1900).max(new Date().getUTCFullYear()), ...support }).optional(),
+});
+export type StudyOption = z.infer<typeof studyOption>;
 const scholarship = admission.extend({
+  discontinued: z.boolean().optional(),
+  sharedFindings: findings.optional(), studyOptions: z.array(studyOption).min(1).optional(),
   funding: text,
   eligibleFields: z.array(text).min(1).optional(),
   eligibleUniversities: z.array(sourceID).optional(),
@@ -176,7 +195,13 @@ export const scholarshipRecord = scholarship.refine(validConflicts(scholarship.s
 export type Provider = z.infer<typeof providerRecord> & { id: string };
 export type Scholarship = z.infer<typeof scholarshipRecord> & { id: string; kind: 'scholarship' };
 export type Admission = z.infer<typeof admissionRecord> & { id: string; kind: 'admission' };
+export type OptionSummary = Omit<StudyOption, 'findings' | 'pastTerms'> & {
+  pastYear?: number;
+  confidence: Partial<Record<keyof NonNullable<StudyOption['findings']>, 'confirmed' | 'assumed'>>;
+};
 export type CatalogSummary = {
+  discontinued?: boolean;
+  studyOptions?: OptionSummary[];
   verificationStatus?: Verification['status'];
   hasRounds?: boolean;
   kind: 'admission' | 'scholarship' | 'university';
@@ -187,6 +212,8 @@ export type CatalogSummary = {
   applicationMethod?: Scholarship['applicationMethod'];
 };
 export type CatalogEvidence = {
+  sharedFindings?: Scholarship['sharedFindings'];
+  studyOptions?: StudyOption[];
   kind: 'provider' | 'opportunity';
   rounds?: ApplicationRound[];
   degreePrograms?: string[];

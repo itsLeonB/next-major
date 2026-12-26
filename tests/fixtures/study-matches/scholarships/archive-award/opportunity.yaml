@@ -1,0 +1,29 @@
+name: Archive Award
+primaryProvider: example-college
+levels: [S2]
+destinations: [singapore]
+website: https://college.example/award
+description: Support for graduate research.
+funding: Tuition
+applicationMethod: separate-application
+verification: { status: unconfirmed, sourceUrls: [https://college.example/award] }
+sharedFindings:
+  degreeLevel: { result: pass, confidence: confirmed, sources: [{ url: https://college.example/levels, checkedAt: 2025-02-10 }] }
+  destinationCountry: { result: pass, confidence: confirmed, sources: [{ url: https://college.example/places, checkedAt: 2025-02-11 }] }
+studyOptions:
+  - id: earlier
+    degreeLevel: S2
+    destinationCountry: singapore
+    pastTerms:
+      year: 2021
+      assumption: The graduate scheme still covers Singapore.
+      gap: Current terms unavailable.
+      sources: [{ url: https://college.example/2021, checkedAt: 2025-03-01 }]
+  - id: latest
+    degreeLevel: S2
+    destinationCountry: singapore
+    pastTerms:
+      year: 2024
+      assumption: The graduate scheme still covers Singapore.
+      gap: Current terms unavailable.
+      sources: [{ url: https://college.example/2024, checkedAt: 2025-03-01 }]

@@ -15,6 +15,7 @@ import { opportunityQuery, comparisonQuery, programQuery } from './catalog.queri
 import { countryNames } from './country-names';
 import { CatalogGeography, degreeText, listingType, Logo, rankings } from './catalog-display';
 
+import { MatchDetails } from './match-details';
 import { catalogSearch } from './source';
 import type { PublicOpportunity } from './source';
 import { SavePlanButton } from '../plans/save-button';
@@ -40,7 +41,7 @@ const infoClass = 'flex items-start gap-[10px] rounded-[10px] border border-[#d8
 function QueryFeedback({ error, retry }: { error: boolean; retry: () => void }) {
   return error ? <div role="alert"><p>{'Could not load opportunities.'}</p><Button variant="outline" onClick={retry}>{'Try again'}</Button></div> : <p role="status">{'Loading opportunities…'}</p>;
 }
-export function OpportunityDetail({ id, finalFocus, onCalendar }: { id: string;  finalFocus: RefObject<HTMLElement | null>; onCalendar?: () => void }) {
+export function OpportunityDetail({ id, match, finalFocus, onCalendar }: { id: string; match?: import('./study-match').StudyMatch;  finalFocus: RefObject<HTMLElement | null>; onCalendar?: () => void }) {
   const { sessionId } = useStudent();
   const goals = useQuery({ ...goalsQuery(sessionId ?? ''), enabled: Boolean(sessionId) });
   const { motion } = RootRoute.useSearch();
@@ -54,6 +55,7 @@ export function OpportunityDetail({ id, finalFocus, onCalendar }: { id: string; 
       {p.catalog && p.catalog.verification.status !== 'confirmed' && <Alert role={undefined} className="mb-5 flex items-start gap-2"><Icon name="info"/><p className="font-semibold text-foreground">{p.catalog.verification.status === 'conflicting' ? 'Conflicting facts — check both sources below before acting.' : 'Unconfirmed facts — check official sources before acting.'}</p></Alert>}
       <p className="mb-5 text-[16px] text-[#4b5d6a]">{p.summary}</p>
       <CatalogGeography opportunity={p}/>
+      {match && p.catalog && <MatchDetails match={match} catalog={p.catalog}/>}
       {p.catalog?.kind === 'opportunity' && <RoundDetails rounds={p.catalog.rounds}/>}
       {p.catalog && (p.catalog.degreePrograms?.length || p.catalog.eligibleFields?.length) ? <section className={sectionClass}>
         <h3>{p.type === 'scholarship' ? 'Degree Programs covered' : 'Degree Programs using this admission process'}</h3>
