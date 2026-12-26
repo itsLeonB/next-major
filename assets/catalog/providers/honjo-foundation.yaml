@@ -1,0 +1,15 @@
+name: Honjo International Scholarship Foundation
+website: https://www.hisf.or.jp/
+country: japan
+description: Foundation in Tokyo that offers scholarships for foreign students at Japanese graduate schools. Students apply directly to the foundation.
+verification:
+  status: confirmed
+  sourceUrls:
+    - https://www.hisf.or.jp/en/scholarship/foreigner/
+    - https://www.hisf.or.jp/wp/wp-content/uploads/2026/06/2027_bosyuyoukou_foreigner_E.pdf
+  officialSourceUrls:
+    - https://www.hisf.or.jp/en/scholarship/foreigner/
+    - https://www.hisf.or.jp/wp/wp-content/uploads/2026/06/2027_bosyuyoukou_foreigner_E.pdf
+  lastCheckedAt: '2026-12-17'
+  lastVerifiedAt: '2026-12-17'
+  lastCheckOutcome: verified
