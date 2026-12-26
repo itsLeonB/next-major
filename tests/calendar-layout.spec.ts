@@ -20,7 +20,7 @@ for (const [size, viewport] of Object.entries({ desktop: { width: 1440, height: 
           select: page.getByLabel('Month', { exact: true }),
           ...(state === 'empty' ? { empty: page.getByRole('heading', { name: 'No official dates or references for this selection.', exact: true }).locator('..') } : {
             record: card, title: card.getByRole('heading', { level: 3 }), date: card.locator('p').nth(1), note: card.locator('p').nth(2),
-            provenance: card.locator('.calendar-provenance'), status: card.getByText(state === 'expired' ? 'Cycle closed' : 'Within application window', { exact: true }),
+            provenance: card.locator('.calendar-provenance'), status: card.getByText(state === 'expired' ? 'Past' : 'Includes today', { exact: true }),
           }),
         };
         for (const [name, region] of Object.entries(regions)) {

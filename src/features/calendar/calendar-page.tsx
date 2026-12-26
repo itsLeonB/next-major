@@ -6,7 +6,7 @@ import { Route } from '../../routes/calendar';
 import { animateListMove } from '../../lib/list-motion';
 import { calendarQuery } from './calendar.queries';
 import { calendarSearch, type CalendarSearch } from './calendar-source';
-import { inMonth, roundSchedule, localToday, markers, nextDate, shiftMonth, validDate, formatDate } from './calendar-model';
+import { includesDay, inMonth, roundSchedule, localToday, markers, nextDate, shiftMonth, validDate, formatDate } from './calendar-model';
 import { CalendarHeader } from './calendar-header';
 import { CalendarCard } from './calendar-card';
 import { CalendarGrid, calendarLabel, calendarSelect, calendarTextButton } from './calendar-grid';
@@ -86,14 +86,14 @@ function CalendarView({ data, privateData }: { data: CalendarData; privateData?:
     .map(item => ({ ...item, rounds: item.rounds.filter(round => !term || matches(item.name) || matches(item.provider)
       || [round, ...round.routes ?? []].some(record => matches(record.name) || record.milestones?.some(event => matches(event.name)))) }));
   const catalogDays = schedules.flatMap(item => item.rounds.flatMap(round => round.events.map((date, index) => ({
-    kind: 'official' as const, id: `catalog:${item.id}:${round.id}:${index}`, subtype: 'event' as const, ...date,
+    kind: 'official' as const, id: `catalog:${item.id}:${round.id}:${index}`, ...date,
   }))));
-  const agendaRounds = schedules.map(item => ({ ...item, rounds: day ? item.rounds.filter(round => round.events.some(({ start, end }) => start <= day && day <= end)) : item.rounds }))
+  const agendaRounds = schedules.map(item => ({ ...item, rounds: day ? item.rounds.filter(round => round.events.some(event => includesDay(event, day))) : item.rounds }))
     .filter(item => item.rounds.length);
   const filtered = data.events.filter(event => kind !== 'personal' && (!saved || !privateData || savedPlan(event.programId)) && (!country || data.schedules.some(item => item.id === event.programId && item.destinations.includes(country))) && (!term || `${event.opportunity.name} ${event.opportunity.provider} ${event.title} ${event.note}`.toLocaleLowerCase('en-GB').includes(term)));
   const matchesPersonal = (event: import('./private-calendar').PersonalDate) => kind !== 'official' && (!country || event.plan?.source.country === country) && (!saved || (event.plan && !event.plan.archived)) && (!term || `${event.plan?.source.name ?? ''} ${((event.plan?.source.en.provider)) ?? ''} ${event.title} ${event.location} ${event.note}`.toLocaleLowerCase('en-GB').includes(term));
   const privateFiltered = personal.filter(matchesPersonal);
-  const personalList = privateFiltered.filter(event => inMonth(event, year, month) && (!day || markers([event], day).length)).sort((a,b) => a.start.localeCompare(b.start));
+  const personalList = privateFiltered.filter(event => inMonth(event, year, month) && (!day || includesDay(event, day))).sort((a,b) => a.start.localeCompare(b.start));
   const exact = filtered.filter(event => inMonth(event, year, month));
   // Download cards repeat published Milestones. Count and mark each date from its Round only.
   const dated = privateFiltered.filter(event => inMonth(event, year, month));

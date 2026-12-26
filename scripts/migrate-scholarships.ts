@@ -8,7 +8,7 @@ import { opportunitySource, sourceID } from '../src/features/catalog/source';
 import { providerRecord, scholarshipRecord } from '../src/features/catalog/yaml-source';
 
 // These identity decisions use the legacy names and application instructions, not new research.
-const decisions: Record<string, { provider: string; university?: string; method?: 'automatic-consideration' | 'separate-application' | 'nomination'; target?: string }> = {
+const decisions: Record<string, { provider: string; providerSource?: string; university?: string; method?: 'automatic-consideration' | 'separate-application' | 'nomination'; target?: string }> = {
   mext: { provider: 'mext-provider', method: 'nomination' },
   'australia-awards': { provider: 'australian-government' },
   'melbourne-research': { provider: 'melbourne-university', university: 'melbourne-university', method: 'automatic-consideration' },
@@ -37,7 +37,7 @@ const decisions: Record<string, { provider: string; university?: string; method?
   'knight-hennessy': { provider: 'uni-stanford-university', university: 'uni-stanford-university', method: 'separate-application' },
   schwarzman: { provider: 'uni-tsinghua-university', university: 'uni-tsinghua-university' },
   yenching: { provider: 'uni-peking-university', university: 'uni-peking-university' },
-  singa: { provider: 'astar' },
+  singa: { provider: 'astar', providerSource: 'https://www.a-star.edu.sg/scholarships/for-graduate-studies/singapore-international-graduate-award-singa' },
   'adb-jsp': { provider: 'asian-development-bank' },
   manaaki: { provider: 'education-new-zealand' },
   'kaist-undergraduate': { provider: 'uni-kaist', university: 'uni-kaist' },
@@ -98,12 +98,14 @@ export async function migrateScholarships(assets = 'docs/research/catalog-archiv
     if (decision.university && !university) throw new Error(`Missing source University: ${decision.university}`);
     if (decision.university) requiredUniversityProviders.push(decision.university);
     if (!providers.has(decision.provider)) {
+      const providerSource = decision.providerSource ?? row.url;
+      if (!sourceUrls.includes(providerSource)) throw new Error(`Missing Provider evidence for ${decision.provider}`);
       const provider = providerRecord.parse(savedProvider ?? (university ? {
         name: university.name, website: university.url, country: university.country, university: {},
         verification: { status: 'unconfirmed', sourceUrls: [university.url], officialSourceUrls: [] },
       } : {
-        name: row.en.provider.split(' · ')[0], website: new URL(row.url).origin + '/',
-        verification: { status: 'unconfirmed', sourceUrls: [row.url], officialSourceUrls: [] },
+        name: row.en.provider.split(' · ')[0], website: new URL(providerSource).origin + '/',
+        verification: { status: 'unconfirmed', sourceUrls: [providerSource], officialSourceUrls: [] },
       }));
       providers.set(decision.provider, provider);
       if (!savedProvider) writes.push({ path: providerPath, value: provider });
