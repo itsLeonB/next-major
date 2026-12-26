@@ -6,6 +6,7 @@ import { useRouter } from '@tanstack/react-router';
 import { Route } from '../../routes/explore';
 import { animateListMove } from '../../lib/list-motion';
 import { applicationCountries } from './eligibility';
+import { noDepartureLabel } from './departure';
 import { discover, studyFilters } from './discovery';
 import { regions } from './study';
 import countries from '../../../assets/countries.json';
@@ -104,6 +105,7 @@ export function CatalogPage() {
   const applied = [
     study.applyFrom !== 'indonesia' && { key: 'applyFrom', label: 'Apply from ' + countryNames([study.applyFrom]), remove: { applyFrom: 'indonesia' } },
     study.noPriorTies && { key: 'noPriorTies', label: 'Exclude required prior foreign ties', remove: { noPriorTies: false } },
+    study.noDeparture && { key: 'noDeparture', label: noDepartureLabel, remove: { noDeparture: false } },
     likely && { key: 'likely', label: 'Include Likely Matches', remove: { likely: false } },
     ...selected.map(id => {
       const [country = '', ...moreCountries] = selected.filter(value => value !== id);
@@ -159,6 +161,7 @@ export function CatalogPage() {
           <p className="mt-1 text-sm">Citizenship: Indonesian</p>
         </Field>
         <label className="flex min-h-11 items-center gap-2 text-[14px]"><input type="checkbox" className="size-[18px] accent-primary" checked={choices.noPriorTies} onChange={event => setChoices({ ...choices, noPriorTies: event.target.checked })}/>Exclude required prior foreign ties</label>
+        {type === 'scholarship' && <label htmlFor="noDeparture" className="flex min-h-11 items-center gap-2 text-[14px]"><input id="noDeparture" type="checkbox" className="size-[18px] shrink-0 accent-primary" checked={choices.noDeparture} onChange={event => setChoices({ ...choices, noDeparture: event.target.checked })}/>{noDepartureLabel}</label>}
         <label className="flex min-h-11 items-center gap-2 text-[14px]"><input type="checkbox" className="size-[18px] accent-primary" checked={choices.likely} onChange={event => setChoices({ ...choices, likely: event.target.checked })}/>Include Likely Matches</label>
         {type === 'scholarship' && studyKeys.map(key => <Field key={key} className="block min-w-0">
           <label className={labelClass} htmlFor={key}>{studyFilters[key].label}</label>

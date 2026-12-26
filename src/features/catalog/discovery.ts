@@ -29,7 +29,7 @@ export function discover(filters: CatalogSearch, profile?: Profile) {
   const query = filters.q.toLocaleLowerCase(locale).trim();
   const key = filters.sort === 'qs' ? 'qsRankNumber' : filters.sort === 'the' ? 'theRankNumber' : null;
   const matches = new Map<string, StudyMatch>();
-  const academic = filters.studyMode || filters.subject || filters.teachingLanguage || filters.degreeProgramId;
+  const needsOption = filters.noDeparture || filters.studyMode || filters.subject || filters.teachingLanguage || filters.degreeProgramId;
   const destination = filters.country || filters.moreCountries.length;
   function eligible(p: (typeof staticCatalog)[number]) {
     const options = p.catalogSummary?.studyOptions;
@@ -41,7 +41,7 @@ export function discover(filters: CatalogSearch, profile?: Profile) {
       if (match) matches.set(p.id, match);
       return !!match;
     }
-    return !academic
+    return !needsOption
       && (!destination || destinations(p).some(id => matchesDestination(id, filters)))
       && (!filters.degree || p.levels.includes(filters.degree));
   }

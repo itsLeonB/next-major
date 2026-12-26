@@ -10,7 +10,7 @@ export function studyMatch(options: OptionSummary[], filters: CatalogSearch): St
   if (filters.noPriorTies) active.push('noPriorTies');
   if (filters.degree || filters.studyMode) active.push('degreeLevel');
   if (filters.country || filters.moreCountries.length) active.push('destinationCountry');
-  for (const key of ['studyMode', 'subject', 'teachingLanguage', 'degreeProgramId'] as const) {
+  for (const key of ['studyMode', 'subject', 'teachingLanguage', 'degreeProgramId', 'noDeparture'] as const) {
     if (filters[key]) active.push(key);
   }
   let likely: StudyMatch | undefined;

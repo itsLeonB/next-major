@@ -1,9 +1,11 @@
 import type { CatalogEvidence } from './yaml-source';
 import type { StudyMatch } from './study-match';
+import { departureTerms } from './departure';
 import { countryNames } from './country-names';
 import { StudyTerms } from './catalog-display';
 
 const labels = {
+  noDeparture: 'Scholarship departure terms',
   nationality: 'Indonesian citizenship', attendance: 'Required steps', residence: 'No legal residence required', noPriorTies: 'No required prior foreign ties',
   studyMode: 'Master’s study', degreeProgramId: 'Degree program', degreeLevel: 'Degree level', destinationCountry: 'Destination', subject: 'Subject', teachingLanguage: 'Teaching language' };
 
@@ -24,10 +26,14 @@ export function MatchDetails({ match, catalog }: { match: StudyMatch; catalog: C
       <Sources sources={option.pastTerms.sources}/>
     </div>}
     {Object.entries(findings).map(([key, fact]) => <div key={key}>
-      <strong>{labels[key as keyof typeof labels]}: {'result' in fact && fact.result === 'fail' ? key === 'noPriorTies' ? 'no (confirmed)' : 'not eligible' : fact.confidence}</strong>
+      <strong>{labels[key as keyof typeof labels]}: {key !== 'noDeparture' && 'result' in fact && fact.result === 'fail' ? key === 'noPriorTies' ? 'no (confirmed)' : 'not eligible' : fact.confidence}</strong>
       {'countries' in fact && <p>Eligible nationalities: {countryNames(fact.countries) || 'All nationalities'}</p>}
       {'rule' in fact && <p>{fact.rule}</p>}
       {'steps' in fact && fact.steps.map(({ name, presence }, i) => <p key={i}>{name}: {presence === 'remote' ? 'remote' : 'in person in ' + countryNames(presence, ' or ')}</p>)}
+      {key === 'noDeparture' && <>
+        {'terms' in fact && <p>{departureTerms[fact.terms]}</p>}
+        <p>Check immigration rules, employment conditions and work rights separately.</p>
+      </>}
       {'assumption' in fact && <p>Assumption: {fact.assumption}</p>}
       {'gap' in fact && fact.gap && <p>Still to check: {fact.gap}</p>}
       {fact.sources && <Sources sources={fact.sources}/>}
