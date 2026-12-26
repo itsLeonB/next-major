@@ -179,11 +179,12 @@ const fullFunding = z.discriminatedUnion('confidence', [
   confirmed.extend({ assessment: fundingAssessment }), assumed.extend({ assessment: fundingAssessment }), unknown, conflicting,
 ]).refine(consistentFunding, 'Full Funding finding contradicts the budget');
 const findings = z.strictObject({
-  degreeLevel: finding, destinationCountry: finding, subject: finding, teachingLanguage: finding, fullFunding,
+  degreeLevel: finding, destinationCountry: finding, subject: finding, teachingLanguage: finding, studyMode: finding, degreeProgramId: finding, fullFunding,
 }).partial();
 const studyOption = z.strictObject({
   id: sourceID, degreeProgramId: sourceID.optional(), degreeLevel: level, destinationCountry: sourceID,
-  subject: text.optional(), teachingLanguage: text.optional(), roundId: sourceID.optional(), routeId: sourceID.optional(),
+  studyMode: z.enum(['coursework', 'research']).optional(), sourceUrl: httpsURL.optional(),
+  subject: z.enum(subjects).optional(), teachingLanguage: text.optional(), roundId: sourceID.optional(), routeId: sourceID.optional(),
   findings: findings.optional(),
   pastTerms: z.strictObject({ year: z.number().int().min(1900).max(new Date().getUTCFullYear()), ...support }).optional(),
 });
@@ -203,6 +204,7 @@ export type Provider = z.infer<typeof providerRecord> & { id: string };
 export type Scholarship = z.infer<typeof scholarshipRecord> & { id: string; kind: 'scholarship' };
 export type Admission = z.infer<typeof admissionRecord> & { id: string; kind: 'admission' };
 export type OptionSummary = Omit<StudyOption, 'findings' | 'pastTerms'> & {
+  degreeProgramName?: string;
   pastYear?: number;
   confidence: Partial<Record<keyof NonNullable<StudyOption['findings']>, 'confirmed' | 'assumed'>>;
 };

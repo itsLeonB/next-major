@@ -39,6 +39,18 @@ test('Full Funding requires one sufficient stipend, with estimates only on reque
   await expect(likely).toContainText('Still to check: Room allocation is pending.');
 });
 
+test('Full Funding for MSc Data Systems cannot satisfy the MSc Software Engineering search', async ({ page }) => {
+  await page.goto('/explore?type=scholarship&q=Budget&degreeProgramId=software-msc&fullFunding=true&likely=true');
+  await expect(page.getByRole('status')).toHaveText('0 opportunities');
+  await page.getByRole('button', { name: 'Remove filter Full Funding' }).click();
+  const award = page.getByRole('article', { name: 'Budget Award' });
+  await expect(award).toContainText('MSc Software Engineering');
+  await award.getByRole('button', { name: 'View details' }).click();
+  await expect(page.getByRole('region', { name: 'Confirmed Match' })).toContainText('Full Funding: documented shortfall');
+  await page.goto('/explore?type=scholarship&q=Budget&degreeProgramId=data-msc&fullFunding=true');
+  await expect(award).toContainText('MSc Data Systems');
+});
+
 test('without filters, details distinguish a waiver shortfall from missing rent and separate course budgets', async ({ page }) => {
   await page.goto('/explore?q=Waiver');
   await page.getByRole('article', { name: 'Waiver Award' }).getByRole('button', { name: 'View details' }).click();

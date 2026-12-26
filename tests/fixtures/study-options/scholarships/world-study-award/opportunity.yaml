@@ -1,0 +1,47 @@
+name: World Study Award
+primaryProvider: world-college
+levels: [S2]
+destinations: [kenya, france, uk]
+website: https://study.example/award
+description: Support for postgraduate study.
+funding: Tuition
+applicationMethod: separate-application
+degreePrograms: [computing-msc]
+sharedFindings:
+  degreeLevel: { result: pass, confidence: confirmed, sources: [{ url: https://study.example/award, checkedAt: 2025-04-02 }] }
+  destinationCountry: { result: pass, confidence: confirmed, sources: [{ url: https://study.example/award, checkedAt: 2025-04-02 }] }
+  studyMode: { result: pass, confidence: confirmed, sources: [{ url: https://study.example/award, checkedAt: 2025-04-02 }] }
+  subject: { result: pass, confidence: confirmed, sources: [{ url: https://study.example/award, checkedAt: 2025-04-02 }] }
+  teachingLanguage: { result: pass, confidence: confirmed, sources: [{ url: https://study.example/award, checkedAt: 2025-04-02 }] }
+studyOptions:
+  - id: nairobi
+    findings:
+      degreeProgramId: { result: pass, confidence: confirmed, sources: [{ url: https://study.example/award, checkedAt: 2025-04-02 }] }
+    degreeProgramId: computing-msc
+    degreeLevel: S2
+    studyMode: coursework
+    destinationCountry: kenya
+    subject: Computer Science
+    teachingLanguage: English
+    sourceUrl: https://study.example/award
+  - id: paris
+    findings:
+      degreeProgramId: { result: pass, confidence: confirmed, sources: [{ url: https://study.example/award, checkedAt: 2025-04-02 }] }
+    degreeProgramId: computing-msc
+    degreeLevel: S2
+    studyMode: research
+    destinationCountry: france
+    subject: Computer Science
+    teachingLanguage: French
+    sourceUrl: https://study.example/award
+  - id: uk-fields
+    degreeLevel: S2
+    studyMode: research
+    destinationCountry: uk
+    subject: Technology
+    teachingLanguage: English
+    sourceUrl: https://study.example/award
+verification:
+  status: confirmed
+  sourceUrls: [https://study.example/award]
+  officialSourceUrls: [https://study.example/award]

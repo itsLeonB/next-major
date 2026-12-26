@@ -9,6 +9,7 @@ applicationMethod: separate-application
 verification: { status: unconfirmed, sourceUrls: [https://college.example/budget-award] }
 degreePrograms: [data-msc, software-msc]
 sharedFindings:
+  degreeProgramId: { result: pass, confidence: confirmed, sources: [{ url: https://college.example/courses, checkedAt: 2025-05-01 }] }
   degreeLevel: { result: pass, confidence: confirmed, sources: [{ url: https://college.example/levels, checkedAt: 2025-02-10 }] }
   fullFunding:
     result: pass

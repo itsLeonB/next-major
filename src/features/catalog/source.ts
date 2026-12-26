@@ -47,10 +47,17 @@ export type PublicOpportunity = {
   catalogSummary?: import('./yaml-source').CatalogSummary;
 };
 export const catalogInput = z.strictObject({});
-export const catalogSearch = z.object({
+export const studySearch = z.object({
+  fullFunding: z.boolean().catch(false).default(false),
+  moreCountries: z.array(sourceID).max(260).catch([]).default([]),
+  studyMode: z.enum(['coursework', 'research', '']).catch('').default(''),
+  subject: z.string().max(100).catch('').default(''),
+  teachingLanguage: z.string().max(100).catch('').default(''),
+  degreeProgramId: sourceID.or(z.literal('')).catch('').default(''),
+});
+export const catalogSearch = studySearch.extend({
   q: z.string().max(250).catch('').default(''), country: sourceID.or(z.literal('')).catch('').default(''),
   degree: degree.or(z.literal('')).catch('').default(''), type: z.enum(['all', 'scholarship', 'admission', 'university']).catch('all').default('all'),
-  fullFunding: z.boolean().catch(false).default(false),
   likely: z.boolean().catch(false).default(false),
   detail: sourceID.optional().catch(undefined),
   sort: z.enum(['recommended', 'name', 'qs', 'the']).catch('recommended').default('recommended'),
