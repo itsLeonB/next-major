@@ -1,0 +1,16 @@
+name: 2026 Research Scholarship for Overseas Students
+officialExistenceSources: &call
+  - https://www.ctci.org.tw/media/11080/application-information-for-2026-ctci-foundation-science-and-technology-scholarship.pdf
+  - https://www.ctci.org.tw/8831/8838/talent_en/ctci-scholarship_en/46623/46787/
+verification:
+  status: confirmed
+  sourceUrls: *call
+  officialSourceUrls: *call
+  lastCheckedAt: 2026-12-08
+  lastVerifiedAt: 2026-12-08
+applicationWindow:
+  opens: { date: 2026-07-01 }
+  closes: { date: 2026-09-10 }
+eligibility: Current overseas master’s and doctoral students in designated science and engineering departments qualify for nomination.
+selectionProcess: Departments recommend candidates. Universities mail the nominations and paper documents to the Foundation for panel review.
+funding: 15 to 30 recipients receive TWD 150,000 each.
