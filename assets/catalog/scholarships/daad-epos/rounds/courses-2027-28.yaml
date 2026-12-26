@@ -1,0 +1,15 @@
+name: EPOS courses 2027–28
+officialExistenceSources:
+  - &list https://static.daad.de/media/daad_de/pdfs_nicht_barrierefrei/in-deutschland-studieren-forschen-lehren/epos-course_overview__2027_28.pdf
+verification:
+  status: confirmed
+  sourceUrls: &sources
+    - *list
+    - https://www2.daad.de/deutschland/stipendium/datenbank/en/21148-scholarship-database/?detail=50076777
+    - https://static.daad.de/media/daad_de/pdfs_nicht_barrierefrei/in-deutschland-studieren-forschen-lehren/epos_faq_en.pdf
+  officialSourceUrls: *sources
+  lastCheckedAt: 2026-11-24
+  lastVerifiedAt: 2026-11-24
+eligibility: The list covers master’s courses only. Applicants from eligible countries need a related degree, normally four years of study and no more than six years since graduation, top-third results and at least two years of relevant work after graduation. Check course language requirements.
+selectionProcess: Apply directly to up to three listed courses by their own deadlines. Shortlisted applicants interview by phone. Submit documents to DAAD online when invited after nomination. HFT Stuttgart lists an 18-month English MSc in Photogrammetry and Geoinformatics.
+funding: EUR 992 monthly for graduates, insurance payments and travel unless another source pays. Rent and family support depend on circumstances. Check tuition exemptions and semester charges with each course.
