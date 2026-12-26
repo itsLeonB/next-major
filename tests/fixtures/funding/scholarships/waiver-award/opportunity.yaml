@@ -1,0 +1,33 @@
+name: Waiver Award
+primaryProvider: example-college
+levels: [S2]
+destinations: [uk]
+website: https://college.example/waiver-award
+description: Graduate support in London.
+funding: Tuition waiver
+applicationMethod: separate-application
+verification: { status: unconfirmed, sourceUrls: [https://college.example/waiver-award] }
+sharedFindings:
+  degreeLevel: { result: pass, confidence: confirmed, sources: [{ url: https://college.example/levels, checkedAt: 2025-02-10 }] }
+  fullFunding:
+    result: fail
+    confidence: confirmed
+    sources:
+      - { url: https://college.example/waiver-award, checkedAt: 2025-05-01 }
+      - { url: https://budget.example/london, checkedAt: 2025-05-02 }
+    assessment:
+      place: London
+      period: September 2025 to August 2026
+      currency: GBP
+      stipend: 0
+      tuitionWaiver: 9000
+      taxes: 0
+      tuition: 9000
+      mandatoryFees: 500
+      housing: 9000
+      livingExcludingHousing: 6000
+      limits: Travel and dependants excluded.
+studyOptions:
+  - id: waiver
+    degreeLevel: S2
+    destinationCountry: uk

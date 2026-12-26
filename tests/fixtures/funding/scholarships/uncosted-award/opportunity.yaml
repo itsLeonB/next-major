@@ -1,0 +1,18 @@
+name: Uncosted Award
+primaryProvider: example-college
+levels: [S2]
+destinations: [uk]
+website: https://college.example/uncosted-award
+description: Graduate support in London.
+funding: Study stipend
+applicationMethod: separate-application
+verification: { status: unconfirmed, sourceUrls: [https://college.example/uncosted-award] }
+sharedFindings:
+  degreeLevel: { result: pass, confidence: confirmed, sources: [{ url: https://college.example/levels, checkedAt: 2025-02-10 }] }
+  fullFunding:
+    confidence: unknown
+    gap: Rent is not published.
+studyOptions:
+  - id: unknown
+    degreeLevel: S2
+    destinationCountry: uk

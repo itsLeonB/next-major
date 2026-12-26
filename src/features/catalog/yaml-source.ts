@@ -1,6 +1,7 @@
 /// <reference lib="esnext.temporal" />
 import { isDeepStrictEqual } from 'node:util';
 import { z } from 'zod';
+import { consistentFunding, fundingAssessment } from './funding-assessment';
 import { assetName, httpsURL, sourceID } from './source';
 
 const text = z.string().trim().min(1);
@@ -173,7 +174,13 @@ const finding = z.discriminatedUnion('confidence', [
   z.strictObject({ confidence: z.literal('conflicting'), gap: text.optional(), sources: sources.refine(items =>
     new Set(items.map(item => new URL(item.url).href)).size >= 2, 'Conflict needs two sources') }),
 ]);
-const findings = z.partialRecord(z.enum(['degreeLevel', 'destinationCountry', 'subject', 'teachingLanguage']), finding);
+const [confirmed, assumed, unknown, conflicting] = finding.options;
+const fullFunding = z.discriminatedUnion('confidence', [
+  confirmed.extend({ assessment: fundingAssessment }), assumed.extend({ assessment: fundingAssessment }), unknown, conflicting,
+]).refine(consistentFunding, 'Full Funding finding contradicts the budget');
+const findings = z.strictObject({
+  degreeLevel: finding, destinationCountry: finding, subject: finding, teachingLanguage: finding, fullFunding,
+}).partial();
 const studyOption = z.strictObject({
   id: sourceID, degreeProgramId: sourceID.optional(), degreeLevel: level, destinationCountry: sourceID,
   subject: text.optional(), teachingLanguage: text.optional(), roundId: sourceID.optional(), routeId: sourceID.optional(),

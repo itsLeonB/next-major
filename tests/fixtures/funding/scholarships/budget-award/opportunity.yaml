@@ -1,0 +1,58 @@
+name: Budget Award
+primaryProvider: example-college
+levels: [S2]
+destinations: [uk]
+website: https://college.example/budget-award
+description: Graduate support in London.
+funding: Study stipend
+applicationMethod: separate-application
+verification: { status: unconfirmed, sourceUrls: [https://college.example/budget-award] }
+degreePrograms: [data-msc, software-msc]
+sharedFindings:
+  degreeLevel: { result: pass, confidence: confirmed, sources: [{ url: https://college.example/levels, checkedAt: 2025-02-10 }] }
+  fullFunding:
+    result: pass
+    confidence: confirmed
+    sources:
+      - { url: https://college.example/budget-award, checkedAt: 2025-05-01 }
+      - { url: https://budget.example/london, checkedAt: 2025-05-02 }
+    assessment:
+      place: London
+      period: September 2025 to August 2026
+      currency: GBP
+      stipend: 16000
+      tuitionWaiver: 0
+      taxes: 500
+      tuition: 0
+      mandatoryFees: 500
+      housing: 9000
+      livingExcludingHousing: 6000
+      limits: Travel and dependants excluded.
+studyOptions:
+  - id: data
+    degreeLevel: S2
+    destinationCountry: uk
+    degreeProgramId: data-msc
+  - id: software
+    degreeLevel: S2
+    destinationCountry: uk
+    degreeProgramId: software-msc
+    findings:
+      fullFunding:
+        result: fail
+        confidence: confirmed
+        sources:
+          - { url: https://college.example/budget-award, checkedAt: 2025-05-01 }
+          - { url: https://budget.example/london, checkedAt: 2025-05-02 }
+        assessment:
+          place: London
+          period: September 2025 to August 2026
+          currency: GBP
+          stipend: 16000
+          tuitionWaiver: 0
+          taxes: 500
+          tuition: 9000
+          mandatoryFees: 500
+          housing: 9000
+          livingExcludingHousing: 6000
+          limits: Travel and dependants excluded.

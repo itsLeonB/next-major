@@ -12,7 +12,8 @@ export function studyMatch(options: OptionSummary[], filters: CatalogSearch): St
     const { confidence } = option;
     if (filters.degree && (option.degreeLevel !== filters.degree || !confidence.degreeLevel)) continue;
     if (filters.country && (option.destinationCountry !== filters.country || !confidence.destinationCountry)) continue;
-    const assumed = (filters.degree && confidence.degreeLevel === 'assumed') || (filters.country && confidence.destinationCountry === 'assumed');
+    if (filters.fullFunding && !confidence.fullFunding) continue;
+    const assumed = (filters.fullFunding && confidence.fullFunding === 'assumed') || (filters.degree && confidence.degreeLevel === 'assumed') || (filters.country && confidence.destinationCountry === 'assumed');
     if (!option.pastYear && !assumed) return { id: option.id, label: 'Confirmed Match' };
     if (filters.likely) likely ??= { id: option.id, label: 'Likely Match', pastYear: option.pastYear };
   }
