@@ -2,9 +2,10 @@ import { catalogReady, expect, test } from './fixtures/public/fixtures';
 
 for (const width of [1440, 390]) test('linked automatic funding and graduate admission remain distinct at ' + width, async ({ page, request }) => {
   await page.setViewportSize({ width, height: 900 });
-  await page.goto('/explore?q=Clarendon');
+  await page.goto('/explore?q=Clarendon&likely=true');
   await catalogReady(page);
   const card = page.getByRole('article', { name: 'Clarendon Scholarships', exact: true });
+  await expect(card).toContainText('Likely Match · 2025 terms');
   await expect(card.getByText('Unconfirmed — check the sources before acting.')).toBeVisible();
   await expect(card).toContainText('Automatic consideration');
   await expect(card).toContainText('Study destinations: United Kingdom');
@@ -39,7 +40,7 @@ test('independent scholarships keep separate application steps and do not imply 
   const chevening = page.getByRole('article', { name: 'Chevening Scholarship', exact: true });
   const commonwealth = page.getByRole('article', { name: 'Commonwealth Master’s Scholarships', exact: true });
   await expect(chevening).toContainText('Separate application');
-  await expect(commonwealth).toContainText('Nomination');
+  await expect(commonwealth).toHaveCount(0);
   await chevening.getByRole('button', { name: 'View details', exact: true }).click();
   const dialog = page.getByRole('dialog');
   await expect(dialog).toContainText('Study destinations: United Kingdom');
@@ -48,6 +49,12 @@ test('independent scholarships keep separate application steps and do not imply 
   await expect(dialog).toContainText('Eligible Universities are not listed. This does not rule out other Universities.');
   await expect(dialog).toContainText('Separate application');
   await expect(dialog.getByRole('link', { name: 'Official website', exact: true })).toHaveAttribute('href', 'https://www.chevening.org/scholarship/indonesia/');
+  await page.goto('/explore?q=Commonwealth&likely=true&detail=commonwealth-masters');
+  await expect(dialog.getByRole('heading', { name: 'Commonwealth Master’s Scholarships', exact: true })).toBeVisible();
+  await expect(dialog).toContainText('Application method: Nomination');
+  await page.keyboard.press('Escape');
+  await expect(dialog).not.toBeVisible();
+  await expect(commonwealth).toHaveCount(0);
 });
 
 test('University profiles link to their admission processes in the same release', async ({ page }) => {

@@ -39,6 +39,7 @@ for (const [size, viewport] of Object.entries({ desktop: { width: 1440, height: 
       await compare('expired');
       await page.getByLabel('Month', { exact: true }).selectOption('4');
       await page.getByLabel('Year', { exact: true }).selectOption('2027');
+      await page.getByRole('searchbox').fill('KIP Kuliah');
       await compare('empty');
     });
   }

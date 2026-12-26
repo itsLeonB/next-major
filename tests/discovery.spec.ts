@@ -1,6 +1,6 @@
 import { expect } from '@playwright/test';
 import { catalogReady, test } from './fixtures/public/fixtures';
-import { listings, destinations as countriesOf } from './fixtures/public/catalog';
+import { catalog, listings, destinations as countriesOf } from './fixtures/public/catalog';
 import countries from '../assets/countries.json' with { type: 'json' };
 
 
@@ -98,7 +98,7 @@ for (const lang of ['en'] as const) {
       const destinations = page.getByRole('button', { name: 'Destinations', exact: true });
       await destinations.click();
       const dialog = page.getByRole('dialog');
-      await expect(dialog.getByRole('heading', { level: 3 })).toHaveCount(new Set(listings.flatMap(countriesOf)).size);
+      await expect(dialog.getByRole('heading', { level: 3 })).toHaveCount(new Set(catalog.flatMap(countriesOf)).size);
       await dialog.getByRole('button').filter({ has: page.getByRole('heading', { name: (countries.usa.en), exact: true }) }).click();
       const expected = listings.filter(p => countriesOf(p).includes('usa'));
       await expect(page.getByRole('status')).toContainText(String(expected.length));

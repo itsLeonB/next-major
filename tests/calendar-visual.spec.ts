@@ -28,6 +28,9 @@ for (const [size, viewport] of Object.entries({ desktop: { width: 1440, height: 
       await captureGrid('selected');
       await page.getByLabel('Year', { exact: true }).selectOption('2027');
       await page.evaluate(() => (document.activeElement as HTMLElement | null)?.blur());
+      await expect(page.getByRole('button', { name: '16 Apr 2027, 1 dated events', exact: true })).toBeVisible();
+      await page.getByRole('searchbox').fill('KIP Kuliah');
+      await expect(page.getByRole('heading', { name: 'No official dates or references for this selection.' })).toBeVisible();
       await captureGrid('empty');
       expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
     });

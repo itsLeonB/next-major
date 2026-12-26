@@ -1,5 +1,6 @@
 import { expect, type Page } from '@playwright/test';
 import { catalogReady, test } from './fixtures/public/fixtures';
+import { catalog } from './fixtures/public/catalog';
 import programs from '../docs/research/catalog-archive/programs.json' with { type: 'json' };
 import calendar from '../docs/research/catalog-archive/calendar_events.json' with { type: 'json' };
 
@@ -71,17 +72,16 @@ for (const lang of ['en'] as const) {
 
   test('Opportunity entry retains the public name when Calendar has no records: ' + lang, async ({ page }) => {
     await page.clock.install({ time: new Date('2026-07-01T05:00:00Z') });
-    await enterFromDetail(page, lang, 'Clarendon Scholarships');
-    await expect(page.getByRole('searchbox')).toHaveValue('Clarendon Scholarships');
+    await enterFromDetail(page, lang, 'Djarum Beasiswa Plus');
+    await expect(page.getByRole('searchbox')).toHaveValue('Djarum Beasiswa Plus');
     await expect(page.getByRole('article')).toHaveCount(0);
     await expect(page.getByLabel('Month', { exact: true })).toHaveValue('7');
     await expect(page.getByRole('status')).toContainText('0 dates and references');
     const withoutRecords = programs.filter(p => p.type === 'scholarship' && !calendar.some(event => event.programId === p.id));
     expect(withoutRecords).toHaveLength(9);
-    const renamed: Record<string, string> = { 'daad-epos': 'Development-Related Postgraduate Courses (EPOS)', 'tokyo-fellowship': 'The University of Tokyo Fellowship' };
-    for (const source of withoutRecords.filter(p => p.id !== 'clarendon')) {
+    for (const source of withoutRecords.filter(p => p.id !== 'djarum-plus')) {
       await page.goto(`/calendar?lang=${lang}&opportunity=${source.id}`);
-      await expect(page.getByRole('searchbox')).toHaveValue(renamed[source.id] ?? source.name);
+      await expect(page.getByRole('searchbox')).toHaveValue(catalog.find(card => card.id === source.id)!.name);
       await expect(page.getByRole('article')).toHaveCount(0);
     }
   });

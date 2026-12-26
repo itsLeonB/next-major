@@ -18,6 +18,7 @@ for (const lang of ['en'] as const) {
     }
     await page.getByRole('button', { name: 'Next month' }).click();
     await expect(page.getByLabel('Month', { exact: true })).toHaveValue('5');
+    await page.getByRole('searchbox').fill('KIP Kuliah');
     await page.getByLabel('Year', { exact: true }).selectOption('2027');
     await expect(page.getByRole('article')).toHaveCount(0);
     await expect(page.getByText('No official dates or references for this selection.', { exact: true })).toBeVisible();
@@ -64,7 +65,14 @@ test('only supported schedules appear in their original months and years', async
     await page.getByLabel('Month', { exact: true }).selectOption(String(month));
     const prefix = `${year}-${String(month).padStart(2, '0')}`;
     const expected = calendar.filter(event => event.kind === 'official' && event.start! <= prefix + '-31' && (event.end || event.start)! >= prefix + '-01');
-    await expect(page.getByRole('article')).toHaveCount(expected.length);
+    const pkuDeadline = prefix === '2026-03';
+    await expect(page.getByRole('article')).toHaveCount(expected.length + Number(pkuDeadline));
+    if (pkuDeadline) {
+      const card = page.getByRole('article', { name: 'CSC submission deadline (end of day in Beijing)', exact: true });
+      await expect(card).toContainText('17 Mar 2026');
+      await expect(card).toContainText('Checked 29 Nov 2026');
+      await expect(card.getByRole('link', { name: 'Check official source (new tab)' })).toHaveAttribute('href', 'https://www.isd.pku.edu.cn/en/detail.php?id=819');
+    }
     for (const source of expected) {
       seen.add(source.id);
       const card = page.getByRole('article', { name: source.title.en, exact: true });
