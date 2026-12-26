@@ -1,0 +1,13 @@
+name: Polish National Agency for Academic Exchange (NAWA)
+website: https://www.nawa.gov.pl/
+country: poland
+description: Polish agency that awards scholarships for academic exchange. Runs the Banach NAWA Programme jointly with Poland’s Ministry of Foreign Affairs; not a University.
+verification:
+  status: confirmed
+  sourceUrls:
+    - https://nawa.gov.pl/images/Banach/2026/Banach-2026---Call-for-applications-EN.pdf
+    - https://nawa.gov.pl/en/students/foreign-students/the-banach-scholarship-programme/call-for-proposals
+  officialSourceUrls:
+    - https://nawa.gov.pl/images/Banach/2026/Banach-2026---Call-for-applications-EN.pdf
+    - https://nawa.gov.pl/en/students/foreign-students/the-banach-scholarship-programme/call-for-proposals
+  lastCheckedAt: 2026-11-27
