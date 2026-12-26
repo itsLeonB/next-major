@@ -1,7 +1,8 @@
 import { test, expect } from 'bun:test';
 import { calendarICS } from './calendar-download';
 import { personalDates } from './private-calendar';
-import { normalizeCalendar } from './calendar-model';
+import { normalizeCalendar, roundSchedule } from './calendar-model';
+import type { ApplicationRound } from '../catalog/yaml-source';
 import type { PublicCalendarEvent } from '../../db/calendar.server';
 import source from '../../../assets/calendar_events.json';
 
@@ -36,6 +37,18 @@ test('Catalog UIDs keep full source IDs distinct without accepting oversized seg
   const text = unfold(calendarICS([route('direct'), route('local'), route('direct'), route(id + 'a')], now));
   expect(text.match(/BEGIN:VEVENT/g)).toHaveLength(2);
   for (const suffix of ['direct', 'local']) expect(text).toContain('UID:nextmajor-calendar-' + route(suffix).id + '@nextmajor.local');
+});
+test('Milestone exports retain full long identities and distinguish punctuation and Unicode names', () => {
+  const id = 'a'.repeat(180);
+  const names = ['A/B', 'A_B', '面接 🌸'.repeat(100), '\ud800', '\ufffd'];
+  const verification = { status: 'confirmed' as const, sourceUrls: ['https://example.edu/'], officialSourceUrls: ['https://example.edu/'] };
+  const round: ApplicationRound = { id, name: 'Award', officialExistenceSources: verification.sourceUrls, verification,
+    applicationBounds: { opens: undefined, closes: undefined }, routes: [{ id, name: 'Route', verification,
+      applicationBounds: { opens: undefined, closes: undefined }, milestones: names.map(name => ({ name, date: '2030-07-02' })) }] };
+  const rows = roundSchedule(round).events.map(date => ({ ...official, ...date, id: `catalog_${id}_${round.id}_${date.key}` }));
+  const text = unfold(calendarICS(rows, now));
+  expect(text.match(/BEGIN:VEVENT/g)).toHaveLength(names.length);
+  expect(new Set(text.match(/^UID:.+$/gm)).size).toBe(names.length);
 });
 test('official date exports retain historical cycles and exclude reference months, duplicates and invalid/reversed ranges', () => {
   const reference = { ...official,id: 'reference',kind: 'reference' as const,datePrecision: 'month' as const,months: [7] };

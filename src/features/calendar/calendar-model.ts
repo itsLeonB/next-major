@@ -40,8 +40,9 @@ export function roundSchedule(round: ApplicationRound) {
       add('opens', 'Applications open', record.opens);
       add('deadline', 'Deadline', record.deadline);
     }
-    for (const [index, item] of (record.milestones ?? []).entries()) {
-      const key = 'milestone' + index;
+    for (const item of record.milestones ?? []) {
+      // Names are unique within this schedule; fixed-width code units preserve every character.
+      const key = 'milestone' + item.name.split('').map(character => character.charCodeAt(0).toString(16).padStart(4, '0')).join('');
       if ('period' in item) {
         const { start, end } = item.period;
         if (!start && !end) references.push(item);

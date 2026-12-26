@@ -4,8 +4,8 @@ import { validDate } from './calendar-model';
 
 type OfficialDate = Pick<PublicCalendarEvent, 'kind' | 'id' | 'start' | 'end' | 'title' | 'note' | 'sourceUrl'> & { opportunity: { name: string } };
 export type DownloadDate = OfficialDate | PersonalDate;
-// Catalog IDs join three independent source IDs (Opportunity, Round, optional Route) and a field.
-const validID = (id: string) => /^[a-z0-9_-]{1,180}$/i.test(id) || /^catalog_[a-z0-9-]{1,180}_[a-z0-9-]{1,180}_[a-z0-9-]{0,180}_[a-z0-9]{1,20}$/.test(id);
+// Catalog IDs join bounded source IDs and a field; encoded Milestone names have no length cap.
+const validID = (id: string) => /^[a-z0-9_-]{1,180}$/i.test(id) || /^catalog_[a-z0-9-]{1,180}_[a-z0-9-]{1,180}_[a-z0-9-]{0,180}_(?:[a-z0-9]{1,20}|milestone(?:[0-9a-f]{4})+)$/.test(id);
 const escapeICS = (value: string) => value.replace(/\\/g,'\\\\').replace(/\r\n|\r|\n/g,'\\n').replace(/;/g,'\\;').replace(/,/g,'\\,');
 function fold(line: string) {
   const lines: string[] = [];
