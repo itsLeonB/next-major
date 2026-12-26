@@ -1,0 +1,15 @@
+name: Shibaura Institute of Technology
+website: https://www.shibaura-it.ac.jp/en/study/graduate/guideline.html
+country: japan
+description: Hosts graduate study in Japan and selects recipients of the SIT Scholarship for Foreign Graduate Students.
+university: {}
+verification:
+  status: confirmed
+  sourceUrls:
+    - https://www.shibaura-it.ac.jp/en/study/graduate/guideline.html
+    - https://www.shibaura-it.ac.jp/assets/2_EN_2026_Fall_Foreign_Scholarship_application_guideline_Rev_20260421.pdf
+  officialSourceUrls:
+    - https://www.shibaura-it.ac.jp/en/study/graduate/guideline.html
+    - https://www.shibaura-it.ac.jp/assets/2_EN_2026_Fall_Foreign_Scholarship_application_guideline_Rev_20260421.pdf
+  lastCheckedAt: 2026-11-28
+  lastVerifiedAt: 2026-11-28
