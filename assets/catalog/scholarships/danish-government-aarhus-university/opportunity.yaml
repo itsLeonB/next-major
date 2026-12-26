@@ -1,0 +1,76 @@
+name: Danish Government Scholarship at Aarhus University
+primaryProvider: uni-ror-01aj84f44
+additionalProviders: [denmark-government]
+levels: [S2]
+destinations: [denmark]
+destinationsComplete: true
+eligibleUniversities: [uni-ror-01aj84f44]
+eligibleUniversitiesComplete: true
+website: &award https://masters.au.dk/scholarships-and-grants
+description: Aarhus automatically considers tuition-paying non-EU master’s applicants. The published cutoffs are 15 January for summer admission and 15 September for winter admission, without a confirmed year. Faculties may prioritise specific countries or courses.
+funding: Full or partial tuition waiver. Arts and Aarhus BSS typically add a monthly grant. Natural and Technical Sciences typically offer only a waiver.
+applicationMethod: automatic-consideration
+verification:
+  status: confirmed
+  sourceUrls:
+    - *award
+    - &payment https://masters.au.dk/admission/scholarships-and-grants/payment-of-monthly-grants
+    - &cost https://international.au.dk/life/lifeindenmark/costofliving
+    - &course https://masters.au.dk/digitalbusinessmanagement
+    - &admission https://masters.au.dk/how-to-apply
+  officialSourceUrls: [*award, *payment, *cost, *course, *admission]
+  lastCheckedAt: 2026-11-25
+  lastVerifiedAt: 2026-11-25
+studyOptions:
+  - id: masters
+    degreeLevel: S2
+    destinationCountry: denmark
+    sourceUrl: *award
+    subject: Technology
+    teachingLanguage: English
+    findings:
+      degreeLevel: &study
+        confidence: confirmed
+        result: pass
+        sources: &terms [{ url: *award, checkedAt: 2026-11-25 }]
+      destinationCountry: *study
+      nationality: { confidence: confirmed, result: pass, countries: [indonesia], sources: *terms }
+      subject: &scope
+        confidence: assumed
+        result: pass
+        assumption: Aarhus considers master’s applicants automatically. Digital Business Management includes programming and data science and uses English.
+        gap: Confirm faculty priorities and funding for this course.
+        sources: [{ url: *award, checkedAt: 2026-11-25 }, { url: *course, checkedAt: 2026-11-25 }]
+      teachingLanguage: *scope
+      residence:
+        confidence: assumed
+        result: pass
+        rule: No prior Danish residence appears necessary.
+        assumption: The university accepts applications from outside the EU and EEA.
+        gap: Check individual fee and permit status before applying.
+        sources: *terms
+      noPriorTies:
+        confidence: assumed
+        result: pass
+        rule: Apply as an Indonesian citizen without another citizenship, residence or prior foreign degree.
+        assumption: No prior foreign tie appears in the fee and admission criteria.
+        gap: Check course-specific entry requirements.
+        sources: *terms
+      attendance:
+        confidence: assumed
+        result: pass
+        steps: [{ name: Online admission application, presence: remote }]
+        assumption: The application process shows no requirement to attend in person.
+        gap: Confirm any course-specific steps and later permit appointments separately.
+        sources: [{ url: *award, checkedAt: 2026-11-25 }, { url: *admission, checkedAt: 2026-11-25 }]
+      noDeparture:
+        confidence: assumed
+        result: pass
+        terms: checked-silence
+        assumption: Neither the scholarship nor the grant payment rules state a return requirement.
+        gap: Check the signed offer. This does not establish permission to stay or work.
+        sources: [{ url: *award, checkedAt: 2026-11-25 }, { url: *payment, checkedAt: 2026-11-25 }]
+      fullFunding:
+        confidence: unknown
+        gap: A waiver alone leaves living costs unpaid. Aarhus estimates EUR 1,000 monthly and warns the grant may fall short. Check the waiver share, net grant and paid months.
+        sources: [{ url: *award, checkedAt: 2026-11-25 }, { url: *payment, checkedAt: 2026-11-25 }, { url: *cost, checkedAt: 2026-11-25 }]

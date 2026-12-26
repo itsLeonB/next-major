@@ -1,0 +1,54 @@
+name: Danish Government Scholarship at Roskilde University
+primaryProvider: uni-roskilde
+additionalProviders: [denmark-government]
+levels: [S2]
+destinations: [denmark]
+destinationsComplete: true
+eligibleUniversities: [uni-roskilde]
+eligibleUniversitiesComplete: true
+website: &award https://ruc.dk/en/step-5-tuition-fees-tuition-fee-waivers-and-scholarships
+description: Tuition-paying non-EU/EEA citizens can apply for selected September master’s programmes. Upload a motivational letter and CV with the online admission application. Enrolled students cannot reapply in later semesters.
+funding: Tuition waiver and DKK 7,800 per month for up to 22 months. Follow the study plan without delays to keep the award.
+applicationMethod: separate-application
+verification:
+  status: confirmed
+  sourceUrls:
+    - *award
+    - &guide https://ruc.dk/sites/default/files/2026-07/Getting_Started_2026-27.pdf
+  officialSourceUrls: [*award, *guide]
+  lastCheckedAt: 2026-11-25
+  lastVerifiedAt: 2026-11-25
+studyOptions:
+  - id: masters
+    degreeLevel: S2
+    destinationCountry: denmark
+    sourceUrl: *award
+    roundId: september-2027
+    subject: Computer Science
+    findings:
+      degreeLevel: &study
+        confidence: confirmed
+        result: pass
+        sources: &terms [{ url: *award, checkedAt: 2026-11-25 }]
+      destinationCountry: *study
+      nationality: { confidence: confirmed, result: pass, countries: [indonesia], sources: *terms }
+      subject: *study
+      teachingLanguage: { confidence: unknown, gap: Check the language of the Computer Science master’s., sources: *terms }
+      attendance: { confidence: unknown, gap: Submission is online but other admission steps need checking., sources: *terms }
+      noDeparture: { confidence: unknown, gap: The page states no return rule. Check the remaining award conditions., sources: *terms }
+      fullFunding:
+        confidence: confirmed
+        result: fail
+        assessment:
+          place: Roskilde
+          period: One funded month using the 2026/27 guide for comparison
+          currency: DKK
+          stipend: 7800
+          tuition: 0
+          tuitionWaiver: 0
+          taxes: 0
+          mandatoryFees: 0
+          housing: 4000
+          livingExcludingHousing: 4000
+          limits: The guide estimates DKK 8,000 including housing, DKK 200 above the stipend. Allocate the midpoint of the DKK 3,000–5,000 rent range within that total. Tuition is net of waiver. Excludes any tax or extra fees. Actual costs for September 2027 may differ.
+        sources: [{ url: *award, checkedAt: 2026-11-25 }, { url: *guide, checkedAt: 2026-11-25 }]

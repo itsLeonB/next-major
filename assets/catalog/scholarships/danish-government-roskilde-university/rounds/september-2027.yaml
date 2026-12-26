@@ -1,0 +1,13 @@
+name: September 2027 entry
+studyIntake: 2027-09
+officialExistenceSources: &terms [https://ruc.dk/en/step-5-tuition-fees-tuition-fee-waivers-and-scholarships]
+verification:
+  status: confirmed
+  sourceUrls: *terms
+  officialSourceUrls: *terms
+  lastCheckedAt: 2026-11-25
+  lastVerifiedAt: 2026-11-25
+eligibility: Tuition-paying non-EU/EEA citizens applying for Media and Communication, Environmental Science, Nordic Urban Planning Studies, Computer Science or Global and Development Studies.
+documents: [Motivational letter, CV]
+selectionProcess: Roskilde considers academic performance, the motivational letter and work experience.
+funding: Tuition waiver and DKK 7,800 monthly for up to 22 months, subject to study progress.

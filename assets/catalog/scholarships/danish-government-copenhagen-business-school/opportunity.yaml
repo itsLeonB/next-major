@@ -1,0 +1,87 @@
+name: Danish Government Scholarship at Copenhagen Business School
+primaryProvider: uni-copenhagen-business-school
+additionalProviders: [denmark-government]
+levels: [S2]
+destinations: [denmark]
+destinationsComplete: true
+eligibleUniversities: [uni-copenhagen-business-school]
+eligibleUniversitiesComplete: true
+website: &award https://www.cbs.dk/en/study-programmes/master-programmes/application-and-admission
+description: Full-degree master’s applicants outside the EU, EEA and Switzerland who need a student residence permit must meet fee rules and submit a personal statement through the admission portal. CBS lists 15 January for summer and 15 October for winter without an intake year. Maintain active study in the same programme and a valid permit.
+funding: Tuition waiver and DKK 8,000 monthly before tax for up to 22 months.
+applicationMethod: separate-application
+verification:
+  status: confirmed
+  sourceUrls:
+    - *award
+    - &cost https://www.ku.dk/studies/admission/application-and-tuition-fees
+    - &rent https://international.kk.dk/live/housing/finding-a-place-to-live/average-renting-costs
+    - &course https://www.cbs.dk/sites/default/files/2025-11/master_english_taught_programmes_2.pdf
+  officialSourceUrls: [*award, *cost, *rent, *course]
+  lastCheckedAt: 2026-11-25
+  lastVerifiedAt: 2026-11-25
+studyOptions:
+  - id: masters
+    degreeLevel: S2
+    destinationCountry: denmark
+    sourceUrl: *award
+    subject: Data Science
+    teachingLanguage: English
+    findings:
+      degreeLevel: &study
+        confidence: confirmed
+        result: pass
+        sources: &terms [{ url: *award, checkedAt: 2026-11-25 }]
+      destinationCountry: *study
+      nationality: { confidence: confirmed, result: pass, countries: [indonesia], sources: *terms }
+      subject: &scope
+        confidence: assumed
+        result: pass
+        assumption: The full-degree rules list no field exclusion. CBS named Business Administration and Data Science among English-taught degrees on 15 January 2024.
+        gap: Confirm language and scholarship coverage for the intended intake.
+        sources: [{ url: *award, checkedAt: 2026-11-25 }, { url: *course, checkedAt: 2026-11-25 }]
+      teachingLanguage: *scope
+      residence:
+        confidence: assumed
+        result: pass
+        rule: No prior Danish residence appears necessary.
+        assumption: The university accepts applications from outside the EU and EEA.
+        gap: Check individual fee and permit status before applying.
+        sources: *terms
+      noPriorTies:
+        confidence: assumed
+        result: pass
+        rule: Apply as an Indonesian citizen without another citizenship, residence or prior foreign degree.
+        assumption: The study permit applies to future study, not prior residence. CBS lists no other required tie.
+        gap: Check course-specific entry requirements.
+        sources: *terms
+      attendance:
+        confidence: assumed
+        result: pass
+        steps: [{ name: Online admission and scholarship applications, presence: remote }]
+        assumption: CBS uses its portal for both applications. The permit step follows acceptance.
+        gap: Confirm any course-specific steps and later permit appointments separately.
+        sources: *terms
+      noDeparture:
+        confidence: assumed
+        result: pass
+        terms: checked-silence
+        assumption: The published scholarship conditions do not require departure.
+        gap: Check the signed offer. This does not establish permission to stay or work.
+        sources: *terms
+      fullFunding:
+        confidence: confirmed
+        result: fail
+        assessment:
+          place: Copenhagen
+          period: One funded month, November 2026 estimates
+          currency: DKK
+          stipend: 8000
+          tuition: 0
+          tuitionWaiver: 0
+          taxes: 0
+          mandatoryFees: 0
+          housing: 4000
+          livingExcludingHousing: 5550
+          limits: The University of Copenhagen estimates EUR 1,280–1,800 including rent. At an illustrative DKK 7.46 per euro, even the rounded low end of DKK 9,550 exceeds gross pay by DKK 1,550. Allocate DKK 4,000 of that total to a low-end shared room and the balance to other costs. Tuition is net of waiver. This estimate excludes tax and extra fees. Actual costs and tax vary.
+        sources: [{ url: *award, checkedAt: 2026-11-25 }, { url: *cost, checkedAt: 2026-11-25 }, { url: *rent, checkedAt: 2026-11-25 }]

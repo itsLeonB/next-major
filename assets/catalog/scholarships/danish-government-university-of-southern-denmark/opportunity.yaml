@@ -1,0 +1,40 @@
+name: Danish Government Scholarship at University of Southern Denmark
+primaryProvider: uni-ror-03yrrjy16
+additionalProviders: [denmark-government]
+levels: [S2]
+destinations: [denmark]
+destinationsComplete: true
+eligibleUniversities: [uni-ror-03yrrjy16]
+eligibleUniversitiesComplete: true
+website: &award https://www.sdu.dk/en/uddannelse/fees_and_funding/scholarships
+description: SDU automatically considers highly qualified non-EU/EEA applicants to selected Vejle and Sønderborg programmes. Submit a complete application for your highest-priority choice. SDU lists 1 February for master’s applications without a confirmed year. Maintain satisfactory progress.
+funding: SDU describes a full tuition waiver for the standard two-year MSc duration at 30 ECTS per semester, but the heading allows partial waivers. Confirm the offer. Current terms do not specify a stipend.
+applicationMethod: automatic-consideration
+verification:
+  status: confirmed
+  sourceUrls:
+    - *award
+    - &cost https://www.sdu.dk/en/uddannelse/living-in-denmark/living-costs
+    - &archive https://web.archive.org/web/20230120180334id_/https://www.sdu.dk/en/uddannelse/tuition/scholarships
+    - &listing https://iccdglobal.com/scholarships/
+  officialSourceUrls: [*award, *cost, *archive]
+  lastCheckedAt: 2026-11-25
+  lastVerifiedAt: 2026-11-25
+studyOptions:
+  - id: masters
+    degreeLevel: S2
+    destinationCountry: denmark
+    sourceUrl: *award
+    findings:
+      degreeLevel: &study
+        confidence: confirmed
+        result: pass
+        sources: &terms [{ url: *award, checkedAt: 2026-11-25 }]
+      destinationCountry: *study
+      nationality: { confidence: confirmed, result: pass, countries: [indonesia], sources: *terms }
+      attendance: { confidence: unknown, gap: SDU describes an online interview. Check the other admission steps., sources: *terms }
+      noDeparture: { confidence: unknown, gap: Check the complete award terms for a departure rule., sources: *terms }
+      fullFunding:
+        confidence: unknown
+        gap: Archived SDU terms give DKK 3,000 gross monthly in 2023. ICCD reports DKK 6,090 for 2025. Neither confirms current support. A Sønderborg example totals DKK 5,500 monthly including DKK 2,500 rent. The later figure leaves DKK 590 before tax and omitted costs only if that grant applies. Check fees and the waiver share.
+        sources: [{ url: *award, checkedAt: 2026-11-25 }, { url: *archive, checkedAt: 2026-11-25 }, { url: *listing, checkedAt: 2026-11-25 }, { url: *cost, checkedAt: 2026-11-25 }]
