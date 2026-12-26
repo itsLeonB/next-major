@@ -4,11 +4,11 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { buildCatalog } from '../../scripts/build-catalog';
 
-async function fixture(run: (root: string, catalog: string, migrate: () => Promise<void>) => Promise<void>) {
+async function fixture(run: (root: string, catalog: string, migrate: () => Promise<void>) => Promise<void>, keepRounds = false) {
   const root = await mkdtemp(join(tmpdir(), 'calendar-migration-'));
   const catalog = join(root, 'catalog');
   try {
-    await cp('assets/catalog', catalog, { recursive: true, filter: path => !['generated', 'rounds'].includes(path.split('/').at(-1)!) });
+    await cp('assets/catalog', catalog, { recursive: true, filter: path => !path.endsWith('/generated') && (keepRounds || !path.endsWith('/rounds')) });
     await run(root, catalog, async () => {
       const child = Bun.spawn(['bun', 'scripts/migrate-calendar.ts', '--catalog', catalog, '--report', join(root, 'report.json')], { stderr: 'pipe' });
       expect(await new Response(child.stderr).text()).toBe('');
@@ -69,6 +69,18 @@ test('keeps changed official evidence and broken links in review, not the public
   await writeFile(join(root, 'calendar_events.json'), JSON.stringify(events));
   const report = join(root, 'report.json');
   const command = ['bun', 'scripts/migrate-calendar.ts', '--assets', root, '--catalog', catalog, '--report', report];
+  const lpdp = 'scholarships/lpdp/rounds/2026-2.yaml';
+  const existing = join(catalog, lpdp);
+  const missing = join(catalog, 'scholarships/kip-kuliah/rounds/2026.yaml');
+  await rm(missing);
+  await writeFile(report, 'Approved report');
+  const stale = Bun.spawnSync(command);
+  expect(stale.exitCode).not.toBe(0);
+  expect(stale.stderr.toString()).toContain(lpdp);
+  expect(await Bun.file(existing).text()).toBe(await Bun.file(join('assets/catalog', lpdp)).text());
+  expect(await Bun.file(report).text()).toBe('Approved report');
+  expect(await Bun.file(missing).exists()).toBe(false);
+  await rm(existing);
   expect(await Bun.spawn(command).exited).toBe(0);
   const review = (await Bun.file(report).json()).events;
   expect(review[0].review).toContain('unsupported');
@@ -82,4 +94,4 @@ test('keeps changed official evidence and broken links in review, not the public
   const invalid = Bun.spawnSync(command);
   expect(invalid.exitCode).not.toBe(0);
   expect(invalid.stderr.toString()).toContain('Expected related Admission Opportunity: missing-admission');
-}), 20000);
+}, true), 20000);

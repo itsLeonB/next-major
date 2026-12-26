@@ -2,6 +2,7 @@ import { expect, test } from 'bun:test';
 import { cp, mkdir, mkdtemp, readFile, readdir, rm, writeFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
+import { parse } from 'yaml';
 
 async function contents(root: string): Promise<Record<string, string>> {
   const result: Record<string, string> = {};
@@ -34,6 +35,11 @@ test('all 35 scholarship listings convert repeatedly into distinct discoverable 
     expect(await contents(catalog)).toEqual(first);
     expect(await readFile(report, 'utf8')).toBe(firstReport);
     expect(await readFile(join(catalog, 'providers/fcdo.yaml'), 'utf8')).toBe(preservedProvider);
+    const astar = parse(first['providers/astar.yaml']!);
+    expect(astar.website).toBe('https://www.a-star.edu.sg/');
+    expect(astar.verification.status).toBe('unconfirmed');
+    expect(astar.verification.sourceUrls).toContain('https://www.a-star.edu.sg/scholarships/for-graduate-studies/singapore-international-graduate-award-singa');
+    expect(parse(await readFile('assets/catalog/providers/astar.yaml', 'utf8'))).toEqual(astar);
     const reconciliation = JSON.parse(firstReport);
     expect(reconciliation.baseline).toBe(35);
     expect(reconciliation.mappings).toHaveLength(35);

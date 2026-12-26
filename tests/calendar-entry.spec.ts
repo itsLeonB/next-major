@@ -56,7 +56,7 @@ for (const lang of ['en'] as const) {
     await expect(page.getByRole('searchbox')).toHaveValue('KIP');
     await expect(page.getByLabel('Month', { exact: true })).toHaveValue('4');
     await expect(page.getByRole('status')).toContainText('7 Apr 2026');
-    await expect(page.getByRole('article')).toHaveCount(1);
+    await expect(page.getByRole('article')).toHaveCount(2);
     await expect(page.getByRole('button', { name: 'Official', exact: true })).toHaveAttribute('aria-pressed', 'true');
     await expect(page.getByRole('button', { name: 'Remove filter Indonesia', exact: true })).toBeVisible();
     await page.goto(`/calendar?lang=${lang}&opportunity=lpdp&year=2027&month=2`);

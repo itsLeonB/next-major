@@ -61,9 +61,14 @@ for (const [source, call] of Object.entries(calls)) {
   const link = links.get(source);
   const rows = events.filter(event => event.programId === source && event.kind === 'official');
   const evidence = raw.filter((_, i) => rows.includes(events[i]!));
+  const path = join(catalog, 'scholarships', source, 'rounds', call.id + '.yaml');
+  const exists = opportunities.some(item => item.kind === 'scholarship' && item.id === source && item.rounds?.some(round => round.id === call.id));
   if (!link || link.target !== source
     || createHash('sha256').update(JSON.stringify(evidence)).digest('hex') !== call.digest
-    || !rows.every(row => sources.some(s => s.programId === source && s.checkedAt === row.checkedAt && s.urls.includes(row.sourceUrl)))) continue;
+    || !rows.every(row => sources.some(s => s.programId === source && s.checkedAt === row.checkedAt && s.urls.includes(row.sourceUrl)))) {
+    if (exists) throw new Error(`Review unsupported existing Round before migration: ${path}`);
+    continue;
+  }
   const sourceUrls = [...new Set(rows.map(row => row.sourceUrl))];
   const round: z.input<typeof roundRecord> = {
     name: call.name, officialExistenceSources: sourceUrls,
@@ -84,10 +89,9 @@ for (const [source, call] of Object.entries(calls)) {
     converted.set(row.id, call.id);
   }
   roundRecord.parse(round);
-  const path = join(catalog, 'scholarships', link.target, 'rounds', call.id + '.yaml');
   const yaml = stringify(round, { aliasDuplicateObjects: false });
-  if (await Bun.file(path).exists()) {
-    if (await readFile(path, 'utf8') !== yaml) throw new Error(`Review existing Round before migration: ${path}`);
+  if (exists) {
+    if (!await Bun.file(path).exists() || await readFile(path, 'utf8') !== yaml) throw new Error(`Review existing Round before migration: ${path}`);
   } else writes.set(path, yaml);
 }
 const findings = z.looseObject({ factualCorrections: z.array(z.string()) }).parse(await json('scholarship_calendar_findings.json'));

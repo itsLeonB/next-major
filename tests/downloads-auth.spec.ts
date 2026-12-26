@@ -44,7 +44,7 @@ test.describe('private downloads: mock Clerk sessions and isolated D1', () => {
     if (timed) { await dialog.getByRole('checkbox',{ name: 'All day',exact: true }).uncheck(); await dialog.getByLabel('Start time *',{ exact: true }).fill('23:30'); await dialog.getByLabel('End time · optional',{ exact: true }).fill('00:15'); }
     await dialog.getByRole('button',{ name: 'Save event',exact: true }).click(); await expect(dialog).toHaveCount(0);
   }
-  for (const lang of ['en'] as const) for (const width of [390,1440]) test(`actual summary/template bytes, legacy appearance, nested focus and both entry points: ${width}-${lang}`,async ({ page, studentA }) => {
+  for (const lang of ['en'] as const) for (const width of [390,1440]) test(`actual summary/template bytes, Catalog appearance, nested focus and both entry points: ${width}-${lang}`,async ({ page, studentA }) => {
     await page.setViewportSize({ width,height: 900 }); await page.emulateMedia({ reducedMotion: 'reduce' });
     await login(page,studentA,lang);
     await page.clock.setFixedTime(new Date('2026-07-01T05:00:00Z'));
@@ -68,10 +68,11 @@ test.describe('private downloads: mock Clerk sessions and isolated D1', () => {
     await expect(page.getByRole('article')).toHaveCount(1);
     await expect(page.getByRole('checkbox', { name: /Ask for a reference/ })).toBeVisible();
     const entry = page.getByRole('button',{ name: 'Open essay outline',exact: true });
-    await expect(entry.locator('..')).toHaveScreenshot(['reference', 'downloads',`${width}-${lang}-tip.png`]);
+    const baseline = width === 390 ? 'current-catalog' : 'reference';
+    await expect(entry.locator('..')).toHaveScreenshot([baseline, 'downloads',`${width}-${lang}-tip.png`]);
     await entry.click();
     await page.evaluate(() => document.fonts.ready);
-    await expect(outline.locator('.whitespace-pre-wrap')).toHaveScreenshot(['reference', 'downloads',`${width}-${lang}-template.png`]);
+    await expect(outline.locator('.whitespace-pre-wrap')).toHaveScreenshot([baseline, 'downloads',`${width}-${lang}-template.png`]);
     await outline.getByRole('button',{ name: 'Back',exact: true }).click(); await expect(entry).toBeFocused();
     await entry.click(); await expect(outline.getByRole('heading')).toBeFocused();
     await page.locator('[data-slot="dialog-overlay"]').click({ position: { x: 2, y: 2 } }); await expect(outline).toHaveCount(0); await expect(entry).toBeFocused();

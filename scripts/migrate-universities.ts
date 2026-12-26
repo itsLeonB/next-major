@@ -81,6 +81,16 @@ export async function migrateUniversities(assets = 'docs/research/catalog-archiv
       verification: { ...(prior?.verification ?? { status: 'unconfirmed' }), sourceUrls,
         officialSourceUrls: unique([...(prior?.verification.officialSourceUrls ?? []), ...group.map(row => row.url), ...sourceRows.flatMap(row => typeof row.officialUrl === 'string' ? [row.officialUrl] : [])]) },
     });
+    if (prior) {
+      // Only unconfirmed stubs can acquire missing facts from the archive.
+      const incomplete = prior.verification.status === 'unconfirmed';
+      for (const field of ['website', 'country', 'logo', 'description'] as const) {
+        if ((!incomplete || prior[field] !== undefined) && prior[field] !== record[field]) throw new Error(`Review existing Provider ${target}: ${field} differs`);
+      }
+      for (const field of ['city', 'rankings'] as const) {
+        if ((!incomplete || prior.university?.[field] !== undefined) && !isDeepStrictEqual(prior.university?.[field], record.university?.[field])) throw new Error(`Review existing Provider ${target}: ${field} differs`);
+      }
+    }
     writes.push({ path: join(directory, `${target}.yaml`), record });
     mappings.push({ target, sources: origins.map(origin => origin.key), reason: group.length > 1 ? 'Merged profiles with the same ROR institution ID; retained every source and differing value.' : 'University profile becomes a Provider, not an Admission Opportunity.',
       records: origins.map(({ key, value, location }) => ({ key, location, digest: hash(JSON.stringify(value)) })),

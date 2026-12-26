@@ -2,7 +2,7 @@ import { expect, test } from 'bun:test';
 import { cp, mkdtemp, readFile, readdir, rm, writeFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join, resolve } from 'node:path';
-import { parse } from 'yaml';
+import { parse, stringify } from 'yaml';
 
 async function command(script: string, ...args: string[]) {
   const child = Bun.spawn(['bun', resolve(script), ...args], { stdout: 'pipe', stderr: 'pipe' });
@@ -20,6 +20,19 @@ async function fixture(run: (root: string, assets: string, catalog: string, repo
   finally { await rm(root, { recursive: true, force: true }); }
 }
 const migrate = (assets: string, catalog: string, report: string) => command('scripts/migrate-universities.ts', '--assets', assets, '--catalog', catalog, '--report', report);
+
+test('a reviewed University correction blocks the entire conversion before any writes', () => fixture(async (_, assets, catalog, report) => {
+  const path = join(catalog, 'providers/uni-massachusetts-institute-technology-mit.yaml');
+  const mit = parse(await readFile(path, 'utf8'));
+  mit.verification.status = 'confirmed';
+  mit.description = 'Reviewed University description.';
+  await writeFile(path, stringify(mit));
+  await rm(join(catalog, 'providers/oxford-university.yaml'));
+  const before = await files(catalog);
+  expect(await migrate(assets, catalog, report)).toMatchObject({ code: 1, stderr: expect.stringContaining('uni-massachusetts-institute-technology-mit') });
+  expect(await files(catalog)).toEqual(before);
+  expect(await Bun.file(report).exists()).toBe(false);
+}));
 
 async function files(directory: string): Promise<Record<string, string>> {
   const result: Record<string, string> = {};

@@ -53,9 +53,9 @@ export type DatedEvent = { kind: 'official' | 'reference' | 'personal'; start: s
 export function status(event: DatedEvent, at: string) {
   if (event.kind === 'reference') return 'reference';
   if (event.kind === 'personal') return event.subtype === 'event' ? event.end < at ? 'past' : event.start <= at ? 'today' : 'planned' : event.start < at ? 'overdue' : event.start === at ? 'today' : 'planned';
-  if (event.end < at) return 'closed';
+  if (event.end < at) return 'past';
   if (event.start > at) return 'upcoming';
-  return event.start === event.end ? 'deadline' : 'open';
+  return event.start === event.end ? 'today' : 'current';
 }
 export function inMonth(event: DatedEvent & { year: number; months: number[] }, year: number, month: number) {
   if (event.kind === 'reference') return event.year === year && event.months.includes(month);
@@ -63,8 +63,11 @@ export function inMonth(event: DatedEvent & { year: number; months: number[] }, 
   const last = new Date(Date.UTC(year, month, 0)).toISOString().slice(0, 10);
   return event.start <= last && event.end >= first;
 }
+export function includesDay(event: { start: string; end: string }, date: string) {
+  return event.start <= date && date <= event.end;
+}
 export function markers<T extends DatedEvent>(events: T[], date: string) {
-  return events.filter(event => event.kind !== 'reference' && (event.subtype === 'event' ? event.start <= date && event.end >= date : event.start === date || event.end === date));
+  return events.filter(event => event.kind !== 'reference' && includesDay(event, date));
 }
 export function nextDate(events: DatedEvent[], at: string) {
   return events.flatMap(event => event.kind === 'reference' ? [] : [event.start, event.end]).filter(date => date >= at).sort()[0] || '';

@@ -14,7 +14,7 @@ for (const lang of ['en'] as const) {
       await expect(card).toContainText('KIP Kuliah 2026');
       await expect(card.getByRole('button', { name: programs.find(p => p.id === source.programId)!.name, exact: true })).toBeVisible();
       await expect(card.getByRole('link', { name: 'Check official source (new tab)' })).toHaveAttribute('href', source.sourceUrl);
-      await expect(card.getByText('Cycle closed', { exact: true })).toBeVisible();
+      await expect(card.getByText('Past', { exact: true })).toBeVisible();
     }
     await page.getByRole('button', { name: 'Next month' }).click();
     await expect(page.getByLabel('Month', { exact: true })).toHaveValue('5');
@@ -41,8 +41,8 @@ for (const lang of ['en'] as const) {
     await input.fill('KIP Kuliah'); await expect(input).toBeFocused();
     await expect(page.getByRole('article')).toHaveCount(2);
     await page.getByRole('button', { name: '7 Apr 2026, 2 dated events', exact: true }).click();
-    await expect(page.getByRole('article')).toHaveCount(1);
-    await expect(page.getByRole('article')).toHaveAccessibleName(calendar.find(event => event.id === 'kip-snbt-2026')!.title['en']);
+    await expect(page.getByRole('article')).toHaveCount(2);
+    for (const event of source) await expect(page.getByRole('article', { name: event.title.en })).toBeVisible();
     await page.getByRole('button', { name: 'Show full month', exact: true }).click();
     await expect(page.getByRole('heading', { name: 'April 2026', exact: true })).toBeFocused();
     await page.getByRole('button', { name: 'Clear filters', exact: true }).click();
@@ -121,10 +121,10 @@ test('local midnight updates source status on the next interaction, without chan
   await page.clock.install({ time: new Date('2026-07-31T16:59:00Z') });
   await page.goto('/calendar?lang=en&year=2026&month=7&q=LPDP');
   const card = page.getByRole('article', { name: calendar.find(event => event.id === 'lpdp-round2-2026')!.title.en, exact: true });
-  await expect(card).toContainText('Within application window');
+  await expect(card).toContainText('Includes today');
   await page.clock.setSystemTime(new Date('2026-07-31T17:01:00Z'));
   await page.getByRole('button', { name: 'Official', exact: true }).click();
-  await expect(card).toContainText('Cycle closed');
+  await expect(card).toContainText('Past');
   await expect(card).toContainText('30 Jun 2026 – 31 Jul 2026');
 });
 
