@@ -1,0 +1,13 @@
+name: POSCO TJ Park Foundation
+website: https://postf.org/en/asia/abroad/business
+country: korea
+description: Foundation based in Seoul, South Korea, that funds the POSCO Global Scholarship in Korea and selects candidates nominated by their admitting graduate schools. Separate from POSCO's corporate entities and host Universities.
+verification:
+  status: confirmed
+  sourceUrls:
+    - https://postf.org/en/asia/abroad/business
+    - https://www.postf.org/en/news/newsroom/5001047
+  officialSourceUrls:
+    - https://postf.org/en/asia/abroad/business
+    - https://www.postf.org/en/news/newsroom/5001047
+  lastCheckedAt: 2026-11-17
