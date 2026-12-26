@@ -1,0 +1,28 @@
+name: Dublin City University
+website: https://www.dcu.ie
+country: ireland
+description: Explore study options at Dublin City University in Dublin, Ireland. Check degree levels, requirements, fees and application dates with the university.
+verification:
+  status: unconfirmed
+  sourceUrls:
+    - https://github.com/Olcmyk/university-rankings-tracker/blob/main/2027%20QS%20World%20University%20Rankings%201.1%20(For%20qs.com).xlsx
+    - https://ror.org/04a1a1e81
+    - https://www.dcu.ie
+    - https://www.dcu.ie/sites/default/files/dcu_logo_web_0.png
+    - https://www.qs.com/insights/qs-world-university-rankings-2027-results-table-excel
+    - https://www.timeshighereducation.com/world-university-rankings/2027/world-ranking
+    - https://www.timeshighereducation.com/world-university-rankings/dublin-city-university
+    - https://www.topuniversities.com/rankings-release-summaries/world-university-rankings-2027-release-summary
+    - https://www.topuniversities.com/student-info/choosing-university/worlds-top-100-universities
+    - https://www.topuniversities.com/world-university-rankings
+  officialSourceUrls:
+    - https://www.dcu.ie
+logo: uni-ror-04a1a1e81.webp
+university:
+  city: Dublin
+  rankings:
+    - system: the
+      rank: =284
+      rankNumber: 284
+      year: 2027
+      source: https://www.timeshighereducation.com/world-university-rankings/dublin-city-university

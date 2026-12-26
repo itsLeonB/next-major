@@ -1,0 +1,27 @@
+name: Universiti Sains Malaysia (USM)
+website: https://www.usm.my
+country: malaysia
+description: Explore study options at Universiti Sains Malaysia (USM) in George Town, Malaysia. Check degree levels, requirements, fees and application dates with the university.
+verification:
+  status: unconfirmed
+  sourceUrls:
+    - https://github.com/Olcmyk/university-rankings-tracker/blob/main/2027%20QS%20World%20University%20Rankings%201.1%20(For%20qs.com).xlsx
+    - https://ror.org/02rgb2k63
+    - https://www.qs.com/insights/qs-world-university-rankings-2027-results-table-excel
+    - https://www.timeshighereducation.com/world-university-rankings/2027/world-ranking
+    - https://www.topuniversities.com/rankings-release-summaries/world-university-rankings-2027-release-summary
+    - https://www.topuniversities.com/student-info/choosing-university/worlds-top-100-universities
+    - https://www.topuniversities.com/world-university-rankings
+    - https://www.usm.my
+    - https://www.usm.my/images/logo/favicon/favicon.png
+  officialSourceUrls:
+    - https://www.usm.my
+logo: uni-ror-02rgb2k63.webp
+university:
+  city: George Town
+  rankings:
+    - system: qs
+      rank: =128
+      rankNumber: 128
+      year: 2027
+      source: https://www.topuniversities.com/world-university-rankings

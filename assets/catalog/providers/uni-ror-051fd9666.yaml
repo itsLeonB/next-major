@@ -1,0 +1,28 @@
+name: Case Western Reserve University
+website: https://case.edu
+country: usa
+description: Explore study options at Case Western Reserve University in Cleveland, United States. Check degree levels, requirements, fees and application dates with the university.
+verification:
+  status: unconfirmed
+  sourceUrls:
+    - https://case.edu
+    - https://dudbm6bcnmy8e.cloudfront.net/cwru/img/Breakthrough-Point-CWRU-logo-color.svg
+    - https://github.com/Olcmyk/university-rankings-tracker/blob/main/2027%20QS%20World%20University%20Rankings%201.1%20(For%20qs.com).xlsx
+    - https://ror.org/051fd9666
+    - https://www.qs.com/insights/qs-world-university-rankings-2027-results-table-excel
+    - https://www.timeshighereducation.com/world-university-rankings/2027/world-ranking
+    - https://www.timeshighereducation.com/world-university-rankings/case-western-reserve-university
+    - https://www.topuniversities.com/rankings-release-summaries/world-university-rankings-2027-release-summary
+    - https://www.topuniversities.com/student-info/choosing-university/worlds-top-100-universities
+    - https://www.topuniversities.com/world-university-rankings
+  officialSourceUrls:
+    - https://case.edu
+logo: uni-ror-051fd9666.webp
+university:
+  city: Cleveland
+  rankings:
+    - system: the
+      rank: =147
+      rankNumber: 147
+      year: 2027
+      source: https://www.timeshighereducation.com/world-university-rankings/case-western-reserve-university

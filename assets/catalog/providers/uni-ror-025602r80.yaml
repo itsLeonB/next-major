@@ -1,0 +1,28 @@
+name: Sant’Anna School of Advanced Studies – Pisa
+website: https://www.santannapisa.it
+country: italy
+description: Explore study options at Sant’Anna School of Advanced Studies – Pisa in Pisa, Italy. Check degree levels, requirements, fees and application dates with the university.
+verification:
+  status: unconfirmed
+  sourceUrls:
+    - https://github.com/Olcmyk/university-rankings-tracker/blob/main/2027%20QS%20World%20University%20Rankings%201.1%20(For%20qs.com).xlsx
+    - https://ror.org/025602r80
+    - https://www.qs.com/insights/qs-world-university-rankings-2027-results-table-excel
+    - https://www.santannapisa.it
+    - https://www.timeshighereducation.com/cms-academic/sites/default/files/styles/medium/public/2025-12/PNG_sant%27anna_logo_inglese-01.png?itok=7ZdSFV1a
+    - https://www.timeshighereducation.com/world-university-rankings/2027/world-ranking
+    - https://www.timeshighereducation.com/world-university-rankings/santanna-school-advanced-studies-pisa
+    - https://www.topuniversities.com/rankings-release-summaries/world-university-rankings-2027-release-summary
+    - https://www.topuniversities.com/student-info/choosing-university/worlds-top-100-universities
+    - https://www.topuniversities.com/world-university-rankings
+  officialSourceUrls:
+    - https://www.santannapisa.it
+logo: uni-ror-025602r80.webp
+university:
+  city: Pisa
+  rankings:
+    - system: the
+      rank: =257
+      rankNumber: 257
+      year: 2027
+      source: https://www.timeshighereducation.com/world-university-rankings/santanna-school-advanced-studies-pisa

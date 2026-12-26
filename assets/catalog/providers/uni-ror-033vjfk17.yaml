@@ -1,0 +1,33 @@
+name: Wuhan University
+website: https://www.whu.edu.cn
+country: china
+description: Explore study options at Wuhan University in Wuhan, China. Check degree levels, requirements, fees and application dates with the university.
+verification:
+  status: unconfirmed
+  sourceUrls:
+    - https://github.com/Olcmyk/university-rankings-tracker/blob/main/2027%20QS%20World%20University%20Rankings%201.1%20(For%20qs.com).xlsx
+    - https://ror.org/033vjfk17
+    - https://www.qs.com/insights/qs-world-university-rankings-2027-results-table-excel
+    - https://www.timeshighereducation.com/world-university-rankings/2027/world-ranking
+    - https://www.timeshighereducation.com/world-university-rankings/wuhan-university
+    - https://www.topuniversities.com/rankings-release-summaries/world-university-rankings-2027-release-summary
+    - https://www.topuniversities.com/student-info/choosing-university/worlds-top-100-universities
+    - https://www.topuniversities.com/world-university-rankings
+    - https://www.whu.edu.cn
+    - https://www.whu.edu.cn/new2024/js/logo.png
+  officialSourceUrls:
+    - https://www.whu.edu.cn
+logo: uni-ror-033vjfk17.webp
+university:
+  city: Wuhan
+  rankings:
+    - system: qs
+      rank: =165
+      rankNumber: 165
+      year: 2027
+      source: https://www.topuniversities.com/world-university-rankings
+    - system: the
+      rank: =121
+      rankNumber: 121
+      year: 2027
+      source: https://www.timeshighereducation.com/world-university-rankings/wuhan-university

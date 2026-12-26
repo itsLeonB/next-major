@@ -1,0 +1,34 @@
+name: UCL
+website: https://www.ucl.ac.uk/
+country: uk
+description: Explore study options at UCL in London, United Kingdom. Check programmes, entry requirements, fees, and application dates on the university website.
+verification:
+  status: unconfirmed
+  sourceUrls:
+    - https://github.com/Olcmyk/university-rankings-tracker/blob/main/2027%20QS%20World%20University%20Rankings%201.1%20(For%20qs.com).xlsx
+    - https://ror.org/02jx3x895
+    - https://www.qs.com/insights/qs-world-university-rankings-2027-results-table-excel
+    - https://www.timeshighereducation.com/world-university-rankings/2027/world-ranking
+    - https://www.timeshighereducation.com/world-university-rankings/ucl
+    - https://www.topuniversities.com/rankings-release-summaries/world-university-rankings-2027-release-summary
+    - https://www.topuniversities.com/sites/default/files/260707042429am454699UCL-Logo200x200-RGB-48x48.jpg
+    - https://www.topuniversities.com/student-info/choosing-university/worlds-top-100-universities
+    - https://www.topuniversities.com/universities/ucl
+    - https://www.topuniversities.com/world-university-rankings
+    - https://www.ucl.ac.uk/
+  officialSourceUrls:
+    - https://www.ucl.ac.uk/
+logo: qs-ucl.jpg
+university:
+  city: London
+  rankings:
+    - system: qs
+      rank: =8
+      rankNumber: 8
+      year: 2027
+      source: https://www.topuniversities.com/universities/ucl
+    - system: the
+      rank: =17
+      rankNumber: 17
+      year: 2027
+      source: https://www.timeshighereducation.com/world-university-rankings/ucl

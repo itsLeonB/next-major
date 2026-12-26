@@ -1,0 +1,34 @@
+name: The University of Auckland
+website: https://www.auckland.ac.nz/en.html
+country: newzealand
+description: Explore study options at The University of Auckland in Auckland, New Zealand. Check programmes, entry requirements, fees, and application dates on the university website.
+verification:
+  status: unconfirmed
+  sourceUrls:
+    - https://github.com/Olcmyk/university-rankings-tracker/blob/main/2027%20QS%20World%20University%20Rankings%201.1%20(For%20qs.com).xlsx
+    - https://ror.org/03b94tp07
+    - https://www.auckland.ac.nz/en.html
+    - https://www.qs.com/insights/qs-world-university-rankings-2027-results-table-excel
+    - https://www.timeshighereducation.com/world-university-rankings/2027/world-ranking
+    - https://www.timeshighereducation.com/world-university-rankings/university-auckland
+    - https://www.topuniversities.com/rankings-release-summaries/world-university-rankings-2027-release-summary
+    - https://www.topuniversities.com/sites/default/files/260619030343am832549Square-logo-48x48.jpg
+    - https://www.topuniversities.com/student-info/choosing-university/worlds-top-100-universities
+    - https://www.topuniversities.com/universities/university-auckland
+    - https://www.topuniversities.com/world-university-rankings
+  officialSourceUrls:
+    - https://www.auckland.ac.nz/en.html
+logo: qs-university-auckland.jpg
+university:
+  city: Auckland
+  rankings:
+    - system: qs
+      rank: "67"
+      rankNumber: 67
+      year: 2027
+      source: https://www.topuniversities.com/universities/university-auckland
+    - system: the
+      rank: =168
+      rankNumber: 168
+      year: 2027
+      source: https://www.timeshighereducation.com/world-university-rankings/university-auckland

@@ -1,0 +1,28 @@
+name: Northeastern University, US
+website: https://www.northeastern.edu/
+country: usa
+description: Explore study options at Northeastern University, US in Boston, United States. Check degree levels, requirements, fees and application dates with the university.
+verification:
+  status: unconfirmed
+  sourceUrls:
+    - https://github.com/Olcmyk/university-rankings-tracker/blob/main/2027%20QS%20World%20University%20Rankings%201.1%20(For%20qs.com).xlsx
+    - https://ror.org/04t5xt781
+    - https://upload.wikimedia.org/wikipedia/commons/0/02/Northeastern_Wordmark.svg
+    - https://www.northeastern.edu/
+    - https://www.qs.com/insights/qs-world-university-rankings-2027-results-table-excel
+    - https://www.timeshighereducation.com/world-university-rankings/2027/world-ranking
+    - https://www.timeshighereducation.com/world-university-rankings/northeastern-university-us
+    - https://www.topuniversities.com/rankings-release-summaries/world-university-rankings-2027-release-summary
+    - https://www.topuniversities.com/student-info/choosing-university/worlds-top-100-universities
+    - https://www.topuniversities.com/world-university-rankings
+  officialSourceUrls:
+    - https://www.northeastern.edu/
+logo: uni-ror-04t5xt781.webp
+university:
+  city: Boston
+  rankings:
+    - system: the
+      rank: =254
+      rankNumber: 254
+      year: 2027
+      source: https://www.timeshighereducation.com/world-university-rankings/northeastern-university-us

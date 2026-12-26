@@ -1,0 +1,33 @@
+name: Queensland University of Technology (QUT)
+website: https://www.qut.edu.au/
+country: australia
+description: Explore study options at Queensland University of Technology (QUT) in Brisbane, Australia. Check degree levels, requirements, fees and application dates with the university.
+verification:
+  status: unconfirmed
+  sourceUrls:
+    - https://github.com/Olcmyk/university-rankings-tracker/blob/main/2027%20QS%20World%20University%20Rankings%201.1%20(For%20qs.com).xlsx
+    - https://ror.org/03pnv4752
+    - https://www.qs.com/insights/qs-world-university-rankings-2027-results-table-excel
+    - https://www.qut.edu.au/
+    - https://www.timeshighereducation.com/cms-academic/sites/default/files/styles/medium/public/migrated_institution_logos/queensland-university-of-technology-logo.png?itok=O4v0Ow0a
+    - https://www.timeshighereducation.com/world-university-rankings/2027/world-ranking
+    - https://www.timeshighereducation.com/world-university-rankings/queensland-university-technology
+    - https://www.topuniversities.com/rankings-release-summaries/world-university-rankings-2027-release-summary
+    - https://www.topuniversities.com/student-info/choosing-university/worlds-top-100-universities
+    - https://www.topuniversities.com/world-university-rankings
+  officialSourceUrls:
+    - https://www.qut.edu.au/
+logo: uni-ror-03pnv4752.webp
+university:
+  city: Brisbane
+  rankings:
+    - system: qs
+      rank: "240"
+      rankNumber: 240
+      year: 2027
+      source: https://www.topuniversities.com/world-university-rankings
+    - system: the
+      rank: =222
+      rankNumber: 222
+      year: 2027
+      source: https://www.timeshighereducation.com/world-university-rankings/queensland-university-technology

@@ -1,0 +1,33 @@
+name: Vrije Universiteit Amsterdam
+website: https://vu.nl/
+country: netherlands
+description: Explore study options at Vrije Universiteit Amsterdam in Amsterdam, Netherlands. Check degree levels, requirements, fees and application dates with the university.
+verification:
+  status: unconfirmed
+  sourceUrls:
+    - https://github.com/Olcmyk/university-rankings-tracker/blob/main/2027%20QS%20World%20University%20Rankings%201.1%20(For%20qs.com).xlsx
+    - https://ror.org/008xxew50
+    - https://vu.nl/
+    - https://www.google.com/s2/favicons?domain=vu.nl&sz=128
+    - https://www.qs.com/insights/qs-world-university-rankings-2027-results-table-excel
+    - https://www.timeshighereducation.com/world-university-rankings/2027/world-ranking
+    - https://www.timeshighereducation.com/world-university-rankings/vrije-universiteit-amsterdam
+    - https://www.topuniversities.com/rankings-release-summaries/world-university-rankings-2027-release-summary
+    - https://www.topuniversities.com/student-info/choosing-university/worlds-top-100-universities
+    - https://www.topuniversities.com/world-university-rankings
+  officialSourceUrls:
+    - https://vu.nl/
+logo: uni-ror-008xxew50.webp
+university:
+  city: Amsterdam
+  rankings:
+    - system: qs
+      rank: =185
+      rankNumber: 185
+      year: 2027
+      source: https://www.topuniversities.com/world-university-rankings
+    - system: the
+      rank: =176
+      rankNumber: 176
+      year: 2027
+      source: https://www.timeshighereducation.com/world-university-rankings/vrije-universiteit-amsterdam

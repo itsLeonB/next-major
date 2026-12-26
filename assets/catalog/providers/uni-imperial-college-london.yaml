@@ -1,0 +1,34 @@
+name: Imperial College London
+website: https://www.imperial.ac.uk/
+country: uk
+description: Explore study options at Imperial College London in London, United Kingdom. Check programmes, entry requirements, fees, and application dates on the university website.
+verification:
+  status: unconfirmed
+  sourceUrls:
+    - https://github.com/Olcmyk/university-rankings-tracker/blob/main/2027%20QS%20World%20University%20Rankings%201.1%20(For%20qs.com).xlsx
+    - https://ror.org/041kmwe10
+    - https://www.imperial.ac.uk/
+    - https://www.qs.com/insights/qs-world-university-rankings-2027-results-table-excel
+    - https://www.timeshighereducation.com/world-university-rankings/2027/world-ranking
+    - https://www.timeshighereducation.com/world-university-rankings/imperial-college-london
+    - https://www.topuniversities.com/rankings-release-summaries/world-university-rankings-2027-release-summary
+    - https://www.topuniversities.com/sites/default/files/240430033452pm869301QS-Imperial-Logo-white-text-blue-background-48x48.jpg
+    - https://www.topuniversities.com/student-info/choosing-university/worlds-top-100-universities
+    - https://www.topuniversities.com/universities/imperial-college-london
+    - https://www.topuniversities.com/world-university-rankings
+  officialSourceUrls:
+    - https://www.imperial.ac.uk/
+logo: qs-imperial-college-london.jpg
+university:
+  city: London
+  rankings:
+    - system: qs
+      rank: =2
+      rankNumber: 2
+      year: 2027
+      source: https://www.topuniversities.com/universities/imperial-college-london
+    - system: the
+      rank: "8"
+      rankNumber: 8
+      year: 2027
+      source: https://www.timeshighereducation.com/world-university-rankings/imperial-college-london

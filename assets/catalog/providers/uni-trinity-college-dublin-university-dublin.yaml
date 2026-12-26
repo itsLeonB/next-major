@@ -1,0 +1,34 @@
+name: Trinity College Dublin, The University of Dublin
+website: https://www.tcd.ie/
+country: ireland
+description: Explore study options at Trinity College Dublin, The University of Dublin in Dublin, Ireland. Check programmes, entry requirements, fees, and application dates on the university website.
+verification:
+  status: unconfirmed
+  sourceUrls:
+    - https://github.com/Olcmyk/university-rankings-tracker/blob/main/2027%20QS%20World%20University%20Rankings%201.1%20(For%20qs.com).xlsx
+    - https://ror.org/02tyrky19
+    - https://www.qs.com/insights/qs-world-university-rankings-2027-results-table-excel
+    - https://www.tcd.ie/
+    - https://www.timeshighereducation.com/world-university-rankings/2027/world-ranking
+    - https://www.timeshighereducation.com/world-university-rankings/trinity-college-dublin
+    - https://www.topuniversities.com/rankings-release-summaries/world-university-rankings-2027-release-summary
+    - https://www.topuniversities.com/sites/default/files/trinity-college-dublin-the-university-of-dublin_167_small.jpg
+    - https://www.topuniversities.com/student-info/choosing-university/worlds-top-100-universities
+    - https://www.topuniversities.com/universities/trinity-college-dublin-university-dublin
+    - https://www.topuniversities.com/world-university-rankings
+  officialSourceUrls:
+    - https://www.tcd.ie/
+logo: qs-trinity-college-dublin-university-dublin.jpg
+university:
+  city: Dublin
+  rankings:
+    - system: qs
+      rank: "75"
+      rankNumber: 75
+      year: 2027
+      source: https://www.topuniversities.com/universities/trinity-college-dublin-university-dublin
+    - system: the
+      rank: =171
+      rankNumber: 171
+      year: 2027
+      source: https://www.timeshighereducation.com/world-university-rankings/trinity-college-dublin

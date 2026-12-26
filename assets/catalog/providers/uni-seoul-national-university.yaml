@@ -1,0 +1,34 @@
+name: Seoul National University
+website: https://en.snu.ac.kr/
+country: korea
+description: Explore study options at Seoul National University in Seoul, South Korea. Check programmes, entry requirements, fees, and application dates on the university website.
+verification:
+  status: unconfirmed
+  sourceUrls:
+    - https://en.snu.ac.kr/
+    - https://github.com/Olcmyk/university-rankings-tracker/blob/main/2027%20QS%20World%20University%20Rankings%201.1%20(For%20qs.com).xlsx
+    - https://ror.org/04h9pn542
+    - https://www.qs.com/insights/qs-world-university-rankings-2027-results-table-excel
+    - https://www.timeshighereducation.com/world-university-rankings/2027/world-ranking
+    - https://www.timeshighereducation.com/world-university-rankings/seoul-national-university
+    - https://www.topuniversities.com/rankings-release-summaries/world-university-rankings-2027-release-summary
+    - https://www.topuniversities.com/sites/default/files/graduate-school-of-business-seoul-national-university_553_small.jpg
+    - https://www.topuniversities.com/student-info/choosing-university/worlds-top-100-universities
+    - https://www.topuniversities.com/universities/seoul-national-university
+    - https://www.topuniversities.com/world-university-rankings
+  officialSourceUrls:
+    - https://en.snu.ac.kr/
+logo: qs-seoul-national-university.jpg
+university:
+  city: Seoul
+  rankings:
+    - system: qs
+      rank: "38"
+      rankNumber: 38
+      year: 2027
+      source: https://www.topuniversities.com/universities/seoul-national-university
+    - system: the
+      rank: "56"
+      rankNumber: 56
+      year: 2027
+      source: https://www.timeshighereducation.com/world-university-rankings/seoul-national-university

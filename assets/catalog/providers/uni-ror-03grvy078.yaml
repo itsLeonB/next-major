@@ -1,0 +1,33 @@
+name: University of Minnesota (System)
+website: https://twin-cities.umn.edu/
+country: usa
+description: Explore study options at University of Minnesota (System) in Minneapolis, United States. Check degree levels, requirements, fees and application dates with the university.
+verification:
+  status: unconfirmed
+  sourceUrls:
+    - https://github.com/Olcmyk/university-rankings-tracker/blob/main/2027%20QS%20World%20University%20Rankings%201.1%20(For%20qs.com).xlsx
+    - https://ror.org/03grvy078
+    - https://twin-cities.umn.edu/
+    - https://www.qs.com/insights/qs-world-university-rankings-2027-results-table-excel
+    - https://www.timeshighereducation.com/world-university-rankings/2027/world-ranking
+    - https://www.timeshighereducation.com/world-university-rankings/university-minnesota
+    - https://www.topuniversities.com/rankings-release-summaries/world-university-rankings-2027-release-summary
+    - https://www.topuniversities.com/sites/default/files/profiles/logos/university-of-minnesota_408_large.jpg
+    - https://www.topuniversities.com/student-info/choosing-university/worlds-top-100-universities
+    - https://www.topuniversities.com/world-university-rankings
+  officialSourceUrls:
+    - https://twin-cities.umn.edu/
+logo: uni-ror-03grvy078.webp
+university:
+  city: Minneapolis
+  rankings:
+    - system: qs
+      rank: =255
+      rankNumber: 255
+      year: 2027
+      source: https://www.topuniversities.com/world-university-rankings
+    - system: the
+      rank: "88"
+      rankNumber: 88
+      year: 2027
+      source: https://www.timeshighereducation.com/world-university-rankings/university-minnesota

@@ -1,0 +1,34 @@
+name: Institute of Science Tokyo
+website: https://www.isct.ac.jp/en
+country: japan
+description: Explore study options at Institute of Science Tokyo in Tokyo, Japan. Check programmes, entry requirements, fees, and application dates on the university website.
+verification:
+  status: unconfirmed
+  sourceUrls:
+    - https://github.com/Olcmyk/university-rankings-tracker/blob/main/2027%20QS%20World%20University%20Rankings%201.1%20(For%20qs.com).xlsx
+    - https://ror.org/05dqf9946
+    - https://www.isct.ac.jp/en
+    - https://www.qs.com/insights/qs-world-university-rankings-2027-results-table-excel
+    - https://www.timeshighereducation.com/world-university-rankings/2027/world-ranking
+    - https://www.timeshighereducation.com/world-university-rankings/institute-science-tokyo
+    - https://www.topuniversities.com/rankings-release-summaries/world-university-rankings-2027-release-summary
+    - https://www.topuniversities.com/sites/default/files/250205060513am175429Icon-for-Instagram%2C-Treads%2C-Facebook-320px-48x48.jpg
+    - https://www.topuniversities.com/student-info/choosing-university/worlds-top-100-universities
+    - https://www.topuniversities.com/universities/institute-science-tokyo
+    - https://www.topuniversities.com/world-university-rankings
+  officialSourceUrls:
+    - https://www.isct.ac.jp/en
+logo: qs-institute-science-tokyo.jpg
+university:
+  city: Tokyo
+  rankings:
+    - system: qs
+      rank: =97
+      rankNumber: 97
+      year: 2027
+      source: https://www.topuniversities.com/universities/institute-science-tokyo
+    - system: the
+      rank: =185
+      rankNumber: 185
+      year: 2027
+      source: https://www.timeshighereducation.com/world-university-rankings/institute-science-tokyo

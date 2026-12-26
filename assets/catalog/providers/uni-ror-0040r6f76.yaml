@@ -1,0 +1,27 @@
+name: Victoria University of Wellington
+website: https://www.wgtn.ac.nz/
+country: newzealand
+description: Explore study options at Victoria University of Wellington in Wellington, New Zealand. Check degree levels, requirements, fees and application dates with the university.
+verification:
+  status: unconfirmed
+  sourceUrls:
+    - https://github.com/Olcmyk/university-rankings-tracker/blob/main/2027%20QS%20World%20University%20Rankings%201.1%20(For%20qs.com).xlsx
+    - https://ror.org/0040r6f76
+    - https://www.qs.com/insights/qs-world-university-rankings-2027-results-table-excel
+    - https://www.timeshighereducation.com/world-university-rankings/2027/world-ranking
+    - https://www.topuniversities.com/rankings-release-summaries/world-university-rankings-2027-release-summary
+    - https://www.topuniversities.com/sites/default/files/profiles/logos/victoria-university-of-wellington_592560cf2aeae70239af4d0f_large.jpg
+    - https://www.topuniversities.com/student-info/choosing-university/worlds-top-100-universities
+    - https://www.topuniversities.com/world-university-rankings
+    - https://www.wgtn.ac.nz/
+  officialSourceUrls:
+    - https://www.wgtn.ac.nz/
+logo: uni-ror-0040r6f76.webp
+university:
+  city: Wellington
+  rankings:
+    - system: qs
+      rank: =241
+      rankNumber: 241
+      year: 2027
+      source: https://www.topuniversities.com/world-university-rankings

@@ -1,0 +1,33 @@
+name: University of Gothenburg
+website: https://www.gu.se
+country: sweden
+description: Explore study options at University of Gothenburg in Gothenburg, Sweden. Check degree levels, requirements, fees and application dates with the university.
+verification:
+  status: unconfirmed
+  sourceUrls:
+    - https://github.com/Olcmyk/university-rankings-tracker/blob/main/2027%20QS%20World%20University%20Rankings%201.1%20(For%20qs.com).xlsx
+    - https://ror.org/01tm6cn81
+    - https://www.gu.se
+    - https://www.gu.se/profiles/contrib/gu_profile/themes/custom/gu_base_theme/images/svgs/logo-sv.svg
+    - https://www.qs.com/insights/qs-world-university-rankings-2027-results-table-excel
+    - https://www.timeshighereducation.com/world-university-rankings/2027/world-ranking
+    - https://www.timeshighereducation.com/world-university-rankings/university-gothenburg
+    - https://www.topuniversities.com/rankings-release-summaries/world-university-rankings-2027-release-summary
+    - https://www.topuniversities.com/student-info/choosing-university/worlds-top-100-universities
+    - https://www.topuniversities.com/world-university-rankings
+  officialSourceUrls:
+    - https://www.gu.se
+logo: uni-ror-01tm6cn81.webp
+university:
+  city: Gothenburg
+  rankings:
+    - system: qs
+      rank: "225"
+      rankNumber: 225
+      year: 2027
+      source: https://www.topuniversities.com/world-university-rankings
+    - system: the
+      rank: =219
+      rankNumber: 219
+      year: 2027
+      source: https://www.timeshighereducation.com/world-university-rankings/university-gothenburg

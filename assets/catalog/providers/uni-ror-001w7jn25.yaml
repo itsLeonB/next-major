@@ -1,0 +1,28 @@
+name: Charité – Universitätsmedizin Berlin
+website: https://www.charite.de
+country: germany
+description: Explore study options at Charité – Universitätsmedizin Berlin in Berlin, Germany. Check degree levels, requirements, fees and application dates with the university.
+verification:
+  status: unconfirmed
+  sourceUrls:
+    - https://github.com/Olcmyk/university-rankings-tracker/blob/main/2027%20QS%20World%20University%20Rankings%201.1%20(For%20qs.com).xlsx
+    - https://ror.org/001w7jn25
+    - https://upload.wikimedia.org/wikipedia/commons/5/51/Logo_Charite.svg
+    - https://www.charite.de
+    - https://www.qs.com/insights/qs-world-university-rankings-2027-results-table-excel
+    - https://www.timeshighereducation.com/world-university-rankings/2027/world-ranking
+    - https://www.timeshighereducation.com/world-university-rankings/charite-universitatsmedizin-berlin
+    - https://www.topuniversities.com/rankings-release-summaries/world-university-rankings-2027-release-summary
+    - https://www.topuniversities.com/student-info/choosing-university/worlds-top-100-universities
+    - https://www.topuniversities.com/world-university-rankings
+  officialSourceUrls:
+    - https://www.charite.de
+logo: uni-ror-001w7jn25.webp
+university:
+  city: Berlin
+  rankings:
+    - system: the
+      rank: "94"
+      rankNumber: 94
+      year: 2027
+      source: https://www.timeshighereducation.com/world-university-rankings/charite-universitatsmedizin-berlin

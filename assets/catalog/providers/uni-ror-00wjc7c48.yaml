@@ -1,0 +1,27 @@
+name: University of Milan
+website: https://www.unimi.it
+country: italy
+description: Explore study options at University of Milan in Milan, Italy. Check degree levels, requirements, fees and application dates with the university.
+verification:
+  status: unconfirmed
+  sourceUrls:
+    - https://github.com/Olcmyk/university-rankings-tracker/blob/main/2027%20QS%20World%20University%20Rankings%201.1%20(For%20qs.com).xlsx
+    - https://ror.org/00wjc7c48
+    - https://www.google.com/s2/favicons?domain=www.unimi.it&sz=128
+    - https://www.qs.com/insights/qs-world-university-rankings-2027-results-table-excel
+    - https://www.timeshighereducation.com/world-university-rankings/2027/world-ranking
+    - https://www.topuniversities.com/rankings-release-summaries/world-university-rankings-2027-release-summary
+    - https://www.topuniversities.com/student-info/choosing-university/worlds-top-100-universities
+    - https://www.topuniversities.com/world-university-rankings
+    - https://www.unimi.it
+  officialSourceUrls:
+    - https://www.unimi.it
+logo: uni-ror-00wjc7c48.webp
+university:
+  city: Milan
+  rankings:
+    - system: qs
+      rank: =270
+      rankNumber: 270
+      year: 2027
+      source: https://www.topuniversities.com/world-university-rankings

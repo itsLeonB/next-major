@@ -1,9 +1,34 @@
 name: Peking University
 website: https://english.pku.edu.cn/
 country: china
+description: Explore study options at Peking University in Beijing, China. Check programmes, entry requirements, fees, and application dates on the university website.
 verification:
   status: unconfirmed
   sourceUrls:
     - https://english.pku.edu.cn/
-  officialSourceUrls: []
-university: {}
+    - https://github.com/Olcmyk/university-rankings-tracker/blob/main/2027%20QS%20World%20University%20Rankings%201.1%20(For%20qs.com).xlsx
+    - https://ror.org/02v51f717
+    - https://www.qs.com/insights/qs-world-university-rankings-2027-results-table-excel
+    - https://www.timeshighereducation.com/world-university-rankings/2027/world-ranking
+    - https://www.timeshighereducation.com/world-university-rankings/peking-university
+    - https://www.topuniversities.com/rankings-release-summaries/world-university-rankings-2027-release-summary
+    - https://www.topuniversities.com/sites/default/files/peking-university_50_small.jpg
+    - https://www.topuniversities.com/student-info/choosing-university/worlds-top-100-universities
+    - https://www.topuniversities.com/universities/peking-university
+    - https://www.topuniversities.com/world-university-rankings
+  officialSourceUrls:
+    - https://english.pku.edu.cn/
+logo: qs-peking-university.jpg
+university:
+  city: Beijing
+  rankings:
+    - system: qs
+      rank: "13"
+      rankNumber: 13
+      year: 2027
+      source: https://www.topuniversities.com/universities/peking-university
+    - system: the
+      rank: "13"
+      rankNumber: 13
+      year: 2027
+      source: https://www.timeshighereducation.com/world-university-rankings/peking-university

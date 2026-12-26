@@ -1,0 +1,28 @@
+name: Ulm University
+website: https://www.uni-ulm.de
+country: germany
+description: Explore study options at Ulm University in Ulm, Germany. Check degree levels, requirements, fees and application dates with the university.
+verification:
+  status: unconfirmed
+  sourceUrls:
+    - https://github.com/Olcmyk/university-rankings-tracker/blob/main/2027%20QS%20World%20University%20Rankings%201.1%20(For%20qs.com).xlsx
+    - https://ror.org/032000t02
+    - https://www.qs.com/insights/qs-world-university-rankings-2027-results-table-excel
+    - https://www.timeshighereducation.com/world-university-rankings/2027/world-ranking
+    - https://www.timeshighereducation.com/world-university-rankings/ulm-university
+    - https://www.topuniversities.com/rankings-release-summaries/world-university-rankings-2027-release-summary
+    - https://www.topuniversities.com/student-info/choosing-university/worlds-top-100-universities
+    - https://www.topuniversities.com/world-university-rankings
+    - https://www.uni-ulm.de
+    - https://www.uni-ulm.de/_assets/a92153751098915699a1afa17e77f864/Images/logo-uni-ulm.svg?1795013679
+  officialSourceUrls:
+    - https://www.uni-ulm.de
+logo: uni-ror-032000t02.webp
+university:
+  city: Ulm
+  rankings:
+    - system: the
+      rank: =239
+      rankNumber: 239
+      year: 2027
+      source: https://www.timeshighereducation.com/world-university-rankings/ulm-university

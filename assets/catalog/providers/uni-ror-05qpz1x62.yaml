@@ -1,0 +1,28 @@
+name: Friedrich Schiller University Jena
+website: https://www.uni-jena.de/en
+country: germany
+description: Explore study options at Friedrich Schiller University Jena in Jena, Germany. Check degree levels, requirements, fees and application dates with the university.
+verification:
+  status: unconfirmed
+  sourceUrls:
+    - https://github.com/Olcmyk/university-rankings-tracker/blob/main/2027%20QS%20World%20University%20Rankings%201.1%20(For%20qs.com).xlsx
+    - https://ror.org/05qpz1x62
+    - https://www.qs.com/insights/qs-world-university-rankings-2027-results-table-excel
+    - https://www.timeshighereducation.com/cms-academic/sites/default/files/styles/medium/public/migrated_institution_logos/uni-jena_logo_400x400.jpg?itok=_JddcTow
+    - https://www.timeshighereducation.com/world-university-rankings/2027/world-ranking
+    - https://www.timeshighereducation.com/world-university-rankings/friedrich-schiller-university-jena
+    - https://www.topuniversities.com/rankings-release-summaries/world-university-rankings-2027-release-summary
+    - https://www.topuniversities.com/student-info/choosing-university/worlds-top-100-universities
+    - https://www.topuniversities.com/world-university-rankings
+    - https://www.uni-jena.de/en
+  officialSourceUrls:
+    - https://www.uni-jena.de/en
+logo: uni-ror-05qpz1x62.webp
+university:
+  city: Jena
+  rankings:
+    - system: the
+      rank: "217"
+      rankNumber: 217
+      year: 2027
+      source: https://www.timeshighereducation.com/world-university-rankings/friedrich-schiller-university-jena

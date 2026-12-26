@@ -1,0 +1,33 @@
+name: Hong Kong Baptist University
+website: https://www.hkbu.edu.hk
+country: hongkong
+description: Explore study options at Hong Kong Baptist University in Hong Kong, Hong Kong SAR. Check degree levels, requirements, fees and application dates with the university.
+verification:
+  status: unconfirmed
+  sourceUrls:
+    - https://github.com/Olcmyk/university-rankings-tracker/blob/main/2027%20QS%20World%20University%20Rankings%201.1%20(For%20qs.com).xlsx
+    - https://ror.org/0145fw131
+    - https://www.hkbu.edu.hk
+    - https://www.hkbu.edu.hk/content/dam/hongkongbaptistuniversity/logo/hkbu/20210106_newLogo.svg
+    - https://www.qs.com/insights/qs-world-university-rankings-2027-results-table-excel
+    - https://www.timeshighereducation.com/world-university-rankings/2027/world-ranking
+    - https://www.timeshighereducation.com/world-university-rankings/hong-kong-baptist-university
+    - https://www.topuniversities.com/rankings-release-summaries/world-university-rankings-2027-release-summary
+    - https://www.topuniversities.com/student-info/choosing-university/worlds-top-100-universities
+    - https://www.topuniversities.com/world-university-rankings
+  officialSourceUrls:
+    - https://www.hkbu.edu.hk
+logo: uni-ror-0145fw131.webp
+university:
+  city: Hong Kong
+  rankings:
+    - system: qs
+      rank: "216"
+      rankNumber: 216
+      year: 2027
+      source: https://www.topuniversities.com/world-university-rankings
+    - system: the
+      rank: =205
+      rankNumber: 205
+      year: 2027
+      source: https://www.timeshighereducation.com/world-university-rankings/hong-kong-baptist-university

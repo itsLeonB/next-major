@@ -1,0 +1,34 @@
+name: Freie Universitaet Berlin
+website: https://www.fu-berlin.de/en/
+country: germany
+description: Explore study options at Freie Universitaet Berlin in Berlin, Germany. Check programmes, entry requirements, fees, and application dates on the university website.
+verification:
+  status: unconfirmed
+  sourceUrls:
+    - https://github.com/Olcmyk/university-rankings-tracker/blob/main/2027%20QS%20World%20University%20Rankings%201.1%20(For%20qs.com).xlsx
+    - https://ror.org/046ak2485
+    - https://www.fu-berlin.de/en/
+    - https://www.qs.com/insights/qs-world-university-rankings-2027-results-table-excel
+    - https://www.timeshighereducation.com/world-university-rankings/2027/world-ranking
+    - https://www.timeshighereducation.com/world-university-rankings/free-university-berlin
+    - https://www.topuniversities.com/rankings-release-summaries/world-university-rankings-2027-release-summary
+    - https://www.topuniversities.com/sites/default/files/freie-universitaet-berlin_215_small.jpg
+    - https://www.topuniversities.com/student-info/choosing-university/worlds-top-100-universities
+    - https://www.topuniversities.com/universities/freie-universitaet-berlin
+    - https://www.topuniversities.com/world-university-rankings
+  officialSourceUrls:
+    - https://www.fu-berlin.de/en/
+logo: qs-freie-universitaet-berlin.jpg
+university:
+  city: Berlin
+  rankings:
+    - system: qs
+      rank: =98
+      rankNumber: 98
+      year: 2027
+      source: https://www.topuniversities.com/universities/freie-universitaet-berlin
+    - system: the
+      rank: =113
+      rankNumber: 113
+      year: 2027
+      source: https://www.timeshighereducation.com/world-university-rankings/free-university-berlin

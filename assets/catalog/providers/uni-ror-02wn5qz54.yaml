@@ -1,0 +1,33 @@
+name: University of St Andrews
+website: https://www.st-andrews.ac.uk/
+country: uk
+description: Explore study options at University of St Andrews in St Andrews, United Kingdom. Check degree levels, requirements, fees and application dates with the university.
+verification:
+  status: unconfirmed
+  sourceUrls:
+    - https://github.com/Olcmyk/university-rankings-tracker/blob/main/2027%20QS%20World%20University%20Rankings%201.1%20(For%20qs.com).xlsx
+    - https://ror.org/02wn5qz54
+    - https://www.qs.com/insights/qs-world-university-rankings-2027-results-table-excel
+    - https://www.st-andrews.ac.uk/
+    - https://www.st-andrews.ac.uk/apple-touch-icon.png
+    - https://www.timeshighereducation.com/world-university-rankings/2027/world-ranking
+    - https://www.timeshighereducation.com/world-university-rankings/university-st-andrews
+    - https://www.topuniversities.com/rankings-release-summaries/world-university-rankings-2027-release-summary
+    - https://www.topuniversities.com/student-info/choosing-university/worlds-top-100-universities
+    - https://www.topuniversities.com/world-university-rankings
+  officialSourceUrls:
+    - https://www.st-andrews.ac.uk/
+logo: uni-ror-02wn5qz54.webp
+university:
+  city: St Andrews
+  rankings:
+    - system: qs
+      rank: =115
+      rankNumber: 115
+      year: 2027
+      source: https://www.topuniversities.com/world-university-rankings
+    - system: the
+      rank: =185
+      rankNumber: 185
+      year: 2027
+      source: https://www.timeshighereducation.com/world-university-rankings/university-st-andrews

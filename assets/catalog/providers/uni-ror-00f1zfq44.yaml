@@ -1,0 +1,28 @@
+name: Central South University
+website: https://www.csu.edu.cn
+country: china
+description: Explore study options at Central South University in Changsha, China. Check degree levels, requirements, fees and application dates with the university.
+verification:
+  status: unconfirmed
+  sourceUrls:
+    - https://github.com/Olcmyk/university-rankings-tracker/blob/main/2027%20QS%20World%20University%20Rankings%201.1%20(For%20qs.com).xlsx
+    - https://ror.org/00f1zfq44
+    - https://www.csu.edu.cn
+    - https://www.qs.com/insights/qs-world-university-rankings-2027-results-table-excel
+    - https://www.timeshighereducation.com/cms-academic/sites/default/files/styles/medium/public/2026-02/Logo.png?itok=fQ4HZ9vH
+    - https://www.timeshighereducation.com/world-university-rankings/2027/world-ranking
+    - https://www.timeshighereducation.com/world-university-rankings/central-south-university
+    - https://www.topuniversities.com/rankings-release-summaries/world-university-rankings-2027-release-summary
+    - https://www.topuniversities.com/student-info/choosing-university/worlds-top-100-universities
+    - https://www.topuniversities.com/world-university-rankings
+  officialSourceUrls:
+    - https://www.csu.edu.cn
+logo: uni-ror-00f1zfq44.webp
+university:
+  city: Changsha
+  rankings:
+    - system: the
+      rank: =277
+      rankNumber: 277
+      year: 2027
+      source: https://www.timeshighereducation.com/world-university-rankings/central-south-university

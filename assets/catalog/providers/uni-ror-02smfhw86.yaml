@@ -1,0 +1,28 @@
+name: Virginia Polytechnic Institute and State University
+website: https://www.vt.edu
+country: usa
+description: Explore study options at Virginia Polytechnic Institute and State University in Blacksburg, United States. Check degree levels, requirements, fees and application dates with the university.
+verification:
+  status: unconfirmed
+  sourceUrls:
+    - https://github.com/Olcmyk/university-rankings-tracker/blob/main/2027%20QS%20World%20University%20Rankings%201.1%20(For%20qs.com).xlsx
+    - https://ror.org/02smfhw86
+    - https://www.qs.com/insights/qs-world-university-rankings-2027-results-table-excel
+    - https://www.timeshighereducation.com/cms-academic/sites/default/files/styles/medium/public/migrated_institution_logos/vertical_vt_full_color_rgb46.jpg?itok=H1b2NNfy
+    - https://www.timeshighereducation.com/world-university-rankings/2027/world-ranking
+    - https://www.timeshighereducation.com/world-university-rankings/virginia-polytechnic-institute-and-state-university
+    - https://www.topuniversities.com/rankings-release-summaries/world-university-rankings-2027-release-summary
+    - https://www.topuniversities.com/student-info/choosing-university/worlds-top-100-universities
+    - https://www.topuniversities.com/world-university-rankings
+    - https://www.vt.edu
+  officialSourceUrls:
+    - https://www.vt.edu
+logo: uni-ror-02smfhw86.webp
+university:
+  city: Blacksburg
+  rankings:
+    - system: the
+      rank: =277
+      rankNumber: 277
+      year: 2027
+      source: https://www.timeshighereducation.com/world-university-rankings/virginia-polytechnic-institute-and-state-university

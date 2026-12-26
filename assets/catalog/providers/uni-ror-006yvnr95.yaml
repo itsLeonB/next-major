@@ -1,0 +1,28 @@
+name: Ahlia University
+website: https://www.ahlia.edu.bh
+country: bahrain
+description: Explore study options at Ahlia University in Manama, Bahrain. Check degree levels, requirements, fees and application dates with the university.
+verification:
+  status: unconfirmed
+  sourceUrls:
+    - https://github.com/Olcmyk/university-rankings-tracker/blob/main/2027%20QS%20World%20University%20Rankings%201.1%20(For%20qs.com).xlsx
+    - https://ror.org/006yvnr95
+    - https://www.ahlia.edu.bh
+    - https://www.qs.com/insights/qs-world-university-rankings-2027-results-table-excel
+    - https://www.timeshighereducation.com/cms-academic/sites/default/files/styles/medium/public/institution-logos/Good%20-%20Ahlia%20University.jpg?itok=K2KpQCiD
+    - https://www.timeshighereducation.com/world-university-rankings/2027/world-ranking
+    - https://www.timeshighereducation.com/world-university-rankings/ahlia-university
+    - https://www.topuniversities.com/rankings-release-summaries/world-university-rankings-2027-release-summary
+    - https://www.topuniversities.com/student-info/choosing-university/worlds-top-100-universities
+    - https://www.topuniversities.com/world-university-rankings
+  officialSourceUrls:
+    - https://www.ahlia.edu.bh
+logo: uni-ror-006yvnr95.webp
+university:
+  city: Manama
+  rankings:
+    - system: the
+      rank: =299
+      rankNumber: 299
+      year: 2027
+      source: https://www.timeshighereducation.com/world-university-rankings/ahlia-university

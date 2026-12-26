@@ -1,0 +1,33 @@
+name: Macquarie University (Sydney, Australia)
+website: https://www.mq.edu.au
+country: australia
+description: Explore study options at Macquarie University (Sydney, Australia) in Sydney, Australia. Check degree levels, requirements, fees and application dates with the university.
+verification:
+  status: unconfirmed
+  sourceUrls:
+    - https://github.com/Olcmyk/university-rankings-tracker/blob/main/2027%20QS%20World%20University%20Rankings%201.1%20(For%20qs.com).xlsx
+    - https://ror.org/01sf06y89
+    - https://www.google.com/s2/favicons?domain=www.mq.edu.au&sz=128
+    - https://www.mq.edu.au
+    - https://www.qs.com/insights/qs-world-university-rankings-2027-results-table-excel
+    - https://www.timeshighereducation.com/world-university-rankings/2027/world-ranking
+    - https://www.timeshighereducation.com/world-university-rankings/macquarie-university
+    - https://www.topuniversities.com/rankings-release-summaries/world-university-rankings-2027-release-summary
+    - https://www.topuniversities.com/student-info/choosing-university/worlds-top-100-universities
+    - https://www.topuniversities.com/world-university-rankings
+  officialSourceUrls:
+    - https://www.mq.edu.au
+logo: uni-ror-01sf06y89.webp
+university:
+  city: Sydney
+  rankings:
+    - system: qs
+      rank: =126
+      rankNumber: 126
+      year: 2027
+      source: https://www.topuniversities.com/world-university-rankings
+    - system: the
+      rank: =161
+      rankNumber: 161
+      year: 2027
+      source: https://www.timeshighereducation.com/world-university-rankings/macquarie-university

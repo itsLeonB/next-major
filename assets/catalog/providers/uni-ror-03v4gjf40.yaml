@@ -1,0 +1,33 @@
+name: Technische Universität Berlin (TU Berlin)
+website: https://www.tu.berlin
+country: germany
+description: Explore study options at Technische Universität Berlin (TU Berlin) in Berlin, Germany. Check degree levels, requirements, fees and application dates with the university.
+verification:
+  status: unconfirmed
+  sourceUrls:
+    - https://github.com/Olcmyk/university-rankings-tracker/blob/main/2027%20QS%20World%20University%20Rankings%201.1%20(For%20qs.com).xlsx
+    - https://ror.org/03v4gjf40
+    - https://www.qs.com/insights/qs-world-university-rankings-2027-results-table-excel
+    - https://www.static.tu.berlin/_assets/2ff76cde2126808ef662c87f1945ad8e/Images/Logos/tu-berlin-logo-long-red.svg
+    - https://www.timeshighereducation.com/world-university-rankings/2027/world-ranking
+    - https://www.timeshighereducation.com/world-university-rankings/technical-university-berlin
+    - https://www.topuniversities.com/rankings-release-summaries/world-university-rankings-2027-release-summary
+    - https://www.topuniversities.com/student-info/choosing-university/worlds-top-100-universities
+    - https://www.topuniversities.com/world-university-rankings
+    - https://www.tu.berlin
+  officialSourceUrls:
+    - https://www.tu.berlin
+logo: uni-ror-03v4gjf40.webp
+university:
+  city: Berlin
+  rankings:
+    - system: qs
+      rank: =158
+      rankNumber: 158
+      year: 2027
+      source: https://www.topuniversities.com/world-university-rankings
+    - system: the
+      rank: =171
+      rankNumber: 171
+      year: 2027
+      source: https://www.timeshighereducation.com/world-university-rankings/technical-university-berlin

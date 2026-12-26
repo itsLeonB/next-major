@@ -1,0 +1,33 @@
+name: McMaster University
+website: https://www.mcmaster.ca
+country: canada
+description: Explore study options at McMaster University in Hamilton, Canada. Check degree levels, requirements, fees and application dates with the university.
+verification:
+  status: unconfirmed
+  sourceUrls:
+    - https://github.com/Olcmyk/university-rankings-tracker/blob/main/2027%20QS%20World%20University%20Rankings%201.1%20(For%20qs.com).xlsx
+    - https://ror.org/02fa3aq29
+    - https://www.mcmaster.ca
+    - https://www.qs.com/insights/qs-world-university-rankings-2027-results-table-excel
+    - https://www.timeshighereducation.com/cms-academic/sites/default/files/styles/medium/public/2026-04/McMaster%20Logo%20%281%29_0.png?itok=F2Lkgrdq
+    - https://www.timeshighereducation.com/world-university-rankings/2027/world-ranking
+    - https://www.timeshighereducation.com/world-university-rankings/mcmaster-university
+    - https://www.topuniversities.com/rankings-release-summaries/world-university-rankings-2027-release-summary
+    - https://www.topuniversities.com/student-info/choosing-university/worlds-top-100-universities
+    - https://www.topuniversities.com/world-university-rankings
+  officialSourceUrls:
+    - https://www.mcmaster.ca
+logo: uni-ror-02fa3aq29.webp
+university:
+  city: Hamilton
+  rankings:
+    - system: qs
+      rank: =174
+      rankNumber: 174
+      year: 2027
+      source: https://www.topuniversities.com/world-university-rankings
+    - system: the
+      rank: =116
+      rankNumber: 116
+      year: 2027
+      source: https://www.timeshighereducation.com/world-university-rankings/mcmaster-university

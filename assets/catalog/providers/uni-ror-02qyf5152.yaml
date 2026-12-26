@@ -1,0 +1,27 @@
+name: Indian Institute of Technology Bombay (IITB)
+website: https://www.iitb.ac.in/
+country: india
+description: Explore study options at Indian Institute of Technology Bombay (IITB) in Mumbai, India. Check degree levels, requirements, fees and application dates with the university.
+verification:
+  status: unconfirmed
+  sourceUrls:
+    - https://github.com/Olcmyk/university-rankings-tracker/blob/main/2027%20QS%20World%20University%20Rankings%201.1%20(For%20qs.com).xlsx
+    - https://ror.org/02qyf5152
+    - https://www.iitb.ac.in/
+    - https://www.iitb.ac.in/sites/default/files/IITBLogo.png
+    - https://www.qs.com/insights/qs-world-university-rankings-2027-results-table-excel
+    - https://www.timeshighereducation.com/world-university-rankings/2027/world-ranking
+    - https://www.topuniversities.com/rankings-release-summaries/world-university-rankings-2027-release-summary
+    - https://www.topuniversities.com/student-info/choosing-university/worlds-top-100-universities
+    - https://www.topuniversities.com/world-university-rankings
+  officialSourceUrls:
+    - https://www.iitb.ac.in/
+logo: uni-ror-02qyf5152.webp
+university:
+  city: Mumbai
+  rankings:
+    - system: qs
+      rank: =134
+      rankNumber: 134
+      year: 2027
+      source: https://www.topuniversities.com/world-university-rankings

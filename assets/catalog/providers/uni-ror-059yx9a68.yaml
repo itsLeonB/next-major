@@ -1,0 +1,27 @@
+name: Universidad Nacional de Colombia
+website: https://unal.edu.co
+country: colombia
+description: Explore study options at Universidad Nacional de Colombia in Bogotá, Colombia. Check degree levels, requirements, fees and application dates with the university.
+verification:
+  status: unconfirmed
+  sourceUrls:
+    - https://github.com/Olcmyk/university-rankings-tracker/blob/main/2027%20QS%20World%20University%20Rankings%201.1%20(For%20qs.com).xlsx
+    - https://ror.org/059yx9a68
+    - https://unal.edu.co
+    - https://upload.wikimedia.org/wikipedia/commons/0/0a/Logotipo_de_la_Universidad_Nacional_de_Colombia.svg
+    - https://www.qs.com/insights/qs-world-university-rankings-2027-results-table-excel
+    - https://www.timeshighereducation.com/world-university-rankings/2027/world-ranking
+    - https://www.topuniversities.com/rankings-release-summaries/world-university-rankings-2027-release-summary
+    - https://www.topuniversities.com/student-info/choosing-university/worlds-top-100-universities
+    - https://www.topuniversities.com/world-university-rankings
+  officialSourceUrls:
+    - https://unal.edu.co
+logo: uni-ror-059yx9a68.webp
+university:
+  city: Bogotá
+  rankings:
+    - system: qs
+      rank: =293
+      rankNumber: 293
+      year: 2027
+      source: https://www.topuniversities.com/world-university-rankings

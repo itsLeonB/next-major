@@ -1,0 +1,27 @@
+name: Loughborough University
+website: https://www.lboro.ac.uk
+country: uk
+description: Explore study options at Loughborough University in Loughborough, United Kingdom. Check degree levels, requirements, fees and application dates with the university.
+verification:
+  status: unconfirmed
+  sourceUrls:
+    - https://github.com/Olcmyk/university-rankings-tracker/blob/main/2027%20QS%20World%20University%20Rankings%201.1%20(For%20qs.com).xlsx
+    - https://ror.org/04vg4w365
+    - https://www.lboro.ac.uk
+    - https://www.lboro.ac.uk/web-assets/shared/favicon/favicon-196x196.png
+    - https://www.qs.com/insights/qs-world-university-rankings-2027-results-table-excel
+    - https://www.timeshighereducation.com/world-university-rankings/2027/world-ranking
+    - https://www.topuniversities.com/rankings-release-summaries/world-university-rankings-2027-release-summary
+    - https://www.topuniversities.com/student-info/choosing-university/worlds-top-100-universities
+    - https://www.topuniversities.com/world-university-rankings
+  officialSourceUrls:
+    - https://www.lboro.ac.uk
+logo: uni-ror-04vg4w365.webp
+university:
+  city: Loughborough
+  rankings:
+    - system: qs
+      rank: "203"
+      rankNumber: 203
+      year: 2027
+      source: https://www.topuniversities.com/world-university-rankings

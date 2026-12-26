@@ -1,0 +1,28 @@
+name: Southern University of Science and Technology (SUSTech)
+website: https://sustech.edu.cn
+country: china
+description: Explore study options at Southern University of Science and Technology (SUSTech) in Shenzhen, China. Check degree levels, requirements, fees and application dates with the university.
+verification:
+  status: unconfirmed
+  sourceUrls:
+    - https://github.com/Olcmyk/university-rankings-tracker/blob/main/2027%20QS%20World%20University%20Rankings%201.1%20(For%20qs.com).xlsx
+    - https://ror.org/049tv2d57
+    - https://sustech.edu.cn
+    - https://sustech.edu.cn/static/images/sustech-logo-cn.png
+    - https://www.qs.com/insights/qs-world-university-rankings-2027-results-table-excel
+    - https://www.timeshighereducation.com/world-university-rankings/2027/world-ranking
+    - https://www.timeshighereducation.com/world-university-rankings/southern-university-science-and-technology-sustech
+    - https://www.topuniversities.com/rankings-release-summaries/world-university-rankings-2027-release-summary
+    - https://www.topuniversities.com/student-info/choosing-university/worlds-top-100-universities
+    - https://www.topuniversities.com/world-university-rankings
+  officialSourceUrls:
+    - https://sustech.edu.cn
+logo: uni-ror-049tv2d57.webp
+university:
+  city: Shenzhen
+  rankings:
+    - system: the
+      rank: =163
+      rankNumber: 163
+      year: 2027
+      source: https://www.timeshighereducation.com/world-university-rankings/southern-university-science-and-technology-sustech

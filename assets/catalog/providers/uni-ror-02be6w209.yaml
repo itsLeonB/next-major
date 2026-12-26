@@ -1,0 +1,33 @@
+name: Sapienza University of Rome
+website: https://www.uniroma1.it
+country: italy
+description: Explore study options at Sapienza University of Rome in Rome, Italy. Check degree levels, requirements, fees and application dates with the university.
+verification:
+  status: unconfirmed
+  sourceUrls:
+    - https://github.com/Olcmyk/university-rankings-tracker/blob/main/2027%20QS%20World%20University%20Rankings%201.1%20(For%20qs.com).xlsx
+    - https://ror.org/02be6w209
+    - https://upload.wikimedia.org/wikipedia/commons/0/0d/Uniroma1.svg
+    - https://www.qs.com/insights/qs-world-university-rankings-2027-results-table-excel
+    - https://www.timeshighereducation.com/world-university-rankings/2027/world-ranking
+    - https://www.timeshighereducation.com/world-university-rankings/sapienza-university-rome
+    - https://www.topuniversities.com/rankings-release-summaries/world-university-rankings-2027-release-summary
+    - https://www.topuniversities.com/student-info/choosing-university/worlds-top-100-universities
+    - https://www.topuniversities.com/world-university-rankings
+    - https://www.uniroma1.it
+  officialSourceUrls:
+    - https://www.uniroma1.it
+logo: uni-ror-02be6w209.webp
+university:
+  city: Rome
+  rankings:
+    - system: qs
+      rank: =111
+      rankNumber: 111
+      year: 2027
+      source: https://www.topuniversities.com/world-university-rankings
+    - system: the
+      rank: =147
+      rankNumber: 147
+      year: 2027
+      source: https://www.timeshighereducation.com/world-university-rankings/sapienza-university-rome

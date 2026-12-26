@@ -1,0 +1,33 @@
+name: United Arab Emirates University
+website: https://www.uaeu.ac.ae
+country: uae
+description: Explore study options at United Arab Emirates University in Al Ain, United Arab Emirates. Check degree levels, requirements, fees and application dates with the university.
+verification:
+  status: unconfirmed
+  sourceUrls:
+    - https://github.com/Olcmyk/university-rankings-tracker/blob/main/2027%20QS%20World%20University%20Rankings%201.1%20(For%20qs.com).xlsx
+    - https://ror.org/01km6p862
+    - https://www.qs.com/insights/qs-world-university-rankings-2027-results-table-excel
+    - https://www.timeshighereducation.com/cms-academic/sites/default/files/styles/medium/public/migrated_institution_logos/uaeu-logo-400x400.jpg?itok=CQl8IRKY
+    - https://www.timeshighereducation.com/world-university-rankings/2027/world-ranking
+    - https://www.timeshighereducation.com/world-university-rankings/united-arab-emirates-university
+    - https://www.topuniversities.com/rankings-release-summaries/world-university-rankings-2027-release-summary
+    - https://www.topuniversities.com/student-info/choosing-university/worlds-top-100-universities
+    - https://www.topuniversities.com/world-university-rankings
+    - https://www.uaeu.ac.ae
+  officialSourceUrls:
+    - https://www.uaeu.ac.ae
+logo: uni-ror-01km6p862.webp
+university:
+  city: Al Ain
+  rankings:
+    - system: qs
+      rank: "217"
+      rankNumber: 217
+      year: 2027
+      source: https://www.topuniversities.com/world-university-rankings
+    - system: the
+      rank: =235
+      rankNumber: 235
+      year: 2027
+      source: https://www.timeshighereducation.com/world-university-rankings/united-arab-emirates-university

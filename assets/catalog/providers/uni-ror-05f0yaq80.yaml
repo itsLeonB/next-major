@@ -1,0 +1,33 @@
+name: Stockholm University
+website: https://www.su.se
+country: sweden
+description: Explore study options at Stockholm University in Stockholm, Sweden. Check degree levels, requirements, fees and application dates with the university.
+verification:
+  status: unconfirmed
+  sourceUrls:
+    - https://github.com/Olcmyk/university-rankings-tracker/blob/main/2027%20QS%20World%20University%20Rankings%201.1%20(For%20qs.com).xlsx
+    - https://ror.org/05f0yaq80
+    - https://www.qs.com/insights/qs-world-university-rankings-2027-results-table-excel
+    - https://www.su.se
+    - https://www.su.se/images/18.5a231a8f188bd840a1328111/1692259247399/su_logo_horizontal_swedish.svg
+    - https://www.timeshighereducation.com/world-university-rankings/2027/world-ranking
+    - https://www.timeshighereducation.com/world-university-rankings/stockholm-university
+    - https://www.topuniversities.com/rankings-release-summaries/world-university-rankings-2027-release-summary
+    - https://www.topuniversities.com/student-info/choosing-university/worlds-top-100-universities
+    - https://www.topuniversities.com/world-university-rankings
+  officialSourceUrls:
+    - https://www.su.se
+logo: uni-ror-05f0yaq80.webp
+university:
+  city: Stockholm
+  rankings:
+    - system: qs
+      rank: "167"
+      rankNumber: 167
+      year: 2027
+      source: https://www.topuniversities.com/world-university-rankings
+    - system: the
+      rank: =231
+      rankNumber: 231
+      year: 2027
+      source: https://www.timeshighereducation.com/world-university-rankings/stockholm-university

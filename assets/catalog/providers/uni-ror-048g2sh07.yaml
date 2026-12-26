@@ -1,0 +1,33 @@
+name: Universiti Teknologi PETRONAS (UTP)
+website: https://www.utp.edu.my/
+country: malaysia
+description: Explore study options at Universiti Teknologi PETRONAS (UTP) in Ipoh, Malaysia. Check degree levels, requirements, fees and application dates with the university.
+verification:
+  status: unconfirmed
+  sourceUrls:
+    - https://github.com/Olcmyk/university-rankings-tracker/blob/main/2027%20QS%20World%20University%20Rankings%201.1%20(For%20qs.com).xlsx
+    - https://ror.org/048g2sh07
+    - https://www.qs.com/insights/qs-world-university-rankings-2027-results-table-excel
+    - https://www.timeshighereducation.com/world-university-rankings/2027/world-ranking
+    - https://www.timeshighereducation.com/world-university-rankings/universiti-teknologi-petronas
+    - https://www.topuniversities.com/rankings-release-summaries/world-university-rankings-2027-release-summary
+    - https://www.topuniversities.com/student-info/choosing-university/worlds-top-100-universities
+    - https://www.topuniversities.com/world-university-rankings
+    - https://www.utp.edu.my/
+    - https://www.utp.edu.my/wp-content/uploads/2026/10/utp-favicon-300x300.png
+  officialSourceUrls:
+    - https://www.utp.edu.my/
+logo: uni-ror-048g2sh07.webp
+university:
+  city: Ipoh
+  rankings:
+    - system: qs
+      rank: =261
+      rankNumber: 261
+      year: 2027
+      source: https://www.topuniversities.com/world-university-rankings
+    - system: the
+      rank: =242
+      rankNumber: 242
+      year: 2027
+      source: https://www.timeshighereducation.com/world-university-rankings/universiti-teknologi-petronas

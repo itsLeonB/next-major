@@ -1,0 +1,34 @@
+name: The University of Technology Sydney (UTS)
+website: https://www.uts.edu.au/
+country: australia
+description: Explore study options at The University of Technology Sydney (UTS) in Sydney, Australia. Check programmes, entry requirements, fees, and application dates on the university website.
+verification:
+  status: unconfirmed
+  sourceUrls:
+    - https://github.com/Olcmyk/university-rankings-tracker/blob/main/2027%20QS%20World%20University%20Rankings%201.1%20(For%20qs.com).xlsx
+    - https://ror.org/03f0f6041
+    - https://www.qs.com/insights/qs-world-university-rankings-2027-results-table-excel
+    - https://www.timeshighereducation.com/world-university-rankings/2027/world-ranking
+    - https://www.timeshighereducation.com/world-university-rankings/university-technology-sydney
+    - https://www.topuniversities.com/rankings-release-summaries/world-university-rankings-2027-release-summary
+    - https://www.topuniversities.com/sites/default/files/university-of-technology-sydney_592560cf2aeae70239af4ccf_small.jpg
+    - https://www.topuniversities.com/student-info/choosing-university/worlds-top-100-universities
+    - https://www.topuniversities.com/universities/university-technology-sydney-uts
+    - https://www.topuniversities.com/world-university-rankings
+    - https://www.uts.edu.au/
+  officialSourceUrls:
+    - https://www.uts.edu.au/
+logo: qs-university-technology-sydney-uts.jpg
+university:
+  city: Sydney
+  rankings:
+    - system: qs
+      rank: =87
+      rankNumber: 87
+      year: 2027
+      source: https://www.topuniversities.com/universities/university-technology-sydney-uts
+    - system: the
+      rank: "152"
+      rankNumber: 152
+      year: 2027
+      source: https://www.timeshighereducation.com/world-university-rankings/university-technology-sydney

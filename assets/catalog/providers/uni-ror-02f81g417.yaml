@@ -1,0 +1,33 @@
+name: King Saud University
+website: https://ksu.edu.sa
+country: saudiarabia
+description: Explore study options at King Saud University in Riyadh, Saudi Arabia. Check degree levels, requirements, fees and application dates with the university.
+verification:
+  status: unconfirmed
+  sourceUrls:
+    - https://github.com/Olcmyk/university-rankings-tracker/blob/main/2027%20QS%20World%20University%20Rankings%201.1%20(For%20qs.com).xlsx
+    - https://ksu.edu.sa
+    - https://ksu.edu.sa/_next/image?url=%2Fksu_logo.png&w=384&q=75
+    - https://ror.org/02f81g417
+    - https://www.qs.com/insights/qs-world-university-rankings-2027-results-table-excel
+    - https://www.timeshighereducation.com/world-university-rankings/2027/world-ranking
+    - https://www.timeshighereducation.com/world-university-rankings/king-saud-university
+    - https://www.topuniversities.com/rankings-release-summaries/world-university-rankings-2027-release-summary
+    - https://www.topuniversities.com/student-info/choosing-university/worlds-top-100-universities
+    - https://www.topuniversities.com/world-university-rankings
+  officialSourceUrls:
+    - https://ksu.edu.sa
+logo: uni-ror-02f81g417.webp
+university:
+  city: Riyadh
+  rankings:
+    - system: qs
+      rank: "107"
+      rankNumber: 107
+      year: 2027
+      source: https://www.topuniversities.com/world-university-rankings
+    - system: the
+      rank: "216"
+      rankNumber: 216
+      year: 2027
+      source: https://www.timeshighereducation.com/world-university-rankings/king-saud-university

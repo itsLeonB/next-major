@@ -1,0 +1,33 @@
+name: University of Reading
+website: https://www.reading.ac.uk
+country: uk
+description: Explore study options at University of Reading in Reading, United Kingdom. Check degree levels, requirements, fees and application dates with the university.
+verification:
+  status: unconfirmed
+  sourceUrls:
+    - https://github.com/Olcmyk/university-rankings-tracker/blob/main/2027%20QS%20World%20University%20Rankings%201.1%20(For%20qs.com).xlsx
+    - https://ror.org/05v62cm79
+    - https://www.qs.com/insights/qs-world-university-rankings-2027-results-table-excel
+    - https://www.reading.ac.uk
+    - https://www.reading.ac.uk/homepage/web/multimediafiles/legacy-touch-icon-ipad-retina.png
+    - https://www.timeshighereducation.com/world-university-rankings/2027/world-ranking
+    - https://www.timeshighereducation.com/world-university-rankings/university-reading
+    - https://www.topuniversities.com/rankings-release-summaries/world-university-rankings-2027-release-summary
+    - https://www.topuniversities.com/student-info/choosing-university/worlds-top-100-universities
+    - https://www.topuniversities.com/world-university-rankings
+  officialSourceUrls:
+    - https://www.reading.ac.uk
+logo: uni-ror-05v62cm79.webp
+university:
+  city: Reading
+  rankings:
+    - system: qs
+      rank: =196
+      rankNumber: 196
+      year: 2027
+      source: https://www.topuniversities.com/world-university-rankings
+    - system: the
+      rank: =219
+      rankNumber: 219
+      year: 2027
+      source: https://www.timeshighereducation.com/world-university-rankings/university-reading
