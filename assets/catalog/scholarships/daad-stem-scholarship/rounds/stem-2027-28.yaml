@@ -1,0 +1,14 @@
+name: STEM master’s 2027–28
+officialExistenceSources:
+  - &call https://www2.daad.de/deutschland/stipendium/datenbank/en/21148-scholarship-database?detail=57742130
+verification:
+  status: confirmed
+  sourceUrls: &sources
+    - *call
+    - https://www.daad-indonesia.org/en/find-funding/daad-scholarships-for-indonesia/
+  officialSourceUrls: *sources
+  lastCheckedAt: 2026-12-15
+  lastVerifiedAt: 2026-12-15
+eligibility: High-achieving applicants from developing and emerging countries need a recognised first degree, normally no more than six years old, and no master’s at the deadline. Show at least B1 in the teaching language. Integrated stays outside Germany do not qualify. DAAD Indonesia mentions two years of work for master’s scholarships. The STEM call does not say whether this applies.
+selectionProcess: DAAD reviews academic results and language skills before an on-site or virtual interview. Submit proof of university admission before funding starts.
+funding: Start in 2027 for 10 to 24 months. Renewal after the first year depends on progress. Travel support and rent subsidies have conditions.
