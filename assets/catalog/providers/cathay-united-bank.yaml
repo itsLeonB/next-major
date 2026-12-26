@@ -1,0 +1,16 @@
+name: Cathay United Bank
+website: https://www.cathaybk.com.tw/cathaybk
+country: taiwan
+description: Offers an internship scholarship listed by National Tsing Hua University in Taiwan. The bank's internship poster and recruitment page identify the Provider; they do not confirm current scholarship terms.
+verification:
+  status: confirmed
+  sourceUrls:
+    - https://www.oga.nthu.edu.tw/TabContentView/49
+    - https://oga.site.nthu.edu.tw/var/file/524/1524/img/Attachment2-EDM(Eng).png
+    - https://recruit.cathayholdings.com/iMatch/job/info/I00018614
+  officialSourceUrls:
+    - https://oga.site.nthu.edu.tw/var/file/524/1524/img/Attachment2-EDM(Eng).png
+    - https://recruit.cathayholdings.com/iMatch/job/info/I00018614
+  lastCheckedAt: 2026-12-03
+  lastVerifiedAt: 2026-12-03
+  lastCheckOutcome: verified
