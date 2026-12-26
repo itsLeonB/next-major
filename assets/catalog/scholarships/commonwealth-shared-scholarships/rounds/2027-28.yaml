@@ -1,0 +1,12 @@
+name: 2027/28 Commonwealth Shared Scholarships
+officialExistenceSources: &call [https://cscuk.fcdo.gov.uk/scholarships/commonwealth-shared-scholarships-applications/]
+verification:
+  status: confirmed
+  sourceUrls: *call
+  officialSourceUrls: *call
+  lastCheckedAt: 2026-11-14
+  lastVerifiedAt: 2026-11-14
+applicationWindow:
+  closes: { date: 2026-12-08, time: '16:00', timeZone: Europe/London }
+eligibility: Applicants need eligible Commonwealth citizenship or refugee status and permanent residence in an eligible country. They must need financial support and meet limits on prior study or work in high-income countries. By September 2027 they normally need a 2:1 honours degree or a 2:2 with a relevant postgraduate qualification.
+selectionProcess: Apply online to CSC Central and separately to the university. Universities nominate candidates in March 2027. Scholars must sign a return undertaking. The CSC only considers extensions for progression to a PhD under strict conditions.
