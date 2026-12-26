@@ -25,7 +25,7 @@ async function readRounds(path: string) {
   return rounds.length ? rounds : undefined;
 }
 
-export async function buildCatalog(source = 'assets/catalog', output = 'assets/catalog/generated') {
+export async function readCatalog(source: string) {
   const providers = new Map<string, Provider & { logoPath?: string; countryName?: string }>();
   for (const file of await records(join(source, 'providers'))) {
     const id = sourceID.parse(file.replace(/\.ya?ml$/, ''));
@@ -69,6 +69,11 @@ export async function buildCatalog(source = 'assets/catalog', output = 'assets/c
   for (const provider of providers.values()) if (provider.country && !Object.hasOwn(countries, provider.country)) throw new Error(`Unknown Provider country: ${provider.country}`);
   for (const opportunity of opportunities) for (const country of [...opportunity.destinations, ...(opportunity.eligibleNationalities ?? [])]) if (!Object.hasOwn(countries, country)) throw new Error(`Unknown country: ${country}`);
 
+  return { providers, opportunities };
+}
+
+export async function buildCatalog(source = 'assets/catalog', output = 'assets/catalog/generated') {
+  const { providers, opportunities } = await readCatalog(source);
   const link = (record: { id: string; name: string }) => ({ id: record.id, name: record.name });
   const version = createHash('sha256').update(JSON.stringify({ providers: [...providers.values()], opportunities })).digest('hex').slice(0, 16);
   const details = opportunities.map(opportunity => {

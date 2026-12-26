@@ -1,0 +1,29 @@
+name: KIP Kuliah 2026
+officialExistenceSources:
+  - https://kip-kuliah.kemdiktisaintek.go.id/
+verification:
+  status: confirmed
+  sourceUrls:
+    - https://kip-kuliah.kemdiktisaintek.go.id/
+  officialSourceUrls:
+    - https://kip-kuliah.kemdiktisaintek.go.id/
+  lastCheckedAt: 2026-12-03
+milestones:
+  - name: KIP Kuliah — account registration
+    period:
+      start: 2026-02-03
+      end: 2026-11-01
+  - name: KIP Kuliah — SNBP route selection
+    period:
+      start: 2026-02-10
+      end: 2026-02-18
+  - name: KIP Kuliah — UTBK-SNBT route selection
+    period:
+      start:
+        date: 2026-03-25
+        time: 15:30
+        timeZone: Asia/Jakarta
+      end:
+        date: 2026-04-07
+        time: 14:30
+        timeZone: Asia/Jakarta

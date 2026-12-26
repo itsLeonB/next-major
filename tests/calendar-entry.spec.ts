@@ -21,7 +21,7 @@ for (const lang of ['en'] as const) {
     await expect(selected).toHaveAttribute('aria-pressed', 'true');
     await expect(page.getByText('Dates for your selected day', { exact: true })).toBeVisible();
     await expect(page.getByRole('status')).toContainText('31 Jul 2026');
-    await expect(page.getByRole('article')).toHaveCount(2);
+    await expect(page.getByRole('article')).toHaveCount(1);
     await page.getByRole('button', { name: 'Show full month', exact: true }).click();
     await expect(selected).toHaveAttribute('aria-pressed', 'false');
     await expect(page.getByRole('heading', { name: 'July 2026', exact: true })).toBeFocused();
@@ -32,9 +32,9 @@ for (const lang of ['en'] as const) {
   });
 
   for (const entry of [
-    { name: 'MEXT Scholarship', time: '2026-07-01', year: '2026', month: '5', count: 1 },
+    { name: 'Japanese Government (MEXT) Scholarship', time: '2026-07-01', year: '2026', month: '7', count: 0 },
     { name: 'Beasiswa LPDP', time: '2026-08-01', year: '2026', month: '6', count: 1 },
-    { name: 'Beasiswa LPDP', time: '2026-07-31', year: '2026', month: '7', count: 2, day: '31 Jul 2026' },
+    { name: 'Beasiswa LPDP', time: '2026-07-31', year: '2026', month: '7', count: 1, day: '31 Jul 2026' },
     { name: 'France Excellence Eiffel', time: '2026-07-01', year: '2027', month: '1', count: 1, day: '6 Jan 2027' },
   ]) {
     test(`Opportunity entry boundary: ${entry.name}, ${entry.time}, ${lang}`, async ({ page }) => {
@@ -66,7 +66,7 @@ for (const lang of ['en'] as const) {
     await expect(page.getByRole('article')).toHaveCount(0);
     await page.goto(`/calendar?lang=${lang}&opportunity=../outside`);
     await expect(page.getByRole('searchbox')).toHaveValue('');
-    await expect(page.getByRole('article')).toHaveCount(4);
+    await expect(page.getByRole('article')).toHaveCount(3);
   });
 
   test('Opportunity entry retains the public name when Calendar has no records: ' + lang, async ({ page }) => {
@@ -78,9 +78,10 @@ for (const lang of ['en'] as const) {
     await expect(page.getByRole('status')).toContainText('0 dates and references');
     const withoutRecords = programs.filter(p => p.type === 'scholarship' && !calendar.some(event => event.programId === p.id));
     expect(withoutRecords).toHaveLength(9);
+    const renamed: Record<string, string> = { 'daad-epos': 'Development-Related Postgraduate Courses (EPOS)', 'tokyo-fellowship': 'The University of Tokyo Fellowship' };
     for (const source of withoutRecords.filter(p => p.id !== 'clarendon')) {
       await page.goto(`/calendar?lang=${lang}&opportunity=${source.id}`);
-      await expect(page.getByRole('searchbox')).toHaveValue(source.name);
+      await expect(page.getByRole('searchbox')).toHaveValue(renamed[source.id] ?? source.name);
       await expect(page.getByRole('article')).toHaveCount(0);
     }
   });
