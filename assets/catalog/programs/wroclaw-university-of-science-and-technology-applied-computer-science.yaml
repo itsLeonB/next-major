@@ -1,0 +1,13 @@
+name: "Applied Computer Science: Computer Engineering"
+universities: [uni-wroclaw-science-technology]
+level: S2
+subjects: [Computer Science]
+teachingLanguages: [English]
+studyLocations: [poland]
+verification:
+  status: confirmed
+  sourceUrls: &sources
+    - https://rekrutacja.pwr.edu.pl/wp-content/uploads/2026/04/prospectus_2026_27.pdf
+  officialSourceUrls: *sources
+  lastCheckedAt: 2026-11-27
+  lastVerifiedAt: 2026-11-27

@@ -1,0 +1,13 @@
+name: MSc Computer Science
+universities: [uni-university-copenhagen]
+level: S2
+subjects: [Computer Science]
+teachingLanguages: [English]
+studyLocations: [denmark]
+verification:
+  status: confirmed
+  sourceUrls: &sources
+    - https://www.ku.dk/studies/masters/computer-science
+  officialSourceUrls: *sources
+  lastCheckedAt: 2026-11-24
+  lastVerifiedAt: 2026-11-24
