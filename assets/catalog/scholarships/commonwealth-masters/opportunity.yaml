@@ -5,14 +5,81 @@ additionalProviders:
 destinations:
   - uk
 description: Funding for full-time taught Master’s study in the UK for candidates from eligible Commonwealth countries.
-website: https://cscuk.fcdo.gov.uk/scholarships/commonwealth-masters-scholarships/
+website: &award https://cscuk.fcdo.gov.uk/scholarships/commonwealth-masters-scholarships/
 levels:
   - S2
 funding: Tuition fees, approved airfare and a living allowance
 applicationMethod: nomination
 verification:
   status: confirmed
-  sourceUrls:
-    - https://cscuk.fcdo.gov.uk/scholarships/commonwealth-masters-scholarships/
-  officialSourceUrls:
-    - https://cscuk.fcdo.gov.uk/scholarships/commonwealth-masters-scholarships/
+  sourceUrls: &official
+    - *award
+    - &faq https://cscuk.fcdo.gov.uk/commonwealth-scholarships-frequently-asked-questions/
+    - &universities https://cscuk.fcdo.gov.uk/uk-universities/
+  officialSourceUrls: *official
+  lastCheckedAt: 2026-11-14
+eligibleUniversities: [uni-university-glasgow]
+eligibleUniversitiesComplete: false
+studyOptions:
+  - id: taught-2027-28
+    roundId: 2027-28
+    degreeLevel: S2
+    destinationCountry: uk
+    studyMode: coursework
+    sourceUrl: *award
+    pastTerms:
+      year: 2026
+      assumption: The 2026 call for 2027/28 closed on 20 October 2026. These terms describe that call only.
+      gap: Check a new call before applying.
+      sources: &call [{ url: *award, checkedAt: 2026-11-12 }]
+    findings:
+      degreeLevel: &study { result: pass, confidence: confirmed, sources: *call }
+      destinationCountry: *study
+      studyMode: *study
+      subject:
+        confidence: unknown
+        gap: Only approved one-year taught master’s courses related to CSC development themes qualify. MBAs and research master’s do not. Glasgow participates, but the CSC has not confirmed its Computing Science MSc in these sources.
+        sources:
+          - { url: *faq, checkedAt: 2026-11-14 }
+          - { url: *universities, checkedAt: 2026-11-14 }
+          - &course { url: https://www.gla.ac.uk/postgraduate/taught/computingscience/, checkedAt: 2026-11-14 }
+      teachingLanguage:
+        confidence: unknown
+        gap: Glasgow lists English entry requirements, not the teaching language of an approved course.
+        sources: [*course]
+      nationality:
+        confidence: unknown
+        gap: Indonesian citizenship alone does not qualify. Check whether a nominator accepts an Indonesian citizen who also has qualifying citizenship, refugee status or British Protected Person status.
+        sources: &eligibility
+          - { url: *award, checkedAt: 2026-11-14 }
+          - { url: *faq, checkedAt: 2026-11-14 }
+      residence:
+        result: fail
+        confidence: confirmed
+        rule: Both routes require permanent residence in an eligible Commonwealth country. Indonesia is not on the list.
+        sources: *eligibility
+      noPriorTies:
+        result: fail
+        confidence: confirmed
+        rule: Applicants need citizenship or refugee status from an eligible country or British Protected Person status, in addition to eligible-country residence.
+        sources: *eligibility
+      attendance:
+        confidence: unknown
+        gap: CSC Central accepts online applications. Check each nominator’s attendance rules and deadlines.
+        sources: *call
+      noDeparture:
+        result: fail
+        confidence: confirmed
+        terms: mandatory
+        sources: *call
+      fullFunding:
+        confidence: conflicting
+        gap: >-
+          Confirm the 2027/28 stipend, paid months, taxes, fees and basic costs. The CSC covers approved tuition separately.
+          In Glasgow, the quoted £1,712 monthly stipend falls £606.33 below the 2026/27 US-loan budget of £2,318.33 per month
+          (£535 per week over 52 weeks, including £210 rent once, equipment and personal expenses).
+          It exceeds Glasgow’s £1,100–£1,700 monthly estimate, which gives no year or breakdown. Neither comparison proves coverage or a shortfall for all scholars.
+        sources:
+          - { url: *award, checkedAt: 2026-11-14 }
+          - { url: https://www.gla.ac.uk/myglasgow/registry/finance/usloans/costofliving202627/, checkedAt: 2026-11-14 }
+          - { url: https://www.gla.ac.uk/international/inyourcountry/internationalstudentsfaq/, checkedAt: 2026-11-14 }
