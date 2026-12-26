@@ -1,0 +1,152 @@
+name: Belt and Road Scholarship (Research Postgraduate)
+primaryProvider: hksar-scholarship-fund
+eligibleUniversities:
+  - uni-city-university-hong-kong-cityuhk
+  - uni-ror-0145fw131
+  - uni-university-hong-kong
+  - uni-chinese-university-hong-kong-cuhk
+  - uni-ror-000t0f062
+  - uni-hong-kong-polytechnic-university
+  - uni-hong-kong-university-science-technology
+  - uni-ror-0563pg902
+levels: [S2, S3]
+destinations: [hongkong]
+website: &fund https://www.edb.gov.hk/en/edu-system/postsecondary/local-higher-edu/publicly-funded-programmes/scholarship.html
+description: First-year non-local students from Belt and Road countries must study full-time in publicly funded research postgraduate programmes. The eight listed universities had recipients in 2024/25. This does not confirm current openings or a master’s route at each university. HKBU nominates outstanding students for external competition. HKU faculties invite eligible MPhil and PhD students to apply.
+funding: Full tuition for the normal study period. Annual renewal depends on satisfactory academic performance. The fund lists no living allowance. Separate university studentships are not part of this award.
+applicationMethod: nomination
+verification:
+  status: unconfirmed
+  sourceUrls: &sources
+    - *fund
+    - https://www.edb.gov.hk/attachment/en/edu-system/postsecondary/local-higher-edu/publicly-funded-programmes/HKSARG%20Scholarship%20Fund/Budget%20and%20Annual%20Reports/Annual%20report%20on%20scholarship%20distribution%20(2024-25).pdf
+    - &notice https://www.cityu.edu.hk/sds/-/media/project/cityuhk/admin-department/sds/files/system/2025-04/website---hksar2025.pdf?hash=BB33D652EFC343354ACBE0730EECA021&rev=a9d88b40894240d6ab5d4072bab1e2a1
+    - &degrees https://www.cb.cityu.edu.hk/ef/programmes/economics/phd/
+    - &cityCosts https://mba.cb.cityu.edu.hk/admissions/information-for-non-local-applicants
+    - &hkbu https://sa.hkbu.edu.hk/en/sfa/scholarships/academic-scholarships/for-postgraduate-students.html
+    - &fees https://gs.hkbu.edu.hk/fees-scholarships-and-financial-aid
+    - &guide https://www.studyinhongkong.edu.hk/en/hong-kong-education/tuition-fee-and-living-expenses.php
+    - &hku https://gradsch.hku.hk/prospective_students/fees_scholarships_and_financial_support/financial_support_and_awards
+  officialSourceUrls: *sources
+  lastCheckedAt: 2026-12-17
+sharedFindings:
+  destinationCountry: &scope
+    confidence: confirmed
+    result: pass
+    sources: [&bureau { url: *fund, checkedAt: 2026-12-17 }]
+  studyMode: *scope
+studyOptions:
+  - id: cityuhk-mphil
+    degreeLevel: S2
+    destinationCountry: hongkong
+    studyMode: research
+    sourceUrl: *notice
+    roundId: cityuhk-2025
+    routeId: cityuhk
+    pastTerms: &past
+      year: 2025
+      assumption: The CityUHK notice describes the 2025/26 selection only.
+      gap: Check for a new notice and any changes to nomination rules.
+      sources: [&city { url: *notice, checkedAt: 2026-12-10 }]
+    findings: &cityFindings
+      degreeLevel:
+        confidence: confirmed
+        result: pass
+        sources: [*city, { url: *degrees, checkedAt: 2026-12-10 }]
+      nationality:
+        confidence: unknown
+        gap: CityUHK names Indonesia in the undergraduate category. Check the country list and qualifying ties for research applicants separately.
+        sources: [*city, *bureau]
+      attendance:
+        confidence: unknown
+        gap: An email invitation does not confirm that applicants can complete every step abroad.
+        sources: [*city]
+      noDeparture:
+        confidence: unknown
+        gap: The notice and fund overview state no return rule. The final screening did not verify post-study obligations.
+        sources: [*city, *bureau]
+      fullFunding:
+        confidence: confirmed
+        result: fail
+        sources: [*city, *bureau, { url: *cityCosts, checkedAt: 2026-12-10 }]
+        assessment:
+          place: CityUHK, Hong Kong
+          period: 2025/26, 12 months
+          currency: HKD
+          stipend: 0
+          tuition: 0
+          tuitionWaiver: 0
+          mandatoryFees: 0
+          taxes: 0
+          housing: 120000
+          livingExcludingHousing: 50000
+          limits: Tuition is net of full coverage, not a zero sticker price. The gross fee is unknown. Use the low end of CityUHK MBA estimates as a guide, not a research student quote. Off-campus rent of HKD 10,000–15,000 monthly plus HKD 50,000–60,000 annually gives HKD 170,000–240,000 per year before utilities, deposits, fees or taxes. No separate studentship counted.
+  - id: cityuhk-phd
+    degreeLevel: S3
+    destinationCountry: hongkong
+    studyMode: research
+    sourceUrl: *notice
+    roundId: cityuhk-2025
+    routeId: cityuhk
+    pastTerms: *past
+    findings: *cityFindings
+  - id: hkbu-mphil
+    degreeLevel: S2
+    destinationCountry: hongkong
+    studyMode: research
+    sourceUrl: *hkbu
+    findings: &hkbuFindings
+      degreeLevel:
+        confidence: confirmed
+        result: pass
+        sources: [&baptist { url: *hkbu, checkedAt: 2026-12-17 }, &fee { url: *fees, checkedAt: 2026-12-17 }]
+      nationality:
+        confidence: unknown
+        gap: HKBU requires Belt and Road country status. Check Indonesian eligibility and other qualifying ties.
+        sources: [*baptist, *bureau]
+      attendance:
+        confidence: unknown
+        gap: HKBU lists nomination but not all application steps or locations.
+        sources: [*baptist]
+      fullFunding:
+        confidence: confirmed
+        result: fail
+        sources: [*baptist, *fee, { url: *guide, checkedAt: 2026-12-17 }]
+        assessment:
+          place: HKBU, Hong Kong
+          period: One year at 2026/27 rates, not a confirmed call
+          currency: HKD
+          stipend: 0
+          tuition: 47000
+          tuitionWaiver: 47000
+          mandatoryFees: 0
+          taxes: 0
+          housing: 15000
+          livingExcludingHousing: 65000
+          limits: The undated listing covers tuition, not living costs. The Hong Kong guide estimates HKD 15,000–45,000 for a hostel, HKD 50,000 for living expenses and HKD 15,000 for other costs. Assume no overlap. Even the low estimate leaves HKD 80,000. Hostel places vary. Exclude unknown fees, taxes and any separate studentship.
+  - id: hkbu-phd
+    degreeLevel: S3
+    destinationCountry: hongkong
+    studyMode: research
+    sourceUrl: *hkbu
+    findings: *hkbuFindings
+  - id: hku-mphil
+    degreeLevel: S2
+    destinationCountry: hongkong
+    studyMode: research
+    sourceUrl: *hku
+    findings: &hkuFindings
+      degreeLevel:
+        confidence: confirmed
+        result: pass
+        sources: [&invitation { url: *hku, checkedAt: 2026-12-17 }]
+      fullFunding:
+        confidence: unknown
+        gap: HKU invites eligible research students. The fund lists tuition only. Check local terms and housing and living costs before relying on this award.
+        sources: [*invitation, *bureau]
+  - id: hku-phd
+    degreeLevel: S3
+    destinationCountry: hongkong
+    studyMode: research
+    sourceUrl: *hku
+    findings: *hkuFindings
