@@ -76,6 +76,65 @@ test('only the owner can refine a University to a related admission and scoped R
   } finally { catalog.set(current.id, current); }
 });
 
+test('archived Plans reject direct target and Round changes without losing private work or XP', async () => {
+  const student = 'archived-refinement';
+  const [plan] = (await save(student, 'oxford-university'))!.plans;
+  await writeNotes(db, student, plan.id, 'Keep my draft', 0);
+  await recordCheck(db, student, plan.id, 'cv', true);
+  await changePlanLifecycle(db, student, plan.id, { action: 'archive', archived: true });
+  expect(await refine(student, plan.id, 'oxford-graduate', '2024')).toBe(false);
+  expect(await refine(student, plan.id, 'oxford-university')).toBe(false);
+  expect(await list(student)).toMatchObject([{ id: plan.id, opportunityId: 'oxford-university', archived: true, notes: 'Keep my draft', checks: { cv: true } }]);
+  expect(await readProgress(db, student)).toMatchObject({ xp: 10, compared: false });
+});
+
+test('archiving after target validation starts still blocks the refinement write', async () => {
+  const student = 'archive-during-refinement';
+  const [plan] = (await save(student, 'oxford-university'))!.plans;
+  const refined = await changeCatalogTarget(db, student, { planId: plan.id, opportunityId: 'oxford-graduate' }, async id => {
+    if (id === 'oxford-graduate') await changePlanLifecycle(db, student, plan.id, { action: 'archive', archived: true });
+    return lookup(id);
+  });
+  expect(refined).toBe(false);
+  expect(await list(student)).toMatchObject([{ id: plan.id, opportunityId: 'oxford-university', archived: true }]);
+  expect(await readProgress(db, student)).toMatchObject({ xp: 0, compared: false });
+});
+
+test('Save cannot accept an archived Plan moved to its target after the initial read', async () => {
+  const student = 'archived-save-race';
+  const [plan] = (await save(student, 'oxford-university'))!.plans;
+  await writeNotes(db, student, plan.id, 'Private archived draft', 0);
+  await recordCheck(db, student, plan.id, 'cv', true);
+  await changePlanLifecycle(db, student, plan.id, { action: 'target', targetDate: '2030-04-01' });
+  await createTaskRecord(db, student, crypto.randomUUID(), { planId: plan.id, title: 'Keep archived task', notes: '', dueDate: '', completed: false });
+  await changePlanLifecycle(db, student, plan.id, { action: 'archive', archived: true });
+  let refined: boolean | undefined;
+  const interleaved = new Proxy(db, {
+    get(target, key) {
+      if (key === 'batch') return async (statements: D1PreparedStatement[]) => {
+        refined = await refine(student, plan.id, 'oxford-graduate', '2024');
+        return target.batch(statements);
+      };
+      const value = Reflect.get(target, key);
+      return typeof value === 'function' ? value.bind(target) : value;
+    },
+  });
+  const result = await saveCatalogPlans(interleaved, student, ['oxford-graduate', 'clarendon'], true, lookup);
+  expect(refined).toBe(false);
+  expect(result).toMatchObject({ gained: 20, plans: [
+    { opportunityId: 'oxford-graduate', archived: false, unavailable: false },
+    { opportunityId: 'clarendon', archived: false, unavailable: false },
+  ] });
+  expect(result?.plans.every(saved => saved.id !== plan.id)).toBe(true);
+  expect((await list(student)).find(saved => saved.id === plan.id)).toMatchObject({
+    opportunityId: 'oxford-university', archived: true, notes: 'Private archived draft',
+    targetDate: '2030-04-01', checks: { cv: true }, progress: { completed: 1 },
+  });
+  expect(await selectTasks(db, student)).toMatchObject([{ planId: plan.id, title: 'Keep archived task' }]);
+  expect(await readProgress(db, student)).toMatchObject({ xp: 45, compared: true });
+  expect(await list('archived-save-stranger')).toEqual([]);
+});
+
 test('private Opportunities cannot become public targets or enter a public comparison', async () => {
   const privatePlan = await createPrivate(db, 'private', { opportunityId: 'manual-own', notes: 'Secret', targetDate: '',
     details: { name: 'Private', type: 'university', country: 'uk', provider: '', levels: [], summary: '', url: '' } });
@@ -93,6 +152,7 @@ test('submitted, archived and competing Plans keep their identity across Round c
   await changePlanLifecycle(db, student, id, { action: 'submit', submittedAt: '2024-01-01', timeZone: 'UTC', confirmed: true });
   await changePlanLifecycle(db, student, id, { action: 'archive', archived: true });
   expect(await refine(student, university.id, 'oxford-graduate')).toBe(false);
+  expect(await refine(student, id, 'oxford-graduate')).toBe(false);
   const reopened = await save(student, 'oxford-graduate');
   expect(reopened?.plans[0]).toMatchObject({ id, state: 'submitted', archived: false, round: { id: '2024' } });
   expect(await refine(student, id, 'oxford-graduate')).toBe(true);

@@ -32,7 +32,14 @@ test('a Student refines an Oxford Plan, chooses a Round and saves funding separa
   body.data.roundId = 'missing';
   const invalid = await page.request.post(request.url(), { data: await encodeServerFnRequest(body), headers: request.headers() });
   expect(invalid.status()).toBe(404);
+  await sql(`UPDATE plans SET archived=1 WHERE id='${body.data.planId}'`);
+  body.data.roundId = undefined;
+  const archived = await page.request.post(request.url(), { data: await encodeServerFnRequest(body), headers: request.headers() });
+  expect(archived.status()).toBe(404);
   await page.reload();
+  await expect(dialog.getByText('Round: Sample 2024 admission', { exact: true })).toBeVisible();
+  await expect(round).toHaveCount(0);
+  await dialog.getByRole('button', { name: 'Restore', exact: true }).click();
   await expect(notes).toHaveValue('Private Oxford notes');
   await expect(round).toHaveValue('2024');
   await page.goto('/explore?q=Clarendon');
