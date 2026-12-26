@@ -1,0 +1,20 @@
+name: KAIST Global Presidential Scholarship
+primaryProvider: uni-kaist
+levels: [S2]
+destinations: [korea]
+destinationsComplete: true
+eligibleUniversities: [uni-kaist]
+eligibleUniversitiesComplete: true
+eligibleFields: [All departments except GDI-GTIP]
+website: &award https://admission.kaist.ac.kr/intl-graduate/FinancialSupport/Scholarship/KAISTScholarship/
+description: International master’s and integrated master’s–PhD applicants who select KAIST Scholarship receive automatic consideration. Department heads recommend candidates. The graduate directory does not confirm coverage for a particular course or intake.
+funding: Full tuition and KRW 1,000,000 per month for four regular semesters.
+applicationMethod: automatic-consideration
+verification:
+  status: confirmed
+  sourceUrls: &sources
+    - *award
+    - https://admission.kaist.ac.kr/intl-graduate/Discover/ExplorePrograms
+  officialSourceUrls: *sources
+  lastCheckedAt: 2026-11-16
+  lastVerifiedAt: 2026-11-16

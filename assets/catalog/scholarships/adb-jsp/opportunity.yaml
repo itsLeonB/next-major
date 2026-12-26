@@ -5,13 +5,14 @@ destinations:
 destinationsComplete: false
 description: Development-related master’s study at partner institutions in Asia
   and the Pacific. Destinations are limited to participating ADB–JSP
-  institutions.
+  institutions. Scholars must return home and work there for at least two years after study.
 website: https://www.adb.org/work-with-us/careers/japan-scholarship-program
 verification:
   status: unconfirmed
   sourceUrls:
     - https://www.adb.org/work-with-us/careers/japan-scholarship-program
-  officialSourceUrls: []
+    - &faq https://www.adb.org/work-with-us/careers/japan-scholarship-program/faq
+  officialSourceUrls: [*faq]
   lastCheckedAt: 2026-12-03
 levels:
   - S2
@@ -19,3 +20,9 @@ logo: provider-adb-jsp
 funding: Study, living, insurance and travel support under programme rules
 eligibleUniversitiesComplete: false
 applicationMethod: unknown
+sharedFindings:
+  noDeparture:
+    result: fail
+    confidence: confirmed
+    terms: mandatory
+    sources: [{ url: *faq, checkedAt: 2026-11-16 }]

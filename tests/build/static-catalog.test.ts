@@ -88,6 +88,21 @@ test('the deployed Catalog covers each reconciled identity once and only contain
   }
 }));
 
+test('the transfer links only graduate GKS to KAIST Data Science, not the broad KGPS offer', () => fixture(async (_, output) => {
+  await buildCatalog('assets/catalog', output);
+  const { version } = await Bun.file(join(output, 'v1/discovery.json')).json();
+  const detail = (id: string) => Bun.file(join(output, 'v1', version, id + '.json')).json();
+  const { program } = await detail('programs/kaist-msc-data-science');
+  expect(program.universities).toMatchObject([{ id: 'uni-kaist' }]);
+  expect(program.scholarships).toMatchObject([{ id: 'gks' }]);
+  const kgps = (await detail('kaist-global-presidential-scholarship')).card;
+  expect(kgps.levels).toEqual(['S2']);
+  expect(kgps.catalog.eligibleFields).toEqual(['All departments except GDI-GTIP']);
+  expect(kgps.catalog.degreePrograms).toBeUndefined();
+  expect(kgps.catalogSummary.hasRounds).toBeUndefined();
+  expect((await detail('kaist-undergraduate')).card.levels).toEqual(['S1']);
+}));
+
 test('a misplaced YAML record blocks replacement of both discovery and detail assets', () => fixture(async (source, output) => {
   expect((await build(source, output)).code).toBe(0);
   const index = join(output, 'v1/discovery.json');
