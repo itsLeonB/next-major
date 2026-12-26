@@ -1,0 +1,59 @@
+name: Nanyang EU Scholarship
+primaryProvider: ntu-university
+levels: [S2]
+destinations: [singapore]
+eligibleUniversities: [ntu-university]
+eligibleFields: [Full-time Nanyang MBA]
+website: &award https://www.ntu.edu.sg/business/admissions/graduate-studies/nanyang-mba/admissions/scholarships
+description: >-
+  Applicants need EU citizenship, strong academic results, career progress and an interest in doing business in Asia. Indonesian citizenship alone does not qualify.
+  Select this scholarship in the full-time Nanyang MBA application and write the extra essay.
+  NTU lists 31 March without a year. Confirm the deadline for your intake.
+funding: Partial scholarship. NTU does not specify the amount or a living stipend.
+applicationMethod: unknown
+verification:
+  status: unconfirmed
+  sourceUrls: &sources
+    - *award
+    - &admissions https://www.ntu.edu.sg/business/admissions/graduate-studies/nanyang-mba/admissions
+    - https://www.ntu.edu.sg/business/admissions/graduate-studies/nanyang-mba/faqs
+  officialSourceUrls: *sources
+  lastCheckedAt: 2026-11-27
+studyOptions:
+  - id: full-time-nanyang-mba
+    degreeLevel: S2
+    destinationCountry: singapore
+    subject: Business
+    studyMode: coursework
+    sourceUrl: *award
+    findings:
+      degreeLevel: &mba
+        confidence: confirmed
+        result: pass
+        sources: &terms [{ url: *award, checkedAt: 2026-11-27 }]
+      destinationCountry: *mba
+      subject: *mba
+      studyMode: *mba
+      nationality:
+        confidence: confirmed
+        result: fail
+        countries: [austria, belgium, bulgaria, croatia, cyprus, czechia, denmark, estonia, finland, france, germany, greece, hungary, ireland, italy, latvia, lithuania, luxembourg, malta, netherlands, poland, portugal, romania, slovakia, slovenia, spain, sweden]
+        sources: *terms
+      noPriorTies:
+        confidence: confirmed
+        result: fail
+        rule: NTU requires citizenship of an EU member state.
+        sources: *terms
+      attendance:
+        confidence: unknown
+        gap: NTU accepts online applications but does not specify where shortlisted applicants must interview.
+        sources: [{ url: *admissions, checkedAt: 2026-11-27 }]
+      fullFunding:
+        confidence: unknown
+        gap: >-
+          For July 2027, NTU lists SGD 85,280 before 9% GST for the 12-month MBA in Singapore.
+          The SGD 21,600 enrolment fee counts towards tuition. NTU does not link this award to that intake.
+          Check the award amount, fees, rent and other living costs for the same intake.
+        sources:
+          - { url: *award, checkedAt: 2026-11-27 }
+          - { url: *admissions, checkedAt: 2026-11-27 }
