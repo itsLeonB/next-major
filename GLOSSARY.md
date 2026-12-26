@@ -19,6 +19,9 @@ An organization that offers an **Opportunity**, alone or with other organization
 **University**:
 A **Provider** where a **Student** can study. A **University** can appear in the **Catalog** before it lists any **Opportunities**.
 
+**Degree Program**:
+A course of study that leads to a degree at one or more **Universities**. Several **Degree Programs** can share one **Admission Opportunity**.
+
 **Opportunity**:
 An admission process or scholarship that a **Student** can prepare for, even without an upcoming **Application Round**.
 _Avoid_: Program, which can also mean a degree course
@@ -28,6 +31,18 @@ A distinct process for admission to a **University**, such as graduate admission
 
 **Scholarship Opportunity**:
 A distinct offer of study funding. A **Provider** may consider a **Student** automatically through an admission application or require a separate application or nomination.
+
+**Full Funding**:
+Support from one **Scholarship Opportunity** that covers tuition, housing and ordinary living costs without personal funds. A stipend can cover more than one cost.
+
+**Study Option**:
+One combination of study and funding terms that can apply together. It can cover a named **Degree Program** or a group of eligible courses.
+
+**Confirmed Match**:
+A **Study Option** for which evidence confirms every condition a **Student** selected.
+
+**Likely Match**:
+A **Study Option** that meets all selected conditions only if one or more stated assumptions hold. Missing or conflicting evidence alone does not support a match.
 
 ## Applications
 
