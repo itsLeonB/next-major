@@ -1,0 +1,16 @@
+name: CityUHK 2025/26
+officialExistenceSources: &notice
+  - https://www.cityu.edu.hk/sds/-/media/project/cityuhk/admin-department/sds/files/system/2025-04/website---hksar2025.pdf?hash=BB33D652EFC343354ACBE0730EECA021&rev=a9d88b40894240d6ab5d4072bab1e2a1
+verification: &verified
+  status: confirmed
+  sourceUrls: *notice
+  officialSourceUrls: *notice
+  lastCheckedAt: 2026-12-10
+  lastVerifiedAt: 2026-12-10
+eligibility: Outstanding first-year non-local students from Belt and Road countries entering full-time research postgraduate programmes that the University Grants Committee funds at CityUHK.
+funding: Recipients cannot also receive a CityUHK entrance scholarship that covers annual tuition for the same academic year.
+routes:
+  - id: cityuhk
+    name: CityUHK nomination
+    requirements: CityUHK could invite applicants by email in March 2025 after an admission offer and payment of the acceptance fee. The university nominated candidates by April 2025.
+    verification: *verified
