@@ -1,0 +1,18 @@
+name: 2026 MOFCOM Scholarship-CSC enrollment
+officialExistenceSources: &sources
+  - https://sl.china-embassy.gov.cn/eng/xwdt/202604/P020260403009201102513.pdf
+  - https://sl.china-embassy.gov.cn/eng/xwdt/202604/P020260403009200849377.pdf
+verification: &verified
+  status: confirmed
+  sourceUrls: *sources
+  officialSourceUrls: *sources
+  lastCheckedAt: 2026-11-29
+  lastVerifiedAt: 2026-11-29
+eligibility: Developing-country citizens other than Chinese nationals, under 45 and born after 1 September 1981. A bachelor's degree for master's entry or a master's for doctoral entry, three years of work and a senior government, management or academic role are required. English equivalent to IELTS 6.0 or TOEFL 80. The guide excludes current study in China and admission to another Chinese government scholarship. Health restrictions include pregnancy and expulsion for pregnancy during study.
+funding: Annual review required. Xiamen's reference lists two years for master's degrees and four for doctorates within CSC's respective two to three and three to four years. No extension for late graduation.
+selectionProcess: CSC places applicants at one university from up to three preferences, subject to university requirements.
+routes:
+  - id: type-a
+    name: CSC Type A nomination
+    requirements: Obtain home-government approval and recommendation. Apply online with agency number 00010. Present originals for verification and obtain the Chinese embassy Economic and Commercial Counselor's Office recommendation. Check the local deadline. The general guide's 6 June 2026 date does not establish an Indonesian deadline.
+    verification: *verified

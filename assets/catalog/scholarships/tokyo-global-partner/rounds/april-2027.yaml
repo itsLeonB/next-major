@@ -1,0 +1,24 @@
+name: April 2027 entry
+studyIntake: 2027-04
+officialExistenceSources: &sources
+  - https://www.ic.tmu.ac.jp/tokyogp/en/file/application_guidelines.pdf?260715=
+  - https://www.sd.tmu.ac.jp/assets/files/download/nyushi/2027-4gp/01-2_Tokyo_Global_Partner_Scholarship_Program_en_2027_4.pdf
+verification: &verified
+  status: confirmed
+  sourceUrls: *sources
+  officialSourceUrls: *sources
+  lastCheckedAt: 2026-12-08
+  lastVerifiedAt: 2026-12-08
+eligibility: Qualifying degree or equivalent and minimum age 22 for master's entry or 24 for doctoral entry. TMU requires eligible affiliation, converted GPA of at least 2.30, Japanese N2 or English B2 or equivalent, willingness to learn Japanese and pursue eligible employment, and health and student status checks. Restrictions apply to concurrent awards and prior Japanese government funding.
+funding: Subject to Tokyo budget approval by 31 March 2027.
+routes:
+  - id: systems-design
+    name: Systems Design
+    requirements: Contact a supervisor and email preliminary documents for approval. Check the two-year and four-skill test rules. Send originals by post and a copy by email for arrival by the deadline. The school accepts early arrivals before 28 October and selects by documents and oral examination.
+    opens: 2026-10-28
+    deadline: 2026-10-30
+    milestones:
+      - { name: Preliminary submission deadline, date: 2026-10-09 }
+      - { name: Oral examination, period: { start: 2026-11-16, end: 2026-12-04 } }
+      - { name: Results, date: 2026-12-23 }
+    verification: *verified
