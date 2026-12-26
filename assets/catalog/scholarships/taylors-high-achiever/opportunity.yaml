@@ -1,0 +1,64 @@
+name: Taylor’s University High Achiever Scholarship
+primaryProvider: uni-ror-0498pcx51
+levels: [S2]
+destinations: [malaysia]
+destinationsComplete: true
+eligibleUniversities: [uni-ror-0498pcx51]
+eligibleUniversitiesComplete: true
+website: &terms https://university.taylors.edu.my/content/dam/taylorsrevamp/university/study/scholarships-and-financial-aid/postgraduate-studies/files/brochures/taylors-scholarships-bursaries-PG-brochure-2027-v17112026.pdf
+description: For selected 2027 taught master’s courses, full-time or part-time, including online study. Apply once at enrolment with an offer letter and final bachelor’s results of at least CGPA 3.50. Start in semester one without credit transfer. Taylor’s requires a written assessment and interviews shortlisted applicants.
+funding: The 50% tuition waiver leaves half of tuition and all living costs unpaid. It excludes visa fees and insurance.
+applicationMethod: separate-application
+verification:
+  status: confirmed
+  sourceUrls:
+    - *terms
+    - &costs https://university.taylors.edu.my/en/student-life/news/2026/living-the-dream-cost-guide-for-indian-students-at-taylors.html
+    - &earlier https://university.taylors.edu.my/content/dam/taylorsrevamp/university/study/scholarships-and-financial-aid/postgraduate-studies/files/brochures/taylors-scholarship-and-bursaries-PG-brochure-2026-v22072026.pdf
+  officialSourceUrls: [*terms, *costs, *earlier]
+  lastCheckedAt: 2026-12-15
+studyOptions:
+  - id: coursework-masters-2027
+    degreeLevel: S2
+    destinationCountry: malaysia
+    studyMode: coursework
+    sourceUrl: *terms
+    findings:
+      degreeLevel: &study
+        confidence: confirmed
+        result: pass
+        sources: &rules [{ url: *terms, checkedAt: 2026-12-15 }]
+      destinationCountry: *study
+      studyMode: *study
+      nationality:
+        confidence: confirmed
+        result: pass
+        countries: [indonesia]
+        sources: *rules
+      noPriorTies:
+        confidence: confirmed
+        result: fail
+        rule: International students need results from an accredited Malaysian institution. Only Malaysian citizens can use selected overseas qualifications.
+        sources:
+          - { url: *terms, checkedAt: 2026-12-15 }
+          - { url: *earlier, checkedAt: 2026-12-15 }
+      fullFunding:
+        confidence: confirmed
+        result: fail
+        sources:
+          - { url: *terms, checkedAt: 2026-12-15 }
+          - { url: *costs, checkedAt: 2026-12-15 }
+        assessment:
+          place: Subang Jaya, Malaysia
+          period: One month of study in 2027
+          currency: MYR
+          stipend: 0
+          tuition: 0
+          tuitionWaiver: 0
+          housing: 700
+          livingExcludingHousing: 1100
+          mandatoryFees: 0
+          taxes: 0
+          limits: >-
+            Even before tuition, the waiver pays no living costs. Zeros exclude tuition, its waiver, fees and taxes from this comparison.
+            The January 2026 guide for Indian students estimates RM1,800–4,000 monthly including rent. The low example assigns RM700 to an off-campus room. Actual costs vary.
