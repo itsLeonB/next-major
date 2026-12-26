@@ -1,0 +1,13 @@
+name: MSc Software Engineering for AI
+universities: [uni-jonkoping]
+level: S2
+subjects: [Software Engineering, Artificial Intelligence]
+teachingLanguages: [English]
+studyLocations: [sweden]
+verification:
+  status: confirmed
+  sourceUrls: &sources
+    - https://ju.se/en/education/our-programmes/masters-programmes/software-engineering-for-ai-master-tasef?id=6fecaf37-bb08-11f0-953d-cdfbd18d49f3
+  officialSourceUrls: *sources
+  lastCheckedAt: 2026-11-26
+  lastVerifiedAt: 2026-11-26
