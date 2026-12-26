@@ -1,5 +1,11 @@
 import { queryOptions } from '@tanstack/react-query';
 import { getPlans, getPlan, getProgress } from './plans.functions';
+import type { CatalogTarget } from './preparation';
+
+export function isOpenPlan(plan: Awaited<ReturnType<typeof getPlans>>[number], opportunityId: string, kind: CatalogTarget['kind']) {
+  return plan.opportunityId === opportunityId && plan.kind === kind && !plan.unavailable && !plan.archived;
+}
+
 export const plansQuery = (sessionId: string) => queryOptions({
   queryKey: ['private', sessionId, 'plans'],
   queryFn: ({ signal }) => getPlans({ data: { initiatingSessionId: sessionId }, signal }),

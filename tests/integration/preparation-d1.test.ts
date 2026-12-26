@@ -67,9 +67,21 @@ test('a Plan saved from an earlier published card opens with its original identi
   const retired = { kind: 'admission', unavailable: true, source: { name }, country: { en: country }, awardedChecks: { cv: true } };
   expect((await selectPlans(db, owner, plan.id, async () => undefined))[0]).toMatchObject(retired);
   const university = (await lookup('oxford-university'))!;
-  const replacement = async () => ({ ...university, id });
+  const replacement = async (key: string) => key === id ? { ...university, id } : lookup(key);
   expect((await selectPlans(db, owner, plan.id, replacement))[0]).toMatchObject(retired);
   expect(await changeCatalogTarget(db, owner, { planId: plan.id, opportunityId: id }, replacement)).toBe(false);
+  await writeNotes(db, owner, plan.id, 'Private draft', 0);
+  for (const archived of [false, true]) {
+    if (archived) await db.prepare('UPDATE plans SET archived=1 WHERE id=?').bind(plan.id).run();
+    const before = await selectPlans(db, owner, undefined, replacement);
+    expect(await saveCatalogPlans(db, owner, [id], false, replacement)).toBeNull();
+    expect(await saveCatalogPlans(db, owner, ['mext', id], true, replacement)).toBeNull();
+    expect(await selectPlans(db, owner, undefined, replacement)).toEqual(before);
+    expect(await readProgress(db, owner)).toMatchObject({ xp: 10, compared: false });
+    expect(await saveCatalogPlans(db, owner, [id])).toMatchObject({ plans: [
+      { id: plan.id, archived: false, kind: 'admission', notes: 'Private draft', awardedChecks: { cv: true } },
+    ] });
+  }
 });
 
 test('a retired published Plan retains the saved details without a legacy row', async () => {

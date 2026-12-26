@@ -80,12 +80,21 @@ export async function saveCatalogPlans(binding: D1Database, studentId: string, o
   const published = await Promise.all(opportunityIds.map(id => lookup(id)));
   const catalog = published.flatMap((card, i) => card && card.id === opportunityIds[i] ? [{ id: card.id, source: snapshot(card), logoPath: card.logoPath }] : []);
   if (catalog.length !== opportunityIds.length) return null;
+  const ownerTargets = and(eq(plans.studentId, studentId), inArray(plans.opportunityId, opportunityIds));
+  const existing = await db.select({ id: plans.id, opportunityId: plans.opportunityId, lastSource: plans.lastSource })
+    .from(plans).where(ownerTargets);
+  // Reject the entire comparison before restoring any Plan or granting its award.
+  for (const plan of existing) {
+    const saved = savedTarget(plan.lastSource);
+    if (saved.id !== plan.opportunityId || !catalog.some(({ source }) => source.id === saved.id && source.kind === saved.kind)) return null;
+  }
   const now = new Date().toISOString();
   const inserts = catalog.map(opportunity => db.insert(plans).values({
     id: crypto.randomUUID(), studentId, opportunityId: opportunity.id,
     lastSource: opportunity.source, logoPath: opportunity.logoPath, createdAt: now,
   }).onConflictDoNothing({ target: [plans.studentId, plans.opportunityId] }));
-  const restore = db.update(plans).set({ archived: false }).where(and(eq(plans.studentId, studentId), inArray(plans.opportunityId, opportunityIds), eq(plans.archived, true)));
+  const restore = db.update(plans).set({ archived: false }).where(and(ownerTargets,
+    inArray(plans.id, existing.map(plan => plan.id)), eq(plans.archived, true)));
   let gained = 0;
   if (comparison) {
     const [, earned] = await db.batch([
@@ -96,7 +105,7 @@ export async function saveCatalogPlans(binding: D1Database, studentId: string, o
     gained = earned[0]?.points ?? 0;
   } else await db.batch([restore, ...inserts]);
   const saved = await selectPlans(binding, studentId, undefined, lookup);
-  const selected = opportunityIds.flatMap(id => saved.filter(plan => plan.opportunityId === id));
+  const selected = catalog.flatMap(({ source }) => saved.filter(plan => !plan.unavailable && plan.opportunityId === source.id && plan.kind === source.kind));
   return selected.length === opportunityIds.length ? { plans: selected, gained } : null;
 }
 
