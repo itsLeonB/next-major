@@ -15,6 +15,7 @@ test('Catalog-only Calendar download includes confirmed dates once with their of
   const file = (await bytes(await pending)).replace(/\r\n[ \t]/g, '');
   const ids = file.match(/^UID:nextmajor-calendar-catalog_[a-z0-9_-]+@nextmajor\.local/gm);
   expect(new Set(ids).size).toBe(3);
+  expect(file).toContain('UID:nextmajor-calendar-catalog_commonwealth-masters_2030__milestone0049006e00740065007200760069006500770073@nextmajor.local');
   expect(file.match(/BEGIN:VEVENT/g)).toHaveLength(3);
   expect(file).toContain('DTSTART;VALUE=DATE:20300702\r\nDTEND;VALUE=DATE:20300706');
   expect(file).toContain('Interviews');

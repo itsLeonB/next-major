@@ -34,7 +34,9 @@ function ordered(start?: PublishedDate, end?: PublishedDate) {
 }
 const period = z.strictObject({ start: publishedDate.optional(), end: publishedDate.optional() })
   .refine(({ start, end }) => ordered(start, end), 'Period ends before it starts');
-const milestones = z.array(z.strictObject({ name: text, period }).or(z.strictObject({ name: text, date: publishedDate.optional() })));
+// A Milestone name identifies it within its Round or Route; date corrections keep that identity.
+const milestones = z.array(z.strictObject({ name: text, period }).or(z.strictObject({ name: text, date: publishedDate.optional() })))
+  .refine(items => new Set(items.map(item => item.name)).size === items.length, 'Duplicate Milestone name within a Round or Route');
 const schedule = { rolling: z.boolean().optional(), milestones: milestones.optional() };
 const applicationWindow = z.strictObject({ opens: publishedDate.optional(), closes: publishedDate.optional() })
   .refine(({ opens, closes }) => ordered(opens, closes), 'Application window closes before it opens');
