@@ -1,0 +1,15 @@
+name: University of Ulsan
+website: https://mcsl.ulsan.ac.kr/opportunities
+country: korea
+description: Hosts graduate study in South Korea, including research at the Multimedia Communication Systems Laboratory.
+university: {}
+verification:
+  status: confirmed
+  sourceUrls:
+    - https://mcsl.ulsan.ac.kr/opportunities
+    - https://grad.ulsan.ac.kr/upload/352/board/2026/10/16/e196a7ac-a52f-413d-9b3b-85bc1c10a857.pdf
+  officialSourceUrls:
+    - https://mcsl.ulsan.ac.kr/opportunities
+    - https://grad.ulsan.ac.kr/upload/352/board/2026/10/16/e196a7ac-a52f-413d-9b3b-85bc1c10a857.pdf
+  lastCheckedAt: 2026-12-17
+  lastVerifiedAt: 2026-12-17
