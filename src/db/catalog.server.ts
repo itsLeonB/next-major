@@ -27,7 +27,10 @@ export function publicOpportunity(row: Row) {
     verifiedAt: source.verifiedAt,
   };
 }
-export type PublicOpportunity = ReturnType<typeof publicOpportunity> & { catalog?: import('../features/catalog/yaml-source').CatalogEvidence };
+export type PublicOpportunity = ReturnType<typeof publicOpportunity> & {
+  catalog?: import('../features/catalog/yaml-source').CatalogEvidence;
+  catalogSummary?: import('../features/catalog/yaml-source').CatalogSummary;
+};
 
 export async function readCatalog(filters: CatalogSearch, profile?: Profile) {
   const db = drizzle(env.DB);

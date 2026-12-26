@@ -1,0 +1,19 @@
+name: Sample 2024 admission
+officialExistenceSources: [https://provider.example/admission]
+verification:
+  status: unconfirmed
+  sourceUrls: [https://secondary.example/admission]
+routes:
+  - id: direct
+    name: Direct admission
+    verification:
+      status: confirmed
+      sourceUrls: [https://provider.example/direct]
+      officialSourceUrls: [https://provider.example/direct]
+    milestones:
+      - name: Summer assessment
+        period: { start: '2030-07', end: '2030-09' }
+      - name: Winter assessment
+        period: { start: 2030-12-12, end: '2031-02' }
+      - name: Placement
+        period: { start: '2032', end: '2033-02' }

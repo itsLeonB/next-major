@@ -85,6 +85,32 @@ test.describe('private downloads: mock Clerk sessions and isolated D1', () => {
     const file = await download(page,() => dialog.getByRole('button',{ name: 'Download outline',exact: true }).click());
     expect(await text(file)).toContain('STUDY ESSAY OUTLINE'); await expect(dialog.getByRole('status')).toContainText('ready to download');
   });
+  test('mixed Calendar download keeps legacy, confirmed Route and owner dates', async ({ page, studentA }) => {
+    await login(page, studentA);
+    await page.evaluate(() => { document.cookie = 'calendar_download=1; Path=/'; });
+    await page.goto('/calendar?year=2026&month=6');
+    await personal(page).getByRole('button', { name: 'Add event', exact: true }).click();
+    const dialog = page.getByRole('dialog');
+    await dialog.getByRole('textbox', { name: 'Event title' }).fill('Private visit');
+    await dialog.getByLabel('Start date', { exact: false }).fill('2026-06-14');
+    await dialog.getByRole('button', { name: 'Save event', exact: true }).click();
+    await expect(dialog).toHaveCount(0);
+    const file = await download(page, () => page.getByRole('button', { name: 'Download this month’s dates (.ics)' }).click());
+    const content = (await text(file)).replace(/\r\n[ \t]/g, '');
+    expect(content).toContain('SUMMARY:Personal event: Private visit');
+    expect(content).toContain('UID:nextmajor-calendar-lpdp-round2-2026@nextmajor.local');
+    expect(content.match(/^UID:nextmajor-calendar-catalog_/gm)).toHaveLength(1);
+    expect(content).toContain('DTSTART;VALUE=DATE:20260612\r\nDTEND;VALUE=DATE:20260613');
+    expect(content).toContain('URL:https://provider.example/direct');
+    expect(content).not.toContain('Summer admission: Study intake');
+    await page.goto('/calendar?year=2026&month=6&kind=official&q=Direct%20admission');
+    await expect(page.getByLabel('Year', { exact: true }).getByRole('option', { name: '2035' })).toHaveCount(1);
+    const button = page.getByRole('button', { name: 'Download this month’s dates (.ics)' });
+    await expect(button).toBeEnabled();
+    const filtered = (await text(await download(page, () => button.click()))).replace(/\r\n[ \t]/g, '');
+    expect(filtered.match(/BEGIN:VEVENT/g)).toHaveLength(1);
+    expect(filtered).toContain('UID:nextmajor-calendar-catalog_oxford-graduate_2026_direct_deadline@nextmajor.local');
+  });
   test('calendar month, individual event and Settings files contain confirmed owner data, all-day ends, timed local semantics and English names',async ({ page, studentA }) => {
     await login(page,studentA); await prepare(page); await page.goto('/calendar?lang=en&year=2026&month=7'); await addEvent(page);
     await page.getByRole('button',{ name: 'Show full month',exact: true }).click();

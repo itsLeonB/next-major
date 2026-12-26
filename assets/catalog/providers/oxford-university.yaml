@@ -1,0 +1,26 @@
+name: University of Oxford
+website: https://www.ox.ac.uk/
+country: uk
+logo: oxford.png
+description: A university in Oxford, United Kingdom.
+university:
+  city: Oxford
+  rankings:
+    - system: qs
+      rank: "4"
+      rankNumber: 4
+      year: 2027
+      source: https://www.topuniversities.com/universities/university-oxford
+    - system: the
+      rank: "1"
+      rankNumber: 1
+      year: 2027
+      source: https://www.timeshighereducation.com/world-university-rankings/university-oxford
+verification:
+  status: unconfirmed
+  officialSourceUrls:
+    - https://www.ox.ac.uk/
+  sourceUrls:
+    - https://www.ox.ac.uk/
+    - https://www.topuniversities.com/universities/university-oxford
+    - https://www.timeshighereducation.com/world-university-rankings/university-oxford

@@ -138,25 +138,32 @@ for (const viewport of viewports) {
 
       const group = page.getByRole('group', { name: 'Opportunity type' });
       const groupBox = await box(group);
-      await expect(group.getByRole('button')).toHaveCount(3);
+      const buttons = group.getByRole('button');
+      const labels = ['All', 'Scholarship', 'Admission', 'University'];
+      await expect(buttons).toHaveCount(labels.length);
       expect(groupBox.x).toBe(headerBox.x);
       if (compact) expect(groupBox.width).toBe(headerBox.width);
-      // At compact widths, the three labels share the spare row width equally.
-      const intrinsic = ([44.20, 107.16, 97.92]);
-      const naturalWidth = intrinsic.reduce((sum, item) => sum + item, 18); // Insets and gaps.
-      const growth = compact ? (headerBox.width - naturalWidth) / 3 : 0;
-      const buttons = group.getByRole('button');
-      for (let index = 0; index < 3; index++) {
+      const buttonPadding = width <= 360 ? 6 : width <= 480 ? 8 : 12;
+      const intrinsic = [44.20, 107.16, 98.59, 97.92].map(size => size - 2 * (12 - buttonPadding));
+      // University wraps only when the four labels, gaps and insets cannot fit.
+      const wraps = headerBox.width < intrinsic.reduce((sum, item) => sum + item, 22);
+      const firstRow = wraps ? 3 : 4;
+      const naturalWidth = intrinsic.slice(0, firstRow).reduce((sum, item) => sum + item, 10 + 4 * (firstRow - 1));
+      const growth = compact ? (headerBox.width - naturalWidth) / firstRow : 0;
+      expect(groupBox.height).toBe(wraps ? 102 : 54);
+      for (let index = 0; index < labels.length; index++) {
         const button = buttons.nth(index);
+        await expect(button).toHaveAccessibleName(labels[index]);
         const bounds = await box(button);
-        expect(bounds.width).toBeCloseTo(intrinsic[index] + growth, 1);
-        if (index === 2) expect(groupBox.x + groupBox.width - bounds.x - bounds.width).toBeCloseTo(5, 1);
+        const secondRow = index === firstRow;
+        expect(bounds.width).toBeCloseTo(secondRow ? headerBox.width - 10 : intrinsic[index] + growth, 1);
+        if (index === firstRow - 1 || secondRow) expect(groupBox.x + groupBox.width - bounds.x - bounds.width).toBeCloseTo(5, 1);
         expect(bounds.height).toBe(44);
-        expect(bounds.y).toBe(groupBox.y + 5);
-        await expect(button).toHaveCSS('padding-left', width <= 360 ? '6px' : width <= 480 ? '8px' : '12px');
+        expect(bounds.y).toBe(groupBox.y + 5 + (secondRow ? 48 : 0));
+        await expect(button).toHaveCSS('padding-left', `${buttonPadding}px`);
         await expect(button).toHaveCSS('font-size', '14px');
         await expect(button).toHaveAttribute('aria-pressed', index === 0 ? 'true' : 'false');
-        if (index > 0) {
+        if (index > 0 && !secondRow) {
           const previous = await box(buttons.nth(index - 1));
           expect(bounds.x - previous.x - previous.width).toBeCloseTo(4, 1);
         } else expect(bounds.x).toBe(groupBox.x + 5);

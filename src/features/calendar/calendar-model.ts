@@ -1,3 +1,5 @@
+import { display } from '../catalog/application-dates';
+import type { ApplicationRound, PublishedDate } from '../catalog/yaml-source';
 import { calendarDate, calendarSource } from './calendar-source';
 
 export const validDate = (value: unknown): value is string => calendarDate.safeParse(value).success;
@@ -5,6 +7,53 @@ export function normalizeCalendar(raw: unknown) {
   return calendarSource.array().parse(raw).map(event => ({ ...event, start: event.kind === 'official' ? event.start! : '', end: event.kind === 'official' ? event.end || event.start! : '', months: event.kind === 'reference' ? event.months! : [] }));
 }
 export type CalendarEvent = ReturnType<typeof normalizeCalendar>[number];
+// Only confirmed days can mark the grid. Keep partial and disputed dates in the agenda.
+export function roundSchedule(round: ApplicationRound) {
+  const references: ({ start: string; end: string } | { name: string })[] = [];
+  const months = (start: string, end = start) => ({
+    start: start.length === 4 ? start + '-01' : start.slice(0, 7),
+    end: end.length === 4 ? end + '-12' : end.slice(0, 7),
+  });
+  const day = (value?: PublishedDate) => typeof value === 'string' ? value : value?.date;
+  const events = [round, ...round.routes ?? []].flatMap(record => {
+    const isRound = 'officialExistenceSources' in record;
+    const events: { key: string; title: string; note: string; sourceUrl: string; start: string; end: string }[] = [];
+    function add(key: string, label: string, from?: PublishedDate, to = from) {
+      const start = day(from), end = day(to);
+      if (!start || !end) return;
+      if (!validDate(start) || !validDate(end) || start > end) {
+        references.push(months(start, end));
+      } else if (record.verification.status === 'confirmed') {
+        events.push({
+          key: (isRound ? '' : record.id) + '_' + key,
+          title: [round.name, isRound ? '' : record.name, label].filter(Boolean).join(': '),
+          note: from === to ? display(from) : display(from) + ' to ' + display(to),
+          sourceUrl: record.verification.officialSourceUrls[0]!, start, end,
+        });
+      }
+    }
+    if (isRound) {
+      add('opens', 'Applications open', record.applicationWindow?.opens);
+      add('closes', 'Applications close', record.applicationWindow?.closes);
+      add('intake', 'Study intake', record.studyIntake);
+    } else {
+      add('opens', 'Applications open', record.opens);
+      add('deadline', 'Deadline', record.deadline);
+    }
+    for (const item of record.milestones ?? []) {
+      // Names are unique within this schedule; fixed-width code units preserve every character.
+      const key = 'milestone' + item.name.split('').map(character => character.charCodeAt(0).toString(16).padStart(4, '0')).join('');
+      if ('period' in item) {
+        const { start, end } = item.period;
+        if (!start && !end) references.push(item);
+        else add(key, item.name, start ?? end, end);
+      } else if (item.date) add(key, item.name, item.date);
+      else references.push(item);
+    }
+    return events;
+  });
+  return { events, references };
+}
 export function localToday(date = new Date()) {
   return `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, '0')}-${String(date.getDate()).padStart(2, '0')}`;
 }
@@ -24,14 +73,14 @@ export function status(event: DatedEvent, at: string) {
   if (event.start > at) return 'upcoming';
   return event.start === event.end ? 'deadline' : 'open';
 }
-export function inMonth(event: DatedEvent & { year: number; months: number[] }, year: number, month: number) {
+export function inMonth(event: DatedEvent & ({ kind: 'official' } | { year: number; months: number[] }), year: number, month: number) {
   if (event.kind === 'reference') return event.year === year && event.months.includes(month);
   const first = `${year}-${String(month).padStart(2, '0')}-01`;
   const last = new Date(Date.UTC(year, month, 0)).toISOString().slice(0, 10);
   return event.start <= last && event.end >= first;
 }
 export function markers<T extends DatedEvent>(events: T[], date: string) {
-  return events.filter(event => event.kind !== 'reference' && (event.kind === 'personal' && event.subtype === 'event' ? event.start <= date && event.end >= date : event.start === date || event.end === date));
+  return events.filter(event => event.kind !== 'reference' && (event.subtype === 'event' ? event.start <= date && event.end >= date : event.start === date || event.end === date));
 }
 export function nextDate(events: DatedEvent[], at: string) {
   return events.flatMap(event => event.kind === 'reference' ? [] : [event.start, event.end]).filter(date => date >= at).sort()[0] || '';

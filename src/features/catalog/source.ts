@@ -35,12 +35,20 @@ export const opportunitySource = z.looseObject({
   }
 });
 export const countrySource = z.looseObject({ name: z.string().min(1), en: z.string().min(1), tagline: z.string().optional(), taglineEn: z.string().optional(), alt: z.string().optional(), altEn: z.string().optional() });
+// Published cards need neither the legacy ranking nor the requirements list.
+export const publishedPlanSource = z.object({
+  id: sourceID, name: opportunitySource.shape.name, provider: z.string(), summary: z.string(),
+  countryID: z.string(), country: z.string(), type: opportunitySource.shape.type,
+  levels: opportunitySource.shape.levels, url: httpsURL,
+});
+export type PublishedPlanSource = z.infer<typeof publishedPlanSource>;
 export type OpportunitySource = z.infer<typeof opportunitySource>;
 export type CountrySource = z.infer<typeof countrySource>;
 export const catalogInput = z.strictObject({});
 export const catalogSearch = z.object({
   q: z.string().max(250).catch('').default(''), country: sourceID.or(z.literal('')).catch('').default(''),
-  degree: degree.or(z.literal('')).catch('').default(''), type: z.enum(['all', 'scholarship', 'university']).catch('all').default('all'),
+  degree: degree.or(z.literal('')).catch('').default(''), type: z.enum(['all', 'scholarship', 'admission', 'university']).catch('all').default('all'),
+  detail: sourceID.optional().catch(undefined),
   sort: z.enum(['recommended', 'name', 'qs', 'the']).catch('recommended').default('recommended'),
   page: z.coerce.number().int().min(1).max(100_000).catch(1).default(1),
 });

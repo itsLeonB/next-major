@@ -41,10 +41,14 @@ await withBuildWorkspace(async scratch => {
   try {
     const config = features ? 'tests/fixtures/clerk-mock/vite.mock.ts' : 'tests/fixtures/public/vite.normal.ts';
     if (features) {
+      await cp('tests/fixtures/calendar-download', join(scratch, 'assets/catalog'), { recursive: true });
       for (const path of ['tests/fixtures/clerk-mock', 'tests/fixtures/download']) {
         await cp(path, join(scratch, path), { recursive: true });
       }
-    } else await cp(config, join(scratch, config));
+    } else {
+      await cp(config, join(scratch, config));
+      await cp('tests/fixtures/catalog-rounds', join(scratch, 'assets/catalog'), { recursive: true });
+    }
     await command(['bun', '--no-env-file', 'scripts/prepare-assets.ts'], scratch);
     await command(['node', 'node_modules/vite/bin/vite.js', 'build', '--configLoader', 'native', '--config', config], scratch);
     // Exercise actual workerd outbound dispatch without making an HTTP request.

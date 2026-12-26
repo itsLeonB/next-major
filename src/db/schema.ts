@@ -1,6 +1,6 @@
 import { sqliteTable, text, integer, check, uniqueIndex, foreignKey, index } from 'drizzle-orm/sqlite-core';
 import { sql } from 'drizzle-orm';
-import type { OpportunitySource, CountrySource } from '../features/catalog/source';
+import type { OpportunitySource, PublishedPlanSource, CountrySource } from '../features/catalog/source';
 import { emptyChecks, type Checks } from '../features/plans/preparation';
 import type { Profile } from '../features/goals/goals';
 import type { PrivateSource } from '../features/private-opportunities/private-opportunity';
@@ -25,7 +25,7 @@ export const plans = sqliteTable('plans', {
   id: text('id').primaryKey(),
   studentId: text('student_id').notNull(),
   opportunityId: text('opportunity_id').notNull(),
-  lastSource: text('last_source', { mode: 'json' }).$type<OpportunitySource | PrivateSource>().notNull(),
+  lastSource: text('last_source', { mode: 'json' }).$type<OpportunitySource | PublishedPlanSource | PrivateSource>().notNull(),
   privateVersion: integer('private_version').notNull().default(0),
   logoPath: text('logo_path').notNull(),
   state: text('state', { enum: ['saved', 'preparing', 'submitted'] }).notNull().default('saved'),

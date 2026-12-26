@@ -167,7 +167,7 @@ test('SSR missing Calendar document recovers during hydration without a retry cl
 test('an empty published Calendar has a real empty state rather than fabricated dates', async ({ page }) => {
   await sql("UPDATE catalog_documents SET source = '[]' WHERE id = 'calendar'");
   try {
-    await page.goto('/calendar?lang=en&year=2026&month=7');
+    await page.goto('/calendar?lang=en&year=2026&month=7&q=LPDP');
     await expect(page.getByRole('heading', { name: 'No official dates or references for this selection.', exact: true })).toBeVisible();
     await expect(page.getByRole('article')).toHaveCount(0);
     await expect(page.getByRole('button', { name: /Next date/ })).toHaveCount(0);
