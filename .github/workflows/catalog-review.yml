@@ -1,10 +1,6 @@
 name: Catalog review
 
 on:
-  pull_request_target:
-    types: [opened, reopened, synchronize, edited]
-  push:
-    branches: ['**']
   schedule:
     - cron: '17 * * * *'
 
@@ -13,31 +9,30 @@ permissions:
   pull-requests: read
 
 jobs:
-  review:
-    if: github.event.deleted != true
+  validate-catalog-revisions:
+    name: Validate Catalog revisions
     runs-on: ubuntu-latest
     steps:
       # Only the default branch supplies executable code. Fetch proposals as Git objects.
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
-          ref: ${{ github.event.repository.default_branch }}
+          ref: ${{ github.sha }}
           persist-credentials: false
+      - name: Check for the trusted validator
+        run: |
+          if [[ ! -f scripts/review-catalog.ts ]]; then
+            echo 'Catalog review not ready: the default branch lacks scripts/review-catalog.ts.' >&2
+            exit 1
+          fi
       - uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6 # v2.2.0
       - run: bun install --frozen-lockfile --ignore-scripts
       - name: Validate current revision pairs
         env:
           GH_TOKEN: ${{ github.token }}
-          PR_NUMBER: ${{ github.event.number }}
         shell: bash
         run: |
           pulls="repos/$GITHUB_REPOSITORY/pulls"
-          if [[ $GITHUB_EVENT_NAME == push ]]; then
-            numbers=$(gh api "$pulls" --method GET --paginate -f state=open -f base="$GITHUB_REF_NAME" | jq -r '.[].number')
-          elif [[ $GITHUB_EVENT_NAME == schedule ]]; then
-            numbers=$(gh api "$pulls" --method GET --paginate -f state=open | jq -r '.[].number')
-          else
-            numbers=$PR_NUMBER
-          fi
+          numbers=$(gh api "$pulls" --method GET --paginate -f state=open | jq -r '.[].number')
           current() {
             gh api "$pulls/$1" | jq -r 'select(.state == "open") | [.base.sha, .head.sha] | join(" ")'
           }

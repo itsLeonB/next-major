@@ -2,7 +2,7 @@ import { createHash } from 'node:crypto';
 import { mkdir, mkdtemp, readdir, readFile, rename, rm, writeFile } from 'node:fs/promises';
 import { basename, dirname, join } from 'node:path';
 import { parse } from 'yaml';
-import countries from '../assets/countries.json' with { type: 'json' };
+import defaultCountries from '../assets/countries.json' with { type: 'json' };
 import { roundRecord, type ApplicationRound, admissionRecord, providerRecord, scholarshipRecord, type Admission, type Provider, type Scholarship } from '../src/features/catalog/yaml-source';
 import { sourceID } from '../src/features/catalog/source';
 import type { PublicOpportunity } from '../src/features/catalog/source';
@@ -25,7 +25,8 @@ async function readRounds(path: string) {
   return rounds.length ? rounds : undefined;
 }
 
-export async function readCatalog(source: string) {
+type Support = { countries?: Record<string, { en: string }>; logos?: Record<string, { data_uri: string }> };
+export async function readCatalog(source: string, { countries = defaultCountries, logos }: Support = {}) {
   for (const path of await readdir(source, { recursive: true })) {
     if (/\.ya?ml$/i.test(path) && !/^(providers\/[^/]+|(admissions|scholarships)\/[^/]+\/(opportunity|rounds\/[^/]+))\.ya?ml$/.test(path)) {
       throw new Error('Unexpected Catalog YAML path: ' + path);
@@ -38,7 +39,7 @@ export async function readCatalog(source: string) {
     if (providers.has(id)) throw new Error(`Duplicate Provider ID: ${id}`);
     const record = providerRecord.parse(await yaml(join(source, 'providers', file)));
     providers.set(id, { id, ...record,
-      logoPath: record.logo ? staticLogo(record.logo).path : undefined,
+      logoPath: record.logo ? staticLogo(record.logo, logos).path : undefined,
       countryName: (countries as Record<string, { en: string }>)[record.country ?? '']?.en,
     });
   }
@@ -77,8 +78,9 @@ export async function readCatalog(source: string) {
   return { providers, opportunities };
 }
 
-export async function buildCatalog(source = 'assets/catalog', output = 'assets/catalog/generated') {
-  const { providers, opportunities } = await readCatalog(source);
+export async function buildCatalog(source = 'assets/catalog', output = 'assets/catalog/generated',
+  { countries = defaultCountries, logos }: Support = {}) {
+  const { providers, opportunities } = await readCatalog(source, { countries, logos });
   const link = (record: { id: string; name: string }) => ({ id: record.id, name: record.name });
   const details = opportunities.map(opportunity => {
     const related = [opportunity.primaryProvider, ...(opportunity.additionalProviders ?? [])].map(id => providers.get(id)!);
@@ -91,7 +93,7 @@ export async function buildCatalog(source = 'assets/catalog', output = 'assets/c
       summary: opportunity.description, cardSummary: opportunity.description,
       requirements: ['Check current eligibility and application requirements on the official website.'],
       studyType: '', url: opportunity.website, logoLabel: opportunity.name,
-      logoPath: opportunity.logo ? staticLogo(opportunity.logo).path : '/assets/brand.svg',
+      logoPath: opportunity.logo ? staticLogo(opportunity.logo, logos).path : '/assets/brand.svg',
       logoDark: undefined, note: undefined, city: undefined, rankingAliases: undefined,
       qsRank: undefined, qsRankNumber: undefined, qsYear: undefined, qsSource: undefined,
       theRank: undefined, theRankNumber: undefined, theYear: undefined, theSource: undefined,

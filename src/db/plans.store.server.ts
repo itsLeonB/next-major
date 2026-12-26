@@ -8,8 +8,12 @@ import { storedPrivateSource, countryChoices } from '../features/private-opportu
 import { preparationProgress, levelInfo, type CheckKey } from '../features/plans/preparation';
 
 // Resolve only the original ID and kind. Never follow a rename or infer an admission.
-function savedTarget(source: typeof plans.$inferSelect.lastSource) {
+function savedTarget(source: typeof plans.$inferSelect.lastSource, card?: Awaited<ReturnType<CatalogLookup>>) {
   if ('kind' in source) return catalogSnapshot.parse(source);
+  // Earlier published cards used "university" for both Universities and admissions.
+  if ('countryID' in source && !('en' in source)) return catalogSnapshot.parse({ ...source,
+    legacyAwardId: source.id, country: source.countryID, countryName: source.country,
+    kind: source.type === 'university' && card?.catalogSummary?.kind === 'admission' ? 'admission' : source.type });
   const legacy = opportunitySource.parse(source);
   return catalogSnapshot.parse({ ...legacy, legacyAwardId: legacy.id, kind: legacy.type,
     provider: legacy.en.provider, summary: legacy.en.summary,
@@ -28,8 +32,8 @@ export async function selectPlans(binding: D1Database, studentId: string, planId
   const keys = new Set(earned.map(award => award.key));
   return Promise.all(rows.map(async plan => {
     const isPrivate = plan.opportunityId.startsWith('manual-');
-    const saved = isPrivate ? null : savedTarget(plan.lastSource);
-    const card = saved?.id === plan.opportunityId ? await lookup?.(plan.opportunityId) : undefined;
+    const card = !isPrivate && plan.lastSource.id === plan.opportunityId ? await lookup?.(plan.opportunityId) : undefined;
+    const saved = isPrivate ? null : savedTarget(plan.lastSource, card);
     const live = card && card.catalogSummary?.kind === saved?.kind ? card : undefined;
     const rounds = live?.catalog?.rounds?.map(({ id, name }) => ({ id, name })) ?? [];
     const round = rounds.find(round => round.id === saved?.round?.id);
@@ -92,9 +96,9 @@ export async function changeCatalogTarget(binding: D1Database, studentId: string
   const { planId, opportunityId, roundId } = input;
   const [plan] = await drizzle(binding).select().from(plans).where(and(eq(plans.studentId, studentId), eq(plans.id, planId)));
   if (!plan || plan.opportunityId.startsWith('manual-')) return false;
-  const saved = savedTarget(plan.lastSource);
-  if (saved.id !== plan.opportunityId) return false;
+  if (plan.lastSource.id !== plan.opportunityId) return false;
   const current = await lookup(plan.opportunityId);
+  const saved = savedTarget(plan.lastSource, current);
   if (current?.catalogSummary?.kind !== saved.kind) return false;
   const same = opportunityId === plan.opportunityId;
   const next = same ? current : await lookup(opportunityId);

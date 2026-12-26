@@ -36,6 +36,45 @@ test.describe('Plans features with mock Clerk sessions and local D1', () => {
     });
   }
 
+  test('published Plans save from details and reopen after reload', async ({ page, studentA }) => {
+    await login(page, studentA);
+    const dialog = page.getByRole('dialog');
+    for (const name of ['Commonwealth Master’s Scholarships', 'Oxford graduate admissions']) {
+      await page.getByRole('searchbox').fill(name);
+      await page.getByRole('article', { name, exact: true }).getByRole('button', { name: 'View details' }).click();
+      const write = page.waitForRequest(isSave);
+      await dialog.getByRole('button', { name: 'Save & start a plan' }).click();
+      await expect(dialog.getByRole('button', { name: 'Open plan' })).toBeVisible();
+      const request = await write;
+      const body = decodeServerFnRequest(request.postData()!);
+      body.data.lastSource = { name: 'Forged' };
+      const forged = await page.request.post(request.url(), { data: await encodeServerFnRequest(body), headers: request.headers() });
+      expect((await readServerFnError(forged)).message).toContain('unrecognized_keys');
+      await dialog.getByRole('button', { name: 'Back', exact: true }).click();
+    }
+    await plans(page);
+    await expect(page.getByRole('article')).toHaveCount(2);
+    await page.getByRole('link', { name: 'Oxford graduate admissions', exact: true }).click();
+    await expect(dialog).toContainText('Oxford graduate admissions');
+    await page.reload();
+    await expect(dialog).toContainText('United Kingdom');
+    await expect(dialog.getByRole('link', { name: /Check official requirements/ })).toHaveAttribute('href', 'https://www.ox.ac.uk/admissions/graduate/application-guide');
+  });
+
+  test('published Plans save together with migrated choices', async ({ page, studentA }) => {
+    await login(page, studentA);
+    await page.getByRole('searchbox').fill('MEXT');
+    await page.getByRole('checkbox', { name: 'Compare Japanese Government (MEXT) Scholarship', exact: true }).check();
+    await page.getByRole('searchbox').fill('Commonwealth');
+    await page.getByRole('checkbox', { name: 'Compare Commonwealth Master’s Scholarships', exact: true }).check();
+    await page.getByRole('button', { name: 'Compare (2)' }).click();
+    await page.getByRole('button', { name: 'Save choices & continue' }).click();
+    await expect(page.getByRole('button', { name: /20 XP/ })).toBeVisible();
+    await page.reload();
+    await expect(page.getByRole('article')).toHaveCount(2);
+    for (const name of ['Commonwealth Master’s Scholarships', 'Japanese Government (MEXT) Scholarship']) await expect(page.getByRole('link', { name, exact: true })).toBeVisible();
+  });
+
   test('duplicate confirmed requests create one Plan and another A session reads D1', async ({ page, browser, studentA }) => {
     await login(page, studentA!);
     const requestPromise = page.waitForRequest(isSave);

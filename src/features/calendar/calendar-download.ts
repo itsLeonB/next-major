@@ -2,7 +2,10 @@ import type { PublicCalendarEvent } from '../../db/calendar.server';
 import type { PersonalDate } from './private-calendar';
 import { validDate } from './calendar-model';
 
-export type DownloadDate = (Omit<PublicCalendarEvent, 'kind'> & { kind: 'official' | 'reference' }) | PersonalDate;
+type OfficialDate = Pick<PublicCalendarEvent, 'id' | 'start' | 'end' | 'title' | 'note' | 'sourceUrl'> & { kind: 'official' | 'reference'; opportunity: { name: string } };
+export type DownloadDate = OfficialDate | PersonalDate;
+// Catalog IDs join bounded source IDs and a field; encoded Milestone names have no length cap.
+const validID = (id: string) => /^[a-z0-9_-]{1,180}$/i.test(id) || /^catalog_[a-z0-9-]{1,180}_[a-z0-9-]{1,180}_[a-z0-9-]{0,180}_(?:[a-z0-9]{1,20}|milestone(?:[0-9a-f]{4})+)$/.test(id);
 const escapeICS = (value: string) => value.replace(/\\/g,'\\\\').replace(/\r\n|\r|\n/g,'\\n').replace(/;/g,'\\;').replace(/,/g,'\\,');
 function fold(line: string) {
   const lines: string[] = [];
@@ -28,7 +31,7 @@ export function calendarICS(events: readonly DownloadDate[], now = new Date()) {
   const stamp = now.toISOString().replace(/[-:]/g,'').replace(/\.\d{3}Z$/,'Z');
   const seen = new Set<string>();
   for (const event of events) {
-    if (event.kind === 'reference' || !/^[a-z0-9_-]+$/i.test(event.id) || event.id.length > (event.kind === 'personal' ? 180 : 560) || !validDate(event.start) || !validDate(event.end) || event.end < event.start || seen.has(event.id)) continue;
+    if (event.kind === 'reference' || !validID(event.id) || !validDate(event.start) || !validDate(event.end) || event.end < event.start || seen.has(event.id)) continue;
     const personal = event.kind === 'personal';
     if (personal && (!event.title.trim() || (event.subtype === 'target' && !event.plan))) continue;
     const timed = personal && !event.allDay;
