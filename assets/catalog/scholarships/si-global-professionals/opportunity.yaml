@@ -1,0 +1,21 @@
+name: SI Scholarship for Global Professionals
+primaryProvider: swedish-institute
+destinations:
+  - sweden
+destinationsComplete: false
+description: Swedish master’s study for professionals from eligible countries,
+  including Indonesia. The University Admissions application fee, insurance and
+  family support are excluded.
+website: https://si.se/en/apply/scholarships/swedish-institute-scholarships-for-global-professionals/
+verification:
+  status: unconfirmed
+  sourceUrls:
+    - https://si.se/en/apply/scholarships/swedish-institute-scholarships-for-global-professionals/
+  officialSourceUrls: []
+  lastCheckedAt: 2026-12-03
+levels:
+  - S2
+logo: provider-si-global-professionals
+funding: Tuition, living allowance and eligible travel grant
+eligibleUniversitiesComplete: false
+applicationMethod: separate-application

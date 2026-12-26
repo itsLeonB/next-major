@@ -1,0 +1,24 @@
+name: Japanese Government (MEXT) Scholarship
+primaryProvider: mext-provider
+destinations:
+  - japan
+destinationsComplete: false
+description: Japanese government scholarships through embassy or university
+  recommendation routes. Choose your study category and review the guide for the
+  application year.
+website: https://www.studyinjapan.go.jp/en/planning/scholarships/mext-scholarships/
+verification:
+  status: unconfirmed
+  sourceUrls:
+    - https://www.studyinjapan.go.jp/en/planning/scholarships/mext-scholarships/
+  officialSourceUrls: []
+  lastCheckedAt: 2026-12-03
+  lastVerifiedAt: 2026-12-03
+levels:
+  - S1
+  - S2
+  - S3
+logo: mext.png
+funding: Tuition, living allowance, and travel according to the award category
+eligibleUniversitiesComplete: false
+applicationMethod: nomination

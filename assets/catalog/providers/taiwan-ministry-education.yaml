@@ -1,0 +1,7 @@
+name: Ministry of Education
+website: https://taiwanscholarship.moe.gov.tw/
+verification:
+  status: unconfirmed
+  sourceUrls:
+    - https://taiwanscholarship.moe.gov.tw/web/pages.aspx?p=7
+  officialSourceUrls: []

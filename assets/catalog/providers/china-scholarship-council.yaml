@@ -1,0 +1,7 @@
+name: China Scholarship Council
+website: https://www.campuschina.org/
+verification:
+  status: unconfirmed
+  sourceUrls:
+    - https://www.campuschina.org/
+  officialSourceUrls: []

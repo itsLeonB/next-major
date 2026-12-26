@@ -1,0 +1,9 @@
+name: ETH Zurich
+website: https://ethz.ch/en.html
+country: switzerland
+verification:
+  status: unconfirmed
+  sourceUrls:
+    - https://ethz.ch/en.html
+  officialSourceUrls: []
+university: {}

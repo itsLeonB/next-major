@@ -1,0 +1,9 @@
+name: Tsinghua University
+website: https://www.tsinghua.edu.cn/en/
+country: china
+verification:
+  status: unconfirmed
+  sourceUrls:
+    - https://www.tsinghua.edu.cn/en/
+  officialSourceUrls: []
+university: {}

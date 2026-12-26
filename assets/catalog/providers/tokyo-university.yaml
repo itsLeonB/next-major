@@ -1,0 +1,9 @@
+name: The University of Tokyo
+website: https://www.u-tokyo.ac.jp/en/prospective-students/prospective_students.html
+country: japan
+verification:
+  status: unconfirmed
+  sourceUrls:
+    - https://www.u-tokyo.ac.jp/en/prospective-students/prospective_students.html
+  officialSourceUrls: []
+university: {}

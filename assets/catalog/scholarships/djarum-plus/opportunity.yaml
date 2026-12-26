@@ -1,0 +1,23 @@
+name: Djarum Beasiswa Plus
+primaryProvider: djarum-foundation
+destinations:
+  - indonesia
+destinationsComplete: false
+description: Support for fourth-semester bachelor’s and diploma-four students at
+  partner institutions. Campus schedules can differ; confirm the provider’s
+  current announcement before applying.
+website: https://www.djarumbeasiswaplus.org/
+verification:
+  status: unconfirmed
+  sourceUrls:
+    - https://ap.undip.ac.id/2026/06/03/beasiswa-djarum-plus-2026-2027/
+    - https://kemahasiswaan.itb.ac.id/djarum-beasiswa-plus-20262027
+    - https://www.djarumbeasiswaplus.org/
+  officialSourceUrls: []
+  lastCheckedAt: 2026-12-03
+levels:
+  - S1
+logo: provider-djarum-plus
+funding: Education grant and soft-skills development
+eligibleUniversitiesComplete: false
+applicationMethod: unknown

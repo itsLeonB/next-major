@@ -1,0 +1,9 @@
+name: University of Cambridge
+website: https://www.cam.ac.uk/
+country: uk
+verification:
+  status: unconfirmed
+  sourceUrls:
+    - https://www.cam.ac.uk/
+  officialSourceUrls: []
+university: {}

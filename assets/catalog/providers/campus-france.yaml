@@ -1,0 +1,7 @@
+name: Campus France
+website: https://www.campusfrance.org/
+verification:
+  status: unconfirmed
+  sourceUrls:
+    - https://www.campusfrance.org/en/france-excellence-eiffel-scholarship-program
+  officialSourceUrls: []

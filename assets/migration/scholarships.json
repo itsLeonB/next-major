@@ -1,0 +1,2960 @@
+{
+  "version": 1,
+  "inputs": [
+    {
+      "file": "programs.json",
+      "digest": "ac97d85d4c5ca6213c0df2429a5a44f0a6a63d8226cffa84977f3ce8a7bf61cd"
+    },
+    {
+      "file": "universities.json",
+      "digest": "58470a5f09119c7f0dbb6e68f18e0feef92ce5af2c8c62f574b148e158bf4e11"
+    },
+    {
+      "file": "programs_v7.json",
+      "digest": "9ad28c126295a7c71682b92288d25638ef7f813a3f48a4fb9a1775a9338989c3"
+    },
+    {
+      "file": "programs_research.json",
+      "digest": "5cdf3af665c33c85f3e3065dde5d2882c6558ab23596bc6591fb02cdc8b4f0cb"
+    },
+    {
+      "file": "scholarship_sources.json",
+      "digest": "3ee2e2c2bb66862727b3d4667e55aa013e7dc2159eeb9d5143efcde7e2c99970"
+    }
+  ],
+  "baseline": 35,
+  "mappings": [
+    {
+      "source": "mext",
+      "target": "mext",
+      "provider": "mext-provider",
+      "reason": "Retain this distinct source offer and its supporting history. Keep an existing curated record without a duplicate; shared Providers do not merge independent offers."
+    },
+    {
+      "source": "australia-awards",
+      "target": "australia-awards",
+      "provider": "australian-government",
+      "reason": "Retain this distinct source offer and its supporting history. Keep an existing curated record without a duplicate; shared Providers do not merge independent offers."
+    },
+    {
+      "source": "melbourne-research",
+      "target": "melbourne-research",
+      "provider": "melbourne-university",
+      "reason": "Retain this distinct source offer and its supporting history. Keep an existing curated record without a duplicate; shared Providers do not merge independent offers."
+    },
+    {
+      "source": "chevening",
+      "target": "chevening",
+      "provider": "fcdo",
+      "reason": "Retain this distinct source offer and its supporting history. Keep an existing curated record without a duplicate; shared Providers do not merge independent offers."
+    },
+    {
+      "source": "clarendon",
+      "target": "clarendon",
+      "provider": "oxford-university",
+      "reason": "Retain this distinct source offer and its supporting history. Keep an existing curated record without a duplicate; shared Providers do not merge independent offers."
+    },
+    {
+      "source": "gks",
+      "target": "gks",
+      "provider": "niied",
+      "reason": "Retain this distinct source offer and its supporting history. Keep an existing curated record without a duplicate; shared Providers do not merge independent offers."
+    },
+    {
+      "source": "daad-epos",
+      "target": "daad-epos",
+      "provider": "daad",
+      "reason": "Retain this distinct source offer and its supporting history. Keep an existing curated record without a duplicate; shared Providers do not merge independent offers."
+    },
+    {
+      "source": "tokyo-fellowship",
+      "target": "tokyo-fellowship",
+      "provider": "tokyo-university",
+      "reason": "Retain this distinct source offer and its supporting history. Keep an existing curated record without a duplicate; shared Providers do not merge independent offers."
+    },
+    {
+      "source": "lpdp",
+      "target": "lpdp",
+      "provider": "lpdp-provider",
+      "reason": "Retain this distinct source offer and its supporting history. Keep an existing curated record without a duplicate; shared Providers do not merge independent offers."
+    },
+    {
+      "source": "kip-kuliah",
+      "target": "kip-kuliah",
+      "provider": "kemdiktisaintek",
+      "reason": "Retain this distinct source offer and its supporting history. Keep an existing curated record without a duplicate; shared Providers do not merge independent offers."
+    },
+    {
+      "source": "beasiswa-unggulan",
+      "target": "beasiswa-unggulan",
+      "provider": "kemendikdasmen",
+      "reason": "Retain this distinct source offer and its supporting history. Keep an existing curated record without a duplicate; shared Providers do not merge independent offers."
+    },
+    {
+      "source": "baznas-cendekia",
+      "target": "baznas-cendekia",
+      "provider": "baznas",
+      "reason": "Retain this distinct source offer and its supporting history. Keep an existing curated record without a duplicate; shared Providers do not merge independent offers."
+    },
+    {
+      "source": "tanoto-teladan",
+      "target": "tanoto-teladan",
+      "provider": "tanoto-foundation",
+      "reason": "Retain this distinct source offer and its supporting history. Keep an existing curated record without a duplicate; shared Providers do not merge independent offers."
+    },
+    {
+      "source": "djarum-plus",
+      "target": "djarum-plus",
+      "provider": "djarum-foundation",
+      "reason": "Retain this distinct source offer and its supporting history. Keep an existing curated record without a duplicate; shared Providers do not merge independent offers."
+    },
+    {
+      "source": "fulbright-masters",
+      "target": "fulbright-masters",
+      "provider": "aminef",
+      "reason": "Retain this distinct source offer and its supporting history. Keep an existing curated record without a duplicate; shared Providers do not merge independent offers."
+    },
+    {
+      "source": "fulbright-phd",
+      "target": "fulbright-phd",
+      "provider": "aminef",
+      "reason": "Retain this distinct source offer and its supporting history. Keep an existing curated record without a duplicate; shared Providers do not merge independent offers."
+    },
+    {
+      "source": "erasmus-mundus",
+      "target": "erasmus-mundus",
+      "provider": "erasmus-plus",
+      "reason": "Retain this distinct source offer and its supporting history. Keep an existing curated record without a duplicate; shared Providers do not merge independent offers."
+    },
+    {
+      "source": "eiffel",
+      "target": "eiffel",
+      "provider": "campus-france",
+      "reason": "Retain this distinct source offer and its supporting history. Keep an existing curated record without a duplicate; shared Providers do not merge independent offers."
+    },
+    {
+      "source": "si-global-professionals",
+      "target": "si-global-professionals",
+      "provider": "swedish-institute",
+      "reason": "Retain this distinct source offer and its supporting history. Keep an existing curated record without a duplicate; shared Providers do not merge independent offers."
+    },
+    {
+      "source": "stipendium-hungaricum",
+      "target": "stipendium-hungaricum",
+      "provider": "tempus-public-foundation",
+      "reason": "Retain this distinct source offer and its supporting history. Keep an existing curated record without a duplicate; shared Providers do not merge independent offers."
+    },
+    {
+      "source": "turkiye",
+      "target": "turkiye",
+      "provider": "turkiye-scholarships",
+      "reason": "Retain this distinct source offer and its supporting history. Keep an existing curated record without a duplicate; shared Providers do not merge independent offers."
+    },
+    {
+      "source": "taiwan-moe",
+      "target": "taiwan-moe",
+      "provider": "taiwan-ministry-education",
+      "reason": "Retain this distinct source offer and its supporting history. Keep an existing curated record without a duplicate; shared Providers do not merge independent offers."
+    },
+    {
+      "source": "taiwan-icdf",
+      "target": "taiwan-icdf",
+      "provider": "taiwan-icdf-provider",
+      "reason": "Retain this distinct source offer and its supporting history. Keep an existing curated record without a duplicate; shared Providers do not merge independent offers."
+    },
+    {
+      "source": "csc",
+      "target": "chinese-government-scholarship",
+      "provider": "china-scholarship-council",
+      "reason": "Rename the legacy scholarship to avoid collision with the Commonwealth Scholarship Commission Provider csc."
+    },
+    {
+      "source": "gates-cambridge",
+      "target": "gates-cambridge",
+      "provider": "uni-university-cambridge",
+      "reason": "Retain this distinct source offer and its supporting history. Keep an existing curated record without a duplicate; shared Providers do not merge independent offers."
+    },
+    {
+      "source": "knight-hennessy",
+      "target": "knight-hennessy",
+      "provider": "uni-stanford-university",
+      "reason": "Retain this distinct source offer and its supporting history. Keep an existing curated record without a duplicate; shared Providers do not merge independent offers."
+    },
+    {
+      "source": "schwarzman",
+      "target": "schwarzman",
+      "provider": "uni-tsinghua-university",
+      "reason": "Retain this distinct source offer and its supporting history. Keep an existing curated record without a duplicate; shared Providers do not merge independent offers."
+    },
+    {
+      "source": "yenching",
+      "target": "yenching",
+      "provider": "uni-peking-university",
+      "reason": "Retain this distinct source offer and its supporting history. Keep an existing curated record without a duplicate; shared Providers do not merge independent offers."
+    },
+    {
+      "source": "singa",
+      "target": "singa",
+      "provider": "astar",
+      "reason": "Retain this distinct source offer and its supporting history. Keep an existing curated record without a duplicate; shared Providers do not merge independent offers."
+    },
+    {
+      "source": "adb-jsp",
+      "target": "adb-jsp",
+      "provider": "asian-development-bank",
+      "reason": "Retain this distinct source offer and its supporting history. Keep an existing curated record without a duplicate; shared Providers do not merge independent offers."
+    },
+    {
+      "source": "manaaki",
+      "target": "manaaki",
+      "provider": "education-new-zealand",
+      "reason": "Retain this distinct source offer and its supporting history. Keep an existing curated record without a duplicate; shared Providers do not merge independent offers."
+    },
+    {
+      "source": "kaist-undergraduate",
+      "target": "kaist-undergraduate",
+      "provider": "uni-kaist",
+      "reason": "Retain this distinct source offer and its supporting history. Keep an existing curated record without a duplicate; shared Providers do not merge independent offers."
+    },
+    {
+      "source": "swiss-excellence",
+      "target": "swiss-excellence",
+      "provider": "swiss-confederation",
+      "reason": "Retain this distinct source offer and its supporting history. Keep an existing curated record without a duplicate; shared Providers do not merge independent offers."
+    },
+    {
+      "source": "goi-ies",
+      "target": "goi-ies",
+      "provider": "higher-education-authority",
+      "reason": "Retain this distinct source offer and its supporting history. Keep an existing curated record without a duplicate; shared Providers do not merge independent offers."
+    },
+    {
+      "source": "eth-esop",
+      "target": "eth-esop",
+      "provider": "uni-eth-zurich",
+      "reason": "Retain this distinct source offer and its supporting history. Keep an existing curated record without a duplicate; shared Providers do not merge independent offers."
+    }
+  ],
+  "rewrittenIds": [
+    {
+      "source": "csc",
+      "target": "chinese-government-scholarship"
+    }
+  ],
+  "splits": [],
+  "merges": [
+    {
+      "target": "mext",
+      "sources": [
+        "listings:mext",
+        "previousListings:mext",
+        "research:mext"
+      ]
+    },
+    {
+      "target": "australia-awards",
+      "sources": [
+        "listings:australia-awards",
+        "previousListings:australia-awards",
+        "research:australia-awards"
+      ]
+    },
+    {
+      "target": "melbourne-research",
+      "sources": [
+        "listings:melbourne-research",
+        "previousListings:melbourne-research",
+        "research:melbourne-research"
+      ]
+    },
+    {
+      "target": "chevening",
+      "sources": [
+        "listings:chevening",
+        "previousListings:chevening",
+        "research:chevening"
+      ]
+    },
+    {
+      "target": "clarendon",
+      "sources": [
+        "listings:clarendon",
+        "previousListings:clarendon",
+        "research:clarendon"
+      ]
+    },
+    {
+      "target": "gks",
+      "sources": [
+        "listings:gks",
+        "previousListings:gks",
+        "research:gks"
+      ]
+    },
+    {
+      "target": "daad-epos",
+      "sources": [
+        "listings:daad-epos",
+        "previousListings:daad-epos",
+        "research:daad-epos"
+      ]
+    },
+    {
+      "target": "tokyo-fellowship",
+      "sources": [
+        "listings:tokyo-fellowship",
+        "previousListings:tokyo-fellowship",
+        "research:tokyo-fellowship"
+      ]
+    }
+  ],
+  "requiredUniversityProviders": [
+    "melbourne-university",
+    "oxford-university",
+    "tokyo-university",
+    "uni-eth-zurich",
+    "uni-kaist",
+    "uni-peking-university",
+    "uni-stanford-university",
+    "uni-tsinghua-university",
+    "uni-university-cambridge"
+  ],
+  "warnings": [
+    {
+      "source": "australia-awards",
+      "reason": "Consideration rule is not explicit enough to classify; retain unknown and review the archived instructions."
+    },
+    {
+      "source": "gks",
+      "reason": "Consideration rule is not explicit enough to classify; retain unknown and review the archived instructions."
+    },
+    {
+      "source": "daad-epos",
+      "reason": "Consideration rule is not explicit enough to classify; retain unknown and review the archived instructions."
+    },
+    {
+      "source": "tokyo-fellowship",
+      "reason": "Consideration rule is not explicit enough to classify; retain unknown and review the archived instructions."
+    },
+    {
+      "source": "lpdp",
+      "reason": "Consideration rule is not explicit enough to classify; retain unknown and review the archived instructions."
+    },
+    {
+      "source": "lpdp",
+      "reason": "Legacy international destination is not an exhaustive country list; do not infer destinations or nationality rules."
+    },
+    {
+      "source": "kip-kuliah",
+      "reason": "Consideration rule is not explicit enough to classify; retain unknown and review the archived instructions."
+    },
+    {
+      "source": "beasiswa-unggulan",
+      "reason": "Consideration rule is not explicit enough to classify; retain unknown and review the archived instructions."
+    },
+    {
+      "source": "baznas-cendekia",
+      "reason": "Consideration rule is not explicit enough to classify; retain unknown and review the archived instructions."
+    },
+    {
+      "source": "tanoto-teladan",
+      "reason": "Consideration rule is not explicit enough to classify; retain unknown and review the archived instructions."
+    },
+    {
+      "source": "djarum-plus",
+      "reason": "Consideration rule is not explicit enough to classify; retain unknown and review the archived instructions."
+    },
+    {
+      "source": "fulbright-masters",
+      "reason": "Consideration rule is not explicit enough to classify; retain unknown and review the archived instructions."
+    },
+    {
+      "source": "fulbright-phd",
+      "reason": "Consideration rule is not explicit enough to classify; retain unknown and review the archived instructions."
+    },
+    {
+      "source": "erasmus-mundus",
+      "reason": "Consideration rule is not explicit enough to classify; retain unknown and review the archived instructions."
+    },
+    {
+      "source": "erasmus-mundus",
+      "reason": "Legacy international destination is not an exhaustive country list; do not infer destinations or nationality rules."
+    },
+    {
+      "source": "stipendium-hungaricum",
+      "reason": "Consideration rule is not explicit enough to classify; retain unknown and review the archived instructions."
+    },
+    {
+      "source": "turkiye",
+      "reason": "Consideration rule is not explicit enough to classify; retain unknown and review the archived instructions."
+    },
+    {
+      "source": "csc",
+      "reason": "Consideration rule is not explicit enough to classify; retain unknown and review the archived instructions."
+    },
+    {
+      "source": "gates-cambridge",
+      "reason": "Consideration rule is not explicit enough to classify; retain unknown and review the archived instructions."
+    },
+    {
+      "source": "schwarzman",
+      "reason": "Consideration rule is not explicit enough to classify; retain unknown and review the archived instructions."
+    },
+    {
+      "source": "yenching",
+      "reason": "Consideration rule is not explicit enough to classify; retain unknown and review the archived instructions."
+    },
+    {
+      "source": "singa",
+      "reason": "Consideration rule is not explicit enough to classify; retain unknown and review the archived instructions."
+    },
+    {
+      "source": "adb-jsp",
+      "reason": "Consideration rule is not explicit enough to classify; retain unknown and review the archived instructions."
+    },
+    {
+      "source": "adb-jsp",
+      "reason": "Legacy international destination is not an exhaustive country list; do not infer destinations or nationality rules."
+    },
+    {
+      "source": "manaaki",
+      "reason": "Consideration rule is not explicit enough to classify; retain unknown and review the archived instructions."
+    },
+    {
+      "source": "kaist-undergraduate",
+      "reason": "Consideration rule is not explicit enough to classify; retain unknown and review the archived instructions."
+    },
+    {
+      "source": "swiss-excellence",
+      "reason": "Consideration rule is not explicit enough to classify; retain unknown and review the archived instructions."
+    },
+    {
+      "source": "eth-esop",
+      "reason": "Consideration rule is not explicit enough to classify; retain unknown and review the archived instructions."
+    },
+    {
+      "source": "research:nus-international",
+      "reason": "History-only lead; preserve evidence but do not infer an active offer."
+    }
+  ],
+  "unexplainedLoss": [],
+  "history": [
+    {
+      "source": "listings:mext",
+      "record": {
+        "id": "mext",
+        "name": "MEXT Scholarship",
+        "provider": "MEXT · Pemerintah Jepang",
+        "type": "scholarship",
+        "country": "japan",
+        "levels": [
+          "S1",
+          "S2",
+          "S3"
+        ],
+        "funding": "Biaya studi, tunjangan, dan perjalanan sesuai skema",
+        "fundingTag": "Dukungan studi",
+        "summary": "Beasiswa pemerintah Jepang melalui jalur kedutaan atau rekomendasi universitas. Pilih kategori studi dan periksa panduan tahun pendaftaran.",
+        "cardSummary": "Jelajahi jalur beasiswa pemerintah Jepang untuk studi dan riset.",
+        "requirements": [
+          "Pilih kategori Undergraduate atau Research Students sesuai jenjang.",
+          "Periksa syarat akademik, usia, bahasa, dan kewarganegaraan di panduan terbaru.",
+          "Ikuti jalur pendaftaran yang ditetapkan kedutaan atau universitas."
+        ],
+        "url": "https://www.studyinjapan.go.jp/en/planning/scholarships/mext-scholarships/",
+        "logo": "mext.png",
+        "logoLabel": "MEXT",
+        "studyType": "",
+        "note": "",
+        "en": {
+          "provider": "MEXT · Government of Japan",
+          "funding": "Tuition, living allowance, and travel according to the award category",
+          "fundingTag": "Study support",
+          "summary": "Japanese government scholarships through embassy or university recommendation routes. Choose your study category and review the guide for the application year.",
+          "cardSummary": "Explore Japanese government scholarship routes for degree study and research.",
+          "requirements": [
+            "Choose the Undergraduate or Research Students category for your study level.",
+            "Check the latest academic, age, language, and nationality requirements.",
+            "Follow the application route specified by the embassy or university."
+          ],
+          "studyType": "",
+          "note": ""
+        }
+      }
+    },
+    {
+      "source": "listings:australia-awards",
+      "record": {
+        "id": "australia-awards",
+        "name": "Australia Awards",
+        "provider": "Pemerintah Australia",
+        "type": "scholarship",
+        "country": "australia",
+        "levels": [
+          "S2",
+          "S3"
+        ],
+        "funding": "Biaya kuliah dan dukungan studi sesuai ketentuan",
+        "fundingTag": "Dukungan studi",
+        "summary": "Program pascasarjana bagi calon pemimpin Indonesia dengan fokus kontribusi pada pembangunan setelah studi.",
+        "cardSummary": "Studi pascasarjana dan rencana kontribusi bagi Indonesia.",
+        "requirements": [
+          "Periksa kriteria pelamar Indonesia dan bidang prioritas.",
+          "Siapkan bukti akademik dan bahasa sesuai ketentuan program.",
+          "Tunjukkan rencana kontribusi pembangunan setelah kembali."
+        ],
+        "url": "https://www.australiaawardsindonesia.org/content/12/masters-phd-awards?lang=en",
+        "logo": "australia_awards_indonesia.png",
+        "logoLabel": "Australia Awards in Indonesia",
+        "studyType": "",
+        "note": "",
+        "en": {
+          "provider": "Government of Australia",
+          "funding": "Tuition and study support according to the award conditions",
+          "fundingTag": "Study support",
+          "summary": "Postgraduate awards for emerging Indonesian leaders, with an emphasis on contributing to development after returning from study.",
+          "cardSummary": "Postgraduate study with a plan to contribute to Indonesia’s development.",
+          "requirements": [
+            "Check the criteria for Indonesian applicants and the priority fields.",
+            "Prepare academic and language evidence that meets the program requirements.",
+            "Explain your planned contribution to development after returning."
+          ],
+          "studyType": "",
+          "note": ""
+        }
+      }
+    },
+    {
+      "source": "listings:melbourne-research",
+      "record": {
+        "id": "melbourne-research",
+        "name": "Melbourne Graduate Research",
+        "provider": "The University of Melbourne",
+        "type": "scholarship",
+        "country": "australia",
+        "levels": [
+          "S2",
+          "S3"
+        ],
+        "funding": "Pembebasan biaya; tunjangan untuk penerima terpilih",
+        "fundingTag": "Biaya & riset",
+        "summary": "Dukungan untuk Master by Research dan PhD. Pelamar baru dipertimbangkan otomatis saat mendaftar program riset sebelum tenggat program.",
+        "cardSummary": "Dukungan untuk Master by Research dan PhD di Melbourne.",
+        "requirements": [
+          "Mendaftar dan memenuhi syarat program graduate research.",
+          "Ajukan sebelum tenggat program riset yang dipilih.",
+          "Paket tunjangan dipilih berdasarkan prestasi dan potensi riset."
+        ],
+        "url": "https://scholarships.unimelb.edu.au/awards/graduate-research-scholarships",
+        "logo": "melbourne.svg",
+        "logoLabel": "The University of Melbourne",
+        "studyType": "Riset",
+        "note": "Jenis dukungan berbeda: sebagian berupa pembebasan biaya, sebagian mencakup tunjangan. Periksa skema yang sesuai.",
+        "en": {
+          "provider": "The University of Melbourne",
+          "funding": "Fee remission; living stipends for selected recipients",
+          "fundingTag": "Fees & research",
+          "summary": "Support for a Master by Research or PhD. New applicants are automatically considered when applying for a graduate research program by its deadline.",
+          "cardSummary": "Support for Master by Research and PhD study at Melbourne.",
+          "requirements": [
+            "Apply for and meet the entry requirements of a graduate research program.",
+            "Apply by the deadline for your chosen research program.",
+            "Stipend awards are selected based on academic achievement and research potential."
+          ],
+          "studyType": "Research",
+          "note": "Support varies: some awards cover fees, while others also include a living stipend. Check the relevant award category."
+        }
+      }
+    },
+    {
+      "source": "listings:chevening",
+      "record": {
+        "id": "chevening",
+        "name": "Chevening Scholarship",
+        "provider": "Chevening · Pemerintah Inggris",
+        "type": "scholarship",
+        "country": "uk",
+        "levels": [
+          "S2"
+        ],
+        "funding": "Pendanaan penuh sesuai ketentuan Chevening",
+        "fundingTag": "Pendanaan penuh",
+        "summary": "Beasiswa pemerintah Inggris untuk studi master satu tahun, dengan fokus kepemimpinan dan dampak.",
+        "cardSummary": "Studi master satu tahun di Inggris dengan fokus kepemimpinan.",
+        "requirements": [
+          "Cek kewarganegaraan, pengalaman kerja, dan kriteria terbaru.",
+          "Pilih program master yang memenuhi syarat Chevening.",
+          "Siapkan contoh kepemimpinan, jejaring, dan rencana karier."
+        ],
+        "url": "https://www.chevening.org/scholarship/indonesia/",
+        "logo": "chevening.png",
+        "logoLabel": "Chevening",
+        "studyType": "",
+        "note": "Saat ringkasan ditinjau, aplikasi Chevening Indonesia tercantum ditutup. Cek situs resmi untuk siklus berikutnya.",
+        "en": {
+          "provider": "Chevening · UK Government",
+          "funding": "Full funding according to Chevening’s award conditions",
+          "fundingTag": "Full funding",
+          "summary": "UK government scholarships for a one-year master’s degree, focused on leadership and impact.",
+          "cardSummary": "A one-year master’s degree in the UK with a focus on leadership.",
+          "requirements": [
+            "Check the latest nationality, work experience, and eligibility criteria.",
+            "Choose master’s courses eligible for Chevening.",
+            "Prepare examples of leadership, networking, and your career plans."
+          ],
+          "studyType": "",
+          "note": "When this summary was reviewed, Chevening Indonesia applications were listed as closed. Check the official website for the next application cycle."
+        }
+      }
+    },
+    {
+      "source": "listings:clarendon",
+      "record": {
+        "id": "clarendon",
+        "name": "Oxford Clarendon",
+        "provider": "University of Oxford",
+        "type": "scholarship",
+        "country": "uk",
+        "levels": [
+          "S2",
+          "S3"
+        ],
+        "funding": "Biaya kuliah dan dukungan biaya hidup",
+        "fundingTag": "Biaya & tunjangan",
+        "summary": "Beasiswa graduate Oxford di berbagai bidang. Dipertimbangkan otomatis melalui aplikasi studi yang masuk sebelum tenggat pendanaan program.",
+        "cardSummary": "Dukungan studi graduate di berbagai bidang di Oxford.",
+        "requirements": [
+          "Mendaftar program Master atau DPhil baru di Oxford.",
+          "Ajukan sebelum tenggat pendanaan Desember atau Januari program terkait.",
+          "Tidak memerlukan formulir terpisah untuk Clarendon."
+        ],
+        "url": "https://www.ox.ac.uk/admissions/graduate/fees-and-funding/funding/clarendon/applicants",
+        "logo": "oxford.png",
+        "logoLabel": "University of Oxford",
+        "studyType": "",
+        "note": "",
+        "en": {
+          "provider": "University of Oxford",
+          "funding": "Course fees and support for living costs",
+          "fundingTag": "Fees & allowance",
+          "summary": "Oxford graduate scholarships across many fields. Applicants are automatically considered when their study application is submitted by the course’s funding deadline.",
+          "cardSummary": "Graduate study support across a wide range of fields at Oxford.",
+          "requirements": [
+            "Apply for a new master’s or DPhil course at Oxford.",
+            "Apply by the relevant course’s December or January funding deadline.",
+            "No separate Clarendon application form is required."
+          ],
+          "studyType": "",
+          "note": ""
+        }
+      }
+    },
+    {
+      "source": "listings:gks",
+      "record": {
+        "id": "gks",
+        "name": "Global Korea Scholarship",
+        "provider": "NIIED · Pemerintah Korea Selatan",
+        "type": "scholarship",
+        "country": "korea",
+        "levels": [
+          "S1",
+          "S2",
+          "S3"
+        ],
+        "funding": "Biaya kuliah, tunjangan, bahasa, dan perjalanan",
+        "fundingTag": "Dukungan studi",
+        "summary": "Program pemerintah Korea untuk studi gelar melalui jalur kedutaan atau universitas peserta.",
+        "cardSummary": "Mulai perjalanan studi di Korea melalui jalur yang tepat.",
+        "requirements": [
+          "Pilih jalur dan universitas yang tersedia dalam panduan terbaru.",
+          "Periksa kewarganegaraan, usia, jenjang terakhir, dan nilai akademik.",
+          "Periksa apakah pelatihan bahasa Korea termasuk dalam skema."
+        ],
+        "url": "https://www.studyinkorea.go.kr/en/plan/scholarship.do",
+        "logo": "gks.svg",
+        "logoLabel": "Global Korea Scholarship",
+        "studyType": "",
+        "note": "",
+        "en": {
+          "provider": "NIIED · Government of South Korea",
+          "funding": "Tuition, living support, language training, and travel",
+          "fundingTag": "Study support",
+          "summary": "A Korean government degree scholarship program offered through embassy and participating-university routes.",
+          "cardSummary": "Begin your study journey in Korea through the appropriate application route.",
+          "requirements": [
+            "Choose a route and university listed in the latest application guide.",
+            "Check nationality, age, previous qualifications, and academic-grade requirements.",
+            "Check whether Korean language training is included in your award category."
+          ],
+          "studyType": "",
+          "note": ""
+        }
+      }
+    },
+    {
+      "source": "listings:daad-epos",
+      "record": {
+        "id": "daad-epos",
+        "name": "DAAD EPOS",
+        "provider": "DAAD",
+        "type": "scholarship",
+        "country": "germany",
+        "levels": [
+          "S2",
+          "S3"
+        ],
+        "funding": "Tunjangan, asuransi, dan dukungan perjalanan",
+        "fundingTag": "Dukungan studi",
+        "summary": "Beasiswa untuk program pascasarjana terkait pembangunan yang tercantum dalam daftar EPOS.",
+        "cardSummary": "Program pascasarjana terkait pembangunan untuk profesional.",
+        "requirements": [
+          "Memilih program yang terdaftar dalam skema EPOS.",
+          "Memiliki pengalaman profesional sekurangnya dua tahun.",
+          "Periksa kriteria negara asal, akademik, dan bahasa program."
+        ],
+        "url": "https://www2.daad.de/deutschland/stipendium/datenbank/en/21148-scholarship-database?detail=50076777",
+        "logo": "daad_full.svg",
+        "logoLabel": "DAAD — German Academic Exchange Service",
+        "studyType": "",
+        "note": "Jalur S3 terbatas pada program tertentu dalam daftar EPOS. Jadwal dan kriteria berbeda per program.",
+        "en": {
+          "provider": "DAAD",
+          "funding": "Living allowance, insurance, and travel support",
+          "fundingTag": "Study support",
+          "summary": "Scholarships for development-related postgraduate courses included in the EPOS list.",
+          "cardSummary": "Development-related postgraduate courses for experienced professionals.",
+          "requirements": [
+            "Choose a course listed in the EPOS scheme.",
+            "Have at least two years of professional experience.",
+            "Check the course’s nationality, academic, and language criteria."
+          ],
+          "studyType": "",
+          "note": "Doctoral routes are limited to certain courses in the EPOS list. Dates and requirements vary by course."
+        }
+      }
+    },
+    {
+      "source": "listings:tokyo-fellowship",
+      "record": {
+        "id": "tokyo-fellowship",
+        "name": "UTokyo Fellowship",
+        "provider": "The University of Tokyo",
+        "type": "scholarship",
+        "country": "japan",
+        "levels": [
+          "S2",
+          "S3"
+        ],
+        "funding": "Tunjangan riset sesuai ketentuan program",
+        "fundingTag": "Tunjangan riset",
+        "summary": "Dukungan riset bagi mahasiswa internasional berprestasi yang membiayai studinya sendiri. Aplikasi melalui Graduate School terkait.",
+        "cardSummary": "Tunjangan riset bagi mahasiswa internasional di Graduate School.",
+        "requirements": [
+          "Memenuhi kriteria mahasiswa internasional dengan pembiayaan mandiri.",
+          "Periksa syarat jenjang dan seleksi di Graduate School yang dituju.",
+          "Hubungi kantor Graduate School untuk prosedur serta batas waktu."
+        ],
+        "url": "https://www.u-tokyo.ac.jp/en/prospective-students/fellowship.html",
+        "logo": "tokyo.svg",
+        "logoLabel": "The University of Tokyo",
+        "studyType": "Riset",
+        "note": "Kelayakan jenjang bergantung pada Graduate School. Tunjangan ini bukan jaminan pembebasan seluruh biaya studi.",
+        "en": {
+          "provider": "The University of Tokyo",
+          "funding": "Research allowance according to program conditions",
+          "fundingTag": "Research allowance",
+          "summary": "Research support for outstanding, self-financed international students. Applications are handled by the relevant Graduate School.",
+          "cardSummary": "Research allowances for international students at a Graduate School.",
+          "requirements": [
+            "Meet the criteria for self-financed international students.",
+            "Check the degree-level and selection requirements of your intended Graduate School.",
+            "Contact the Graduate School office for the procedure and deadline."
+          ],
+          "studyType": "Research",
+          "note": "Degree-level eligibility depends on the Graduate School. The allowance does not guarantee a full tuition waiver."
+        }
+      }
+    },
+    {
+      "source": "listings:lpdp",
+      "record": {
+        "id": "lpdp",
+        "name": "Beasiswa LPDP",
+        "provider": "LPDP · Kementerian Keuangan RI",
+        "type": "scholarship",
+        "country": "international",
+        "levels": [
+          "S2",
+          "S3"
+        ],
+        "funding": "Dukungan pendidikan dan biaya penunjang sesuai skema",
+        "fundingTag": "Dukungan studi",
+        "summary": "Pendanaan magister dan doktor untuk WNI melalui skema LPDP yang berlaku.",
+        "cardSummary": "Pendanaan magister dan doktor untuk WNI melalui skema LPDP yang berlaku.",
+        "requirements": [
+          "Pilih skema dan kampus tujuan dalam daftar yang berlaku.",
+          "Periksa syarat akademik, bahasa, rekomendasi, dan komitmen kembali.",
+          "Ikuti panduan tahun berjalan; nama skema dapat berubah."
+        ],
+        "url": "https://lpdp.kemenkeu.go.id/beasiswa/kebijakan-umum/",
+        "logo": "provider-lpdp",
+        "logoLabel": "LPDP",
+        "logoDark": false,
+        "studyType": "",
+        "note": "Studi dapat berlangsung di Indonesia atau luar negeri. Tahap 2 tahun 2026 mencakup STEM Industri Strategis dan SHARE.",
+        "en": {
+          "provider": "LPDP · Ministry of Finance, Indonesia",
+          "funding": "Education and supporting costs under the selected scheme",
+          "fundingTag": "Study funding",
+          "summary": "Master’s and doctoral funding for Indonesian citizens through current LPDP schemes.",
+          "cardSummary": "Master’s and doctoral funding for Indonesian citizens through current LPDP schemes.",
+          "requirements": [
+            "Choose a current scheme and an eligible destination university.",
+            "Check academic, language, recommendation and return requirements.",
+            "Follow the current-year guide; scheme names may change."
+          ],
+          "studyType": "",
+          "note": "Study may be in Indonesia or abroad. The 2026 second round includes Strategic Industry STEM and SHARE."
+        },
+        "sourceUrls": [
+          "https://lpdp.kemenkeu.go.id/beasiswa/kebijakan-umum/"
+        ],
+        "checkedAt": "2026-12-03"
+      }
+    },
+    {
+      "source": "listings:kip-kuliah",
+      "record": {
+        "id": "kip-kuliah",
+        "name": "KIP Kuliah",
+        "provider": "Kemdiktisaintek RI",
+        "type": "scholarship",
+        "country": "indonesia",
+        "levels": [
+          "S1"
+        ],
+        "funding": "Bantuan biaya pendidikan dan biaya hidup sesuai ketentuan",
+        "fundingTag": "Dukungan studi",
+        "summary": "Bantuan kuliah bagi calon mahasiswa berpotensi akademik dengan keterbatasan ekonomi.",
+        "cardSummary": "Bantuan kuliah bagi calon mahasiswa berpotensi akademik dengan keterbatasan ekonomi.",
+        "requirements": [
+          "Periksa tahun kelulusan dan bukti kelayakan ekonomi.",
+          "Pastikan NIK, NISN, NPSN, serta data sekolah valid.",
+          "Lulus seleksi masuk dan verifikasi perguruan tinggi."
+        ],
+        "url": "https://kip-kuliah.kemdiktisaintek.go.id/",
+        "logo": "provider-kip-kuliah",
+        "logoLabel": "Kemdiktisaintek · KIP Kuliah",
+        "logoDark": false,
+        "studyType": "",
+        "note": "Pendaftaran akun dan jadwal masing-masing jalur penerimaan berbeda.",
+        "en": {
+          "provider": "Ministry of Higher Education, Science and Technology, Indonesia",
+          "funding": "Education and living-cost assistance under programme rules",
+          "fundingTag": "Study funding",
+          "summary": "College assistance for academically promising applicants with financial constraints.",
+          "cardSummary": "College assistance for academically promising applicants with financial constraints.",
+          "requirements": [
+            "Check eligible graduation years and financial eligibility evidence.",
+            "Validate identity, student and school registration data.",
+            "Pass university admission and institutional eligibility verification."
+          ],
+          "studyType": "",
+          "note": "Account registration and individual admission routes have different schedules."
+        },
+        "sourceUrls": [
+          "https://kip-kuliah.kemdiktisaintek.go.id/",
+          "https://kip-kuliah.kemdiktisaintek.go.id/panduan"
+        ],
+        "checkedAt": "2026-12-03"
+      }
+    },
+    {
+      "source": "listings:beasiswa-unggulan",
+      "record": {
+        "id": "beasiswa-unggulan",
+        "name": "Beasiswa Unggulan",
+        "provider": "Kemendikdasmen RI",
+        "type": "scholarship",
+        "country": "indonesia",
+        "levels": [
+          "S1",
+          "S2",
+          "S3"
+        ],
+        "funding": "Biaya pendidikan dan komponen lain sesuai kategori",
+        "fundingTag": "Dukungan studi",
+        "summary": "Dukungan studi untuk pelamar berprestasi dan kategori khusus yang memenuhi panduan.",
+        "cardSummary": "Dukungan studi untuk pelamar berprestasi dan kategori khusus yang memenuhi panduan.",
+        "requirements": [
+          "Pilih kategori yang sesuai dengan statusmu.",
+          "Periksa batas usia, akademik, penerimaan kampus, dan dokumen.",
+          "Pastikan tidak menerima pembiayaan sejenis yang dilarang."
+        ],
+        "url": "https://beasiswaunggulan.kemendikdasmen.go.id/",
+        "logo": "provider-beasiswa-unggulan",
+        "logoLabel": "Beasiswa Unggulan",
+        "logoDark": false,
+        "studyType": "",
+        "note": "Kategori berbeda memiliki kriteria serta komponen pendanaan berbeda.",
+        "en": {
+          "provider": "Ministry of Primary and Secondary Education, Indonesia",
+          "funding": "Education costs and other support by award category",
+          "fundingTag": "Study funding",
+          "summary": "Study support for high-achieving applicants and eligible specialist categories.",
+          "cardSummary": "Study support for high-achieving applicants and eligible specialist categories.",
+          "requirements": [
+            "Choose the category matching your circumstances.",
+            "Check age, academic, admission and document requirements.",
+            "Avoid prohibited overlapping scholarship funding."
+          ],
+          "studyType": "",
+          "note": "Eligibility and covered costs differ between award categories."
+        },
+        "sourceUrls": [
+          "https://beasiswaunggulan.kemendikdasmen.go.id/",
+          "https://beasiswaunggulan.kemendikdasmen.go.id/faq/"
+        ],
+        "checkedAt": "2026-12-03"
+      }
+    },
+    {
+      "source": "listings:baznas-cendekia",
+      "record": {
+        "id": "baznas-cendekia",
+        "name": "Beasiswa Cendekia BAZNAS",
+        "provider": "BAZNAS RI",
+        "type": "scholarship",
+        "country": "indonesia",
+        "levels": [
+          "S1"
+        ],
+        "funding": "Bantuan pendidikan dan pengembangan diri sesuai skema",
+        "fundingTag": "Dukungan studi",
+        "summary": "Beasiswa untuk mahasiswa aktif D4/S1 di perguruan tinggi mitra BAZNAS.",
+        "cardSummary": "Beasiswa untuk mahasiswa aktif D4/S1 di perguruan tinggi mitra BAZNAS.",
+        "requirements": [
+          "Pastikan kampus dan semester termasuk sasaran seleksi.",
+          "Periksa kriteria ekonomi dan kategori penerima.",
+          "Ikuti seleksi serta dokumen yang ditetapkan kampus/BAZNAS."
+        ],
+        "url": "https://beasiswa.baznas.go.id/",
+        "logo": "provider-baznas-cendekia",
+        "logoLabel": "BAZNAS",
+        "logoDark": false,
+        "studyType": "",
+        "note": "Kuota dan ketentuan mengikuti pengumuman tahun berjalan.",
+        "en": {
+          "provider": "BAZNAS RI",
+          "funding": "Education support and personal development under the scheme",
+          "fundingTag": "Study funding",
+          "summary": "Scholarships for current diploma-four and bachelor’s students at BAZNAS partner institutions.",
+          "cardSummary": "Scholarships for current diploma-four and bachelor’s students at BAZNAS partner institutions.",
+          "requirements": [
+            "Check participating institutions and eligible semesters.",
+            "Review financial and recipient-category criteria.",
+            "Follow BAZNAS and campus selection requirements."
+          ],
+          "studyType": "",
+          "note": "Quotas and conditions follow the current call."
+        },
+        "sourceUrls": [
+          "https://baznas.go.id/news-show/BAZNAS_RI_Bersama_Kemendiktisaintek_Resmi_Buka_Beasiswa_Cendekia_2026_di_246_Perguruan_Tinggi/4303",
+          "https://beasiswa.baznas.go.id/"
+        ],
+        "checkedAt": "2026-12-03"
+      }
+    },
+    {
+      "source": "listings:tanoto-teladan",
+      "record": {
+        "id": "tanoto-teladan",
+        "name": "TELADAN — Tanoto Foundation",
+        "provider": "Tanoto Foundation",
+        "type": "scholarship",
+        "country": "indonesia",
+        "levels": [
+          "S1"
+        ],
+        "funding": "Biaya kuliah, tunjangan hidup, dan pengembangan kepemimpinan",
+        "fundingTag": "Dukungan studi",
+        "summary": "Program kepemimpinan bagi mahasiswa tahun pertama di perguruan tinggi mitra.",
+        "cardSummary": "Program kepemimpinan bagi mahasiswa tahun pertama di perguruan tinggi mitra.",
+        "requirements": [
+          "WNI yang terdaftar di semester pertama kampus mitra.",
+          "Tunjukkan prestasi dan potensi kepemimpinan.",
+          "Berkomitmen mengikuti pengembangan selama masa program."
+        ],
+        "url": "https://www.tanotofoundation.org/initiative/teladan/",
+        "logo": "provider-tanoto-teladan",
+        "logoLabel": "Tanoto Foundation",
+        "logoDark": false,
+        "studyType": "",
+        "note": "Penerima KIP Kuliah dapat mengikuti jalur pengembangan kepemimpinan saja sesuai ketentuan.",
+        "en": {
+          "provider": "Tanoto Foundation",
+          "funding": "Tuition, living allowance and leadership development",
+          "fundingTag": "Study funding",
+          "summary": "Leadership development for first-year students at partner universities.",
+          "cardSummary": "Leadership development for first-year students at partner universities.",
+          "requirements": [
+            "Be an Indonesian citizen in the first semester at a partner campus.",
+            "Demonstrate achievement and leadership potential.",
+            "Commit to the programme’s development activities."
+          ],
+          "studyType": "",
+          "note": "KIP Kuliah recipients may apply for leadership development only, under programme rules."
+        },
+        "sourceUrls": [
+          "https://www.tanotofoundation.org/teladan-2027/",
+          "https://www.tanotofoundation.org/initiative/teladan/"
+        ],
+        "checkedAt": "2026-12-03"
+      }
+    },
+    {
+      "source": "listings:djarum-plus",
+      "record": {
+        "id": "djarum-plus",
+        "name": "Djarum Beasiswa Plus",
+        "provider": "Djarum Foundation",
+        "type": "scholarship",
+        "country": "indonesia",
+        "levels": [
+          "S1"
+        ],
+        "funding": "Dana pendidikan dan pelatihan soft skills",
+        "fundingTag": "Dukungan studi",
+        "summary": "Dukungan bagi mahasiswa S1/D4 semester empat di perguruan tinggi mitra.",
+        "cardSummary": "Dukungan bagi mahasiswa S1/D4 semester empat di perguruan tinggi mitra.",
+        "requirements": [
+          "Periksa daftar kampus mitra dan status semester.",
+          "Penuhi syarat IPK serta pengalaman organisasi.",
+          "Tidak menerima beasiswa lain sesuai ketentuan seleksi."
+        ],
+        "url": "https://www.djarumbeasiswaplus.org/",
+        "logo": "provider-djarum-plus",
+        "logoLabel": "Djarum Foundation · Bakti Pendidikan",
+        "logoDark": false,
+        "studyType": "",
+        "note": "Jadwal kampus dapat berbeda; konfirmasi pengumuman penyelenggara sebelum mendaftar.",
+        "en": {
+          "provider": "Djarum Foundation",
+          "funding": "Education grant and soft-skills development",
+          "fundingTag": "Study funding",
+          "summary": "Support for fourth-semester bachelor’s and diploma-four students at partner institutions.",
+          "cardSummary": "Support for fourth-semester bachelor’s and diploma-four students at partner institutions.",
+          "requirements": [
+            "Check partner institutions and semester eligibility.",
+            "Meet GPA and organisational experience requirements.",
+            "Follow restrictions on receiving other scholarships."
+          ],
+          "studyType": "",
+          "note": "Campus schedules can differ; confirm the provider’s current announcement before applying."
+        },
+        "sourceUrls": [
+          "https://kemahasiswaan.itb.ac.id/djarum-beasiswa-plus-20262027",
+          "https://ap.undip.ac.id/2026/06/03/beasiswa-djarum-plus-2026-2027/",
+          "https://www.djarumbeasiswaplus.org/"
+        ],
+        "checkedAt": "2026-12-03"
+      }
+    },
+    {
+      "source": "listings:fulbright-masters",
+      "record": {
+        "id": "fulbright-masters",
+        "name": "Fulbright Master’s Degree",
+        "provider": "AMINEF · Fulbright Indonesia",
+        "type": "scholarship",
+        "country": "usa",
+        "levels": [
+          "S2"
+        ],
+        "funding": "Biaya studi, hidup, kesehatan, dan dukungan perjalanan sesuai batas grant",
+        "fundingTag": "Dukungan studi",
+        "summary": "Studi master di Amerika Serikat bagi WNI dengan prestasi dan potensi kepemimpinan.",
+        "cardSummary": "Studi master di Amerika Serikat bagi WNI dengan prestasi dan potensi kepemimpinan.",
+        "requirements": [
+          "Memenuhi syarat kewarganegaraan, domisili, akademik, dan bahasa.",
+          "Siapkan tujuan studi, pernyataan pribadi, serta referensi.",
+          "Berkomitmen kembali ke Indonesia setelah studi."
+        ],
+        "url": "https://www.aminef.or.id/grants-for-indonesians/fulbright-programs/scholarship/fulbright-masters-degree-scholarship/",
+        "logo": "provider-fulbright-masters",
+        "logoLabel": "Fulbright Indonesia",
+        "logoDark": false,
+        "studyType": "",
+        "note": "Kedokteran yang melibatkan pelayanan atau kontak klinis dengan pasien tidak didanai.",
+        "en": {
+          "provider": "AMINEF · Fulbright Indonesia",
+          "funding": "Study, living, health and travel support within grant limits",
+          "fundingTag": "Study funding",
+          "summary": "US master’s study for Indonesian citizens with academic achievement and leadership potential.",
+          "cardSummary": "US master’s study for Indonesian citizens with academic achievement and leadership potential.",
+          "requirements": [
+            "Meet citizenship, residence, academic and English requirements.",
+            "Prepare study objectives, a personal statement and references.",
+            "Commit to returning to Indonesia after study."
+          ],
+          "studyType": "",
+          "note": "Medicine involving patient care or clinical patient contact is excluded."
+        },
+        "sourceUrls": [
+          "https://www.aminef.or.id/grants-for-indonesians/fulbright-programs/scholarship/fulbright-masters-degree-scholarship/"
+        ],
+        "checkedAt": "2026-12-03"
+      }
+    },
+    {
+      "source": "listings:fulbright-phd",
+      "record": {
+        "id": "fulbright-phd",
+        "name": "Fulbright Doctoral Degree",
+        "provider": "AMINEF · Fulbright Indonesia",
+        "type": "scholarship",
+        "country": "usa",
+        "levels": [
+          "S3"
+        ],
+        "funding": "Dukungan studi doktor sesuai durasi dan ketentuan grant",
+        "fundingTag": "Dukungan studi",
+        "summary": "Dukungan studi doktor di Amerika Serikat untuk WNI dengan potensi akademik dan kepemimpinan.",
+        "cardSummary": "Dukungan studi doktor di Amerika Serikat untuk WNI dengan potensi akademik dan kepemimpinan.",
+        "requirements": [
+          "Memiliki gelar master dan memenuhi syarat akademik/bahasa.",
+          "Siapkan rencana studi, sampel tulisan, dan rekomendasi.",
+          "Periksa syarat domisili serta komitmen kembali ke Indonesia."
+        ],
+        "url": "https://www.aminef.or.id/grants-for-indonesians/fulbright-programs/scholarship/fulbright-doctoral-degree-phd-scholarship/",
+        "logo": "provider-fulbright-phd",
+        "logoLabel": "Fulbright Indonesia",
+        "logoDark": false,
+        "studyType": "",
+        "note": "Grant yang dijelaskan mendukung tiga tahun studi; periksa pendanaan untuk sisa durasi doktor.",
+        "en": {
+          "provider": "AMINEF · Fulbright Indonesia",
+          "funding": "Doctoral study support within grant duration and conditions",
+          "fundingTag": "Study funding",
+          "summary": "US doctoral study support for Indonesian citizens with academic and leadership potential.",
+          "cardSummary": "US doctoral study support for Indonesian citizens with academic and leadership potential.",
+          "requirements": [
+            "Hold a master’s degree and meet academic/English requirements.",
+            "Prepare study objectives, a writing sample and references.",
+            "Check residence rules and commitment to return to Indonesia."
+          ],
+          "studyType": "",
+          "note": "The described grant supports three years; check funding for any remaining doctoral study."
+        },
+        "sourceUrls": [
+          "https://www.aminef.or.id/grants-for-indonesians/fulbright-programs/scholarship/fulbright-doctoral-degree-phd-scholarship/"
+        ],
+        "checkedAt": "2026-12-03"
+      }
+    },
+    {
+      "source": "listings:erasmus-mundus",
+      "record": {
+        "id": "erasmus-mundus",
+        "name": "Erasmus Mundus Joint Masters",
+        "provider": "Erasmus+ · European Union",
+        "type": "scholarship",
+        "country": "international",
+        "levels": [
+          "S2"
+        ],
+        "funding": "Biaya partisipasi dan kontribusi hidup, perjalanan, serta visa",
+        "fundingTag": "Dukungan studi",
+        "summary": "Master bersama di beberapa universitas dan negara, dengan beasiswa untuk kandidat terpilih.",
+        "cardSummary": "Master bersama di beberapa universitas dan negara, dengan beasiswa untuk kandidat terpilih.",
+        "requirements": [
+          "Pilih program di katalog Erasmus Mundus.",
+          "Miliki gelar sarjana sebelum studi master dimulai.",
+          "Daftar langsung ke konsorsium dan cek tenggatnya."
+        ],
+        "url": "https://erasmus-plus.ec.europa.eu/opportunities/individuals/students/erasmus-mundus-joint-masters",
+        "logo": "provider-erasmus-mundus",
+        "logoLabel": "Erasmus+ home page",
+        "logoDark": false,
+        "studyType": "",
+        "note": "Tidak ada satu tenggat universal; proses dan beasiswa ditentukan masing-masing program.",
+        "en": {
+          "provider": "Erasmus+ · European Union",
+          "funding": "Participation costs and contributions to living, travel and visa costs",
+          "fundingTag": "Study funding",
+          "summary": "Joint master’s study across universities and countries, with scholarships for selected applicants.",
+          "cardSummary": "Joint master’s study across universities and countries, with scholarships for selected applicants.",
+          "requirements": [
+            "Choose a programme from the Erasmus Mundus catalogue.",
+            "Complete a bachelor’s degree before the master’s starts.",
+            "Apply directly to the consortium and check its deadline."
+          ],
+          "studyType": "",
+          "note": "There is no universal deadline; each programme manages its process and scholarships."
+        },
+        "sourceUrls": [
+          "https://erasmus-plus.ec.europa.eu/opportunities/individuals/students/erasmus-mundus-joint-masters"
+        ],
+        "checkedAt": "2026-12-03"
+      }
+    },
+    {
+      "source": "listings:eiffel",
+      "record": {
+        "id": "eiffel",
+        "name": "France Excellence Eiffel",
+        "provider": "Campus France · Pemerintah Prancis",
+        "type": "scholarship",
+        "country": "france",
+        "levels": [
+          "S2",
+          "S3"
+        ],
+        "funding": "Tunjangan dan layanan pendukung sesuai program; bukan pembayaran kuliah otomatis",
+        "fundingTag": "Dukungan studi",
+        "summary": "Dukungan master dan doktor melalui nominasi perguruan tinggi Prancis.",
+        "cardSummary": "Dukungan master dan doktor melalui nominasi perguruan tinggi Prancis.",
+        "requirements": [
+          "Hubungi kampus Prancis untuk nominasi.",
+          "Periksa batas usia, bidang prioritas, dan kewarganegaraan.",
+          "Ikuti tenggat internal kampus sebelum pengajuan ke Campus France."
+        ],
+        "url": "https://www.campusfrance.org/en/france-excellence-eiffel-scholarship-program",
+        "logo": "provider-eiffel",
+        "logoLabel": "Logo Eiffel",
+        "logoDark": false,
+        "studyType": "",
+        "note": "Tanggal Campus France adalah tenggat pengajuan institusi, bukan batas aplikasi langsung mahasiswa.",
+        "en": {
+          "provider": "Campus France · French Government",
+          "funding": "Allowance and supporting services; tuition is not automatically covered",
+          "fundingTag": "Study funding",
+          "summary": "Master’s and doctoral support through nomination by a French institution.",
+          "cardSummary": "Master’s and doctoral support through nomination by a French institution.",
+          "requirements": [
+            "Contact a French institution for nomination.",
+            "Check age, priority fields and nationality requirements.",
+            "Meet the institution’s earlier internal deadline."
+          ],
+          "studyType": "",
+          "note": "The Campus France date is an institutional submission deadline, not a direct student application deadline."
+        },
+        "sourceUrls": [
+          "https://www.campusfrance.org/en/france-excellence-eiffel-scholarship-program"
+        ],
+        "checkedAt": "2026-12-03"
+      }
+    },
+    {
+      "source": "listings:si-global-professionals",
+      "record": {
+        "id": "si-global-professionals",
+        "name": "SI Scholarship for Global Professionals",
+        "provider": "Swedish Institute",
+        "type": "scholarship",
+        "country": "sweden",
+        "levels": [
+          "S2"
+        ],
+        "funding": "Biaya kuliah, tunjangan hidup, dan hibah perjalanan sesuai ketentuan",
+        "fundingTag": "Dukungan studi",
+        "summary": "Master di Swedia untuk profesional dari negara yang memenuhi syarat, termasuk Indonesia.",
+        "cardSummary": "Master di Swedia untuk profesional dari negara yang memenuhi syarat, termasuk Indonesia.",
+        "requirements": [
+          "Daftar ke master yang tercantum sebagai program eligible.",
+          "Buktikan pengalaman kerja dan kepemimpinan sesuai ketentuan.",
+          "Ajukan aplikasi beasiswa SI secara terpisah."
+        ],
+        "url": "https://si.se/en/apply/scholarships/swedish-institute-scholarships-for-global-professionals/",
+        "logo": "provider-si-global-professionals",
+        "logoLabel": "SI Scholarship for Global Professionals",
+        "logoDark": false,
+        "studyType": "",
+        "note": "Biaya aplikasi University Admissions, asuransi, dan dukungan keluarga tidak termasuk.",
+        "en": {
+          "provider": "Swedish Institute",
+          "funding": "Tuition, living allowance and eligible travel grant",
+          "fundingTag": "Study funding",
+          "summary": "Swedish master’s study for professionals from eligible countries, including Indonesia.",
+          "cardSummary": "Swedish master’s study for professionals from eligible countries, including Indonesia.",
+          "requirements": [
+            "Apply to an eligible master’s programme.",
+            "Document the required work and leadership experience.",
+            "Submit a separate SI scholarship application."
+          ],
+          "studyType": "",
+          "note": "The University Admissions application fee, insurance and family support are excluded."
+        },
+        "sourceUrls": [
+          "https://si.se/en/apply/scholarships/swedish-institute-scholarships-for-global-professionals/"
+        ],
+        "checkedAt": "2026-12-03"
+      }
+    },
+    {
+      "source": "listings:stipendium-hungaricum",
+      "record": {
+        "id": "stipendium-hungaricum",
+        "name": "Stipendium Hungaricum",
+        "provider": "Tempus Public Foundation · Hungary",
+        "type": "scholarship",
+        "country": "hungary",
+        "levels": [
+          "S1",
+          "S2",
+          "S3"
+        ],
+        "funding": "Pembebasan biaya kuliah, tunjangan, dan kontribusi akomodasi",
+        "fundingTag": "Dukungan studi",
+        "summary": "Studi di Hungaria melalui program dan jalur negara mitra yang tersedia.",
+        "cardSummary": "Studi di Hungaria melalui program dan jalur negara mitra yang tersedia.",
+        "requirements": [
+          "Periksa program yang tersedia untuk negara pengirim.",
+          "Ikuti prosedur nominasi mitra pengirim bila diwajibkan.",
+          "Penuhi syarat bahasa dan penerimaan kampus."
+        ],
+        "url": "https://stipendiumhungaricum.hu/",
+        "logo": "provider-stipendium-hungaricum",
+        "logoLabel": "Stipendium Hungaricum",
+        "logoDark": false,
+        "studyType": "",
+        "note": "Dukungan akomodasi dan tunjangan tidak selalu menutup seluruh biaya hidup. Siklus 2027/28 belum dibuka saat ditinjau.",
+        "en": {
+          "provider": "Tempus Public Foundation · Hungary",
+          "funding": "Tuition waiver, stipend and accommodation contribution",
+          "fundingTag": "Study funding",
+          "summary": "Study in Hungary through programmes available to your sending country.",
+          "cardSummary": "Study in Hungary through programmes available to your sending country.",
+          "requirements": [
+            "Check programmes offered for your sending country.",
+            "Follow sending-partner nomination procedures where required.",
+            "Meet language and university admission requirements."
+          ],
+          "studyType": "",
+          "note": "Accommodation support and stipends may not cover all living costs. The 2027/28 round was not yet open when reviewed."
+        },
+        "sourceUrls": [
+          "https://stipendiumhungaricum.hu/",
+          "https://stipendiumhungaricum.hu/about/"
+        ],
+        "checkedAt": "2026-12-03"
+      }
+    },
+    {
+      "source": "listings:turkiye",
+      "record": {
+        "id": "turkiye",
+        "name": "Türkiye Scholarships",
+        "provider": "Türkiye Scholarships",
+        "type": "scholarship",
+        "country": "turkey",
+        "levels": [
+          "S1",
+          "S2",
+          "S3"
+        ],
+        "funding": "Biaya kuliah, tunjangan, asrama, asuransi, dan dukungan perjalanan",
+        "fundingTag": "Dukungan studi",
+        "summary": "Beasiswa pemerintah Türkiye dengan penempatan universitas dan pembelajaran bahasa Turki.",
+        "cardSummary": "Beasiswa pemerintah Türkiye dengan penempatan universitas dan pembelajaran bahasa Turki.",
+        "requirements": [
+          "Periksa batas usia dan prestasi akademik untuk jenjangmu.",
+          "Pilih program yang tersedia dalam sistem aplikasi.",
+          "Penuhi kriteria bahasa dan dokumen yang diminta."
+        ],
+        "url": "https://www.turkiyeburslari.gov.tr/fulltimeprograms",
+        "logo": "provider-turkiye",
+        "logoLabel": "Türkiye Scholarships",
+        "logoDark": false,
+        "studyType": "",
+        "note": "Pilihan jurusan bergantung pada latar akademik dan skema; periksa pengecualian bidang.",
+        "en": {
+          "provider": "Türkiye Scholarships",
+          "funding": "Tuition, stipend, accommodation, insurance and travel support",
+          "fundingTag": "Study funding",
+          "summary": "Government scholarships with university placement and Turkish language study.",
+          "cardSummary": "Government scholarships with university placement and Turkish language study.",
+          "requirements": [
+            "Check age and academic thresholds for your level.",
+            "Choose programmes available in the application system.",
+            "Meet language and document requirements."
+          ],
+          "studyType": "",
+          "note": "Available subjects depend on academic background and scheme; check excluded fields."
+        },
+        "sourceUrls": [
+          "https://www.turkiyeburslari.gov.tr/fulltimeprograms"
+        ],
+        "checkedAt": "2026-12-03"
+      }
+    },
+    {
+      "source": "listings:taiwan-moe",
+      "record": {
+        "id": "taiwan-moe",
+        "name": "MOE Taiwan Scholarship",
+        "provider": "Ministry of Education · Taiwan",
+        "type": "scholarship",
+        "country": "taiwan",
+        "levels": [
+          "S1",
+          "S2",
+          "S3"
+        ],
+        "funding": "Kontribusi biaya kuliah dan tunjangan bulanan",
+        "fundingTag": "Dukungan studi",
+        "summary": "Dukungan studi gelar di Taiwan bagi mahasiswa internasional yang memenuhi ketentuan.",
+        "cardSummary": "Dukungan studi gelar di Taiwan bagi mahasiswa internasional yang memenuhi ketentuan.",
+        "requirements": [
+          "Ikuti pengumuman kantor perwakilan untuk kewarganegaraanmu.",
+          "Daftar ke universitas secara terpisah.",
+          "Periksa persyaratan bahasa dan larangan pendanaan ganda."
+        ],
+        "url": "https://taiwanscholarship.moe.gov.tw/web/pages.aspx?p=7",
+        "logo": "provider-taiwan-moe",
+        "logoLabel": "MOE Taiwan Scholarship",
+        "logoDark": false,
+        "studyType": "",
+        "note": "Biaya kuliah memiliki batas pendanaan; selisih biaya dan pengeluaran lain dapat menjadi tanggungan mahasiswa.",
+        "en": {
+          "provider": "Ministry of Education · Taiwan",
+          "funding": "Tuition contribution and monthly stipend",
+          "fundingTag": "Study funding",
+          "summary": "Degree-study support in Taiwan for eligible international students.",
+          "cardSummary": "Degree-study support in Taiwan for eligible international students.",
+          "requirements": [
+            "Follow your representative office’s nationality-specific call.",
+            "Apply separately to the university.",
+            "Check language rules and restrictions on overlapping funding."
+          ],
+          "studyType": "",
+          "note": "Tuition support is capped; remaining fees and other expenses may be the student’s responsibility."
+        },
+        "sourceUrls": [
+          "https://taiwanscholarship.moe.gov.tw/web/pages.aspx?p=7",
+          "https://depart.moe.edu.tw/sfen/cp.aspx?n=485a66d492d051a4&s=83A9AD4277955F24"
+        ],
+        "checkedAt": "2026-12-03"
+      }
+    },
+    {
+      "source": "listings:taiwan-icdf",
+      "record": {
+        "id": "taiwan-icdf",
+        "name": "TaiwanICDF Scholarship",
+        "provider": "TaiwanICDF",
+        "type": "scholarship",
+        "country": "taiwan",
+        "levels": [
+          "S2",
+          "S3"
+        ],
+        "funding": "Biaya studi, akomodasi, tunjangan, dan perjalanan sesuai program",
+        "fundingTag": "Dukungan studi",
+        "summary": "Beasiswa untuk program mitra TaiwanICDF dengan kelayakan berdasarkan negara dan jenjang.",
+        "cardSummary": "Beasiswa untuk program mitra TaiwanICDF dengan kelayakan berdasarkan negara dan jenjang.",
+        "requirements": [
+          "Pastikan negara dan program tujuan termasuk daftar eligible.",
+          "Lengkapi aplikasi TaiwanICDF dan kampus mitra.",
+          "Periksa ketentuan visa, kesehatan, dan beasiswa sebelumnya."
+        ],
+        "url": "https://www.icdf.org.tw/wSite/ct?ctNode=31562&mp=3&xItem=12505",
+        "logo": "provider-taiwan-icdf",
+        "logoLabel": "TaiwanICDF official logo",
+        "logoDark": false,
+        "studyType": "",
+        "note": "Pilihan program bagi Indonesia mengikuti daftar negara dan program tahun berjalan.",
+        "en": {
+          "provider": "TaiwanICDF",
+          "funding": "Study, accommodation, allowance and travel support by programme",
+          "fundingTag": "Study funding",
+          "summary": "Scholarships at TaiwanICDF partner programmes with country- and degree-specific eligibility.",
+          "cardSummary": "Scholarships at TaiwanICDF partner programmes with country- and degree-specific eligibility.",
+          "requirements": [
+            "Confirm your country and programme are eligible.",
+            "Complete both TaiwanICDF and partner-university applications.",
+            "Check visa, health and previous-scholarship rules."
+          ],
+          "studyType": "",
+          "note": "Indonesian applicants must use the current country/programme eligibility list."
+        },
+        "sourceUrls": [
+          "https://www.icdf.org.tw/wSite/ct?ctNode=31562&mp=3&xItem=12505"
+        ],
+        "checkedAt": "2026-12-03"
+      }
+    },
+    {
+      "source": "listings:csc",
+      "record": {
+        "id": "csc",
+        "name": "Chinese Government Scholarship",
+        "provider": "China Scholarship Council",
+        "type": "scholarship",
+        "country": "china",
+        "levels": [
+          "S1",
+          "S2",
+          "S3"
+        ],
+        "funding": "Pendanaan penuh atau parsial sesuai jalur beasiswa",
+        "fundingTag": "Dukungan studi",
+        "summary": "Studi gelar di Tiongkok melalui jalur kedutaan atau universitas peserta.",
+        "cardSummary": "Studi gelar di Tiongkok melalui jalur kedutaan atau universitas peserta.",
+        "requirements": [
+          "Pilih jalur dan agency number yang benar.",
+          "Periksa batas usia, akademik, bahasa, dan syarat program.",
+          "Ikuti prosedur kedutaan Indonesia atau kampus tujuan."
+        ],
+        "url": "https://www.campuschina.org/",
+        "logo": "provider-csc",
+        "logoLabel": "China Scholarship Council",
+        "logoDark": false,
+        "studyType": "",
+        "note": "Tenggat dan komponen biaya berbeda per jalur; jangan memakai jadwal kedutaan negara lain.",
+        "en": {
+          "provider": "China Scholarship Council",
+          "funding": "Full or partial funding depending on scholarship route",
+          "fundingTag": "Study funding",
+          "summary": "Degree study in China through embassy or participating-university routes.",
+          "cardSummary": "Degree study in China through embassy or participating-university routes.",
+          "requirements": [
+            "Select the correct route and agency number.",
+            "Check age, academic, language and programme requirements.",
+            "Follow the Indonesian embassy or host university process."
+          ],
+          "studyType": "",
+          "note": "Deadlines and coverage differ by route; do not use another country’s embassy deadline."
+        },
+        "sourceUrls": [
+          "https://www.campuschina.org/",
+          "https://id.china-embassy.gov.cn/eng/sgdt/202411/t20241106_11522167.htm"
+        ],
+        "checkedAt": "2026-12-03"
+      }
+    },
+    {
+      "source": "listings:gates-cambridge",
+      "record": {
+        "id": "gates-cambridge",
+        "name": "Gates Cambridge Scholarship",
+        "provider": "University of Cambridge · Gates Cambridge",
+        "type": "scholarship",
+        "country": "uk",
+        "levels": [
+          "S2",
+          "S3"
+        ],
+        "funding": "Biaya studi dan dukungan hidup sesuai ketentuan award",
+        "fundingTag": "Dukungan studi",
+        "summary": "Pendanaan pascasarjana Cambridge untuk warga negara di luar Inggris.",
+        "cardSummary": "Pendanaan pascasarjana Cambridge untuk warga negara di luar Inggris.",
+        "requirements": [
+          "Pastikan program studi termasuk kategori yang didanai.",
+          "Lengkapi bagian pendanaan Gates dalam aplikasi Cambridge.",
+          "Periksa tenggat pendanaan khusus program dan jalur pelamar."
+        ],
+        "url": "https://www.student-funding.cam.ac.uk/fund/gates-cambridge-scholarship-2026",
+        "logo": "qs-university-cambridge.jpg",
+        "logoLabel": "University of Cambridge",
+        "studyType": "",
+        "note": "Tidak semua program pascasarjana memenuhi syarat; tenggat dapat berbeda per program.",
+        "en": {
+          "provider": "University of Cambridge · Gates Cambridge",
+          "funding": "Study costs and maintenance under award rules",
+          "fundingTag": "Study funding",
+          "summary": "Cambridge postgraduate funding for citizens of countries outside the UK.",
+          "cardSummary": "Cambridge postgraduate funding for citizens of countries outside the UK.",
+          "requirements": [
+            "Confirm your course is in an eligible category.",
+            "Complete Gates funding sections in the Cambridge application.",
+            "Check course-specific funding deadlines and applicant round."
+          ],
+          "studyType": "",
+          "note": "Not all postgraduate courses qualify; deadlines may differ by course."
+        },
+        "sourceUrls": [
+          "https://www.student-funding.cam.ac.uk/fund/gates-cambridge-scholarship-2026"
+        ],
+        "checkedAt": "2026-12-03"
+      }
+    },
+    {
+      "source": "listings:knight-hennessy",
+      "record": {
+        "id": "knight-hennessy",
+        "name": "Knight-Hennessy Scholars",
+        "provider": "Stanford University",
+        "type": "scholarship",
+        "country": "usa",
+        "levels": [
+          "S2",
+          "S3"
+        ],
+        "funding": "Dukungan pendanaan hingga tiga tahun studi graduate",
+        "fundingTag": "Dukungan studi",
+        "summary": "Pendanaan dan pengembangan kepemimpinan bagi mahasiswa graduate Stanford.",
+        "cardSummary": "Pendanaan dan pengembangan kepemimpinan bagi mahasiswa graduate Stanford.",
+        "requirements": [
+          "Penuhi batas tahun kelulusan sarjana yang berlaku.",
+          "Ajukan aplikasi KHS dan program Stanford secara terpisah.",
+          "Penuhi kriteria penerimaan program graduate pilihanmu."
+        ],
+        "url": "https://knight-hennessy.stanford.edu/admission",
+        "logo": "provider-knight-hennessy",
+        "logoLabel": "Knight-Hennessy Scholars at Stanford University",
+        "logoDark": false,
+        "studyType": "",
+        "note": "Pendanaan dibatasi hingga tiga tahun; aplikasi untuk kohor 2027 sudah ditutup saat ditinjau.",
+        "en": {
+          "provider": "Stanford University",
+          "funding": "Funding for up to three years of graduate study",
+          "fundingTag": "Study funding",
+          "summary": "Funding and leadership development for Stanford graduate students.",
+          "cardSummary": "Funding and leadership development for Stanford graduate students.",
+          "requirements": [
+            "Meet the applicable undergraduate graduation-year requirement.",
+            "Apply separately to KHS and your Stanford programme.",
+            "Meet your selected graduate programme’s admission criteria."
+          ],
+          "studyType": "",
+          "note": "Funding is limited to three years; the 2027 cohort application was closed when reviewed."
+        },
+        "sourceUrls": [
+          "https://knight-hennessy.stanford.edu/admission",
+          "https://knight-hennessy.stanford.edu/program-overview/funding",
+          "https://knight-hennessy.stanford.edu/admission/before-you-apply/eligibility"
+        ],
+        "checkedAt": "2026-12-03"
+      }
+    },
+    {
+      "source": "listings:schwarzman",
+      "record": {
+        "id": "schwarzman",
+        "name": "Schwarzman Scholars",
+        "provider": "Schwarzman College · Tsinghua University",
+        "type": "scholarship",
+        "country": "china",
+        "levels": [
+          "S2"
+        ],
+        "funding": "Biaya kuliah, akomodasi, perjalanan, dan tunjangan",
+        "fundingTag": "Dukungan studi",
+        "summary": "Program master satu tahun di Tsinghua dengan fokus kepemimpinan global.",
+        "cardSummary": "Program master satu tahun di Tsinghua dengan fokus kepemimpinan global.",
+        "requirements": [
+          "Miliki gelar sarjana sebelum program dimulai.",
+          "Periksa rentang usia dan ketentuan kemampuan bahasa Inggris.",
+          "Siapkan esai, rekomendasi, transkrip, dan bukti kepemimpinan."
+        ],
+        "url": "https://www.schwarzmanscholars.org/admissions/",
+        "logo": "qs-tsinghua-university.jpg",
+        "logoLabel": "Tsinghua University",
+        "studyType": "",
+        "note": "Jalur dan jadwal pelamar Tiongkok berbeda dari jalur global.",
+        "en": {
+          "provider": "Schwarzman College · Tsinghua University",
+          "funding": "Tuition, accommodation, travel and stipend",
+          "fundingTag": "Study funding",
+          "summary": "A one-year Tsinghua master’s programme focused on global leadership.",
+          "cardSummary": "A one-year Tsinghua master’s programme focused on global leadership.",
+          "requirements": [
+            "Complete a bachelor’s degree before the programme starts.",
+            "Check age limits and English-language requirements.",
+            "Prepare essays, references, transcripts and leadership evidence."
+          ],
+          "studyType": "",
+          "note": "Chinese and global applicant tracks have different processes and timelines."
+        },
+        "sourceUrls": [
+          "https://www.schwarzmanscholars.org/admissions/",
+          "https://www.schwarzmanscholars.org/frequently-asked-questions/"
+        ],
+        "checkedAt": "2026-12-03"
+      }
+    },
+    {
+      "source": "listings:yenching",
+      "record": {
+        "id": "yenching",
+        "name": "Yenching Academy Fellowship",
+        "provider": "Yenching Academy · Peking University",
+        "type": "scholarship",
+        "country": "china",
+        "levels": [
+          "S2"
+        ],
+        "funding": "Dukungan studi dan hidup sesuai ketentuan fellowship",
+        "fundingTag": "Dukungan studi",
+        "summary": "Master kajian Tiongkok lintas disiplin di Yenching Academy, Peking University.",
+        "cardSummary": "Master kajian Tiongkok lintas disiplin di Yenching Academy, Peking University.",
+        "requirements": [
+          "Penuhi syarat gelar sarjana dan kemampuan bahasa Inggris.",
+          "Siapkan rencana studi, esai, transkrip, dan rekomendasi.",
+          "Periksa jalur aplikasi sesuai kewarganegaraan dan kampus mitra."
+        ],
+        "url": "https://yenchingacademy.pku.edu.cn/ADMISSIONS.htm",
+        "logo": "provider-yenching",
+        "logoLabel": "Yenching Academy of Peking University",
+        "logoDark": true,
+        "studyType": "",
+        "note": "Jalur internasional dan jalur wilayah Tiongkok memiliki persyaratan berbeda.",
+        "en": {
+          "provider": "Yenching Academy · Peking University",
+          "funding": "Study and living support under fellowship rules",
+          "fundingTag": "Study funding",
+          "summary": "An interdisciplinary China Studies master’s at Yenching Academy, Peking University.",
+          "cardSummary": "An interdisciplinary China Studies master’s at Yenching Academy, Peking University.",
+          "requirements": [
+            "Meet bachelor’s-degree and English requirements.",
+            "Prepare study plans, essays, transcripts and recommendations.",
+            "Check the route for your citizenship and partner institution."
+          ],
+          "studyType": "",
+          "note": "International and Chinese-region applicant tracks have different requirements."
+        },
+        "sourceUrls": [
+          "https://yenchingacademy.pku.edu.cn/ADMISSIONS.htm"
+        ],
+        "checkedAt": "2026-12-03"
+      }
+    },
+    {
+      "source": "listings:singa",
+      "record": {
+        "id": "singa",
+        "name": "Singapore International Graduate Award",
+        "provider": "A*STAR · Universitas mitra Singapura",
+        "type": "scholarship",
+        "country": "singapore",
+        "levels": [
+          "S3"
+        ],
+        "funding": "Dukungan studi doktor sesuai ketentuan SINGA",
+        "fundingTag": "Dukungan studi",
+        "summary": "Jalur doktor riset bagi lulusan internasional melalui A*STAR dan universitas mitra.",
+        "cardSummary": "Jalur doktor riset bagi lulusan internasional melalui A*STAR dan universitas mitra.",
+        "requirements": [
+          "Cari topik dan proyek riset yang sesuai.",
+          "Periksa kriteria akademik, bahasa, dan dokumen terbaru.",
+          "Ajukan melalui jalur SINGA yang ditentukan."
+        ],
+        "url": "https://www.ntu.edu.sg/ase/admissions/graduate-programmes/faqs",
+        "logo": "provider-astar",
+        "logoLabel": "A*STAR",
+        "logoDark": true,
+        "studyType": "",
+        "note": "SINGA tercantum pada sumber resmi NTU. Panggilan dan jadwal terbaru belum terkonfirmasi; hubungi A*STAR atau kampus sebelum menyiapkan aplikasi.",
+        "en": {
+          "provider": "A*STAR · Partner universities in Singapore",
+          "funding": "Doctoral study support under SINGA rules",
+          "fundingTag": "Study funding",
+          "summary": "Research PhD opportunities for international graduates through A*STAR and partner universities.",
+          "cardSummary": "Research PhD opportunities for international graduates through A*STAR and partner universities.",
+          "requirements": [
+            "Find suitable research topics and projects.",
+            "Check current academic, language and document criteria.",
+            "Apply through the designated SINGA process."
+          ],
+          "studyType": "",
+          "note": "SINGA is listed on NTU’s official source. The current call and dates are not confirmed; contact A*STAR or the university before preparing an application."
+        },
+        "sourceUrls": [
+          "https://www.a-star.edu.sg/scholarships/for-graduate-studies/singapore-international-graduate-award-singa",
+          "https://www.ntu.edu.sg/ase/admissions/graduate-programmes/faqs"
+        ],
+        "checkedAt": "2026-12-03"
+      }
+    },
+    {
+      "source": "listings:adb-jsp",
+      "record": {
+        "id": "adb-jsp",
+        "name": "ADB–Japan Scholarship Program",
+        "provider": "Asian Development Bank",
+        "type": "scholarship",
+        "country": "international",
+        "levels": [
+          "S2"
+        ],
+        "funding": "Biaya studi, hidup, asuransi, dan perjalanan sesuai ketentuan",
+        "fundingTag": "Dukungan studi",
+        "summary": "Studi master terkait pembangunan di institusi mitra kawasan Asia dan Pasifik.",
+        "cardSummary": "Studi master terkait pembangunan di institusi mitra kawasan Asia dan Pasifik.",
+        "requirements": [
+          "Pastikan kewarganegaraan termasuk daftar negara eligible.",
+          "Penuhi pengalaman kerja dan syarat program master.",
+          "Daftar melalui institusi mitra dan cek tenggat lokalnya."
+        ],
+        "url": "https://www.adb.org/work-with-us/careers/japan-scholarship-program",
+        "logo": "provider-adb-jsp",
+        "logoLabel": "Asian Development Bank",
+        "logoDark": false,
+        "studyType": "",
+        "note": "Pilihan negara dan kampus terbatas pada institusi peserta ADB–JSP.",
+        "en": {
+          "provider": "Asian Development Bank",
+          "funding": "Study, living, insurance and travel support under programme rules",
+          "fundingTag": "Study funding",
+          "summary": "Development-related master’s study at partner institutions in Asia and the Pacific.",
+          "cardSummary": "Development-related master’s study at partner institutions in Asia and the Pacific.",
+          "requirements": [
+            "Confirm your citizenship is on the eligible-country list.",
+            "Meet work-experience and master’s admission requirements.",
+            "Apply through a partner institution and check its deadline."
+          ],
+          "studyType": "",
+          "note": "Destinations are limited to participating ADB–JSP institutions."
+        },
+        "sourceUrls": [
+          "https://www.adb.org/work-with-us/careers/japan-scholarship-program"
+        ],
+        "checkedAt": "2026-12-03"
+      }
+    },
+    {
+      "source": "listings:manaaki",
+      "record": {
+        "id": "manaaki",
+        "name": "Manaaki New Zealand Scholarships",
+        "provider": "Education New Zealand · Pemerintah Selandia Baru",
+        "type": "scholarship",
+        "country": "newzealand",
+        "levels": [
+          "S2",
+          "S3"
+        ],
+        "funding": "Biaya studi dan dukungan hidup sesuai ketentuan negara",
+        "fundingTag": "Dukungan studi",
+        "summary": "Beasiswa Selandia Baru dengan prioritas bidang yang mendukung pembangunan negara asal.",
+        "cardSummary": "Beasiswa Selandia Baru dengan prioritas bidang yang mendukung pembangunan negara asal.",
+        "requirements": [
+          "Periksa negara eligible serta jenjang yang tersedia bagi Indonesia.",
+          "Penuhi persyaratan pengalaman, domisili, dan akademik.",
+          "Pilih bidang prioritas dan ikuti proses aplikasi resmi."
+        ],
+        "url": "https://www.nzscholarships.govt.nz/international-tertiary-students/",
+        "logo": "provider-manaaki",
+        "logoLabel": "Manaaki New Zealand Scholarships official wordmark",
+        "logoDark": false,
+        "studyType": "",
+        "note": "Jenjang dan bidang prioritas berbeda menurut negara pelamar.",
+        "en": {
+          "provider": "Education New Zealand · New Zealand Government",
+          "funding": "Study and living support under country-specific rules",
+          "fundingTag": "Study funding",
+          "summary": "New Zealand scholarships prioritising fields that support home-country development.",
+          "cardSummary": "New Zealand scholarships prioritising fields that support home-country development.",
+          "requirements": [
+            "Check eligible countries and study levels available to Indonesians.",
+            "Meet work, residence and academic requirements.",
+            "Choose priority subjects and follow the official application process."
+          ],
+          "studyType": "",
+          "note": "Study levels and priority fields differ by applicant country."
+        },
+        "sourceUrls": [
+          "https://www.nzscholarships.govt.nz/international-tertiary-students/"
+        ],
+        "checkedAt": "2026-12-03"
+      }
+    },
+    {
+      "source": "listings:kaist-undergraduate",
+      "record": {
+        "id": "kaist-undergraduate",
+        "name": "KAIST International Undergraduate Scholarship",
+        "provider": "KAIST",
+        "type": "scholarship",
+        "country": "korea",
+        "levels": [
+          "S1"
+        ],
+        "funding": "Pembebasan biaya kuliah, tunjangan, dan asuransi kesehatan",
+        "fundingTag": "Dukungan studi",
+        "summary": "Dukungan untuk mahasiswa internasional yang diterima di program sarjana KAIST.",
+        "cardSummary": "Dukungan untuk mahasiswa internasional yang diterima di program sarjana KAIST.",
+        "requirements": [
+          "Penuhi syarat penerimaan mahasiswa internasional.",
+          "Pilih KAIST Scholarship pada bagian pembiayaan aplikasi.",
+          "Pertahankan capaian akademik sesuai ketentuan beasiswa."
+        ],
+        "url": "https://admission.kaist.ac.kr/intl-undergraduate/support/scholarships/kaist",
+        "logo": "provider-kaist-undergraduate",
+        "logoLabel": "KAIST",
+        "logoDark": false,
+        "studyType": "",
+        "note": "Jadwal mengikuti jalur penerimaan sarjana yang dipilih.",
+        "en": {
+          "provider": "KAIST",
+          "funding": "Tuition waiver, stipend and health insurance",
+          "fundingTag": "Study funding",
+          "summary": "Support for international students admitted to KAIST undergraduate programmes.",
+          "cardSummary": "Support for international students admitted to KAIST undergraduate programmes.",
+          "requirements": [
+            "Meet international undergraduate admission requirements.",
+            "Select KAIST Scholarship in the application’s funding section.",
+            "Maintain academic performance under scholarship rules."
+          ],
+          "studyType": "",
+          "note": "Dates follow the selected undergraduate admission round."
+        },
+        "sourceUrls": [
+          "https://admission.kaist.ac.kr/intl-undergraduate/support/scholarships/kaist"
+        ],
+        "checkedAt": "2026-12-03"
+      }
+    },
+    {
+      "source": "listings:swiss-excellence",
+      "record": {
+        "id": "swiss-excellence",
+        "name": "Swiss Government Excellence — PhD",
+        "provider": "Swiss Confederation · FCS",
+        "type": "scholarship",
+        "country": "switzerland",
+        "levels": [
+          "S3"
+        ],
+        "funding": "Kontribusi beasiswa riset sesuai panduan negara",
+        "fundingTag": "Dukungan studi",
+        "summary": "Dukungan doktor dan riset dengan pembimbing akademik di Swiss.",
+        "cardSummary": "Dukungan doktor dan riset dengan pembimbing akademik di Swiss.",
+        "requirements": [
+          "Periksa jenis award dan panduan khusus Indonesia.",
+          "Dapatkan dukungan pembimbing akademik Swiss.",
+          "Siapkan proposal riset dan dokumen sesuai panggilan."
+        ],
+        "url": "https://www.sbfi.admin.ch/en/swiss-government-excellence-scholarships",
+        "logo": "provider-swiss-excellence",
+        "logoLabel": "Swiss Confederation",
+        "logoDark": false,
+        "studyType": "",
+        "note": "Ini bukan beasiswa master umum. Cakupan biaya dan tenggat mengikuti negara serta jenis award.",
+        "en": {
+          "provider": "Swiss Confederation · FCS",
+          "funding": "Research scholarship contribution under country-specific guidance",
+          "fundingTag": "Study funding",
+          "summary": "Doctoral and research support with an academic supervisor in Switzerland.",
+          "cardSummary": "Doctoral and research support with an academic supervisor in Switzerland.",
+          "requirements": [
+            "Check award types and guidance for Indonesia.",
+            "Secure support from a Swiss academic supervisor.",
+            "Prepare the required research proposal and documents."
+          ],
+          "studyType": "",
+          "note": "This is not a general master’s scholarship. Costs and deadlines depend on country and award type."
+        },
+        "sourceUrls": [
+          "https://www.sbfi.admin.ch/en/swiss-government-excellence-scholarships",
+          "https://www.sbfi.admin.ch/en/faq-swiss-government-excellence-scholarships"
+        ],
+        "checkedAt": "2026-12-03"
+      }
+    },
+    {
+      "source": "listings:goi-ies",
+      "record": {
+        "id": "goi-ies",
+        "name": "Government of Ireland International Education Scholarship",
+        "provider": "Higher Education Authority · Ireland",
+        "type": "scholarship",
+        "country": "ireland",
+        "levels": [
+          "S2",
+          "S3"
+        ],
+        "funding": "Pembebasan biaya dan tunjangan €10.000 untuk satu tahun",
+        "fundingTag": "Dukungan studi",
+        "summary": "Dukungan satu tahun studi pascasarjana di perguruan tinggi Irlandia yang eligible.",
+        "cardSummary": "Dukungan satu tahun studi pascasarjana di perguruan tinggi Irlandia yang eligible.",
+        "requirements": [
+          "Periksa syarat negara asal dan domisili.",
+          "Miliki penawaran tempat di program yang memenuhi syarat.",
+          "Siapkan referensi serta aplikasi beasiswa terpisah."
+        ],
+        "url": "https://hea.ie/policy/internationalisation/goi-ies/",
+        "logo": "provider-goi-ies",
+        "logoLabel": "Higher Education Authority, Ireland",
+        "logoDark": false,
+        "studyType": "",
+        "note": "Pendanaan satu tahun tidak otomatis menutup seluruh durasi PhD. Panggilan 2027 belum tersedia saat ditinjau.",
+        "en": {
+          "provider": "Higher Education Authority · Ireland",
+          "funding": "Fee waiver and €10,000 stipend for one year",
+          "fundingTag": "Study funding",
+          "summary": "One year of postgraduate study support at eligible Irish higher education institutions.",
+          "cardSummary": "One year of postgraduate study support at eligible Irish higher education institutions.",
+          "requirements": [
+            "Check country-of-origin and domicile eligibility.",
+            "Hold an offer for an eligible programme.",
+            "Prepare references and a separate scholarship application."
+          ],
+          "studyType": "",
+          "note": "One year of funding does not automatically cover a full PhD. The 2027 call was unavailable when reviewed."
+        },
+        "sourceUrls": [
+          "https://hea.ie/policy/internationalisation/goi-ies/"
+        ],
+        "checkedAt": "2026-12-03"
+      }
+    },
+    {
+      "source": "listings:eth-esop",
+      "record": {
+        "id": "eth-esop",
+        "name": "ETH Excellence Scholarship & Opportunity Programme",
+        "provider": "ETH Zurich",
+        "type": "scholarship",
+        "country": "switzerland",
+        "levels": [
+          "S2"
+        ],
+        "funding": "Pembebasan biaya kuliah dan bantuan biaya studi/hidup",
+        "fundingTag": "Dukungan studi",
+        "summary": "Pendanaan master bagi kandidat dengan hasil sarjana sangat baik di ETH Zurich.",
+        "cardSummary": "Pendanaan master bagi kandidat dengan hasil sarjana sangat baik di ETH Zurich.",
+        "requirements": [
+          "Periksa kriteria prestasi akademik dan kelayakan master.",
+          "Ajukan ESOP melalui aplikasi master pada jendela pertama.",
+          "Siapkan pra-proposal tesis dan referensi yang diminta."
+        ],
+        "url": "https://ethz.ch/students/en/studies/financial/scholarships/excellencescholarship.html",
+        "logo": "qs-eth-zurich.jpg",
+        "logoLabel": "ETH Zurich",
+        "studyType": "",
+        "note": "Tidak tersedia bagi yang sudah memiliki atau sedang menempuh gelar master.",
+        "en": {
+          "provider": "ETH Zurich",
+          "funding": "Tuition waiver and study/living-cost grant",
+          "fundingTag": "Study funding",
+          "summary": "Master’s funding for applicants with excellent undergraduate results at ETH Zurich.",
+          "cardSummary": "Master’s funding for applicants with excellent undergraduate results at ETH Zurich.",
+          "requirements": [
+            "Check academic-performance and master’s eligibility criteria.",
+            "Apply for ESOP within the first master’s application window.",
+            "Prepare the required thesis pre-proposal and references."
+          ],
+          "studyType": "",
+          "note": "Applicants already holding or pursuing a master’s degree are ineligible."
+        },
+        "sourceUrls": [
+          "https://ethz.ch/students/en/studies/financial/scholarships/excellencescholarship.html"
+        ],
+        "checkedAt": "2026-12-03"
+      }
+    },
+    {
+      "source": "previousListings:mext",
+      "record": {
+        "id": "mext",
+        "name": "MEXT Scholarship",
+        "provider": "MEXT · Pemerintah Jepang",
+        "type": "scholarship",
+        "country": "japan",
+        "levels": [
+          "S1",
+          "S2",
+          "S3"
+        ],
+        "funding": "Biaya studi, tunjangan, dan perjalanan sesuai skema",
+        "fundingTag": "Dukungan studi",
+        "summary": "Beasiswa pemerintah Jepang melalui jalur kedutaan atau rekomendasi universitas. Pilih kategori studi dan periksa panduan tahun pendaftaran.",
+        "cardSummary": "Jelajahi jalur beasiswa pemerintah Jepang untuk studi dan riset.",
+        "requirements": [
+          "Pilih kategori Undergraduate atau Research Students sesuai jenjang.",
+          "Periksa syarat akademik, usia, bahasa, dan kewarganegaraan di panduan terbaru.",
+          "Ikuti jalur pendaftaran yang ditetapkan kedutaan atau universitas."
+        ],
+        "url": "https://www.studyinjapan.go.jp/en/planning/scholarships/mext-scholarships/",
+        "logo": "mext.png",
+        "logoLabel": "MEXT",
+        "studyType": "",
+        "note": ""
+      }
+    },
+    {
+      "source": "previousListings:australia-awards",
+      "record": {
+        "id": "australia-awards",
+        "name": "Australia Awards",
+        "provider": "Pemerintah Australia",
+        "type": "scholarship",
+        "country": "australia",
+        "levels": [
+          "S2",
+          "S3"
+        ],
+        "funding": "Biaya kuliah dan dukungan studi sesuai ketentuan",
+        "fundingTag": "Dukungan studi",
+        "summary": "Program pascasarjana bagi calon pemimpin Indonesia dengan fokus kontribusi pada pembangunan setelah studi.",
+        "cardSummary": "Studi pascasarjana dan rencana kontribusi bagi Indonesia.",
+        "requirements": [
+          "Periksa kriteria pelamar Indonesia dan bidang prioritas.",
+          "Siapkan bukti akademik dan bahasa sesuai ketentuan program.",
+          "Tunjukkan rencana kontribusi pembangunan setelah kembali."
+        ],
+        "url": "https://www.australiaawardsindonesia.org/content/12/masters-phd-awards?lang=en",
+        "logo": "australia_awards_indonesia.png",
+        "logoLabel": "Australia Awards in Indonesia",
+        "studyType": "",
+        "note": ""
+      }
+    },
+    {
+      "source": "previousListings:melbourne-research",
+      "record": {
+        "id": "melbourne-research",
+        "name": "Melbourne Graduate Research",
+        "provider": "The University of Melbourne",
+        "type": "scholarship",
+        "country": "australia",
+        "levels": [
+          "S2",
+          "S3"
+        ],
+        "funding": "Pembebasan biaya; tunjangan untuk penerima terpilih",
+        "fundingTag": "Biaya & riset",
+        "summary": "Dukungan untuk Master by Research dan PhD. Pelamar baru dipertimbangkan otomatis saat mendaftar program riset sebelum tenggat program.",
+        "cardSummary": "Dukungan untuk Master by Research dan PhD di Melbourne.",
+        "requirements": [
+          "Mendaftar dan memenuhi syarat program graduate research.",
+          "Ajukan sebelum tenggat program riset yang dipilih.",
+          "Paket tunjangan dipilih berdasarkan prestasi dan potensi riset."
+        ],
+        "url": "https://scholarships.unimelb.edu.au/awards/graduate-research-scholarships",
+        "logo": "melbourne.svg",
+        "logoLabel": "The University of Melbourne",
+        "studyType": "Riset",
+        "note": "Jenis dukungan berbeda: sebagian berupa pembebasan biaya, sebagian mencakup tunjangan. Periksa skema yang sesuai."
+      }
+    },
+    {
+      "source": "previousListings:chevening",
+      "record": {
+        "id": "chevening",
+        "name": "Chevening Scholarship",
+        "provider": "Chevening · Pemerintah Inggris",
+        "type": "scholarship",
+        "country": "uk",
+        "levels": [
+          "S2"
+        ],
+        "funding": "Pendanaan penuh sesuai ketentuan Chevening",
+        "fundingTag": "Pendanaan penuh",
+        "summary": "Beasiswa pemerintah Inggris untuk studi master satu tahun, dengan fokus kepemimpinan dan dampak.",
+        "cardSummary": "Studi master satu tahun di Inggris dengan fokus kepemimpinan.",
+        "requirements": [
+          "Cek kewarganegaraan, pengalaman kerja, dan kriteria terbaru.",
+          "Pilih program master yang memenuhi syarat Chevening.",
+          "Siapkan contoh kepemimpinan, jejaring, dan rencana karier."
+        ],
+        "url": "https://www.chevening.org/scholarship/indonesia/",
+        "logo": "chevening.png",
+        "logoLabel": "Chevening",
+        "studyType": "",
+        "note": "Saat ringkasan ditinjau, aplikasi Chevening Indonesia tercantum ditutup. Cek situs resmi untuk siklus berikutnya."
+      }
+    },
+    {
+      "source": "previousListings:clarendon",
+      "record": {
+        "id": "clarendon",
+        "name": "Oxford Clarendon",
+        "provider": "University of Oxford",
+        "type": "scholarship",
+        "country": "uk",
+        "levels": [
+          "S2",
+          "S3"
+        ],
+        "funding": "Biaya kuliah dan dukungan biaya hidup",
+        "fundingTag": "Biaya & tunjangan",
+        "summary": "Beasiswa graduate Oxford di berbagai bidang. Dipertimbangkan otomatis melalui aplikasi studi yang masuk sebelum tenggat pendanaan program.",
+        "cardSummary": "Dukungan studi graduate di berbagai bidang di Oxford.",
+        "requirements": [
+          "Mendaftar program Master atau DPhil baru di Oxford.",
+          "Ajukan sebelum tenggat pendanaan Desember atau Januari program terkait.",
+          "Tidak memerlukan formulir terpisah untuk Clarendon."
+        ],
+        "url": "https://www.ox.ac.uk/admissions/graduate/fees-and-funding/funding/clarendon/applicants",
+        "logo": "oxford.png",
+        "logoLabel": "University of Oxford",
+        "studyType": "",
+        "note": ""
+      }
+    },
+    {
+      "source": "previousListings:gks",
+      "record": {
+        "id": "gks",
+        "name": "Global Korea Scholarship",
+        "provider": "NIIED · Pemerintah Korea Selatan",
+        "type": "scholarship",
+        "country": "korea",
+        "levels": [
+          "S1",
+          "S2",
+          "S3"
+        ],
+        "funding": "Biaya kuliah, tunjangan, bahasa, dan perjalanan",
+        "fundingTag": "Dukungan studi",
+        "summary": "Program pemerintah Korea untuk studi gelar melalui jalur kedutaan atau universitas peserta.",
+        "cardSummary": "Mulai perjalanan studi di Korea melalui jalur yang tepat.",
+        "requirements": [
+          "Pilih jalur dan universitas yang tersedia dalam panduan terbaru.",
+          "Periksa kewarganegaraan, usia, jenjang terakhir, dan nilai akademik.",
+          "Periksa apakah pelatihan bahasa Korea termasuk dalam skema."
+        ],
+        "url": "https://www.studyinkorea.go.kr/en/plan/scholarship.do",
+        "logo": "gks.svg",
+        "logoLabel": "Global Korea Scholarship",
+        "studyType": "",
+        "note": ""
+      }
+    },
+    {
+      "source": "previousListings:daad-epos",
+      "record": {
+        "id": "daad-epos",
+        "name": "DAAD EPOS",
+        "provider": "DAAD",
+        "type": "scholarship",
+        "country": "germany",
+        "levels": [
+          "S2",
+          "S3"
+        ],
+        "funding": "Tunjangan, asuransi, dan dukungan perjalanan",
+        "fundingTag": "Dukungan studi",
+        "summary": "Beasiswa untuk program pascasarjana terkait pembangunan yang tercantum dalam daftar EPOS.",
+        "cardSummary": "Program pascasarjana terkait pembangunan untuk profesional.",
+        "requirements": [
+          "Memilih program yang terdaftar dalam skema EPOS.",
+          "Memiliki pengalaman profesional sekurangnya dua tahun.",
+          "Periksa kriteria negara asal, akademik, dan bahasa program."
+        ],
+        "url": "https://www2.daad.de/deutschland/stipendium/datenbank/en/21148-scholarship-database?detail=50076777",
+        "logo": "daad_full.svg",
+        "logoLabel": "DAAD — German Academic Exchange Service",
+        "studyType": "",
+        "note": "Jalur S3 terbatas pada program tertentu dalam daftar EPOS. Jadwal dan kriteria berbeda per program."
+      }
+    },
+    {
+      "source": "previousListings:tokyo-fellowship",
+      "record": {
+        "id": "tokyo-fellowship",
+        "name": "UTokyo Fellowship",
+        "provider": "The University of Tokyo",
+        "type": "scholarship",
+        "country": "japan",
+        "levels": [
+          "S2",
+          "S3"
+        ],
+        "funding": "Tunjangan riset sesuai ketentuan program",
+        "fundingTag": "Tunjangan riset",
+        "summary": "Dukungan riset bagi mahasiswa internasional berprestasi yang membiayai studinya sendiri. Aplikasi melalui Graduate School terkait.",
+        "cardSummary": "Tunjangan riset bagi mahasiswa internasional di Graduate School.",
+        "requirements": [
+          "Memenuhi kriteria mahasiswa internasional dengan pembiayaan mandiri.",
+          "Periksa syarat jenjang dan seleksi di Graduate School yang dituju.",
+          "Hubungi kantor Graduate School untuk prosedur serta batas waktu."
+        ],
+        "url": "https://www.u-tokyo.ac.jp/en/prospective-students/fellowship.html",
+        "logo": "tokyo.svg",
+        "logoLabel": "The University of Tokyo",
+        "studyType": "Riset",
+        "note": "Kelayakan jenjang bergantung pada Graduate School. Tunjangan ini bukan jaminan pembebasan seluruh biaya studi."
+      }
+    },
+    {
+      "source": "research:mext",
+      "record": {
+        "id": "mext",
+        "name": "Japanese Government (MEXT) Scholarship",
+        "short_name": "MEXT Scholarship",
+        "provider": "MEXT · Pemerintah Jepang",
+        "country": "Jepang",
+        "country_code": "JP",
+        "levels": [
+          "S1",
+          "S2",
+          "S3"
+        ],
+        "funding": "Biaya studi, tunjangan, dan perjalanan sesuai skema",
+        "summary": "Beasiswa pemerintah Jepang melalui jalur kedutaan atau rekomendasi universitas. Pilih kategori studi dan periksa panduan tahun pendaftaran.",
+        "official_url": "https://www.studyinjapan.go.jp/en/planning/scholarships/mext-scholarships/",
+        "source_url": "https://www.studyinjapan.go.jp/en/planning/scholarships/mext-scholarships/",
+        "logo_file": "mext.png",
+        "logo_url": "https://www.mext.go.jp/en/mod/img/logo.png",
+        "logo_label": "MEXT",
+        "source_ref": "turn557669420view1",
+        "requirements": [
+          "Pilih kategori Undergraduate atau Research Students sesuai jenjang.",
+          "Periksa syarat akademik, usia, bahasa, dan kewarganegaraan di panduan terbaru.",
+          "Ikuti jalur pendaftaran yang ditetapkan kedutaan atau universitas."
+        ],
+        "verification_notes": "Do not imply a chosen undergraduate university is guaranteed. UTokyo specifically notes MEXT General Category University Recommendation is not expected from AY2026 onward. Dates vary by country and graduate school.",
+        "logo_path": "/workspace/scratch/84fc8cee26dd/assets/logos/mext.png",
+        "verified_on": "2026-12-03",
+        "deadline": null,
+        "deadline_label": "Cek jadwal resmi",
+        "source_is_official": true
+      }
+    },
+    {
+      "source": "research:australia-awards",
+      "record": {
+        "id": "australia-awards",
+        "name": "Australia Awards Scholarships — Indonesia",
+        "short_name": "Australia Awards",
+        "provider": "Pemerintah Australia",
+        "country": "Australia",
+        "country_code": "AU",
+        "levels": [
+          "S2",
+          "S3"
+        ],
+        "funding": "Biaya kuliah dan dukungan studi sesuai ketentuan",
+        "summary": "Program pascasarjana bagi calon pemimpin Indonesia dengan fokus kontribusi pada pembangunan setelah studi.",
+        "official_url": "https://www.australiaawardsindonesia.org/content/12/masters-phd-awards?lang=en",
+        "source_url": "https://www.australiaawardsindonesia.org/content/12/masters-phd-awards?lang=en",
+        "logo_file": "australia_awards_indonesia.png",
+        "logo_url": "https://www.australiaawardsindonesia.org/assets/front/images/ausaward_logo.png",
+        "logo_label": "Australia Awards in Indonesia",
+        "source_ref": "turn605112649view2",
+        "requirements": [
+          "Periksa kriteria pelamar Indonesia dan bidang prioritas.",
+          "Siapkan bukti akademik dan bahasa sesuai ketentuan program.",
+          "Tunjukkan rencana kontribusi pembangunan setelah kembali."
+        ],
+        "verification_notes": "Indonesian long-term awards are Masters/PhD, not general undergraduate awards. Do not infer all degree fields are eligible. See current Indonesian application dates separately.",
+        "logo_path": "/workspace/scratch/84fc8cee26dd/assets/logos/australia_awards_indonesia.png",
+        "verified_on": "2026-12-03",
+        "deadline": null,
+        "deadline_label": "Cek jadwal resmi",
+        "source_is_official": true
+      }
+    },
+    {
+      "source": "research:melbourne-research",
+      "record": {
+        "id": "melbourne-research",
+        "name": "Graduate Research Scholarships",
+        "short_name": "Melbourne Graduate Research",
+        "provider": "The University of Melbourne",
+        "country": "Australia",
+        "country_code": "AU",
+        "levels": [
+          "S2",
+          "S3"
+        ],
+        "study_type": "Riset",
+        "funding": "Pembebasan biaya; tunjangan untuk penerima terpilih",
+        "summary": "Dukungan untuk Master by Research dan PhD. Pelamar baru dipertimbangkan otomatis saat mendaftar program riset sebelum tenggat program.",
+        "official_url": "https://scholarships.unimelb.edu.au/awards/graduate-research-scholarships",
+        "source_url": "https://scholarships.unimelb.edu.au/awards/graduate-research-scholarships",
+        "logo_file": "melbourne.svg",
+        "logo_url": "https://designsystem.web.unimelb.edu.au/static/img/logo-icon.svg",
+        "logo_label": "The University of Melbourne",
+        "source_ref": "turn557669420view2",
+        "requirements": [
+          "Mendaftar dan memenuhi syarat program graduate research.",
+          "Ajukan sebelum tenggat program riset yang dipilih.",
+          "Paket tunjangan dipilih berdasarkan prestasi dan potensi riset."
+        ],
+        "verification_notes": "There are fee-offset-only and stipend-plus-fee-offset awards; do not label every award fully funded. Dates depend on course. Official page currently says open for automatic consideration.",
+        "logo_path": "/workspace/scratch/84fc8cee26dd/assets/logos/melbourne.svg",
+        "verified_on": "2026-12-03",
+        "deadline": null,
+        "deadline_label": "Cek jadwal resmi",
+        "source_is_official": true
+      }
+    },
+    {
+      "source": "research:chevening",
+      "record": {
+        "id": "chevening",
+        "name": "Chevening Scholarship — Indonesia",
+        "short_name": "Chevening Scholarship",
+        "provider": "Chevening · Pemerintah Inggris",
+        "country": "Inggris",
+        "country_code": "GB",
+        "levels": [
+          "S2"
+        ],
+        "funding": "Pendanaan penuh sesuai ketentuan Chevening",
+        "summary": "Beasiswa pemerintah Inggris untuk studi master satu tahun, dengan fokus kepemimpinan dan dampak.",
+        "official_url": "https://www.chevening.org/scholarship/indonesia/",
+        "source_url": "https://www.chevening.org/scholarship/indonesia/",
+        "logo_file": "chevening.png",
+        "logo_url": "https://www.chevening.org/wp-content/themes/chevening/assets/images/logo@2x.png",
+        "logo_label": "Chevening",
+        "source_ref": "turn557669420view0",
+        "requirements": [
+          "Cek kewarganegaraan, pengalaman kerja, dan kriteria terbaru.",
+          "Pilih program master yang memenuhi syarat Chevening.",
+          "Siapkan contoh kepemimpinan, jejaring, dan rencana karier."
+        ],
+        "verification_notes": "Official Indonesia page explicitly said applications are closed when checked 2026-12-03. Never show invented future deadline or active status. Scholarship overview at https://www.chevening.org/scholarships/ verifies fully funded scope.",
+        "logo_path": "/workspace/scratch/84fc8cee26dd/assets/logos/chevening.png",
+        "verified_on": "2026-12-03",
+        "deadline": null,
+        "deadline_label": "Cek jadwal resmi",
+        "source_is_official": true
+      }
+    },
+    {
+      "source": "research:clarendon",
+      "record": {
+        "id": "clarendon",
+        "name": "Clarendon Scholarships",
+        "short_name": "Oxford Clarendon",
+        "provider": "University of Oxford",
+        "country": "Inggris",
+        "country_code": "GB",
+        "levels": [
+          "S2",
+          "S3"
+        ],
+        "funding": "Biaya kuliah dan dukungan biaya hidup",
+        "summary": "Beasiswa graduate Oxford di berbagai bidang. Dipertimbangkan otomatis melalui aplikasi studi yang masuk sebelum tenggat pendanaan program.",
+        "official_url": "https://www.ox.ac.uk/admissions/graduate/fees-and-funding/funding/clarendon/applicants",
+        "source_url": "https://www.ox.ac.uk/admissions/graduate/fees-and-funding/funding/clarendon/applicants",
+        "logo_file": "oxford.png",
+        "logo_label": "University of Oxford",
+        "source_ref": "turn287511200search3",
+        "requirements": [
+          "Mendaftar program Master atau DPhil baru di Oxford.",
+          "Ajukan sebelum tenggat pendanaan Desember atau Januari program terkait.",
+          "Tidak memerlukan formulir terpisah untuk Clarendon."
+        ],
+        "verification_notes": "Deadline depends on exact course, not one universal date. Open to all nationality/ordinary residence; academic selection competitive.",
+        "logo_path": "/workspace/scratch/84fc8cee26dd/assets/logos/oxford.png",
+        "verified_on": "2026-12-03",
+        "deadline": null,
+        "deadline_label": "Cek jadwal resmi",
+        "source_is_official": true,
+        "logo_url": "https://consorts.mml.ox.ac.uk/files/university-of-oxford-logo.png"
+      }
+    },
+    {
+      "source": "research:gks",
+      "record": {
+        "id": "gks",
+        "name": "Global Korea Scholarship",
+        "short_name": "Global Korea Scholarship",
+        "provider": "NIIED · Pemerintah Korea Selatan",
+        "country": "Korea Selatan",
+        "country_code": "KR",
+        "levels": [
+          "S1",
+          "S2",
+          "S3"
+        ],
+        "funding": "Biaya kuliah, tunjangan, bahasa, dan perjalanan",
+        "summary": "Program pemerintah Korea untuk studi gelar melalui jalur kedutaan atau universitas peserta.",
+        "official_url": "https://www.studyinkorea.go.kr/en/plan/scholarship.do",
+        "source_url": "https://www.studyinkorea.go.kr/en/plan/scholarship.do",
+        "logo_file": "gks.svg",
+        "logo_url": "https://www.studyinkorea.go.kr/public/v3/images/plan/logo-gks-blue.svg",
+        "logo_label": "Global Korea Scholarship",
+        "source_ref": "turn287511200search0",
+        "requirements": [
+          "Pilih jalur dan universitas yang tersedia dalam panduan terbaru.",
+          "Periksa kewarganegaraan, usia, jenjang terakhir, dan nilai akademik.",
+          "Periksa apakah pelatihan bahasa Korea termasuk dalam skema."
+        ],
+        "verification_notes": "Undergraduate and graduate tracks have different eligibility and calendars. Do not infer automatic eligibility from one GPA threshold; latest guideline governs.",
+        "logo_path": "/workspace/scratch/84fc8cee26dd/assets/logos/gks.svg",
+        "verified_on": "2026-12-03",
+        "deadline": null,
+        "deadline_label": "Cek jadwal resmi",
+        "source_is_official": true
+      }
+    },
+    {
+      "source": "research:daad-epos",
+      "record": {
+        "id": "daad-epos",
+        "name": "Development-Related Postgraduate Courses (EPOS)",
+        "short_name": "DAAD EPOS",
+        "provider": "DAAD",
+        "country": "Jerman",
+        "country_code": "DE",
+        "levels": [
+          "S2",
+          "S3"
+        ],
+        "funding": "Tunjangan, asuransi, dan dukungan perjalanan",
+        "summary": "Beasiswa untuk program pascasarjana terkait pembangunan yang tercantum dalam daftar EPOS.",
+        "official_url": "https://www2.daad.de/deutschland/stipendium/datenbank/en/21148-scholarship-database?detail=50076777",
+        "source_url": "https://www.daad-indonesia.org/en/find-funding/daad-scholarships-for-indonesia/",
+        "logo_file": "daad_full.svg",
+        "logo_url": "https://www.daad.de/_nuxt/logo-light.1I6xeyd5.svg",
+        "logo_label": "DAAD — German Academic Exchange Service",
+        "source_ref": "turn605112649view1",
+        "requirements": [
+          "Memilih program yang terdaftar dalam skema EPOS.",
+          "Memiliki pengalaman profesional sekurangnya dua tahun.",
+          "Periksa kriteria negara asal, akademik, dan bahasa program."
+        ],
+        "verification_notes": "Master broadly; selected doctoral programs only. Deadlines and application process vary by course. Not a full undergraduate scholarship.",
+        "logo_path": "/workspace/scratch/84fc8cee26dd/assets/logos/daad_full.svg",
+        "verified_on": "2026-12-03",
+        "deadline": null,
+        "deadline_label": "Cek jadwal resmi",
+        "source_is_official": true
+      }
+    },
+    {
+      "source": "research:nus-international",
+      "record": {
+        "id": "nus-international",
+        "name": "NUS International Undergraduate Scholarship",
+        "short_name": "NUS International Scholarship",
+        "provider": "National University of Singapore",
+        "country": "Singapura",
+        "country_code": "SG",
+        "levels": [
+          "S1"
+        ],
+        "funding": "Biaya kuliah bersubsidi dan tunjangan",
+        "summary": "Beasiswa bagi mahasiswa internasional baru dengan prestasi akademik, kegiatan, dan kepemimpinan yang kuat.",
+        "official_url": "https://www.nus.edu.sg/oam/scholarships/scholarships-for-freshmen-international-students/nus-international-undergraduate-scholarship",
+        "source_url": "https://www.nus.edu.sg/oam/scholarships/scholarships-for-freshmen-international-students/nus-international-undergraduate-scholarship",
+        "logo_file": null,
+        "logo_label": "National University of Singapore",
+        "source_ref": "turn605112649view0",
+        "requirements": [
+          "Pelamar baru nonwarga negara Singapura untuk S1 penuh waktu.",
+          "Dipertimbangkan melalui aplikasi penerimaan NUS.",
+          "Wajib menerima MOE Tuition Grant; ada kewajiban kerja tiga tahun."
+        ],
+        "verification_notes": "Coverage is subsidised tuition after MOE Tuition Grant, not unconditional all-cost funding. MOE grant carries three-year Singapore-registered-company work obligation; Medicine/Dentistry have separate service bonds. Transfer applicants not eligible.",
+        "logo_path": null,
+        "verified_on": "2026-12-03",
+        "deadline": null,
+        "deadline_label": "Cek jadwal resmi",
+        "source_is_official": true,
+        "logo_url": "https://nus.edu.sg/images/default-source/base/logo.png",
+        "logo_status": "Remote official asset verified via web; direct download blocked by bot-protection. Do not embed any local nus.svg (NUS News wordmark)."
+      }
+    },
+    {
+      "source": "research:tokyo-fellowship",
+      "record": {
+        "id": "tokyo-fellowship",
+        "name": "The University of Tokyo Fellowship",
+        "short_name": "UTokyo Fellowship",
+        "provider": "The University of Tokyo",
+        "country": "Jepang",
+        "country_code": "JP",
+        "levels": [
+          "S2",
+          "S3"
+        ],
+        "study_type": "Riset",
+        "funding": "Tunjangan riset sesuai ketentuan program",
+        "summary": "Dukungan riset bagi mahasiswa internasional berprestasi yang membiayai studinya sendiri. Aplikasi melalui Graduate School terkait.",
+        "official_url": "https://www.u-tokyo.ac.jp/en/prospective-students/fellowship.html",
+        "source_url": "https://www.u-tokyo.ac.jp/en/prospective-students/fellowship.html",
+        "logo_file": "tokyo.svg",
+        "logo_path": "/workspace/scratch/84fc8cee26dd/assets/logos/tokyo.svg",
+        "logo_url": "https://www.u-tokyo.ac.jp/content/400244322.svg",
+        "logo_label": "The University of Tokyo",
+        "source_ref": "turn793425565search0",
+        "requirements": [
+          "Memenuhi kriteria mahasiswa internasional dengan pembiayaan mandiri.",
+          "Periksa syarat jenjang dan seleksi di Graduate School yang dituju.",
+          "Hubungi kantor Graduate School untuk prosedur serta batas waktu."
+        ],
+        "verification_notes": "Grant, not automatic full fee waiver. Specific graduate schools may limit eligibility to doctoral students. Do not promise every Masters program supports the fellowship. Some named sub-fellowships have nationality restrictions.",
+        "verified_on": "2026-12-03",
+        "deadline": null,
+        "deadline_label": "Cek jadwal resmi",
+        "source_is_official": true
+      }
+    },
+    {
+      "source": "scholarshipSources:lpdp",
+      "record": {
+        "programId": "lpdp",
+        "urls": [
+          "https://lpdp.kemenkeu.go.id/beasiswa/kebijakan-umum/"
+        ],
+        "checkedAt": "2026-12-03",
+        "webRefs": [
+          "turn300383828view0"
+        ]
+      }
+    },
+    {
+      "source": "scholarshipSources:kip-kuliah",
+      "record": {
+        "programId": "kip-kuliah",
+        "urls": [
+          "https://kip-kuliah.kemdiktisaintek.go.id/",
+          "https://kip-kuliah.kemdiktisaintek.go.id/panduan"
+        ],
+        "checkedAt": "2026-12-03",
+        "webRefs": [
+          "turn300383828view1",
+          "turn983458569search1"
+        ]
+      }
+    },
+    {
+      "source": "scholarshipSources:beasiswa-unggulan",
+      "record": {
+        "programId": "beasiswa-unggulan",
+        "urls": [
+          "https://beasiswaunggulan.kemendikdasmen.go.id/",
+          "https://beasiswaunggulan.kemendikdasmen.go.id/faq/"
+        ],
+        "checkedAt": "2026-12-03",
+        "webRefs": [
+          "turn698947667search7",
+          "turn698947667search8"
+        ]
+      }
+    },
+    {
+      "source": "scholarshipSources:baznas-cendekia",
+      "record": {
+        "programId": "baznas-cendekia",
+        "urls": [
+          "https://baznas.go.id/news-show/BAZNAS_RI_Bersama_Kemendiktisaintek_Resmi_Buka_Beasiswa_Cendekia_2026_di_246_Perguruan_Tinggi/4303",
+          "https://beasiswa.baznas.go.id/"
+        ],
+        "checkedAt": "2026-12-03",
+        "webRefs": [
+          "turn983458569search43"
+        ]
+      }
+    },
+    {
+      "source": "scholarshipSources:tanoto-teladan",
+      "record": {
+        "programId": "tanoto-teladan",
+        "urls": [
+          "https://www.tanotofoundation.org/teladan-2027/",
+          "https://www.tanotofoundation.org/initiative/teladan/"
+        ],
+        "checkedAt": "2026-12-03",
+        "webRefs": [
+          "turn152841564search3",
+          "turn152841564search4"
+        ]
+      }
+    },
+    {
+      "source": "scholarshipSources:djarum-plus",
+      "record": {
+        "programId": "djarum-plus",
+        "urls": [
+          "https://kemahasiswaan.itb.ac.id/djarum-beasiswa-plus-20262027",
+          "https://ap.undip.ac.id/2026/06/03/beasiswa-djarum-plus-2026-2027/",
+          "https://www.djarumbeasiswaplus.org/"
+        ],
+        "checkedAt": "2026-12-03",
+        "webRefs": [
+          "turn152841564search5",
+          "turn152841564search7"
+        ]
+      }
+    },
+    {
+      "source": "scholarshipSources:fulbright-masters",
+      "record": {
+        "programId": "fulbright-masters",
+        "urls": [
+          "https://www.aminef.or.id/grants-for-indonesians/fulbright-programs/scholarship/fulbright-masters-degree-scholarship/"
+        ],
+        "checkedAt": "2026-12-03",
+        "webRefs": [
+          "turn938399273view0"
+        ]
+      }
+    },
+    {
+      "source": "scholarshipSources:fulbright-phd",
+      "record": {
+        "programId": "fulbright-phd",
+        "urls": [
+          "https://www.aminef.or.id/grants-for-indonesians/fulbright-programs/scholarship/fulbright-doctoral-degree-phd-scholarship/"
+        ],
+        "checkedAt": "2026-12-03",
+        "webRefs": [
+          "turn729835590search0"
+        ]
+      }
+    },
+    {
+      "source": "scholarshipSources:erasmus-mundus",
+      "record": {
+        "programId": "erasmus-mundus",
+        "urls": [
+          "https://erasmus-plus.ec.europa.eu/opportunities/individuals/students/erasmus-mundus-joint-masters"
+        ],
+        "checkedAt": "2026-12-03",
+        "webRefs": [
+          "turn446302779view1"
+        ]
+      }
+    },
+    {
+      "source": "scholarshipSources:eiffel",
+      "record": {
+        "programId": "eiffel",
+        "urls": [
+          "https://www.campusfrance.org/en/france-excellence-eiffel-scholarship-program"
+        ],
+        "checkedAt": "2026-12-03",
+        "webRefs": [
+          "turn729835590search5"
+        ]
+      }
+    },
+    {
+      "source": "scholarshipSources:si-global-professionals",
+      "record": {
+        "programId": "si-global-professionals",
+        "urls": [
+          "https://si.se/en/apply/scholarships/swedish-institute-scholarships-for-global-professionals/"
+        ],
+        "checkedAt": "2026-12-03",
+        "webRefs": []
+      }
+    },
+    {
+      "source": "scholarshipSources:stipendium-hungaricum",
+      "record": {
+        "programId": "stipendium-hungaricum",
+        "urls": [
+          "https://stipendiumhungaricum.hu/",
+          "https://stipendiumhungaricum.hu/about/"
+        ],
+        "checkedAt": "2026-12-03",
+        "webRefs": [
+          "turn729835590search3"
+        ]
+      }
+    },
+    {
+      "source": "scholarshipSources:turkiye",
+      "record": {
+        "programId": "turkiye",
+        "urls": [
+          "https://www.turkiyeburslari.gov.tr/fulltimeprograms"
+        ],
+        "checkedAt": "2026-12-03",
+        "webRefs": [
+          "turn446302779view2"
+        ]
+      }
+    },
+    {
+      "source": "scholarshipSources:taiwan-moe",
+      "record": {
+        "programId": "taiwan-moe",
+        "urls": [
+          "https://taiwanscholarship.moe.gov.tw/web/pages.aspx?p=7",
+          "https://depart.moe.edu.tw/sfen/cp.aspx?n=485a66d492d051a4&s=83A9AD4277955F24"
+        ],
+        "checkedAt": "2026-12-03",
+        "webRefs": [
+          "turn581963737search18",
+          "turn581963737search16"
+        ]
+      }
+    },
+    {
+      "source": "scholarshipSources:taiwan-icdf",
+      "record": {
+        "programId": "taiwan-icdf",
+        "urls": [
+          "https://www.icdf.org.tw/wSite/ct?ctNode=31562&mp=3&xItem=12505"
+        ],
+        "checkedAt": "2026-12-03",
+        "webRefs": [
+          "turn300383828view2",
+          "turn717557212search52"
+        ]
+      }
+    },
+    {
+      "source": "scholarshipSources:csc",
+      "record": {
+        "programId": "csc",
+        "urls": [
+          "https://www.campuschina.org/",
+          "https://id.china-embassy.gov.cn/eng/sgdt/202411/t20241106_11522167.htm"
+        ],
+        "checkedAt": "2026-12-03",
+        "webRefs": [
+          "turn698947667search6",
+          "turn282827566search50"
+        ]
+      }
+    },
+    {
+      "source": "scholarshipSources:gates-cambridge",
+      "record": {
+        "programId": "gates-cambridge",
+        "urls": [
+          "https://www.student-funding.cam.ac.uk/fund/gates-cambridge-scholarship-2026"
+        ],
+        "checkedAt": "2026-12-03",
+        "webRefs": [
+          "turn698947667search4"
+        ]
+      }
+    },
+    {
+      "source": "scholarshipSources:knight-hennessy",
+      "record": {
+        "programId": "knight-hennessy",
+        "urls": [
+          "https://knight-hennessy.stanford.edu/admission",
+          "https://knight-hennessy.stanford.edu/program-overview/funding",
+          "https://knight-hennessy.stanford.edu/admission/before-you-apply/eligibility"
+        ],
+        "checkedAt": "2026-12-03",
+        "webRefs": [
+          "turn754015640search5",
+          "turn754015640search9",
+          "turn754015640search0"
+        ]
+      }
+    },
+    {
+      "source": "scholarshipSources:schwarzman",
+      "record": {
+        "programId": "schwarzman",
+        "urls": [
+          "https://www.schwarzmanscholars.org/admissions/",
+          "https://www.schwarzmanscholars.org/frequently-asked-questions/"
+        ],
+        "checkedAt": "2026-12-03",
+        "webRefs": [
+          "turn754015640search1",
+          "turn754015640search4"
+        ]
+      }
+    },
+    {
+      "source": "scholarshipSources:yenching",
+      "record": {
+        "programId": "yenching",
+        "urls": [
+          "https://yenchingacademy.pku.edu.cn/ADMISSIONS.htm"
+        ],
+        "checkedAt": "2026-12-03",
+        "webRefs": [
+          "turn754015640search3"
+        ]
+      }
+    },
+    {
+      "source": "scholarshipSources:singa",
+      "record": {
+        "programId": "singa",
+        "urls": [
+          "https://www.a-star.edu.sg/scholarships/for-graduate-studies/singapore-international-graduate-award-singa",
+          "https://www.ntu.edu.sg/ase/admissions/graduate-programmes/faqs"
+        ],
+        "checkedAt": "2026-12-03",
+        "webRefs": [
+          "turn698947667search1"
+        ]
+      }
+    },
+    {
+      "source": "scholarshipSources:adb-jsp",
+      "record": {
+        "programId": "adb-jsp",
+        "urls": [
+          "https://www.adb.org/work-with-us/careers/japan-scholarship-program"
+        ],
+        "checkedAt": "2026-12-03",
+        "webRefs": [
+          "turn178172693view3",
+          "turn581963737search32"
+        ]
+      }
+    },
+    {
+      "source": "scholarshipSources:manaaki",
+      "record": {
+        "programId": "manaaki",
+        "urls": [
+          "https://www.nzscholarships.govt.nz/international-tertiary-students/"
+        ],
+        "checkedAt": "2026-12-03",
+        "webRefs": [
+          "turn911770427view3"
+        ]
+      }
+    },
+    {
+      "source": "scholarshipSources:kaist-undergraduate",
+      "record": {
+        "programId": "kaist-undergraduate",
+        "urls": [
+          "https://admission.kaist.ac.kr/intl-undergraduate/support/scholarships/kaist"
+        ],
+        "checkedAt": "2026-12-03",
+        "webRefs": [
+          "turn327740738search5"
+        ]
+      }
+    },
+    {
+      "source": "scholarshipSources:swiss-excellence",
+      "record": {
+        "programId": "swiss-excellence",
+        "urls": [
+          "https://www.sbfi.admin.ch/en/swiss-government-excellence-scholarships",
+          "https://www.sbfi.admin.ch/en/faq-swiss-government-excellence-scholarships"
+        ],
+        "checkedAt": "2026-12-03",
+        "webRefs": [
+          "turn717557212search0",
+          "turn717557212search8"
+        ]
+      }
+    },
+    {
+      "source": "scholarshipSources:goi-ies",
+      "record": {
+        "programId": "goi-ies",
+        "urls": [
+          "https://hea.ie/policy/internationalisation/goi-ies/"
+        ],
+        "checkedAt": "2026-12-03",
+        "webRefs": [
+          "turn717557212search5",
+          "turn717557212search48"
+        ]
+      }
+    },
+    {
+      "source": "scholarshipSources:eth-esop",
+      "record": {
+        "programId": "eth-esop",
+        "urls": [
+          "https://ethz.ch/students/en/studies/financial/scholarships/excellencescholarship.html"
+        ],
+        "checkedAt": "2026-12-03",
+        "webRefs": [
+          "turn178172693view0"
+        ]
+      }
+    }
+  ]
+}

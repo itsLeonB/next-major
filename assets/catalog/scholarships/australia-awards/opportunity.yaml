@@ -1,0 +1,22 @@
+name: Australia Awards Scholarships — Indonesia
+primaryProvider: australian-government
+destinations:
+  - australia
+destinationsComplete: false
+description: Postgraduate awards for emerging Indonesian leaders, with an
+  emphasis on contributing to development after returning from study.
+website: https://www.australiaawardsindonesia.org/content/12/masters-phd-awards?lang=en
+verification:
+  status: unconfirmed
+  sourceUrls:
+    - https://www.australiaawardsindonesia.org/content/12/masters-phd-awards?lang=en
+  officialSourceUrls: []
+  lastCheckedAt: 2026-12-03
+  lastVerifiedAt: 2026-12-03
+levels:
+  - S2
+  - S3
+logo: australia_awards_indonesia.png
+funding: Tuition and study support according to the award conditions
+eligibleUniversitiesComplete: false
+applicationMethod: unknown
