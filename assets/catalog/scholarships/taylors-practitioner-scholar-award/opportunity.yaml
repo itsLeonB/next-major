@@ -1,0 +1,76 @@
+name: "Taylor’s Practitioner Scholar Award"
+primaryProvider: uni-ror-0498pcx51
+levels: [S2, S3]
+destinations: [malaysia]
+destinationsComplete: true
+eligibleUniversities: [uni-ror-0498pcx51]
+eligibleUniversitiesComplete: true
+website: &award https://university.taylors.edu.my/content/dam/taylorsrevamp/university/study/scholarships-and-financial-aid/postgraduate-studies/files/brochures/taylors-scholarships-bursaries-PG-brochure-2027-v17112026.pdf
+description: >-
+  For 2027 intakes at Taylor’s University in Malaysia. Academics and industry professionals in a related field need an organisation recommendation at application and must meet academic and English entry requirements. Submit a research proposal or statement. Shortlisted applicants may need an interview. Taylor’s requires one accepted research output before graduation.
+applicationMethod: unknown
+funding: >-
+  Taylor’s waives 50% of tuition for up to 24 months full-time or 36 months part-time for a research master’s, or 36 and 48 months respectively for a PhD. No stipend appears in the award terms. External sponsorship ends the award.
+verification:
+  status: unconfirmed
+  sourceUrls: &sources
+    - *award
+    - &research https://university.taylors.edu.my/content/dam/taylorsrevamp/university/study/scholarships-and-financial-aid/fees-schedule/postgraduate-general/taylors-fees-schedule-pg-master-research-usd.pdf
+    - &cost https://university.taylors.edu.my/en/student-life/news/2026/living-the-dream-cost-guide-for-indian-students-at-taylors.html
+  officialSourceUrls: *sources
+  lastCheckedAt: 2026-12-15
+sharedFindings:
+  degreeLevel: &study
+    confidence: confirmed
+    result: pass
+    sources: &evidence
+      - { url: *award, checkedAt: 2026-12-15 }
+  destinationCountry: *study
+  studyMode: *study
+  nationality:
+    confidence: unknown
+    gap: International fee rules do not establish eligibility for Indonesian practitioners.
+    sources: *evidence
+  attendance:
+    confidence: unknown
+    gap: Check interview location and whether applicants can complete all steps from Indonesia.
+    sources: *evidence
+  noDeparture:
+    confidence: unknown
+    gap: Check the complete award conditions for any requirement to leave Malaysia after study.
+    sources: *evidence
+studyOptions:
+  - id: research-masters
+    degreeLevel: S2
+    destinationCountry: malaysia
+    studyMode: research
+    sourceUrl: *award
+    findings:
+      fullFunding:
+        confidence: confirmed
+        result: fail
+        sources:
+          - { url: *award, checkedAt: 2026-12-15 }
+          - { url: *research, checkedAt: 2026-12-15 }
+          - { url: *cost, checkedAt: 2026-12-15 }
+        assessment:
+          place: Taylor’s University, Subang Jaya, Malaysia
+          period: February 2027 to December 2028, minimum research fee schedule
+          currency: MYR
+          stipend: 0
+          tuition: 38100
+          tuitionWaiver: 19050
+          mandatoryFees: 17044
+          taxes: 1791
+          housing: 0
+          livingExcludingHousing: 0
+          limits: >-
+            The international research fee schedule illustrates the minimum study period, not a verified course link. Half the tuition remains unpaid.
+            Other charges include a RM3,000 security deposit. The fee schedule excludes the deposit, RM644 insurance and RM2,600 EMGS fee from tax. The brochure omits the insurance exception. Check the award letter.
+            Estimated tax is 6% of RM19,050 remaining tuition plus RM10,800 taxable charges.
+            Zero living entries omit costs, not free housing. The January 2026 guide for Indian students estimates RM1,800–4,000 monthly including rent. Actual costs and longer study vary.
+  - id: research-phd
+    degreeLevel: S3
+    destinationCountry: malaysia
+    studyMode: research
+    sourceUrl: *award
