@@ -3,6 +3,7 @@ import { sql } from 'drizzle-orm';
 import type { OpportunitySource, CountrySource } from '../features/catalog/source';
 import { emptyChecks, type Checks } from '../features/plans/preparation';
 import type { Profile } from '../features/goals/goals';
+import type { CatalogSnapshot } from '../features/plans/catalog-target';
 import type { PrivateSource } from '../features/private-opportunities/private-opportunity';
 
 export const catalogDocuments = sqliteTable('catalog_documents', {
@@ -25,7 +26,7 @@ export const plans = sqliteTable('plans', {
   id: text('id').primaryKey(),
   studentId: text('student_id').notNull(),
   opportunityId: text('opportunity_id').notNull(),
-  lastSource: text('last_source', { mode: 'json' }).$type<OpportunitySource | PrivateSource>().notNull(),
+  lastSource: text('last_source', { mode: 'json' }).$type<OpportunitySource | PrivateSource | CatalogSnapshot>().notNull(),
   privateVersion: integer('private_version').notNull().default(0),
   logoPath: text('logo_path').notNull(),
   state: text('state', { enum: ['saved', 'preparing', 'submitted'] }).notNull().default('saved'),
@@ -43,6 +44,9 @@ export const plans = sqliteTable('plans', {
   check('plans_notes_length', sql`length(${table.notes}) <= 5000`),
   check('plans_notes_version', sql`${table.notesVersion} >= 0`),
 ]);
+
+// Static Plans can change target. Legacy awards are keyed by opportunity ID.
+export const awardSubject = sql<string>`CASE WHEN json_extract(${plans.lastSource}, '$.kind') IS NOT NULL THEN 'plan:' || ${plans.id} ELSE ${plans.opportunityId} END`;
 
 export const studyProfiles = sqliteTable('study_profiles', {
   studentId: text('student_id').primaryKey(),
