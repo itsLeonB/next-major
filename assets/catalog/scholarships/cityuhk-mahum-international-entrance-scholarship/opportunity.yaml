@@ -1,0 +1,52 @@
+name: CityUHK MAHUM International Entrance Scholarship
+primaryProvider: uni-city-university-hong-kong-cityuhk
+levels: [S2]
+destinations: [hongkong]
+destinationsComplete: true
+eligibleUniversities: [uni-city-university-hong-kong-cityuhk]
+eligibleUniversitiesComplete: true
+eligibleFields: [Housing and Urban Management]
+website: &source https://www.linkedin.com/posts/cityu-pia_cityuhk-cityuhkpia-mahum-activity-7423903629440491520-G1lM
+description: The Department of Public and International Affairs advertised this award for international MA in Housing and Urban Management applicants with outstanding entrance results and financial need. The 28 February 2026 deadline was for admission. Check whether the scholarship requires a separate application.
+funding: The 2026 notice offered up to HKD 100,000. Geometry Study estimated tuition at HKD 213,000. That leaves an estimated HKD 113,000 before housing and living costs, not a confirmed shortfall.
+applicationMethod: nomination
+verification:
+  status: unconfirmed
+  sourceUrls:
+    - *source
+    - &estimate https://www.hksg.org/major_8694
+    - &list https://www.cityu.edu.hk/sds/-/media/project/cityuhk/admin-department/sds/files/slr/scholarship/scholarship_internship_list_2026.pdf?rev=bc24d0e5d3f945f0a8f539ee222c0a9f
+  officialSourceUrls: [*source, *list]
+  lastCheckedAt: 2026-12-11
+studyOptions:
+  - id: mahum
+    degreeLevel: S2
+    destinationCountry: hongkong
+    roundId: nomination-2026-27
+    sourceUrl: *source
+    pastTerms:
+      year: 2026
+      assumption: The department advertised the award for 2026 admission and CityUHK listed MAHUM nominations for 2026/27.
+      gap: Check the next intake and award terms.
+      sources: &terms
+        - { url: *source, checkedAt: 2026-12-09 }
+        - { url: *list, checkedAt: 2026-12-11 }
+    findings:
+      degreeLevel: &study
+        result: pass
+        confidence: confirmed
+        sources: *terms
+      destinationCountry: *study
+      nationality:
+        confidence: unknown
+        gap: The notice refers to international students without specifying eligible countries.
+        sources: *terms
+      noDeparture:
+        confidence: unknown
+        gap: The award conditions on departure remain unavailable.
+      fullFunding:
+        confidence: unknown
+        gap: Even the maximum falls HKD 113,000 below the unofficial 2026 tuition estimate. Check the official fee, award duration and living support.
+        sources:
+          - { url: *source, checkedAt: 2026-12-09 }
+          - { url: *estimate, checkedAt: 2026-12-09 }

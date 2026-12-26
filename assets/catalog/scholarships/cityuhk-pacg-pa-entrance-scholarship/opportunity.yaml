@@ -1,0 +1,59 @@
+name: CityUHK Professional Accounting Entrance Scholarship
+primaryProvider: uni-city-university-hong-kong-cityuhk
+levels: [S2]
+destinations: [hongkong]
+destinationsComplete: true
+eligibleUniversities: [uni-city-university-hong-kong-cityuhk]
+eligibleUniversitiesComplete: true
+eligibleFields: [Professional Accounting]
+website: &award https://www.cb.cityu.edu.hk/masters/admissions/tuition-fees-scholarship
+description: >-
+  CityUHK automatically considers admitted students in the Professional Accounting stream of the MSc Professional Accounting and Corporate Governance, subject to funding and annual approval.
+  Entry requires a recognised non-accounting degree or an equivalent qualification CityUHK accepts.
+  The 2027 curriculum includes Accounting Information Systems, but this is an accounting degree, not a Technology degree.
+funding: CityUHK lists HKD 348,000 tuition for 2027 entry. The award amount and duration are unknown.
+applicationMethod: automatic-consideration
+verification:
+  status: unconfirmed
+  sourceUrls: &sources
+    - *award
+    - &course https://www.cb.cityu.edu.hk/en/masters/our-programmes/department-of-accountancy/msc-professional-accounting-and-corporate-governance
+  officialSourceUrls: *sources
+  lastCheckedAt: 2026-12-10
+studyOptions:
+  - id: professional-accounting
+    degreeLevel: S2
+    destinationCountry: hongkong
+    subject: Accounting
+    studyMode: coursework
+    sourceUrl: *course
+    findings:
+      degreeLevel: &study
+        confidence: confirmed
+        result: pass
+        sources: &evidence
+          - { url: *award, checkedAt: 2026-12-10 }
+          - { url: *course, checkedAt: 2026-12-10 }
+      destinationCountry: *study
+      subject: *study
+      studyMode: *study
+      teachingLanguage:
+        confidence: unknown
+        gap: English entry requirements do not confirm the teaching language.
+        sources: *evidence
+      nationality:
+        confidence: unknown
+        gap: Indonesian eligibility and any prior ties remain unverified.
+        sources: *evidence
+      attendance:
+        confidence: unknown
+        gap: Some applicants need an English interview. Check whether they can attend from Indonesia.
+        sources: *evidence
+      fullFunding:
+        confidence: unknown
+        gap: Check the award amount against tuition, fees, housing and other living costs in Hong Kong for the same period.
+        sources: *evidence
+      noDeparture:
+        confidence: unknown
+        gap: Check the award conditions for any requirement to leave Hong Kong after study.
+        sources: *evidence
