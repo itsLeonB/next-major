@@ -76,7 +76,7 @@ export function OpportunityDetail({ id, finalFocus, onCalendar }: { id: string; 
           {!standaloneUniversity && <p className="text-sm text-muted-foreground">{index === 0 ? 'Primary Provider' : 'Additional Provider'}</p>}
           {provider.logoPath && <Logo opportunity={{ logoPath: provider.logoPath, logoLabel: provider.name, logoDark: undefined }}/>}
           {provider.countryName && <p className="text-sm text-muted-foreground">Provider country: {provider.countryName}</p>}
-          {provider.description && <p className="text-sm text-muted-foreground">{provider.description}</p>}
+          {!standaloneUniversity && provider.description && <p className="text-sm text-muted-foreground">{provider.description}</p>}
           <a href={provider.website} target="_blank" rel="noopener noreferrer" aria-label="Provider website" className="inline-flex min-h-11 items-center text-primary underline underline-offset-4">Provider website<span className="sr-only"> (opens in a new tab)</span></a>
           <VerificationSources value={provider.verification} label={provider.name}/>
         </li>)}</ul>

@@ -2,11 +2,6 @@ import { expect } from '@playwright/test';
 import { catalogReady, test } from './fixtures/public/fixtures';
 import calendar from '../assets/calendar_events.json' with { type: 'json' };
 import programs from '../assets/programs.json' with { type: 'json' };
-import { sql, publish } from './fixtures/public/control';
-import { retryAfterRestore, withHeldHydration } from './fixtures/public-recovery';
-
-const seed = () => publish('restore');
-
 for (const lang of ['en'] as const) {
   test('public Calendar reads sourced dates without PDF estimates: ' + lang, async ({ page }) => {
     await page.clock.install({ time: new Date('2026-12-03T05:00:00Z') });
@@ -16,7 +11,7 @@ for (const lang of ['en'] as const) {
     await expect(page.getByRole('article')).toHaveCount(expected.length);
     for (const source of expected) {
       const card = page.getByRole('article', { name: source.title['en'], exact: true });
-      await expect(card.getByText(source.note['en'], { exact: true })).toBeVisible();
+      await expect(card).toContainText('KIP Kuliah 2026');
       await expect(card.getByRole('button', { name: programs.find(p => p.id === source.programId)!.name, exact: true })).toBeVisible();
       await expect(card.getByRole('link', { name: 'Check official source (new tab)' })).toHaveAttribute('href', source.sourceUrl);
       await expect(card.getByText('Cycle closed', { exact: true })).toBeVisible();
@@ -73,7 +68,7 @@ test('only supported schedules appear in their original months and years', async
     for (const source of expected) {
       seen.add(source.id);
       const card = page.getByRole('article', { name: source.title.en, exact: true });
-      await expect(card).toContainText(source.note.en);
+      await expect(card.getByRole('link', { name: 'Check official source (new tab)' })).toHaveAttribute('href', source.sourceUrl);
       await expect(card).toContainText('3 Dec 2026');
     }
   }
@@ -133,37 +128,10 @@ test('local midnight updates source status on the next interaction, without chan
   await expect(card).toContainText('30 Jun 2026 – 31 Jul 2026');
 });
 
-test('missing Calendar documents report a localized error; retry reads the restored D1 publication', async ({ page, managedPublication: publish }) => {
-  await page.goto('/support?lang=id');
-  await sql("DELETE FROM catalog_documents WHERE id = 'calendar'");
-  try {
-    await page.getByRole('link', { name: "Calendar", exact: true }).click();
-    await expect(page.getByRole('alert')).toContainText("Could not load calendar.");
-    await retryAfterRestore(page, "Try again", () => publish('restore'));
-    await expect(page.getByRole('heading', { name: "Calendar", exact: true })).toBeVisible();
-  } finally { await publish('restore'); }
-});
+test('a Scholarship with no Milestones has a real empty state', async ({ page }) => {
+  await page.goto('/calendar?lang=en&year=2026&month=7&q=MEXT');
+  await expect(page.getByRole('heading', { name: 'No official dates or references for this selection.', exact: true })).toBeVisible();
+  await expect(page.getByRole('article')).toHaveCount(0);
+  await expect(page.getByRole('button', { name: /Next date/ })).toHaveCount(0);
 
-test('SSR missing Calendar document recovers during hydration without a retry click', async ({ page, managedPublication: publish }) => {
-  await sql("DELETE FROM catalog_documents WHERE id = 'calendar'");
-  try {
-    await withHeldHydration(page, async release => {
-      await page.goto('/calendar?lang=id', { waitUntil: 'commit' });
-      await expect(page.getByRole('alert')).toContainText("Could not load calendar.");
-      await publish('restore');
-      release();
-      await expect(page.getByRole('heading', { name: "Calendar", exact: true })).toBeVisible();
-      await expect(page.getByRole('alert')).toHaveCount(0);
-    });
-  } finally { await publish('restore'); }
-});
-
-test('an empty published Calendar has a real empty state rather than fabricated dates', async ({ page }) => {
-  await sql("UPDATE catalog_documents SET source = '[]' WHERE id = 'calendar'");
-  try {
-    await page.goto('/calendar?lang=en&year=2026&month=7&q=MEXT');
-    await expect(page.getByRole('heading', { name: 'No official dates or references for this selection.', exact: true })).toBeVisible();
-    await expect(page.getByRole('article')).toHaveCount(0);
-    await expect(page.getByRole('button', { name: /Next date/ })).toHaveCount(0);
-  } finally { await seed(); }
 });

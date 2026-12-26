@@ -118,6 +118,10 @@ for (const path of ['/explore?detail=commonwealth-masters', '/calendar?opportuni
   test('published precision and live Tokyo boundaries in ' + path, async ({ page }) => {
     await page.clock.install({ time: new Date('2030-06-30T23:58:00Z') });
     await page.goto(path);
+    if (path.startsWith('/calendar')) {
+      await expect(page.getByRole('article', { name: 'Interviews' })).toBeVisible();
+      await page.getByRole('button', { name: 'Show full month', exact: true }).click();
+    }
     const round = page.getByRole('region', { name: 'Sample rolling award' });
     const disputed = page.getByRole('region', { name: 'Sample 2024 award' }).getByRole('region', { name: 'University', exact: true });
     await expect(disputed).toContainText('Application status: Unknown');

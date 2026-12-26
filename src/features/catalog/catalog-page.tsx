@@ -1,11 +1,10 @@
 import { BackToTop } from '../../components/back-to-top';
 import { Empty } from '../../components/ui/empty';
 import { useEffect, useLayoutEffect, useRef, useState } from 'react';
-import { useQuery, useQueryClient, useQueryErrorResetBoundary } from '@tanstack/react-query';
+import { useQuery, useQueryErrorResetBoundary } from '@tanstack/react-query';
 import { useRouter } from '@tanstack/react-router';
 import { Route } from '../../routes/explore';
 import { animateListMove } from '../../lib/list-motion';
-import { catalogQuery } from './catalog.queries';
 import { discover } from './discovery';
 import { catalogSearch, type CatalogSearch } from './source';
 import { CatalogHeader } from './catalog-header';
@@ -37,11 +36,7 @@ export function CatalogPage() {
   const { motion, q, country, degree, type, sort, page, detail } = search;
   const filters = { q, country, degree, type, sort, page };
   const navigate = Route.useNavigate();
-  const client = useQueryClient();
-  const catalog = useQuery(catalogQuery(filters, sessionId));
-  // Keep the public page visible while sign-in loads the Student’s preferred order.
-  const data = catalog.data ?? client.getQueryData(catalogQuery(filters).queryKey) ?? discover(filters);
-  const failed = catalog.isError || (catalog.isPending && catalog.isFetched);
+  const data = discover(filters, goals.data?.profile);
   const [query, setQuery] = useState(q);
   const [filtersOpen, setFiltersOpen] = useState(false);
   const [choices, setChoices] = useState<Pick<CatalogSearch, 'country' | 'degree' | 'sort'>>({ country, degree, sort });
@@ -127,10 +122,8 @@ export function CatalogPage() {
       <ToggleGroup className="flex-wrap" aria-label={'Opportunity type'} value={[type]} onValueChange={values => { const value = values[0]; if (value === 'all' || value === 'scholarship' || value === 'admission' || value === 'university') void update({ type: value, page: 1 }); }}><ToggleGroupItem value="all">{'All'}</ToggleGroupItem><ToggleGroupItem value="scholarship">{'Scholarship'}</ToggleGroupItem><ToggleGroupItem value="admission">{'Admission'}</ToggleGroupItem><ToggleGroupItem value="university">{'University'}</ToggleGroupItem></ToggleGroup>
       <span role="status" className="text-[13px] text-muted-foreground">{countText}</span>
     </div>
-    {catalog.isPending && !failed && <section aria-busy="true" aria-label="Loading opportunities">Loading more opportunities…</section>}
-    {failed && <section role="alert">Could not load opportunities. Results may be incomplete. <Button variant="outline" disabled={catalog.isFetching} onClick={() => void catalog.refetch()}>Try again</Button></section>}
     <section ref={grid} tabIndex={-1} className="catalog-grid grid grid-cols-3 gap-4 outline-none max-[1100px]:grid-cols-2 max-[760px]:grid-cols-1" aria-label={'Study opportunities'}>
-      {data.items.length ? data.items.map(opportunity => <CatalogCard key={opportunity.id} opportunity={opportunity}  reasons={preferenceReasons(opportunity, goals.data?.profile ?? emptyProfile)} compared={comparing.includes(opportunity.id)} onCompare={() => compare(opportunity.id)} onDetail={event => { focusReturn.current = event.currentTarget; setDetailID(opportunity.id); }}/>) : !catalog.data ? null : <Empty className="col-span-full rounded-[14px] border border-dashed border-[#d2c3b6] bg-[#fcfaf7] px-6 py-8 text-center"><img src="/assets/discovery/majo-rest.svg" alt="" width="100" height="92" className="mx-auto mb-3 w-[100px]"/><h2 className="mb-[10px] text-[22px] leading-[1.25] font-bold tracking-[-.025em]">{'No opportunities match these filters.'}</h2><p className="mx-auto mb-[18px] max-w-[500px] text-muted-foreground">{'Try another destination or degree level. You can also search with a shorter program name.'}</p><Button variant="outline" onClick={() => void reset()}>{'Reset filters'}</Button></Empty>}
+      {data.items.length ? data.items.map(opportunity => <CatalogCard key={opportunity.id} opportunity={opportunity}  reasons={preferenceReasons(opportunity, goals.data?.profile ?? emptyProfile)} compared={comparing.includes(opportunity.id)} onCompare={() => compare(opportunity.id)} onDetail={event => { focusReturn.current = event.currentTarget; setDetailID(opportunity.id); }}/>) : <Empty className="col-span-full rounded-[14px] border border-dashed border-[#d2c3b6] bg-[#fcfaf7] px-6 py-8 text-center"><img src="/assets/discovery/majo-rest.svg" alt="" width="100" height="92" className="mx-auto mb-3 w-[100px]"/><h2 className="mb-[10px] text-[22px] leading-[1.25] font-bold tracking-[-.025em]">{'No opportunities match these filters.'}</h2><p className="mx-auto mb-[18px] max-w-[500px] text-muted-foreground">{'Try another destination or degree level. You can also search with a shorter program name.'}</p><Button variant="outline" onClick={() => void reset()}>{'Reset filters'}</Button></Empty>}
     </section>
     {data.pages > 1 && <nav aria-label={'Catalog pages'} className="mt-5 flex flex-wrap items-center justify-center gap-4">{[-1, 0, 1].map(direction => direction === 0 ? <span key="count" className="text-[14px] text-muted-foreground">{`Showing ${(data.page - 1) * 12 + 1}–${Math.min(data.page * 12, data.total)} of ${data.total} opportunities`}</span> : <Button key={direction} variant="outline" className="disabled:opacity-55" disabled={direction < 0 ? data.page === 1 : data.page === data.pages} onClick={() => void update({ page: data.page + direction }).then(() => { grid.current?.scrollIntoView({ block: 'start', behavior: 'instant' }); grid.current?.focus({ preventScroll: true }); })}>{direction < 0 ? 'Previous' : 'Next'}</Button>)}</nav>}
     <div className="mt-6 flex flex-wrap items-center gap-[9px] rounded-[11px] border border-[#e0d1c0] bg-[#f4eee7] px-[18px] py-4 text-[14px] text-[#594638] [@media(width<=540px)]:px-4 [@media(width<=540px)]:py-[14px] [&>.icon]:size-[18px]"><Icon name="plus"/><span>{'Can’t find your opportunity?'}</span>{sessionId ? <PrivateOpportunityDialog key={sessionId} textTrigger>{'Add it to My plans'}</PrivateOpportunityDialog> : <LoginDialog trigger={<button className="min-h-11 py-2 font-[650] text-[#9a3717] [@media(width<=540px)]:ml-[26px]"/>}>{'Add it to My plans'}</LoginDialog>}</div>

@@ -10,14 +10,13 @@ import { ToggleGroup, ToggleGroupItem } from '../../components/ui/toggle-group';
 import { Footer } from '../../components/footer';
 import { cn } from '../../lib/utils';
 import { useStudent } from '../auth/auth-provider';
-import type { getCatalog } from '../catalog/catalog.functions';
 import { catalogSearch } from '../catalog/source';
 import { discover } from '../catalog/discovery';
 import { CatalogModal } from '../catalog/catalog-dialogs';
 import { plansQuery, progressQuery } from '../plans/plans.queries';
 import { preparationProgress, levelInfo } from '../plans/preparation';
 import { ProgressDialog } from '../plans/progress-dialog';
-import { goalsQuery, homeCatalogQuery } from './goals.queries';
+import { goalsQuery } from './goals.queries';
 import { emptyProfile, nextStep, profileComplete, degreeName, type Profile, type JourneyPlan } from './goals';
 import { stepCopy } from './home-copy';
 import type { MascotPose } from './mascot';
@@ -31,12 +30,9 @@ const countryArtwork = Object.fromEntries(Object.keys(import.meta.glob('/assets/
 const scenes: Record<MascotPose, string> = { wave: 'account', search: 'explore', study: 'plans', plan: 'plans', celebrate: 'account', rest: 'account' };
 export function HomePage() {
   const { sessionId, ready } = useStudent();
-  const catalog = useQuery(homeCatalogQuery());
-  const data = catalog.data ?? discover(catalogSearch.parse({}));
+  const data = discover(catalogSearch.parse({}));
   if (!ready) return <p role="status">{'Loading account…'}</p>;
   return <>
-    {catalog.isPending && <p role="status">{'Loading more destinations…'}</p>}
-    {catalog.isError && <Alert role="alert" className="mb-4"><p>{'Could not load more destinations. Destinations may be incomplete.'}</p><Button variant="outline" disabled={catalog.isFetching} onClick={() => void catalog.refetch()}>{'Retry destinations'}</Button></Alert>}
     {sessionId ? <PrivateHome key={sessionId} sessionId={sessionId} catalog={data}/> : <HomeContent profile={emptyProfile} plans={[]} progress={levelInfo(0)} catalog={data}/>}
   </>;
 }
@@ -49,7 +45,7 @@ export function HomeError() {
   useEffect(() => boundary.reset(), [boundary]);
   return <section role="alert"><h1 className="mb-3 text-2xl font-bold">{'Could not load your journey.'}</h1><p>{'Check your connection and try again. Your saved Planner has not changed.'}</p><Button className="mt-4" variant="outline" onClick={() => void router.invalidate()}>{'Try again'}</Button></section>;
 }
-type CatalogData = Awaited<ReturnType<typeof getCatalog>>;
+type CatalogData = ReturnType<typeof discover>;
 function PrivateHome({ sessionId, catalog }: { sessionId: string; catalog: CatalogData }) {
   const goals = useQuery(goalsQuery(sessionId));
   const plans = useQuery(plansQuery(sessionId));

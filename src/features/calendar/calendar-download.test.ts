@@ -1,16 +1,14 @@
 import { test, expect } from 'bun:test';
 import { calendarICS } from './calendar-download';
 import { personalDates } from './private-calendar';
-import { normalizeCalendar } from './calendar-model';
 import type { PublicCalendarEvent } from '../../db/calendar.server';
-import source from '../../../assets/calendar_events.json';
 
 const now = new Date('2026-12-03T12:34:56Z');
 const plan = { id: 'plan-one',opportunityId: 'retired',archived: false,state: 'saved',targetDate: '2028-02-29',source: { name: 'Retired scholarship',provider: 'Provider',country: 'japan',en: { provider: 'Provider' } } };
 const task = { id: 'task-one',planId: plan.id,title: 'Ask for a reference',notes: 'Ask the lecturer.',dueDate: '2028-02-29',completed: false };
 const event = { id: 'event-one',planId: plan.id,title: 'Practice interview',notes: 'Bring the draft.',date: '2028-02-29',endDate: '2028-03-02',allDay: true,time: '',endTime: '',location: 'Study room',url: 'https://example.edu/meeting' };
 const unfold = (value: string) => value.replace(/\r\n[ \t]/g,'');
-const official: PublicCalendarEvent = { ...normalizeCalendar(source).find(row => row.id === 'lpdp-round2-2026')!,sourcePage: undefined,title: 'Scholarship applications',note: 'Verify the current announcement.',sourceLabel: 'Official provider',opportunity: { id: 'lpdp',name: 'LPDP Scholarship',provider: 'LPDP',countryID: 'indonesia',country: 'Indonesia',logoPath: '',logoLabel: '',logoDark: false } };
+const official: PublicCalendarEvent = { id: 'lpdp_2026-2__0',programId: 'lpdp',kind: 'official',year: 2026,months: [],start: '2026-06-30',end: '2026-07-31',sourceUrl: 'https://lpdp.kemenkeu.go.id/',checkedAt: undefined,title: 'Scholarship applications',note: 'Verify the current announcement.',opportunity: { id: 'lpdp',name: 'LPDP Scholarship',provider: 'LPDP',countryID: 'indonesia',country: 'Indonesia',logoPath: '',logoLabel: '',logoDark: false } };
 test('combined owner Calendar exports retained targets, tasks and inclusive all-day events with their provenance', () => {
   const rows = personalDates([plan],[task],[event]);
   const text = unfold(calendarICS(rows,now));

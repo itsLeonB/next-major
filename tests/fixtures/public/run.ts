@@ -26,6 +26,7 @@ await withBuildWorkspace(async scratch => {
     PATH: process.env.PATH!, TMPDIR: tmpdir(), HOME: join(scratch, 'home'), CI: '1', WRANGLER_SEND_METRICS: 'false',
     PLAYWRIGHT_BROWSERS_PATH: process.env.PLAYWRIGHT_BROWSERS_PATH!,
     NEXTMAJOR_FIXTURE_SOCKET: join(scratch, 'control.sock'),
+    NEXTMAJOR_PUBLIC_INDEX: join(scratch, '.output/client/assets/catalog/v1/discovery.json'),
     NEXTMAJOR_PUBLIC_RESULTS: join(scratch, 'results'), NEXTMAJOR_NORMAL_PORT: String(options.port),
   };
   async function command(args: string[], cwd = process.cwd()) {
@@ -79,7 +80,11 @@ await withBuildWorkspace(async scratch => {
       for (const statement of (await readFile(join('drizzle', file), 'utf8')).split('--> statement-breakpoint').filter(value => value.trim())) await db.prepare(statement).run();
     }
     if (features) await db.prepare('CREATE TABLE mock_revoked (id TEXT PRIMARY KEY)').run();
-    await importOpportunity(db as unknown as D1Database);
+    if (features || options.publicationCheck) await importOpportunity(db as unknown as D1Database);
+    else {
+      await db.prepare('ALTER TABLE catalog_opportunities RENAME TO unused_opportunities').run();
+      await db.prepare('ALTER TABLE catalog_documents RENAME TO unused_documents').run();
+    }
     const verifyRestored = async () => {
       assert.deepEqual((await db.prepare("SELECT active,json_extract(source,'$.name') AS name FROM catalog_opportunities WHERE id='mext'").all()).results, [{ active: 1, name: 'MEXT Scholarship' }]);
       assert.deepEqual((await db.prepare('SELECT active,count(*) AS count FROM catalog_opportunities GROUP BY active').all()).results, [{ active: 1, count: 413 }]);
