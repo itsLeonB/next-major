@@ -1,0 +1,9 @@
+name: KAIST
+website: https://www.kaist.ac.kr/en/
+country: korea
+verification:
+  status: unconfirmed
+  sourceUrls:
+    - https://www.kaist.ac.kr/en/
+  officialSourceUrls: []
+university: {}

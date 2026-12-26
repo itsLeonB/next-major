@@ -1,0 +1,7 @@
+name: Swiss Confederation
+website: https://www.sbfi.admin.ch/
+verification:
+  status: unconfirmed
+  sourceUrls:
+    - https://www.sbfi.admin.ch/en/swiss-government-excellence-scholarships
+  officialSourceUrls: []

@@ -1,0 +1,9 @@
+name: The University of Melbourne
+website: https://study.unimelb.edu.au/
+country: australia
+verification:
+  status: unconfirmed
+  sourceUrls:
+    - https://study.unimelb.edu.au/
+  officialSourceUrls: []
+university: {}

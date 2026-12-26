@@ -1,0 +1,22 @@
+name: Beasiswa LPDP
+primaryProvider: lpdp-provider
+destinations:
+  - international
+destinationsComplete: false
+description: Master’s and doctoral funding for Indonesian citizens through
+  current LPDP schemes. Study may be in Indonesia or abroad. The 2026 second
+  round includes Strategic Industry STEM and SHARE.
+website: https://lpdp.kemenkeu.go.id/beasiswa/kebijakan-umum/
+verification:
+  status: unconfirmed
+  sourceUrls:
+    - https://lpdp.kemenkeu.go.id/beasiswa/kebijakan-umum/
+  officialSourceUrls: []
+  lastCheckedAt: 2026-12-03
+levels:
+  - S2
+  - S3
+logo: provider-lpdp
+funding: Education and supporting costs under the selected scheme
+eligibleUniversitiesComplete: false
+applicationMethod: unknown

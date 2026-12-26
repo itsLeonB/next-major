@@ -1,0 +1,21 @@
+name: Fulbright Master’s Degree
+primaryProvider: aminef
+destinations:
+  - usa
+destinationsComplete: false
+description: US master’s study for Indonesian citizens with academic achievement
+  and leadership potential. Medicine involving patient care or clinical patient
+  contact is excluded.
+website: https://www.aminef.or.id/grants-for-indonesians/fulbright-programs/scholarship/fulbright-masters-degree-scholarship/
+verification:
+  status: unconfirmed
+  sourceUrls:
+    - https://www.aminef.or.id/grants-for-indonesians/fulbright-programs/scholarship/fulbright-masters-degree-scholarship/
+  officialSourceUrls: []
+  lastCheckedAt: 2026-12-03
+levels:
+  - S2
+logo: provider-fulbright-masters
+funding: Study, living, health and travel support within grant limits
+eligibleUniversitiesComplete: false
+applicationMethod: unknown

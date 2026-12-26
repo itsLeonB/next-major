@@ -1,0 +1,23 @@
+name: Singapore International Graduate Award
+primaryProvider: astar
+destinations:
+  - singapore
+destinationsComplete: false
+description: Research PhD opportunities for international graduates through
+  A*STAR and partner universities. SINGA is listed on NTU’s official source. The
+  current call and dates are not confirmed; contact A*STAR or the university
+  before preparing an application.
+website: https://www.ntu.edu.sg/ase/admissions/graduate-programmes/faqs
+verification:
+  status: unconfirmed
+  sourceUrls:
+    - https://www.a-star.edu.sg/scholarships/for-graduate-studies/singapore-international-graduate-award-singa
+    - https://www.ntu.edu.sg/ase/admissions/graduate-programmes/faqs
+  officialSourceUrls: []
+  lastCheckedAt: 2026-12-03
+levels:
+  - S3
+logo: provider-astar
+funding: Doctoral study support under SINGA rules
+eligibleUniversitiesComplete: false
+applicationMethod: unknown

@@ -1,0 +1,24 @@
+name: Development-Related Postgraduate Courses (EPOS)
+primaryProvider: daad
+destinations:
+  - germany
+destinationsComplete: false
+description: Scholarships for development-related postgraduate courses included
+  in the EPOS list. Doctoral routes are limited to certain courses in the EPOS
+  list. Dates and requirements vary by course.
+website: https://www2.daad.de/deutschland/stipendium/datenbank/en/21148-scholarship-database?detail=50076777
+verification:
+  status: unconfirmed
+  sourceUrls:
+    - https://www.daad-indonesia.org/en/find-funding/daad-scholarships-for-indonesia/
+    - https://www2.daad.de/deutschland/stipendium/datenbank/en/21148-scholarship-database?detail=50076777
+  officialSourceUrls: []
+  lastCheckedAt: 2026-12-03
+  lastVerifiedAt: 2026-12-03
+levels:
+  - S2
+  - S3
+logo: daad_full.svg
+funding: Living allowance, insurance, and travel support
+eligibleUniversitiesComplete: false
+applicationMethod: unknown

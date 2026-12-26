@@ -1,0 +1,22 @@
+name: Swiss Government Excellence — PhD
+primaryProvider: swiss-confederation
+destinations:
+  - switzerland
+destinationsComplete: false
+description: Doctoral and research support with an academic supervisor in
+  Switzerland. This is not a general master’s scholarship. Costs and deadlines
+  depend on country and award type.
+website: https://www.sbfi.admin.ch/en/swiss-government-excellence-scholarships
+verification:
+  status: unconfirmed
+  sourceUrls:
+    - https://www.sbfi.admin.ch/en/faq-swiss-government-excellence-scholarships
+    - https://www.sbfi.admin.ch/en/swiss-government-excellence-scholarships
+  officialSourceUrls: []
+  lastCheckedAt: 2026-12-03
+levels:
+  - S3
+logo: provider-swiss-excellence
+funding: Research scholarship contribution under country-specific guidance
+eligibleUniversitiesComplete: false
+applicationMethod: unknown

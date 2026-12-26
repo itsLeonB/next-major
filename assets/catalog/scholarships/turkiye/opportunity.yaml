@@ -1,0 +1,23 @@
+name: Türkiye Scholarships
+primaryProvider: turkiye-scholarships
+destinations:
+  - turkey
+destinationsComplete: false
+description: Government scholarships with university placement and Turkish
+  language study. Available subjects depend on academic background and scheme;
+  check excluded fields.
+website: https://www.turkiyeburslari.gov.tr/fulltimeprograms
+verification:
+  status: unconfirmed
+  sourceUrls:
+    - https://www.turkiyeburslari.gov.tr/fulltimeprograms
+  officialSourceUrls: []
+  lastCheckedAt: 2026-12-03
+levels:
+  - S1
+  - S2
+  - S3
+logo: provider-turkiye
+funding: Tuition, stipend, accommodation, insurance and travel support
+eligibleUniversitiesComplete: false
+applicationMethod: unknown

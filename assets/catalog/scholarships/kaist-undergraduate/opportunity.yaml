@@ -1,0 +1,22 @@
+name: KAIST International Undergraduate Scholarship
+primaryProvider: uni-kaist
+destinations:
+  - korea
+destinationsComplete: false
+description: Support for international students admitted to KAIST undergraduate
+  programmes. Dates follow the selected undergraduate admission round.
+website: https://admission.kaist.ac.kr/intl-undergraduate/support/scholarships/kaist
+verification:
+  status: unconfirmed
+  sourceUrls:
+    - https://admission.kaist.ac.kr/intl-undergraduate/support/scholarships/kaist
+  officialSourceUrls: []
+  lastCheckedAt: 2026-12-03
+levels:
+  - S1
+logo: provider-kaist-undergraduate
+funding: Tuition waiver, stipend and health insurance
+eligibleUniversities:
+  - uni-kaist
+eligibleUniversitiesComplete: false
+applicationMethod: unknown

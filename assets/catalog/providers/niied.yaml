@@ -1,0 +1,7 @@
+name: NIIED
+website: https://www.studyinkorea.go.kr/
+verification:
+  status: unconfirmed
+  sourceUrls:
+    - https://www.studyinkorea.go.kr/en/plan/scholarship.do
+  officialSourceUrls: []

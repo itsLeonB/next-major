@@ -1,0 +1,9 @@
+name: Peking University
+website: https://english.pku.edu.cn/
+country: china
+verification:
+  status: unconfirmed
+  sourceUrls:
+    - https://english.pku.edu.cn/
+  officialSourceUrls: []
+university: {}

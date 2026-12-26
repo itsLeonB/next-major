@@ -1,0 +1,9 @@
+name: Stanford University
+website: https://www.stanford.edu/
+country: usa
+verification:
+  status: unconfirmed
+  sourceUrls:
+    - https://www.stanford.edu/
+  officialSourceUrls: []
+university: {}

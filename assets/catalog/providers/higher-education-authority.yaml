@@ -1,0 +1,7 @@
+name: Higher Education Authority
+website: https://hea.ie/
+verification:
+  status: unconfirmed
+  sourceUrls:
+    - https://hea.ie/policy/internationalisation/goi-ies/
+  officialSourceUrls: []

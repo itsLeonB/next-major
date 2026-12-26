@@ -1,0 +1,24 @@
+name: Chinese Government Scholarship
+primaryProvider: china-scholarship-council
+destinations:
+  - china
+destinationsComplete: false
+description: Degree study in China through embassy or participating-university
+  routes. Deadlines and coverage differ by route; do not use another country’s
+  embassy deadline.
+website: https://www.campuschina.org/
+verification:
+  status: unconfirmed
+  sourceUrls:
+    - https://id.china-embassy.gov.cn/eng/sgdt/202411/t20241106_11522167.htm
+    - https://www.campuschina.org/
+  officialSourceUrls: []
+  lastCheckedAt: 2026-12-03
+levels:
+  - S1
+  - S2
+  - S3
+logo: provider-csc
+funding: Full or partial funding depending on scholarship route
+eligibleUniversitiesComplete: false
+applicationMethod: unknown

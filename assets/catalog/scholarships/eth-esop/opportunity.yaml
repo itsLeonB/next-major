@@ -1,0 +1,23 @@
+name: ETH Excellence Scholarship & Opportunity Programme
+primaryProvider: uni-eth-zurich
+destinations:
+  - switzerland
+destinationsComplete: false
+description: Master’s funding for applicants with excellent undergraduate
+  results at ETH Zurich. Applicants already holding or pursuing a master’s
+  degree are ineligible.
+website: https://ethz.ch/students/en/studies/financial/scholarships/excellencescholarship.html
+verification:
+  status: unconfirmed
+  sourceUrls:
+    - https://ethz.ch/students/en/studies/financial/scholarships/excellencescholarship.html
+  officialSourceUrls: []
+  lastCheckedAt: 2026-12-03
+levels:
+  - S2
+logo: qs-eth-zurich.jpg
+funding: Tuition waiver and study/living-cost grant
+eligibleUniversities:
+  - uni-eth-zurich
+eligibleUniversitiesComplete: false
+applicationMethod: unknown

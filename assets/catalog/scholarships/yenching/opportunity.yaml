@@ -1,0 +1,23 @@
+name: Yenching Academy Fellowship
+primaryProvider: uni-peking-university
+destinations:
+  - china
+destinationsComplete: false
+description: An interdisciplinary China Studies master’s at Yenching Academy,
+  Peking University. International and Chinese-region applicant tracks have
+  different requirements.
+website: https://yenchingacademy.pku.edu.cn/ADMISSIONS.htm
+verification:
+  status: unconfirmed
+  sourceUrls:
+    - https://yenchingacademy.pku.edu.cn/ADMISSIONS.htm
+  officialSourceUrls: []
+  lastCheckedAt: 2026-12-03
+levels:
+  - S2
+logo: provider-yenching
+funding: Study and living support under fellowship rules
+eligibleUniversities:
+  - uni-peking-university
+eligibleUniversitiesComplete: false
+applicationMethod: unknown

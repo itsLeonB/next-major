@@ -1,0 +1,21 @@
+name: Erasmus Mundus Joint Masters
+primaryProvider: erasmus-plus
+destinations:
+  - international
+destinationsComplete: false
+description: Joint master’s study across universities and countries, with
+  scholarships for selected applicants. There is no universal deadline; each
+  programme manages its process and scholarships.
+website: https://erasmus-plus.ec.europa.eu/opportunities/individuals/students/erasmus-mundus-joint-masters
+verification:
+  status: unconfirmed
+  sourceUrls:
+    - https://erasmus-plus.ec.europa.eu/opportunities/individuals/students/erasmus-mundus-joint-masters
+  officialSourceUrls: []
+  lastCheckedAt: 2026-12-03
+levels:
+  - S2
+logo: provider-erasmus-mundus
+funding: Participation costs and contributions to living, travel and visa costs
+eligibleUniversitiesComplete: false
+applicationMethod: unknown
