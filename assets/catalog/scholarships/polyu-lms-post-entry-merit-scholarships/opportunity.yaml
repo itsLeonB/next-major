@@ -1,0 +1,53 @@
+name: PolyU LMS Post-entry Merit Scholarships
+primaryProvider: uni-hong-kong-polytechnic-university
+levels: [S2]
+destinations: [hongkong]
+destinationsComplete: true
+eligibleUniversities: [uni-hong-kong-polytechnic-university]
+eligibleUniversitiesComplete: true
+eligibleFields: [Global Supply Chain Management]
+website: &award https://www.polyu.edu.hk/en/lms/study/tpg/gscm/admissions/
+description: The Department of Logistics and Maritime Studies lists this post-entry award for the 2027/28 MSc in Global Supply Chain Management. Year One students qualify on outstanding first-year academic performance. The application process is unknown.
+funding: PolyU does not specify the amount or benefits. The HKD 50,000 entry award does not apply to this assessment.
+applicationMethod: unknown
+verification:
+  status: confirmed
+  sourceUrls: &official
+    - *award
+
+  officialSourceUrls: *official
+  lastCheckedAt: 2026-12-15
+  lastVerifiedAt: 2026-12-15
+studyOptions:
+  - id: global-supply-chain-management
+    roundId: intake-2027
+    degreeLevel: S2
+    destinationCountry: hongkong
+    studyMode: coursework
+    subject: Management
+    sourceUrl: *award
+    findings:
+      degreeLevel: &study
+        result: pass
+        confidence: confirmed
+        sources: &terms
+          - { url: *award, checkedAt: 2026-12-15 }
+      destinationCountry: *study
+      subject: *study
+      studyMode: *study
+      nationality:
+        confidence: unknown
+        gap: Check Indonesian eligibility and any required prior ties.
+        sources: *terms
+      attendance:
+        confidence: unknown
+        gap: First-year results determine merit, not where students must apply.
+        sources: *terms
+      noDeparture:
+        confidence: unknown
+        gap: Check the award agreement for any duty to leave Hong Kong.
+        sources: *terms
+      fullFunding:
+        confidence: unknown
+        gap: Tuition is HKD 348,000. The award amount, duration, living support and deductions are unknown.
+        sources: *terms

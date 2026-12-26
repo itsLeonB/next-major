@@ -1,0 +1,102 @@
+name: PolyU CMI MSc Entry Scholarship
+primaryProvider: uni-hong-kong-polytechnic-university
+levels: [S2]
+destinations: [hongkong]
+destinationsComplete: true
+eligibleUniversities: [uni-hong-kong-polytechnic-university]
+eligibleUniversitiesComplete: true
+eligibleFields: [Construction Management and Intelligence MSc programmes]
+website: &award https://www.polyu.edu.hk/cmi/experience-and-opportunities/scholarship/
+description: Programme leaders nominate outstanding MSc applicants. No separate application is required. Only full-time students without full-time employment qualify for the tier-one allowance. PolyU has not confirmed the terms for 2027.
+funding: Tier one covers one year of tuition plus HKD 50,000. Tier two pays HKD 25,000 once. Even with a full waiver, tier one leaves an estimated HKD 68,800 gap over 12 months.
+applicationMethod: nomination
+verification:
+  status: confirmed
+  sourceUrls: &official
+    - *award
+    - &course https://www.polyu.edu.hk/study/pg/tpg/2027/32114-ifm-ipm
+    - &rules https://www.polyu.edu.hk/cmi/docdrive/PRD_32114_CMI_AY26-27_FINAL.pdf
+    - &budget https://www.polyu.edu.hk/sd/study/study-at-polyu-design/living-in-hong-kong-budgeting-guide-for-non-local-students/
+    - &online https://www.polyu.edu.hk/study/pg/taught-postgraduate/online-application-tpg
+    - &aid https://www.polyu.edu.hk/study/pg/taught-postgraduate/financial-assistance-and-scholarships-tpg
+  officialSourceUrls: *official
+  lastCheckedAt: 2026-12-08
+  lastVerifiedAt: 2026-12-08
+studyOptions:
+  - id: intelligent-construction-tier-one
+    degreeLevel: S2
+    destinationCountry: hongkong
+    studyMode: coursework
+    subject: Technology
+    teachingLanguage: English
+    sourceUrl: *course
+    pastTerms:
+      year: 2026
+      assumption: The 2026/27 Intelligent Construction rules specify English instruction. The 2027 course still lists machine learning and robotics.
+      gap: Confirm the teaching language and the undated award terms for the next intake.
+      sources: &courseTerms
+        - { url: *rules, checkedAt: 2026-12-08 }
+        - { url: *course, checkedAt: 2026-12-08 }
+        - { url: *award, checkedAt: 2026-12-08 }
+    findings:
+      degreeLevel: &study
+        result: pass
+        confidence: confirmed
+        sources: *courseTerms
+      studyMode: *study
+      destinationCountry: *study
+      teachingLanguage: *study
+      subject: *study
+      nationality:
+        countries: [indonesia]
+        result: pass
+        confidence: assumed
+        assumption: CMI invites MSc candidates on academic merit without listing nationality limits. PolyU distinguishes departmental awards from general aid.
+        gap: Confirm access for non-local applicants. PolyU excludes them from general financial assistance.
+        sources: &access
+          - { url: *award, checkedAt: 2026-12-08 }
+          - { url: *aid, checkedAt: 2026-12-08 }
+      residence: &ties
+        result: pass
+        confidence: assumed
+        rule: CMI lists no prior foreign residence, citizenship or degree requirement.
+        assumption: The stated nomination criteria concern merit, study load and employment rather than prior ties.
+        gap: Confirm any additional nomination conditions for non-local applicants.
+        sources: *access
+      noPriorTies: *ties
+      attendance:
+        result: pass
+        confidence: assumed
+        steps:
+          - { name: Programme application and departmental nomination, presence: remote }
+        assumption: Applications use eAdmission and programme leaders nominate candidates without a separate application.
+        gap: Confirm whether an interview requires travel.
+        sources:
+          - { url: *online, checkedAt: 2026-12-08 }
+          - { url: *award, checkedAt: 2026-12-08 }
+      noDeparture:
+        terms: checked-silence
+        result: pass
+        confidence: assumed
+        assumption: The departmental award terms state no duty to leave Hong Kong after study.
+        gap: Check the signed conditions. This does not establish work rights.
+        sources: *access
+      fullFunding:
+        result: fail
+        confidence: confirmed
+        assessment:
+          place: Hong Kong
+          period: One year using 2027 full-time Intelligent Construction tuition
+          currency: HKD
+          tuition: 285000
+          tuitionWaiver: 285000
+          stipend: 50000
+          housing: 78000
+          livingExcludingHousing: 40800
+          mandatoryFees: 0
+          taxes: 0
+          limits: Assume the undated waiver covers tuition and the full allowance applies once. Payment timing is unknown. PolyU’s undated estimate uses HKD 6,500 shared rent and HKD 3,400 other costs per month. Actual costs vary. The estimate excludes unknown fees and taxes.
+        sources:
+          - { url: *award, checkedAt: 2026-12-08 }
+          - { url: *course, checkedAt: 2026-12-08 }
+          - { url: *budget, checkedAt: 2026-12-08 }
