@@ -1,0 +1,16 @@
+name: Karlstad University
+website: https://www.kau.se/en
+country: sweden
+description: University in Sweden that hosts master's study. The Swedish Institute provides the SI Scholarship for Global Professionals.
+verification:
+  status: confirmed
+  sourceUrls:
+    - https://www.kau.se/en
+    - https://www.kau.se/en/si-scholarship-global-professionals
+  officialSourceUrls:
+    - https://www.kau.se/en
+    - https://www.kau.se/en/si-scholarship-global-professionals
+  lastCheckedAt: '2026-11-26'
+  lastVerifiedAt: '2026-11-26'
+  lastCheckOutcome: verified
+university: {}

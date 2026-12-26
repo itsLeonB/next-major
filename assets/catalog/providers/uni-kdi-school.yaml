@@ -1,0 +1,17 @@
+name: KDI School of Public Policy and Management
+website: https://www.kdischool.ac.kr
+country: korea
+description: Graduate school in Sejong, South Korea, that offers master's and doctoral study and administers its own scholarships.
+verification:
+  status: confirmed
+  sourceUrls:
+    - https://www.kdischool.ac.kr
+    - https://studyinkorea.go.kr/cmm/fms/FileDown.do?atchFileId=FILE_000000000501824&fileSn=1
+  officialSourceUrls:
+    - https://www.kdischool.ac.kr
+    - https://studyinkorea.go.kr/cmm/fms/FileDown.do?atchFileId=FILE_000000000501824&fileSn=1
+  lastCheckedAt: '2026-11-29'
+  lastVerifiedAt: '2026-11-29'
+  lastCheckOutcome: verified
+university:
+  city: Sejong
