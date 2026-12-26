@@ -6,6 +6,19 @@ async function bytes(download: Download) {
   expect(await download.failure()).toBeNull();
   return readFile((await download.path())!,'utf8');
 }
+test('Calendar note search shows the same period on the card, grid and monthly download', async ({ page }) => {
+  await page.goto('/calendar?year=2027&month=2&q=14%3A59');
+  const card = page.getByRole('article').filter({ hasText: '14:59 CET' });
+  await expect(card.getByRole('button', { name: 'Download .ics' })).toBeEnabled();
+  await expect(page.getByRole('button', { name: '24 Feb 2027, 1 dated events', exact: true })).toBeVisible();
+  const pending = page.waitForEvent('download');
+  await page.getByRole('button', { name: 'Download this month’s dates (.ics)' }).click();
+  const file = (await bytes(await pending)).replace(/\r\n[ \t]/g, '');
+  expect(file.match(/BEGIN:VEVENT/g)).toHaveLength(1);
+  expect(file).toContain('DTSTART;VALUE=DATE:20270208\r\nDTEND;VALUE=DATE:20270225');
+  expect(file).toContain('14:59 CET');
+});
+
 test('Catalog-only Calendar download includes confirmed dates once with their official source', async ({ page }) => {
   const month = page.getByRole('button', { name: 'Download this month’s dates (.ics)' });
   await page.goto('/calendar?year=2030&month=7&q=Interviews');

@@ -7,13 +7,21 @@ import { opportunitySource } from '../features/catalog/source';
 import { storedPrivateSource, countryChoices } from '../features/private-opportunities/private-opportunity';
 import { preparationProgress, levelInfo, type CheckKey } from '../features/plans/preparation';
 
-// Resolve only the original ID and kind. Never follow a rename or infer an admission.
-function savedTarget(source: typeof plans.$inferSelect.lastSource, card?: Awaited<ReturnType<CatalogLookup>>) {
+// The original publication (81a8a82) stored both of these as "university".
+const publishedUniversityKinds = new Map<string, 'university' | 'admission'>([
+  ['oxford-university', 'university'],
+  ['oxford-graduate', 'admission'],
+]);
+
+function savedTarget(source: typeof plans.$inferSelect.lastSource) {
   if ('kind' in source) return catalogSnapshot.parse(source);
-  // Earlier published cards used "university" for both Universities and admissions.
-  if ('countryID' in source && !('en' in source)) return catalogSnapshot.parse({ ...source,
-    legacyAwardId: source.id, country: source.countryID, countryName: source.country,
-    kind: source.type === 'university' && card?.catalogSummary?.kind === 'admission' ? 'admission' : source.type });
+  if ('countryID' in source && !('en' in source)) {
+    const kind = source.type === 'university' ? publishedUniversityKinds.get(source.id) : source.type;
+    const saved = catalogSnapshot.parse({ ...source, legacyAwardId: source.id,
+      country: source.countryID, countryName: source.country, kind: kind ?? source.type });
+    // An unknown card is readable, but cannot establish a live identity.
+    return { ...saved, kind };
+  }
   const legacy = opportunitySource.parse(source);
   return catalogSnapshot.parse({ ...legacy, legacyAwardId: legacy.id, kind: legacy.type,
     provider: legacy.en.provider, summary: legacy.en.summary,
@@ -33,8 +41,8 @@ export async function selectPlans(binding: D1Database, studentId: string, planId
   return Promise.all(rows.map(async plan => {
     const isPrivate = plan.opportunityId.startsWith('manual-');
     const card = !isPrivate && plan.lastSource.id === plan.opportunityId ? await lookup?.(plan.opportunityId) : undefined;
-    const saved = isPrivate ? null : savedTarget(plan.lastSource, card);
-    const live = card && card.catalogSummary?.kind === saved?.kind ? card : undefined;
+    const saved = isPrivate ? null : savedTarget(plan.lastSource);
+    const live = saved?.kind && card?.catalogSummary?.kind === saved.kind ? card : undefined;
     const rounds = live?.catalog?.rounds?.map(({ id, name }) => ({ id, name })) ?? [];
     const round = rounds.find(round => round.id === saved?.round?.id);
     const target = live ? snapshot(live, round ?? saved?.round) : saved;
@@ -98,8 +106,8 @@ export async function changeCatalogTarget(binding: D1Database, studentId: string
   if (!plan || plan.opportunityId.startsWith('manual-')) return false;
   if (plan.lastSource.id !== plan.opportunityId) return false;
   const current = await lookup(plan.opportunityId);
-  const saved = savedTarget(plan.lastSource, current);
-  if (current?.catalogSummary?.kind !== saved.kind) return false;
+  const saved = savedTarget(plan.lastSource);
+  if (!saved.kind || current?.catalogSummary?.kind !== saved.kind) return false;
   const same = opportunityId === plan.opportunityId;
   const next = same ? current : await lookup(opportunityId);
   if (!next || (!same && (saved.kind !== 'university' || next.catalogSummary?.kind !== 'admission' ||
