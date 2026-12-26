@@ -1,0 +1,37 @@
+name: HKSAR Endeavour Merit Award
+primaryProvider: hksar-scholarship-fund
+levels: [S1]
+destinations: [hongkong]
+website: &fund https://www.edb.gov.hk/en/edu-system/postsecondary/local-higher-edu/publicly-funded-programmes/scholarship.html
+description: Local and non-local students with special educational needs can qualify in full-time publicly funded programmes at sub-degree level or above. Check master’s eligibility with the institution.
+funding: HKD 15,000 per award.
+applicationMethod: unknown
+verification:
+  status: unconfirmed
+  sourceUrls:
+    - *fund
+  officialSourceUrls: [*fund]
+  lastCheckedAt: 2026-12-17
+sharedFindings:
+  noDeparture:
+    confidence: unknown
+    gap: The screening did not check post-study departure rules.
+    sources: &terms [{ url: *fund, checkedAt: 2026-12-17 }]
+studyOptions:
+  - id: undergraduate
+    degreeLevel: S1
+    destinationCountry: hongkong
+    sourceUrl: *fund
+    findings:
+      degreeLevel:
+        confidence: confirmed
+        result: pass
+        sources: *terms
+      destinationCountry:
+        confidence: confirmed
+        result: pass
+        sources: *terms
+      fullFunding:
+        confidence: unknown
+        gap: Check tuition, housing and living costs at the institution.
+        sources: *terms

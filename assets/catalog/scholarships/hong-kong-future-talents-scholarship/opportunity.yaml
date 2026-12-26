@@ -1,0 +1,44 @@
+name: Hong Kong Future Talents Scholarship Scheme for Advanced Studies
+primaryProvider: hong-kong-government
+levels: [S2]
+destinations: [hongkong]
+eligibleUniversities: [uni-city-university-hong-kong-cityuhk]
+website: &scheme https://www.ugc.edu.hk/eng/ugc/activity/ftss.html
+description: Universities invite newly admitted local students in designated taught postgraduate programmes to apply. The local status rules change from 2027/28. Recipients must sign an undertaking to contribute to relevant sectors through full-time work or entrepreneurship in Hong Kong or the Greater Bay Area after graduation.
+funding: Up to HKD 100,000 towards tuition.
+applicationMethod: separate-application
+verification:
+  status: unconfirmed
+  sourceUrls:
+    - *scheme
+    - &faq https://www.ugc.edu.hk/eng/ugc/activity/ftss/faq.html
+  officialSourceUrls: [*scheme, *faq]
+  lastCheckedAt: 2026-12-11
+studyOptions:
+  - id: designated-taught-masters
+    degreeLevel: S2
+    studyMode: coursework
+    destinationCountry: hongkong
+    sourceUrl: *scheme
+    findings:
+      degreeLevel: &study
+        result: pass
+        confidence: confirmed
+        sources: &terms [{ url: *scheme, checkedAt: 2026-12-11 }]
+      studyMode: *study
+      destinationCountry: *study
+      noPriorTies:
+        result: fail
+        confidence: confirmed
+        rule: Only local students qualify. Indonesian citizenship alone does not establish local status. The FAQ classifies student visa or student entry permit holders as non-local.
+        sources:
+          - { url: *scheme, checkedAt: 2026-12-11 }
+          - { url: *faq, checkedAt: 2026-12-11 }
+      fullFunding:
+        confidence: unknown
+        gap: The tuition cap does not establish coverage of tuition, housing and living costs for a particular course.
+        sources: *terms
+      noDeparture:
+        confidence: unknown
+        gap: Check the signed undertaking for any departure requirement. The contribution rule alone does not settle this question.
+        sources: *terms
