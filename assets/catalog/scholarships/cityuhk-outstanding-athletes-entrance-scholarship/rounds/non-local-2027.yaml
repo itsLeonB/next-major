@@ -1,0 +1,19 @@
+name: Non-local athletes · January 2027 deadline
+officialExistenceSources: &notice
+  - https://www.cityu.edu.hk/sds/physical-education-wellness-and-sports/student-athletes-admission/outstanding-athletes-entrance
+verification:
+  status: confirmed
+  sourceUrls: *notice
+  officialSourceUrls: *notice
+  lastCheckedAt: 2026-12-10
+  lastVerifiedAt: 2026-12-10
+applicationWindow:
+  closes: 2027-01-30
+eligibility: Non-local student athletes with outstanding achievements in one of the 18 listed sports. Apply online for admission by the programme deadline before submitting the scholarship form.
+documents:
+  - Signed recommendation covering sports performance in the last two years
+  - Transcripts and TOEFL or IELTS certificates
+  - Sports CV with links to competition videos identifying the applicant
+  - Physician’s fitness letter issued within three months of application
+  - Email confirming the programme application
+selectionProcess: A panel assesses complete applications and recommends shortlisted athletes to the relevant college or school for admission.
