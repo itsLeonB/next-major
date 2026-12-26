@@ -1,0 +1,13 @@
+name: Ministry of Higher Education Malaysia
+website: https://biasiswa.mohe.gov.my/INTER/index.php
+country: malaysia
+description: Malaysia’s Ministry of Higher Education administers the Malaysia International Scholarship for postgraduate study. Separate from the Ministry of Foreign Affairs and its MTCP Scholarship; not a University.
+verification:
+  status: confirmed
+  sourceUrls:
+    - https://biasiswa.mohe.gov.my/INTER/doc/MIS/Guidelines%20MIS%202026.pdf
+    - https://biasiswa.mohe.gov.my/INTER/index.php
+  officialSourceUrls:
+    - https://biasiswa.mohe.gov.my/INTER/doc/MIS/Guidelines%20MIS%202026.pdf
+    - https://biasiswa.mohe.gov.my/INTER/index.php
+  lastCheckedAt: 2026-11-16
