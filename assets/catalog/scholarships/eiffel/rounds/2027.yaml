@@ -1,0 +1,13 @@
+name: Eiffel 2027
+officialExistenceSources:
+  - https://www.campusfrance.org/en/france-excellence-eiffel-scholarship-program
+verification:
+  status: confirmed
+  sourceUrls:
+    - https://www.campusfrance.org/en/france-excellence-eiffel-scholarship-program
+  officialSourceUrls:
+    - https://www.campusfrance.org/en/france-excellence-eiffel-scholarship-program
+  lastCheckedAt: 2026-12-03
+milestones:
+  - name: Eiffel 2027 — institutional submission deadline
+    date: 2027-01-06

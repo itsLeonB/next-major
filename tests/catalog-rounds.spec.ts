@@ -50,6 +50,25 @@ for (const width of [390, 1440]) test('Round terms, Route deadlines and independ
   await expect(dialog).not.toContainText('Sample 2024 award');
 });
 
+test('Calendar keeps historical scholarship windows separate from prerequisites and PDF estimates', async ({ page }) => {
+  await page.clock.install({ time: new Date('2028-01-01T12:00:00Z') });
+  await page.goto('/explore?detail=si-global-professionals');
+  const round = page.getByRole('region', { name: 'SI Global Professionals 2027' });
+  await expect(round).toContainText('Application status: Closed');
+  await expect(round).toContainText('Application window: 2027-02-08 to 2027-02-24 14:59 CET');
+  await expect(round).toContainText('Last checked: 2026-12-03');
+  await expect(round).not.toContainText('Last successful official verification');
+  await page.goto('/calendar?year=2027&month=1&opportunity=si-global-professionals');
+  await page.getByRole('button', { name: '15 Jan 2027, 1 dated events', exact: true }).click();
+  await expect(round).toContainText('SI — master’s application before scholarship: 2026-10-16 to 2027-01-15');
+  await page.goto('/calendar?year=2027&month=2&opportunity=si-global-professionals');
+  await expect(page.getByRole('button', { name: '24 Feb 2027, 1 dated events', exact: true })).toBeVisible();
+  await expect(page.getByRole('button', { name: 'Download this month’s dates (.ics)' })).toBeEnabled();
+  await expect(page.getByRole('status').filter({ hasText: '1 dates and references' })).toBeVisible();
+  await page.goto('/calendar?year=2026&month=2&opportunity=chinese-government-scholarship');
+  await expect(page.getByText('No official dates or references for this selection.')).toBeVisible();
+});
+
 test('Calendar marks confirmed days but never invents a day for partial dates', async ({ page }) => {
   await page.goto('/calendar?year=2030&month=7&q=Interviews');
   const award = page.getByRole('region', { name: 'Sample rolling award' });

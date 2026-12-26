@@ -32,7 +32,9 @@ export function roundSchedule(round: ApplicationRound) {
     const days = dates.map(day);
     for (const date of days) if (date && date.length < 10) references.push(months(date));
     if (record.verification.status !== 'confirmed') return [];
-    return periods.concat(days.filter(validDate).map(start => ({ start, end: start })));
+    // A named application period already marks both ends of the same window.
+    const namedWindow = periods.some(period => period.start === days[0] && period.end === days[1]);
+    return periods.concat((namedWindow ? days.slice(2) : days).filter(validDate).map(start => ({ start, end: start })));
   });
   return { events, references };
 }

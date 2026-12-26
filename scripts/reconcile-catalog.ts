@@ -28,7 +28,7 @@ function urls(value: unknown): string[] {
   return [...new Set(Object.values(value).flatMap(urls))].sort();
 }
 
-async function inventory(assets: string) {
+export async function inventory(assets: string) {
   const documents: Record<string, unknown> = {};
   const inputs: { file: string; digest: string }[] = [];
   for (const [group, [file, schema]] of Object.entries(sources)) {

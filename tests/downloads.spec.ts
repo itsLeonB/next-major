@@ -72,6 +72,6 @@ for (const timezoneId of ['Pacific/Honolulu','Pacific/Kiritimati']) test.describ
     expect(text).not.toContain('DTSTART;VALUE=DATE:2028');
     await page.getByLabel('Month',{ exact: true }).selectOption('4');
     const reference = page.getByRole('article').filter({ hasText: '2026 PDF reference' }).first();
-    await expect(reference).toBeVisible(); await expect(reference.getByRole('button',{ name: 'Download .ics',exact: true })).toHaveCount(0);
+    await expect(reference).toHaveCount(0);
   });
 });

@@ -9,6 +9,9 @@ import { countrySource } from '../features/catalog/source';
 import { staticCatalog } from '../features/catalog/static-catalog';
 import { readStaticOpportunity } from '../features/catalog/static-catalog.server';
 import { normalizeCalendar } from '../features/calendar/calendar-model';
+import type { PublishedDate } from '../features/catalog/yaml-source';
+
+const day = (value?: PublishedDate) => typeof value === 'string' ? value : value?.date;
 
 export async function readCalendar() {
   const db = drizzle(env.DB);
@@ -39,9 +42,16 @@ export async function readCalendar() {
   const names = new Map(rows.map(row => [row.id, publicOpportunity(row).name]));
   for (const item of staticCatalog) names.set(item.id, item.name);
   return {
-    schedules, events: items, opportunities: Array.from(names, ([id, name]) => ({ id, name })),
+    schedules,
+    // Keep download cards only for exact matches to approved Milestones.
+    events: items.filter(item => item.kind === 'official' && schedules.find(schedule => schedule.id === item.programId)?.rounds.some(round =>
+      round.verification.status === 'confirmed' && round.verification.officialSourceUrls.includes(item.sourceUrl)
+      && round.milestones?.some(milestone => milestone.name === item.title && ('period' in milestone
+        ? day(milestone.period.start) === item.start && day(milestone.period.end) === item.end
+        : day(milestone.date) === item.start && item.start === item.end)))),
+    opportunities: Array.from(names, ([id, name]) => ({ id, name })),
     countries: Object.entries(countries)
-      .filter(([id]) => items.some(event => event.opportunity.countryID === id) || schedules.some(item => item.destinations.includes(id)))
+      .filter(([id]) => schedules.some(item => item.destinations.includes(id)))
       .map(([id, country]) => ({ id, name: country.en })),
   };
 }

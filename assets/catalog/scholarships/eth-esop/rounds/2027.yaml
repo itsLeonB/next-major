@@ -1,0 +1,18 @@
+name: ETH ESOP 2027 entry
+officialExistenceSources:
+  - https://ethz.ch/students/en/studies/financial/scholarships/excellencescholarship.html
+verification:
+  status: confirmed
+  sourceUrls:
+    - https://ethz.ch/students/en/studies/financial/scholarships/excellencescholarship.html
+  officialSourceUrls:
+    - https://ethz.ch/students/en/studies/financial/scholarships/excellencescholarship.html
+  lastCheckedAt: 2026-12-03
+milestones:
+  - name: ETH ESOP — applications for 2027 entry
+    period:
+      start: 2026-11-01
+      end: 2026-11-30
+applicationWindow:
+  opens: 2026-11-01
+  closes: 2026-11-30

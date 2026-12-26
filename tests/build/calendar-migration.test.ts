@@ -1,0 +1,85 @@
+import { expect, test } from 'bun:test';
+import { cp, mkdtemp, rm, writeFile } from 'node:fs/promises';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
+import { buildCatalog } from '../../scripts/build-catalog';
+
+async function fixture(run: (root: string, catalog: string, migrate: () => Promise<void>) => Promise<void>) {
+  const root = await mkdtemp(join(tmpdir(), 'calendar-migration-'));
+  const catalog = join(root, 'catalog');
+  try {
+    await cp('assets/catalog', catalog, { recursive: true, filter: path => !['generated', 'rounds'].includes(path.split('/').at(-1)!) });
+    await run(root, catalog, async () => {
+      const child = Bun.spawn(['bun', 'scripts/migrate-calendar.ts', '--catalog', catalog, '--report', join(root, 'report.json')], { stderr: 'pipe' });
+      expect(await new Response(child.stderr).text()).toBe('');
+      expect(await child.exited).toBe(0);
+    });
+  } finally { await rm(root, { recursive: true, force: true }); }
+}
+
+test('rebuilds reviewed historical Rounds without advancing checks, copying terms or publishing PDF estimates', () => fixture(async (root, catalog, migrate) => {
+  const report = Bun.file(join(root, 'report.json'));
+  await migrate();
+  const first = await report.text();
+  expect(first).toBe(await Bun.file('assets/migration/calendar.json').text());
+  const { events, research, admissions, corrections } = JSON.parse(first);
+  expect(corrections).toHaveLength(13);
+  expect(corrections[2]).toMatchObject({ target: 'si-global-professionals', provider: 'swedish-institute' });
+  expect(corrections[12].review).toContain('Unresolved');
+  expect(research).toHaveLength(427);
+  expect(research).toContainEqual(expect.objectContaining({ source: 'research:ntu', provider: 'ntu-university' }));
+  expect(research).toContainEqual(expect.objectContaining({ source: 'research:nus-international', provider: 'uni-national-university-singapore-nus', review: expect.any(String) }));
+  expect(research).toContainEqual(expect.objectContaining({ source: 'scholarshipSources:csc', target: 'chinese-government-scholarship' }));
+  expect(admissions).toContainEqual({ target: 'clarendon', admission: 'oxford-graduate', provider: 'oxford-university' });
+  expect(events).toHaveLength(38);
+  expect(events.filter((event: { round?: string }) => event.round)).toHaveLength(13);
+  expect(events).toContainEqual(expect.objectContaining({ target: 'chinese-government-scholarship', review: expect.any(String), record: expect.objectContaining({ id: 'pdf-csc-feb', year: 2026, months: [2] }) }));
+  const output = join(root, 'published');
+  await buildCatalog(catalog, output);
+  const index = Bun.file(join(output, 'v1/discovery.json'));
+  const { version, entries } = await index.json();
+  expect(entries.filter((entry: { card: { catalogSummary: { hasRounds?: boolean } } }) => entry.card.catalogSummary.hasRounds)).toHaveLength(10);
+  const detail = async (id: string) => (await Bun.file(join(output, 'v1', version, id + '.json')).json()).card.catalog.rounds;
+  const [si] = await detail('si-global-professionals');
+  expect(si).toMatchObject({ id: '2027', verification: { lastCheckedAt: '2026-12-03', status: 'confirmed' },
+    applicationWindow: { opens: '2027-02-08', closes: { date: '2027-02-24', time: '14:59', timeZone: 'CET' } } });
+  expect(si.milestones[0].period).toEqual({ start: '2026-10-16', end: '2027-01-15' });
+  expect(si.verification.lastVerifiedAt).toBeUndefined();
+  expect(si.funding).toBeUndefined();
+  expect((await detail('eiffel'))[0].applicationWindow).toBeUndefined();
+  const [kip] = await detail('kip-kuliah');
+  expect(kip.applicationWindow).toBeUndefined();
+  expect(kip.milestones[2].period).toEqual({ start: { date: '2026-03-25', time: '15:30', timeZone: 'Asia/Jakarta' },
+    end: { date: '2026-04-07', time: '14:30', timeZone: 'Asia/Jakarta' } });
+  expect(await detail('chinese-government-scholarship')).toBeUndefined();
+  expect((await detail('tanoto-teladan'))[0].applicationWindow).toEqual({ opens: '2026-07-01', closes: '2026-09-07' });
+  await migrate();
+  expect(await report.text()).toBe(first);
+  await buildCatalog(catalog, output);
+  expect((await index.json()).version).toBe(version);
+}), 20000);
+
+test('keeps changed official evidence and broken links in review, not the public Catalog', () => fixture(async (root, catalog) => {
+  for (const file of ['programs.json', 'universities.json', 'countries.json', 'programs_v7.json', 'programs_research.json',
+    'scholarship_sources.json', 'university_sources.json', 'catalog_meta.json', 'scholarship_calendar_findings.json',
+    'catalog-migration/universities.json', 'migration/scholarships.json']) await cp(join('assets', file), join(root, file));
+  const events = await Bun.file('assets/calendar_events.json').json();
+  events[0].note.en = 'The provider has not confirmed this schedule.';
+  events.push({ ...events[0], id: 'unresolved', programId: 'missing' });
+  await writeFile(join(root, 'calendar_events.json'), JSON.stringify(events));
+  const report = join(root, 'report.json');
+  const command = ['bun', 'scripts/migrate-calendar.ts', '--assets', root, '--catalog', catalog, '--report', report];
+  expect(await Bun.spawn(command).exited).toBe(0);
+  const review = (await Bun.file(report).json()).events;
+  expect(review[0].review).toContain('unsupported');
+  expect(review.at(-1).review).toContain('Unresolved');
+  const output = join(root, 'published');
+  await buildCatalog(catalog, output);
+  const { version } = await Bun.file(join(output, 'v1/discovery.json')).json();
+  expect((await Bun.file(join(output, 'v1', version, 'lpdp.json')).json()).opportunity.rounds).toBeUndefined();
+  await writeFile(join(catalog, 'scholarships/clarendon/opportunity.yaml'),
+    (await Bun.file('assets/catalog/scholarships/clarendon/opportunity.yaml').text()).replace('oxford-graduate', 'missing-admission'));
+  const invalid = Bun.spawnSync(command);
+  expect(invalid.exitCode).not.toBe(0);
+  expect(invalid.stderr.toString()).toContain('Expected related Admission Opportunity: missing-admission');
+}), 20000);

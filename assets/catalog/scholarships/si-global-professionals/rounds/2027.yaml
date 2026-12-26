@@ -1,0 +1,28 @@
+name: SI Global Professionals 2027
+officialExistenceSources:
+  - https://si.se/en/apply/scholarships/swedish-institute-scholarships-for-global-professionals/
+verification:
+  status: confirmed
+  sourceUrls:
+    - https://si.se/en/apply/scholarships/swedish-institute-scholarships-for-global-professionals/
+  officialSourceUrls:
+    - https://si.se/en/apply/scholarships/swedish-institute-scholarships-for-global-professionals/
+  lastCheckedAt: 2026-12-03
+milestones:
+  - name: SI — master’s application before scholarship
+    period:
+      start: 2026-10-16
+      end: 2027-01-15
+  - name: SI Global Professionals — scholarship applications
+    period:
+      start: 2027-02-08
+      end:
+        date: 2027-02-24
+        time: 14:59
+        timeZone: CET
+applicationWindow:
+  opens: 2027-02-08
+  closes:
+    date: 2027-02-24
+    time: 14:59
+    timeZone: CET
