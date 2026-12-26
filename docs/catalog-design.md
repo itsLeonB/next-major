@@ -22,8 +22,9 @@ For example, Oxford is a University. Oxford Graduate Admissions and Clarendon ar
 Show a scholarship only if one Study Option meets all selected conditions together. Never combine terms from different courses, locations, Rounds or Routes. Record shared rules once and keep exceptions with the courses or Routes they affect.
 
 - Match degree level, destination, field and teaching language together. If the rules cover that combination without naming a course, show “Eligible field, no course verified.” A named course search requires evidence for that course.
-- Check citizenship and physical location at application separately, including interviews. Identify any required prior ties, such as residence or a degree elsewhere.
-- Compare one award with tuition, housing and ordinary living costs for the same place and period. Cite the budget, count each cost once and label estimates. A tuition waiver alone does not establish Full Funding.
+- Use standard subject names. Let Students choose a Subject Group or a specific subject. Eligibility for Computer Science can satisfy Technology, but does not establish eligibility for Data Science.
+- Check citizenship and physical location at application separately, including interviews. Let Students exclude Routes that require prior ties to another country, such as citizenship, residence or a degree there.
+- Compare one award with tuition, housing and ordinary living costs for the same place and period. Cite the budget, count each cost once and label estimates. A tuition waiver alone does not establish Full Funding. Store the award and cost figures with their currencies and periods. The researcher records the Funding Assessment. The app filters on that assessment instead of recalculating it.
 - “No scholarship requirement to leave” excludes mandatory departure even if it comes later. It says nothing about immigration or work rights.
 
 Show Confirmed Matches by default. Let Students include Likely Matches. Explain each assumption, its source and what could change the result. For example, finding no departure clause after checking the terms supports at most a Likely Match. Unknown or disputed conditions cannot satisfy a filter.
@@ -43,7 +44,9 @@ Calculate Application Status from confirmed application dates for the relevant R
 
 ## Evidence visitors can check
 
-Track sources and Verification Status independently for each Provider, Opportunity, Round and Route, not each field. Provider verification does not confirm its scholarships. Official confirmation of a Round’s existence does not confirm every detail.
+Track sources and Verification Status independently for each Provider, Degree Program, Opportunity, Round and Route. Provider verification does not confirm its scholarships. Official confirmation of a Round’s existence does not confirm every detail.
+
+For each filter criterion, record the finding, its evidence and whether the evidence confirms it or supports an assumption. Mark gaps as unknown and unresolved disagreements as conflicting. Never infer a criterion’s confidence from the record’s Verification Status. For example, official rules can confirm tuition coverage while living costs remain unknown.
 
 | Status | Review and display rule |
 | --- | --- |

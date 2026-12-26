@@ -22,6 +22,9 @@ A **Provider** where a **Student** can study. A **University** can appear in the
 **Degree Program**:
 A course of study that leads to a degree at one or more **Universities**. Several **Degree Programs** can share one **Admission Opportunity**.
 
+**Subject Group**:
+A set of related fields of study. For example, Technology includes Computer Science, Software Engineering and Data Science.
+
 **Opportunity**:
 An admission process or scholarship that a **Student** can prepare for, even without an upcoming **Application Round**.
 _Avoid_: Program, which can also mean a degree course
@@ -34,6 +37,9 @@ A distinct offer of study funding. A **Provider** may consider a **Student** aut
 
 **Full Funding**:
 Support from one **Scholarship Opportunity** that covers tuition, housing and ordinary living costs without personal funds. A stipend can cover more than one cost.
+
+**Funding Assessment**:
+A comparison of one award with the cost of study and living at a specific place and time. It explains whether the award provides **Full Funding** and which assumptions affect that conclusion.
 
 **Study Option**:
 One combination of study and funding terms that can apply together. It can cover a named **Degree Program** or a group of eligible courses.
