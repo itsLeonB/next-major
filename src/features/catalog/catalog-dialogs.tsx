@@ -11,7 +11,7 @@ import { Button } from '../../components/ui/button';
 import { Badge } from '../../components/ui/badge';
 import { Icon } from '../../components/icon';
 import { cn } from '../../lib/utils';
-import { opportunityQuery, comparisonQuery } from './catalog.queries';
+import { opportunityQuery, comparisonQuery, programQuery } from './catalog.queries';
 import { countryNames } from './country-names';
 import { CatalogGeography, degreeText, listingType, Logo, rankings } from './catalog-display';
 
@@ -55,6 +55,13 @@ export function OpportunityDetail({ id, finalFocus, onCalendar }: { id: string; 
       <p className="mb-5 text-[16px] text-[#4b5d6a]">{p.summary}</p>
       <CatalogGeography opportunity={p}/>
       {p.catalog?.kind === 'opportunity' && <RoundDetails rounds={p.catalog.rounds}/>}
+      {p.catalog && (p.catalog.degreePrograms?.length || p.catalog.eligibleFields?.length) ? <section className={sectionClass}>
+        <h3>{p.type === 'scholarship' ? 'Degree Programs covered' : 'Degree Programs using this admission process'}</h3>
+        {p.catalog.eligibleFields && <p>Eligible fields: {p.catalog.eligibleFields.join(', ')}</p>}
+        {!p.catalog.degreePrograms?.length && <p>Eligible field, no course verified.</p>}
+        <p>{p.type === 'scholarship' ? 'Other courses may also qualify.' : 'Other courses may use this process.'}</p>
+        {p.catalog.degreePrograms?.map(id => <ProgramDetails key={id} id={id} scholarship={p.type === 'scholarship'} onNavigate={onCalendar}/>)}
+      </section> : null}
       {p.catalog?.admissions && p.catalog.admissions.length > 0 && <section className={sectionClass}><h3>Admission Opportunities</h3><RelatedLinks records={p.catalog.admissions} onNavigate={onCalendar}/><p>These are the listed processes, not a complete list of University admissions.</p></section>}
       {p.catalog?.kind === 'opportunity' && p.type === 'scholarship' && <section className={sectionClass}>
         <h3>Eligible Universities</h3>
@@ -85,6 +92,30 @@ export function OpportunityDetail({ id, finalFocus, onCalendar }: { id: string; 
       {p.note && <Alert role={undefined} className={cn(infoClass, 'mt-[18px] border-[#edd1b0] bg-[#fff3e4] text-[#795235]')}><Icon name="info"/><p>{p.note}</p></Alert>}
     </>}
   </CatalogModal>;
+}
+function ProgramDetails({ id, scholarship, onNavigate }: { id: string; scholarship: boolean; onNavigate?: () => void }) {
+  const query = useQuery(programQuery(id));
+  if (query.isError) return <p role="alert">Could not load this course. <Button variant="outline" onClick={() => void query.refetch()}>Try again</Button></p>;
+  const program = query.data;
+  if (!program) return <p role="status">Loading course…</p>;
+  return <section aria-label={program.name} className="grid gap-1 border-t py-4 text-[15px] wrap-anywhere">
+    <h4 className="text-base font-bold">{program.name}</h4>
+    <p>{degreeText({ levels: [program.level] })} · {program.subjects.join(', ')}</p>
+    <p>Teaching languages: {program.teachingLanguages.join(', ')}</p>
+    <p>Study locations: {countryNames(program.studyLocations)}</p>
+    <RelatedLinks records={program.universities} onNavigate={onNavigate}/>
+    {scholarship && (program.admissions.length ? <>
+      <h5 className="font-semibold">How to apply for admission</h5>
+      <RelatedLinks records={program.admissions} onNavigate={onNavigate}/>
+      <p>Other admission processes may apply.</p>
+    </> : <p>No admission process is listed. Check with the University.</p>)}
+    {!scholarship && program.scholarships.length > 0 && <>
+      <h5 className="font-semibold">Scholarships for this course</h5>
+      <RelatedLinks records={program.scholarships} onNavigate={onNavigate}/>
+      <p>Other scholarships may also cover this course.</p>
+    </>}
+    <VerificationSources value={program.verification} label={program.name}/>
+  </section>;
 }
 export function RoundDetails({ rounds, calendar = false }: { rounds?: ApplicationRound[]; calendar?: boolean }) {
   if (!rounds?.length) return <p className="my-4 text-muted-foreground">No upcoming Application Round is listed. This does not mean applications are closed.</p>;

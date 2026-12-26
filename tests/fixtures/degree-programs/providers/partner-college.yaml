@@ -1,0 +1,7 @@
+name: Partner College
+website: https://partner.example/
+university: {}
+verification:
+  status: confirmed
+  sourceUrls: [https://college.example/partner-college]
+  officialSourceUrls: [https://college.example/partner-college]

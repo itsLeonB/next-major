@@ -1,0 +1,13 @@
+name: Sample Field Award
+primaryProvider: example-college
+levels: [S2]
+destinations: [uk]
+website: https://college.example/field-award
+description: Support for postgraduate study.
+funding: Tuition
+applicationMethod: separate-application
+eligibleFields: [Data Science]
+verification:
+  status: confirmed
+  sourceUrls: [https://college.example/field-award]
+  officialSourceUrls: [https://college.example/field-award]

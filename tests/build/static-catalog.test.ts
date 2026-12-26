@@ -66,9 +66,19 @@ test('the deployed Catalog covers each reconciled identity once and only contain
   }
   expect(await readdir(output)).toEqual(['v1']);
   expect((await readdir(join(output, 'v1'))).sort()).toEqual([index.version, 'discovery.json'].sort());
-  expect(await readdir(join(output, 'v1', index.version))).toHaveLength(ids.size);
+  const programFiles = await Array.fromAsync(new Bun.Glob('programs/*.{yaml,yml}').scan('assets/catalog'));
+  const release = join(output, 'v1', index.version);
+  expect(await readdir(release)).toHaveLength(ids.size + (programFiles.length ? 1 : 0));
   const privateData = /"(studentId|initiatingSessionId|notes|targetDate|tasks|plans|awards|history|research|unexplainedLoss)":|pdf-csc-feb|manual-private/;
   expect(JSON.stringify(index)).not.toMatch(privateData);
+  if (programFiles.length) expect(await readdir(join(release, 'programs'))).toHaveLength(programFiles.length);
+  for (const file of programFiles) {
+    const id = file.replace(/^programs\//, '').replace(/\.ya?ml$/, '');
+    expect(ids.has(id)).toBe(false);
+    const bytes = await readFile(join(release, 'programs', id + '.json'), 'utf8');
+    expect(bytes).not.toMatch(privateData);
+    expect(JSON.parse(bytes)).toMatchObject({ schemaVersion: index.schemaVersion, version: index.version, program: { id } });
+  }
   for (const { id, detailPath, card } of index.entries) {
     expect(card.catalog).toBeUndefined();
     expect(detailPath).toBe('/assets/catalog/v1/' + index.version + '/' + id + '.json');

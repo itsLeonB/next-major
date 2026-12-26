@@ -47,6 +47,7 @@ await withBuildWorkspace(async scratch => {
     } else {
       await cp(config, join(scratch, config));
       await cp('tests/fixtures/catalog-rounds', join(scratch, 'assets/catalog'), { recursive: true });
+      await cp('tests/fixtures/degree-programs', join(scratch, 'assets/catalog'), { recursive: true });
     }
     const port = options.port;
     const output = join(scratch, '.output');
@@ -58,8 +59,10 @@ await withBuildWorkspace(async scratch => {
       const client = join(directoryFor(mode), 'client');
       const assets = await Array.fromAsync(new Bun.Glob('**/*.json').scan(client));
       const index = 'assets/catalog/v1/discovery.json';
-      const { entries } = await Bun.file(join(client, index)).json();
-      assert.deepEqual(assets.sort(), [index, ...entries.map(({ detailPath }: { detailPath: string }) => detailPath.slice(1))].sort(), 'Unexpected public JSON');
+      const { entries, version } = await Bun.file(join(client, index)).json();
+      const programs = await Array.fromAsync(new Bun.Glob('programs/*.{yaml,yml}').scan(join(scratch, 'assets/catalog')));
+      const courses = programs.map(file => 'assets/catalog/v1/' + version + '/' + file.replace(/\.ya?ml$/, '.json'));
+      assert.deepEqual(assets.sort(), [index, ...courses, ...entries.map(({ detailPath }: { detailPath: string }) => detailPath.slice(1))].sort(), 'Unexpected public JSON');
       const modulesRoot = join(directoryFor(mode), 'server');
       const files = await Array.fromAsync(new Bun.Glob('**/*.js').scan(modulesRoot));
       const modules = ['index.js', ...files.filter(file => file !== 'index.js')].map(file => ({ type: 'ESModule' as const, path: join(modulesRoot, file) }));

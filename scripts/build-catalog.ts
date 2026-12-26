@@ -3,7 +3,7 @@ import { mkdir, mkdtemp, readdir, readFile, rename, rm, writeFile } from 'node:f
 import { basename, dirname, join } from 'node:path';
 import { parse } from 'yaml';
 import defaultCountries from '../assets/countries.json' with { type: 'json' };
-import { roundRecord, type ApplicationRound, admissionRecord, providerRecord, scholarshipRecord, type Admission, type Provider, type Scholarship } from '../src/features/catalog/yaml-source';
+import { programRecord, type DegreeProgram, type PublishedProgram, roundRecord, type ApplicationRound, admissionRecord, providerRecord, scholarshipRecord, type Admission, type Provider, type Scholarship } from '../src/features/catalog/yaml-source';
 import { sourceID } from '../src/features/catalog/source';
 import type { PublicOpportunity } from '../src/features/catalog/source';
 import { staticLogo } from './catalog-assets';
@@ -28,7 +28,7 @@ async function readRounds(path: string) {
 type Support = { countries?: Record<string, { en: string }>; logos?: Record<string, { data_uri: string }> };
 export async function readCatalog(source: string, { countries = defaultCountries, logos }: Support = {}) {
   for (const path of await readdir(source, { recursive: true })) {
-    if (/\.ya?ml$/i.test(path) && !/^(providers\/[^/]+|(admissions|scholarships)\/[^/]+\/(opportunity|rounds\/[^/]+))\.ya?ml$/.test(path)) {
+    if (/\.ya?ml$/i.test(path) && !/^((providers|programs)\/[^/]+|(admissions|scholarships)\/[^/]+\/(opportunity|rounds\/[^/]+))\.ya?ml$/.test(path)) {
       throw new Error('Unexpected Catalog YAML path: ' + path);
     }
   }
@@ -45,12 +45,23 @@ export async function readCatalog(source: string, { countries = defaultCountries
   }
   const opportunities: ((Admission | Scholarship) & { rounds?: ApplicationRound[] })[] = [];
   const sourceDirectories = await readdir(source);
+  const programs = new Map<string, DegreeProgram>();
+  if (sourceDirectories.includes('programs')) for (const file of await records(join(source, 'programs'))) {
+    const id = sourceID.parse(file.replace(/\.ya?ml$/, ''));
+    if (id.startsWith('manual-')) throw new Error('Private Degree Program IDs cannot enter the Catalog');
+    if (programs.has(id) || providers.has(id)) throw new Error('Duplicate Catalog ID: ' + id);
+    const program = programRecord.parse(await yaml(join(source, 'programs', file)));
+    if (new Set(program.universities).size !== program.universities.length) throw new Error('Duplicate University reference: ' + id);
+    for (const ref of program.universities) if (!providers.get(ref)?.university) throw new Error('Expected Degree Program University: ' + ref);
+    for (const country of program.studyLocations) if (!Object.hasOwn(countries, country)) throw new Error('Unknown country: ' + country);
+    programs.set(id, { id, ...program });
+  }
   for (const kind of ['scholarship', 'admission'] as const) {
     const category = kind === 'admission' ? 'admissions' : 'scholarships';
     if (!sourceDirectories.includes(category)) continue;
     for (const directory of (await readdir(join(source, category))).sort()) {
       const id = sourceID.parse(directory);
-      if (providers.has(id) || opportunities.some(opportunity => opportunity.id === id)) throw new Error(`Duplicate Catalog ID: ${id}`);
+      if (providers.has(id) || programs.has(id) || opportunities.some(opportunity => opportunity.id === id)) throw new Error(`Duplicate Catalog ID: ${id}`);
       if (id.startsWith('manual-')) throw new Error('Private Opportunity IDs cannot enter the Catalog');
       const path = join(source, category, directory);
       const files = await records(path);
@@ -59,6 +70,9 @@ export async function readCatalog(source: string, { countries = defaultCountries
       const record = kind === 'scholarship'
         ? { ...scholarshipRecord.parse(input), id, kind }
         : { ...admissionRecord.parse(input), id, kind };
+      const courses = record.degreePrograms ?? [];
+      if (new Set(courses).size !== courses.length) throw new Error('Duplicate Degree Program reference: ' + id);
+      for (const ref of courses) if (!programs.has(ref)) throw new Error('Unresolved Degree Program: ' + ref);
       const refs = [record.primaryProvider, ...(record.additionalProviders ?? [])];
       if (new Set(refs).size !== refs.length) throw new Error(`Duplicate Provider reference: ${id}`);
       for (const ref of refs) if (!providers.has(ref)) throw new Error(`Unresolved Provider: ${ref}`);
@@ -75,13 +89,19 @@ export async function readCatalog(source: string, { countries = defaultCountries
   for (const provider of providers.values()) if (provider.country && !Object.hasOwn(countries, provider.country)) throw new Error(`Unknown Provider country: ${provider.country}`);
   for (const opportunity of opportunities) for (const country of [...opportunity.destinations, ...(opportunity.eligibleNationalities ?? [])]) if (!Object.hasOwn(countries, country)) throw new Error(`Unknown country: ${country}`);
 
-  return { providers, opportunities };
+  return { providers, opportunities, programs };
 }
 
 export async function buildCatalog(source = 'assets/catalog', output = 'assets/catalog/generated',
   { countries = defaultCountries, logos }: Support = {}) {
-  const { providers, opportunities } = await readCatalog(source, { countries, logos });
+  const { providers, opportunities, programs } = await readCatalog(source, { countries, logos });
   const link = (record: { id: string; name: string }) => ({ id: record.id, name: record.name });
+  const courses: PublishedProgram[] = [...programs.values()].map(program => ({
+    ...program,
+    universities: program.universities.map(id => link(providers.get(id)!)),
+    admissions: opportunities.filter(item => item.kind === 'admission' && item.degreePrograms?.includes(program.id)).map(link),
+    scholarships: opportunities.filter(item => item.kind === 'scholarship' && item.degreePrograms?.includes(program.id)).map(link),
+  }));
   const details = opportunities.map(opportunity => {
     const related = [opportunity.primaryProvider, ...(opportunity.additionalProviders ?? [])].map(id => providers.get(id)!);
     const countryID = opportunity.destinations[0]!;
@@ -107,8 +127,10 @@ export async function buildCatalog(source = 'assets/catalog', output = 'assets/c
       },
       catalog: { kind: 'opportunity', rounds: opportunity.rounds, verification: opportunity.verification, providers: related, destinations: opportunity.destinations,
         eligibleNationalities: opportunity.eligibleNationalities,
+        degreePrograms: opportunity.degreePrograms,
         ...(opportunity.kind === 'scholarship' ? {
           applicationMethod: opportunity.applicationMethod,
+          eligibleFields: opportunity.eligibleFields,
           eligibleUniversities: opportunity.eligibleUniversities?.map(id => link(providers.get(id)!)),
           eligibleUniversitiesComplete: opportunity.eligibleUniversitiesComplete,
           relatedAdmissions: opportunity.relatedAdmissions?.map(id => link(opportunities.find(record => record.id === id)!)),
@@ -139,7 +161,7 @@ export async function buildCatalog(source = 'assets/catalog', output = 'assets/c
     return { schemaVersion: 1, provider, providers: [provider], card };
   });
   const listings = [...details, ...universities];
-  const version = createHash('sha256').update(JSON.stringify(listings)).digest('hex').slice(0, 16);
+  const version = createHash('sha256').update(JSON.stringify([...listings, ...courses])).digest('hex').slice(0, 16);
   const index = { schemaVersion: 1, version, entries: listings.map(detail => {
     const { catalog: _catalog, ...card } = detail.card;
     return { id: card.id, detailPath: `/assets/catalog/v1/${version}/${card.id}.json`, card: { ...card, requirements: [] } };
@@ -151,6 +173,11 @@ export async function buildCatalog(source = 'assets/catalog', output = 'assets/c
     await mkdir(join(staging, 'v1', version), { recursive: true });
     await writeFile(join(staging, 'v1/discovery.json'), JSON.stringify(index) + '\n');
     for (const detail of listings) await writeFile(join(staging, 'v1', version, detail.card.id + '.json'), JSON.stringify({ ...detail, version }) + '\n');
+    if (courses.length) {
+      const directory = join(staging, 'v1', version, 'programs');
+      await mkdir(directory);
+      for (const program of courses) await writeFile(join(directory, program.id + '.json'), JSON.stringify({ schemaVersion: 1, version, program }) + '\n');
+    }
     await replacePublication(staging, output);
   } finally { await rm(staging, { recursive: true, force: true }); }
 }

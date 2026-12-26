@@ -141,17 +141,32 @@ const providerFields = z.strictObject({
   university: university.optional(),
 });
 export const providerRecord = providerFields.refine(validConflicts(providerFields.shape), conflictError);
+const level = z.enum(['S1', 'S2', 'S3']);
+const programFields = z.strictObject({
+  name: text, universities: z.array(sourceID).min(1), level,
+  subjects: z.array(text).min(1), teachingLanguages: z.array(text).min(1),
+  studyLocations: z.array(sourceID).min(1), verification,
+});
+export const programRecord = programFields.refine(validConflicts(programFields.shape), conflictError);
+export type DegreeProgram = z.infer<typeof programRecord> & { id: string };
+export type PublishedProgram = Omit<DegreeProgram, 'universities'> & {
+  universities: { id: string; name: string }[];
+  admissions: { id: string; name: string }[];
+  scholarships: { id: string; name: string }[];
+};
 const admission = z.strictObject({
+  degreePrograms: z.array(sourceID).optional(),
   name: text, primaryProvider: sourceID, additionalProviders: z.array(sourceID).optional(),
   destinations: z.array(sourceID).min(1), destinationsComplete: z.boolean().default(false),
   eligibleNationalities: z.array(sourceID).optional(),
   description: text, website: httpsURL, verification,
-  levels: z.array(z.enum(['S1', 'S2', 'S3'])).min(1),
+  levels: z.array(level).min(1),
   logo: assetName.optional(),
 });
 export const admissionRecord = admission.refine(validConflicts(admission.shape), conflictError);
 const scholarship = admission.extend({
   funding: text,
+  eligibleFields: z.array(text).min(1).optional(),
   eligibleUniversities: z.array(sourceID).optional(),
   eligibleUniversitiesComplete: z.boolean().default(false),
   relatedAdmissions: z.array(sourceID).optional(),
@@ -174,6 +189,8 @@ export type CatalogSummary = {
 export type CatalogEvidence = {
   kind: 'provider' | 'opportunity';
   rounds?: ApplicationRound[];
+  degreePrograms?: string[];
+  eligibleFields?: string[];
   verification: z.infer<typeof verification>;
   providers: (Provider & { logoPath?: string; countryName?: string })[];
   eligibleUniversities?: { id: string; name: string }[];
