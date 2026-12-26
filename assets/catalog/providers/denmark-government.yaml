@@ -1,0 +1,14 @@
+name: Danish Government
+website: https://studyindenmark.dk/study-options/scholarships
+country: denmark
+description: Funds government scholarships for non-EU/EEA students in Denmark. Danish universities select recipients and administer their awards.
+verification:
+  status: confirmed
+  sourceUrls:
+    - https://studyindenmark.dk/study-options/scholarships
+    - https://www.en.aau.dk/education/apply/master/finance-and-fees
+  officialSourceUrls:
+    - https://studyindenmark.dk/study-options/scholarships
+    - https://www.en.aau.dk/education/apply/master/finance-and-fees
+  lastCheckedAt: 2026-11-24
+  lastVerifiedAt: 2026-11-24
