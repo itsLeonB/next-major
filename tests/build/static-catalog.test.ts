@@ -280,6 +280,61 @@ test('requires conflicting claims to match the disputed field even without a pri
   }
 }));
 
+const clockDate = (time: string) => ({ date: '2030-07-04', time, timeZone: 'Asia/Tokyo' });
+const clockFactCases: [string, string, (time: string) => unknown][] = [
+  ['Round intake', 'studyIntake', clockDate],
+  ['Round window opening', 'applicationWindow.opens', clockDate],
+  ['Round window closing', 'applicationWindow.closes', clockDate],
+  ['Round window', 'applicationWindow', time => ({ opens: clockDate(time) })],
+  ['Round milestone', 'milestones', time => [{ name: 'Review', date: clockDate(time) }]],
+  ['Round milestone period', 'milestones', time => [{ name: 'Review', period: { start: clockDate(time) } }]],
+  ['Route opening', 'opens', clockDate],
+  ['Route deadline', 'deadline', clockDate],
+  ['Route milestone', 'milestones', time => [{ name: 'Review', date: clockDate(time) }]],
+  ['Route milestone period', 'milestones', time => [{ name: 'Review', period: { end: clockDate(time) } }]],
+];
+for (const [name, field, fact] of clockFactCases) {
+  test(`rejects clock-equivalent ${name} claims without replacing the publication`, () => fixture(async (source, output) => {
+    const urls = ['https://a.example/', 'https://b.example/'];
+    const dir = join(source, 'scholarships/chevening/rounds');
+    await mkdir(dir);
+    const write = (second: string) => {
+      const verification = { status: 'conflicting', sourceUrls: urls, officialSourceUrls: urls,
+        conflicts: [{ field, claims: [{ sourceUrl: urls[0], value: fact('09:00') }, { sourceUrl: urls[1], value: fact(second) }] }] };
+      const round = { name: 'Award', officialExistenceSources: urls, verification: provider.verification };
+      return writeFile(join(dir, 'award.yaml'), JSON.stringify(name.startsWith('Route')
+        ? { ...round, routes: [{ id: 'direct', name: 'Direct', verification }] } : { ...round, verification }));
+    };
+    await write('09:00:01');
+    expect((await build(source, output)).code).toBe(0);
+    const previous = await files(output);
+    await write('09:00:00');
+    expect((await build(source, output)).code).not.toBe(0);
+    expect(await files(output)).toEqual(previous);
+  }));
+
+  test(`retains clock-equivalent ${name} facts with original published spelling`, () => fixture(async (source, output) => {
+    const urls = ['https://a.example/', 'https://b.example/'];
+    const dir = join(source, 'scholarships/chevening/rounds');
+    await mkdir(dir);
+    for (const [current, prior] of [['09:00', '09:00:00'], ['09:00:00', '09:00'], ['09:00:01', '09:00:01']]) {
+      const verification = { status: 'conflicting', sourceUrls: urls, officialSourceUrls: urls,
+        conflicts: [{ field, previousValue: fact(prior!), claims: [{ sourceUrl: urls[0], value: fact('09:00') }, { sourceUrl: urls[1], value: fact('09:00:01') }] }] };
+      const owner = field.startsWith('applicationWindow.') ? { applicationWindow: { [field.split('.')[1]!]: fact(current!) } } : { [field]: fact(current!) };
+      const round = { name: 'Award', officialExistenceSources: urls, verification: provider.verification };
+      const record = name.startsWith('Route') ? { ...round, routes: [{ id: 'direct', name: 'Direct', ...owner, verification }] } : { ...round, ...owner, verification };
+      await writeFile(join(dir, 'award.yaml'), JSON.stringify(record));
+      expect((await publishRounds(source, output)).rounds('chevening')[0]).toMatchObject(record);
+      const previous = await files(output);
+      const invalid = { ...verification, conflicts: [{ ...verification.conflicts[0], previousValue: fact('09:00:02') }] };
+      await writeFile(join(dir, 'award.yaml'), JSON.stringify(name.startsWith('Route')
+        ? { ...record, routes: [{ id: 'direct', name: 'Direct', ...owner, verification: invalid }] } : { ...record, verification: invalid }));
+      expect((await build(source, output)).code).not.toBe(0);
+      expect(await files(output)).toEqual(previous);
+    }
+  }));
+}
+
 test('publishes retained Round and Route dates only at their original precision, time and zone', () => fixture(async (source, output) => {
   const urls = ['https://a.example/', 'https://b.example/'];
   const claims = urls.map((sourceUrl, i) => ({ sourceUrl, value: i ? '2030-07-04' : '2030-07-05' }));
