@@ -1,0 +1,117 @@
+name: MAECI Scholarship
+primaryProvider: italy-maeci
+destinations: [italy]
+destinationsComplete: true
+description: Italy's government grants for foreign students and Italian citizens abroad. Apply through Study in Italy and arrange admission separately. This is not Invest Your Talent in Italy.
+website: https://studyinitaly.esteri.it/
+verification:
+  status: confirmed
+  sourceUrls: &official
+    - &call https://www.esteri.it/wp-content/uploads/2026/03/Bando-26-27-ENG.pdf
+    - &list https://www.esteri.it/wp-content/uploads/2026/03/Elenco-dei-paesi-ammissibili-List-of-eligible-countries.pdf
+    - &pisa https://www.unipi.it/en/education/registration/enrolment-and-registration/enrolment-for-international-students/maeci-scholarships/
+    - &cost https://www.unipi.it/en/about-us/international-relations/welcome-services/living-in-pisa/
+  officialSourceUrls: *official
+  lastCheckedAt: 2026-11-23
+  lastVerifiedAt: 2026-11-23
+levels: [S2, S3]
+funding: EUR 10,800 for nine months of degree study in 2026–27, plus health and accident insurance. Universities decide tuition exemptions. Students pay regional fees.
+applicationMethod: separate-application
+sharedFindings:
+  degreeLevel: &degree
+    result: pass
+    confidence: confirmed
+    sources: &rules [{ url: *call, checkedAt: 2026-11-23 }]
+  destinationCountry: *degree
+  nationality:
+    result: pass
+    confidence: confirmed
+    countries: [indonesia]
+    sources:
+      - { url: *list, checkedAt: 2026-11-09 }
+      - { url: *call, checkedAt: 2026-11-23 }
+  noPriorTies:
+    result: pass
+    confidence: confirmed
+    rule: Indonesian citizenship qualifies without prior study or residence abroad. The Italian-only track has separate residence rules.
+    sources: *rules
+  residence:
+    result: pass
+    confidence: assumed
+    rule: Selection follows citizenship on the foreign student route.
+    assumption: The call sets no separate residence test for Indonesian citizens.
+    gap: Check local instructions from the Italian mission.
+    sources: *rules
+  attendance:
+    result: pass
+    confidence: assumed
+    steps:
+      - { name: Study in Italy application, presence: remote }
+      - { name: Selection interview and any admission tests, presence: [indonesia] }
+    assumption: Online filing and selection by the mission for Indonesia suggest applicants can complete selection from Indonesia.
+    gap: Confirm the interview location and any university entrance tests before applying.
+    sources: *rules
+  noDeparture:
+    terms: checked-silence
+    result: pass
+    confidence: assumed
+    assumption: The call requires study in Italy but states no duty to leave after study.
+    gap: Check the award letter. Immigration and work rules are separate.
+    sources: *rules
+studyOptions:
+  - id: pisa-masters
+    roundId: 2026-27
+    routeId: foreign-students
+    degreeLevel: S2
+    destinationCountry: italy
+    subject: Technology
+    teachingLanguage: English
+    sourceUrl: *pisa
+    pastTerms: &past
+      year: 2026
+      assumption: The 2026–27 call is the latest verified basis for this route.
+      gap: Check the next call and country list before applying.
+      sources: *rules
+    findings:
+      subject: &field
+        result: pass
+        confidence: assumed
+        assumption: The call allows English-taught second-cycle degrees without a general field restriction. Pisa lists MAECI tuition relief.
+        gap: Verify the chosen English technology degree at Pisa against the course and enrolment exclusions.
+        sources:
+          - { url: *call, checkedAt: 2026-11-23 }
+          - { url: *pisa, checkedAt: 2026-11-23 }
+      teachingLanguage: *field
+      fullFunding:
+        result: pass
+        confidence: assumed
+        assumption: Pisa waives tuition. After estimated housing, food and required charges, EUR 2,994 remains for other costs over nine months.
+        gap: Check room availability, transport, phone, insurance exclusions and deductions. Other months and renewal are not assured.
+        sources:
+          - { url: *call, checkedAt: 2026-11-23 }
+          - { url: *pisa, checkedAt: 2026-11-23 }
+          - { url: *cost, checkedAt: 2026-11-23 }
+        assessment:
+          place: University of Pisa, Italy
+          period: November 2026 to July 2027
+          currency: EUR
+          stipend: 10800
+          tuition: 0
+          tuitionWaiver: 0
+          housing: 4950
+          livingExcludingHousing: 2700
+          taxes: 140
+          mandatoryFees: 16
+          limits: Net tuition after exemption. Monthly estimates include EUR 450 for a room with utilities, 100 for other housing costs and 300 for food. Count regional tax and stamp duty once. Assumes full instalments and no other taxes.
+  - id: doctorate
+    roundId: 2026-27
+    routeId: foreign-students
+    degreeLevel: S3
+    destinationCountry: italy
+    sourceUrl: *call
+    pastTerms: *past
+    findings:
+      fullFunding:
+        confidence: unknown
+        gap: Check the doctoral institution's tuition exemption and local costs. The Pisa estimate does not apply across Italy.
+        sources: *rules

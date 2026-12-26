@@ -1,0 +1,14 @@
+name: Master of Philosophy in Computer Science and Engineering
+universities: [uni-hong-kong-university-science-technology]
+level: S2
+subjects: [Computer Science and Engineering]
+teachingLanguages: [English]
+studyLocations: [hongkong]
+verification:
+  status: confirmed
+  sourceUrls: &sources
+    - https://prog-crs.hkust.edu.hk/pgprog/2027-28/mphil-phd-cse
+    - https://fytgs.hkust.edu.hk/academics/Academic-Regulations-and-Requirements/Handbook-for-Research-Postgraduate-Studies/curriculum-requirements
+  officialSourceUrls: *sources
+  lastCheckedAt: 2026-12-14
+  lastVerifiedAt: 2026-12-14

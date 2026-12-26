@@ -1,0 +1,81 @@
+name: University of Ulsan MCSL research funding
+primaryProvider: uni-ulsan
+destinations: [korea]
+destinationsComplete: true
+description: Email the Multimedia Communication Systems Laboratory supervisor about communications, networks and machine learning research. The lab asks for a relevant engineering or computing degree and an English test score from international applicants. The university's spring 2027 online application closed on 6 November 2026. This was not a lab funding deadline.
+website: &lab https://mcsl.ulsan.ac.kr/opportunities
+verification:
+  status: confirmed
+  sourceUrls: &urls
+    - *lab
+    - &guide https://grad.ulsan.ac.kr/upload/352/board/2026/10/16/e196a7ac-a52f-413d-9b3b-85bc1c10a857.pdf
+  officialSourceUrls: *urls
+  lastCheckedAt: 2026-12-18
+  lastVerifiedAt: 2026-12-18
+levels: [S2]
+funding: MCSL describes a full scholarship with about KRW 800,000 per month for master's students. The undated offer does not specify tuition coverage, fees, deductions or paid months.
+eligibleUniversities: [uni-ulsan]
+eligibleUniversitiesComplete: true
+applicationMethod: separate-application
+studyOptions:
+  - id: graduate-research
+    degreeLevel: S2
+    destinationCountry: korea
+    studyMode: research
+    subject: Technology
+    teachingLanguage: English
+    sourceUrl: *lab
+    pastTerms:
+      year: 2026
+      assumption: The 2026 application process for spring 2027 is the latest checked international admission route to compare with the undated lab offer.
+      gap: Confirm recruitment and the admission process for the intended intake.
+      sources: &both
+        - { url: *lab, checkedAt: 2026-12-18 }
+        - { url: *guide, checkedAt: 2026-12-18 }
+    findings:
+      degreeLevel: &confirmed { result: pass, confidence: confirmed, sources: *both }
+      destinationCountry: *confirmed
+      studyMode: *confirmed
+      subject: *confirmed
+      teachingLanguage:
+        result: pass
+        confidence: assumed
+        assumption: MCSL recruits computing and engineering graduates with English scores. Ulsan lists English tracks in Electrical Engineering and AI & Computer Engineering.
+        gap: Confirm which English track accepts MCSL researchers and whether all degree requirements are available in English.
+        sources: *both
+      nationality: { countries: [indonesia], result: pass, confidence: confirmed, sources: *both }
+      residence:
+        result: pass
+        confidence: assumed
+        rule: The foreign applicant route tests nationality separately from residence.
+        assumption: Neither the lab invitation nor this international route states a prior residence requirement.
+        gap: Confirm the supervisor's conditions.
+        sources: *both
+      attendance:
+        result: pass
+        confidence: confirmed
+        steps:
+          - { name: Email the supervisor, presence: remote }
+          - { name: Apply online and post originals, presence: remote }
+          - { name: Phone or online interview if required, presence: remote }
+        sources: *both
+      noPriorTies:
+        result: pass
+        confidence: confirmed
+        rule: The applicant and both parents must be foreign nationals without Korean citizenship, including dual citizenship. Indonesian nationality suffices without ties to a third country.
+        sources: *both
+      noDeparture:
+        terms: checked-silence
+        result: pass
+        confidence: assumed
+        assumption: Neither the lab invitation nor the admissions guide states a duty to leave after graduation.
+        gap: Check the lab agreement. Immigration and work permission are separate.
+        sources: *both
+      fullFunding:
+        confidence: unknown
+        gap: Engineering tuition is KRW 5,698,000 per semester before a professor-set waiver. Check the waiver, entrance fee of KRW 775,000, registration, insurance, taxes and duration. A 2026 Ulsan room with weekday lunches and dinners cost about KRW 441,000 monthly, not a full budget. The national KRW 750,000–1,000,000 monthly estimate already includes housing and cannot establish Ulsan costs.
+        sources:
+          - { url: *lab, checkedAt: 2026-12-18 }
+          - { url: *guide, checkedAt: 2026-12-18 }
+          - { url: https://international.ulsan.ac.kr/international/395?action=view&no=279596, checkedAt: 2026-12-18 }
+          - { url: https://www.studyinkorea.go.kr/eng/life/livingExpense.do, checkedAt: 2026-12-18 }

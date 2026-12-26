@@ -11,12 +11,104 @@ verification:
   status: unconfirmed
   sourceUrls:
     - https://www.campusfrance.org/en/france-excellence-eiffel-scholarship-program
-  officialSourceUrls: []
-  lastCheckedAt: 2026-12-03
+    - &rules https://www.campusfrance.org/system/files/medias/documents/2026-10/reglementation_bourse_eiffel_2027_EN.pdf
+    - &faq https://www.utoulouse.fr/france-excellence-eiffel-scholarship/faq-eiffel-scolarship
+  officialSourceUrls: [*rules, *faq]
+  lastCheckedAt: 2026-12-17
 levels:
   - S2
   - S3
 logo: provider-eiffel
-funding: Allowance and supporting services; tuition is not automatically covered
+funding: >-
+  From January 2026, €1,200 a month for a master’s or €2,000 for a doctorate, plus travel, insurance and housing search help.
+  Eiffel does not pay tuition or course fees. A tuition exemption applies to national degrees at qualifying public institutions.
+eligibleFields: [Biology and Health, Ecological Transition, Mathematics and Digital Technology, Engineering Sciences, "French History, Language and Civilization", Law and Political Science, Economics and Management]
 eligibleUniversitiesComplete: false
 applicationMethod: nomination
+studyOptions:
+  - id: digital-technology-2027
+    roundId: '2027'
+    degreeLevel: S2
+    destinationCountry: france
+    subject: Technology
+    teachingLanguage: English
+    sourceUrl: *rules
+    findings:
+      degreeLevel: &scope
+        result: pass
+        confidence: confirmed
+        sources:
+          - &terms { url: *rules, checkedAt: 2026-12-17 }
+      destinationCountry: *scope
+      subject: *scope
+      teachingLanguage:
+        result: pass
+        confidence: assumed
+        assumption: The rules allow digital technology without a language restriction. Grenoble lists English course material for its computer science master’s.
+        gap: Verify teaching language, tuition exemption and nomination with the host. Grenoble is an example, not a confirmed award link.
+        sources:
+          - *terms
+          - url: https://im2ag.univ-grenoble-alpes.fr/formation/offre-de-formation/master-informatique/parcours-master-of-science-in-informatics-at-grenoble-mosig-/master-informatique-parcours-master-of-science-in-informatics-at-grenoble-mosig--111076.kjsp
+            checkedAt: 2026-12-17
+      nationality:
+        countries: [indonesia]
+        result: pass
+        confidence: confirmed
+        sources: &eligibility
+          - *terms
+          - { url: *faq, checkedAt: 2026-12-17 }
+      residence:
+        result: pass
+        confidence: assumed
+        rule: Toulouse excludes master’s applicants already studying in France and French nationals. Applicants must be born after 31 March 1997.
+        assumption: These restrictions concern study and citizenship, not a requirement to live in another country.
+        gap: Check the host’s pre-application rules.
+        sources: *eligibility
+      noPriorTies:
+        result: pass
+        confidence: assumed
+        rule: A French institution must nominate you. Apply separately for admission.
+        assumption: The international nomination rules list no prior foreign degree, citizenship or residence requirement.
+        gap: Check additional host conditions.
+        sources: *eligibility
+      attendance:
+        result: pass
+        confidence: assumed
+        steps:
+          - { name: Host pre-application and institutional nomination, presence: remote }
+        assumption: Toulouse accepts online pre-applications and institutions submit online.
+        gap: Check if your host requires travel for any step. Toulouse closed master’s pre-applications on 15 November 2026.
+        sources:
+          - { url: *faq, checkedAt: 2026-12-17 }
+          - { url: https://www.campusfrance.org/en/node/303563, checkedAt: 2026-12-17 }
+      noDeparture:
+        result: pass
+        confidence: assumed
+        terms: checked-silence
+        assumption: The regulations offer a return ticket within 12 months but do not require departure.
+        gap: The full 2027 candidate declaration was unavailable. Check the signed terms and immigration rules separately.
+        sources: [*terms]
+      fullFunding:
+        result: pass
+        confidence: assumed
+        assumption: The allowance exceeds estimated monthly costs of €1,045.42 outside Paris with exempt tuition and rent at €500.
+        gap: Low-cost rooms are scarce. Check actual rent, deductions, course fees, deposits and costs before arrival.
+        sources:
+          - *terms
+          - { url: https://www.campusfrance.org/system/files/medias/documents/2026-08/Cout_vie_etudiante_en.pdf, checkedAt: 2026-12-17 }
+          - { url: https://www.campusfrance.org/en/guide-scholarship-holder-your-accommodation, checkedAt: 2026-12-17 }
+        assessment:
+          place: France outside Paris
+          period: One month at 2026 rates, annual charges spread over 12 months
+          currency: EUR
+          stipend: 1200
+          tuition: 0
+          tuitionWaiver: 0
+          housing: 500
+          livingExcludingHousing: 520
+          mandatoryFees: 25.42
+          taxes: 0
+          limits: >-
+            Assumes an exempt national degree, no extra fees or taxes and no rise in costs for 2027.
+            Annual charges include €105 CVEC, €100 visa validation and €100 home insurance.
+            Master’s support lasts up to 24 months for first-year entry or 12 for second-year entry.

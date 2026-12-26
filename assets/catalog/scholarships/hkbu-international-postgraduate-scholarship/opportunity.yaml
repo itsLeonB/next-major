@@ -1,0 +1,151 @@
+name: HKBU International Postgraduate Scholarships
+primaryProvider: uni-ror-0145fw131
+destinations: [hongkong]
+destinationsComplete: true
+levels: [S2]
+eligibleUniversities: [uni-ror-0145fw131]
+eligibleUniversitiesComplete: true
+applicationMethod: automatic-consideration
+website: &school https://bus.hkbu.edu.hk/study/international-postgraduate-scholarships.html
+description: >-
+  Apply online to a designated full-time School of Business programme (HK$450 application fee).
+  HKBU automatically considers outstanding applicants from outside Greater China. The School nominates recipients.
+  Applicants need a recognised bachelor’s degree and IELTS or TOEFL evidence if their first degree was not taught in English.
+  The central list names Business Management, Applied Accounting & Finance, Applied Economics, Corporate Governance and Directorship, and Accountancy.
+  FinTech eligibility remains disputed. For September 2027 admission, the registry gives 28 February, but the programme lists non-local deadlines through 7 June.
+  Neither confirms a scholarship deadline.
+funding: Full tuition waiver and HK$100,000 living allowance. HKBU lists no separate housing benefit or fixed quota.
+verification:
+  status: unconfirmed
+  sourceUrls: &sources
+    - *school
+    - &central https://sa.hkbu.edu.hk/en/sfa/scholarships/academic-scholarships/for-postgraduate-students.html
+    - &fintech https://mscfinance-fintech.hkbu.edu.hk/admission/scholarships-financial-subsidy.html
+    - &registry https://ar.hkbu.edu.hk/tpg-admissions/programmes/master-of-science-msc-in-finance-fintech-and-financial-analytics
+    - &summary https://mscfinance-fintech.hkbu.edu.hk/programme-summary.html
+  officialSourceUrls: *sources
+  lastCheckedAt: 2026-11-16
+sharedFindings:
+  degreeLevel: &scope
+    result: pass
+    confidence: confirmed
+    sources:
+      - &list { url: *central, checkedAt: 2026-11-16 }
+  destinationCountry: *scope
+  nationality:
+    countries: [indonesia]
+    result: pass
+    confidence: confirmed
+    sources: &rules
+      - &business { url: *school, checkedAt: 2026-11-16 }
+  residence:
+    result: pass
+    confidence: assumed
+    rule: The School specifies nationality outside Greater China.
+    assumption: The published criteria concern citizenship and do not require residence abroad.
+    gap: Check any programme-specific residence rules.
+    sources: *rules
+  noPriorTies:
+    result: pass
+    confidence: assumed
+    rule: The School requires a recognised degree, not a degree from a specific country.
+    assumption: An Indonesian applicant can meet the listed requirements without other foreign ties.
+    gap: Check the chosen programme’s admission rules.
+    sources: *rules
+  noDeparture:
+    result: pass
+    confidence: assumed
+    terms: checked-silence
+    assumption: Neither the School nor the central award rules state a duty to leave Hong Kong.
+    gap: Full award letters were unavailable. Check immigration and work rules separately.
+    sources: [*business, *list]
+  attendance:
+    result: pass
+    confidence: assumed
+    steps:
+      - { name: Application and any scholarship interview, presence: remote }
+    assumption: The School accepts online applications and describes online scholarship interviews.
+    gap: Check whether programme admission requires a separate visit.
+    sources: *rules
+  fullFunding:
+    confidence: unknown
+    gap: >-
+      Over one year the allowance averages HK$8,333 per month. HKBU estimates HK$8,000–13,000 monthly including shared rent,
+      food and transport. Only the low end fits. Check the rent split, room availability, omitted personal costs, fees,
+      deductions and payment dates. Neither the offer nor the budget establishes a 2027 rate.
+    sources:
+      - *list
+      - { url: https://mscegm.hkbu.edu.hk/admission/faq.html, checkedAt: 2026-11-16 }
+studyOptions:
+  - id: designated-business
+    degreeLevel: S2
+    destinationCountry: hongkong
+    studyMode: coursework
+    subject: Business
+    sourceUrl: *central
+    findings:
+      studyMode: *scope
+      subject: *scope
+  - id: finance-fintech
+    degreeLevel: S2
+    destinationCountry: hongkong
+    studyMode: coursework
+    subject: FinTech
+    teachingLanguage: English
+    sourceUrl: *fintech
+    findings:
+      subject:
+        confidence: conflicting
+        gap: The FinTech page names the scholarship but the central list omits MSc Finance (FinTech and Financial Analytics). Neither dates the award to 2027.
+        sources: &conflict
+          - *list
+          - { url: *fintech, checkedAt: 2026-11-16 }
+      teachingLanguage:
+        confidence: conflicting
+        gap: The registry confirms English for September 2027, not scholarship coverage for that course.
+        sources: [*list, { url: *fintech, checkedAt: 2026-11-16 }, { url: *registry, checkedAt: 2026-11-16 }]
+      studyMode:
+        confidence: conflicting
+        gap: The programme describes a taught master’s but the award list does not include it.
+        sources: [*list, { url: *fintech, checkedAt: 2026-11-16 }, { url: *summary, checkedAt: 2026-11-16 }]
+      attendance:
+        confidence: unknown
+        gap: >-
+          Confirm scholarship designation and the admissions interview format. For September 2027 the registry gives 28 February 2027.
+          The programme lists non-local deadlines of 28 February, 30 April and 7 June 2027 with possible early closure.
+          These are admission dates, not scholarship deadlines.
+        sources:
+          - { url: *registry, checkedAt: 2026-11-16 }
+          - { url: *summary, checkedAt: 2026-11-16 }
+      fullFunding:
+        confidence: conflicting
+        gap: The programme quotes the same waiver and HK$100,000 but HKBU has not resolved whether FinTech qualifies.
+        sources: *conflict
+  - id: accountancy
+    degreeLevel: S2
+    destinationCountry: hongkong
+    studyMode: coursework
+    subject: Accounting
+    sourceUrl: *central
+    findings: &taught { studyMode: *scope, subject: *scope }
+  - id: applied-economics
+    degreeLevel: S2
+    destinationCountry: hongkong
+    studyMode: coursework
+    subject: Economics
+    sourceUrl: *central
+    findings: *taught
+  - id: management
+    degreeLevel: S2
+    destinationCountry: hongkong
+    studyMode: coursework
+    subject: Management
+    sourceUrl: *central
+    findings: *taught
+  - id: applied-finance
+    degreeLevel: S2
+    destinationCountry: hongkong
+    studyMode: coursework
+    subject: Finance
+    sourceUrl: *central
+    findings: *taught

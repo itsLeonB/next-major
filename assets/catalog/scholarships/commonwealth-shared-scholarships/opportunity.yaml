@@ -1,0 +1,53 @@
+name: Commonwealth Shared Scholarships
+primaryProvider: csc
+levels: [S2]
+destinations: [uk]
+destinationsComplete: true
+website: &award https://cscuk.fcdo.gov.uk/scholarships/commonwealth-shared-scholarships-applications/
+description: Apply through CSC Central and separately for admission to an approved full-time UK master’s course. Participating universities nominate candidates. Indonesian citizenship alone does not qualify. Scholars must agree to return home before their student visa expires.
+funding: The 2027/28 call covers approved tuition and return airfare. It quotes a monthly stipend of GBP 1,712 or GBP 2,000 in metropolitan London at rates current when the call appeared. Awards normally last 12 months.
+applicationMethod: nomination
+verification:
+  status: confirmed
+  sourceUrls: [*award]
+  officialSourceUrls: [*award]
+  lastCheckedAt: 2026-11-14
+  lastVerifiedAt: 2026-11-14
+studyOptions:
+  - id: university-nomination-2027-28
+    roundId: 2027-28
+    degreeLevel: S2
+    destinationCountry: uk
+    sourceUrl: *award
+    pastTerms:
+      year: 2026
+      assumption: The December 2026 deadline applied to study starting in 2027. Only that call supports these terms.
+      gap: Check the next call for participating universities and approved courses.
+      sources: &call [{ url: *award, checkedAt: 2026-11-14 }]
+    findings:
+      degreeLevel: &study { confidence: confirmed, result: pass, sources: *call }
+      destinationCountry: *study
+      nationality:
+        confidence: confirmed
+        result: fail
+        countries: [bangladesh, belize, botswana, dominica, eswatini, fiji, gabon, ghana, grenada, guyana, india, jamaica, kenya, kiribati, lesotho, malawi, malaysia, maldives, mauritius, montserrat, mozambique, namibia, nauru, nigeria, pakistan, papuanewguinea, rwanda, sthelena, stlucia, stvincentgrenadines, samoa, sierraleone, solomonislands, southafrica, srilanka, tanzania, gambia, togo, tonga, tuvalu, uganda, vanuatu, zambia]
+        sources: *call
+      residence:
+        confidence: confirmed
+        result: fail
+        rule: Applicants must live permanently in an eligible Commonwealth country. The list excludes Indonesia.
+        sources: *call
+      noPriorTies:
+        confidence: confirmed
+        result: fail
+        rule: An eligible Commonwealth country must grant citizenship or refugee status. An Indonesian citizen with that separate status must also meet the residence rule.
+        sources: *call
+      attendance:
+        confidence: unknown
+        gap: CSC Central takes applications online. Check attendance requirements with the nominating university.
+        sources: *call
+      noDeparture: { confidence: confirmed, result: fail, terms: mandatory, sources: *call }
+      fullFunding:
+        confidence: unknown
+        gap: Check the actual stipend, paid months, fees and taxes against rent and living costs at the chosen university.
+        sources: *call
