@@ -1,0 +1,16 @@
+name: TaiwanICDF 2026
+officialExistenceSources:
+  - &guide https://www.icdf.org.tw/wSite/DownloadFile?type=attach&file=f1784095623279.pdf&realname=2026+TaiwanICDF+Scholarship+Application+Guidebook.+v3.pdf
+verification:
+  status: confirmed
+  sourceUrls:
+    - *guide
+    - &terms https://www.icdf.org.tw/wSite/DownloadFile?file=f1776155153140.pdf&realname=2026+Terms+of+the+Program+and+Program+Advisory.pdf&type=attach
+  officialSourceUrls: [*guide, *terms]
+  lastCheckedAt: 2026-11-16
+applicationWindow:
+  opens: 2025-12-01
+  closes: 2026-03-15
+eligibility: Indonesia appears on the country list for graduate study. Applicants must meet country and university rules. TaiwanICDF requires recipients to agree to return home after study.
+selectionProcess: Apply online to TaiwanICDF for one program and separately to the university by its deadline. Submit documents to the local Taiwan mission if required.
+funding: TaiwanICDF covers tuition, credit fees, required dormitory housing, insurance, textbooks and travel. Monthly allowances are TWD 18,000 for a master’s and TWD 20,000 for a doctorate.
