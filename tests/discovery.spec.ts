@@ -1,19 +1,25 @@
-import { expect } from '@playwright/test';
+import { expect, type Page } from '@playwright/test';
 import { catalogReady, test } from './fixtures/public/fixtures';
-import { catalog, listings, destinations as countriesOf } from './fixtures/public/catalog';
-import countries from '../assets/countries.json' with { type: 'json' };
+import { comparison, japanMasters, listings, usa } from './fixtures/public/catalog';
 
+async function expectPage(page: Page, names: string[]) {
+  const cards = page.getByRole('article');
+  await expect(cards).toHaveCount(names.length);
+  for (const [index, name] of names.entries()) {
+    await expect(cards.nth(index)).toHaveAccessibleName(name);
+    await expect(cards.nth(index)).toBeVisible();
+  }
+}
 
 for (const lang of ['en'] as const) {
-  test('the public Catalog paginates approved YAML listings: ' + lang, async ({ page }) => {
+  test('the public Catalog paginates the fixture YAML listings: ' + lang, async ({ page }) => {
     await page.goto('/explore?lang=' + lang);
     await catalogReady(page);
     await expect(page.getByRole('status').first()).toHaveText(`${listings.length} opportunities`);
-    const firstPage = listings.slice(0, 12);
-    await expect(page.getByRole('article')).toHaveCount(firstPage.length);
-    for (const source of firstPage) await expect(page.getByRole('article', { name: source.name, exact: true })).toBeVisible();
-    await page.getByRole('button', { name: 'Next', exact: true }).click();
-    for (const source of listings.slice(12, 24)) await expect(page.getByRole('article', { name: source.name, exact: true })).toBeVisible();
+    for (let offset = 0; offset < listings.length; offset += 12) {
+      if (offset) await page.getByRole('button', { name: 'Next', exact: true }).click();
+      await expectPage(page, listings.slice(offset, offset + 12));
+    }
   });
   for (const viewport of [{ width: 1440, height: 900 }, { width: 390, height: 844 }]) {
     test(`search, filters, ranking order and reset: ${lang}-${viewport.width}`, async ({ page }) => {
@@ -37,12 +43,10 @@ for (const lang of ['en'] as const) {
       await page.getByLabel('Degree level', { exact: true }).selectOption('S2');
       await page.getByLabel('Sort results', { exact: true }).selectOption('qs');
       await page.getByRole('button', { name: 'Apply filters', exact: true }).click();
-      const expected = listings.filter(p => countriesOf(p).includes('japan') && p.levels.some(level => level === 'S2')).sort((a,b) => ((('qsRankNumber' in a ? a.qsRankNumber : Infinity) ?? Infinity) - (('qsRankNumber' in b ? b.qsRankNumber : Infinity) ?? Infinity)) || a.name.localeCompare(b.name, 'en-GB'));
-      await expect(page.getByRole('status')).toHaveText(`${expected.length} opportunities`);
+      await expect(page.getByRole('status')).toHaveText(`${japanMasters.length} opportunities`);
       await expect(filter).toBeFocused();
       await expect(filter).toHaveAttribute('aria-expanded', 'false');
-      await expect(page.getByRole('article')).toHaveCount(Math.min(expected.length, 12));
-      await expect(page.getByRole('article').first()).toHaveAccessibleName(expected[0]!.name);
+      await expectPage(page, japanMasters);
       await expect(page.locator('[aria-live=polite]').last()).toContainText('Filters applied.');
       await page.getByRole('button', { name: 'Remove filter ' + 'Japan', exact: true }).click();
       await expect(filter).toBeFocused();
@@ -60,33 +64,32 @@ for (const lang of ['en'] as const) {
       await page.setViewportSize(viewport);
       await page.goto('/explore?lang=' + lang);
       await catalogReady(page);
-      const choices = listings.slice(0, 4);
-      const checkbox = (id: string) => page.getByRole('article', { name: listings.find(p => p.id === id)!.name, exact: true }).getByRole('checkbox');
-      await checkbox(choices[0]!.id).focus(); await page.keyboard.press('Space');
+      const checkbox = (name: string) => page.getByRole('article', { name, exact: true }).getByRole('checkbox');
+      const [first, second, third, fourth] = listings;
+      await checkbox(first!).focus(); await page.keyboard.press('Space');
       const tray = page.getByRole('complementary', { name: 'Comparison selection' });
       await expect(tray.getByRole('button', { name: 'Compare', exact: true })).toBeDisabled();
-      await checkbox(choices[1]!.id).check(); await checkbox(choices[2]!.id).check();
-      await checkbox(choices[3]!.id).click();
-      await expect(checkbox(choices[3]!.id)).not.toBeChecked();
+      await checkbox(second!).check(); await checkbox(third!).check();
+      await checkbox(fourth!).click();
+      await expect(checkbox(fourth!)).not.toBeChecked();
       await expect(page.getByRole('alert')).toHaveText('Choose up to 3 opportunities to keep the comparison clear.');
       await page.getByRole('button', { name: 'Next', exact: true }).click();
       await expect(page.getByRole('region', { name: 'Study opportunities' })).toBeFocused();
       await page.getByRole('button', { name: 'Previous', exact: true }).click();
-      await expect(checkbox(choices[0]!.id)).toBeChecked();
+      await expect(checkbox(first!)).toBeChecked();
       const compare = tray.getByRole('button', { name: 'Compare (3)', exact: true });
       await compare.focus(); await page.keyboard.press('Enter');
       const dialog = page.getByRole('dialog');
       await expect(dialog.getByRole('heading', { name: 'More informed choices.', exact: true })).toBeFocused();
-      for (const source of choices.slice(0,3)) {
+      for (const source of comparison) {
         await expect(dialog.getByRole('columnheader', { name: source.name })).toBeVisible();
-        const content = source;
-        await expect(dialog.getByRole('cell', { name: content.funding, exact: true })).toBeVisible();
+        await expect(dialog.getByRole('cell', { name: source.funding, exact: true })).toBeVisible();
         await expect(dialog.getByRole('link', { name: new RegExp(source.name.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')) })).toHaveAttribute('href', source.url);
       }
       await page.keyboard.press('Escape'); await expect(compare).toBeFocused();
       await tray.getByRole('button', { name: 'Clear comparison selection', exact: true }).click();
       await expect(tray).not.toBeVisible(); await expect(page.getByRole('searchbox')).toBeFocused();
-      await expect(checkbox(choices[0]!.id)).not.toBeChecked();
+      await expect(checkbox(first!)).not.toBeChecked();
     });
 
     test(`destinations and every sort remain public: ${lang}-${viewport.width}`, async ({ page }) => {
@@ -98,19 +101,15 @@ for (const lang of ['en'] as const) {
       const destinations = page.getByRole('button', { name: 'Destinations', exact: true });
       await destinations.click();
       const dialog = page.getByRole('dialog');
-      await expect(dialog.getByRole('heading', { level: 3 })).toHaveCount(new Set(catalog.flatMap(countriesOf)).size);
-      await dialog.getByRole('button').filter({ has: page.getByRole('heading', { name: (countries.usa.en), exact: true }) }).click();
-      const expected = listings.filter(p => countriesOf(p).includes('usa'));
-      await expect(page.getByRole('status')).toContainText(String(expected.length));
+      await expect(dialog.getByRole('heading', { level: 3 })).toHaveCount(13);
+      await dialog.getByRole('button').filter({ has: page.getByRole('heading', { name: 'United States', exact: true }) }).click();
+      await expect(page.getByRole('status')).toHaveText('4 opportunities');
       await expect(page.getByRole('main')).toBeFocused();
       for (const sort of ['name','the','qs','recommended'] as const) {
         await page.getByRole('button', { name: 'Filters', exact: true }).click();
         await page.getByLabel('Sort results', { exact: true }).selectOption(sort);
         await page.getByRole('button', { name: 'Apply filters', exact: true }).click();
-        const rank = (p: typeof expected[number]) => sort === 'the' ? ('theRankNumber' in p ? p.theRankNumber : Infinity) ?? Infinity : ('qsRankNumber' in p ? p.qsRankNumber : Infinity) ?? Infinity;
-        const ordered = sort === 'recommended' ? expected : [...expected].sort((a,b) => (sort === 'name' ? 0 : rank(a) - rank(b)) || a.name.localeCompare(b.name, 'en-GB'));
-        await expect(page.getByRole('article').first()).toHaveAccessibleName(ordered[0]!.name);
-        for (const source of ordered.slice(0,12)) await expect(page.getByRole('article', { name: source.name, exact: true })).toBeVisible();
+        await expectPage(page, usa[sort]);
       }
       await page.getByRole('article').first().getByRole('button', { name: /^Save / }).click();
       await expect(page.getByRole('dialog')).toContainText('Sign in with an email code');
@@ -120,22 +119,21 @@ for (const lang of ['en'] as const) {
 
     test(`university rankings, unknown levels, official links and source notes: ${lang}-${viewport.width}`, async ({ page }) => {
       await page.setViewportSize(viewport);
-      const source = listings.find(p => p.id === 'oxford-university')!;
-      const text = source;
+      const source = { name: 'University of Oxford', summary: 'Explore graduate study at Oxford.', url: 'https://www.ox.ac.uk/admissions' };
       await page.goto('/explore?' + new URLSearchParams({ lang, q: source.name }));
       await catalogReady(page);
       const card = page.getByRole('article', { name: source.name, exact: true });
       await expect(card).toContainText('Check study levels with the university');
       await card.getByRole('button', { name: 'View details', exact: true }).click();
       const dialog = page.getByRole('dialog');
-      await expect(dialog.getByText(text.summary, { exact: true })).toBeVisible();
+      await expect(dialog.getByText(source.summary, { exact: true })).toBeVisible();
       await expect(dialog).toContainText('University of Oxford');
       await expect(dialog.getByRole('link', { name: 'Provider website', exact: true })).toHaveAttribute('href', source.url);
       const link = dialog.getByRole('link', { name: 'Official website', exact: true });
       await expect(link).toHaveAttribute('href', source.url); await expect(link).toHaveAttribute('target', '_blank');
       await expect(link).toHaveAttribute('rel', 'noopener noreferrer');
-      if (source.qsSource) await expect(dialog.getByRole('link', { name: /QS World University Rankings/ })).toHaveAttribute('href', source.qsSource!);
-      if (source.theSource) await expect(dialog.getByRole('link', { name: /Times Higher Education World University Rankings/ })).toHaveAttribute('href', source.theSource!);
+      await expect(dialog.getByRole('link', { name: /QS World University Rankings/ })).toHaveAttribute('href', 'https://ranking.example/qs/4');
+      await expect(dialog.getByRole('link', { name: /Times Higher Education World University Rankings/ })).toHaveAttribute('href', 'https://ranking.example/the/1');
     });
   }
 }
@@ -171,8 +169,7 @@ test('route validation handles malformed inputs, unknown countries, page limits 
   await expect(page.getByRole('status')).toHaveText('0 opportunities');
   await page.goto('/explore?lang=en&page=100000');
   const last = listings.slice(Math.floor((listings.length - 1) / 12) * 12);
-  await expect(page.getByRole('article')).toHaveCount(last.length);
-  for (const p of last) await expect(page.getByRole('article', { name: p.name, exact: true })).toBeVisible();
+  await expectPage(page, last);
   await expect(page.getByRole('button', { name: 'Next', exact: true })).toBeDisabled();
   await page.goto('/explore?lang=en&page=NaN&q=' + 'x'.repeat(251));
   await expect(page.getByRole('status')).toHaveText(`${listings.length} opportunities`);

@@ -1,9 +1,10 @@
 import assert from 'node:assert/strict';
 import { cp, readFile, readdir, rename, writeFile } from 'node:fs/promises';
-import { resolve, join } from 'node:path';
+import { basename, resolve, join } from 'node:path';
 import { tmpdir } from 'node:os';
 import type { Server } from 'node:http';
 import { createD1Control, type PublicationMode } from '../d1-control';
+import { seedCatalog } from './seed';
 import { parseArgs } from './arguments';
 import { Miniflare, Log, LogLevel, Response, convertV4MiniflareOptions } from 'miniflare';
 import { withBuildWorkspace } from '../../build/workspace';
@@ -23,7 +24,6 @@ await withBuildWorkspace(async scratch => {
     PATH: process.env.PATH!, TMPDIR: tmpdir(), HOME: join(scratch, 'home'), CI: '1', WRANGLER_SEND_METRICS: 'false',
     PLAYWRIGHT_BROWSERS_PATH: process.env.PLAYWRIGHT_BROWSERS_PATH!,
     NEXTMAJOR_FIXTURE_SOCKET: join(scratch, 'control.sock'),
-    NEXTMAJOR_PUBLIC_INDEX: join(scratch, '.output/client/assets/catalog/v1/discovery.json'),
     NEXTMAJOR_PUBLIC_RESULTS: join(scratch, 'results'), NEXTMAJOR_NORMAL_PORT: String(options.port),
   };
   async function command(args: string[], cwd = process.cwd()) {
@@ -39,18 +39,13 @@ await withBuildWorkspace(async scratch => {
   try {
     const config = features ? 'tests/fixtures/clerk-mock/vite.mock.ts' : 'tests/fixtures/public/vite.normal.ts';
     if (features) {
-      await cp('tests/fixtures/catalog-rounds/admissions', join(scratch, 'assets/catalog/admissions'), { recursive: true });
+      await seedCatalog(scratch, true);
       await cp('tests/fixtures/calendar-download', join(scratch, 'assets/catalog'), { recursive: true });
       for (const path of ['tests/fixtures/clerk-mock', 'tests/fixtures/download']) {
         await cp(path, join(scratch, path), { recursive: true });
       }
     } else {
       await cp(config, join(scratch, config));
-      await cp('tests/fixtures/catalog-rounds', join(scratch, 'assets/catalog'), { recursive: true });
-      await cp('tests/fixtures/degree-programs', join(scratch, 'assets/catalog'), { recursive: true });
-      await cp('tests/fixtures/funding', join(scratch, 'assets/catalog'), { recursive: true });
-      await cp('tests/fixtures/study-matches', join(scratch, 'assets/catalog'), { recursive: true });
-      await cp('tests/fixtures/study-options', join(scratch, 'assets/catalog'), { recursive: true });
     }
     const port = options.port;
     const output = join(scratch, '.output');
@@ -77,11 +72,19 @@ await withBuildWorkspace(async scratch => {
     if (features) {
       const target = 'assets/catalog/scholarships/chevening';
       const file = join(scratch, target, 'opportunity.yaml');
-      await writeFile(file, (await readFile(file, 'utf8')).replace('name: Chevening Scholarship', 'name: Reviewed Chevening'));
+      const original = await readFile(file, 'utf8');
+      await writeFile(file, original.replace('Chevening Scholarship', 'Reviewed Chevening'));
       workers.push(await build('update'));
       await rename(join(scratch, target), join(scratch, 'removed'));
       workers.push(await build('retire'));
-      await cp(target, join(scratch, target), { recursive: true });
+      await rename(join(scratch, 'removed'), join(scratch, target));
+      await writeFile(file, original);
+    } else {
+      // Only the transfer spec switches to the unmodified Catalog. Playwright accepts file suffixes.
+      if (!options.files.length || options.files.some(file => 'scholarship-transfer.spec.ts'.endsWith(basename(file)))) {
+        workers.push(await build('catalog'));
+      }
+      await seedCatalog(scratch, false);
     }
     workers.unshift(await build('restore'));
     // Exercise actual workerd outbound dispatch without making an HTTP request.

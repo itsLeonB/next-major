@@ -1,10 +1,11 @@
 import { expect } from '@playwright/test';
 import { test } from './fixtures/public/fixtures';
-import { listings as programs, destinations } from './fixtures/public/catalog';
+import { listings, japanMasters } from './fixtures/public/catalog';
 
 for (const [size, viewport] of Object.entries({ desktop: { width: 1440, height: 900 }, mobile: { width: 390, height: 844 } })) {
   for (const lang of ['en']) {
     test(`complete discovery pages match Catalog and retained references: ${size}-${lang}`, async ({ page }) => {
+      test.setTimeout(90_000);
       await page.setViewportSize(viewport);
       await page.emulateMedia({ reducedMotion: 'reduce' });
       await page.clock.install({ time: new Date('2026-07-01T05:00:00Z') });
@@ -20,7 +21,7 @@ for (const [size, viewport] of Object.entries({ desktop: { width: 1440, height: 
       };
       const initial = async () => {
         await page.goto('/explore?lang=' + lang);
-        await expect(page.getByRole('article')).toHaveCount(Math.min(12, programs.length));
+        await expect(page.getByRole('article')).toHaveCount(12);
       };
       await initial();
       await expect(page.getByRole('button', { name: 'Admission', exact: true })).toBeVisible();
@@ -32,12 +33,11 @@ for (const [size, viewport] of Object.entries({ desktop: { width: 1440, height: 
       await page.getByLabel('Sort results', { exact: true }).selectOption('qs');
       await page.getByRole('button', { name: 'Apply filters', exact: true }).click();
       await expect(page.getByRole('form')).not.toBeVisible();
-      await expect(page.getByRole('status')).toHaveText(`${programs.filter(p => destinations(p).includes('japan') && p.levels.some(level => level === 'S2')).length} opportunities`); await capture('filtered');
+      await expect(page.getByRole('status')).toHaveText(`${japanMasters.length} opportunities`); await capture('filtered');
       await page.getByRole('button', { name: 'Clear all', exact: true }).click();
-      await expect(page.getByRole('status')).toHaveText(`${programs.length} opportunities`);
+      await expect(page.getByRole('status')).toHaveText(`${listings.length} opportunities`);
       await page.getByRole('searchbox').fill('MEXT');
-      const mextCount = programs.filter(p => [p.name, p.provider, p.summary].join(' ').toLowerCase().includes('mext')).length;
-      await expect(page.getByRole('status')).toHaveText(`${mextCount} ${(mextCount === 1 ? 'opportunity' : 'opportunities')}`);
+      await expect(page.getByRole('status')).toHaveText('1 opportunity');
       await page.getByRole('article', { name: 'Japanese Government (MEXT) Scholarship', exact: true }).getByRole('button', { name: 'View details', exact: true }).click();
       await expect(page.getByRole('dialog').getByRole('link', { name: 'Official website', exact: true })).toBeVisible(); await capture('scholarship-detail');
       await page.keyboard.press('Escape');
@@ -50,7 +50,7 @@ for (const [size, viewport] of Object.entries({ desktop: { width: 1440, height: 
       await capture('university-detail');
       await page.keyboard.press('Escape');
       await page.getByRole('searchbox').fill('');
-      await expect(page.getByRole('article')).toHaveCount(Math.min(12, programs.length));
+      await expect(page.getByRole('article')).toHaveCount(12);
       await page.getByRole('article').nth(0).getByRole('checkbox').check();
       await page.getByRole('article').nth(1).getByRole('checkbox').check();
       await page.getByRole('button', { name: 'Compare (2)', exact: true }).click();

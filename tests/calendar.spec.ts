@@ -1,19 +1,37 @@
 import { expect } from '@playwright/test';
 import { catalogReady, test } from './fixtures/public/fixtures';
-import calendar from '../docs/research/catalog-archive/calendar_events.json' with { type: 'json' };
-import programs from '../docs/research/catalog-archive/programs.json' with { type: 'json' };
+const registration = 'KIP Kuliah — account registration';
+const snbp = 'KIP Kuliah — SNBP route selection';
+const utbk = 'KIP Kuliah — UTBK-SNBT route selection';
+const lpdp = 'LPDP — second-round applications';
+const teladan = 'TELADAN 2027 — applications';
+const prerequisite = 'SI — master’s application before scholarship';
+const deadline = 'CSC submission deadline (end of day in Beijing)';
+const kipUrl = 'https://kip-kuliah.kemdiktisaintek.go.id/';
+const lpdpUrl = 'https://lpdp.kemenkeu.go.id/beasiswa/kebijakan-umum/';
+const sources: Record<string, string> = {
+  [registration]: kipUrl, [snbp]: kipUrl, [utbk]: kipUrl, [lpdp]: lpdpUrl,
+  [deadline]: 'https://www.isd.pku.edu.cn/en/detail.php?id=819',
+  [teladan]: 'https://www.tanotofoundation.org/teladan-2027/',
+  [prerequisite]: 'https://study.example/si', 'SI Global Professionals — scholarship applications': 'https://study.example/si',
+  'Summer Award applications': 'https://study.example/summer', 'September Award applications': 'https://study.example/september',
+  'Winter Award applications': 'https://study.example/winter', 'Year End Award applications': 'https://study.example/year-end',
+  'Spring Award applications': 'https://study.example/spring', 'Eiffel submission deadline': 'https://study.example/eiffel',
+  Interview: 'https://study.example/atlas',
+};
+const april = [registration, utbk];
+
 for (const lang of ['en'] as const) {
   test('public Calendar reads sourced dates without PDF estimates: ' + lang, async ({ page }) => {
     await page.clock.install({ time: new Date('2026-12-03T05:00:00Z') });
     await page.goto('/calendar?lang=' + lang + '&year=2026&month=4');
     await expect(page.getByRole('heading', { name: 'Calendar', exact: true })).toBeVisible();
-    const expected = calendar.filter(event => event.kind === 'official' && event.start! <= '2026-04-30' && event.end! >= '2026-04-01');
-    await expect(page.getByRole('article')).toHaveCount(expected.length);
-    for (const source of expected) {
-      const card = page.getByRole('article', { name: source.title['en'], exact: true });
+    await expect(page.getByRole('article')).toHaveCount(april.length);
+    for (const name of april) {
+      const card = page.getByRole('article', { name, exact: true });
       await expect(card).toContainText('KIP Kuliah 2026');
-      await expect(card.getByRole('button', { name: programs.find(p => p.id === source.programId)!.name, exact: true })).toBeVisible();
-      await expect(card.getByRole('link', { name: 'Check official source (new tab)' })).toHaveAttribute('href', source.sourceUrl);
+      await expect(card.getByRole('button', { name: 'KIP Kuliah', exact: true })).toBeVisible();
+      await expect(card.getByRole('link', { name: 'Check official source (new tab)' })).toHaveAttribute('href', kipUrl);
       await expect(card.getByText('Past', { exact: true })).toBeVisible();
     }
     await page.getByRole('button', { name: 'Next month' }).click();
@@ -34,8 +52,7 @@ for (const lang of ['en'] as const) {
     await page.getByRole('button', { name: 'Apply filters', exact: true }).click();
     await expect(filters).toBeFocused();
     await expect(page.getByRole('status')).toContainText('Filters applied.');
-    const source = calendar.filter(event => programs.find(p => p.id === event.programId)?.country === 'indonesia' && (event.kind === 'official' && event.start! <= '2026-04-30' && event.end! >= '2026-04-01'));
-    await expect(page.getByRole('article')).toHaveCount(source.length);
+    await expect(page.getByRole('article')).toHaveCount(april.length);
     await page.getByRole('button', { name: 'Remove filter Indonesia', exact: true }).click();
     await expect(filters).toBeFocused();
     const input = page.getByRole('searchbox');
@@ -43,7 +60,7 @@ for (const lang of ['en'] as const) {
     await expect(page.getByRole('article')).toHaveCount(2);
     await page.getByRole('button', { name: '7 Apr 2026, 2 dated events', exact: true }).click();
     await expect(page.getByRole('article')).toHaveCount(2);
-    for (const event of source) await expect(page.getByRole('article', { name: event.title.en })).toBeVisible();
+    for (const name of april) await expect(page.getByRole('article', { name, exact: true })).toBeVisible();
     await page.getByRole('button', { name: 'Show full month', exact: true }).click();
     await expect(page.getByRole('heading', { name: 'April 2026', exact: true })).toBeFocused();
     await page.getByRole('button', { name: 'Clear filters', exact: true }).click();
@@ -58,30 +75,32 @@ for (const lang of ['en'] as const) {
 test('only supported schedules appear in their original months and years', async ({ page }) => {
   await page.clock.install({ time: new Date('2026-12-03T05:00:00Z') });
   await page.goto('/calendar?lang=en&year=2026&month=1');
-  const seen = new Set<string>();
-  for (const year of [...new Set(calendar.map(event => event.year))]) {
-    await page.getByLabel('Year', { exact: true }).selectOption(String(year));
-    for (let month = 1; month <= 12; month++) {
-    await page.getByLabel('Month', { exact: true }).selectOption(String(month));
-    const prefix = `${year}-${String(month).padStart(2, '0')}`;
-    const expected = calendar.filter(event => event.kind === 'official' && event.start! <= prefix + '-31' && (event.end || event.start)! >= prefix + '-01');
-    const pkuDeadline = prefix === '2026-03';
-    await expect(page.getByRole('article')).toHaveCount(expected.length + Number(pkuDeadline));
-    if (pkuDeadline) {
-      const card = page.getByRole('article', { name: 'CSC submission deadline (end of day in Beijing)', exact: true });
-      await expect(card).toContainText('17 Mar 2026');
-      await expect(card).toContainText('Checked 29 Nov 2026');
-      await expect(card.getByRole('link', { name: 'Check official source (new tab)' })).toHaveAttribute('href', 'https://www.isd.pku.edu.cn/en/detail.php?id=819');
-    }
-    for (const source of expected) {
-      seen.add(source.id);
-      const card = page.getByRole('article', { name: source.title.en, exact: true });
-      await expect(card.getByRole('link', { name: 'Check official source (new tab)' })).toHaveAttribute('href', source.sourceUrl);
-      await expect(card).toContainText('3 Dec 2026');
+  const yearEnd = 'Year End Award applications';
+  const schedule: Record<string, string[][]> = {
+    2026: [
+      [], [registration, snbp], [registration, utbk, deadline], april, [registration], [registration, lpdp],
+      [registration, lpdp, teladan], [registration, teladan, 'Summer Award applications'],
+      [registration, teladan, 'September Award applications'], [registration, prerequisite],
+      [registration, prerequisite, 'Winter Award applications'], [prerequisite, yearEnd],
+    ],
+    2027: [
+      [prerequisite, yearEnd, 'Eiffel submission deadline'], [yearEnd, 'SI Global Professionals — scholarship applications'],
+      [yearEnd, 'Spring Award applications'], ['Interview'], [], [], [], [], [], [], [], [],
+    ],
+  };
+  for (const [year, months] of Object.entries(schedule)) {
+    await page.getByLabel('Year', { exact: true }).selectOption(year);
+    for (const [index, names] of months.entries()) {
+      await page.getByLabel('Month', { exact: true }).selectOption(String(index + 1));
+      await expect(page.getByRole('article')).toHaveCount(names.length);
+      for (const name of names) {
+        const card = page.getByRole('article', { name, exact: true });
+        await expect(card.getByRole('link', { name: 'Check official source (new tab)' })).toHaveAttribute('href', sources[name]!);
+        await expect(card).toContainText(name === deadline ? 'Checked 29 Nov 2026' : '3 Dec 2026');
+        if (name === deadline) await expect(card).toContainText('17 Mar 2026');
+      }
     }
   }
-  }
-  expect([...seen].sort()).toEqual(calendar.filter(event => event.kind === 'official').map(event => event.id).sort());
 });
 
 test('Calendar and related Opportunity entry points use the integrated public detail and login gate', async ({ page }) => {
@@ -99,7 +118,7 @@ test('Calendar and related Opportunity entry points use the integrated public de
   const card = page.getByRole('article').first();
   const trigger = card.getByRole('button', { name: 'Opportunity details', exact: true });
   await trigger.focus(); await page.keyboard.press('Enter');
-  await expect(page.getByRole('dialog').getByRole('link', { name: 'Official website', exact: true })).toHaveAttribute('href', programs.find(p => p.id === 'lpdp')!.url);
+  await expect(page.getByRole('dialog').getByRole('link', { name: 'Official website', exact: true })).toHaveAttribute('href', lpdpUrl);
   await page.keyboard.press('Escape'); await expect(trigger).toBeFocused();
   await card.getByRole('button', { name: 'Save', exact: true }).click();
   await expect(page.getByRole('dialog')).toContainText('Sign in with an email code');
@@ -128,7 +147,7 @@ test('English-only preferences and app motion retain the selected public Calenda
 test('local midnight updates source status on the next interaction, without changing source dates', async ({ page }) => {
   await page.clock.install({ time: new Date('2026-07-31T16:59:00Z') });
   await page.goto('/calendar?lang=en&year=2026&month=7&q=LPDP');
-  const card = page.getByRole('article', { name: calendar.find(event => event.id === 'lpdp-round2-2026')!.title.en, exact: true });
+  const card = page.getByRole('article', { name: lpdp, exact: true });
   await expect(card).toContainText('Includes today');
   await page.clock.setSystemTime(new Date('2026-07-31T17:01:00Z'));
   await page.getByRole('button', { name: 'Official', exact: true }).click();

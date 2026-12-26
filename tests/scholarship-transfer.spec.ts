@@ -1,5 +1,9 @@
 import { expect } from '@playwright/test';
 import { test } from './fixtures/public/fixtures';
+import { publish } from './fixtures/public/control';
+
+test.beforeAll(async () => { await publish('catalog'); });
+test.afterAll(async () => { await publish('restore'); });
 
 test('ADB–JSP remains available to browse but fails the departure filter', async ({ page }) => {
   const search = '/explore?type=scholarship&q=ADB';

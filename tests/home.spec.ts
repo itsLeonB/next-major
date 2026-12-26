@@ -1,6 +1,5 @@
 import { expect } from '@playwright/test';
 import { test } from './fixtures/public/fixtures';
-import { catalog, destinations } from './fixtures/public/catalog';
 
 test('public Home has all destinations without a Catalog server request', async ({ page }) => {
   const calls: string[] = [];
@@ -11,8 +10,7 @@ test('public Home has all destinations without a Catalog server request', async 
   await expect(page.getByRole('status').filter({ hasText: 'Loading more destinations…' })).toHaveCount(0);
   await page.getByRole('button', { name: 'Explore all destinations', exact: true }).click();
   await expect(page.getByRole('dialog')).toContainText('United Kingdom');
-  const uk = catalog.filter(item => destinations(item).includes('uk')).length;
-  await expect(page.getByRole('dialog').getByRole('button').filter({ hasText: 'United Kingdom' })).toContainText(uk + ' opportunities to explore');
+  await expect(page.getByRole('dialog').getByRole('button').filter({ hasText: 'United Kingdom' })).toContainText('18 opportunities to explore');
   await page.keyboard.press('Escape');
   await page.getByRole('button', { name: 'View achievements', exact: true }).click();
   await expect(page.getByRole('dialog')).toBeVisible();
