@@ -1,0 +1,57 @@
+name: CityUHK MAIS Entrance Scholarship
+primaryProvider: uni-city-university-hong-kong-cityuhk
+levels: [S2]
+destinations: [hongkong]
+destinationsComplete: true
+eligibleUniversities: [uni-city-university-hong-kong-cityuhk]
+eligibleUniversitiesComplete: true
+eligibleFields: [International Studies]
+website: &source https://www.cityu.edu.hk/pia/page.aspx?p=MA_IS
+description: The Department of Public and International Affairs automatically considers new international MA in International Studies applicants. It excludes Mainland China, Hong Kong, Macau and Taiwan. Admission and a CGPA of at least 3.2/4 or equivalent are required. Financial need may count. The degree focuses on politics and governance, not Technology. The department does not name the electives.
+funding: Up to two awards of HKD 50,000–100,000 each offset part of tuition. The department decides the allocation. Housing and living support remain unknown.
+applicationMethod: automatic-consideration
+verification:
+  status: confirmed
+  sourceUrls: &official
+    - *source
+    - &notice https://www.linkedin.com/posts/cityu-pia_cityuhk-cityuhkpia-mais-activity-7426440993714884608-mCd9
+    - &list https://www.cityu.edu.hk/sds/-/media/project/cityuhk/admin-department/sds/files/slr/scholarship/scholarship_internship_list_2026.pdf?rev=bc24d0e5d3f945f0a8f539ee222c0a9f
+  officialSourceUrls: *official
+  lastCheckedAt: 2026-12-11
+  lastVerifiedAt: 2026-12-11
+studyOptions:
+  - id: mais
+    degreeLevel: S2
+    destinationCountry: hongkong
+    roundId: nomination-2026-27
+    sourceUrl: *source
+    pastTerms:
+      year: 2026
+      assumption: The 2026 admission notice and department page agree on the maximum. CityUHK listed MAIS nominations for 2026/27.
+      gap: The 31 March 2026 deadline concerned admission. Check the next intake and allocation.
+      sources:
+        - { url: *source, checkedAt: 2026-12-10 }
+        - { url: *notice, checkedAt: 2026-12-10 }
+        - { url: *list, checkedAt: 2026-12-11 }
+    findings:
+      degreeLevel: &study
+        result: pass
+        confidence: confirmed
+        sources: &terms
+          - { url: *source, checkedAt: 2026-12-10 }
+      destinationCountry: *study
+      subject:
+        result: fail
+        confidence: confirmed
+        sources: *terms
+      nationality:
+        confidence: unknown
+        gap: Indonesia is not among the four exclusions. Check how the department defines international status for Indonesian applicants.
+        sources: *terms
+      noDeparture:
+        confidence: unknown
+        gap: Check the award agreement for departure obligations.
+      fullFunding:
+        confidence: unknown
+        gap: The partial tuition offset lacks a matching tuition figure and a Hong Kong budget for the same period.
+        sources: *terms
