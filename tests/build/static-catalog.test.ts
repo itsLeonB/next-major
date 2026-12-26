@@ -1,5 +1,5 @@
 import { expect, test } from 'bun:test';
-import { cp, mkdtemp, mkdir, readFile, readdir, rename, rm, writeFile } from 'node:fs/promises';
+import { cp, mkdtemp, mkdir, readFile, readdir, rename, rm, symlink, writeFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join, resolve } from 'node:path';
 import { parse } from 'yaml';
@@ -19,10 +19,514 @@ async function fixture(run: (source: string, output: string) => Promise<void>) {
   await writeFile(join(source, 'scholarships/chevening/opportunity.yaml'), JSON.stringify(opportunity));
   try { await run(source, join(root, 'published')); } finally { await rm(root, { recursive: true, force: true }); }
 }
+function reviewFixture(run: (root: string, output: string, source: string) => Promise<void>) {
+  return fixture(async (source, output) => {
+    const root = join(source, '..');
+    const catalog = join(root, 'assets/catalog');
+    await mkdir(join(root, 'assets'));
+    await rename(source, catalog);
+    await writeFile(join(root, 'assets/countries.json'), JSON.stringify({ uk: { en: 'United Kingdom' } }));
+    await writeFile(join(root, 'assets/logos_embedded.json'), '{}');
+    await git(root, 'init', '-q');
+    await run(root, output, catalog);
+  });
+}
 async function build(source: string, output: string) {
   const process = Bun.spawn(['bun', resolve('scripts/build-catalog.ts'), source, output], { stdout: 'pipe', stderr: 'pipe' });
   return { code: await process.exited, stderr: await new Response(process.stderr).text() };
 }
+async function git(cwd: string, ...args: string[]) {
+  const child = Bun.spawn(['git', ...args], { cwd, stdout: 'pipe', stderr: 'pipe' });
+  const [stdout, stderr, code] = await Promise.all([new Response(child.stdout).text(), new Response(child.stderr).text(), child.exited]);
+  if (code) throw new Error(stderr);
+  return stdout.trim();
+}
+async function commit(cwd: string, message: string) {
+  await git(cwd, 'add', '.');
+  await git(cwd, '-c', 'user.name=Catalog Test', '-c', 'user.email=catalog@example.test', '-c', 'commit.gpgsign=false', 'commit', '-m', message);
+  return git(cwd, 'rev-parse', 'HEAD');
+}
+async function review(cwd: string, base: string, head: string, output: string) {
+  const child = Bun.spawn(['bun', '--no-env-file', resolve('scripts/review-catalog.ts'), base, head, output], {
+    cwd, env: { PATH: process.env.PATH, HOME: process.env.HOME, PR_TITLE: 'Spelling only', PR_BODY: 'No funding, identity, Route or Milestone changes. No additions or removals.' }, stdout: 'pipe', stderr: 'pipe',
+  });
+  const [stdout, stderr, code] = await Promise.all([new Response(child.stdout).text(), new Response(child.stderr).text(), child.exited]);
+  return { code, stdout, stderr };
+}
+
+test('reviews exact committed Catalog revisions, not misleading PR prose or the working tree', () => reviewFixture(async (root, output) => {
+  const base = await commit(root, 'Known base');
+  const path = join(root, 'assets/catalog/scholarships/chevening/opportunity.yaml');
+  await writeFile(path, JSON.stringify({ ...opportunity, funding: 'Tuition only' }));
+  const head = await commit(root, 'Only fix spelling; no funding change');
+  await writeFile(path, 'invalid uncommitted Catalog');
+  const result = await review(root, base, head, output);
+  expect(result).toMatchObject({ code: 0, stderr: '' });
+  const report = JSON.parse(await readFile(join(output, 'report.json'), 'utf8'));
+  expect(report).toMatchObject({ base, head, validation: { base: { valid: true }, head: { valid: true } } });
+  expect(report.modifications).toHaveLength(1);
+  expect(report.modifications[0].fields).toContainEqual({ path: '/funding', before: { present: true, value: 'Full funding', evidence: opportunity.verification }, after: { present: true, value: 'Tuition only', evidence: opportunity.verification } });
+  const raw = await readFile(join(output, 'raw.diff'), 'utf8');
+  expect(raw).toContain('Tuition only');
+  expect(raw).toContain('Full funding');
+  expect(raw).not.toContain('invalid uncommitted');
+  expect(raw.trim()).toBe(await git(root, 'diff', '--binary', '--full-index', '--no-ext-diff', '--no-textconv', '--find-renames', '-l0', base, head, '--', 'assets/catalog', ':(exclude)assets/catalog/generated'));
+}));
+
+test('validates new logo registry entries and country support at each pinned revision', () => reviewFixture(async (root, output, source) => {
+  const base = await commit(root, 'Base support');
+  const logo = { data_uri: 'data:image/png;base64,aGVsbG8=' };
+  await writeFile(join(root, 'assets/logos_embedded.json'), JSON.stringify({ 'proposal-only.png': logo }));
+  await writeFile(join(root, 'assets/countries.json'), JSON.stringify({ 'proposal-only': { en: 'Proposal country' } }));
+  await writeFile(join(source, 'providers/fcdo.yaml'), JSON.stringify({ ...provider, country: 'proposal-only', logo: 'proposal-only.png' }));
+  await writeFile(join(source, 'scholarships/chevening/opportunity.yaml'), JSON.stringify({ ...opportunity, destinations: ['proposal-only'], logo: 'proposal-only.png' }));
+  await mkdir(join(root, 'scripts'));
+  await writeFile(join(root, 'scripts/build-catalog.ts'), 'throw new Error("untrusted code ran")');
+  const head = await commit(root, 'Add new support and use it');
+  // Neither the working tree nor proposal code may supply validation data or logic.
+  await writeFile(join(root, 'assets/countries.json'), '{}');
+  await writeFile(join(root, 'assets/logos_embedded.json'), '{}');
+  expect(await review(root, base, head, output)).toMatchObject({ code: 0, stderr: '' });
+  const report = JSON.parse(await readFile(join(output, 'report.json'), 'utf8'));
+  expect(report.validation).toMatchObject({ base: { valid: true }, head: { valid: true } });
+  const raw = await readFile(join(output, 'raw.diff'), 'utf8');
+  expect(raw).toContain('diff --git a/assets/countries.json');
+  expect(raw).toContain('diff --git a/assets/logos_embedded.json');
+  expect(raw).toContain('data:image/png;base64,aGVsbG8=');
+  expect(raw).not.toContain('untrusted code ran');
+}));
+
+for (const [reason, name, data_uri] of [
+  ['invalid name', '../bad.png', 'data:image/png;base64,YQ=='],
+  ['a key dropped by schema parsing', '__proto__', 'data:image/png;base64,YQ=='],
+  ['unsupported MIME', 'bad.gif', 'data:image/gif;base64,YQ=='],
+  ['unsafe SVG', 'bad.svg', 'data:image/svg+xml;base64,' + Buffer.from('<svg onload="alert(1)"/>').toString('base64')],
+] as const) test(`rejects an unused logo with ${reason}`, () => reviewFixture(async (root, output) => {
+  const base = await commit(root, 'Valid support');
+  await writeFile(join(root, 'assets/logos_embedded.json'), JSON.stringify({ [name]: { data_uri } }));
+  const head = await commit(root, 'Invalid unused logo');
+  expect((await review(root, base, head, output)).code).toBe(1);
+  const report = JSON.parse(await readFile(join(output, 'report.json'), 'utf8'));
+  expect(report.validation).toMatchObject({ base: { valid: true }, head: { valid: false } });
+  expect(report.validation.head.errors.length).toBeGreaterThan(0);
+  expect(await readFile(join(output, 'report.md'), 'utf8')).toContain('FAIL: do not publish');
+  expect(await readFile(join(output, 'raw.diff'), 'utf8')).toContain(name);
+}));
+
+test('reports registry-only changes by file and escaped pointer without Catalog evidence', () => reviewFixture(async (root, output) => {
+  const countries = 'assets/countries.json';
+  const logos = 'assets/logos_embedded.json';
+  const oldLogo = { data_uri: 'data:image/png;base64,YQ==' };
+  const newLogo = { data_uri: 'data:image/png;base64,Yg==' };
+  await writeFile(join(root, countries), JSON.stringify({ uk: { en: 'UK' }, old: { en: 'Old' } }));
+  await writeFile(join(root, logos), JSON.stringify({ verification: oldLogo }));
+  const base = await commit(root, 'Support before');
+  await writeFile(join(root, countries), JSON.stringify({ uk: { en: 'United Kingdom' }, 'a~/b': { en: 'New' } }));
+  await writeFile(join(root, logos), JSON.stringify({ verification: newLogo }));
+  const head = await commit(root, 'Change support only');
+  expect((await review(root, base, head, output)).code).toBe(0);
+  const report = JSON.parse(await readFile(join(output, 'report.json'), 'utf8'));
+  expect(report.identityChanges).toEqual([]);
+  expect(report.modifications).toMatchObject([
+    { beforePath: countries, afterPath: countries }, { beforePath: logos, afterPath: logos },
+  ]);
+  expect(report.modifications[0].fields).toEqual([
+    { path: '/a~0~1b/en', before: { present: false }, after: { present: true, value: 'New' } },
+    { path: '/old/en', before: { present: true, value: 'Old' }, after: { present: false } },
+    { path: '/uk/en', before: { present: true, value: 'UK' }, after: { present: true, value: 'United Kingdom' } },
+  ]);
+  expect(report.modifications[1].fields).toEqual([
+    { path: '/verification/data_uri', before: { present: true, value: oldLogo.data_uri }, after: { present: true, value: newLogo.data_uri } },
+  ]);
+}));
+
+for (const file of ['countries.json', 'logos_embedded.json']) {
+  for (const [name, raw] of [
+    ['missing file', null], ['malformed JSON', '{invalid JSON'], ['array', '[]'], ['null entry', '{"uk":null}'], ['empty entry', '{"uk":{}}'],
+  ] as const) test(`fails only the pinned head with ${name} in ${file}`, () => reviewFixture(async (root, output) => {
+    const base = await commit(root, 'Valid support');
+    const path = join(root, 'assets', file);
+    if (raw === null) await rm(path); else await writeFile(path, raw);
+    const head = await commit(root, 'Invalid support');
+    expect((await review(root, base, head, output)).code).toBe(1);
+    const report = JSON.parse(await readFile(join(output, 'report.json'), 'utf8'));
+    expect(report.validation.base.valid).toBe(true);
+    expect(report.validation.head.valid).toBe(false);
+    expect(report.validation.head.errors.length).toBeGreaterThan(0);
+  }));
+}
+
+test('fails only the pinned side with an unknown referenced country, including an invalid base', () => reviewFixture(async (root, output) => {
+  const base = await commit(root, 'Valid support');
+  await writeFile(join(root, 'assets/countries.json'), '{}');
+  const unknownCountry = await commit(root, 'Remove referenced country');
+  expect((await review(root, base, unknownCountry, output)).code).toBe(1);
+  const report = JSON.parse(await readFile(join(output, 'report.json'), 'utf8'));
+  expect(report.validation.base.valid).toBe(true);
+  expect(report.validation.head.valid).toBe(false);
+  expect(report.validation.head.errors.length).toBeGreaterThan(0);
+  expect((await review(root, unknownCountry, base, output)).code).toBe(1);
+  expect(JSON.parse(await readFile(join(output, 'report.json'), 'utf8')).validation).toMatchObject({ base: { valid: false }, head: { valid: true } });
+}));
+
+for (const [name, registry] of [
+  ['missing', {}], ['non-image', { 'proposal-only.svg': { data_uri: 'not an image' } }],
+  ['unsafe SVG', { 'proposal-only.svg': { data_uri: 'data:image/svg+xml;base64,' + Buffer.from('<svg onload="alert(1)"/>').toString('base64') } }],
+] as const) test(`fails only the pinned head with a ${name} referenced logo`, () => reviewFixture(async (root, output, source) => {
+  const base = await commit(root, 'Valid support');
+  await writeFile(join(source, 'providers/fcdo.yaml'), JSON.stringify({ ...provider, logo: 'proposal-only.svg' }));
+  await writeFile(join(root, 'assets/logos_embedded.json'), JSON.stringify(registry));
+  const head = await commit(root, 'Invalid referenced logo');
+  expect((await review(root, base, head, output)).code).toBe(1);
+  const report = JSON.parse(await readFile(join(output, 'report.json'), 'utf8'));
+  expect(report.validation.base.valid).toBe(true);
+  expect(report.validation.head.valid).toBe(false);
+  expect(report.validation.head.errors.length).toBeGreaterThan(0);
+}));
+
+for (const file of ['countries.json', 'logos_embedded.json']) test(`fails only the pinned head with symlink support in ${file}`, () => reviewFixture(async (root, output) => {
+  const base = await commit(root, 'Valid support');
+  const path = join(root, 'assets', file);
+  await rm(path);
+  await symlink('/etc/passwd', path);
+  const head = await commit(root, 'Symlink support is not data');
+  expect((await review(root, base, head, output)).code).toBe(1);
+  const report = JSON.parse(await readFile(join(output, 'report.json'), 'utf8'));
+  expect(report.validation.base.valid).toBe(true);
+  expect(report.validation.head.valid).toBe(false);
+  expect(report.validation.head.errors.length).toBeGreaterThan(0);
+  expect(report.validation.head.errors.join('\n')).toContain('expected a regular file');
+}));
+
+test('classifies non-record rename endpoints as additions or removals while keeping record identity changes', () => reviewFixture(async (root, output, source) => {
+  const notes = 'assets/catalog/proposal.txt';
+  const added = 'assets/catalog/providers/added.yaml';
+  const removed = 'assets/catalog/providers/removed.yaml';
+  const archive = 'assets/catalog/archive.txt';
+  const before = 'assets/catalog/providers/before.yaml';
+  const after = 'assets/catalog/providers/after.yaml';
+  await writeFile(join(root, notes), JSON.stringify({ ...provider, name: 'New Provider' }));
+  await writeFile(join(root, removed), JSON.stringify({ ...provider, name: 'Removed Provider' }));
+  await writeFile(join(root, before), JSON.stringify({ ...provider, name: 'Renamed Provider' }));
+  const base = await commit(root, 'Record and non-record sources');
+  for (const [from, to] of [[notes, added], [removed, archive], [before, after]] as const) await rename(join(root, from), join(root, to));
+  await writeFile(join(source, 'providers/fcdo.yaml'), JSON.stringify({ ...provider, name: 'Changed independently' }));
+  const head = await commit(root, 'Rename across record boundaries');
+  const names = await git(root, 'diff', '--name-status', '--find-renames', '-l0', base, head);
+  for (const [from, to] of [[notes, added], [removed, archive], [before, after]] as const) expect(names).toContain(`R100\t${from}\t${to}`);
+  expect((await review(root, base, head, output)).code).toBe(0);
+  const report = JSON.parse(await readFile(join(output, 'report.json'), 'utf8'));
+  expect(report.additions).toMatchObject([{ beforePath: null, afterPath: added, after: { name: 'New Provider' } }]);
+  expect(report.removals).toMatchObject([{ beforePath: removed, afterPath: null, before: { name: 'Removed Provider' } }]);
+  expect(report.identityChanges).toMatchObject([{ beforePath: before, afterPath: after }]);
+  expect(report.modifications).toMatchObject([{ afterPath: 'assets/catalog/providers/fcdo.yaml', after: { name: 'Changed independently' } }]);
+}));
+
+test('Catalog workflow requires the default-branch validator before it can produce reports', () => reviewFixture(async (root) => {
+  const file = '.github/workflows/catalog-review.yml';
+  await mkdir(join(root, '.github/workflows'), { recursive: true });
+  await cp(file, join(root, file));
+  const bootstrap = await commit(root, 'Workflow without validator');
+  const workflow = parse(await git(root, 'show', bootstrap + ':' + file));
+  expect(workflow.on).toEqual({ schedule: [{ cron: '17 * * * *' }] });
+  const job = workflow.jobs['validate-catalog-revisions'];
+  expect(job.name).toBe('Validate Catalog revisions');
+  const check = Bun.spawn(['bash', '-eo', 'pipefail', '-c', job.steps[1].run], { cwd: root, stderr: 'pipe' });
+  expect(await check.exited).toBe(1);
+  expect(await new Response(check.stderr).text()).toContain('Catalog review not ready');
+}));
+
+async function workflowFixture(root: string, source: string) {
+  const file = '.github/workflows/catalog-review.yml';
+  await git(root, 'switch', '-c', 'target');
+  const initial = await commit(root, 'Base');
+  await git(root, 'branch', 'proposal');
+  await git(root, 'switch', '-c', 'default');
+  await mkdir(join(root, '.github/workflows'), { recursive: true });
+  await cp(file, join(root, file));
+  await commit(root, 'Enable Catalog review');
+  const workflow = parse(await git(root, 'show', 'default:' + file));
+  expect(workflow.permissions).toEqual({ contents: 'read', 'pull-requests': 'read' });
+  const steps = workflow.jobs['validate-catalog-revisions'].steps;
+  expect(steps[0].with).toEqual({ ref: '${{ github.sha }}', 'persist-credentials': false });
+  const upload = steps.at(-1);
+  expect(upload.uses).toStartWith('actions/upload-artifact@');
+  expect(upload.if).toBe('always()');
+  expect(upload.with.path).toBe('${{ runner.temp }}/catalog-reviews');
+  expect(upload.with.name).toBe('catalog-reviews-${{ github.run_id }}-${{ github.run_attempt }}');
+
+  await git(root, 'remote', 'add', 'origin', root);
+  const hooks = join(root, '.git/hooks');
+  await writeFile(join(hooks, 'gh'), `#!/bin/bash
+set -eu
+if [[ -f .git/move-during-review && -d .git/pr-43-$(git rev-parse target)-$(git rev-parse proposal) ]]; then
+  git update-ref refs/heads/proposal "$(<.git/move-during-review)"
+fi
+pr=$(printf '{"number":43,"state":"open","base":{"sha":"%s"},"head":{"sha":"%s"}}' "$(git rev-parse target)" "$(git rev-parse proposal)")
+case "$*" in
+  'api repos/test/catalog/pulls/43') echo "$pr" ;;
+  'api repos/test/catalog/pulls --method GET --paginate -f state=open') echo "[$pr]" ;;
+  *) exit 1 ;;
+esac
+`, { mode: 0o755 });
+  const schedule = async () => {
+    await git(root, 'switch', 'default');
+    const run = steps.at(-2).run.replace('scripts/review-catalog.ts', resolve('scripts/review-catalog.ts'));
+    const child = Bun.spawn(['bash', '-eo', 'pipefail', '-c', run], {
+      cwd: root, env: {
+        PATH: hooks + ':' + process.env.PATH, HOME: process.env.HOME, RUNNER_TEMP: join(root, '.git'),
+        GITHUB_REPOSITORY: 'test/catalog', GITHUB_EVENT_NAME: 'schedule',
+      },
+    });
+    return child.exited;
+  };
+  const path = join(source, 'scholarships/chevening/opportunity.yaml');
+  const reports = join(root, '.git/catalog-reviews');
+  const check = async (base: string, head: string, funding: string) => {
+    const directory = join(reports, 'pr-43-' + base + '-' + head);
+    expect(JSON.parse(await readFile(join(directory, 'report.json'), 'utf8'))).toMatchObject({ base, head });
+    expect(await readFile(join(directory, 'report.md'), 'utf8')).toContain('Validation: PASS');
+    expect(await readFile(join(directory, 'raw.diff'), 'utf8')).toContain(funding);
+  };
+  await git(root, 'switch', 'proposal');
+  return { initial, path, reports, check, schedule };
+}
+
+test('Catalog workflow reviews changes on either branch without a manual rerun', () => reviewFixture(async (root, _output, source) => {
+  const { initial, path, check, schedule } = await workflowFixture(root, source);
+  await writeFile(path, JSON.stringify({ ...opportunity, funding: 'Tuition only' }));
+  const proposal = await commit(root, 'Proposal');
+  expect(await schedule()).toBe(0);
+  await check(initial, proposal, 'Tuition only');
+  await git(root, 'switch', 'target');
+  await writeFile(path, JSON.stringify({ ...opportunity, funding: 'New baseline' }));
+  const legacy = await commit(root, 'Base moves without a workflow');
+  expect(await schedule()).toBe(0);
+  await check(legacy, proposal, 'New baseline');
+  await git(root, 'switch', 'proposal');
+  await writeFile(path, JSON.stringify({ ...opportunity, funding: 'Stipend only' }));
+  const updated = await commit(root, 'Proposal moves');
+  expect(await schedule()).toBe(0);
+  await check(legacy, updated, 'Stipend only');
+}));
+
+test('Catalog workflow retains failed reports but discards stale pairs', () => reviewFixture(async (root, _output, source) => {
+  const { initial, path, reports, schedule } = await workflowFixture(root, source);
+  await writeFile(path, JSON.stringify({ ...opportunity, primaryProvider: 'missing' }));
+  const invalid = await commit(root, 'Break a reference');
+  expect(await schedule()).toBe(1);
+  const directory = join(reports, 'pr-43-' + initial + '-' + invalid);
+  expect(await readFile(join(directory, 'report.md'), 'utf8')).toContain('FAIL: do not publish');
+  expect(await readFile(join(directory, 'raw.diff'), 'utf8')).toContain('missing');
+
+  // The proposal moves back to the invalid commit while a valid report is pending.
+  await git(root, 'switch', 'proposal');
+  await writeFile(join(root, '.git/move-during-review'), invalid);
+  await writeFile(path, JSON.stringify(opportunity));
+  await commit(root, 'Fix reference');
+  expect(await schedule()).toBe(1);
+  expect(await git(root, 'rev-parse', 'proposal')).toBe(invalid);
+  expect(await readdir(reports)).toHaveLength(1);
+}));
+
+test('reports nested fields, evidence, identities, removals, conflicts and verification-only checks without a listing cap', () => reviewFixture(async (root, output, source) => {
+  const rounds = join(source, 'scholarships/chevening/rounds');
+  await mkdir(rounds);
+  const evidence = { ...provider.verification, lastCheckedAt: '2026-01-02', lastVerifiedAt: '2026-01-01' };
+  const route = { id: 'embassy', name: 'Embassy', requirements: 'Passport', deadline: '2027-01-01', verification: evidence,
+    milestones: [{ name: 'Interview', period: { start: '2027-02', end: '2027-03' } }, { name: 'Results', date: '2027-04' }] };
+  const round = { name: 'Confirmed Round', officialExistenceSources: ['https://official.example/round'], verification: evidence,
+    routes: [route], milestones: [{ name: 'Application', date: '2026-12' }] };
+  for (const id of ['nested', 'conflict', 'checked', 'retired', 'evidence']) await writeFile(join(rounds, `${id}.yaml`), JSON.stringify(round));
+  await writeFile(join(source, 'providers/removed.yaml'), JSON.stringify({ ...provider, name: 'Removed Provider' }));
+  const base = await commit(root, 'Known nested base');
+  await rename(join(source, 'providers/fcdo.yaml'), join(source, 'providers/agency.yaml'));
+  await writeFile(join(source, 'scholarships/chevening/opportunity.yaml'), JSON.stringify({ ...opportunity, primaryProvider: 'agency' }));
+  await rm(join(source, 'providers/removed.yaml'));
+  await rm(join(rounds, 'retired.yaml'));
+  const updatedRoute = { ...route, requirements: 'Passport and transcript', milestones: [{ name: 'Interview', period: { start: '2027-02', end: '2027-05' } }], verification: { ...evidence, lastCheckedAt: '2026-01-03' } };
+  await writeFile(join(rounds, 'nested.yaml'), JSON.stringify({ ...round, routes: [updatedRoute] }));
+  const conflictEvidence = { status: 'conflicting', sourceUrls: ['https://a.example/', 'https://b.example/'], officialSourceUrls: ['https://a.example/', 'https://b.example/'],
+    lastCheckedAt: '2026-01-04', lastVerifiedAt: '2026-01-01', conflicts: [{ field: 'deadline', previousValue: '2027-01-01', claims: [{ sourceUrl: 'https://a.example/', value: '2027-01-02' }, { sourceUrl: 'https://b.example/', value: '2027-01-03' }] }] };
+  await writeFile(join(rounds, 'conflict.yaml'), JSON.stringify({ ...round, routes: [{ ...route, verification: conflictEvidence }] }));
+  await writeFile(join(rounds, 'checked.yaml'), JSON.stringify({ ...round, verification: { ...evidence, lastCheckedAt: '2026-01-05', lastCheckOutcome: 'unchanged' } }));
+  for (let i = 0; i < 105; i++) await writeFile(join(source, `providers/added-${i}.yaml`), JSON.stringify({ ...provider, name: `Added ${i}` }));
+  await writeFile(join(rounds, 'evidence.yaml'), JSON.stringify({ ...round, officialExistenceSources: ['https://official.example/updated'] }));
+  const head = await commit(root, 'No changes worth reviewing');
+  expect(await review(root, base, head, output)).toMatchObject({ code: 0, stderr: '' });
+  const report = JSON.parse(await readFile(join(output, 'report.json'), 'utf8'));
+  expect(report.additions).toHaveLength(105);
+  expect(report.removals.map((entry: { beforePath: string }) => entry.beforePath)).toEqual(['assets/catalog/providers/removed.yaml', 'assets/catalog/scholarships/chevening/rounds/retired.yaml']);
+  expect(report.removals[1].before.routes[0]).toEqual(route);
+  expect(report.identityChanges).toHaveLength(1);
+  expect(report.identityChanges[0]).toMatchObject({ beforePath: 'assets/catalog/providers/fcdo.yaml', afterPath: 'assets/catalog/providers/agency.yaml', before: provider, after: provider });
+  expect(report.conflicts).toHaveLength(1);
+  expect(report.conflicts[0].after.routes[0].verification).toEqual(conflictEvidence);
+  expect(report.verificationOnly).toHaveLength(3);
+  const updated = report.verificationOnly.find((entry: { afterPath: string }) => entry.afterPath.endsWith('/evidence.yaml'));
+  expect(updated.fields[0]).toMatchObject({ path: '/officialExistenceSources/0', before: { value: 'https://official.example/round' }, after: { value: 'https://official.example/updated' } });
+  const checked = report.verificationOnly.find((entry: { afterPath: string }) => entry.afterPath.endsWith('/checked.yaml'));
+  expect(checked.fields.map((field: { path: string }) => field.path)).toEqual(['/verification/lastCheckOutcome', '/verification/lastCheckedAt']);
+  const nested = report.modifications.find((entry: { afterPath: string }) => entry.afterPath.endsWith('/nested.yaml'));
+  expect(nested.fields.map((field: { path: string }) => field.path)).toEqual(['/routes/0/milestones/0/period/end', '/routes/0/milestones/1/date', '/routes/0/milestones/1/name', '/routes/0/requirements', '/routes/0/verification/lastCheckedAt']);
+  expect(nested.fields[0]).toEqual({ path: '/routes/0/milestones/0/period/end', before: { present: true, value: '2027-03', evidence }, after: { present: true, value: '2027-05', evidence: updatedRoute.verification } });
+  expect(nested.fields[1].after).toEqual({ present: false });
+  const raw = await readFile(join(output, 'raw.diff'), 'utf8');
+  expect(raw).toContain('rename from assets/catalog/providers/fcdo.yaml');
+  expect(raw).toContain('Added 104');
+  const markdown = await readFile(join(output, 'report.md'), 'utf8');
+  expect(markdown).toContain(base);
+  expect(markdown).toContain(head);
+  expect(markdown).toContain('Added 104');
+  expect(markdown).toContain('2027-05');
+  await writeFile(join(rounds, 'conflict.yaml'), JSON.stringify({ ...round, routes: [{ ...route, verification: { ...conflictEvidence, lastCheckedAt: '2026-01-06' } }] }));
+  const checkedConflict = await commit(root, 'Rechecked conflicting sources');
+  expect((await review(root, head, checkedConflict, output)).code).toBe(0);
+  const rechecked = JSON.parse(await readFile(join(output, 'report.json'), 'utf8'));
+  expect(rechecked.conflicts).toHaveLength(1);
+  expect(rechecked.verificationOnly).toHaveLength(1);
+}), 15000);
+
+test('reports date precision changes at the scalar and each added or removed leaf', () => reviewFixture(async (root, output, source) => {
+  const rounds = join(source, 'scholarships/chevening/rounds');
+  await mkdir(rounds);
+  const date = '2026-03-01';
+  const precise = { date, time: '12:00', timeZone: 'UTC' };
+  const round = { name: 'Round', officialExistenceSources: ['https://official.example/round'], verification: provider.verification };
+  for (const [id, closes] of [['added', date], ['removed', precise]]) {
+    await writeFile(join(rounds, id + '.yaml'), JSON.stringify({ ...round, applicationWindow: { closes } }));
+  }
+  const base = await commit(root, 'Original dates');
+  await writeFile(join(rounds, 'added.yaml'), JSON.stringify({ ...round, applicationWindow: { closes: precise } }));
+  await writeFile(join(rounds, 'removed.yaml'), JSON.stringify({ ...round, applicationWindow: { closes: date } }));
+  const head = await commit(root, 'Change date precision');
+  expect(await review(root, base, head, output)).toMatchObject({ code: 0, stderr: '' });
+  const [added, removed] = JSON.parse(await readFile(join(output, 'report.json'), 'utf8')).modifications;
+  const path = '/applicationWindow/closes';
+  expect(added.fields[0]).toMatchObject({ path, before: { value: date }, after: { value: precise } });
+  expect(removed.fields[0]).toMatchObject({ path, before: { value: precise }, after: { value: date } });
+  for (const [key, value] of Object.entries(precise)) {
+    const leaf = { present: true, value, evidence: provider.verification };
+    expect(added.fields).toContainEqual({ path: path + '/' + key, before: { present: false }, after: leaf });
+    expect(removed.fields).toContainEqual({ path: path + '/' + key, before: leaf, after: { present: false } });
+  }
+}));
+
+test('demonstrates manage-catalog discovery, correction, conflict and no-change proposals through actual revisions', async () => {
+  const proposals = JSON.parse(await readFile('tests/fixtures/catalog-proposals.json', 'utf8'));
+  const root = await mkdtemp(join(tmpdir(), 'nextmajor-proposals-'));
+  const output = join(root, 'review');
+  try {
+    await mkdir(join(root, 'assets'));
+    await cp('assets/countries.json', join(root, 'assets/countries.json'));
+    await writeFile(join(root, 'assets/logos_embedded.json'), '{}');
+    await git(root, 'init', '-q');
+    const revisions: string[] = [];
+    for (const [name, records] of Object.entries(proposals)) {
+      for (const [path, record] of Object.entries(records as Record<string, unknown>)) {
+        const target = join(root, 'assets/catalog', path);
+        await mkdir(join(target, '..'), { recursive: true });
+        await writeFile(target, JSON.stringify(record, null, 2));
+      }
+      revisions.push(await commit(root, name));
+    }
+    const [base, head] = revisions as [string, string];
+    expect(await review(root, base, head, output)).toMatchObject({ code: 0, stderr: '' });
+    const report = JSON.parse(await readFile(join(output, 'report.json'), 'utf8'));
+    expect(report).toMatchObject({ schemaVersion: 1, base, head, validation: { base: { valid: true }, head: { valid: true } }, removals: [], identityChanges: [] });
+    expect(report.additions).toHaveLength(2);
+    const university = report.additions.find((entry: { afterPath: string }) => entry.afterPath.endsWith('/sakura.yaml'));
+    expect(university.after).toMatchObject({ name: 'さくら大学', description: 'A university in Japan.', website: 'https://sakura.example.jp/大学', university: {} });
+    expect(university.fields.find((field: { path: string }) => field.path === '/description').after.evidence).toMatchObject({ status: 'confirmed', sourceUrls: ['https://sakura.example.jp/大学'], lastVerifiedAt: '2026-02-02' });
+    const lead = report.additions.find((entry: { afterPath: string }) => entry.afterPath.includes('/scholarships/lead/'));
+    expect(lead.after.verification).toMatchObject({ status: 'unconfirmed', officialSourceUrls: [], sourceUrls: ['https://news.example/award'] });
+    expect(lead.after.verification.lastVerifiedAt).toBeUndefined();
+    expect(report.modifications).toHaveLength(1);
+    expect(report.modifications[0].fields).toContainEqual({ path: '/funding', before: { present: true, value: 'Full funding', evidence: proposals.base['scholarships/example-award/opportunity.yaml'].verification }, after: { present: true, value: 'Tuition only', evidence: proposals.proposal['scholarships/example-award/opportunity.yaml'].verification } });
+    expect(report.conflicts).toHaveLength(1);
+    const conflict = report.conflicts[0];
+    expect(conflict.before.applicationWindow.closes).toBe('2026-03-01');
+    expect(conflict.after.applicationWindow.closes).toBe('2026-03-01');
+    expect(conflict.after.verification).toMatchObject({ status: 'conflicting', lastCheckOutcome: 'conflicting', lastCheckedAt: '2026-02-02', lastVerifiedAt: '2026-01-01', conflicts: [{ field: 'applicationWindow.closes', previousValue: '2026-03-01', claims: [{ sourceUrl: 'https://provider.example/ja/round', value: '2026-03-02' }, { sourceUrl: 'https://provider.example/en/round', value: '2026-03-03' }] }] });
+    expect(report.verificationOnly).toHaveLength(3);
+    const checked = report.verificationOnly.find((entry: { afterPath: string }) => entry.afterPath.endsWith('/agency.yaml'));
+    expect(checked.after.verification).toMatchObject({ lastCheckOutcome: 'verified', lastCheckedAt: '2026-02-02', lastVerifiedAt: '2026-02-02' });
+    expect(checked.fields.every((field: { path: string }) => field.path.startsWith('/verification/'))).toBe(true);
+    const failed = report.verificationOnly.find((entry: { afterPath: string }) => entry.afterPath.endsWith('/unavailable.yaml'));
+    expect(failed.after.verification).toMatchObject({ lastCheckOutcome: 'failed', lastCheckedAt: '2026-02-02', lastVerifiedAt: '2026-01-01' });
+    const raw = await readFile(join(output, 'raw.diff'), 'utf8');
+    expect(raw).toContain('+  "funding": "Tuition only"');
+    expect(raw).toContain('2026-03-03');
+    expect(raw).not.toContain('-    "closes": "2026-03-01"');
+    const markdown = await readFile(join(output, 'report.md'), 'utf8');
+    for (const value of [base, head, 'さくら大学', 'Tuition only', '2026-03-03', 'verificationOnly (3)', 'https://news.example/award']) expect(markdown).toContain(value);
+  } finally { await rm(root, { recursive: true, force: true }); }
+});
+
+test('marks Opportunity and scoped Round renames as identity changes and reports Route removal', () => reviewFixture(async (root, output, source) => {
+  const oldPath = join(source, 'scholarships/chevening');
+  await mkdir(join(oldPath, 'rounds'));
+  const route = { id: 'embassy', name: 'Embassy', verification: provider.verification };
+  const round = { name: 'Round', officialExistenceSources: ['https://official.example/round'], verification: provider.verification, routes: [route] };
+  await writeFile(join(oldPath, 'rounds/old.yaml'), JSON.stringify(round));
+  const base = await commit(root, 'Known identities');
+  const newPath = join(source, 'scholarships/award');
+  await rename(oldPath, newPath);
+  await rename(join(newPath, 'rounds/old.yaml'), join(newPath, 'rounds/new.yaml'));
+  const renamed = await commit(root, 'Rename only');
+  expect((await review(root, base, renamed, output)).code).toBe(0);
+  const identities = JSON.parse(await readFile(join(output, 'report.json'), 'utf8'));
+  expect(identities.identityChanges.map((entry: { afterPath: string }) => entry.afterPath)).toEqual(['assets/catalog/scholarships/award/opportunity.yaml', 'assets/catalog/scholarships/award/rounds/new.yaml']);
+  await writeFile(join(newPath, 'rounds/new.yaml'), JSON.stringify({ ...round, routes: [] }));
+  const removed = await commit(root, 'Remove Route');
+  expect((await review(root, renamed, removed, output)).code).toBe(0);
+  const report = JSON.parse(await readFile(join(output, 'report.json'), 'utf8'));
+  expect(report.modifications[0].fields).toContainEqual({ path: '/routes/0/id', before: { present: true, value: 'embassy', evidence: provider.verification }, after: { present: false } });
+  expect(report.modifications[0].before.routes).toEqual([route]);
+  expect(report.modifications[0].after.routes).toEqual([]);
+
+  const direct = { ...route, id: 'direct', name: 'Direct' };
+  const path = join(newPath, 'rounds/new.yaml');
+  await writeFile(path, JSON.stringify({ ...round, routes: [route, direct] }));
+  const both = await commit(root, 'Two Routes');
+  await writeFile(path, JSON.stringify({ ...round, routes: [direct, route] }));
+  const reordered = await commit(root, 'Reorder Routes');
+  expect((await review(root, both, reordered, output)).code).toBe(0);
+  expect(JSON.parse(await readFile(join(output, 'report.json'), 'utf8')).identityChanges).toEqual([]);
+  await writeFile(path, JSON.stringify({ ...round, routes: [{ ...direct, id: 'direct-new' }, route] }));
+  const changed = await commit(root, 'Change one Route ID');
+  expect((await review(root, reordered, changed, output)).code).toBe(0);
+  const result = JSON.parse(await readFile(join(output, 'report.json'), 'utf8'));
+  expect(result.identityChanges[0].fields[0]).toMatchObject({ path: '/routes/0/id', before: { value: 'direct' }, after: { value: 'direct-new' } });
+}));
+
+test('shows full-Catalog validation errors without credentials or replacing a usable release', () => reviewFixture(async (root, output, source) => {
+  expect((await build(source, output)).code).toBe(0);
+  const previous = await files(output);
+  const base = await commit(root, 'Valid release');
+  // This invalid Provider is unrelated to the edited Opportunity.
+  await writeFile(join(source, 'providers/unused.yaml'), JSON.stringify({ ...provider, country: 'unknown' }));
+  const invalid = await commit(root, 'Everything is valid');
+  const reports = join(root, 'review');
+  expect((await review(root, base, invalid, reports)).code).toBe(1);
+  const report = JSON.parse(await readFile(join(reports, 'report.json'), 'utf8'));
+  expect(report).toMatchObject({ base, head: invalid, validation: { base: { valid: true }, head: { valid: false } } });
+  expect(report.validation.head.errors.join()).toContain('Unknown Provider country: unknown');
+  expect(await readFile(join(reports, 'report.md'), 'utf8')).toContain('FAIL: do not publish');
+  expect((await build(source, output)).code).not.toBe(0);
+  expect(await files(output)).toEqual(previous);
+  await mkdir(join(root, 'public/assets/catalog'), { recursive: true });
+  await writeFile(join(root, 'public/assets/catalog/previous.json'), 'previous usable release');
+  const publish = Bun.spawn(['bun', '--no-env-file', resolve('scripts/prepare-assets.ts')], { cwd: root, env: { PATH: process.env.PATH }, stdout: 'pipe', stderr: 'pipe' });
+  const [, error, code] = await Promise.all([new Response(publish.stdout).text(), new Response(publish.stderr).text(), publish.exited]);
+  expect(code).not.toBe(0);
+  expect(error).toContain('Unknown Provider country: unknown');
+  expect(await readFile(join(root, 'public/assets/catalog/previous.json'), 'utf8')).toBe('previous usable release');
+  // Invalid base revisions also remain visible after a corrected proposal.
+  expect((await review(root, invalid, base, reports)).code).toBe(1);
+  expect(JSON.parse(await readFile(join(reports, 'report.json'), 'utf8')).validation).toMatchObject({ base: { valid: false }, head: { valid: true } });
+}));
+
 const roundsFixture = 'tests/fixtures/catalog-rounds';
 async function publishRounds(source: string, output: string) {
   expect(await build(source, output)).toEqual({ code: 0, stderr: '' });

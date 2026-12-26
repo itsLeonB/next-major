@@ -7,7 +7,9 @@
 ## Why Catalog changes need human review
 
 - A maintainer checks evidence before merging agent updates to catch unsupported claims.
-- [Catalog review rationale](docs/adr/0003-catalog-management.md): review without a separate content management system.
+- Match the report’s exact base and head commits before approval to avoid approving unchecked changes.
+- GitHub may delay or skip review runs, so report refresh times have no guarantee.
+- [Catalog review rationale](docs/adr/0003-catalog-management.md): review without a separate content management system. [Manage-catalog skill](.agents/skills/manage-catalog/SKILL.md): review steps.
 
 ## What local checks cannot prove
 

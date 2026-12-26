@@ -2,7 +2,7 @@ import { createHash } from 'node:crypto';
 import { mkdir, mkdtemp, readdir, readFile, rename, rm, writeFile } from 'node:fs/promises';
 import { dirname, join } from 'node:path';
 import { parse } from 'yaml';
-import countries from '../assets/countries.json' with { type: 'json' };
+import defaultCountries from '../assets/countries.json' with { type: 'json' };
 import { roundRecord, type ApplicationRound, admissionRecord, providerRecord, scholarshipRecord, type Admission, type Provider, type Scholarship } from '../src/features/catalog/yaml-source';
 import { sourceID } from '../src/features/catalog/source';
 import type { PublicOpportunity } from '../src/db/catalog.server';
@@ -25,7 +25,8 @@ async function readRounds(path: string) {
   return rounds.length ? rounds : undefined;
 }
 
-export async function buildCatalog(source = 'assets/catalog', output = 'assets/catalog/generated') {
+export async function buildCatalog(source = 'assets/catalog', output = 'assets/catalog/generated',
+  { countries = defaultCountries, logos }: { countries?: Record<string, { en: string }>; logos?: Record<string, { data_uri: string }> } = {}) {
   const providers = new Map<string, Provider & { logoPath?: string; countryName?: string }>();
   for (const file of await records(join(source, 'providers'))) {
     const id = sourceID.parse(file.replace(/\.ya?ml$/, ''));
@@ -33,7 +34,7 @@ export async function buildCatalog(source = 'assets/catalog', output = 'assets/c
     if (providers.has(id)) throw new Error(`Duplicate Provider ID: ${id}`);
     const record = providerRecord.parse(await yaml(join(source, 'providers', file)));
     providers.set(id, { id, ...record,
-      logoPath: record.logo ? staticLogo(record.logo).path : undefined,
+      logoPath: record.logo ? staticLogo(record.logo, logos).path : undefined,
       countryName: (countries as Record<string, { en: string }>)[record.country ?? '']?.en,
     });
   }
@@ -82,7 +83,7 @@ export async function buildCatalog(source = 'assets/catalog', output = 'assets/c
       summary: opportunity.description, cardSummary: opportunity.description,
       requirements: ['Check current eligibility and application requirements on the official website.'],
       studyType: '', url: opportunity.website, logoLabel: opportunity.name,
-      logoPath: opportunity.logo ? staticLogo(opportunity.logo).path : '/assets/brand.svg',
+      logoPath: opportunity.logo ? staticLogo(opportunity.logo, logos).path : '/assets/brand.svg',
       logoDark: undefined, note: undefined, city: undefined, rankingAliases: undefined,
       qsRank: undefined, qsRankNumber: undefined, qsYear: undefined, qsSource: undefined,
       theRank: undefined, theRankNumber: undefined, theYear: undefined, theSource: undefined,
