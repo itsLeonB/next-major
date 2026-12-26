@@ -1,16 +1,18 @@
 import { sqliteTable, text, integer, check, uniqueIndex, foreignKey, index } from 'drizzle-orm/sqlite-core';
 import { sql } from 'drizzle-orm';
-import type { OpportunitySource } from '../features/catalog/source';
+import type { OpportunitySource, PublicOpportunity } from '../features/catalog/source';
 import { emptyChecks, type Checks } from '../features/plans/preparation';
 import type { Profile } from '../features/goals/goals';
 import type { CatalogSnapshot } from '../features/plans/catalog-target';
 import type { PrivateSource } from '../features/private-opportunities/private-opportunity';
 
+type LegacyPublishedCard = Pick<PublicOpportunity, 'id' | 'name' | 'provider' | 'summary' | 'countryID' | 'country' | 'type' | 'levels' | 'url'>;
+
 export const plans = sqliteTable('plans', {
   id: text('id').primaryKey(),
   studentId: text('student_id').notNull(),
   opportunityId: text('opportunity_id').notNull(),
-  lastSource: text('last_source', { mode: 'json' }).$type<OpportunitySource | PrivateSource | CatalogSnapshot>().notNull(),
+  lastSource: text('last_source', { mode: 'json' }).$type<OpportunitySource | LegacyPublishedCard | PrivateSource | CatalogSnapshot>().notNull(),
   privateVersion: integer('private_version').notNull().default(0),
   logoPath: text('logo_path').notNull(),
   state: text('state', { enum: ['saved', 'preparing', 'submitted'] }).notNull().default('saved'),

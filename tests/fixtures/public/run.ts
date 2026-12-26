@@ -40,6 +40,7 @@ await withBuildWorkspace(async scratch => {
     const config = features ? 'tests/fixtures/clerk-mock/vite.mock.ts' : 'tests/fixtures/public/vite.normal.ts';
     if (features) {
       await cp('tests/fixtures/catalog-rounds/admissions', join(scratch, 'assets/catalog/admissions'), { recursive: true });
+      await cp('tests/fixtures/calendar-download', join(scratch, 'assets/catalog'), { recursive: true });
       for (const path of ['tests/fixtures/clerk-mock', 'tests/fixtures/download']) {
         await cp(path, join(scratch, path), { recursive: true });
       }

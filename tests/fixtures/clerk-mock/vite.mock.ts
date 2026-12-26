@@ -8,6 +8,7 @@ if (process.env.NEXTMAJOR_FIXTURE_SOCKET !== process.cwd() + '/control.sock') th
 export default mergeConfig(normal, defineConfig({
   envDir: false,
   resolve: { alias: {
+    '../../db/calendar.server': new URL('./calendar.server.ts', import.meta.url).pathname,
     '@clerk/tanstack-react-start/server': new URL('./server.ts', import.meta.url).pathname,
     '@clerk/tanstack-react-start': new URL('./client.tsx', import.meta.url).pathname,
   } },

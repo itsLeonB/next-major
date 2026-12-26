@@ -1,0 +1,18 @@
+name: Summer admission
+officialExistenceSources: [https://provider.example/announcement]
+verification:
+  status: unconfirmed
+  sourceUrls: [https://secondary.example/admission]
+studyIntake: 2026-06-20
+routes:
+  - id: direct
+    name: Direct admission
+    deadline: 2026-06-12
+    opens: '2026-06'
+    milestones:
+      - name: Placement
+        period: { start: '2034', end: '2036-02' }
+    verification:
+      status: confirmed
+      sourceUrls: [https://provider.example/direct]
+      officialSourceUrls: [https://provider.example/direct]

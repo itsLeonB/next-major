@@ -74,7 +74,12 @@ Proceed when the report names the exact base/head commits, both validations pass
 
 Open or update the maintainer-requested pull request using the repository’s PR guidance. If remote writes lack approval, prepare the local commits and handoff instead. Include the operation and scope, evidence table, warnings, failed attempts, separate retirement list, check results and all three generated report files. Use the repository’s attachment method, or give accessible artifact paths when working locally. Identify both exact commits; prose never replaces the generated report.
 
-Either maintainer checks the evidence and report before merging. Stop at review handoff; agents never approve their own publication or need production credentials.
+For approval, either maintainer must:
+
+1. Check the [GitHub run metadata](https://docs.github.com/en/rest/actions/workflow-runs#get-a-workflow-run) in this repository. Require `event: schedule`, `path: .github/workflows/catalog-review.yml`, the default branch as `head_branch` and a trusted validator commit as `head_sha`. Never trust a report name or a PR attachment alone.
+2. Download the artifact from that run. Check the evidence and both validation results. Match the report’s base and head SHAs to the live PR before merging. Wait for a fresh report if either SHA differs. The hourly schedule starts only after the workflow reaches the default branch. GitHub can delay or skip runs.
+
+Stop at review handoff; agents never approve their own publication or need production credentials.
 
 ## Exercise the workflow without live fact edits
 

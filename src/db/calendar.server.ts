@@ -2,7 +2,7 @@ import '@tanstack/react-start/server-only';
 import countries from '../../assets/countries.json';
 import { staticCatalog } from '../features/catalog/static-catalog';
 import { readStaticOpportunity } from '../features/catalog/static-catalog.server';
-import { validDate } from '../features/calendar/calendar-model';
+import { milestoneKey, validDate } from '../features/calendar/calendar-model';
 import type { PublishedDate } from '../features/catalog/yaml-source';
 
 const day = (value?: PublishedDate) => typeof value === 'string' ? value : value?.date;
@@ -19,14 +19,14 @@ export async function readCalendar() {
     const opportunity = { id, name, provider, countryID, country, logoPath, logoLabel, logoDark };
     return rounds.flatMap(round => [round, ...round.routes ?? []].flatMap(record => {
       if (record.verification.status !== 'confirmed') return [];
-      return (record.milestones ?? []).flatMap((milestone, index) => {
+      return (record.milestones ?? []).flatMap(milestone => {
         const from = 'period' in milestone ? milestone.period.start : milestone.date;
         const to = 'period' in milestone ? milestone.period.end : from;
         const start = day(from), end = day(to);
         if (!validDate(start) || !validDate(end) || start > end) return [];
         const route = record === round ? '' : record.id;
         return [{
-          id: `${id}_${round.id}_${route}_${index}`, programId: id, opportunity,
+          id: `catalog_${id}_${round.id}_${route}_${milestoneKey(milestone.name)}`, programId: id, opportunity,
           kind: 'official' as const, title: milestone.name,
           note: [record.name, clock(from), from !== to && clock(to)].filter(Boolean).join(' · '),
           sourceUrl: record.verification.officialSourceUrls[0]!, checkedAt: record.verification.lastCheckedAt,

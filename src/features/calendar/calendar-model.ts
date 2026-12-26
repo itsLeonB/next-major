@@ -1,3 +1,4 @@
+import { display } from '../catalog/application-dates';
 import type { ApplicationRound, PublishedDate } from '../catalog/yaml-source';
 import { calendarDate, calendarSource } from './calendar-source';
 
@@ -6,6 +7,11 @@ export function normalizeCalendar(raw: unknown) {
   return calendarSource.array().parse(raw).map(event => ({ ...event, start: event.kind === 'official' ? event.start! : '', end: event.kind === 'official' ? event.end || event.start! : '', months: event.kind === 'reference' ? event.months! : [] }));
 }
 export type CalendarEvent = ReturnType<typeof normalizeCalendar>[number];
+// Names are unique within this schedule; fixed-width code units preserve every character.
+export function milestoneKey(name: string) {
+  return 'milestone' + name.split('').map(character => character.charCodeAt(0).toString(16).padStart(4, '0')).join('');
+}
+
 // Only confirmed days can mark the grid. Keep partial and disputed dates in the agenda.
 export function roundSchedule(round: ApplicationRound) {
   const references: ({ start: string; end: string } | { name: string })[] = [];
@@ -15,26 +21,42 @@ export function roundSchedule(round: ApplicationRound) {
   });
   const day = (value?: PublishedDate) => typeof value === 'string' ? value : value?.date;
   const events = [round, ...round.routes ?? []].flatMap(record => {
-    const dates = 'officialExistenceSources' in record
-      ? [record.applicationWindow?.opens, record.applicationWindow?.closes, record.studyIntake]
-      : [record.opens, record.deadline];
-    const periods: { start: string; end: string }[] = [];
+    const isRound = 'officialExistenceSources' in record;
+    const events: { key: string; title: string; note: string; sourceUrl: string; start: string; end: string }[] = [];
+    function add(key: string, label: string, from?: PublishedDate, to = from) {
+      const start = day(from), end = day(to);
+      if (!start || !end) return;
+      if (!validDate(start) || !validDate(end) || start > end) {
+        references.push(months(start, end));
+      } else if (record.verification.status === 'confirmed') {
+        events.push({
+          key: (isRound ? '' : record.id) + '_' + key,
+          title: [round.name, isRound ? '' : record.name, label].filter(Boolean).join(': '),
+          note: from === to ? display(from) : display(from) + ' to ' + display(to),
+          sourceUrl: record.verification.officialSourceUrls[0]!, start, end,
+        });
+      }
+    }
+    const opens = isRound ? record.applicationWindow?.opens : record.opens;
+    const closes = isRound ? record.applicationWindow?.closes : record.deadline;
+    const namedWindow = opens && closes && record.milestones?.some(item => 'period' in item &&
+      day(item.period.start) === day(opens) && day(item.period.end) === day(closes));
+    if (!namedWindow) {
+      add('opens', 'Applications open', opens);
+      if (isRound) add('closes', 'Applications close', closes);
+      else add('deadline', 'Deadline', closes);
+    }
+    if (isRound) add('intake', 'Study intake', record.studyIntake);
     for (const item of record.milestones ?? []) {
+      const key = milestoneKey(item.name);
       if ('period' in item) {
-        const start = day(item.period.start), end = day(item.period.end);
+        const { start, end } = item.period;
         if (!start && !end) references.push(item);
-        else if (validDate(start) && validDate(end) && start <= end) periods.push({ start, end });
-        else if (start && end) references.push(months(start, end));
-        else dates.push(item.period.start, item.period.end);
-      } else if (item.date) dates.push(item.date);
+        else add(key, item.name, start ?? end, end);
+      } else if (item.date) add(key, item.name, item.date);
       else references.push(item);
     }
-    const days = dates.map(day);
-    for (const date of days) if (date && date.length < 10) references.push(months(date));
-    if (record.verification.status !== 'confirmed') return [];
-    // A named application period already marks both ends of the same window.
-    const namedWindow = periods.some(period => period.start === days[0] && period.end === days[1]);
-    return periods.concat((namedWindow ? days.slice(2) : days).filter(validDate).map(start => ({ start, end: start })));
+    return events;
   });
   return { events, references };
 }
@@ -57,7 +79,7 @@ export function status(event: DatedEvent, at: string) {
   if (event.start > at) return 'upcoming';
   return event.start === event.end ? 'today' : 'current';
 }
-export function inMonth(event: DatedEvent & { year: number; months: number[] }, year: number, month: number) {
+export function inMonth(event: DatedEvent & ({ kind: 'official' } | { year: number; months: number[] }), year: number, month: number) {
   if (event.kind === 'reference') return event.year === year && event.months.includes(month);
   const first = `${year}-${String(month).padStart(2, '0')}-01`;
   const last = new Date(Date.UTC(year, month, 0)).toISOString().slice(0, 10);

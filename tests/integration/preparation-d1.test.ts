@@ -31,6 +31,51 @@ beforeAll(async () => {
 }, 60_000);
 afterAll(async () => { await proxy?.dispose(); });
 
+test('published Plans save without legacy rows and restore with a mixed comparison', async () => {
+  const owner = 'published';
+  const id = 'commonwealth-masters';
+  expect(await db.prepare('SELECT name FROM sqlite_master WHERE name = ?').bind('catalog_opportunities').first()).toBeNull();
+  const saved = await saveCatalogPlans(db, owner, [id]);
+  expect(saved?.plans[0]).toMatchObject({ opportunityId: id, unavailable: false, country: { en: 'United Kingdom' }, source: { name: 'Commonwealth Master’s Scholarships' } });
+  const plan = saved!.plans[0];
+  await writeNotes(db, owner, plan.id, 'Keep notes', 0);
+  await recordCheck(db, owner, plan.id, 'cv', true);
+  await db.prepare("UPDATE plans SET archived=1, target_date='2028-01-01' WHERE id=?").bind(plan.id).run();
+  expect(await selectPlans(db, 'another', plan.id)).toEqual([]);
+  expect(await saveCatalogPlans(db, owner, [id, 'not-in-catalog'], true)).toBeNull();
+  expect((await selectPlans(db, owner))[0].archived).toBe(true);
+  const ids = [id, 'oxford-graduate', 'mext'];
+  const compared = await saveCatalogPlans(db, owner, ids, true);
+  expect(compared).toMatchObject({ gained: 20, plans: [
+    { id: plan.id, archived: false, notes: 'Keep notes', checks: { cv: true }, targetDate: '2028-01-01' },
+    { opportunityId: 'oxford-graduate', unavailable: false, source: { name: 'Oxford graduate admissions' } },
+    { opportunityId: 'mext', unavailable: false },
+  ] });
+  expect(await saveCatalogPlans(db, owner, ids, true)).toEqual({ plans: compared!.plans, gained: 0 });
+  expect(await selectPlans(db, owner)).toHaveLength(3);
+  expect((await saveCatalogPlans(db, owner, ['oxford-university']))?.plans[0]).toMatchObject({ source: { name: 'University of Oxford' }, unavailable: false });
+});
+
+test('a Plan saved from an earlier published card opens with its original identity and award', async () => {
+  const owner = 'published-card';
+  const id = 'oxford-graduate';
+  const [plan] = (await saveCatalogPlans(db, owner, [id]))!.plans;
+  const { name, provider, summary, countryID, country, type, levels, url } = (await lookup(id))!;
+  await db.prepare('UPDATE plans SET last_source=? WHERE id=?').bind(JSON.stringify({ id, name, provider, summary, countryID, country, type, levels, url }), plan.id).run();
+  await recordCheck(db, owner, plan.id, 'cv', true);
+  expect((await selectPlans(db, owner))[0]).toMatchObject({ id: plan.id, kind: 'admission', unavailable: false, awardedChecks: { cv: true } });
+  expect((await selectPlans(db, owner, plan.id, async () => undefined))[0]).toMatchObject({ unavailable: true, source: { name }, country: { en: country } });
+});
+
+test('a retired published Plan retains the saved details without a legacy row', async () => {
+  const owner = 'published-retired';
+  const [plan] = (await saveCatalogPlans(db, owner, ['oxford-graduate']))!.plans;
+  const retired = 'previous-admission';
+  await db.prepare("UPDATE plans SET opportunity_id=?, last_source=json_set(last_source, '$.id', ?) WHERE id=?").bind(retired, retired, plan.id).run();
+  expect(await selectPlans(db, owner, plan.id)).toEqual([{ ...plan, opportunityId: retired, unavailable: true }]);
+  expect(await saveCatalogPlans(db, 'another', [retired])).toBeNull();
+});
+
 test('compared choices reopen unique owner Plans and award comparison once under retries', async () => {
   const first = await saveCatalogPlans(db, 'student-a', ['mext', 'tokyo-university'], true);
   expect(first?.plans).toHaveLength(2);
