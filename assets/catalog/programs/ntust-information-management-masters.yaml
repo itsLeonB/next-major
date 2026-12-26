@@ -1,0 +1,15 @@
+name: Master’s in Information Management
+universities: [uni-ntust]
+level: S2
+subjects: [Information Management]
+teachingLanguages: [English]
+studyLocations: [taiwan]
+verification:
+  status: confirmed
+  sourceUrls: &sources
+    - https://www.cs.ntust.edu.tw/p/412-1102-10909.php?Lang=en
+    - https://www.cs.ntust.edu.tw/var/file/102/1102/img/3161/Masterforinternationalstudents(20230914new).pdf
+    - https://drive.google.com/file/d/1N0adFppX-GM1W5_nDkvoTffT8vACiqG0/view?usp=sharing
+  officialSourceUrls: *sources
+  lastCheckedAt: 2026-12-03
+  lastVerifiedAt: 2026-12-03

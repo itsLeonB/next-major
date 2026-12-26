@@ -1,0 +1,14 @@
+name: Global MBA
+universities: [uni-national-taiwan-university-ntu]
+level: S2
+subjects: [Business Administration]
+teachingLanguages: [English]
+studyLocations: [taiwan]
+verification:
+  status: confirmed
+  sourceUrls: &sources
+    - https://gmba.ntu.edu.tw/en/facts_figures/program_details
+    - https://drive.google.com/file/d/1N0adFppX-GM1W5_nDkvoTffT8vACiqG0/view?usp=sharing
+  officialSourceUrls: *sources
+  lastCheckedAt: 2026-12-03
+  lastVerifiedAt: 2026-12-03

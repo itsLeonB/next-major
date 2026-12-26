@@ -1,0 +1,13 @@
+name: Master’s in Computer Science and Technology (Beijing, Changping)
+universities: [uni-peking-university]
+level: S2
+subjects: [Computer Science and Technology]
+teachingLanguages: [Chinese, English]
+studyLocations: [china]
+verification:
+  status: confirmed
+  sourceUrls: &sources
+    - https://isd.pku.edu.cn/en/detail.php?id=857
+  officialSourceUrls: *sources
+  lastCheckedAt: 2026-11-30
+  lastVerifiedAt: 2026-11-30
