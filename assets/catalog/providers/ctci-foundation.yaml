@@ -1,0 +1,14 @@
+name: CTCI Foundation
+website: https://www.ctci.org.tw/8831/
+country: taiwan
+description: CTCI Foundation awards science and technology scholarships in Taiwan, including innovation and creativity awards and research scholarships for overseas students.
+verification:
+  status: confirmed
+  sourceUrls:
+    - https://www.ctci.org.tw/media/11080/application-information-for-2026-ctci-foundation-science-and-technology-scholarship.pdf
+    - https://www.ctci.org.tw/8831/8838/talent_en/ctci-scholarship_en/46623/46787/
+  officialSourceUrls:
+    - https://www.ctci.org.tw/media/11080/application-information-for-2026-ctci-foundation-science-and-technology-scholarship.pdf
+    - https://www.ctci.org.tw/8831/8838/talent_en/ctci-scholarship_en/46623/46787/
+  lastCheckedAt: '2026-12-08'
+  lastVerifiedAt: '2026-12-08'

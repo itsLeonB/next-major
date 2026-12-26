@@ -1,0 +1,14 @@
+name: CTCI Group
+website: https://www.ctci.com/
+country: taiwan
+description: CTCI Group offers an employment-linked Elite Scholarship for master's students in fields related to its business, with internships in Taipei or Kaohsiung.
+verification:
+  status: confirmed
+  sourceUrls:
+    - https://ce.nycu.edu.tw/storage/civil_all/2026/09-12/2026-1792637184SUHkt.pdf
+    - https://www.ctci.com/esg/EN/004/Citizen/article-01.html
+  officialSourceUrls:
+    - https://ce.nycu.edu.tw/storage/civil_all/2026/09-12/2026-1792637184SUHkt.pdf
+    - https://www.ctci.com/esg/EN/004/Citizen/article-01.html
+  lastCheckedAt: '2026-12-06'
+  lastVerifiedAt: '2026-12-06'

@@ -1,0 +1,13 @@
+name: British Council
+website: https://www.britishcouncil.org/study-work-abroad/in-uk/scholarship-women-stem/eligibility-criteria-applicants
+description: Funds the Women in STEM scholarship programme with partner universities. The saved Essex terms cover the 2026–27 award, not every British Council scholarship.
+verification:
+  status: confirmed
+  sourceUrls:
+    - https://www.essex.ac.uk/-/media/documents/directories/fees-and-funding/pg-terms/women-in-stem-scholarships.pdf
+    - https://www.essex.ac.uk/-/media/documents/directories/fees-and-funding/pg-terms/women-in-stem-scholarships-tcs-2026-27-final.pdf
+  officialSourceUrls:
+    - https://www.essex.ac.uk/-/media/documents/directories/fees-and-funding/pg-terms/women-in-stem-scholarships.pdf
+  lastCheckedAt: 2026-11-27
+  lastVerifiedAt: 2026-11-27
+  lastCheckOutcome: verified
