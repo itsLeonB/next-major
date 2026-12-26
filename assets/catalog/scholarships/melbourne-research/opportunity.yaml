@@ -1,0 +1,26 @@
+name: Graduate Research Scholarships
+primaryProvider: melbourne-university
+destinations:
+  - australia
+destinationsComplete: false
+description: "Support for a Master by Research or PhD. New applicants are
+  automatically considered when applying for a graduate research program by its
+  deadline. Support varies: some awards cover fees, while others also include a
+  living stipend. Check the relevant award category."
+website: https://scholarships.unimelb.edu.au/awards/graduate-research-scholarships
+verification:
+  status: unconfirmed
+  sourceUrls:
+    - https://scholarships.unimelb.edu.au/awards/graduate-research-scholarships
+  officialSourceUrls: []
+  lastCheckedAt: 2026-12-03
+  lastVerifiedAt: 2026-12-03
+levels:
+  - S2
+  - S3
+logo: melbourne.svg
+funding: Fee remission; living stipends for selected recipients
+eligibleUniversities:
+  - melbourne-university
+eligibleUniversitiesComplete: false
+applicationMethod: automatic-consideration

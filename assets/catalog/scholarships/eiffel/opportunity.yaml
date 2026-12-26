@@ -1,0 +1,22 @@
+name: France Excellence Eiffel
+primaryProvider: campus-france
+destinations:
+  - france
+destinationsComplete: false
+description: Master’s and doctoral support through nomination by a French
+  institution. The Campus France date is an institutional submission deadline,
+  not a direct student application deadline.
+website: https://www.campusfrance.org/en/france-excellence-eiffel-scholarship-program
+verification:
+  status: unconfirmed
+  sourceUrls:
+    - https://www.campusfrance.org/en/france-excellence-eiffel-scholarship-program
+  officialSourceUrls: []
+  lastCheckedAt: 2026-12-03
+levels:
+  - S2
+  - S3
+logo: provider-eiffel
+funding: Allowance and supporting services; tuition is not automatically covered
+eligibleUniversitiesComplete: false
+applicationMethod: nomination

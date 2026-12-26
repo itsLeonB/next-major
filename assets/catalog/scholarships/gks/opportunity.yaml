@@ -1,0 +1,23 @@
+name: Global Korea Scholarship
+primaryProvider: niied
+destinations:
+  - korea
+destinationsComplete: false
+description: A Korean government degree scholarship program offered through
+  embassy and participating-university routes.
+website: https://www.studyinkorea.go.kr/en/plan/scholarship.do
+verification:
+  status: unconfirmed
+  sourceUrls:
+    - https://www.studyinkorea.go.kr/en/plan/scholarship.do
+  officialSourceUrls: []
+  lastCheckedAt: 2026-12-03
+  lastVerifiedAt: 2026-12-03
+levels:
+  - S1
+  - S2
+  - S3
+logo: gks.svg
+funding: Tuition, living support, language training, and travel
+eligibleUniversitiesComplete: false
+applicationMethod: unknown

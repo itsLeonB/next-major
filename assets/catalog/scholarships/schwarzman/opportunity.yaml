@@ -1,0 +1,24 @@
+name: Schwarzman Scholars
+primaryProvider: uni-tsinghua-university
+destinations:
+  - china
+destinationsComplete: false
+description: A one-year Tsinghua master’s programme focused on global
+  leadership. Chinese and global applicant tracks have different processes and
+  timelines.
+website: https://www.schwarzmanscholars.org/admissions/
+verification:
+  status: unconfirmed
+  sourceUrls:
+    - https://www.schwarzmanscholars.org/admissions/
+    - https://www.schwarzmanscholars.org/frequently-asked-questions/
+  officialSourceUrls: []
+  lastCheckedAt: 2026-12-03
+levels:
+  - S2
+logo: qs-tsinghua-university.jpg
+funding: Tuition, accommodation, travel and stipend
+eligibleUniversities:
+  - uni-tsinghua-university
+eligibleUniversitiesComplete: false
+applicationMethod: unknown

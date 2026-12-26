@@ -1,0 +1,22 @@
+name: Government of Ireland International Education Scholarship
+primaryProvider: higher-education-authority
+destinations:
+  - ireland
+destinationsComplete: false
+description: One year of postgraduate study support at eligible Irish higher
+  education institutions. One year of funding does not automatically cover a
+  full PhD. The 2027 call was unavailable when reviewed.
+website: https://hea.ie/policy/internationalisation/goi-ies/
+verification:
+  status: unconfirmed
+  sourceUrls:
+    - https://hea.ie/policy/internationalisation/goi-ies/
+  officialSourceUrls: []
+  lastCheckedAt: 2026-12-03
+levels:
+  - S2
+  - S3
+logo: provider-goi-ies
+funding: Fee waiver and €10,000 stipend for one year
+eligibleUniversitiesComplete: false
+applicationMethod: separate-application

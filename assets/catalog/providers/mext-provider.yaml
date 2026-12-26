@@ -1,0 +1,7 @@
+name: MEXT
+website: https://www.studyinjapan.go.jp/
+verification:
+  status: unconfirmed
+  sourceUrls:
+    - https://www.studyinjapan.go.jp/en/planning/scholarships/mext-scholarships/
+  officialSourceUrls: []

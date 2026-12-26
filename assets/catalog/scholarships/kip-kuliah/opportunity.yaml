@@ -1,0 +1,22 @@
+name: KIP Kuliah
+primaryProvider: kemdiktisaintek
+destinations:
+  - indonesia
+destinationsComplete: false
+description: College assistance for academically promising applicants with
+  financial constraints. Account registration and individual admission routes
+  have different schedules.
+website: https://kip-kuliah.kemdiktisaintek.go.id/
+verification:
+  status: unconfirmed
+  sourceUrls:
+    - https://kip-kuliah.kemdiktisaintek.go.id/
+    - https://kip-kuliah.kemdiktisaintek.go.id/panduan
+  officialSourceUrls: []
+  lastCheckedAt: 2026-12-03
+levels:
+  - S1
+logo: provider-kip-kuliah
+funding: Education and living-cost assistance under programme rules
+eligibleUniversitiesComplete: false
+applicationMethod: unknown

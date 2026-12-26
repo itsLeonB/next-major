@@ -1,0 +1,26 @@
+name: The University of Tokyo Fellowship
+primaryProvider: tokyo-university
+destinations:
+  - japan
+destinationsComplete: false
+description: Research support for outstanding, self-financed international
+  students. Applications are handled by the relevant Graduate School.
+  Degree-level eligibility depends on the Graduate School. The allowance does
+  not guarantee a full tuition waiver.
+website: https://www.u-tokyo.ac.jp/en/prospective-students/fellowship.html
+verification:
+  status: unconfirmed
+  sourceUrls:
+    - https://www.u-tokyo.ac.jp/en/prospective-students/fellowship.html
+  officialSourceUrls: []
+  lastCheckedAt: 2026-12-03
+  lastVerifiedAt: 2026-12-03
+levels:
+  - S2
+  - S3
+logo: tokyo.svg
+funding: Research allowance according to program conditions
+eligibleUniversities:
+  - tokyo-university
+eligibleUniversitiesComplete: false
+applicationMethod: unknown

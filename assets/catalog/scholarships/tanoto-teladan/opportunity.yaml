@@ -1,0 +1,22 @@
+name: TELADAN — Tanoto Foundation
+primaryProvider: tanoto-foundation
+destinations:
+  - indonesia
+destinationsComplete: false
+description: Leadership development for first-year students at partner
+  universities. KIP Kuliah recipients may apply for leadership development only,
+  under programme rules.
+website: https://www.tanotofoundation.org/initiative/teladan/
+verification:
+  status: unconfirmed
+  sourceUrls:
+    - https://www.tanotofoundation.org/initiative/teladan/
+    - https://www.tanotofoundation.org/teladan-2027/
+  officialSourceUrls: []
+  lastCheckedAt: 2026-12-03
+levels:
+  - S1
+logo: provider-tanoto-teladan
+funding: Tuition, living allowance and leadership development
+eligibleUniversitiesComplete: false
+applicationMethod: unknown

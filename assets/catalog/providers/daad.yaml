@@ -1,0 +1,7 @@
+name: DAAD
+website: https://www2.daad.de/
+verification:
+  status: unconfirmed
+  sourceUrls:
+    - https://www2.daad.de/deutschland/stipendium/datenbank/en/21148-scholarship-database?detail=50076777
+  officialSourceUrls: []

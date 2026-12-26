@@ -1,0 +1,24 @@
+name: MOE Taiwan Scholarship
+primaryProvider: taiwan-ministry-education
+destinations:
+  - taiwan
+destinationsComplete: false
+description: Degree-study support in Taiwan for eligible international students.
+  Tuition support is capped; remaining fees and other expenses may be the
+  student’s responsibility.
+website: https://taiwanscholarship.moe.gov.tw/web/pages.aspx?p=7
+verification:
+  status: unconfirmed
+  sourceUrls:
+    - https://depart.moe.edu.tw/sfen/cp.aspx?n=485a66d492d051a4&s=83A9AD4277955F24
+    - https://taiwanscholarship.moe.gov.tw/web/pages.aspx?p=7
+  officialSourceUrls: []
+  lastCheckedAt: 2026-12-03
+levels:
+  - S1
+  - S2
+  - S3
+logo: provider-taiwan-moe
+funding: Tuition contribution and monthly stipend
+eligibleUniversitiesComplete: false
+applicationMethod: separate-application

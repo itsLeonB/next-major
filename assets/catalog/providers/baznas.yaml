@@ -1,0 +1,7 @@
+name: BAZNAS RI
+website: https://beasiswa.baznas.go.id/
+verification:
+  status: unconfirmed
+  sourceUrls:
+    - https://beasiswa.baznas.go.id/
+  officialSourceUrls: []

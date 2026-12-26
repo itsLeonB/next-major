@@ -1,0 +1,7 @@
+name: TaiwanICDF
+website: https://www.icdf.org.tw/
+verification:
+  status: unconfirmed
+  sourceUrls:
+    - https://www.icdf.org.tw/wSite/ct?ctNode=31562&mp=3&xItem=12505
+  officialSourceUrls: []

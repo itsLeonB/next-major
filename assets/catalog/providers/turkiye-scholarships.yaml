@@ -1,0 +1,7 @@
+name: Türkiye Scholarships
+website: https://www.turkiyeburslari.gov.tr/
+verification:
+  status: unconfirmed
+  sourceUrls:
+    - https://www.turkiyeburslari.gov.tr/fulltimeprograms
+  officialSourceUrls: []
