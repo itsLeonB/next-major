@@ -1,0 +1,29 @@
+name: AC Undergraduate Entrance Scholarships for DIRECT Entrants
+primaryProvider: uni-city-university-hong-kong-cityuhk
+levels: [S1]
+destinations: [hongkong]
+destinationsComplete: true
+eligibleUniversities: [uni-city-university-hong-kong-cityuhk]
+eligibleUniversitiesComplete: true
+website: &department https://www.cb.cityu.edu.hk/ac/programmes/List%20of%20Scholarship/List%20of%20Scholarship/
+description: CityUHK’s Department of Accountancy lists this award for DIRECT entrants to bachelor’s study, not master’s study. The list gives no award year.
+funding: Amount and coverage unknown.
+applicationMethod: unknown
+verification:
+  status: confirmed
+  sourceUrls: &sources
+    - *department
+  officialSourceUrls: *sources
+  lastCheckedAt: 2026-12-11
+  lastVerifiedAt: 2026-12-11
+studyOptions:
+  - id: bachelor
+    degreeLevel: S1
+    destinationCountry: hongkong
+    sourceUrl: *department
+    findings:
+      degreeLevel: &confirmed
+        result: pass
+        confidence: confirmed
+        sources: [{ url: *department, checkedAt: 2026-12-11 }]
+      destinationCountry: *confirmed
