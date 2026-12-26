@@ -1,0 +1,13 @@
+name: Foxconn Technology Award 2026
+officialExistenceSources:
+  - https://www.foxconnfoundation.org/plan/technology_award
+verification:
+  status: confirmed
+  sourceUrls: &sources
+    - https://www.foxconnfoundation.org/plan/technology_award
+  officialSourceUrls: *sources
+  lastCheckedAt: 2026-12-08
+  lastVerifiedAt: 2026-12-08
+applicationWindow: { opens: 2026-03-16, closes: 2026-04-24 }
+eligibility: Applicants needed a national ID or passport and a qualifying paper accepted between 1 January 2025 and 24 April 2026. Academic topics included AI and cybersecurity. Applied topics included robotics and digital health. Past winners could not apply again.
+selectionProcess: Apply online for review and possible interview.

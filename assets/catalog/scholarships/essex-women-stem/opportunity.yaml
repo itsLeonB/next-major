@@ -1,0 +1,55 @@
+name: University of Essex Women in STEM Scholarship
+primaryProvider: uni-essex
+additionalProviders: [british-council]
+eligibleUniversities: [uni-essex]
+eligibleFields: [Environmental Futures with Climate Change, Global Public Health, Leadership in Health and Care, Biotechnology, Applications of Artificial Intelligence, Intelligent Systems and Robotics, Data Science and its Applications]
+levels: [S2]
+destinations: [uk]
+website: &call https://www.essex.ac.uk/-/media/documents/directories/fees-and-funding/pg-terms/women-in-stem-scholarships-tcs-2026-27-final.pdf
+applicationMethod: separate-application
+description: The British Council funded the Essex 2026/27 award for women with a Mexican passport and permanent residence in Mexico. Scholars must return to their country of citizenship or residence for at least two years unless return is impossible or unsafe.
+funding: One year of taught master’s tuition and GBP 1,731 monthly for up to 12 months including accommodation. Travel, visa, NHS surcharge and eligible IELTS costs have limits and require evidence.
+verification:
+  status: unconfirmed
+  sourceUrls:
+    - *call
+    - &annex https://www.essex.ac.uk/-/media/documents/directories/fees-and-funding/pg-terms/women-in-stem-scholarships.pdf
+  officialSourceUrls: [*call, *annex]
+  lastCheckedAt: 2026-11-27
+studyOptions:
+  - id: masters-2026
+    roundId: "2026"
+    degreeLevel: S2
+    destinationCountry: uk
+    sourceUrl: *call
+    studyMode: coursework
+    subject: Data Science
+    teachingLanguage: English
+    pastTerms:
+      year: 2026
+      assumption: The latest Essex terms cover 2026/27, including MSc Data Science and its Applications.
+      gap: Check eligible countries and courses for a later call.
+      sources: &terms [{ url: *call, checkedAt: 2026-11-27 }]
+    findings:
+      degreeLevel: &study { confidence: confirmed, result: pass, sources: *terms }
+      destinationCountry: *study
+      subject: *study
+      studyMode: *study
+      teachingLanguage:
+        confidence: assumed
+        result: pass
+        assumption: The taught master’s takes place in the UK and the terms name no other teaching language.
+        gap: Confirm the course language with Essex.
+        sources: *terms
+      nationality: { confidence: confirmed, result: fail, countries: [mexico], sources: *terms }
+      residence: { confidence: confirmed, result: fail, rule: Permanent residence in Mexico required., sources: *terms }
+      noPriorTies: { confidence: confirmed, result: fail, rule: Applicants need a Mexican passport and permanent residence in Mexico., sources: *terms }
+      noDeparture:
+        confidence: confirmed
+        result: fail
+        terms: mandatory
+        sources: [{ url: *annex, checkedAt: 2026-11-27 }]
+      fullFunding:
+        confidence: unknown
+        gap: Check capped costs and a local budget including rent before relying on the stipend.
+        sources: *terms

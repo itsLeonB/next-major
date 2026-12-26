@@ -1,0 +1,14 @@
+name: University of Essex Women in STEM Scholarship 2026
+officialExistenceSources:
+  - https://www.essex.ac.uk/-/media/documents/directories/fees-and-funding/pg-terms/women-in-stem-scholarships-tcs-2026-27-final.pdf
+verification:
+  status: confirmed
+  sourceUrls: &sources
+    - https://www.essex.ac.uk/-/media/documents/directories/fees-and-funding/pg-terms/women-in-stem-scholarships-tcs-2026-27-final.pdf
+    - https://www.essex.ac.uk/-/media/documents/directories/fees-and-funding/pg-terms/women-in-stem-scholarships.pdf
+  officialSourceUrls: *sources
+  lastCheckedAt: 2026-11-27
+  lastVerifiedAt: 2026-11-27
+applicationWindow: { closes: 2026-04-30 }
+eligibility: Self-funded overseas fee payers needed a conditional or unconditional offer for a listed one-year full-time master’s in 2026/27. No deferred entry.
+selectionProcess: Email the separate scholarship form to Essex. Essex expected to notify successful applicants by 12 June 2026.
