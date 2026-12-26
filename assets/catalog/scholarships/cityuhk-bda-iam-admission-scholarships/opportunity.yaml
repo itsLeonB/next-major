@@ -1,0 +1,54 @@
+name: CityUHK MSc Business and Data Analytics – IAM Admission Scholarships
+primaryProvider: &city uni-city-university-hong-kong-cityuhk
+eligibleUniversities: [*city]
+levels: [S2]
+destinations: [hongkong]
+website: &fees https://www.cb.cityu.edu.hk/is/postgraduate-degrees/taught-postgraduate/msc-business-and-data-analytics-iam-stream/fees
+description: The Department of Information Systems lists these scholarships for the Information Analytics Management stream, subject to university approval. The award year and payment schedule are unknown.
+funding: Gold pays HKD 100,000 and Silver pays HKD 50,000. The department lists HKD 200,000 in total but the college lists one of each, totalling HKD 150,000. Even Gold leaves HKD 188,000 in tuition if six transferred credits reduce the HKD 360,000 fee to HKD 288,000.
+applicationMethod: unknown
+verification:
+  status: conflicting
+  sourceUrls: &sources
+    - *fees
+    - &college https://www.cb.cityu.edu.hk/masters/admissions/tuition-fees-scholarship
+  officialSourceUrls: *sources
+  lastCheckedAt: 2026-12-09
+  conflicts:
+    - field: funding
+      claims:
+        - sourceUrl: *fees
+          value: HKD 200,000 total
+        - sourceUrl: *college
+          value: One Gold and one Silver totalling HKD 150,000
+studyOptions:
+  - id: iam
+    degreeLevel: S2
+    destinationCountry: hongkong
+    studyMode: coursework
+    sourceUrl: *fees
+    findings:
+      degreeLevel: &course
+        confidence: confirmed
+        result: pass
+        sources: &terms
+          - { url: *fees, checkedAt: 2026-12-09 }
+          - { url: *college, checkedAt: 2026-12-09 }
+      destinationCountry: *course
+      studyMode: *course
+      fullFunding:
+        confidence: confirmed
+        result: fail
+        sources: *terms
+        assessment:
+          place: Hong Kong
+          period: One MSc, undated terms
+          currency: HKD
+          stipend: 100000
+          tuitionWaiver: 0
+          tuition: 288000
+          mandatoryFees: 300
+          taxes: 0
+          housing: 0
+          livingExcludingHousing: 0
+          limits: Use the higher individual award once. Assume full-time study and 24 paid credits at HKD 12,000 after the maximum transfer of six equivalent postgraduate credits. Include association membership. Even tuition alone exceeds support. Exclude the HKD 400 deposit, insurance (about HKD 500 for non-local study over 180 days), taxes, shared rent (about HKD 4,000 monthly) and other living costs. Zeros are lower bounds, not free housing or living costs.
