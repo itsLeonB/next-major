@@ -1,0 +1,68 @@
+name: CityUHK Research Tuition Scholarship
+primaryProvider: uni-city-university-hong-kong-cityuhk
+levels: [S2, S3]
+destinations: [hongkong]
+destinationsComplete: true
+eligibleUniversities: [uni-city-university-hong-kong-cityuhk]
+eligibleUniversitiesComplete: true
+website: &department https://www.cb.cityu.edu.hk/ef/programmes/economics/phd/
+description: For 2025 entry, CityUHK considered eligible new full-time MPhil and PhD students in UGC-allocated or UGC-related places during admission. Selection depended on academic merit. No separate application was required.
+applicationMethod: automatic-consideration
+funding: CityUHK waived one year of tuition within the study period. The award paid no cash and could not overlap with another tuition award. The separate Postgraduate Studentship is not part of this assessment.
+verification:
+  status: confirmed
+  sourceUrls:
+    - *department
+    - &handbook https://www.timeshighereducation.com/cms-academic/sites/default/files/institution_downloads/2025-06/CityUHK%20Admissions%20Handbook%20%28Research%20Degree%20Programmes%29.pdf
+  officialSourceUrls: [*department]
+  lastCheckedAt: 2026-12-09
+  lastVerifiedAt: 2026-12-09
+studyOptions:
+  - id: ugc-mphil
+    degreeLevel: S2
+    destinationCountry: hongkong
+    studyMode: research
+    sourceUrl: *handbook
+    pastTerms: &past
+      year: 2025
+      assumption: The 2025 entry handbook provides the latest complete terms checked for this waiver.
+      gap: Confirm the next intake, fees and selection rules.
+      sources: &sources
+        - { url: *handbook, checkedAt: 2026-12-09 }
+        - { url: *department, checkedAt: 2026-12-09 }
+    findings: &findings
+      degreeLevel: &confirmed
+        confidence: confirmed
+        result: pass
+        sources: *sources
+      destinationCountry: *confirmed
+      studyMode: *confirmed
+      noDeparture:
+        confidence: unknown
+        gap: The screening did not check post-study departure rules.
+      fullFunding:
+        confidence: confirmed
+        result: fail
+        sources: *sources
+        assessment:
+          place: CityUHK, Hong Kong
+          period: 2025 entry, first year in a full-time UGC-allocated or UGC-related place
+          currency: HKD
+          stipend: 0
+          tuition: 44496
+          tuitionWaiver: 44496
+          mandatoryFees: 400
+          taxes: 0
+          housing: 0
+          livingExcludingHousing: 0
+          limits: >-
+            The waiver leaves the HKD 400 graduation fee due at registration unpaid.
+            The zero cost entries exclude taxes and an unsplit HKD 100,000–110,000 for lodging, food and other expenses over two semesters. The waiver covers none of that budget.
+            The estimate excludes application and examination fees. CityUHK credits the acceptance fee toward tuition on enrolment.
+  - id: ugc-phd
+    degreeLevel: S3
+    destinationCountry: hongkong
+    studyMode: research
+    sourceUrl: *handbook
+    pastTerms: *past
+    findings: *findings
