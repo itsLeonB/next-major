@@ -2,6 +2,7 @@ import { expect } from '@playwright/test';
 import { test } from './fixtures/public/fixtures';
 import { listings } from './fixtures/public/catalog';
 const universities = listings.filter(p => p.catalogSummary?.kind === 'university');
+const admissions = listings.filter(p => p.catalogSummary?.kind === 'admission');
 const scholarships = listings.filter(p => p.catalogSummary?.kind === 'scholarship');
 
 for (const lang of ['en']) {
@@ -26,8 +27,8 @@ for (const lang of ['en']) {
         const admission = page.getByRole('button', { name: 'Admission', exact: true });
         await expect(admission).toBeFocused();
         await page.keyboard.press('Space');
-        await expect(page.getByRole('article')).toHaveCount(1);
-        await expect(page.getByRole('status')).toHaveText('1 opportunity');
+        await expect(page.getByRole('article')).toHaveCount(Math.min(12, admissions.length));
+        await expect(page.getByRole('status')).toHaveText(`${admissions.length} opportunities`);
         await expect(admission).toBeFocused();
         await page.keyboard.press('ArrowLeft');
         await expect(page.getByRole('button', { name: 'Scholarship', exact: true })).toBeFocused();

@@ -52,6 +52,7 @@ export const studySearch = z.object({
   applyFrom: sourceID.refine(isCountry).catch('indonesia').default('indonesia'),
   noPriorTies: z.boolean().catch(false).default(false),
   noDeparture: z.boolean().catch(false).default(false),
+  fullFunding: z.boolean().catch(false).default(false),
   moreCountries: z.array(sourceID).max(260).catch([]).default([]),
   studyMode: z.enum(['coursework', 'research', '']).catch('').default(''),
   subject: z.string().max(100).catch('').default(''),

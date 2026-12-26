@@ -56,7 +56,7 @@ export function OpportunityDetail({ id, match, finalFocus, onCalendar }: { id: s
       {p.catalog && p.catalog.verification.status !== 'confirmed' && <Alert role={undefined} className="mb-5 flex items-start gap-2"><Icon name="info"/><p className="font-semibold text-foreground">{p.catalog.verification.status === 'conflicting' ? 'Conflicting facts — check both sources below before acting.' : 'Unconfirmed facts — check official sources before acting.'}</p></Alert>}
       <p className="mb-5 text-[16px] text-[#4b5d6a]">{p.summary}</p>
       <CatalogGeography opportunity={p}/>
-      {match && p.catalog && <MatchDetails match={match} catalog={p.catalog}/>}
+      {p.catalog && <MatchDetails options={p.catalogSummary?.studyOptions} match={match} catalog={p.catalog}/>}
       {p.catalog?.kind === 'opportunity' && <RoundDetails rounds={p.catalog.rounds}/>}
       {p.catalog && (p.catalog.degreePrograms?.length || p.catalog.eligibleFields?.length) ? <section className={sectionClass}>
         <h3>{p.type === 'scholarship' ? 'Degree Programs covered' : 'Degree Programs using this admission process'}</h3>

@@ -3,6 +3,7 @@ import { isDeepStrictEqual } from 'node:util';
 import { z } from 'zod';
 import { isCountry } from './eligibility';
 import { subjects } from './study';
+import { consistentFunding, fundingAssessment } from './funding-assessment';
 import { assetName, httpsURL, sourceID } from './source';
 
 const text = z.string().trim().min(1);
@@ -193,6 +194,7 @@ const findings = z.strictObject({
   residence: ruleFinding({ rule: text }),
   noPriorTies: ruleFinding({ rule: text }),
   noDeparture,
+  fullFunding: ruleFinding({ assessment: fundingAssessment }).refine(consistentFunding, 'Full Funding finding contradicts the budget'),
 }).partial();
 const studyOption = z.strictObject({
   id: sourceID, degreeProgramId: sourceID.optional(), degreeLevel: level, destinationCountry: sourceID,

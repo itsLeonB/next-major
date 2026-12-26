@@ -48,6 +48,7 @@ await withBuildWorkspace(async scratch => {
       await cp(config, join(scratch, config));
       await cp('tests/fixtures/catalog-rounds', join(scratch, 'assets/catalog'), { recursive: true });
       await cp('tests/fixtures/degree-programs', join(scratch, 'assets/catalog'), { recursive: true });
+      await cp('tests/fixtures/funding', join(scratch, 'assets/catalog'), { recursive: true });
       await cp('tests/fixtures/study-matches', join(scratch, 'assets/catalog'), { recursive: true });
       await cp('tests/fixtures/study-options', join(scratch, 'assets/catalog'), { recursive: true });
     }
