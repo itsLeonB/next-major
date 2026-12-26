@@ -1,0 +1,11 @@
+name: Japan Student Services Organization (JASSO)
+website: https://www.jasso.go.jp/en/index.html
+country: japan
+description: Organization in Japan that runs the Student Exchange Support Program. Japanese host schools submit applications and select students under exchange agreements; this is not a standalone degree award.
+verification:
+  status: confirmed
+  sourceUrls:
+    - https://www.jasso.go.jp/en/ryugaku/scholarship_j/ukeire.html
+  officialSourceUrls:
+    - https://www.jasso.go.jp/en/ryugaku/scholarship_j/ukeire.html
+  lastCheckedAt: 2026-09-11
