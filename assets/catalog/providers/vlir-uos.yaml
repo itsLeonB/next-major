@@ -1,0 +1,11 @@
+name: VLIRUOS
+website: https://www.vliruos.be/get-funded/study-scholarships
+country: belgium
+description: Belgian funding body for scholarships and academic partnerships between Flanders and partner institutions in Africa, Asia and Latin America. Awards ICP Connect study scholarships through participating institutions; not a University.
+verification:
+  status: confirmed
+  sourceUrls:
+    - https://www.vliruos.be/get-funded/study-scholarships
+  officialSourceUrls:
+    - https://www.vliruos.be/get-funded/study-scholarships
+  lastCheckedAt: 2026-11-27
