@@ -1,0 +1,17 @@
+name: Central South University Silk Road 2027
+officialExistenceSources: &notice
+  - https://intl.csu.edu.cn/info/1143/4045.htm
+verification: &verified
+  status: confirmed
+  sourceUrls: *notice
+  officialSourceUrls: *notice
+  lastCheckedAt: 2026-11-23
+  lastVerifiedAt: 2026-11-23
+eligibility: Non-Chinese graduates from the target countries need good grades and health, no criminal record, no other funding and supervisor acceptance. Master’s applicants need a bachelor’s degree and must be under 35. Doctoral applicants need a master’s and must be under 40.
+funding: Tuition, campus housing, medical insurance and a monthly allowance. Annual review applies.
+routes:
+  - id: type-b
+    name: CSU Type B
+    requirements: Apply online to CSU and CSC (agency 10533). Pay CNY 500 within seven days of notice after initial review. English study requires IELTS 6 or TOEFL 85 (4 on the new scale). Chinese study requires HSK 4 with 180 points. CSU checks exemptions. Fields include Computer Science and Technology, Mining and Mineral Engineering, Transportation Engineering, Civil Engineering and Geological Resources and Geological Engineering. Civil Engineering lists English only. The others list Chinese and English across both degree levels.
+    deadline: 2027-05-20
+    verification: *verified
