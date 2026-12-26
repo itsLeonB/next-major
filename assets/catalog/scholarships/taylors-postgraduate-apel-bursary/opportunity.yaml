@@ -1,0 +1,64 @@
+name: Taylor’s Postgraduate Taught Programme APEL Bursary
+primaryProvider: uni-ror-0498pcx51
+levels: [S2]
+destinations: [malaysia]
+destinationsComplete: true
+eligibleUniversities: [uni-ror-0498pcx51]
+eligibleUniversitiesComplete: true
+website: &terms https://university.taylors.edu.my/content/dam/taylorsrevamp/university/study/scholarships-and-financial-aid/postgraduate-studies/files/brochures/taylors-scholarships-bursaries-PG-brochure-2027-v17112026.pdf
+description: Only Malaysian students can apply for this 2027 bursary. New or transfer students from outside Taylor’s must meet entry requirements through Accreditation of Prior Experiential Learning (APEL). Online courses and the Postgraduate Certificate in Education do not qualify. Submit the bursary form at enrolment. Taylor’s must approve it before semester one. Places are limited and first come, first served.
+funding: Up to RM5,000 off tuition only. Students cannot exchange the waiver for cash or use it for housing. Pay the first semester or block fees before study starts.
+applicationMethod: separate-application
+verification:
+  status: confirmed
+  sourceUrls:
+    - *terms
+    - &costs https://university.taylors.edu.my/en/student-life/news/2026/living-the-dream-cost-guide-for-indian-students-at-taylors.html
+    - &example https://university.taylors.edu.my/content/dam/taylorsrevamp/university/study/scholarships-and-financial-aid/fees-schedule/school-of-computer-science/postgraduate/taylors-fees-schedule-pg-master-of-applied-computing-usd.pdf
+  officialSourceUrls: [*terms, *costs, *example]
+  lastCheckedAt: 2026-12-15
+studyOptions:
+  - id: coursework-masters-2027
+    degreeLevel: S2
+    destinationCountry: malaysia
+    studyMode: coursework
+    sourceUrl: *terms
+    findings:
+      degreeLevel: &study
+        confidence: confirmed
+        result: pass
+        sources: &rules [{ url: *terms, checkedAt: 2026-12-15 }]
+      destinationCountry: *study
+      studyMode: *study
+      nationality:
+        confidence: confirmed
+        result: fail
+        countries: [malaysia]
+        sources: *rules
+      noPriorTies:
+        confidence: confirmed
+        result: fail
+        rule: Clause 9 requires Malaysian citizenship. The exceptions for Alumni and TEG Student bursaries do not cover APEL.
+        sources: *rules
+      fullFunding:
+        confidence: confirmed
+        result: fail
+        sources:
+          - { url: *terms, checkedAt: 2026-12-15 }
+          - { url: *costs, checkedAt: 2026-12-15 }
+          - { url: *example, checkedAt: 2026-12-15 }
+        assessment:
+          place: Subang Jaya, Malaysia
+          period: One month of study in 2027
+          currency: MYR
+          stipend: 0
+          tuition: 0
+          tuitionWaiver: 0
+          housing: 700
+          livingExcludingHousing: 1100
+          mandatoryFees: 0
+          taxes: 0
+          limits: >-
+            Even before tuition, the waiver pays no living costs. Zeros exclude tuition, its waiver, fees and taxes from this comparison.
+            The January 2026 guide for Indian students estimates RM1,800–4,000 monthly including rent. The low example assigns RM700 to an off-campus room. Actual costs vary.
+            For scale only, the February 2027 applied computing schedule lists RM52,111 tuition before tax through January 2028. The maximum waiver would leave RM47,111. Course eligibility remains unconfirmed.
