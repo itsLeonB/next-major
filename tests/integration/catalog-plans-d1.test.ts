@@ -100,6 +100,59 @@ test('archiving after target validation starts still blocks the refinement write
   expect(await readProgress(db, student)).toMatchObject({ xp: 0, compared: false });
 });
 
+function beforeSaveBatch(action: () => Promise<void>) {
+  let pending = true;
+  return new Proxy(db, {
+    get(target, key) {
+      if (key === 'batch') return async (statements: D1PreparedStatement[]) => {
+        if (pending) {
+          pending = false;
+          await action();
+        }
+        return target.batch(statements);
+      };
+      const value = Reflect.get(target, key);
+      return typeof value === 'function' ? value.bind(target) : value;
+    },
+  });
+}
+
+test('Save restores a University Plan refined and archived just before the comparison write', async () => {
+  const student = 'refine-archive-save';
+  const [{ id }] = (await save(student, 'oxford-university'))!.plans;
+  await writeNotes(db, student, id, 'Private draft', 0);
+  await recordCheck(db, student, id, 'cv', true);
+  await createTaskRecord(db, student, crypto.randomUUID(), { planId: id, title: 'Send CV', notes: '', dueDate: '', completed: false });
+  const interleaved = beforeSaveBatch(async () => {
+    expect(await refine(student, id, 'oxford-graduate', '2024')).toBe(true);
+    expect(await changePlanLifecycle(db, student, id, { action: 'archive', archived: true })).toMatchObject({ found: true });
+  });
+  const result = await saveCatalogPlans(interleaved, student, ['oxford-graduate', 'clarendon'], true, lookup);
+  expect(result).toMatchObject({ gained: 20, plans: [
+    { id, opportunityId: 'oxford-graduate', archived: false, unavailable: false, round: { id: '2024' },
+      notes: 'Private draft', progress: { completed: 1 }, awardedChecks: { cv: true } },
+    { opportunityId: 'clarendon', archived: false },
+  ] });
+  expect(await list(student)).toContainEqual(result!.plans[0]);
+  expect(await selectTasks(db, student)).toMatchObject([{ planId: id, title: 'Send CV' }]);
+  expect(await readProgress(db, student)).toMatchObject({ xp: 30, compared: true });
+});
+
+test('a competing Save of a different kind blocks the entire comparison and its XP', async () => {
+  const id = 'oxford-graduate';
+  const university = catalog.get('oxford-university')!;
+  for (const archived of [false, true]) {
+    const student = `competing-kind-${archived}`;
+    const interleaved = beforeSaveBatch(async () => {
+      const other = await saveCatalogPlans(db, student, [id], false, async () => ({ ...university, id }));
+      if (archived) await changePlanLifecycle(db, student, other!.plans[0].id, { action: 'archive', archived });
+    });
+    expect(await saveCatalogPlans(interleaved, student, ['clarendon', id], true, lookup)).toBeNull();
+    expect(await list(student)).toMatchObject([{ opportunityId: id, kind: 'university', unavailable: true, archived }]);
+    expect(await readProgress(db, student)).toMatchObject({ xp: 0, compared: false });
+  }
+});
+
 test('Save cannot accept an archived Plan moved to its target after the initial read', async () => {
   const student = 'archived-save-race';
   const [plan] = (await save(student, 'oxford-university'))!.plans;
@@ -109,15 +162,8 @@ test('Save cannot accept an archived Plan moved to its target after the initial 
   await createTaskRecord(db, student, crypto.randomUUID(), { planId: plan.id, title: 'Keep archived task', notes: '', dueDate: '', completed: false });
   await changePlanLifecycle(db, student, plan.id, { action: 'archive', archived: true });
   let refined: boolean | undefined;
-  const interleaved = new Proxy(db, {
-    get(target, key) {
-      if (key === 'batch') return async (statements: D1PreparedStatement[]) => {
-        refined = await refine(student, plan.id, 'oxford-graduate', '2024');
-        return target.batch(statements);
-      };
-      const value = Reflect.get(target, key);
-      return typeof value === 'function' ? value.bind(target) : value;
-    },
+  const interleaved = beforeSaveBatch(async () => {
+    refined = await refine(student, plan.id, 'oxford-graduate', '2024');
   });
   const result = await saveCatalogPlans(interleaved, student, ['oxford-graduate', 'clarendon'], true, lookup);
   expect(refined).toBe(false);

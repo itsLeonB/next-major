@@ -1,11 +1,11 @@
 import '@tanstack/react-start/server-only';
 import { drizzle } from 'drizzle-orm/d1';
-import { and, eq, desc, sql, inArray } from 'drizzle-orm';
+import { and, eq, desc, sql, inArray, notExists } from 'drizzle-orm';
 import { plans, awards, awardSubject } from './schema';
 import { catalogSnapshot, snapshot, type CatalogLookup, type TargetChange } from '../features/plans/catalog-target';
 import { opportunitySource } from '../features/catalog/source';
 import { storedPrivateSource, countryChoices } from '../features/private-opportunities/private-opportunity';
-import { preparationProgress, levelInfo, type CheckKey } from '../features/plans/preparation';
+import { emptyChecks, preparationProgress, levelInfo, type CheckKey } from '../features/plans/preparation';
 
 // The original publication (81a8a82) stored both of these as "university".
 const publishedUniversityKinds = new Map<string, 'university' | 'admission'>([
@@ -37,6 +37,10 @@ export async function selectPlans(binding: D1Database, studentId: string, planId
       .orderBy(desc(plans.createdAt), plans.id),
     db.select({ key: awards.key }).from(awards).where(eq(awards.studentId, studentId)),
   ]);
+  return presentPlans(rows, earned, lookup);
+}
+
+async function presentPlans(rows: (typeof plans.$inferSelect)[], earned: { key: string }[], lookup?: CatalogLookup) {
   const keys = new Set(earned.map(award => award.key));
   return Promise.all(rows.map(async plan => {
     const isPrivate = plan.opportunityId.startsWith('manual-');
@@ -76,36 +80,57 @@ export async function readProgress(binding: D1Database, studentId: string) {
 }
 export async function saveCatalogPlans(binding: D1Database, studentId: string, opportunityIds: string[], comparison: boolean, lookup: CatalogLookup) {
   const db = drizzle(binding);
-  if (opportunityIds.some(id => id.startsWith('manual-'))) return null;
+  if (!opportunityIds.length || new Set(opportunityIds).size !== opportunityIds.length || opportunityIds.some(id => id.startsWith('manual-'))) return null;
   const published = await Promise.all(opportunityIds.map(id => lookup(id)));
   const catalog = published.flatMap((card, i) => card && card.id === opportunityIds[i] ? [{ id: card.id, source: snapshot(card), logoPath: card.logoPath }] : []);
   if (catalog.length !== opportunityIds.length) return null;
   const ownerTargets = and(eq(plans.studentId, studentId), inArray(plans.opportunityId, opportunityIds));
-  const existing = await db.select({ id: plans.id, opportunityId: plans.opportunityId, lastSource: plans.lastSource })
-    .from(plans).where(ownerTargets);
-  // Reject the entire comparison before restoring any Plan or granting its award.
-  for (const plan of existing) {
-    const saved = savedTarget(plan.lastSource);
-    if (saved.id !== plan.opportunityId || !catalog.some(({ source }) => source.id === saved.id && source.kind === saved.kind)) return null;
-  }
+  // Mirror savedTarget: only the original published cards used "university" for admissions.
+  const legacyKinds = JSON.stringify(Object.fromEntries(publishedUniversityKinds));
+  const kind = sql`CASE
+    WHEN json_type(last_source, '$.kind') IS NOT NULL THEN json_extract(last_source, '$.kind')
+    WHEN json_type(last_source, '$.countryID') IS NOT NULL AND json_type(last_source, '$.en') IS NULL
+      AND json_extract(last_source, '$.type') = 'university'
+      THEN json_extract(${legacyKinds}, '$.' || opportunity_id)
+    ELSE json_extract(last_source, '$.type') END`;
+  const expectedKinds = JSON.stringify(Object.fromEntries(catalog.map(({ source }) => [source.id, source.kind])));
+  const matches = sql`json_extract(last_source, '$.id') = opportunity_id
+    AND ${kind} = json_extract(${expectedKinds}, '$.' || opportunity_id)`;
+  // Check the whole comparison at write time, before inserting or restoring any target.
+  const valid = notExists(db.select().from(plans).where(and(ownerTargets, sql`(${matches}) IS NOT TRUE`)));
   const now = new Date().toISOString();
-  const inserts = catalog.map(opportunity => db.insert(plans).values({
-    id: crypto.randomUUID(), studentId, opportunityId: opportunity.id,
-    lastSource: opportunity.source, logoPath: opportunity.logoPath, createdAt: now,
-  }).onConflictDoNothing({ target: [plans.studentId, plans.opportunityId] }));
-  const restore = db.update(plans).set({ archived: false }).where(and(ownerTargets,
-    inArray(plans.id, existing.map(plan => plan.id)), eq(plans.archived, true)));
-  let gained = 0;
-  if (comparison) {
-    const [, earned] = await db.batch([
-      restore,
-      db.insert(awards).values({ studentId, key: 'comparison', points: 20, createdAt: now }).onConflictDoNothing({ target: [awards.studentId, awards.key] }).returning({ points: awards.points }),
-      ...inserts,
-    ]);
-    gained = earned[0]?.points ?? 0;
-  } else await db.batch([restore, ...inserts]);
-  const saved = await selectPlans(binding, studentId, undefined, lookup);
-  const selected = catalog.flatMap(({ source }) => saved.filter(plan => !plan.unavailable && plan.opportunityId === source.id && plan.kind === source.kind));
+  const choices = catalog.map(card => ({ ...card, planId: crypto.randomUUID() }));
+  const save = db.insert(plans).select(db.select({
+    id: sql`json_extract(value, '$.planId')`.as('id'),
+    studentId: sql`${studentId}`.as('studentId'),
+    opportunityId: sql`json_extract(value, '$.id')`.as('opportunityId'),
+    lastSource: sql`json_extract(value, '$.source')`.as('lastSource'),
+    privateVersion: sql`0`.as('privateVersion'),
+    logoPath: sql`json_extract(value, '$.logoPath')`.as('logoPath'),
+    state: sql`'saved'`.as('state'),
+    archived: sql`0`.as('archived'),
+    createdAt: sql`${now}`.as('createdAt'),
+    checks: sql`${JSON.stringify(emptyChecks)}`.as('checks'),
+    notes: sql`''`.as('notes'),
+    notesVersion: sql`0`.as('notesVersion'),
+    targetDate: sql`''`.as('targetDate'),
+    submittedAt: sql`''`.as('submittedAt'),
+  }).from(sql`json_each(${JSON.stringify(choices)})`).where(valid))
+    .onConflictDoUpdate({ target: [plans.studentId, plans.opportunityId], set: { archived: false }, setWhere: eq(plans.archived, true) });
+  const active = and(ownerTargets, matches, eq(plans.archived, false));
+  const [, earned, rows, keys] = await db.batch([
+    save,
+    db.insert(awards).select(db.select({ studentId: plans.studentId, key: sql`'comparison'`.as('key'),
+      points: sql`20`.as('points'), createdAt: sql`${now}`.as('created_at') }).from(plans).where(active).groupBy(plans.studentId)
+      .having(sql`${Number(comparison)} AND count(*) = ${catalog.length}`))
+      .onConflictDoNothing({ target: [awards.studentId, awards.key] }).returning({ points: awards.points }),
+    db.select().from(plans).where(active),
+    db.select({ key: awards.key }).from(awards).where(eq(awards.studentId, studentId)),
+  ]);
+  if (rows.length !== catalog.length) return null;
+  const gained = earned[0]?.points ?? 0;
+  const saved = await presentPlans(rows, keys, async id => published.find(card => card?.id === id));
+  const selected = catalog.flatMap(({ source }) => saved.filter(plan => !plan.archived && !plan.unavailable && plan.opportunityId === source.id && plan.kind === source.kind));
   return selected.length === opportunityIds.length ? { plans: selected, gained } : null;
 }
 

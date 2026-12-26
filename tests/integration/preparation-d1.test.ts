@@ -84,6 +84,17 @@ test('a Plan saved from an earlier published card opens with its original identi
   }
 });
 
+test('a legacy card with the wrong ID cannot restore a Plan or earn comparison XP', async () => {
+  const owner = 'legacy-id-mismatch';
+  const [plan] = (await saveCatalogPlans(db, owner, ['clarendon']))!.plans;
+  const { id, name, provider, summary, countryID, country, type, levels, url } = (await lookup('mext'))!;
+  await db.prepare('UPDATE plans SET archived=1, last_source=? WHERE id=?')
+    .bind(JSON.stringify({ id, name, provider, summary, countryID, country, type, levels, url }), plan.id).run();
+  expect(await saveCatalogPlans(db, owner, ['clarendon', 'oxford-university'], true)).toBeNull();
+  expect(await selectPlans(db, owner)).toMatchObject([{ id: plan.id, archived: true, unavailable: true }]);
+  expect(await readProgress(db, owner)).toMatchObject({ xp: 0, compared: false });
+});
+
 test('a retired published Plan retains the saved details without a legacy row', async () => {
   const owner = 'published-retired';
   const [plan] = (await saveCatalogPlans(db, owner, ['oxford-graduate']))!.plans;
