@@ -1,0 +1,46 @@
+name: NTU Innovation Leader Scholarship
+primaryProvider: ntu-university
+levels: [S2]
+destinations: [singapore]
+destinationsComplete: true
+eligibleUniversities: [ntu-university]
+eligibleUniversitiesComplete: true
+eligibleFields: [Nanyang MBA]
+website: &award https://www.ntu.edu.sg/business/admissions/graduate-studies/nanyang-mba/admissions/scholarships
+description: Nanyang Business School seeks creative applicants who want to lead businesses through innovation. This offer covers the full-time MBA, not the Executive MBA. Select the scholarship in the online Nanyang MBA application and complete the scholarship essay. NTU lists 31 March without a year.
+funding: NTU describes this scholarship as partial but does not specify an amount or stipend.
+applicationMethod: unknown
+verification:
+  status: unconfirmed
+  sourceUrls: &sources [*award]
+  officialSourceUrls: *sources
+  lastCheckedAt: 2026-11-27
+studyOptions:
+  - id: nanyang-mba
+    degreeLevel: S2
+    destinationCountry: singapore
+    subject: Business
+    sourceUrl: *award
+    findings:
+      degreeLevel: &study
+        confidence: confirmed
+        result: pass
+        sources: &terms [{ url: *award, checkedAt: 2026-11-27 }]
+      destinationCountry: *study
+      subject: *study
+      nationality:
+        confidence: unknown
+        gap: Check whether NTU accepts Indonesian citizens for this award.
+        sources: *terms
+      attendance:
+        confidence: unknown
+        gap: The form and essay are online. Check whether any other selection step requires travel.
+        sources: *terms
+      fullFunding:
+        confidence: unknown
+        gap: Check the award amount and duration against tuition, housing and other living costs in Singapore for the same period.
+        sources: *terms
+      noDeparture:
+        confidence: unknown
+        gap: Check whether the scholarship terms require leaving Singapore after study.
+        sources: *terms

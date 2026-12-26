@@ -1,0 +1,46 @@
+name: Nanyang Indonesian International Mobility Scholarship
+primaryProvider: ntu-university
+levels: [S2]
+destinations: [singapore]
+destinationsComplete: true
+eligibleUniversities: [ntu-university]
+eligibleUniversitiesComplete: true
+eligibleFields: [Nanyang MBA, Nanyang Business School specialised master’s programmes]
+eligibleNationalities: [indonesia]
+website: &award https://www.ntu.edu.sg/business/admissions/graduate-studies/scholarships/nanyang-indonesian-international-mobility-scholarship
+description: NTU welcomes Indonesian applicants to the full-time MBA and specialised master’s programmes. Meet the programme requirements and show strong academic and professional results and very good English. Select the scholarship in the online programme application and complete the scholarship essay. No separate application is needed. NTU lists 31 March each year as the deadline.
+funding: NTU offers up to 90% fee support based on the application and SGD 1,500 a month from August to May, excluding optional internships. You cannot hold another scholarship or sponsorship at the same time.
+applicationMethod: unknown
+verification:
+  status: unconfirmed
+  sourceUrls: &sources [*award]
+  officialSourceUrls: *sources
+  lastCheckedAt: 2026-11-27
+studyOptions:
+  - id: mba-and-specialised-masters
+    degreeLevel: S2
+    destinationCountry: singapore
+    sourceUrl: *award
+    findings:
+      degreeLevel: &study
+        confidence: confirmed
+        result: pass
+        sources: &terms [{ url: *award, checkedAt: 2026-11-27 }]
+      destinationCountry: *study
+      nationality:
+        confidence: confirmed
+        result: pass
+        countries: [indonesia]
+        sources: *terms
+      attendance:
+        confidence: unknown
+        gap: The form and essay are online. Check whether any other selection step requires travel.
+        sources: *terms
+      fullFunding:
+        confidence: unknown
+        gap: Even at the cap, at least 10% of fees remain. Compare the stipend with that balance, housing and other living costs in Singapore over the full course.
+        sources: *terms
+      noDeparture:
+        confidence: unknown
+        gap: Check the award agreement for any duty to leave Singapore. Alumni accounts do not establish a return rule.
+        sources: *terms
