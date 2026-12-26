@@ -2,9 +2,12 @@ import '@tanstack/react-start/server-only';
 import { drizzle } from 'drizzle-orm/d1';
 import { and, eq, desc, sql, inArray } from 'drizzle-orm';
 import { opportunities, plans, awards } from './schema';
-import { opportunitySource } from '../features/catalog/source';
+import { opportunitySource, publishedPlanSource } from '../features/catalog/source';
+import { staticCatalog } from '../features/catalog/static-catalog';
 import { storedPrivateSource, countryChoices } from '../features/private-opportunities/private-opportunity';
 import { preparationProgress, levelInfo, type CheckKey } from '../features/plans/preparation';
+
+const published = new Map(staticCatalog.filter(card => !card.id.startsWith('manual-')).map(card => [card.id, card]));
 
 // The caller must derive studentId from requireSession, never from RPC input.
 export async function selectPlans(binding: D1Database, studentId: string, planId?: string) {
@@ -19,14 +22,17 @@ export async function selectPlans(binding: D1Database, studentId: string, planId
   const keys = new Set(earned.map(award => award.key));
   return rows.map(({ plan, active, current, currentLogo, country }) => {
     const isPrivate = plan.opportunityId.startsWith('manual-');
-    const source = isPrivate ? storedPrivateSource.parse(plan.lastSource) : opportunitySource.parse(current ?? plan.lastSource);
+    const card = published.get(plan.opportunityId);
+    const snapshot = card ?? (!isPrivate && !active && 'countryID' in plan.lastSource ? publishedPlanSource.parse(plan.lastSource) : undefined);
+    const source = snapshot ? { ...snapshot, country: snapshot.countryID, en: snapshot }
+      : isPrivate ? storedPrivateSource.parse(plan.lastSource) : opportunitySource.parse(current ?? plan.lastSource);
     const privateCountry = isPrivate ? countryChoices.find(country => country.id === source.country) : null;
     return {
       id: plan.id, opportunityId: plan.opportunityId, state: plan.state, archived: plan.archived, targetDate: plan.targetDate, submittedAt: plan.submittedAt,
-      isPrivate, unavailable: !isPrivate && !active, privateVersion: plan.privateVersion,
+      isPrivate, unavailable: !isPrivate && !card && !active, privateVersion: plan.privateVersion,
       source: { name: source.name, provider: source.provider, summary: source.summary, country: source.country, type: source.type, levels: source.levels, url: source.url, en: { provider: source.en.provider, summary: source.en.summary } },
-      country: { id: privateCountry?.name ?? country?.name ?? source.country, en: privateCountry?.en ?? country?.en ?? source.country },
-      logoPath: isPrivate ? plan.logoPath : currentLogo ?? plan.logoPath, checks: plan.checks, notes: plan.notes, notesVersion: plan.notesVersion,
+      country: { id: snapshot?.country ?? privateCountry?.name ?? country?.name ?? source.country, en: snapshot?.country ?? privateCountry?.en ?? country?.en ?? source.country },
+      logoPath: card?.logoPath ?? (isPrivate || snapshot ? plan.logoPath : currentLogo ?? plan.logoPath), checks: plan.checks, notes: plan.notes, notesVersion: plan.notesVersion,
       progress: preparationProgress(plan.checks, plan.state),
       awardedChecks: Object.fromEntries(Object.keys(plan.checks).map(key => [key, keys.has(`check:${plan.opportunityId}:${key}`)])),
     };
@@ -46,13 +52,19 @@ export async function readProgress(binding: D1Database, studentId: string) {
 export async function saveCatalogPlans(binding: D1Database, studentId: string, opportunityIds: string[], comparison = false) {
   const db = drizzle(binding);
   const existing = await db.select().from(plans).where(and(eq(plans.studentId, studentId), inArray(plans.opportunityId, opportunityIds)));
-  const catalog = await db.select().from(opportunities).where(and(eq(opportunities.active, true), inArray(opportunities.id, opportunityIds.filter(id => !id.startsWith('manual-')))));
-  if (opportunityIds.some(id => !existing.some(plan => plan.opportunityId === id) && !catalog.some(row => row.id === id))) return null;
+  const legacyIds = opportunityIds.filter(id => !published.has(id) && !id.startsWith('manual-'));
+  const legacy = legacyIds.length ? await db.select().from(opportunities).where(and(eq(opportunities.active, true), inArray(opportunities.id, legacyIds))) : [];
   const now = new Date().toISOString();
-  const inserts = catalog.map(opportunity => db.insert(plans).values({
-    id: crypto.randomUUID(), studentId, opportunityId: opportunity.id,
-    lastSource: opportunitySource.parse(opportunity.source), logoPath: opportunity.logoPath, createdAt: now,
-  }).onConflictDoNothing({ target: [plans.studentId, plans.opportunityId] }));
+  const inserts = [];
+  for (const opportunityId of opportunityIds) {
+    if (existing.some(plan => plan.opportunityId === opportunityId)) continue;
+    const opportunity = published.get(opportunityId) ?? legacy.find(row => row.id === opportunityId);
+    if (!opportunity) return null;
+    inserts.push(db.insert(plans).values({
+      id: crypto.randomUUID(), studentId, opportunityId, createdAt: now, logoPath: opportunity.logoPath,
+      lastSource: 'source' in opportunity ? opportunitySource.parse(opportunity.source) : publishedPlanSource.parse(opportunity),
+    }).onConflictDoNothing({ target: [plans.studentId, plans.opportunityId] }));
+  }
   const restore = db.update(plans).set({ archived: false }).where(and(eq(plans.studentId, studentId), inArray(plans.opportunityId, opportunityIds), eq(plans.archived, true)));
   let gained = 0;
   if (comparison) {
