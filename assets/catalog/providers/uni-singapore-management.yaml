@@ -1,0 +1,15 @@
+name: Singapore Management University
+website: https://computing.smu.edu.sg/mscomputing/admissions-fees-scholarships
+country: singapore
+description: Hosts postgraduate study and administers the Vingroup Young Talent Scholarship through its School of Computing and Information Systems.
+university: {}
+verification:
+  status: confirmed
+  sourceUrls:
+    - https://masters.smu.edu.sg/sites/masters.smu.edu.sg/files/uploads/flyer-vingroup_young_talent_scholarship-scis.pdf
+    - https://computing.smu.edu.sg/mscomputing/admissions-fees-scholarships
+  officialSourceUrls:
+    - https://masters.smu.edu.sg/sites/masters.smu.edu.sg/files/uploads/flyer-vingroup_young_talent_scholarship-scis.pdf
+    - https://computing.smu.edu.sg/mscomputing/admissions-fees-scholarships
+  lastCheckedAt: 2026-11-27
+  lastVerifiedAt: 2026-11-27
