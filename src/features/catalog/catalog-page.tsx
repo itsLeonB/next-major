@@ -5,6 +5,7 @@ import { useQuery, useQueryErrorResetBoundary } from '@tanstack/react-query';
 import { useRouter } from '@tanstack/react-router';
 import { Route } from '../../routes/explore';
 import { animateListMove } from '../../lib/list-motion';
+import { applicationCountries } from './eligibility';
 import { discover, studyFilters } from './discovery';
 import { regions } from './study';
 import countries from '../../../assets/countries.json';
@@ -101,6 +102,8 @@ export function CatalogPage() {
   const reset = async () => { setQuery(''); await update(catalogSearch.parse({})); searchInput.current?.focus(); };
   const selected = [country, ...study.moreCountries].filter(Boolean);
   const applied = [
+    study.applyFrom !== 'indonesia' && { key: 'applyFrom', label: 'Apply from ' + countryNames([study.applyFrom]), remove: { applyFrom: 'indonesia' } },
+    study.noPriorTies && { key: 'noPriorTies', label: 'Exclude required prior foreign ties', remove: { noPriorTies: false } },
     study.fullFunding && { key: 'fullFunding', label: 'Full Funding', remove: { fullFunding: false } },
     likely && { key: 'likely', label: 'Include Likely Matches', remove: { likely: false } },
     ...selected.map(id => {
@@ -149,6 +152,14 @@ export function CatalogPage() {
         </Field>}
         <Field className="block min-w-0"><label className={labelClass} htmlFor="degreeFilter">{'Degree level'}</label><select id="degreeFilter" name="degree" value={choices.degree} onChange={event => changeChoice('degree', event.target.value)} className={selectClass}><option value="">{'All degree levels'}</option>{['S1', 'S2', 'S3'].map(level => <option key={level} value={level}>{degreeName(level)}</option>)}</select></Field>
         <Field className="block min-w-0"><label className={labelClass} htmlFor="sortFilter">{'Sort results'}</label><select id="sortFilter" name="sort" value={choices.sort} onChange={event => changeChoice('sort', event.target.value)} className={selectClass}><option value="recommended">{'Your preferences first'}</option><option value="qs">{'QS rank'}</option><option value="the">{'THE rank'}</option><option value="name">{'Name A–Z'}</option></select></Field>
+        <Field className="block min-w-0">
+          <label className={labelClass} htmlFor="applyFrom">Apply from</label>
+          <select id="applyFrom" className={selectClass} value={choices.applyFrom} onChange={event => setChoices({ ...choices, applyFrom: event.target.value })}>
+            {applicationCountries.map(([id, country]) => <option key={id} value={id}>{country.en}</option>)}
+          </select>
+          <p className="mt-1 text-sm">Citizenship: Indonesian</p>
+        </Field>
+        <label className="flex min-h-11 items-center gap-2 text-[14px]"><input type="checkbox" className="size-[18px] accent-primary" checked={choices.noPriorTies} onChange={event => setChoices({ ...choices, noPriorTies: event.target.checked })}/>Exclude required prior foreign ties</label>
         <label className="flex min-h-11 items-center gap-2 text-[14px]"><input type="checkbox" className="size-[18px] accent-primary" checked={choices.fullFunding} onChange={event => setChoices({ ...choices, fullFunding: event.target.checked })}/>Full Funding</label>
         <label className="flex min-h-11 items-center gap-2 text-[14px]"><input type="checkbox" className="size-[18px] accent-primary" checked={choices.likely} onChange={event => setChoices({ ...choices, likely: event.target.checked })}/>Include Likely Matches</label>
         {type === 'scholarship' && studyKeys.map(key => <Field key={key} className="block min-w-0">

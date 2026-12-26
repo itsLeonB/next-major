@@ -34,8 +34,9 @@ export function discover(filters: CatalogSearch, profile?: Profile) {
   function eligible(p: (typeof staticCatalog)[number]) {
     const options = p.catalogSummary?.studyOptions;
     if (p.catalogSummary?.discontinued) return false;
+    const eligibilityFilter = filters.applyFrom !== 'indonesia' || filters.noPriorTies;
+    if (eligibilityFilter && !options) return false;
     if (options) {
-      if (!filters.degree && !destination && !requiresOption && options.some(option => !option.pastYear)) return true;
       const match = studyMatch(options, filters);
       if (match) matches.set(p.id, match);
       return !!match;

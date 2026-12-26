@@ -1,4 +1,5 @@
 import { z } from 'zod';
+import { isCountry } from './eligibility';
 
 export const httpsURL = z.url().refine(value => {
   if (!URL.canParse(value)) return false;
@@ -48,6 +49,8 @@ export type PublicOpportunity = {
 };
 export const catalogInput = z.strictObject({});
 export const studySearch = z.object({
+  applyFrom: sourceID.refine(isCountry).catch('indonesia').default('indonesia'),
+  noPriorTies: z.boolean().catch(false).default(false),
   fullFunding: z.boolean().catch(false).default(false),
   moreCountries: z.array(sourceID).max(260).catch([]).default([]),
   studyMode: z.enum(['coursework', 'research', '']).catch('').default(''),

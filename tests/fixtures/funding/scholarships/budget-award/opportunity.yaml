@@ -9,6 +9,9 @@ applicationMethod: separate-application
 verification: { status: unconfirmed, sourceUrls: [https://college.example/budget-award] }
 degreePrograms: [data-msc, software-msc]
 sharedFindings:
+  nationality: { countries: [indonesia], result: pass, confidence: confirmed, sources: &rules [{ url: https://college.example/budget-award, checkedAt: 2025-05-01 }] }
+  residence: { rule: No legal residence required., result: pass, confidence: confirmed, sources: *rules }
+  attendance: { steps: [{ name: Application, presence: remote }], result: pass, confidence: confirmed, sources: *rules }
   degreeProgramId: { result: pass, confidence: confirmed, sources: [{ url: https://college.example/courses, checkedAt: 2025-05-01 }] }
   degreeLevel: { result: pass, confidence: confirmed, sources: [{ url: https://college.example/levels, checkedAt: 2025-02-10 }] }
   fullFunding:

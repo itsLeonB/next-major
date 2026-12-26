@@ -8,6 +8,9 @@ funding: Study stipend
 applicationMethod: separate-application
 verification: { status: unconfirmed, sourceUrls: [https://college.example/estimated-award] }
 sharedFindings:
+  nationality: { countries: [indonesia], result: pass, confidence: confirmed, sources: &rules [{ url: https://college.example/estimated-award, checkedAt: 2025-05-01 }] }
+  residence: { rule: No legal residence required., result: pass, confidence: confirmed, sources: *rules }
+  attendance: { steps: [{ name: Application, presence: remote }], result: pass, confidence: confirmed, sources: *rules }
   degreeLevel: { result: pass, confidence: confirmed, sources: [{ url: https://college.example/levels, checkedAt: 2025-02-10 }] }
   fullFunding:
     result: pass

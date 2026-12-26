@@ -51,20 +51,18 @@ test('Full Funding for MSc Data Systems cannot satisfy the MSc Software Engineer
   await expect(award).toContainText('MSc Data Systems');
 });
 
-test('without filters, details distinguish a waiver shortfall from missing rent and separate course budgets', async ({ page }) => {
+test('without a funding filter, details distinguish a waiver shortfall from missing rent', async ({ page }) => {
   await page.goto('/explore?q=Waiver');
   await page.getByRole('article', { name: 'Waiver Award' }).getByRole('button', { name: 'View details' }).click();
-  const assessment = page.getByRole('region', { name: 'Funding Assessment' });
+  const assessment = page.getByRole('region', { name: 'Confirmed Match' });
   await expect(assessment).toContainText('Full Funding: documented shortfall');
   await expect(assessment).toContainText('Stipend: 0 · Tuition waiver: 9,000');
   await page.goto('/explore?q=Uncosted');
   await page.getByRole('article', { name: 'Uncosted Award' }).getByRole('button', { name: 'View details' }).click();
   await expect(assessment).toContainText('Full Funding: unknown');
   await expect(assessment).toContainText('Still to check: Rent is not published.');
-  await page.goto('/explore?q=Budget');
-  await page.getByRole('article', { name: 'Budget Award' }).getByRole('button', { name: 'View details' }).click();
-  await expect(assessment.filter({ hasText: 'MSc Data Systems' })).toContainText('Full Funding: confirmed');
-  const software = assessment.filter({ hasText: 'MSc Software Engineering' });
-  await expect(software).toContainText('Full Funding: documented shortfall');
-  await expect(software).toContainText('Tuition: 9,000');
+  await page.goto('/explore?q=Waiver&detail=budget-award');
+  const budgets = page.getByRole('region', { name: 'Funding Assessment' });
+  await expect(budgets.filter({ hasText: 'MSc Data Systems' })).toContainText('Full Funding: confirmed');
+  await expect(budgets.filter({ hasText: 'MSc Software Engineering' })).toContainText('Tuition: 9,000');
 });

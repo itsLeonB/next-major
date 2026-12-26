@@ -1,6 +1,7 @@
 /// <reference lib="esnext.temporal" />
 import { isDeepStrictEqual } from 'node:util';
 import { z } from 'zod';
+import { isCountry } from './eligibility';
 import { subjects } from './study';
 import { consistentFunding, fundingAssessment } from './funding-assessment';
 import { assetName, httpsURL, sourceID } from './source';
@@ -175,12 +176,19 @@ const finding = z.discriminatedUnion('confidence', [
   z.strictObject({ confidence: z.literal('conflicting'), gap: text.optional(), sources: sources.refine(items =>
     new Set(items.map(item => new URL(item.url).href)).size >= 2, 'Conflict needs two sources') }),
 ]);
-const [confirmed, assumed, unknown, conflicting] = finding.options;
-const fullFunding = z.discriminatedUnion('confidence', [
-  confirmed.extend({ assessment: fundingAssessment }), assumed.extend({ assessment: fundingAssessment }), unknown, conflicting,
-]).refine(consistentFunding, 'Full Funding finding contradicts the budget');
+function ruleFinding<T extends z.ZodRawShape>(rule: T) {
+  const [confirmed, assumed, unknown, conflicting] = finding.options;
+  return z.discriminatedUnion('confidence', [confirmed.extend(rule), assumed.extend(rule), unknown, conflicting]);
+}
+const country = sourceID.refine(isCountry, 'Unknown country');
+const step = z.strictObject({ name: text, presence: z.literal('remote').or(z.array(country).min(1)) });
 const findings = z.strictObject({
-  degreeLevel: finding, destinationCountry: finding, subject: finding, teachingLanguage: finding, studyMode: finding, degreeProgramId: finding, fullFunding,
+  studyMode: finding, degreeProgramId: finding, degreeLevel: finding, destinationCountry: finding, subject: finding, teachingLanguage: finding,
+  nationality: ruleFinding({ countries: z.array(country) }),
+  attendance: ruleFinding({ steps: z.array(step).min(1) }),
+  residence: ruleFinding({ rule: text }),
+  noPriorTies: ruleFinding({ rule: text }),
+  fullFunding: ruleFinding({ assessment: fundingAssessment }).refine(consistentFunding, 'Full Funding finding contradicts the budget'),
 }).partial();
 const studyOption = z.strictObject({
   id: sourceID, degreeProgramId: sourceID.optional(), degreeLevel: level, destinationCountry: sourceID,
@@ -207,6 +215,7 @@ export type Admission = z.infer<typeof admissionRecord> & { id: string; kind: 'a
 export type OptionSummary = Omit<StudyOption, 'findings' | 'pastTerms'> & {
   degreeProgramName?: string;
   pastYear?: number;
+  requiredPresence?: ('remote' | string[])[];
   confidence: Partial<Record<keyof NonNullable<StudyOption['findings']>, 'confirmed' | 'assumed'>>;
 };
 export type CatalogSummary = {

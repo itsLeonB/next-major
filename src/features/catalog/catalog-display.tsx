@@ -30,7 +30,7 @@ export function CatalogGeography({ opportunity: p }: { opportunity: PublicOpport
     <p>Study destinations: {countryNames(summary.destinations)}</p>
     {!summary.destinationsComplete && <p>Destination list may be incomplete; other destinations are not ruled out.</p>}
     <p>Provider country: {countryNames(summary.providerCountries) || 'Unknown'}</p>
-    <p>Nationality rules: {summary.eligibleNationalities === undefined ? 'Unknown — check the official source' : summary.eligibleNationalities.length ? countryNames(summary.eligibleNationalities) : 'No nationality restrictions'}</p>
+    <p>Nationality rules: {summary.eligibleNationalities === undefined ? summary.studyOptions ? 'Check the Study Option rules' : 'Unknown — check the official source' : summary.eligibleNationalities.length ? countryNames(summary.eligibleNationalities) : 'No nationality restrictions'}</p>
     <p>Application method: {applicationMethodText[summary.applicationMethod ?? 'unknown']}</p>
   </div>;
 }
