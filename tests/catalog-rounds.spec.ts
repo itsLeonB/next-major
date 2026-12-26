@@ -50,6 +50,24 @@ for (const width of [390, 1440]) test('Round terms, Route deadlines and independ
   await expect(dialog).not.toContainText('Sample 2024 award');
 });
 
+test('evidence link names include visible facts and hostnames', async ({ page }) => {
+  await page.goto('/explore?detail=commonwealth-masters');
+  const dialog = page.getByRole('dialog');
+  await expect(dialog).toBeVisible();
+  await expect(dialog.getByRole('listitem').filter({ hasText: 'Official source' }).first()).toBeVisible();
+  await expect(dialog.getByRole('listitem').filter({ hasText: 'Secondary source' }).first()).toBeVisible();
+  const sources = dialog.getByRole('link', { name: / source \d+/ });
+  const claims = dialog.getByRole('link', { name: / claim \d+/ });
+  expect(await sources.count()).toBeGreaterThan(0);
+  expect(await claims.count()).toBeGreaterThan(0);
+  for (const link of [...await sources.all(), ...await claims.all()]) {
+    const visible = (await link.innerText()).trim();
+    await expect.soft(link).toHaveAccessibleName(new RegExp(visible.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')), { timeout: 300 });
+    await expect(link).toHaveAttribute('target', '_blank');
+    await expect(link).toHaveAttribute('rel', 'noopener noreferrer');
+  }
+});
+
 test('Calendar marks confirmed days but never invents a day for partial dates', async ({ page }) => {
   await page.goto('/calendar?year=2030&month=7&q=Interviews');
   const award = page.getByRole('region', { name: 'Sample rolling award' });

@@ -26,15 +26,15 @@ for (const status of ['confirmed', 'unconfirmed', 'conflicting'] as const) test(
   await expect(dialog).toContainText('Last successful official verification: 2020-01-01');
   await expect(dialog).toContainText('Last check result: Failed');
   await expect(dialog).toContainText('Foreign, Commonwealth & Development Office: Confirmed');
-  await expect(dialog.getByRole('link', { name: 'Opportunity source 1', exact: true })).toHaveAttribute('href', 'https://www.chevening.org/scholarships/');
+  await expect(dialog.getByRole('link', { name: 'Opportunity source 1: www.chevening.org · 1', exact: true })).toHaveAttribute('href', 'https://www.chevening.org/scholarships/');
   if (status === 'unconfirmed') {
     await expect(dialog).toContainText('Opportunity: Unconfirmed');
     await expect(dialog).toContainText('Secondary evidence — check official sources before acting.');
   } else if (status === 'conflicting') {
     await expect(dialog).toContainText('Opportunity: Conflicting sources');
     await expect(dialog).toContainText('funding — prior value retained: Full funding');
-    await expect(dialog.getByRole('link', { name: 'Opportunity funding claim 1', exact: true })).toContainText('Full funding');
-    await expect(dialog.getByRole('link', { name: 'Opportunity funding claim 2', exact: true })).toContainText('Partial funding');
+    await expect(dialog.getByRole('link', { name: 'Opportunity funding claim 1: Full funding · www.chevening.org', exact: true })).toContainText('Full funding');
+    await expect(dialog.getByRole('link', { name: 'Opportunity funding claim 2: Partial funding · www.chevening.org', exact: true })).toContainText('Partial funding');
   } else {
     await expect(dialog).toContainText('Opportunity: Confirmed');
     await expect(dialog).not.toContainText('Secondary evidence');
@@ -112,7 +112,7 @@ test('discovers one YAML Scholarship alongside legacy results and loads its evid
     const dialog = page.getByRole('dialog');
     await expect(dialog).toContainText('fully funded one-year');
     await expect(dialog.getByRole('link', { name: 'Provider website', exact: true })).toHaveAttribute('href', 'https://www.gov.uk/government/organisations/foreign-commonwealth-development-office');
-    await expect(dialog.getByRole('link', { name: 'Opportunity source 1', exact: true })).toHaveAttribute('href', 'https://www.chevening.org/scholarships/');
+    await expect(dialog.getByRole('link', { name: 'Opportunity source 1: www.chevening.org · 1', exact: true })).toHaveAttribute('href', 'https://www.chevening.org/scholarships/');
     await expect(dialog).toContainText('Confirmed');
     const detail = await (await request.get(detailPath)).json();
     expect(detail.version).toBe(index.version);

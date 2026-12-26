@@ -78,10 +78,11 @@ export const verification = z.strictObject({
   if (value.lastVerifiedAt && (!value.lastCheckedAt || value.lastVerifiedAt > value.lastCheckedAt)) context.addIssue({ code: 'custom', message: 'Verification cannot be after the last check' });
 });
 export type Verification = z.infer<typeof verification>;
-// Compare validated facts only. A bare date and { date } publish the same precision.
+// Compare validated facts only; normalize date wrappers and zero seconds without changing published values.
 function comparable(value: unknown): unknown {
   if (Array.isArray(value)) return value.map(comparable);
   if (!value || typeof value !== 'object') return value;
+  if ('date' in value && 'time' in value && typeof value.time === 'string' && value.time.length === 5) return { ...value, time: value.time + ':00' };
   const entries = Object.entries(value);
   if (entries.length === 1 && entries[0]![0] === 'date') return entries[0]![1];
   return Object.fromEntries(entries.map(([key, item]) => [key, comparable(item)]));
