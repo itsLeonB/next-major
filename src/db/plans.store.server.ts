@@ -125,7 +125,7 @@ export async function changeCatalogTarget(binding: D1Database, studentId: string
   if (roundId !== undefined && !round) return false;
   // Compare the saved target in the write; a competing refinement or duplicate must not replace either Plan.
   const result = await binding.prepare(`UPDATE OR IGNORE plans SET opportunity_id=?, last_source=?, logo_path=?
-    WHERE student_id=? AND id=? AND opportunity_id=? AND last_source=?`)
+    WHERE student_id=? AND id=? AND opportunity_id=? AND last_source=? AND archived=0`)
     .bind(opportunityId, JSON.stringify({ ...snapshot(next, round), legacyAwardId: saved.legacyAwardId }), next.logoPath, studentId, planId, plan.opportunityId, JSON.stringify(plan.lastSource)).run();
   return result.meta.changes === 1;
 }
