@@ -1,0 +1,51 @@
+name: CityUHK MSMI International Entrance Scholarship
+primaryProvider: uni-city-university-hong-kong-cityuhk
+levels: [S2]
+destinations: [hongkong]
+destinationsComplete: true
+eligibleUniversities: [uni-city-university-hong-kong-cityuhk]
+eligibleUniversitiesComplete: true
+website: &brochure https://www.cb.cityu.edu.hk/home/doc/programmes/masters/CityUHK_CB_Masters-Programme-Brochure.pdf
+description: The Department of Management lists an entrance scholarship for international postgraduate students entering the MSc Management and Innovation in 2027/28. The award needs university approval.
+funding: Up to HKD 200,000. If this is the total award, it leaves at least HKD 199,000 in tuition unpaid. CityUHK does not specify payment dates or renewal in the brochure.
+applicationMethod: unknown
+verification:
+  status: unconfirmed
+  sourceUrls:
+    - *brochure
+    - &fees https://www.cb.cityu.edu.hk/masters/admissions/tuition-fees-scholarship
+    - &course https://www.cb.cityu.edu.hk/masters/our-programmes/department-of-management/msc-management-and-innovation
+    - &costs https://mba.cb.cityu.edu.hk/admissions/information-for-non-local-applicants
+  officialSourceUrls: [*brochure, *fees, *course, *costs]
+  lastCheckedAt: 2026-12-10
+studyOptions:
+  - id: full-time-2027
+    degreeLevel: S2
+    destinationCountry: hongkong
+    sourceUrl: *brochure
+    findings:
+      degreeLevel: &study
+        confidence: confirmed
+        result: pass
+        sources: [{ url: *brochure, checkedAt: 2026-12-10 }]
+      destinationCountry: *study
+      fullFunding:
+        confidence: confirmed
+        result: fail
+        sources:
+          - { url: *brochure, checkedAt: 2026-12-10 }
+          - { url: *fees, checkedAt: 2026-12-10 }
+          - { url: *course, checkedAt: 2026-12-10 }
+          - { url: *costs, checkedAt: 2026-12-10 }
+        assessment:
+          place: CityUHK, Hong Kong
+          period: 2027/28, one year full-time
+          currency: HKD
+          stipend: 200000
+          tuitionWaiver: 0
+          tuition: 399000
+          housing: 120000
+          livingExcludingHousing: 50000
+          mandatoryFees: 0
+          taxes: 0
+          limits: Assumes one maximum award and no extra fees or taxes. Uses the low end of general CityUHK estimates for non-local students, not guaranteed 2027 rates. Off-campus rent ranges from HKD 10,000 to 15,000 per month and other costs from HKD 50,000 to 60,000 per year.
