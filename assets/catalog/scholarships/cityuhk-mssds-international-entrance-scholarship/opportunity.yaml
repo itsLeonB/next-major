@@ -1,0 +1,80 @@
+name: CityUHK MSSDS International Entrance Scholarship
+primaryProvider: uni-city-university-hong-kong-cityuhk
+levels: [S2]
+destinations: [hongkong]
+destinationsComplete: true
+eligibleUniversities: [uni-city-university-hong-kong-cityuhk]
+eligibleUniversitiesComplete: true
+website: &post https://www.linkedin.com/posts/cityuhk-cityuhkpia-mssds-activity-7427525161920430080-m0mQ
+description: In 2026 the Department of Public and International Affairs advertised scholarships for international students entering the Master of Social Sciences in Sustainability and Development Studies. Selection depended on outstanding academic performance and financial need. The 31 March 2026 deadline applied to the course, not a confirmed separate scholarship deadline.
+funding: Up to HKD 100,000. The maximum leaves HKD 158,000 unpaid against reported tuition alone. CityUHK’s official fee and payment schedule remain unconfirmed.
+applicationMethod: unknown
+verification:
+  status: unconfirmed
+  sourceUrls:
+    - *post
+    - &language https://www.mastersportal.com/studies/266974/sustainability-and-development-studies.html
+    - &tuition https://www.jingsailian.com/liuxue/1660546.html
+    - &hall https://wwwstaging.cityu-sro.hk/sro/StudentHousing/PGHalls/MDS/MOS/FeesAndPayment.htm
+    - &living https://mba.cb.cityu.edu.hk/admissions/information-for-non-local-applicants
+    - &directory https://www.studyinhongkong.edu.hk/programme-list/list/en/city-university-of-hong-kong.html
+  officialSourceUrls: [*post, *directory, *living]
+  lastCheckedAt: 2026-12-09
+studyOptions:
+  - id: full-time-2026
+    degreeLevel: S2
+    destinationCountry: hongkong
+    teachingLanguage: English
+    sourceUrl: *post
+    pastTerms:
+      year: 2026
+      assumption: The department’s February post describes the 2026 programme intake only.
+      gap: Check whether a later intake offers this scholarship and whether students must apply separately.
+      sources: &terms [{ url: *post, checkedAt: 2026-12-09 }]
+    findings:
+      degreeLevel: &study
+        confidence: confirmed
+        result: pass
+        sources:
+          - { url: *post, checkedAt: 2026-12-09 }
+          - { url: *directory, checkedAt: 2026-12-09 }
+      destinationCountry: *study
+      teachingLanguage:
+        confidence: assumed
+        result: pass
+        assumption: Mastersportal lists English as the teaching language for this course.
+        gap: Confirm the language for the 2026 intake with CityUHK. Electives alone do not establish a Technology degree.
+        sources: [{ url: *language, checkedAt: 2026-12-09 }]
+      nationality:
+        confidence: unknown
+        gap: The department names international students but does not define who qualifies. Check Indonesian access.
+        sources: *terms
+      attendance:
+        confidence: unknown
+        gap: The programme application link does not confirm remote access to all award steps.
+        sources: *terms
+      noDeparture:
+        confidence: unknown
+        gap: The announcement does not address departure. The detailed award rules were unavailable.
+        sources: *terms
+      fullFunding:
+        confidence: confirmed
+        result: fail
+        sources:
+          - { url: *post, checkedAt: 2026-12-09 }
+          - { url: *tuition, checkedAt: 2026-12-09 }
+          - { url: *hall, checkedAt: 2026-12-09 }
+          - { url: *living, checkedAt: 2026-12-09 }
+          - { url: *directory, checkedAt: 2026-12-09 }
+        assessment:
+          place: CityUHK, Hong Kong
+          period: 2026/27, one year full-time
+          currency: HKD
+          stipend: 100000
+          tuitionWaiver: 0
+          tuition: 258000
+          housing: 38900
+          livingExcludingHousing: 50000
+          mandatoryFees: 0
+          taxes: 0
+          limits: Assumes one maximum award, Jingsailian’s unofficial tuition and no extra fees or taxes. Two semesters at Ma On Shan cost HKD 19,450 each if a room is available. Excludes summer rent, bedding and air conditioning. Uses the low end of CityUHK’s general HKD 50,000 to 60,000 annual estimate for other costs.
