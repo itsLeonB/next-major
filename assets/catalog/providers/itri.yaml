@@ -1,0 +1,11 @@
+name: Industrial Technology Research Institute
+website: https://www.itri.org.tw/english/
+country: taiwan
+description: Research institute in Taiwan that offers international internships. An internship does not establish funding for a master’s degree.
+verification:
+  status: confirmed
+  sourceUrls:
+    - https://www.itri.org.tw/english/ListStyle.aspx?DisplayStyle=05&SiteID=1&MmmID=617731531432246346
+  officialSourceUrls:
+    - https://www.itri.org.tw/english/ListStyle.aspx?DisplayStyle=05&SiteID=1&MmmID=617731531432246346
+  lastCheckedAt: 2026-12-08
