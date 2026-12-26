@@ -4,7 +4,7 @@ import { test } from './fixtures/public/fixtures';
 const label = 'No scholarship requirement to leave';
 
 test('explicit permission matches on its own and explains the limits of scholarship terms', async ({ page }) => {
-  await page.goto('/explore?q=Mobility');
+  await page.goto('/explore?type=scholarship&q=Mobility');
   await page.getByRole('button', { name: 'Filters', exact: true }).click();
   await page.getByRole('checkbox', { name: label }).check();
   await page.getByRole('button', { name: 'Apply filters' }).click();

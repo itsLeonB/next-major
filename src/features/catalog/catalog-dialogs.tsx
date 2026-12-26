@@ -47,11 +47,12 @@ export function OpportunityDetail({ id, match, finalFocus, onCalendar }: { id: s
   const { motion } = RootRoute.useSearch();
   const query = useQuery(opportunityQuery(id));
   const p = query.isError ? undefined : query.data;
+  const country = match ? countryNames([match.destinationCountry]) : p?.country;
   const standaloneUniversity = p?.catalog?.kind === 'provider';
   const reasons = p ? preferenceReasons(p, goals.data?.profile ?? emptyProfile) : [];
-  return <CatalogModal finalFocus={finalFocus} title={p?.name || 'Loading opportunities…'} description={p ? [p.city, p.country, p.levels.map(level => degreeText({ levels: [level] })).join(' / ')].filter(Boolean).join(' · ') : ''} footer={<><DialogClose render={<Button variant="outline"/>}>{'Back'}</DialogClose>{p && <SavePlanButton opportunityId={id} kind={p.catalogSummary!.kind} name={p.name}>{'Save & start a plan'}</SavePlanButton>}</>}>
+  return <CatalogModal finalFocus={finalFocus} title={p?.name || 'Loading opportunities…'} description={p ? [p.city, country, p.levels.map(level => degreeText({ levels: [level] })).join(' / ')].filter(Boolean).join(' · ') : ''} footer={<><DialogClose render={<Button variant="outline"/>}>{'Back'}</DialogClose>{p && <SavePlanButton opportunityId={id} kind={p.catalogSummary!.kind} name={p.name}>{'Save & start a plan'}</SavePlanButton>}</>}>
     {!p ? <QueryFeedback  error={query.isError} retry={() => void query.refetch()}/> : <>
-      <div className="mb-5 flex flex-wrap items-center gap-[18px]"><Logo opportunity={p}/><div><Badge>{listingType(p)}</Badge><p className="mt-[7px] text-[14px] text-muted-foreground">{p.provider} · {p.country}</p></div></div>
+      <div className="mb-5 flex flex-wrap items-center gap-[18px]"><Logo opportunity={p}/><div><Badge>{listingType(p)}</Badge><p className="mt-[7px] text-[14px] text-muted-foreground">{p.provider} · {country}</p></div></div>
       {p.catalog && p.catalog.verification.status !== 'confirmed' && <Alert role={undefined} className="mb-5 flex items-start gap-2"><Icon name="info"/><p className="font-semibold text-foreground">{p.catalog.verification.status === 'conflicting' ? 'Conflicting facts — check both sources below before acting.' : 'Unconfirmed facts — check official sources before acting.'}</p></Alert>}
       <p className="mb-5 text-[16px] text-[#4b5d6a]">{p.summary}</p>
       <CatalogGeography opportunity={p}/>
