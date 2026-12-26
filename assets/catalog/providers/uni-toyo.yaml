@@ -1,0 +1,13 @@
+name: Toyo University
+website: https://www.toyo.ac.jp/
+country: japan
+description: Hosts graduate study in Japan and administers the Top Leading Students Scholarship entrance examination.
+university: {}
+verification:
+  status: confirmed
+  sourceUrls:
+    - https://www.toyo.ac.jp/assets/gs/hakusan/1_Application_Guidelines_Top_Leading_Students_Scholarship_0910revised.pdf
+  officialSourceUrls:
+    - https://www.toyo.ac.jp/assets/gs/hakusan/1_Application_Guidelines_Top_Leading_Students_Scholarship_0910revised.pdf
+  lastCheckedAt: 2026-11-27
+  lastVerifiedAt: 2026-11-27
