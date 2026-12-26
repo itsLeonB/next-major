@@ -1,4 +1,5 @@
 import { z } from 'zod';
+import { isCountry } from './eligibility';
 
 export const httpsURL = z.url().refine(value => {
   if (!URL.canParse(value)) return false;
@@ -50,6 +51,8 @@ export const catalogInput = z.strictObject({});
 export const catalogSearch = z.object({
   q: z.string().max(250).catch('').default(''), country: sourceID.or(z.literal('')).catch('').default(''),
   degree: degree.or(z.literal('')).catch('').default(''), type: z.enum(['all', 'scholarship', 'admission', 'university']).catch('all').default('all'),
+  applyFrom: sourceID.refine(isCountry).catch('indonesia').default('indonesia'),
+  noPriorTies: z.boolean().catch(false).default(false),
   likely: z.boolean().catch(false).default(false),
   detail: sourceID.optional().catch(undefined),
   sort: z.enum(['recommended', 'name', 'qs', 'the']).catch('recommended').default('recommended'),

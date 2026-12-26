@@ -5,6 +5,8 @@ import { useQuery, useQueryErrorResetBoundary } from '@tanstack/react-query';
 import { useRouter } from '@tanstack/react-router';
 import { Route } from '../../routes/explore';
 import { animateListMove } from '../../lib/list-motion';
+import { applicationCountries } from './eligibility';
+import { countryNames } from './country-names';
 import { discover } from './discovery';
 import { catalogSearch, type CatalogSearch } from './source';
 import { CatalogHeader } from './catalog-header';
@@ -33,13 +35,13 @@ export function CatalogPage() {
   const { sessionId } = useStudent();
   const goals = useQuery({ ...goalsQuery(sessionId ?? ''), enabled: Boolean(sessionId) });
   const search = Route.useSearch();
-  const { motion, q, country, degree, type, sort, page, likely, detail } = search;
-  const filters = { q, country, degree, type, sort, page, likely };
+  const { motion, q, country, degree, type, sort, page, likely, applyFrom, noPriorTies, detail } = search;
+  const filters = { q, country, degree, type, sort, page, likely, applyFrom, noPriorTies };
   const navigate = Route.useNavigate();
   const data = discover(filters, goals.data?.profile);
   const [query, setQuery] = useState(q);
   const [filtersOpen, setFiltersOpen] = useState(false);
-  const [choices, setChoices] = useState<Pick<CatalogSearch, 'country' | 'degree' | 'sort' | 'likely'>>({ country, degree, sort, likely });
+  const [choices, setChoices] = useState({ country, degree, sort, likely, applyFrom, noPriorTies });
   const countrySelect = useRef<HTMLSelectElement>(null);
   const changeChoice = (key: 'country' | 'degree' | 'sort', value: string) => setChoices(catalogSearch.parse({ ...choices, [key]: value }));
   const [detailID, setDetailID] = useState<string | null>(detail ?? null);
@@ -93,7 +95,10 @@ export function CatalogPage() {
     if (focused instanceof HTMLElement && focused.isConnected && document.activeElement === document.body) focused.focus({ preventScroll: true });
   };
   const reset = async () => { setQuery(''); await update(catalogSearch.parse({})); searchInput.current?.focus(); };
-  const applied = [country && { key: 'country' as const, label: data.countries.find(c => c.id === country)?.name || country }, degree && { key: 'degree' as const, label: degreeName(degree) }, likely && { key: 'likely' as const, label: 'Include Likely Matches' }].filter(item => !!item);
+  const applied = [
+    applyFrom !== 'indonesia' && { key: 'applyFrom' as const, label: 'Apply from ' + countryNames([applyFrom]) },
+    noPriorTies && { key: 'noPriorTies' as const, label: 'Exclude required prior foreign ties' },
+    country && { key: 'country' as const, label: data.countries.find(c => c.id === country)?.name || country }, degree && { key: 'degree' as const, label: degreeName(degree) }, likely && { key: 'likely' as const, label: 'Include Likely Matches' }].filter(item => !!item);
   const compare = (id: string) => {
     if (!comparing.includes(id) && comparing.length === 3) { setLimitMessage('Choose up to 3 opportunities to keep the comparison clear.'); return; }
     const next = comparing.includes(id) ? comparing.filter(value => value !== id) : [...comparing, id];
@@ -105,19 +110,27 @@ export function CatalogPage() {
     <section className="mb-[18px]" aria-label={'Search and filters'}>
       <div className="grid grid-cols-[minmax(0,1fr)_auto] items-end gap-2">
         <div><label htmlFor="search" className={labelClass}>{'Search opportunities'}</label><div className="flex h-12 min-w-0 items-center gap-[10px] rounded-xl border border-[#a09184] bg-card bg-[linear-gradient(110deg,#ffffffb3,#ffffff00)] px-3 shadow-control [&>svg]:text-muted-foreground focus-within:outline-3 focus-within:outline-ring focus-within:outline-offset-2"><Icon name="search"/><Input ref={searchInput} id="search" name="q" type="search" autoComplete="off" maxLength={250} value={query} onChange={event => { setQuery(event.target.value); void update({ q: event.target.value, page: 1 }); }} placeholder={'Scholarship, university, or destination'} /></div></div>
-        <Button ref={filterButton} variant="outline" aria-expanded={filtersOpen} aria-controls="catalogFilterForm" onClick={() => { rememberRows(); setChoices({ country, degree, sort, likely }); setFiltersOpen(!filtersOpen); }} className="h-12 py-[10px] [@media(width<=540px)]:gap-[6px] [@media(width<=540px)]:[&_svg]:size-[18px]"><Icon name="filter"/>{'Filters'}{applied.length > 0 && <span aria-hidden="true" className="rounded-[5px] bg-muted px-[6px] text-[12px] [@media(width<=360px)]:hidden">{applied.length}</span>}</Button>
+        <Button ref={filterButton} variant="outline" aria-expanded={filtersOpen} aria-controls="catalogFilterForm" onClick={() => { rememberRows(); setChoices({ country, degree, sort, likely, applyFrom, noPriorTies }); setFiltersOpen(!filtersOpen); }} className="h-12 py-[10px] [@media(width<=540px)]:gap-[6px] [@media(width<=540px)]:[&_svg]:size-[18px]"><Icon name="filter"/>{'Filters'}{applied.length > 0 && <span aria-hidden="true" className="rounded-[5px] bg-muted px-[6px] text-[12px] [@media(width<=360px)]:hidden">{applied.length}</span>}</Button>
       </div>
       {filtersOpen && <form id="catalogFilterForm" key={[country, degree, sort].join('|')} aria-label={'Opportunity filters'} className="motion-element mt-[14px] grid grid-cols-3 items-end gap-[14px] rounded-2xl border border-white/[.94] bg-card bg-[linear-gradient(110deg,#ffffffb3,transparent)] p-4 shadow-control backdrop-blur-[12px] backdrop-saturate-[104%] motion-safe:animate-reveal [@media(width<=760px)]:grid-cols-1 [@media(width<=540px)]:gap-[13px] [@media(width<=540px)]:p-[14px]" onSubmit={event => {
         event.preventDefault();
-        setFiltersOpen(false); void update({ country: choices.country, degree: choices.degree, sort: choices.sort, likely: choices.likely, page: 1 }).then(() => { filterButton.current?.focus(); setAnnouncement('Filters applied.'); setToastMessage('Filters applied.'); setLimitMessage(''); });
+        setFiltersOpen(false); void update({ country: choices.country, degree: choices.degree, sort: choices.sort, likely: choices.likely, applyFrom: choices.applyFrom, noPriorTies: choices.noPriorTies, page: 1 }).then(() => { filterButton.current?.focus(); setAnnouncement('Filters applied.'); setToastMessage('Filters applied.'); setLimitMessage(''); });
       }}><FieldGroup className="contents">
         <Field className="block min-w-0"><label className={labelClass} htmlFor="countryFilter">{'Destination'}</label><select id="countryFilter" ref={countrySelect} name="country" value={choices.country} onChange={event => changeChoice('country', event.target.value)} className={selectClass}><option value="">{'All destinations'}</option>{[...data.countries].sort((a,b) => a.name.localeCompare(b.name, 'en-GB')).map(c => <option key={c.id} value={c.id}>{c.name}</option>)}</select></Field>
         <Field className="block min-w-0"><label className={labelClass} htmlFor="degreeFilter">{'Degree level'}</label><select id="degreeFilter" name="degree" value={choices.degree} onChange={event => changeChoice('degree', event.target.value)} className={selectClass}><option value="">{'All degree levels'}</option>{['S1', 'S2', 'S3'].map(level => <option key={level} value={level}>{degreeName(level)}</option>)}</select></Field>
         <Field className="block min-w-0"><label className={labelClass} htmlFor="sortFilter">{'Sort results'}</label><select id="sortFilter" name="sort" value={choices.sort} onChange={event => changeChoice('sort', event.target.value)} className={selectClass}><option value="recommended">{'Your preferences first'}</option><option value="qs">{'QS rank'}</option><option value="the">{'THE rank'}</option><option value="name">{'Name A–Z'}</option></select></Field>
+        <Field className="block min-w-0">
+          <label className={labelClass} htmlFor="applyFrom">Apply from</label>
+          <select id="applyFrom" className={selectClass} value={choices.applyFrom} onChange={event => setChoices({ ...choices, applyFrom: event.target.value })}>
+            {applicationCountries.map(([id, country]) => <option key={id} value={id}>{country.en}</option>)}
+          </select>
+          <p className="mt-1 text-sm">Citizenship: Indonesian</p>
+        </Field>
+        <label className="flex min-h-11 items-center gap-2 text-[14px]"><input type="checkbox" className="size-[18px] accent-primary" checked={choices.noPriorTies} onChange={event => setChoices({ ...choices, noPriorTies: event.target.checked })}/>Exclude required prior foreign ties</label>
         <label className="flex min-h-11 items-center gap-2 text-[14px]"><input type="checkbox" className="size-[18px] accent-primary" checked={choices.likely} onChange={event => setChoices({ ...choices, likely: event.target.checked })}/>Include Likely Matches</label>
-        <div className="col-span-2 flex items-center justify-end gap-2 [@media(width<=760px)]:col-span-full [@media(width<=540px)]:flex-wrap [@media(width<=540px)]:[&>button]:flex-[1_1_100px] [@media(width>540px)]:[&>button]:whitespace-nowrap"><Button type="button" variant="ghost" className="px-[10px] py-[10px]" onClick={() => { setChoices({ country: '', degree: '', sort: 'recommended', likely: false }); countrySelect.current?.focus(); }}>{'Reset choices'}</Button><Button type="submit">{'Apply filters'}</Button></div>
+        <div className="col-span-2 flex items-center justify-end gap-2 [@media(width<=760px)]:col-span-full [@media(width<=540px)]:flex-wrap [@media(width<=540px)]:[&>button]:flex-[1_1_100px] [@media(width>540px)]:[&>button]:whitespace-nowrap"><Button type="button" variant="ghost" className="px-[10px] py-[10px]" onClick={() => { setChoices({ country: '', degree: '', sort: 'recommended', likely: false, applyFrom: 'indonesia', noPriorTies: false }); countrySelect.current?.focus(); }}>{'Reset choices'}</Button><Button type="submit">{'Apply filters'}</Button></div>
       </FieldGroup></form>}
-      {applied.length > 0 && <div aria-label={'Applied filters'} className="mt-3 flex flex-wrap items-center gap-2">{applied.map(item => <button key={item.key} className="flex min-h-11 items-center justify-between gap-3 rounded-lg border border-[#cbbbad] bg-muted px-3 py-2 text-[14px] text-[#594638] hover:bg-[#e8ddd1] [&_.icon]:size-4" aria-label={'Remove filter ' + item.label} onClick={() => void update({ [item.key]: item.key === 'likely' ? false : '', page: 1 }).then(() => { filterButton.current?.focus(); setAnnouncement('Filters updated.'); })}>{item.label}<Icon name="close"/></button>)}<Button variant="ghost" onClick={() => void reset()} className="px-0 font-[650] text-[#9a3717]">{'Clear all'}</Button></div>}
+      {applied.length > 0 && <div aria-label={'Applied filters'} className="mt-3 flex flex-wrap items-center gap-2">{applied.map(item => <button key={item.key} className="flex min-h-11 items-center justify-between gap-3 rounded-lg border border-[#cbbbad] bg-muted px-3 py-2 text-[14px] text-[#594638] hover:bg-[#e8ddd1] [&_.icon]:size-4" aria-label={'Remove filter ' + item.label} onClick={() => void update({ [item.key]: catalogSearch.parse({})[item.key], page: 1 }).then(() => { filterButton.current?.focus(); setAnnouncement('Filters updated.'); })}>{item.label}<Icon name="close"/></button>)}<Button variant="ghost" onClick={() => void reset()} className="px-0 font-[650] text-[#9a3717]">{'Clear all'}</Button></div>}
     </section>
     <div className="my-[18px] flex items-center justify-between gap-3 [@media(width<=540px)]:flex-col [@media(width<=540px)]:items-stretch [@media(width<=540px)]:gap-3">
       <ToggleGroup className="flex-wrap" aria-label={'Opportunity type'} value={[type]} onValueChange={values => { const value = values[0]; if (value === 'all' || value === 'scholarship' || value === 'admission' || value === 'university') void update({ type: value, page: 1 }); }}><ToggleGroupItem value="all">{'All'}</ToggleGroupItem><ToggleGroupItem value="scholarship">{'Scholarship'}</ToggleGroupItem><ToggleGroupItem value="admission">{'Admission'}</ToggleGroupItem><ToggleGroupItem value="university">{'University'}</ToggleGroupItem></ToggleGroup>

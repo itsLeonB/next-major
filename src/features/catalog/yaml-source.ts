@@ -1,6 +1,7 @@
 /// <reference lib="esnext.temporal" />
 import { isDeepStrictEqual } from 'node:util';
 import { z } from 'zod';
+import { isCountry } from './eligibility';
 import { assetName, httpsURL, sourceID } from './source';
 
 const text = z.string().trim().min(1);
@@ -173,7 +174,19 @@ const finding = z.discriminatedUnion('confidence', [
   z.strictObject({ confidence: z.literal('conflicting'), gap: text.optional(), sources: sources.refine(items =>
     new Set(items.map(item => new URL(item.url).href)).size >= 2, 'Conflict needs two sources') }),
 ]);
-const findings = z.partialRecord(z.enum(['degreeLevel', 'destinationCountry', 'subject', 'teachingLanguage']), finding);
+function ruleFinding<T extends z.ZodRawShape>(rule: T) {
+  const [confirmed, assumed, unknown, conflicting] = finding.options;
+  return z.discriminatedUnion('confidence', [confirmed.extend(rule), assumed.extend(rule), unknown, conflicting]);
+}
+const country = sourceID.refine(isCountry, 'Unknown country');
+const step = z.strictObject({ name: text, presence: z.literal('remote').or(z.array(country).min(1)) });
+const findings = z.strictObject({
+  degreeLevel: finding, destinationCountry: finding, subject: finding, teachingLanguage: finding,
+  nationality: ruleFinding({ countries: z.array(country) }),
+  attendance: ruleFinding({ steps: z.array(step).min(1) }),
+  residence: ruleFinding({ rule: text }),
+  noPriorTies: ruleFinding({ rule: text }),
+}).partial();
 const studyOption = z.strictObject({
   id: sourceID, degreeProgramId: sourceID.optional(), degreeLevel: level, destinationCountry: sourceID,
   subject: text.optional(), teachingLanguage: text.optional(), roundId: sourceID.optional(), routeId: sourceID.optional(),
@@ -197,6 +210,7 @@ export type Scholarship = z.infer<typeof scholarshipRecord> & { id: string; kind
 export type Admission = z.infer<typeof admissionRecord> & { id: string; kind: 'admission' };
 export type OptionSummary = Omit<StudyOption, 'findings' | 'pastTerms'> & {
   pastYear?: number;
+  requiredPresence?: ('remote' | string[])[];
   confidence: Partial<Record<keyof NonNullable<StudyOption['findings']>, 'confirmed' | 'assumed'>>;
 };
 export type CatalogSummary = {

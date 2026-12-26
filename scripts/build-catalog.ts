@@ -138,10 +138,14 @@ export async function buildCatalog(source = 'assets/catalog', output = 'assets/c
         discontinued: opportunity.kind === 'scholarship' ? opportunity.discontinued : undefined,
         studyOptions: opportunity.kind === 'scholarship' ? opportunity.studyOptions?.map(({ findings, pastTerms, ...terms }) => {
           const confidence: OptionSummary['confidence'] = {};
-          for (const [key, finding] of Object.entries({ ...opportunity.sharedFindings, ...findings })) {
+          const rules = { ...opportunity.sharedFindings, ...findings };
+          for (const [key, finding] of Object.entries(rules)) {
             if ('result' in finding && finding.result === 'pass') confidence[key as keyof typeof confidence] = finding.confidence;
           }
-          return { ...terms, pastYear: pastTerms?.year, confidence };
+          const { nationality, attendance } = rules;
+          if (nationality && 'countries' in nationality && nationality.countries.length && !nationality.countries.includes('indonesia')) delete confidence.nationality;
+          const requiredPresence = attendance && 'steps' in attendance ? attendance.steps.map(step => step.presence) : undefined;
+          return { ...terms, pastYear: pastTerms?.year, confidence, requiredPresence };
         }) : undefined,
         kind: opportunity.kind, hasRounds: opportunity.rounds?.length ? true : undefined, destinations: opportunity.destinations, destinationsComplete: opportunity.destinationsComplete,
         providerCountries: [...new Set(related.flatMap(provider => provider.country ? [provider.country] : []))],
