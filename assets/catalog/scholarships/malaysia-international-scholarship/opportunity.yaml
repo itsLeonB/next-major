@@ -1,0 +1,152 @@
+name: Malaysia International Scholarship
+primaryProvider: malaysia-higher-education
+destinations: [malaysia]
+destinationsComplete: true
+description: The Ministry of Higher Education supports full-time postgraduate study at listed Malaysian institutions. Apply separately for university admission. The MIS portal reports the 2026–27 call closed.
+website: &portal https://biasiswa.mohe.gov.my/INTER/index.php
+verification:
+  status: confirmed
+  sourceUrls: &official
+    - *portal
+    - &guide https://biasiswa.mohe.gov.my/INTER/doc/MIS/Guidelines%20MIS%202026.pdf
+    - &spec https://comp.utm.my/wp-content/uploads/filebase/academic_resource/Master%20of%20CS.pdf
+    - &curriculum https://comp.utm.my/master-cs/
+    - &budget https://admission.utm.my/wp-content/uploads/sites/461/2024/12/UG-INTER-NEW-BROCHURE-8-x-8-in-8.pdf
+    - &um https://spm.um.edu.my/student/international-student-life/
+    - &research https://study.um.edu.my/master-of-computer-science-research
+    - &language https://study.um.edu.my/faqs-amp-info
+  officialSourceUrls: *official
+  lastCheckedAt: 2026-11-16
+  lastVerifiedAt: 2026-11-16
+levels: [S2, S3]
+funding: Tuition during sponsorship plus MYR 1,500 monthly, paid every four months after progress reports. No separate housing allowance stated.
+applicationMethod: separate-application
+eligibleUniversities:
+  - uni-ror-026w31v75
+  - uni-ror-02rgb2k63
+  - uni-ror-02e91jd64
+  - uni-universiti-malaya-um
+  - uni-ror-00bw8d226
+  - uni-ror-048g2sh07
+eligibleUniversitiesComplete: false
+sharedFindings:
+  degreeLevel: &degree
+    result: pass
+    confidence: confirmed
+    sources: &rules [{ url: *guide, checkedAt: 2026-11-16 }]
+  destinationCountry: *degree
+  nationality: { result: pass, confidence: confirmed, countries: [indonesia], sources: *rules }
+  noPriorTies:
+    result: pass
+    confidence: confirmed
+    rule: Indonesia is a recipient country. New applicants need no previous ties to Malaysia or another foreign country.
+    sources: *rules
+  residence:
+    result: pass
+    confidence: assumed
+    rule: The guidelines accept prospective students as well as those already studying in Malaysia.
+    assumption: Eligibility by citizenship without a stated residence condition suggests applicants can live in Indonesia.
+    gap: Confirm any residence checks for the selected university.
+    sources: *rules
+  attendance:
+    result: pass
+    confidence: assumed
+    steps:
+      - { name: MIS portal, presence: remote }
+      - { name: Separate university admission, presence: [indonesia] }
+    assumption: MIS accepts online applications and names no overseas attendance requirement. Assume admission is possible from Indonesia.
+    gap: Check the university's admission and interview arrangements.
+    sources: *rules
+  noDeparture:
+    terms: checked-silence
+    result: pass
+    confidence: assumed
+    assumption: The guidelines require research in Malaysia but state no duty to leave after study.
+    gap: Check the signed terms. Paid work during sponsorship needs written university approval. Immigration rules are separate.
+    sources: *rules
+studyOptions:
+  - id: utm-computing
+    roundId: 2026-27
+    degreeLevel: S2
+    destinationCountry: malaysia
+    subject: Computer Science
+    teachingLanguage: English
+    sourceUrl: *spec
+    pastTerms: &past
+      year: 2026
+      assumption: The closed 2026–27 call provides the latest verified MIS terms.
+      gap: Check the next call, participating institutions and payment terms.
+      sources:
+        - { url: *portal, checkedAt: 2026-11-16 }
+        - { url: *guide, checkedAt: 2026-11-16 }
+    findings:
+      subject: &computing
+        result: pass
+        confidence: assumed
+        assumption: MIS prioritises ICT at listed institutions. UTM's mixed-mode Computer Science curriculum matches its 2023–24 specification, which names English and an accreditation body.
+        gap: Confirm current accreditation and teaching language at Johor Bahru. The specification is not a current register check.
+        sources:
+          - { url: *guide, checkedAt: 2026-11-16 }
+          - { url: *spec, checkedAt: 2026-11-16 }
+          - { url: *curriculum, checkedAt: 2026-11-16 }
+      teachingLanguage: *computing
+      fullFunding:
+        result: pass
+        confidence: assumed
+        assumption: The Ministry pays tuition. At the low end of UTM's undergraduate estimate, a room and other expenses total MYR 1,300 monthly.
+        gap: Confirm postgraduate room availability, fees, taxes and sponsorship duration. Four-month payment intervals may require advance funds.
+        sources:
+          - { url: *guide, checkedAt: 2026-11-16 }
+          - { url: *budget, checkedAt: 2026-11-16 }
+        assessment:
+          place: Universiti Teknologi Malaysia, Johor Bahru
+          period: One sponsored month at 2026 MIS rates
+          currency: MYR
+          stipend: 1500
+          tuition: 0
+          tuitionWaiver: 0
+          housing: 300
+          livingExcludingHousing: 1000
+          taxes: 0
+          mandatoryFees: 0
+          limits: Net tuition after direct payment. Assumes no deductions or extra fees. A room at MYR 450 plus MYR 1,500 for other costs leaves a MYR 450 monthly shortfall.
+  - id: um-research
+    roundId: 2026-27
+    degreeLevel: S2
+    destinationCountry: malaysia
+    studyMode: research
+    subject: Computer Science
+    teachingLanguage: English
+    sourceUrl: *research
+    pastTerms: *past
+    findings:
+      studyMode: *degree
+      subject:
+        confidence: unknown
+        gap: Universiti Malaya offers a research master's in Computer Science. Current accreditation for MIS remains unverified.
+        sources:
+          - { url: *guide, checkedAt: 2026-11-16 }
+          - { url: *research, checkedAt: 2026-11-16 }
+      teachingLanguage:
+        result: pass
+        confidence: assumed
+        assumption: Universiti Malaya normally teaches in English and lists no computing exception in its FAQ.
+        gap: Check the research programme's specific language rules.
+        sources: [{ url: *language, checkedAt: 2026-11-16 }]
+      fullFunding:
+        confidence: unknown
+        gap: In Kuala Lumpur the MYR 1,500 allowance just meets UM's minimum including housing. The itemised upper estimate of MYR 2,500 leaves a MYR 1,000 monthly shortfall. UM's prose gives MYR 2,600 instead. Confirm actual costs and sponsorship length.
+        sources:
+          - { url: *guide, checkedAt: 2026-11-16 }
+          - { url: *um, checkedAt: 2026-11-13 }
+  - id: doctoral-study
+    roundId: 2026-27
+    degreeLevel: S3
+    destinationCountry: malaysia
+    sourceUrl: *guide
+    pastTerms: *past
+    findings:
+      fullFunding:
+        confidence: unknown
+        gap: Confirm the doctoral sponsorship period and a budget for the chosen institution.
+        sources: *rules

@@ -1,0 +1,25 @@
+name: 2026–27 MAECI call
+officialExistenceSources: &sources
+  - https://www.esteri.it/wp-content/uploads/2026/03/Bando-26-27-ENG.pdf
+  - https://www.esteri.it/wp-content/uploads/2026/03/Elenco-dei-paesi-ammissibili-List-of-eligible-countries.pdf
+verification: &verified
+  status: confirmed
+  sourceUrls: *sources
+  officialSourceUrls: *sources
+  lastCheckedAt: 2026-11-23
+  lastVerifiedAt: 2026-11-23
+applicationWindow:
+  closes: { date: 2026-03-26, time: '14:00', timeZone: Europe/Rome }
+eligibility: New degree applicants need a qualifying prior degree and full-time first-year study in Italy at a public or legally recognised private institution. Master's applicants must be 18–28 and show B2 in the teaching language. One-year courses, Master universitari and online study do not qualify. PhD applicants must be at most 30 and show admission, not pre-admission. Check exclusions for prior Italian study and public employment.
+funding: Degree grants run from 1 November 2026 to 31 July 2027. EUR 5,500 requires arrival and enrolment, EUR 2,300 continued enrolment and EUR 3,000 academic progress (27 credits for master's students or a supervisor statement for PhD students). Late arrival can reduce payment. Renewal requires another application.
+documents: [CV, Academic qualification and transcript, Motivation letter, Language evidence where required]
+selectionProcess: The Italian mission compares academic records and interviews shortlisted applicants.
+routes:
+  - id: foreign-students
+    name: Foreign students
+    requirements: Apply online under one eligible citizenship. Indonesia is listed. Dual Italian nationals use their foreign citizenship.
+    verification: *verified
+  - id: italian-residents-abroad
+    name: Italian citizens abroad
+    requirements: Hold only Italian citizenship and reside in one of the 20 listed countries. Indonesia is not on this residence list.
+    verification: *verified
