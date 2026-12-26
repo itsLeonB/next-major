@@ -163,7 +163,7 @@ function reconcile(report: Awaited<ReturnType<typeof inventory>>, ledger: z.infe
 
 if (import.meta.main) {
   try {
-    const { values } = parseArgs({ options: { assets: { type: 'string', default: 'assets' }, ledger: { type: 'string' } } });
+    const { values } = parseArgs({ options: { assets: { type: 'string', default: 'docs/research/catalog-archive' }, ledger: { type: 'string' } } });
     const report = await inventory(values.assets!);
     const reconciliation = values.ledger ? reconcile(report, ledgerSchema.parse(JSON.parse(await readFile(values.ledger, 'utf8')))) : null;
     console.log(JSON.stringify({ ...report, reconciliation }, null, 2));

@@ -16,7 +16,7 @@ import { countryNames } from './country-names';
 import { CatalogGeography, degreeText, listingType, Logo, rankings } from './catalog-display';
 
 import { catalogSearch } from './source';
-import type { PublicOpportunity } from '../../db/catalog.server';
+import type { PublicOpportunity } from './source';
 import { SavePlanButton } from '../plans/save-button';
 import { ComparisonSave } from '../plans/comparison-save';
 import { useStudent } from '../auth/auth-provider';

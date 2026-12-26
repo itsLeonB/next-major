@@ -12,8 +12,8 @@ for (const [size, viewport] of Object.entries({ desktop: { width: 1440, height: 
         await page.clock.fastForward(4500);
         await page.evaluate(() => { window.scrollTo({ top: 0, behavior: 'instant' }); (document.activeElement as HTMLElement | null)?.blur(); });
         await page.evaluate(async () => { await document.fonts.ready; await Promise.all(Array.from(document.images).filter(img => img.getBoundingClientRect().top < innerHeight && img.getBoundingClientRect().bottom > 0).map(img => img.decode())); });
-        const currentCatalog = ['initial', 'filters', 'comparison'].includes(state)
-          || (size === 'mobile' && ['university-detail', 'empty'].includes(state));
+        const currentCatalog = ['initial', 'filters', 'filtered', 'scholarship-detail', 'university-detail', 'comparison'].includes(state)
+          || (size === 'mobile' && state === 'empty');
         const baseline = currentCatalog ? 'current-catalog' : 'reference';
         await expect.soft(page).toHaveScreenshot([baseline, 'discovery', `${size}-${lang}-${state}.png`], { fullPage: true, threshold: 0.2, maxDiffPixelRatio: 0.005, maxDiffPixels: undefined });
         expect.soft(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), state + ': no page overflow').toBe(true);

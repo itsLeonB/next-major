@@ -1,7 +1,7 @@
 import { expect } from '@playwright/test';
 import { catalogReady, test } from './fixtures/public/fixtures';
-import calendar from '../assets/calendar_events.json' with { type: 'json' };
-import programs from '../assets/programs.json' with { type: 'json' };
+import calendar from '../docs/research/catalog-archive/calendar_events.json' with { type: 'json' };
+import programs from '../docs/research/catalog-archive/programs.json' with { type: 'json' };
 for (const lang of ['en'] as const) {
   test('public Calendar reads sourced dates without PDF estimates: ' + lang, async ({ page }) => {
     await page.clock.install({ time: new Date('2026-12-03T05:00:00Z') });

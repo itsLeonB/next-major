@@ -15,7 +15,7 @@ async function fixture(run: (root: string, assets: string, catalog: string, repo
   const assets = join(root, 'assets');
   const catalog = join(assets, 'catalog');
   await cp('assets/catalog', catalog, { recursive: true, filter: path => !path.includes('/generated') });
-  for (const file of ['universities.json', 'programs.json', 'university_sources.json']) await cp(join('assets', file), join(assets, file));
+  for (const file of ['universities.json', 'programs.json', 'university_sources.json']) await cp(join('docs/research/catalog-archive', file), join(assets, file));
   try { await run(root, assets, catalog, join(root, 'universities-report.json')); }
   finally { await rm(root, { recursive: true, force: true }); }
 }

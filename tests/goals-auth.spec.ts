@@ -76,9 +76,9 @@ test.describe('mock Clerk study goals with local D1', () => {
     await page.clock.setFixedTime(new Date('2026-07-01T05:00:00Z'));
     await page.getByRole('button', { name: 'Save profile', exact: true }).click(); await confirmed(page);
     await page.goto('/explore?lang=en');
-    await page.getByRole('button', { name: 'Save MEXT Scholarship', exact: true }).click();
+    await page.getByRole('button', { name: 'Save Chevening Scholarship', exact: true }).click();
     await expect(page.getByRole('status').filter({ hasText: 'Saved.' })).toBeVisible();
-    await page.getByRole('button', { name: 'Open plan MEXT Scholarship', exact: true }).click();
+    await page.getByRole('button', { name: 'Open plan Chevening Scholarship', exact: true }).click();
     await page.getByRole('checkbox', { name: 'Review official requirements', exact: true }).click();
     await expect(page.getByRole('checkbox', { name: 'Review official requirements', exact: true })).toBeEnabled();
     await expect(page.getByRole('checkbox', { name: 'Review official requirements', exact: true })).toBeChecked();
@@ -119,7 +119,7 @@ test.describe('mock Clerk study goals with local D1', () => {
     await login(page, studentA); await fillProfile(page);
     await page.getByRole('button', { name: 'Save profile', exact: true }).click(); await confirmed(page);
     await page.goto('/explore?motion=off');
-    await page.getByRole('button', { name: 'Save MEXT Scholarship', exact: true }).click();
+    await page.getByRole('button', { name: 'Save Chevening Scholarship', exact: true }).click();
     await expect(page.getByRole('status').filter({ hasText: 'Saved.' })).toBeVisible();
     let release!: () => void;
     const gate = new Promise<void>(resolve => { release = resolve; });
@@ -149,9 +149,9 @@ test.describe('mock Clerk study goals with local D1', () => {
       await expect(page.getByRole('alert')).toHaveCount(0);
       await expect(page.getByRole('link', { name: /Japan.*opportunities to explore/ })).toBeVisible();
       await review.click();
-      await expect(page.getByRole('heading', { name: 'MEXT Scholarship', exact: true })).toBeVisible();
+      await expect(page.getByRole('heading', { name: 'Chevening Scholarship', exact: true })).toBeVisible();
       await page.reload();
-      await expect(page.getByRole('heading', { name: 'MEXT Scholarship', exact: true })).toBeVisible();
+      await expect(page.getByRole('heading', { name: 'Chevening Scholarship', exact: true })).toBeVisible();
     } finally { release(); }
   });
 
@@ -198,7 +198,7 @@ test.describe('mock Clerk study goals with local D1', () => {
     await page.getByRole('button', { name: 'Save profile', exact: true }).click(); await confirmed(page);
     await page.goto('/explore?lang=en');
     await expect(page.getByRole('article').first()).toContainText('Your preferred destination');
-    await page.getByRole('button', { name: 'Save MEXT Scholarship', exact: true }).click();
+    await page.getByRole('button', { name: 'Save Chevening Scholarship', exact: true }).click();
     await expect(page.getByRole('status').filter({ hasText: 'Saved.' })).toBeVisible();
     await page.goto('/?lang=en');
     await expect(page.getByRole('heading', { name: 'Understand the requirements. Make an informed choice.', exact: true })).toBeVisible();
@@ -226,9 +226,9 @@ test.describe('mock Clerk study goals with local D1', () => {
     await signInStudent(page, studentA, lang, '/explore?lang=' + lang);
     await page.clock.setFixedTime(new Date('2026-07-01T05:00:00Z'));
     await expect(page.getByRole('link', { name: 'My plans', exact: true })).toBeVisible();
-    await page.getByRole('button', { name: 'Save ' + 'MEXT Scholarship', exact: true }).click();
+    await page.getByRole('button', { name: 'Save ' + 'Chevening Scholarship', exact: true }).click();
     await expect(page.getByRole('status').filter({ hasText: 'Saved.' })).toBeVisible();
-    await page.getByRole('button', { name: 'Open plan ' + 'MEXT Scholarship', exact: true }).click();
+    await page.getByRole('button', { name: 'Open plan ' + 'Chevening Scholarship', exact: true }).click();
     await page.getByRole('button', { name: 'Record submission', exact: true }).click();
     await page.getByLabel('Date you submitted the application', { exact: true }).fill('2026-07-01');
     await page.getByRole('checkbox', { name: (/^I have submitted my application through the official portal\./) }).check();

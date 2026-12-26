@@ -14,11 +14,11 @@ test.describe('private downloads: mock Clerk sessions and isolated D1', () => {
     await signInStudent(page, student, lang, '/plans?lang=' + lang);
   }
   async function prepare(page: Page, lang = 'en') {
-    await page.goto('/explore?lang=' + lang);
-    await page.getByRole('button',{ name: 'Save ' + 'MEXT Scholarship',exact: true }).click();
+    await page.goto('/explore?q=MEXT&lang=' + lang);
+    await page.getByRole('button',{ name: 'Save ' + 'Japanese Government (MEXT) Scholarship',exact: true }).click();
     await expect(page.getByRole('status').filter({ hasText: 'Saved.' })).toBeVisible();
     await page.goto('/plans?lang=' + lang); await page.getByRole('link',{ name: 'Open plan',exact: true }).click();
-    const plan = page.getByRole('dialog',{ name: 'MEXT Scholarship',exact: true });
+    const plan = page.getByRole('dialog',{ name: 'Japanese Government (MEXT) Scholarship',exact: true });
     await plan.getByRole('checkbox',{ name: 'Review official requirements',exact: true }).click();
     await expect(plan.getByRole('checkbox').first()).toBeEnabled();
     await expect(plan.getByRole('checkbox',{ name: 'Review official requirements',exact: true })).toBeChecked();
@@ -90,7 +90,7 @@ test.describe('private downloads: mock Clerk sessions and isolated D1', () => {
     await page.getByRole('button',{ name: 'Show full month',exact: true }).click();
     let file = await download(page,() => page.getByRole('button',{ name: 'Download this month’s dates (.ics)',exact: true }).click());
     let content = (await text(file)).replace(/\r\n[ \t]/g,'');
-    expect(content).toContain('SUMMARY:Personal target: MEXT Scholarship'); expect(content).toContain('SUMMARY:Personal task: Ask for a reference'); expect(content).toContain('SUMMARY:Personal event: Private A interview');
+    expect(content).toContain('SUMMARY:Personal target: Japanese Government (MEXT) Scholarship'); expect(content).toContain('SUMMARY:Personal task: Ask for a reference'); expect(content).toContain('SUMMARY:Personal event: Private A interview');
     expect(content).toContain('DTSTART;VALUE=DATE:20260714\r\nDTEND;VALUE=DATE:20260716'); expect(content).toContain('LOCATION:Hall & online'); expect(content).toContain('URL:https://example.org/fair');
     await page.goto('/calendar?lang=en&year=2026&month=7'); await addEvent(page,'Overnight interview',true);
     const card = personal(page).getByRole('article',{ name: 'Overnight interview',exact: true });
@@ -243,10 +243,10 @@ test.describe('private downloads: mock Clerk sessions and isolated D1', () => {
         expect(foreign.status()).toBe(404);
         expect((await readServerFnError(foreign)).message).toBe('Plan or opportunity unavailable');
       }
-      await page.goto('/calendar?lang=en&year=2026&month=7'); await currentSessionId(page); await expect(personal(page)).not.toContainText('Private A interview'); await expect(personal(page)).not.toContainText('MEXT Scholarship');
+      await page.goto('/calendar?lang=en&year=2026&month=7'); await currentSessionId(page); await expect(personal(page)).not.toContainText('Private A interview'); await expect(personal(page)).not.toContainText('Japanese Government (MEXT) Scholarship');
       await addEvent(page,'Student B event'); await page.goto('/settings?lang=en');
       const file = await download(page,() => page.getByRole('button',{ name: 'Download .ics',exact: true }).click());
-      const content = (await text(file)).replace(/\r\n[ \t]/g,''); expect(content).toContain('Student B event'); expect(content).not.toContain('Private A interview'); expect(content).not.toContain('MEXT Scholarship');
+      const content = (await text(file)).replace(/\r\n[ \t]/g,''); expect(content).toContain('Student B event'); expect(content).not.toContain('Private A interview'); expect(content).not.toContain('Japanese Government (MEXT) Scholarship');
       expect(downloads).toEqual([file]);
     } finally { release(); await switcher.close(); }
   });

@@ -5,7 +5,7 @@ import { parse } from 'yaml';
 import countries from '../assets/countries.json' with { type: 'json' };
 import { roundRecord, type ApplicationRound, admissionRecord, providerRecord, scholarshipRecord, type Admission, type Provider, type Scholarship } from '../src/features/catalog/yaml-source';
 import { sourceID } from '../src/features/catalog/source';
-import type { PublicOpportunity } from '../src/db/catalog.server';
+import type { PublicOpportunity } from '../src/features/catalog/source';
 import { staticLogo } from './catalog-assets';
 
 async function records(directory: string) {

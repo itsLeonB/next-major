@@ -2,7 +2,7 @@ import { expect } from '@playwright/test';
 import { test } from './fixtures/public/fixtures';
 for (const [size, viewport] of Object.entries({ desktop: { width: 1440, height: 900 }, mobile: { width: 390, height: 844 } })) {
   for (const lang of ['en']) {
-    test('pre-port shell/card parity: ' + size + '-' + lang, async ({ page }) => {
+    test('retained shell and static Catalog card: ' + size + '-' + lang, async ({ page }) => {
       await page.setViewportSize(viewport);
       await page.emulateMedia({ reducedMotion: 'reduce' });
       await page.clock.setFixedTime(new Date('2026-07-01T05:00:00Z'));
@@ -24,7 +24,7 @@ for (const [size, viewport] of Object.entries({ desktop: { width: 1440, height: 
             style.setProperty('transform', 'none', 'important');
           });
         }
-        await expect.soft(locator).toHaveScreenshot([name === 'sidebar' ? 'english' : 'reference', size + '-' + lang + '-' + name + '.png'], name === 'card' ? { threshold: 0.3, maxDiffPixelRatio: 0.01, maxDiffPixels: undefined } : {});
+        await expect.soft(locator).toHaveScreenshot([name === 'card' ? 'current-catalog' : name === 'sidebar' ? 'english' : 'reference', size + '-' + lang + '-' + name + '.png'], name === 'card' ? { threshold: 0.3, maxDiffPixelRatio: 0.01, maxDiffPixels: undefined } : {});
       }
     });
   }

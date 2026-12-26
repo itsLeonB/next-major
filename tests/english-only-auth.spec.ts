@@ -8,9 +8,9 @@ for (const width of [390, 1440]) test(`saved Indonesian preferences cannot chang
   await signInStudent(page, studentA, 'en', '/explore?lang=id');
   await expect(page.locator('html')).toHaveAttribute('lang', 'en');
   await expect(page.locator('body')).toHaveAttribute('data-motion', 'off');
-  await page.getByRole('button', { name: 'Save MEXT Scholarship', exact: true }).click();
+  await page.getByRole('button', { name: 'Save Chevening Scholarship', exact: true }).click();
   await expect(page.getByRole('status').filter({ hasText: 'Saved.' })).toBeVisible();
-  await page.getByRole('button', { name: 'Open plan MEXT Scholarship', exact: true }).click();
+  await page.getByRole('button', { name: 'Open plan Chevening Scholarship', exact: true }).click();
   const notes = 'Catatan pribadiku: Jepang 日本語 <b>tetap teks</b> https://example.org/sumber?bahasa=id';
   await page.getByRole('textbox', { name: 'Notes to yourself', exact: true }).fill(notes);
   await page.getByRole('button', { name: 'Save notes', exact: true }).click();

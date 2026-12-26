@@ -26,13 +26,13 @@ const calls: Record<string, { id: string; name: string; window?: string; digest:
 };
 
 const { values: { assets, catalog, report } } = parseArgs({ options: {
-  assets: { type: 'string', default: 'assets' }, catalog: { type: 'string', default: 'assets/catalog' },
-  report: { type: 'string', default: 'assets/migration/calendar.json' },
+  assets: { type: 'string', default: 'docs/research/catalog-archive' }, catalog: { type: 'string', default: 'assets/catalog' },
+  report: { type: 'string', default: 'docs/research/catalog-archive/reports/calendar.json' },
 } });
 const json = async (path: string): Promise<unknown> => JSON.parse(await readFile(join(assets, path), 'utf8'));
 const { opportunities, providers } = await readCatalog(catalog);
-const scholarships = z.object({ mappings: z.array(z.object({ source: sourceID, target: sourceID, provider: sourceID })) }).parse(await json('migration/scholarships.json'));
-const universities = z.object({ mappings: z.array(z.object({ target: sourceID, sources: z.array(z.string()) })) }).parse(await json('catalog-migration/universities.json'));
+const scholarships = z.object({ mappings: z.array(z.object({ source: sourceID, target: sourceID, provider: sourceID })) }).parse(await json('reports/scholarships.json'));
+const universities = z.object({ mappings: z.array(z.object({ target: sourceID, sources: z.array(z.string()) })) }).parse(await json('reports/universities.json'));
 const { inputs, inventory: groups, issues } = await inventory(assets);
 if (issues.duplicates.length) throw new Error(`Duplicate legacy identities: ${JSON.stringify(issues.duplicates)}`);
 const links = new Map(scholarships.mappings.filter(link => opportunities.some(item => item.kind === 'scholarship'

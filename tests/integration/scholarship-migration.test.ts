@@ -83,7 +83,7 @@ test('an unreviewed source identity cannot partly replace the Catalog or its rec
   try {
     await mkdir(assets);
     for (const file of ['programs.json', 'universities.json', 'programs_v7.json', 'programs_research.json', 'scholarship_sources.json']) {
-      await cp(join('assets', file), join(assets, file));
+      await cp(join('docs/research/catalog-archive', file), join(assets, file));
     }
     await mkdir(catalog);
     await writeFile(join(catalog, 'sentinel'), 'Approved Catalog');

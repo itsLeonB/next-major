@@ -40,9 +40,6 @@ export const test = base.extend<{ managedPublication: typeof publish; resetPriva
   managedPublication: async ({}, use) => {
     await publish('restore');
     try { await use(publish); }
-    finally {
-      try { await sql('DROP TRIGGER IF EXISTS reject_publication'); }
-      finally { await publish('restore'); }
-    }
+    finally { await publish('restore'); }
   },
 });

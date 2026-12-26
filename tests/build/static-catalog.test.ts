@@ -55,8 +55,8 @@ test('the deployed Catalog covers each reconciled identity once and only contain
   const index = await Bun.file(join(output, 'v1/discovery.json')).json();
   const ids = new Set(index.entries.map((entry: { id: string }) => entry.id));
   expect(ids.size).toBe(index.entries.length);
-  for (const report of ['catalog-migration/universities', 'migration/scholarships']) {
-    const { mappings } = await Bun.file('assets/' + report + '.json').json();
+  for (const report of ['universities', 'scholarships']) {
+    const { mappings } = await Bun.file('docs/research/catalog-archive/reports/' + report + '.json').json();
     for (const { target } of mappings) expect(ids.has(target)).toBe(true);
   }
   expect(await readdir(output)).toEqual(['v1']);

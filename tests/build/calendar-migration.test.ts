@@ -21,7 +21,7 @@ test('rebuilds reviewed historical Rounds without advancing checks, copying term
   const report = Bun.file(join(root, 'report.json'));
   await migrate();
   const first = await report.text();
-  expect(first).toBe(await Bun.file('assets/migration/calendar.json').text());
+  expect(first).toBe(await Bun.file('docs/research/catalog-archive/reports/calendar.json').text());
   const { events, research, admissions, corrections } = JSON.parse(first);
   expect(corrections).toHaveLength(13);
   expect(corrections[2]).toMatchObject({ target: 'si-global-professionals', provider: 'swedish-institute' });
@@ -62,8 +62,8 @@ test('rebuilds reviewed historical Rounds without advancing checks, copying term
 test('keeps changed official evidence and broken links in review, not the public Catalog', () => fixture(async (root, catalog) => {
   for (const file of ['programs.json', 'universities.json', 'countries.json', 'programs_v7.json', 'programs_research.json',
     'scholarship_sources.json', 'university_sources.json', 'catalog_meta.json', 'scholarship_calendar_findings.json',
-    'catalog-migration/universities.json', 'migration/scholarships.json']) await cp(join('assets', file), join(root, file));
-  const events = await Bun.file('assets/calendar_events.json').json();
+    'reports/universities.json', 'reports/scholarships.json']) await cp(join('docs/research/catalog-archive', file), join(root, file));
+  const events = await Bun.file('docs/research/catalog-archive/calendar_events.json').json();
   events[0].note.en = 'The provider has not confirmed this schedule.';
   events.push({ ...events[0], id: 'unresolved', programId: 'missing' });
   await writeFile(join(root, 'calendar_events.json'), JSON.stringify(events));

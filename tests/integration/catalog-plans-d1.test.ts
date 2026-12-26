@@ -4,7 +4,7 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { getPlatformProxy } from 'wrangler';
 import { buildCatalog } from '../../scripts/build-catalog';
-import type { PublicOpportunity } from '../../src/db/catalog.server';
+import type { PublicOpportunity } from '../../src/features/catalog/source';
 import { createPrivate } from '../../src/db/private-opportunities.store.server';
 import { changePlanLifecycle } from '../../src/db/lifecycle.store.server';
 import { createTaskRecord, selectTasks } from '../../src/db/tasks.store.server';
@@ -20,6 +20,7 @@ beforeAll(async () => {
   expect(migrateD1(path).exitCode).toBe(0);
   proxy = await getPlatformProxy<Env>({ persist: { path: join(path, 'v3') } });
   db = proxy.env.DB;
+  expect((await db.prepare("SELECT name FROM sqlite_master WHERE name LIKE 'catalog_%'").all()).results).toEqual([]);
   const source = join(path, 'catalog');
   await cp('assets/catalog', source, { recursive: true });
   await cp('tests/fixtures/catalog-rounds', source, { recursive: true });

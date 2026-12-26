@@ -1,7 +1,7 @@
 import { expect } from '@playwright/test';
 import { decodeServerFnRequest, encodeServerFnRequest } from './fixtures/server-fn-request';
 import { test } from './fixtures/public/fixtures';
-import calendar from '../assets/calendar_events.json' with { type: 'json' };
+import calendar from '../docs/research/catalog-archive/calendar_events.json' with { type: 'json' };
 import { retryAfterRestore } from './fixtures/public-recovery';
 
 

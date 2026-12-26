@@ -1,5 +1,5 @@
 import discovery from '../../../assets/catalog/generated/v1/discovery.json';
-import type { PublicOpportunity } from '../../db/catalog.server';
+import type { PublicOpportunity } from './source';
 
 export const catalogVersion = discovery.version;
 
