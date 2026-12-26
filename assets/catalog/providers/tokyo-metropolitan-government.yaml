@@ -1,0 +1,13 @@
+name: Tokyo Metropolitan Government
+website: https://www.seisakukikaku.metro.tokyo.lg.jp/en/diplomacy/city-to-city-diplomacy/index.html
+country: japan
+description: Japan's Tokyo Metropolitan Government, behind the Tokyo Global Partner Scholarship Program at Tokyo Metropolitan University. The 2027 award depends on Tokyo budget approval. The government is not the University or the Tokyo Metropolitan Public University Corporation that operates it.
+verification:
+  status: confirmed
+  sourceUrls:
+    - https://www.ic.tmu.ac.jp/tokyogp/en/index.html
+    - https://www.ic.tmu.ac.jp/tokyogp/en/file/application_guidelines.pdf?260715=
+  officialSourceUrls:
+    - https://www.ic.tmu.ac.jp/tokyogp/en/index.html
+    - https://www.ic.tmu.ac.jp/tokyogp/en/file/application_guidelines.pdf?260715=
+  lastCheckedAt: 2026-12-08
