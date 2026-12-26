@@ -2,6 +2,7 @@
 import { isDeepStrictEqual } from 'node:util';
 import { z } from 'zod';
 import { isCountry } from './eligibility';
+import { subjects } from './study';
 import { assetName, httpsURL, sourceID } from './source';
 
 const text = z.string().trim().min(1);
@@ -181,7 +182,7 @@ function ruleFinding<T extends z.ZodRawShape>(rule: T) {
 const country = sourceID.refine(isCountry, 'Unknown country');
 const step = z.strictObject({ name: text, presence: z.literal('remote').or(z.array(country).min(1)) });
 const findings = z.strictObject({
-  degreeLevel: finding, destinationCountry: finding, subject: finding, teachingLanguage: finding,
+  studyMode: finding, degreeProgramId: finding, degreeLevel: finding, destinationCountry: finding, subject: finding, teachingLanguage: finding,
   nationality: ruleFinding({ countries: z.array(country) }),
   attendance: ruleFinding({ steps: z.array(step).min(1) }),
   residence: ruleFinding({ rule: text }),
@@ -189,7 +190,8 @@ const findings = z.strictObject({
 }).partial();
 const studyOption = z.strictObject({
   id: sourceID, degreeProgramId: sourceID.optional(), degreeLevel: level, destinationCountry: sourceID,
-  subject: text.optional(), teachingLanguage: text.optional(), roundId: sourceID.optional(), routeId: sourceID.optional(),
+  studyMode: z.enum(['coursework', 'research']).optional(), sourceUrl: httpsURL.optional(),
+  subject: z.enum(subjects).optional(), teachingLanguage: text.optional(), roundId: sourceID.optional(), routeId: sourceID.optional(),
   findings: findings.optional(),
   pastTerms: z.strictObject({ year: z.number().int().min(1900).max(new Date().getUTCFullYear()), ...support }).optional(),
 });
@@ -209,6 +211,7 @@ export type Provider = z.infer<typeof providerRecord> & { id: string };
 export type Scholarship = z.infer<typeof scholarshipRecord> & { id: string; kind: 'scholarship' };
 export type Admission = z.infer<typeof admissionRecord> & { id: string; kind: 'admission' };
 export type OptionSummary = Omit<StudyOption, 'findings' | 'pastTerms'> & {
+  degreeProgramName?: string;
   pastYear?: number;
   requiredPresence?: ('remote' | string[])[];
   confidence: Partial<Record<keyof NonNullable<StudyOption['findings']>, 'confirmed' | 'assumed'>>;

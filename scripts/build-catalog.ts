@@ -86,6 +86,7 @@ export async function readCatalog(source: string, { countries = defaultCountries
     for (const option of opportunity.studyOptions ?? []) {
       if (optionIds.has(option.id)) throw new Error('Duplicate Study Option: ' + option.id);
       optionIds.add(option.id);
+      if (option.destinationCountry === 'international' || (option.sourceUrl && !opportunity.verification.sourceUrls.includes(option.sourceUrl))) throw new Error('Unsupported Study Option: ' + option.id);
       if (!opportunity.destinations.includes(option.destinationCountry) || !opportunity.levels.includes(option.degreeLevel)) throw new Error('Invalid Study Option terms: ' + option.id);
       const round = opportunity.rounds?.find(item => item.id === option.roundId);
       if (option.roundId && !round) throw new Error('Unknown Study Option Round: ' + option.roundId);
@@ -145,7 +146,7 @@ export async function buildCatalog(source = 'assets/catalog', output = 'assets/c
           const { nationality, attendance } = rules;
           if (nationality && 'countries' in nationality && nationality.countries.length && !nationality.countries.includes('indonesia')) delete confidence.nationality;
           const requiredPresence = attendance && 'steps' in attendance ? attendance.steps.map(step => step.presence) : undefined;
-          return { ...terms, pastYear: pastTerms?.year, confidence, requiredPresence };
+          return { ...terms, degreeProgramName: terms.degreeProgramId ? programs.get(terms.degreeProgramId)!.name : undefined, pastYear: pastTerms?.year, confidence, requiredPresence };
         }) : undefined,
         kind: opportunity.kind, hasRounds: opportunity.rounds?.length ? true : undefined, destinations: opportunity.destinations, destinationsComplete: opportunity.destinationsComplete,
         providerCountries: [...new Set(related.flatMap(provider => provider.country ? [provider.country] : []))],

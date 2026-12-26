@@ -30,6 +30,7 @@ studyOptions:
     findings:
       destinationCountry: { confidence: unknown, gap: No campus terms published. }
   - id: nomination
+    teachingLanguage: English
     degreeLevel: S2
     destinationCountry: singapore
     roundId: autumn
@@ -44,9 +45,16 @@ studyOptions:
     findings:
       destinationCountry: { confidence: conflicting, sources: [{ url: https://college.example/a, checkedAt: 2025-01-02 }, { url: https://college.example/b, checkedAt: 2025-01-03 }] }
   - id: doctorate
+    teachingLanguage: English
     degreeLevel: S3
     destinationCountry: singapore
     findings:
+      teachingLanguage:
+        result: pass
+        confidence: assumed
+        assumption: The doctoral handbook lists English.
+        gap: Check the campus language.
+        sources: [{ url: https://college.example/handbook, checkedAt: 2025-04-03 }]
       destinationCountry:
         result: pass
         confidence: assumed
