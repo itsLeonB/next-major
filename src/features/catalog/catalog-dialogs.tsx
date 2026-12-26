@@ -13,7 +13,8 @@ import { Icon } from '../../components/icon';
 import { cn } from '../../lib/utils';
 import { opportunityQuery, comparisonQuery, programQuery } from './catalog.queries';
 import { countryNames } from './country-names';
-import { CatalogGeography, degreeText, listingType, Logo, rankings } from './catalog-display';
+import type { StudyOption } from './yaml-source';
+import { StudyTerms, CatalogGeography, degreeText, listingType, Logo, rankings } from './catalog-display';
 
 import { catalogSearch } from './source';
 import type { PublicOpportunity } from './source';
@@ -40,19 +41,21 @@ const infoClass = 'flex items-start gap-[10px] rounded-[10px] border border-[#d8
 function QueryFeedback({ error, retry }: { error: boolean; retry: () => void }) {
   return error ? <div role="alert"><p>{'Could not load opportunities.'}</p><Button variant="outline" onClick={retry}>{'Try again'}</Button></div> : <p role="status">{'Loading opportunities…'}</p>;
 }
-export function OpportunityDetail({ id, finalFocus, onCalendar }: { id: string;  finalFocus: RefObject<HTMLElement | null>; onCalendar?: () => void }) {
+export function OpportunityDetail({ id, finalFocus, onCalendar, match }: { match?: StudyOption; id: string;  finalFocus: RefObject<HTMLElement | null>; onCalendar?: () => void }) {
   const { sessionId } = useStudent();
   const goals = useQuery({ ...goalsQuery(sessionId ?? ''), enabled: Boolean(sessionId) });
   const { motion } = RootRoute.useSearch();
   const query = useQuery(opportunityQuery(id));
   const p = query.isError ? undefined : query.data;
+  const country = match ? countryNames([match.destinationCountry]) : p?.country;
   const standaloneUniversity = p?.catalog?.kind === 'provider';
   const reasons = p ? preferenceReasons(p, goals.data?.profile ?? emptyProfile) : [];
-  return <CatalogModal finalFocus={finalFocus} title={p?.name || 'Loading opportunities…'} description={p ? [p.city, p.country, p.levels.map(level => degreeText({ levels: [level] })).join(' / ')].filter(Boolean).join(' · ') : ''} footer={<><DialogClose render={<Button variant="outline"/>}>{'Back'}</DialogClose>{p && <SavePlanButton opportunityId={id} kind={p.catalogSummary!.kind} name={p.name}>{'Save & start a plan'}</SavePlanButton>}</>}>
+  return <CatalogModal finalFocus={finalFocus} title={p?.name || 'Loading opportunities…'} description={p ? [p.city, country, p.levels.map(level => degreeText({ levels: [level] })).join(' / ')].filter(Boolean).join(' · ') : ''} footer={<><DialogClose render={<Button variant="outline"/>}>{'Back'}</DialogClose>{p && <SavePlanButton opportunityId={id} kind={p.catalogSummary!.kind} name={p.name}>{'Save & start a plan'}</SavePlanButton>}</>}>
     {!p ? <QueryFeedback  error={query.isError} retry={() => void query.refetch()}/> : <>
-      <div className="mb-5 flex flex-wrap items-center gap-[18px]"><Logo opportunity={p}/><div><Badge>{listingType(p)}</Badge><p className="mt-[7px] text-[14px] text-muted-foreground">{p.provider} · {p.country}</p></div></div>
+      <div className="mb-5 flex flex-wrap items-center gap-[18px]"><Logo opportunity={p}/><div><Badge>{listingType(p)}</Badge><p className="mt-[7px] text-[14px] text-muted-foreground">{p.provider} · {country}</p></div></div>
       {p.catalog && p.catalog.verification.status !== 'confirmed' && <Alert role={undefined} className="mb-5 flex items-start gap-2"><Icon name="info"/><p className="font-semibold text-foreground">{p.catalog.verification.status === 'conflicting' ? 'Conflicting facts — check both sources below before acting.' : 'Unconfirmed facts — check official sources before acting.'}</p></Alert>}
       <p className="mb-5 text-[16px] text-[#4b5d6a]">{p.summary}</p>
+      {match && <StudyTerms option={match}/>}
       <CatalogGeography opportunity={p}/>
       {p.catalog?.kind === 'opportunity' && <RoundDetails rounds={p.catalog.rounds}/>}
       {p.catalog && (p.catalog.degreePrograms?.length || p.catalog.eligibleFields?.length) ? <section className={sectionClass}>

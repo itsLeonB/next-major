@@ -82,6 +82,20 @@ export async function readCatalog(source: string, { countries = defaultCountries
   for (const opportunity of opportunities) {
     if (opportunity.kind === 'admission' && !providers.get(opportunity.primaryProvider)?.university) throw new Error(`Admission requires a University primary Provider: ${opportunity.id}`);
     if (opportunity.kind !== 'scholarship') continue;
+    for (const option of opportunity.studyOptions ?? []) {
+      const { degreeProgramId, degreeLevel, destinationCountry, subject, teachingLanguage, roundId, routeId } = option;
+      const round = opportunity.rounds?.find(r => r.id === roundId);
+      if (!opportunity.levels.includes(degreeLevel) || !opportunity.destinations.includes(destinationCountry) || destinationCountry === 'international'
+        || !opportunity.verification.sourceUrls.includes(option.sourceUrl) || (roundId && !round) || (routeId && !round?.routes?.some(r => r.id === routeId))) {
+        throw new Error('Unsupported Study Option: ' + opportunity.id + '/' + option.id);
+      }
+      if (!degreeProgramId) continue;
+      const program = programs.get(degreeProgramId);
+      if (!program || !opportunity.degreePrograms?.includes(degreeProgramId) || program.level !== degreeLevel
+        || !program.studyLocations.includes(destinationCountry) || !program.subjects.includes(subject) || !program.teachingLanguages.includes(teachingLanguage)) {
+        throw new Error('Unsupported Degree Program for Study Option: ' + option.id);
+      }
+    }
     for (const ref of opportunity.eligibleUniversities ?? []) if (!providers.get(ref)?.university) throw new Error(`Expected eligible University: ${ref}`);
     for (const ref of opportunity.relatedAdmissions ?? []) if (!opportunities.some(record => record.id === ref && record.kind === 'admission')) throw new Error(`Expected related Admission Opportunity: ${ref}`);
   }
@@ -120,6 +134,9 @@ export async function buildCatalog(source = 'assets/catalog', output = 'assets/c
       verifiedAt: opportunity.verification.lastVerifiedAt,
       catalogSummary: {
         verificationStatus: opportunity.verification.status,
+        studyOptions: opportunity.kind === 'scholarship' ? opportunity.studyOptions?.map(option => ({
+          ...option, degreeProgramName: option.degreeProgramId ? programs.get(option.degreeProgramId)!.name : undefined,
+        })) : undefined,
         kind: opportunity.kind, hasRounds: opportunity.rounds?.length ? true : undefined, destinations: opportunity.destinations, destinationsComplete: opportunity.destinationsComplete,
         providerCountries: [...new Set(related.flatMap(provider => provider.country ? [provider.country] : []))],
         eligibleNationalities: opportunity.eligibleNationalities,

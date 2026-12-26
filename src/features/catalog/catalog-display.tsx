@@ -1,9 +1,19 @@
 import { countryNames } from './country-names';
+import type { StudyOption } from './yaml-source';
 import { Badge } from '../../components/ui/badge';
 import type { PublicOpportunity } from './source';
 
 import { degreeName } from '../goals/goals';
 import { cn } from '../../lib/utils';
+
+export function StudyTerms({ option }: { option: StudyOption }) {
+  return <div className="mb-3 text-sm text-study">
+    <strong>{option.degreeProgramName ?? 'Eligible field, no course verified'}</strong>
+    <p>{degreeName(option.degreeLevel)} {option.studyMode}</p>
+    <p>{option.subject} · {option.teachingLanguage} · {countryNames([option.destinationCountry])}</p>
+    <a href={option.sourceUrl} target="_blank" rel="noopener noreferrer" className="text-primary underline">Study terms</a>
+  </div>;
+}
 
 export const applicationMethodText = {
   'separate-application': 'Separate application',

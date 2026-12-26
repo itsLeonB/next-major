@@ -1,6 +1,7 @@
 /// <reference lib="esnext.temporal" />
 import { isDeepStrictEqual } from 'node:util';
 import { z } from 'zod';
+import { subjects } from './study';
 import { assetName, httpsURL, sourceID } from './source';
 
 const text = z.string().trim().min(1);
@@ -164,7 +165,15 @@ const admission = z.strictObject({
   logo: assetName.optional(),
 });
 export const admissionRecord = admission.refine(validConflicts(admission.shape), conflictError);
+const studyOption = z.strictObject({
+  id: sourceID, degreeProgramId: sourceID.optional(), degreeLevel: level,
+  studyMode: z.enum(['coursework', 'research']).optional(),
+  destinationCountry: sourceID, subject: z.enum(subjects), teachingLanguage: text,
+  sourceUrl: httpsURL, roundId: sourceID.optional(), routeId: sourceID.optional(),
+});
+export type StudyOption = z.infer<typeof studyOption> & { degreeProgramName?: string };
 const scholarship = admission.extend({
+  studyOptions: z.array(studyOption).min(1).refine(options => new Set(options.map(o => o.id)).size === options.length, 'Duplicate Study Option ID').optional(),
   funding: text,
   eligibleFields: z.array(text).min(1).optional(),
   eligibleUniversities: z.array(sourceID).optional(),
@@ -177,6 +186,7 @@ export type Provider = z.infer<typeof providerRecord> & { id: string };
 export type Scholarship = z.infer<typeof scholarshipRecord> & { id: string; kind: 'scholarship' };
 export type Admission = z.infer<typeof admissionRecord> & { id: string; kind: 'admission' };
 export type CatalogSummary = {
+  studyOptions?: StudyOption[];
   verificationStatus?: Verification['status'];
   hasRounds?: boolean;
   kind: 'admission' | 'scholarship' | 'university';
