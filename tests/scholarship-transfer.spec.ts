@@ -41,6 +41,7 @@ test('the 2026 embassy route supports only a Likely Match for KAIST Data Science
   await expect(detail).toContainText('Stipend: 8,280,000');
   await expect(detail).toContainText('Housing: 700,000');
   await expect(detail).toContainText('Living costs excluding housing: 4,650,000');
+  await expect(detail).toContainText('No legal residence required: confirmed');
   await expect(detail).toContainText('The embassy has not confirmed the interview location');
   await expect(detail.getByRole('link', { name: 'mo.kaist.ac.kr · checked 2026-11-16' })).toHaveAttribute('href', /2026-Fall.pdf$/);
 });

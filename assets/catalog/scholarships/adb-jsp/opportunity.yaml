@@ -3,9 +3,8 @@ primaryProvider: asian-development-bank
 destinations:
   - international
 destinationsComplete: false
-description: Development-related master’s study at partner institutions in Asia
-  and the Pacific. Destinations are limited to participating ADB–JSP
-  institutions. Scholars must return home and work there for at least two years after study.
+description: Development-related master’s at Asia-Pacific partner institutions.
+  Scholars must return home and work there for at least two years.
 website: https://www.adb.org/work-with-us/careers/japan-scholarship-program
 verification:
   status: unconfirmed

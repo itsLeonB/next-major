@@ -60,10 +60,8 @@ studyOptions:
       nationality: { countries: [indonesia], result: pass, confidence: confirmed, sources: *rules }
       residence:
         result: pass
-        confidence: assumed
-        rule: The embassy quota uses citizenship.
-        assumption: The graduate rules list citizenship rather than legal residence for this route.
-        gap: Check local embassy rules for applicants living abroad.
+        confidence: confirmed
+        rule: The graduate FAQ allows residence abroad. Apply through the embassy for your citizenship and check interview arrangements if abroad.
         sources: *rules
       attendance:
         result: pass

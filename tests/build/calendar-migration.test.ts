@@ -8,7 +8,12 @@ async function fixture(run: (root: string, catalog: string, migrate: () => Promi
   const root = await mkdtemp(join(tmpdir(), 'calendar-migration-'));
   const catalog = join(root, 'catalog');
   try {
-    await cp('assets/catalog', catalog, { recursive: true, filter: path => !path.endsWith('/generated') && (keepRounds || !path.endsWith('/rounds')) });
+    const { events } = await Bun.file('docs/research/catalog-archive/reports/calendar.json').json();
+    const migrated = new Set<string>();
+    for (const { target, round } of events) {
+      if (round) migrated.add(join('assets/catalog/scholarships', target, 'rounds', round + '.yaml'));
+    }
+    await cp('assets/catalog', catalog, { recursive: true, filter: path => !path.endsWith('/generated') && (keepRounds || !migrated.has(path)) });
     await run(root, catalog, async () => {
       const child = Bun.spawn(['bun', 'scripts/migrate-calendar.ts', '--catalog', catalog, '--report', join(root, 'report.json')], { stderr: 'pipe' });
       expect(await new Response(child.stderr).text()).toBe('');
@@ -38,7 +43,9 @@ test('rebuilds reviewed historical Rounds without advancing checks, copying term
   await buildCatalog(catalog, output);
   const index = Bun.file(join(output, 'v1/discovery.json'));
   const { version, entries } = await index.json();
-  expect(entries.filter((entry: { card: { catalogSummary: { hasRounds?: boolean } } }) => entry.card.catalogSummary.hasRounds)).toHaveLength(10);
+  const targets = new Set(events.filter((event: { round?: string }) => event.round).map((event: { target: string }) => event.target));
+  expect(entries.filter((entry: { id: string; card: { catalogSummary: { hasRounds?: boolean } } }) =>
+    targets.has(entry.id) && entry.card.catalogSummary.hasRounds)).toHaveLength(10);
   const detail = async (id: string) => (await Bun.file(join(output, 'v1', version, id + '.json')).json()).card.catalog.rounds;
   const [si] = await detail('si-global-professionals');
   expect(si).toMatchObject({ id: '2027', verification: { lastCheckedAt: '2026-12-03', status: 'confirmed' },

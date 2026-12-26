@@ -88,7 +88,7 @@ test('the deployed Catalog covers each reconciled identity once and only contain
   }
 }));
 
-test('the transfer links only graduate GKS to KAIST Data Science, not the broad KGPS offer', () => fixture(async (_, output) => {
+test('the transfer scopes KAIST Data Science to GKS and retains failed and disputed screenings', () => fixture(async (_, output) => {
   await buildCatalog('assets/catalog', output);
   const { version } = await Bun.file(join(output, 'v1/discovery.json')).json();
   const detail = (id: string) => Bun.file(join(output, 'v1', version, id + '.json')).json();
@@ -101,6 +101,13 @@ test('the transfer links only graduate GKS to KAIST Data Science, not the broad 
   expect(kgps.catalog.degreePrograms).toBeUndefined();
   expect(kgps.catalogSummary.hasRounds).toBeUndefined();
   expect((await detail('kaist-undergraduate')).card.levels).toEqual(['S1']);
+  expect((await detail('adb-jsp')).card.catalog.sharedFindings.noDeparture).toMatchObject({
+    confidence: 'confirmed', result: 'fail', terms: 'mandatory',
+    sources: [{ url: 'https://www.adb.org/work-with-us/careers/japan-scholarship-program/faq', checkedAt: '2026-11-16' }],
+  });
+  const daad = (await detail('daad-all-disciplines')).card;
+  expect(daad.catalog.studyOptions[0].findings.nationality.confidence).toBe('conflicting');
+  expect(daad.catalogSummary.studyOptions[0].confidence.nationality).toBeUndefined();
 }));
 
 test('a misplaced YAML record blocks replacement of both discovery and detail assets', () => fixture(async (source, output) => {
