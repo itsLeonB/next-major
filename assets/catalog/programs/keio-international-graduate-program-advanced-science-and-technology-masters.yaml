@@ -1,0 +1,14 @@
+name: International Graduate Program for Advanced Science and Technology (Master’s)
+universities: [uni-ror-02kn6nx58]
+level: S2
+subjects: [System Design Engineering, Informatics]
+teachingLanguages: [English]
+studyLocations: [japan]
+verification:
+  status: confirmed
+  sourceUrls: &sources
+    - https://www.keio.ac.jp/en/academics/programs-offered-in-english/
+    - https://www.st.keio.ac.jp/en/admissions/masters_program.html
+  officialSourceUrls: *sources
+  lastCheckedAt: 2026-11-16
+  lastVerifiedAt: 2026-11-16
