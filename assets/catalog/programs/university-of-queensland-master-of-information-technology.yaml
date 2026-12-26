@@ -1,0 +1,14 @@
+name: Master of Information Technology
+universities: [uni-university-queensland]
+level: S2
+subjects: [Information Technology]
+teachingLanguages: [English]
+studyLocations: [australia]
+verification:
+  status: confirmed
+  sourceUrls: &sources
+    - https://study.uq.edu.au/study-options/programs/master-information-technology-5581?year=2027
+    - https://cricos.education.gov.au/Course/CourseDetails.aspx?CourseCode=080723B
+  officialSourceUrls: *sources
+  lastCheckedAt: 2026-11-14
+  lastVerifiedAt: 2026-11-14

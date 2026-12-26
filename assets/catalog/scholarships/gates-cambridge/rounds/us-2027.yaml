@@ -1,0 +1,20 @@
+name: Gates Cambridge 2027–28 — US citizens resident in the US
+officialExistenceSources:
+  - &timeline https://www.gatescambridge.org/apply/timeline/
+verification:
+  status: confirmed
+  sourceUrls: &sources
+    - *timeline
+    - https://www.gatescambridge.org/apply/eligibility/
+    - https://www.gatescambridge.org/apply/how-to-apply/
+    - https://www.cst.cam.ac.uk/admissions/acs
+  officialSourceUrls: *sources
+  lastCheckedAt: 2026-11-14
+applicationWindow:
+  opens: 2026-09-11
+  closes: { date: 2026-10-14, time: '23:59', timeZone: Europe/London }
+eligibility: US citizens resident in the US must use this round. US citizens living overseas use the international round.
+selectionProcess: The Trust requires all documents by 14 October. The Advanced Computer Science department mentions 15 October for its US group. Follow the Trust’s earlier award deadline.
+documents:
+  - Cambridge postgraduate application with the Gates Cambridge funding section
+  - Gates Cambridge reference in addition to admission references

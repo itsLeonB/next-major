@@ -1,0 +1,13 @@
+name: Master of Science in Computer Science, specialisation in Cybersecurity
+universities: [uni-jonkoping]
+level: S2
+subjects: [Cybersecurity]
+teachingLanguages: [English]
+studyLocations: [sweden]
+verification:
+  status: confirmed
+  sourceUrls: &sources
+    - https://ju.se/en/education/our-programmes/masters-programmes/cybersecurity-master-tacvj?id=f5e5e01d-bb0c-11f0-953d-cdfbd18d49f3
+  officialSourceUrls: *sources
+  lastCheckedAt: 2026-11-26
+  lastVerifiedAt: 2026-11-26

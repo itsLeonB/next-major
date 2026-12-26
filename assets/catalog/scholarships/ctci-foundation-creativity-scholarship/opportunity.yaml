@@ -1,0 +1,68 @@
+name: CTCI Foundation Innovation and Creativity Scholarship
+primaryProvider: ctci-foundation
+levels: [S1, S2]
+destinations: [taiwan]
+website: &award https://www.ctci.org.tw/media/11080/application-information-for-2026-ctci-foundation-science-and-technology-scholarship.pdf
+description: Current master’s students and undergraduates from year three at recognized institutions can apply directly to the Foundation. Team members can come from different departments and universities.
+funding: The 2026 award pays TWD 150,000 per individual or team, not per team member. Even the full amount falls TWD 58,500 below the estimated annual Civil Engineering budget at NYCU before extra fees.
+applicationMethod: separate-application
+verification:
+  status: confirmed
+  sourceUrls: &official
+    - *award
+    - &tuition https://aa.nycu.edu.tw/aa/ch/app/data/doc?detailNo=1508649597608660992&module=nycu0038&type=s
+    - &costs https://www.nycu.edu.tw/oia/en/app/artwebsite/view?id=793&module=artwebsite&serno=956748ed-280d-465c-a69e-c9ce53c2561e
+  officialSourceUrls: *official
+  lastCheckedAt: 2026-12-08
+  lastVerifiedAt: 2026-12-08
+studyOptions:
+  - id: nycu-civil-engineering-2026
+    roundId: '2026'
+    degreeLevel: S2
+    destinationCountry: taiwan
+    subject: Civil Engineering
+    sourceUrl: *award
+    pastTerms: &past
+      year: 2026
+      assumption: The Foundation’s July to September 2026 application window covers this award. These terms describe that call only.
+      gap: Check eligibility and payments for any later call.
+      sources: &call
+        - { url: *award, checkedAt: 2026-12-08 }
+    findings:
+      degreeLevel: &study { confidence: confirmed, result: pass, sources: *call }
+      destinationCountry: &scope
+        confidence: assumed
+        result: pass
+        assumption: The call accepts students across departments at recognized institutions. NYCU lists international Civil Engineering tuition in Taiwan.
+        gap: Confirm recognition and any additional project restrictions with the Foundation.
+        sources: [{ url: *award, checkedAt: 2026-12-08 }, { url: *tuition, checkedAt: 2026-12-08 }]
+      subject: *scope
+      fullFunding:
+        confidence: confirmed
+        result: fail
+        sources:
+          - { url: *award, checkedAt: 2026-12-08 }
+          - { url: *tuition, checkedAt: 2026-12-08 }
+          - { url: *costs, checkedAt: 2026-12-08 }
+        assessment:
+          place: NYCU Chiaotung campus, Civil Engineering
+          period: Two semesters at 2026 tuition rates
+          currency: TWD
+          stipend: 150000
+          tuition: 82500
+          tuitionWaiver: 0
+          housing: 16000
+          livingExcludingHousing: 110000
+          mandatoryFees: 0
+          taxes: 0
+          limits: >-
+            Count one award and assume no deductions or extra fees. NYCU lists dorm rent separately from living costs in its November 2025 estimates.
+            Assume a shared room at TWD 8,000 each semester and no rent in the living estimate. Even if it includes all rent, the gap is TWD 42,500.
+            Room availability, actual costs, taxes and repeat awards remain unknown. This comparison covers only this master’s option.
+  - id: undergraduate-2026
+    roundId: '2026'
+    degreeLevel: S1
+    destinationCountry: taiwan
+    sourceUrl: *award
+    pastTerms: *past
+    findings: { degreeLevel: *study, destinationCountry: *scope }

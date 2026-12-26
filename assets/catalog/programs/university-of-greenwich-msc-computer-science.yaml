@@ -1,0 +1,12 @@
+name: MSc Computer Science
+universities: [uni-greenwich]
+level: S2
+subjects: [Computer Science]
+teachingLanguages: [English (assumed for UK study)]
+studyLocations: [uk]
+verification:
+  status: unconfirmed
+  sourceUrls: &sources
+    - https://www.gre.ac.uk/postgraduate-courses/engsci/computer-science-msc/2027
+  officialSourceUrls: *sources
+  lastCheckedAt: 2026-11-14

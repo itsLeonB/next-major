@@ -1,0 +1,18 @@
+name: 2026–27 MIS call
+officialExistenceSources: &sources
+  - https://biasiswa.mohe.gov.my/INTER/index.php
+  - https://biasiswa.mohe.gov.my/INTER/doc/MIS/Guidelines%20MIS%202026.pdf
+verification:
+  status: confirmed
+  sourceUrls: *sources
+  officialSourceUrls: *sources
+  lastCheckedAt: 2026-11-16
+  lastVerifiedAt: 2026-11-16
+eligibility: Full-time accredited study at a listed institution. Current students need at least two semesters left. Master's applicants must be at most 40 with a bachelor's CGPA of at least 3.00 or upper second-class honours. PhD applicants must be at most 45 with a master's CGPA of at least 3.00 or excellent related results. Show IELTS 6.0, paper TOEFL 550 or equivalent, or official proof of prior study in English.
+funding: The Ministry pays invoiced tuition during sponsorship. Scholars receive MYR 1,500 per month in four-month payments after progress reports.
+documents:
+  - Certified supporting documents and academic records
+  - Two referee recommendations and a CV
+  - Admission letter where applicable
+  - Research proposal of at least 1,000 words for research master's and PhD applications
+selectionProcess: Apply online through MIS. Selection considers academic and co-curricular achievement, research quality where applicable and English communication skills.
