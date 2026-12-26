@@ -18,40 +18,39 @@ function run(...args: string[]) {
   return result.stdout.toString();
 }
 
-test('all 35 scholarship listings convert repeatedly into distinct discoverable offers with shared Providers', async () => {
+test('all archived scholarship listings convert repeatedly into distinct discoverable offers with shared Providers', async () => {
   const root = await mkdtemp(join(tmpdir(), 'scholarship-migration-'));
   const catalog = join(root, 'catalog'), report = join(root, 'scholarships.json'), output = join(root, 'published');
   try {
-    for (const path of ['providers/fcdo.yaml', 'providers/csc.yaml', 'providers/oxford-university.yaml',
-      'scholarships/chevening', 'scholarships/clarendon', 'admissions/oxford-graduate']) {
-      await mkdir(join(catalog, path, '..'), { recursive: true });
-      await cp(join('assets/catalog', path), join(catalog, path), { recursive: true });
-    }
-    const preservedProvider = await readFile(join(catalog, 'providers/fcdo.yaml'), 'utf8');
-    const args = ['scripts/migrate-scholarships.ts', '--catalog', catalog, '--report', report];
+    await cp('tests/fixtures/migration/seed', catalog, { recursive: true });
+    const seed = await contents(catalog);
+    const archive = 'docs/research/catalog-archive';
+    const args = ['scripts/migrate-scholarships.ts', '--assets', archive, '--catalog', catalog, '--report', report];
     run(...args);
     const first = await contents(catalog), firstReport = await readFile(report, 'utf8');
     run(...args);
     expect(await contents(catalog)).toEqual(first);
     expect(await readFile(report, 'utf8')).toBe(firstReport);
-    expect(await readFile(join(catalog, 'providers/fcdo.yaml'), 'utf8')).toBe(preservedProvider);
+    for (const [path, content] of Object.entries(seed)) expect(first[path]).toBe(content);
     const astar = parse(first['providers/astar.yaml']!);
-    expect(astar.website).toBe('https://www.a-star.edu.sg/');
-    expect(astar.verification.status).toBe('unconfirmed');
-    expect(astar.verification.sourceUrls).toContain('https://www.a-star.edu.sg/scholarships/for-graduate-studies/singapore-international-graduate-award-singa');
-    expect(parse(await readFile('assets/catalog/providers/astar.yaml', 'utf8'))).toEqual(astar);
+    expect(astar).toEqual({ name: 'A*STAR', website: 'https://www.a-star.edu.sg/', verification: {
+      status: 'unconfirmed', officialSourceUrls: [],
+      sourceUrls: ['https://www.a-star.edu.sg/scholarships/for-graduate-studies/singapore-international-graduate-award-singa'],
+    } });
     const reconciliation = JSON.parse(firstReport);
-    expect(reconciliation.baseline).toBe(35);
-    expect(reconciliation.mappings).toHaveLength(35);
+    const reviewed = await Bun.file(join(archive, 'reports/scholarships.json')).json();
+    expect(reconciliation.inputs).toEqual(reviewed.inputs);
+    expect(reconciliation.baseline).toBe(reviewed.mappings.length);
+    expect(reconciliation.mappings).toEqual(reviewed.mappings);
+    expect(reconciliation.history).toEqual(reviewed.history);
     expect(reconciliation.unexplainedLoss).toEqual([]);
     expect(reconciliation.rewrittenIds).toContainEqual({ source: 'csc', target: 'chinese-government-scholarship' });
     expect(reconciliation.history.some((row: { source: string }) => row.source === 'research:nus-international')).toBe(true);
     run('scripts/build-catalog.ts', catalog, output);
     const discovery = JSON.parse(await readFile(join(output, 'v1/discovery.json'), 'utf8'));
     const entries = discovery.entries.filter((row: { card: { type: string } }) => row.card.type === 'scholarship');
-    expect(entries).toHaveLength(35);
+    expect(entries.map((row: { id: string }) => row.id).sort()).toEqual(reviewed.mappings.map((row: { target: string }) => row.target).sort());
     expect(new Set(entries.map((row: { id: string }) => row.id)).size).toBe(entries.length);
-    for (const { target } of reconciliation.mappings) expect(entries.some((row: { id: string }) => row.id === target)).toBe(true);
     expect(entries.some((row: { id: string }) => row.id === 'csc')).toBe(false);
     for (const id of ['fulbright-masters', 'fulbright-phd']) {
       const entry = entries.find((row: { id: string }) => row.id === id);

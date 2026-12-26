@@ -1,0 +1,19 @@
+name: Oxford graduate admissions
+primaryProvider: oxford-university
+destinations:
+  - uk
+destinationsComplete: true
+description: Oxford's standard graduate application process for master's and doctoral study. Some courses use a separate process; check the application guide for exceptions and course requirements.
+website: https://www.ox.ac.uk/admissions/graduate/application-guide
+levels:
+  - S2
+  - S3
+logo: oxford.png
+verification:
+  status: unconfirmed
+  sourceUrls:
+    - https://www.ox.ac.uk/admissions/graduate/application-guide
+  officialSourceUrls:
+    - https://www.ox.ac.uk/admissions/graduate/application-guide
+  lastCheckedAt: '2026-12-25'
+  lastCheckOutcome: failed
