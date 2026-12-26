@@ -1,0 +1,21 @@
+name: Beasiswa Cendekia BAZNAS
+primaryProvider: baznas
+destinations:
+  - indonesia
+destinationsComplete: false
+description: Scholarships for current diploma-four and bachelor’s students at
+  BAZNAS partner institutions. Quotas and conditions follow the current call.
+website: https://beasiswa.baznas.go.id/
+verification:
+  status: unconfirmed
+  sourceUrls:
+    - https://baznas.go.id/news-show/BAZNAS_RI_Bersama_Kemendiktisaintek_Resmi_Buka_Beasiswa_Cendekia_2026_di_246_Perguruan_Tinggi/4303
+    - https://beasiswa.baznas.go.id/
+  officialSourceUrls: []
+  lastCheckedAt: 2026-12-03
+levels:
+  - S1
+logo: provider-baznas-cendekia
+funding: Education support and personal development under the scheme
+eligibleUniversitiesComplete: false
+applicationMethod: unknown

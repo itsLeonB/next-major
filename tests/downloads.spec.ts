@@ -6,6 +6,19 @@ async function bytes(download: Download) {
   expect(await download.failure()).toBeNull();
   return readFile((await download.path())!,'utf8');
 }
+test('Calendar note search shows the same period on the card, grid and monthly download', async ({ page }) => {
+  await page.goto('/calendar?year=2027&month=2&q=14%3A59');
+  const card = page.getByRole('article').filter({ hasText: '14:59 CET' });
+  await expect(card.getByRole('button', { name: 'Download .ics' })).toBeEnabled();
+  await expect(page.getByRole('button', { name: '24 Feb 2027, 1 dated events', exact: true })).toBeVisible();
+  const pending = page.waitForEvent('download');
+  await page.getByRole('button', { name: 'Download this month’s dates (.ics)' }).click();
+  const file = (await bytes(await pending)).replace(/\r\n[ \t]/g, '');
+  expect(file.match(/BEGIN:VEVENT/g)).toHaveLength(1);
+  expect(file).toContain('DTSTART;VALUE=DATE:20270208\r\nDTEND;VALUE=DATE:20270225');
+  expect(file).toContain('14:59 CET');
+});
+
 test('Catalog-only Calendar download includes confirmed dates once with their official source', async ({ page }) => {
   const month = page.getByRole('button', { name: 'Download this month’s dates (.ics)' });
   await page.goto('/calendar?year=2030&month=7&q=Interviews');
@@ -36,7 +49,7 @@ test('Catalog-only Calendar download includes confirmed dates once with their of
   }
 });
 
-for (const lang of ['en'] as const) for (const width of [390,1440]) test(`public Calendar downloads actual legacy bytes and local dates without private data: ${width}-${lang}`, async ({ page }) => {
+for (const lang of ['en'] as const) for (const width of [390,1440]) test(`public Calendar downloads approved Milestones and local dates without private data: ${width}-${lang}`, async ({ page }) => {
   await page.setViewportSize({ width,height: 900 }); await page.emulateMedia({ reducedMotion: 'reduce' });
   await page.clock.setFixedTime(new Date('2026-07-01T05:00:00Z'));
   await page.goto(`/calendar?lang=${lang}&year=2026&month=7`);
@@ -102,6 +115,6 @@ for (const timezoneId of ['Pacific/Honolulu','Pacific/Kiritimati']) test.describ
     expect(text).not.toContain('DTSTART;VALUE=DATE:2028');
     await page.getByLabel('Month',{ exact: true }).selectOption('4');
     const reference = page.getByRole('article').filter({ hasText: '2026 PDF reference' }).first();
-    await expect(reference).toBeVisible(); await expect(reference.getByRole('button',{ name: 'Download .ics',exact: true })).toHaveCount(0);
+    await expect(reference).toHaveCount(0);
   });
 });

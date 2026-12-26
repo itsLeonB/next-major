@@ -1,0 +1,33 @@
+name: Universitat Autònoma de Barcelona
+website: https://www.uab.cat
+country: spain
+description: Explore study options at Universitat Autònoma de Barcelona in Cerdanyola del Vallès, Spain. Check degree levels, requirements, fees and application dates with the university.
+verification:
+  status: unconfirmed
+  sourceUrls:
+    - https://github.com/Olcmyk/university-rankings-tracker/blob/main/2027%20QS%20World%20University%20Rankings%201.1%20(For%20qs.com).xlsx
+    - https://ror.org/052g8jq94
+    - https://www.qs.com/insights/qs-world-university-rankings-2027-results-table-excel
+    - https://www.timeshighereducation.com/cms-academic/sites/default/files/styles/medium/public/2024-10/uab-logo.png?itok=QrFwjceG
+    - https://www.timeshighereducation.com/world-university-rankings/2027/world-ranking
+    - https://www.timeshighereducation.com/world-university-rankings/universitat-autonoma-de-barcelona-uab
+    - https://www.topuniversities.com/rankings-release-summaries/world-university-rankings-2027-release-summary
+    - https://www.topuniversities.com/student-info/choosing-university/worlds-top-100-universities
+    - https://www.topuniversities.com/world-university-rankings
+    - https://www.uab.cat
+  officialSourceUrls:
+    - https://www.uab.cat
+logo: uni-ror-052g8jq94.webp
+university:
+  city: Cerdanyola del Vallès
+  rankings:
+    - system: qs
+      rank: "211"
+      rankNumber: 211
+      year: 2027
+      source: https://www.topuniversities.com/world-university-rankings
+    - system: the
+      rank: "175"
+      rankNumber: 175
+      year: 2027
+      source: https://www.timeshighereducation.com/world-university-rankings/universitat-autonoma-de-barcelona-uab

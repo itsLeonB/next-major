@@ -32,7 +32,7 @@ for (const lang of ['en'] as const) {
         await page.clock.install();
         await page.goto(`/explore?lang=${lang}&motion=${motion === 'app' ? 'off' : 'on'}`);
         await catalogReady(page);
-        const detailTrigger = page.getByRole('article', { name: 'MEXT Scholarship', exact: true }).getByRole('button', { name: 'View details', exact: true });
+        const detailTrigger = page.getByRole('article', { name: 'ADB–Japan Scholarship Program', exact: true }).getByRole('button', { name: 'View details', exact: true });
         await detailTrigger.click();
         const save = page.getByRole('button', { name: 'Save & start a plan', exact: true });
         await expect(save).toBeVisible();

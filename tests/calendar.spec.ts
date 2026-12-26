@@ -1,26 +1,20 @@
 import { expect } from '@playwright/test';
 import { catalogReady, test } from './fixtures/public/fixtures';
-import calendar from '../assets/calendar_events.json' with { type: 'json' };
-import programs from '../assets/programs.json' with { type: 'json' };
-import { sql, publish } from './fixtures/public/control';
-import { retryAfterRestore, withHeldHydration } from './fixtures/public-recovery';
-
-const seed = () => publish('restore');
-
+import calendar from '../docs/research/catalog-archive/calendar_events.json' with { type: 'json' };
+import programs from '../docs/research/catalog-archive/programs.json' with { type: 'json' };
 for (const lang of ['en'] as const) {
-  test('public Calendar reads sourced official dates and reference months: ' + lang, async ({ page }) => {
+  test('public Calendar reads sourced dates without PDF estimates: ' + lang, async ({ page }) => {
     await page.clock.install({ time: new Date('2026-12-03T05:00:00Z') });
     await page.goto('/calendar?lang=' + lang + '&year=2026&month=4');
     await expect(page.getByRole('heading', { name: 'Calendar', exact: true })).toBeVisible();
-    const expected = calendar.filter(event => event.kind === 'reference' ? event.year === 2026 && event.months?.includes(4) : event.start! <= '2026-04-30' && event.end! >= '2026-04-01');
+    const expected = calendar.filter(event => event.kind === 'official' && event.start! <= '2026-04-30' && event.end! >= '2026-04-01');
     await expect(page.getByRole('article')).toHaveCount(expected.length);
     for (const source of expected) {
       const card = page.getByRole('article', { name: source.title['en'], exact: true });
-      await expect(card.getByText(source.note['en'], { exact: true })).toBeVisible();
+      await expect(card).toContainText('KIP Kuliah 2026');
       await expect(card.getByRole('button', { name: programs.find(p => p.id === source.programId)!.name, exact: true })).toBeVisible();
-      if (source.sourceUrl) await expect(card.getByRole('link', { name: 'Check official source (new tab)' })).toHaveAttribute('href', source.sourceUrl);
-      else await expect(card.getByText(source.sourceLabel['en'], { exact: false })).toContainText('not rolled forward automatically');
-      await expect(card.getByText(source.kind === 'reference' ? 'Reference month' : 'Cycle closed', { exact: true })).toBeVisible();
+      await expect(card.getByRole('link', { name: 'Check official source (new tab)' })).toHaveAttribute('href', source.sourceUrl);
+      await expect(card.getByText('Past', { exact: true })).toBeVisible();
     }
     await page.getByRole('button', { name: 'Next month' }).click();
     await expect(page.getByLabel('Month', { exact: true })).toHaveValue('5');
@@ -35,20 +29,20 @@ for (const lang of ['en'] as const) {
     const filters = page.getByRole('button', { name: 'Filters', exact: true });
     await filters.focus(); await page.keyboard.press('Enter');
     await expect(filters).toBeFocused(); await expect(filters).toHaveAttribute('aria-expanded', 'true');
-    await page.getByLabel('Destination', { exact: true }).selectOption('japan');
+    await page.getByLabel('Destination', { exact: true }).selectOption('indonesia');
     await page.getByRole('button', { name: 'Apply filters', exact: true }).click();
     await expect(filters).toBeFocused();
     await expect(page.getByRole('status')).toContainText('Filters applied.');
-    const source = calendar.filter(event => programs.find(p => p.id === event.programId)?.country === 'japan' && (event.kind === 'reference' ? event.months?.includes(4) : event.start! <= '2026-04-30' && event.end! >= '2026-04-01'));
+    const source = calendar.filter(event => programs.find(p => p.id === event.programId)?.country === 'indonesia' && (event.kind === 'official' && event.start! <= '2026-04-30' && event.end! >= '2026-04-01'));
     await expect(page.getByRole('article')).toHaveCount(source.length);
-    await page.getByRole('button', { name: 'Remove filter Japan', exact: true }).click();
+    await page.getByRole('button', { name: 'Remove filter Indonesia', exact: true }).click();
     await expect(filters).toBeFocused();
     const input = page.getByRole('searchbox');
     await input.fill('KIP Kuliah'); await expect(input).toBeFocused();
     await expect(page.getByRole('article')).toHaveCount(2);
-    await page.getByRole('button', { name: '7 Apr 2026, 1 dated events', exact: true }).click();
-    await expect(page.getByRole('article')).toHaveCount(1);
-    await expect(page.getByRole('article')).toHaveAccessibleName(calendar.find(event => event.id === 'kip-snbt-2026')!.title['en']);
+    await page.getByRole('button', { name: '7 Apr 2026, 2 dated events', exact: true }).click();
+    await expect(page.getByRole('article')).toHaveCount(2);
+    for (const event of source) await expect(page.getByRole('article', { name: event.title.en })).toBeVisible();
     await page.getByRole('button', { name: 'Show full month', exact: true }).click();
     await expect(page.getByRole('heading', { name: 'April 2026', exact: true })).toBeFocused();
     await page.getByRole('button', { name: 'Clear filters', exact: true }).click();
@@ -56,11 +50,11 @@ for (const lang of ['en'] as const) {
     const official = page.getByRole('button', { name: 'Official', exact: true });
     await official.focus(); await page.keyboard.press('Space'); await expect(official).toBeFocused();
     await expect(official).toHaveAttribute('aria-pressed', 'true');
-    await expect(page.getByRole('article').filter({ hasText: '2026 PDF reference' }).first()).toBeVisible();
+    await expect(page.getByRole('article').filter({ hasText: '2026 PDF reference' })).toHaveCount(0);
   });
 }
 
-test('all original records, precision, source pages and years remain visible through public month navigation', async ({ page }) => {
+test('only supported schedules appear in their original months and years', async ({ page }) => {
   await page.clock.install({ time: new Date('2026-12-03T05:00:00Z') });
   await page.goto('/calendar?lang=en&year=2026&month=1');
   const seen = new Set<string>();
@@ -69,22 +63,17 @@ test('all original records, precision, source pages and years remain visible thr
     for (let month = 1; month <= 12; month++) {
     await page.getByLabel('Month', { exact: true }).selectOption(String(month));
     const prefix = `${year}-${String(month).padStart(2, '0')}`;
-    const expected = calendar.filter(event => event.kind === 'reference' ? event.year === year && event.months?.includes(month) : event.start! <= prefix + '-31' && (event.end || event.start)! >= prefix + '-01');
+    const expected = calendar.filter(event => event.kind === 'official' && event.start! <= prefix + '-31' && (event.end || event.start)! >= prefix + '-01');
     await expect(page.getByRole('article')).toHaveCount(expected.length);
     for (const source of expected) {
       seen.add(source.id);
       const card = page.getByRole('article', { name: source.title.en, exact: true });
-      await expect(card).toContainText(source.note.en);
-      if (source.kind === 'reference') {
-        await expect(card).toContainText('2026 PDF reference');
-        await expect(card).toContainText('page ' + source.sourcePage);
-        await expect(card).toContainText('2026');
-        await expect(card).toContainText('3 Dec 2026');
-      }
+      await expect(card.getByRole('link', { name: 'Check official source (new tab)' })).toHaveAttribute('href', source.sourceUrl);
+      await expect(card).toContainText('3 Dec 2026');
     }
   }
   }
-  expect([...seen].sort()).toEqual(calendar.map(event => event.id).sort());
+  expect([...seen].sort()).toEqual(calendar.filter(event => event.kind === 'official').map(event => event.id).sort());
 });
 
 test('Calendar and related Opportunity entry points use the integrated public detail and login gate', async ({ page }) => {
@@ -92,17 +81,17 @@ test('Calendar and related Opportunity entry points use the integrated public de
   const errors: string[] = [], writes: string[] = [];
   page.on('pageerror', error => errors.push(error.message));
   page.on('request', request => { if (request.url().includes('/_serverFn/') && request.method() !== 'GET') writes.push(request.url()); });
-  await page.goto('/explore?lang=en');
+  await page.goto('/explore?lang=en&q=LPDP');
   await catalogReady(page);
-  await page.getByRole('article', { name: 'MEXT Scholarship', exact: true }).getByRole('button', { name: 'View details', exact: true }).click();
+  await page.getByRole('article', { name: 'Beasiswa LPDP', exact: true }).getByRole('button', { name: 'View details', exact: true }).click();
   await page.getByRole('dialog').getByRole('link', { name: 'Open scholarship calendar', exact: true }).click();
-  await expect(page).toHaveURL(/\/calendar\?.*opportunity=mext/);
-  await expect(page.getByRole('searchbox')).toHaveValue('MEXT Scholarship');
-  await expect(page.getByLabel('Month', { exact: true })).toHaveValue(String(calendar.find(event => event.programId === 'mext')!.months![0]));
+  await expect(page).toHaveURL(/\/calendar\?.*opportunity=lpdp/);
+  await expect(page.getByRole('searchbox')).toHaveValue('Beasiswa LPDP');
+  await expect(page.getByLabel('Month', { exact: true })).toHaveValue('6');
   const card = page.getByRole('article').first();
   const trigger = card.getByRole('button', { name: 'Opportunity details', exact: true });
   await trigger.focus(); await page.keyboard.press('Enter');
-  await expect(page.getByRole('dialog').getByRole('link', { name: 'Official website', exact: true })).toHaveAttribute('href', programs.find(p => p.id === 'mext')!.url);
+  await expect(page.getByRole('dialog').getByRole('link', { name: 'Official website', exact: true })).toHaveAttribute('href', programs.find(p => p.id === 'lpdp')!.url);
   await page.keyboard.press('Escape'); await expect(trigger).toBeFocused();
   await card.getByRole('button', { name: 'Save', exact: true }).click();
   await expect(page.getByRole('dialog')).toContainText('Sign in with an email code');
@@ -132,44 +121,17 @@ test('local midnight updates source status on the next interaction, without chan
   await page.clock.install({ time: new Date('2026-07-31T16:59:00Z') });
   await page.goto('/calendar?lang=en&year=2026&month=7&q=LPDP');
   const card = page.getByRole('article', { name: calendar.find(event => event.id === 'lpdp-round2-2026')!.title.en, exact: true });
-  await expect(card).toContainText('Within application window');
+  await expect(card).toContainText('Includes today');
   await page.clock.setSystemTime(new Date('2026-07-31T17:01:00Z'));
   await page.getByRole('button', { name: 'Official', exact: true }).click();
-  await expect(card).toContainText('Cycle closed');
+  await expect(card).toContainText('Past');
   await expect(card).toContainText('30 Jun 2026 – 31 Jul 2026');
 });
 
-test('missing Calendar documents report a localized error; retry reads the restored D1 publication', async ({ page, managedPublication: publish }) => {
-  await page.goto('/support?lang=id');
-  await sql("DELETE FROM catalog_documents WHERE id = 'calendar'");
-  try {
-    await page.getByRole('link', { name: "Calendar", exact: true }).click();
-    await expect(page.getByRole('alert')).toContainText("Could not load calendar.");
-    await retryAfterRestore(page, "Try again", () => publish('restore'));
-    await expect(page.getByRole('heading', { name: "Calendar", exact: true })).toBeVisible();
-  } finally { await publish('restore'); }
-});
+test('a Scholarship with no Milestones has a real empty state', async ({ page }) => {
+  await page.goto('/calendar?lang=en&year=2026&month=7&q=MEXT');
+  await expect(page.getByRole('heading', { name: 'No official dates or references for this selection.', exact: true })).toBeVisible();
+  await expect(page.getByRole('article')).toHaveCount(0);
+  await expect(page.getByRole('button', { name: /Next date/ })).toHaveCount(0);
 
-test('SSR missing Calendar document recovers during hydration without a retry click', async ({ page, managedPublication: publish }) => {
-  await sql("DELETE FROM catalog_documents WHERE id = 'calendar'");
-  try {
-    await withHeldHydration(page, async release => {
-      await page.goto('/calendar?lang=id', { waitUntil: 'commit' });
-      await expect(page.getByRole('alert')).toContainText("Could not load calendar.");
-      await publish('restore');
-      release();
-      await expect(page.getByRole('heading', { name: "Calendar", exact: true })).toBeVisible();
-      await expect(page.getByRole('alert')).toHaveCount(0);
-    });
-  } finally { await publish('restore'); }
-});
-
-test('an empty published Calendar has a real empty state rather than fabricated dates', async ({ page }) => {
-  await sql("UPDATE catalog_documents SET source = '[]' WHERE id = 'calendar'");
-  try {
-    await page.goto('/calendar?lang=en&year=2026&month=7&q=LPDP');
-    await expect(page.getByRole('heading', { name: 'No official dates or references for this selection.', exact: true })).toBeVisible();
-    await expect(page.getByRole('article')).toHaveCount(0);
-    await expect(page.getByRole('button', { name: /Next date/ })).toHaveCount(0);
-  } finally { await seed(); }
 });

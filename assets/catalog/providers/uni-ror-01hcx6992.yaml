@@ -1,0 +1,33 @@
+name: Humboldt-Universität zu Berlin
+website: https://www.hu-berlin.de/?set_language=en&cl=en
+country: germany
+description: Explore study options at Humboldt-Universität zu Berlin in Berlin, Germany. Check degree levels, requirements, fees and application dates with the university.
+verification:
+  status: unconfirmed
+  sourceUrls:
+    - https://github.com/Olcmyk/university-rankings-tracker/blob/main/2027%20QS%20World%20University%20Rankings%201.1%20(For%20qs.com).xlsx
+    - https://ror.org/01hcx6992
+    - https://www.hu-berlin.de/?set_language=en&cl=en
+    - https://www.hu-berlin.de/_assets/3434b65bcd82b8523edd2faff33a8c0c/Images/HU_Berlin_Logo_Siegel.svg
+    - https://www.qs.com/insights/qs-world-university-rankings-2027-results-table-excel
+    - https://www.timeshighereducation.com/world-university-rankings/2027/world-ranking
+    - https://www.timeshighereducation.com/world-university-rankings/humboldt-university-berlin
+    - https://www.topuniversities.com/rankings-release-summaries/world-university-rankings-2027-release-summary
+    - https://www.topuniversities.com/student-info/choosing-university/worlds-top-100-universities
+    - https://www.topuniversities.com/world-university-rankings
+  officialSourceUrls:
+    - https://www.hu-berlin.de/?set_language=en&cl=en
+logo: uni-ror-01hcx6992.webp
+university:
+  city: Berlin
+  rankings:
+    - system: qs
+      rank: =140
+      rankNumber: 140
+      year: 2027
+      source: https://www.topuniversities.com/world-university-rankings
+    - system: the
+      rank: "91"
+      rankNumber: 91
+      year: 2027
+      source: https://www.timeshighereducation.com/world-university-rankings/humboldt-university-berlin

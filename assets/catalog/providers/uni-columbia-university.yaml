@@ -1,0 +1,34 @@
+name: Columbia University
+website: https://www.columbia.edu/
+country: usa
+description: Explore study options at Columbia University in New York City, United States. Check programmes, entry requirements, fees, and application dates on the university website.
+verification:
+  status: unconfirmed
+  sourceUrls:
+    - https://github.com/Olcmyk/university-rankings-tracker/blob/main/2027%20QS%20World%20University%20Rankings%201.1%20(For%20qs.com).xlsx
+    - https://ror.org/00hj8s172
+    - https://www.columbia.edu/
+    - https://www.qs.com/insights/qs-world-university-rankings-2027-results-table-excel
+    - https://www.timeshighereducation.com/world-university-rankings/2027/world-ranking
+    - https://www.timeshighereducation.com/world-university-rankings/columbia-university
+    - https://www.topuniversities.com/rankings-release-summaries/world-university-rankings-2027-release-summary
+    - https://www.topuniversities.com/sites/default/files/211207010540pm571294Webp.net-resizeimage-2021-12-07T150514.382-48x48.jpg
+    - https://www.topuniversities.com/student-info/choosing-university/worlds-top-100-universities
+    - https://www.topuniversities.com/universities/columbia-university
+    - https://www.topuniversities.com/world-university-rankings
+  officialSourceUrls:
+    - https://www.columbia.edu/
+logo: qs-columbia-university.jpg
+university:
+  city: New York City
+  rankings:
+    - system: qs
+      rank: =43
+      rankNumber: 43
+      year: 2027
+      source: https://www.topuniversities.com/universities/columbia-university
+    - system: the
+      rank: "19"
+      rankNumber: 19
+      year: 2027
+      source: https://www.timeshighereducation.com/world-university-rankings/columbia-university

@@ -1,0 +1,33 @@
+name: Wageningen University & Research
+website: https://www.wur.nl/
+country: netherlands
+description: Explore study options at Wageningen University & Research in Wageningen, Netherlands. Check degree levels, requirements, fees and application dates with the university.
+verification:
+  status: unconfirmed
+  sourceUrls:
+    - https://github.com/Olcmyk/university-rankings-tracker/blob/main/2027%20QS%20World%20University%20Rankings%201.1%20(For%20qs.com).xlsx
+    - https://ror.org/04qw24q55
+    - https://www.qs.com/insights/qs-world-university-rankings-2027-results-table-excel
+    - https://www.timeshighereducation.com/cms-academic/sites/default/files/styles/medium/public/2026-03/WUR_CMYK_standard_2025.png?itok=hV6sWytZ
+    - https://www.timeshighereducation.com/world-university-rankings/2027/world-ranking
+    - https://www.timeshighereducation.com/world-university-rankings/wageningen-university-research
+    - https://www.topuniversities.com/rankings-release-summaries/world-university-rankings-2027-release-summary
+    - https://www.topuniversities.com/student-info/choosing-university/worlds-top-100-universities
+    - https://www.topuniversities.com/world-university-rankings
+    - https://www.wur.nl/
+  officialSourceUrls:
+    - https://www.wur.nl/
+logo: uni-ror-04qw24q55.webp
+university:
+  city: Wageningen
+  rankings:
+    - system: qs
+      rank: "154"
+      rankNumber: 154
+      year: 2027
+      source: https://www.topuniversities.com/world-university-rankings
+    - system: the
+      rank: =66
+      rankNumber: 66
+      year: 2027
+      source: https://www.timeshighereducation.com/world-university-rankings/wageningen-university-research

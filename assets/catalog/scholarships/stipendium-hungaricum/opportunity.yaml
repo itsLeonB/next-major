@@ -1,0 +1,24 @@
+name: Stipendium Hungaricum
+primaryProvider: tempus-public-foundation
+destinations:
+  - hungary
+destinationsComplete: false
+description: Study in Hungary through programmes available to your sending
+  country. Accommodation support and stipends may not cover all living costs.
+  The 2027/28 round was not yet open when reviewed.
+website: https://stipendiumhungaricum.hu/
+verification:
+  status: unconfirmed
+  sourceUrls:
+    - https://stipendiumhungaricum.hu/
+    - https://stipendiumhungaricum.hu/about/
+  officialSourceUrls: []
+  lastCheckedAt: 2026-12-03
+levels:
+  - S1
+  - S2
+  - S3
+logo: provider-stipendium-hungaricum
+funding: Tuition waiver, stipend and accommodation contribution
+eligibleUniversitiesComplete: false
+applicationMethod: unknown

@@ -18,12 +18,12 @@ test.describe('private Calendar: mock Clerk sessions and local D1', () => {
     await expect(page.getByRole('button', { name: 'Personal', exact: true })).toBeVisible();
   }
   async function savePlan(page: Page, lang = 'en') {
-    await page.goto('/explore?lang=' + lang);
-    await page.getByRole('button', { name: 'Save ' + 'MEXT Scholarship', exact: true }).click();
+    await page.goto('/explore?q=MEXT&lang=' + lang);
+    await page.getByRole('button', { name: 'Save ' + 'Japanese Government (MEXT) Scholarship', exact: true }).click();
     await expect(page.getByRole('status').filter({ hasText: 'Saved.' })).toBeVisible();
     await page.goto('/plans?lang=' + lang);
     await page.getByRole('link', { name: 'Open plan', exact: true }).click();
-    const plan = page.getByRole('dialog', { name: 'MEXT Scholarship', exact: true });
+    const plan = page.getByRole('dialog', { name: 'Japanese Government (MEXT) Scholarship', exact: true });
     const target = plan.getByLabel('Personal preparation target', { exact: true }).and(plan.locator('input'));
     await target.fill('2026-07-15'); await expect(target).toBeEnabled();
     await page.keyboard.press('Escape');
@@ -34,14 +34,14 @@ test.describe('private Calendar: mock Clerk sessions and local D1', () => {
     await dialog.getByRole('textbox', { name: 'Event title' }).fill(title);
     await dialog.getByLabel('Start date', { exact: false }).fill(date);
     await dialog.getByLabel('End date · optional', { exact: true }).fill(endDate);
-    if (linked) await dialog.getByRole('combobox').selectOption({ label: 'MEXT Scholarship' });
+    if (linked) await dialog.getByRole('combobox').selectOption({ label: 'Japanese Government (MEXT) Scholarship' });
     await dialog.getByRole('textbox', { name: 'Location · optional', exact: true }).fill(location);
     await dialog.getByRole('textbox', { name: 'Notes · optional', exact: true }).fill(notes);
     await dialog.getByRole('textbox', { name: 'Event link · optional', exact: true }).fill(url);
     await dialog.getByRole('button', { name: 'Save event', exact: true }).click();
     await expect(dialog).toHaveCount(0); await expect(eventCard(page,title)).toBeVisible();
   }
-  for (const lang of ['en'] as const) for (const width of [390,1440]) test(`combined target/task/events, CRUD/reload, keyboard and actual legacy content ${width}-${lang}`, async ({ page, studentA }) => {
+  for (const lang of ['en'] as const) for (const width of [390,1440]) test(`combined target/task/events, CRUD/reload, keyboard and current Catalog content ${width}-${lang}`, async ({ page, studentA }) => {
     await page.setViewportSize({ width,height: 900 }); await page.emulateMedia({ reducedMotion: 'reduce' });
     await login(page,studentA!,lang); await savePlan(page,lang);
     const tasks = page.getByRole('region', { name: /My personal tasks/ });
@@ -49,7 +49,7 @@ test.describe('private Calendar: mock Clerk sessions and local D1', () => {
     let dialog = page.getByRole('dialog');
     await dialog.getByRole('textbox', { name: 'Task title' }).fill('Book my IELTS test');
     await dialog.getByLabel('Due date · optional', { exact: true }).fill('2026-07-15');
-    await dialog.getByRole('combobox').selectOption({ label: 'MEXT Scholarship' });
+    await dialog.getByRole('combobox').selectOption({ label: 'Japanese Government (MEXT) Scholarship' });
     await dialog.getByRole('textbox', { name: 'Notes · optional', exact: true }).fill('Confirm language requirements.');
     await dialog.getByRole('button', { name: 'Save task', exact: true }).click(); await expect(dialog).toHaveCount(0);
     await page.goto('/calendar?lang=' + lang + '&year=2026&month=7');
@@ -63,18 +63,18 @@ test.describe('private Calendar: mock Clerk sessions and local D1', () => {
     await expect(personal(page)).toHaveCount(0);
     await page.getByRole('button', { name: 'All', exact: true }).click();
     await expect(personal(page).getByRole('article')).toHaveCount(3);
-    await expect(personal(page)).toContainText('MEXT Scholarship'); await expect(personal(page)).toContainText('Book my IELTS test');
+    await expect(personal(page)).toContainText('Japanese Government (MEXT) Scholarship'); await expect(personal(page)).toContainText('Book my IELTS test');
     await page.evaluate(() => document.fonts.ready);
     const card = eventCard(page); await card.scrollIntoViewIfNeeded();
     await card.evaluate(element => { const y = element.getBoundingClientRect().y; (element as HTMLElement).style.position = 'relative'; (element as HTMLElement).style.top = `${Math.floor(y)-y}px`; });
     const box = await card.boundingBox(), provenance = await card.locator('.calendar-provenance').boundingBox();
-    expect(await page.screenshot({ animations: 'disabled', style: '.topbar{visibility:hidden}', clip: { x: box!.x,y: box!.y,width: box!.width,height: provenance!.y + provenance!.height - box!.y } })).toMatchSnapshot(['reference', 'personal-calendar', `${width}-${lang}-content.png`]);
+    expect(await page.screenshot({ animations: 'disabled', style: '.topbar{visibility:hidden}', clip: { x: box!.x,y: box!.y,width: box!.width,height: provenance!.y + provenance!.height - box!.y } })).toMatchSnapshot(['current-catalog', 'personal-calendar', `${width}-${lang}-content.png`]);
     const edit = card.getByRole('button', { name: 'Edit event',exact: true });
     await page.getByRole('button', { name: 'Personal', exact: true }).click();
     const title = card.getByRole('button', { name: 'Education fair', exact: true });
     await title.click(); dialog = page.getByRole('dialog');
     const popup = await dialog.boundingBox(), note = await dialog.getByLabel('Notes · optional',{ exact: true }).boundingBox();
-    expect(await page.screenshot({ animations: 'disabled',clip: { x: popup!.x,y: popup!.y,width: popup!.width,height: note!.y-popup!.y } })).toMatchSnapshot(['reference', 'personal-calendar', `${width}-${lang}-edit-fields.png`]);
+    expect(await page.screenshot({ animations: 'disabled',clip: { x: popup!.x,y: popup!.y,width: popup!.width,height: note!.y-popup!.y } })).toMatchSnapshot(['current-catalog', 'personal-calendar', `${width}-${lang}-edit-fields.png`]);
     await page.clock.setSystemTime(new Date());
     await page.keyboard.press('Escape'); await expect(title).toBeFocused();
     await edit.click(); await expect(dialog).toBeVisible();
@@ -110,7 +110,7 @@ test.describe('private Calendar: mock Clerk sessions and local D1', () => {
       // Start on the saved list, not the editor that Plan close navigation will replace.
       await page.goto('/plans?lang=en');
       await page.getByRole('region',{ name: /^My personal tasks\b/ }).getByRole('button',{ name: 'Add task',exact: true }).click();
-      const dialog = page.getByRole('dialog'); await dialog.getByRole('textbox',{ name: 'Task title' }).fill('Education fair'); await dialog.getByLabel('Due date · optional',{ exact: true }).fill('2026-07-14'); await dialog.getByRole('combobox').selectOption({ label: 'MEXT Scholarship' }); await dialog.getByRole('button',{ name: 'Save task',exact: true }).click(); await expect(dialog).toHaveCount(0);
+      const dialog = page.getByRole('dialog'); await dialog.getByRole('textbox',{ name: 'Task title' }).fill('Education fair'); await dialog.getByLabel('Due date · optional',{ exact: true }).fill('2026-07-14'); await dialog.getByRole('combobox').selectOption({ label: 'Japanese Government (MEXT) Scholarship' }); await dialog.getByRole('button',{ name: 'Save task',exact: true }).click(); await expect(dialog).toHaveCount(0);
     } else { await page.goto('/calendar?lang=en&year=2026&month=7'); await add(page,'Education fair',{ linked: true }); }
     await page.goto('/calendar?lang=en&motion=off&year=2026&month=7&day=2026-07-14&kind=personal&country=japan&saved=true&opportunity=mext&q=');
     const originalURL = page.url();
@@ -187,7 +187,7 @@ test.describe('private Calendar: mock Clerk sessions and local D1', () => {
     await expect(retained.getByLabel('Notes · optional',{ exact: true })).toHaveValue('Private A note');
     await expect(retained.getByLabel('Event link · optional',{ exact: true })).toHaveValue('https://example.org/fair');
     await expect(retained.getByLabel('All day',{ exact: true })).toBeChecked();
-    await expect(retained.getByRole('combobox').locator('option:checked')).toHaveText('MEXT Scholarship');
+    await expect(retained.getByRole('combobox').locator('option:checked')).toHaveText('Japanese Government (MEXT) Scholarship');
     const edited = page.waitForRequest(isWrite);
     await retained.getByRole('button', { name: 'Save event', exact: true }).click();
     const editRequest = await edited; await expect(retained).toHaveCount(0);
@@ -278,7 +278,9 @@ test.describe('private Calendar: mock Clerk sessions and local D1', () => {
       expect((await readServerFnError(denied)).message).toBe('Sign in required');
     }
     await page.reload(); await expect(page.getByRole('button', { name: 'Get started', exact: true })).toBeVisible();
-    await expect(personal(page)).toHaveCount(0);
+    await expect(personal(page)).toContainText('Sign in to see your personal dates.');
+    await expect(personal(page).getByRole('article')).toHaveCount(0);
+    await expect(page.getByText('Saved before expiry')).toHaveCount(0);
     await login(page, studentA); await eventCard(page).getByRole('button', { name: 'Edit event', exact: true }).click();
     await expect(dialog.getByLabel('Notes · optional', { exact: true })).toHaveValue('Saved before expiry');
   });
@@ -414,19 +416,19 @@ test.describe('private Calendar: mock Clerk sessions and local D1', () => {
   });
   test('completed tasks and submitted/archived targets hide, while linked events keep their Plan label and saved filter',async ({ page, studentA }) => {
     await login(page,studentA!); await savePlan(page); await page.goto('/calendar?lang=en&year=2026&month=7'); await add(page,'Linked event',{ linked: true });
-    const target = personal(page).getByRole('article',{ name: 'MEXT Scholarship',exact: true });
+    const target = personal(page).getByRole('article',{ name: 'Japanese Government (MEXT) Scholarship',exact: true });
     await page.getByRole('button',{ name: 'Show full month',exact: true }).click();
     await expect(target).toBeVisible(); await target.getByRole('link',{ name: 'Open plan',exact: true }).click();
-    const plan = page.getByRole('dialog',{ name: 'MEXT Scholarship',exact: true });
+    const plan = page.getByRole('dialog',{ name: 'Japanese Government (MEXT) Scholarship',exact: true });
     await plan.getByRole('button',{ name: 'Record submission',exact: true }).click();
     const submission = page.getByRole('dialog',{ name: 'Record your big step.',exact: true });
     await submission.getByLabel('Date you submitted the application',{ exact: true }).fill('2020-01-01'); await submission.getByRole('checkbox').check(); await submission.getByRole('button',{ name: 'Save submission',exact: true }).click(); await expect(submission).toHaveCount(0);
-    await page.goto('/calendar?lang=en&year=2026&month=7'); await expect(target).toHaveCount(0); await expect(eventCard(page,'Linked event')).toContainText('MEXT Scholarship');
-    await eventCard(page,'Linked event').getByRole('link',{ name: 'MEXT Scholarship',exact: true }).click();
+    await page.goto('/calendar?lang=en&year=2026&month=7'); await expect(target).toHaveCount(0); await expect(eventCard(page,'Linked event')).toContainText('Japanese Government (MEXT) Scholarship');
+    await eventCard(page,'Linked event').getByRole('link',{ name: 'Japanese Government (MEXT) Scholarship',exact: true }).click();
     await plan.getByRole('button',{ name: 'Archive',exact: true }).click();
     await page.getByRole('dialog',{ name: 'Save this for later?',exact: true }).getByRole('button',{ name: 'Archive plan',exact: true }).click();
     await page.goto('/calendar?lang=en&year=2026&month=7');
-    await expect(eventCard(page,'Linked event')).toContainText('MEXT Scholarship'); await expect(eventCard(page,'Linked event').getByRole('link',{ name: 'MEXT Scholarship',exact: true })).toHaveCount(0);
+    await expect(eventCard(page,'Linked event')).toContainText('Japanese Government (MEXT) Scholarship'); await expect(eventCard(page,'Linked event').getByRole('link',{ name: 'Japanese Government (MEXT) Scholarship',exact: true })).toHaveCount(0);
     await page.getByRole('button',{ name: 'Filters',exact: false }).click(); await page.getByLabel('Saved opportunities only',{ exact: true }).check(); await page.getByRole('button',{ name: 'Apply filters',exact: true }).click(); await expect(eventCard(page,'Linked event')).toHaveCount(0);
     await page.getByRole('button',{ name: 'Remove saved opportunities filter',exact: true }).click(); await expect(eventCard(page,'Linked event')).toBeVisible();
     await page.goto('/plans?lang=en'); const tasks = page.getByRole('region',{ name: /^My personal tasks\b/ }); await tasks.getByRole('button',{ name: 'Add task',exact: true }).click();

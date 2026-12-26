@@ -1,0 +1,34 @@
+name: The London School of Economics and Political Science (LSE)
+website: https://www.lse.ac.uk/
+country: uk
+description: Explore study options at The London School of Economics and Political Science (LSE) in London, United Kingdom. Check programmes, entry requirements, fees, and application dates on the university website.
+verification:
+  status: unconfirmed
+  sourceUrls:
+    - https://github.com/Olcmyk/university-rankings-tracker/blob/main/2027%20QS%20World%20University%20Rankings%201.1%20(For%20qs.com).xlsx
+    - https://ror.org/0090zs177
+    - https://www.lse.ac.uk/
+    - https://www.qs.com/insights/qs-world-university-rankings-2027-results-table-excel
+    - https://www.timeshighereducation.com/world-university-rankings/2027/world-ranking
+    - https://www.timeshighereducation.com/world-university-rankings/london-school-economics-and-political-science
+    - https://www.topuniversities.com/rankings-release-summaries/world-university-rankings-2027-release-summary
+    - https://www.topuniversities.com/sites/default/files/london-school-of-economics-and-political-science-lse_362_small.jpg
+    - https://www.topuniversities.com/student-info/choosing-university/worlds-top-100-universities
+    - https://www.topuniversities.com/universities/london-school-economics-political-science-lse
+    - https://www.topuniversities.com/world-university-rankings
+  officialSourceUrls:
+    - https://www.lse.ac.uk/
+logo: qs-london-school-economics-political-science-lse.jpg
+university:
+  city: London
+  rankings:
+    - system: qs
+      rank: "62"
+      rankNumber: 62
+      year: 2027
+      source: https://www.topuniversities.com/universities/london-school-economics-political-science-lse
+    - system: the
+      rank: "47"
+      rankNumber: 47
+      year: 2027
+      source: https://www.timeshighereducation.com/world-university-rankings/london-school-economics-and-political-science

@@ -1,0 +1,28 @@
+name: Nankai University
+website: https://nankai.edu.cn
+country: china
+description: Explore study options at Nankai University in Tianjin, China. Check degree levels, requirements, fees and application dates with the university.
+verification:
+  status: unconfirmed
+  sourceUrls:
+    - https://github.com/Olcmyk/university-rankings-tracker/blob/main/2027%20QS%20World%20University%20Rankings%201.1%20(For%20qs.com).xlsx
+    - https://mail.nankai.edu.cn/nklogo.jpg
+    - https://nankai.edu.cn
+    - https://ror.org/01y1kjr75
+    - https://www.qs.com/insights/qs-world-university-rankings-2027-results-table-excel
+    - https://www.timeshighereducation.com/world-university-rankings/2027/world-ranking
+    - https://www.timeshighereducation.com/world-university-rankings/nankai-university
+    - https://www.topuniversities.com/rankings-release-summaries/world-university-rankings-2027-release-summary
+    - https://www.topuniversities.com/student-info/choosing-university/worlds-top-100-universities
+    - https://www.topuniversities.com/world-university-rankings
+  officialSourceUrls:
+    - https://nankai.edu.cn
+logo: uni-ror-01y1kjr75.webp
+university:
+  city: Tianjin
+  rankings:
+    - system: the
+      rank: =173
+      rankNumber: 173
+      year: 2027
+      source: https://www.timeshighereducation.com/world-university-rankings/nankai-university

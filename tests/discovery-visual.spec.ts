@@ -1,6 +1,6 @@
 import { expect } from '@playwright/test';
-import { test, yamlOnlyListings } from './fixtures/public/fixtures';
-import programs from '../assets/programs.json' with { type: 'json' };
+import { test } from './fixtures/public/fixtures';
+import { listings as programs, destinations } from './fixtures/public/catalog';
 
 for (const [size, viewport] of Object.entries({ desktop: { width: 1440, height: 900 }, mobile: { width: 390, height: 844 } })) {
   for (const lang of ['en']) {
@@ -12,8 +12,8 @@ for (const [size, viewport] of Object.entries({ desktop: { width: 1440, height: 
         await page.clock.fastForward(4500);
         await page.evaluate(() => { window.scrollTo({ top: 0, behavior: 'instant' }); (document.activeElement as HTMLElement | null)?.blur(); });
         await page.evaluate(async () => { await document.fonts.ready; await Promise.all(Array.from(document.images).filter(img => img.getBoundingClientRect().top < innerHeight && img.getBoundingClientRect().bottom > 0).map(img => img.decode())); });
-        const currentCatalog = ['initial', 'filters', 'comparison'].includes(state)
-          || (size === 'mobile' && ['university-detail', 'empty'].includes(state));
+        const currentCatalog = ['initial', 'filters', 'filtered', 'scholarship-detail', 'university-detail', 'comparison'].includes(state)
+          || (size === 'mobile' && state === 'empty');
         const baseline = currentCatalog ? 'current-catalog' : 'reference';
         await expect.soft(page).toHaveScreenshot([baseline, 'discovery', `${size}-${lang}-${state}.png`], { fullPage: true, threshold: 0.2, maxDiffPixelRatio: 0.005, maxDiffPixels: undefined });
         expect.soft(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), state + ': no page overflow').toBe(true);
@@ -32,13 +32,13 @@ for (const [size, viewport] of Object.entries({ desktop: { width: 1440, height: 
       await page.getByLabel('Sort results', { exact: true }).selectOption('qs');
       await page.getByRole('button', { name: 'Apply filters', exact: true }).click();
       await expect(page.getByRole('form')).not.toBeVisible();
-      await expect(page.getByRole('status')).toHaveText(`${programs.filter(p => p.country === 'japan' && p.levels.some(level => level === 'S2')).length} opportunities`); await capture('filtered');
+      await expect(page.getByRole('status')).toHaveText(`${programs.filter(p => destinations(p).includes('japan') && p.levels.some(level => level === 'S2')).length} opportunities`); await capture('filtered');
       await page.getByRole('button', { name: 'Clear all', exact: true }).click();
-      await expect(page.getByRole('status')).toHaveText(`${programs.length + yamlOnlyListings.length} opportunities`);
+      await expect(page.getByRole('status')).toHaveText(`${programs.length} opportunities`);
       await page.getByRole('searchbox').fill('MEXT');
-      const mextCount = programs.filter(p => [p.name, p.provider, p.summary, p.en.provider, p.en.summary].join(' ').toLowerCase().includes('mext')).length;
+      const mextCount = programs.filter(p => [p.name, p.provider, p.summary].join(' ').toLowerCase().includes('mext')).length;
       await expect(page.getByRole('status')).toHaveText(`${mextCount} ${(mextCount === 1 ? 'opportunity' : 'opportunities')}`);
-      await page.getByRole('article', { name: 'MEXT Scholarship', exact: true }).getByRole('button', { name: 'View details', exact: true }).click();
+      await page.getByRole('article', { name: 'Japanese Government (MEXT) Scholarship', exact: true }).getByRole('button', { name: 'View details', exact: true }).click();
       await expect(page.getByRole('dialog').getByRole('link', { name: 'Official website', exact: true })).toBeVisible(); await capture('scholarship-detail');
       await page.keyboard.press('Escape');
       await page.getByRole('searchbox').fill('Massachusetts Institute');

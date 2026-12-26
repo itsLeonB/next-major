@@ -1,0 +1,28 @@
+name: University of Miami
+website: https://welcome.miami.edu
+country: usa
+description: Explore study options at University of Miami in Coral Gables, United States. Check degree levels, requirements, fees and application dates with the university.
+verification:
+  status: unconfirmed
+  sourceUrls:
+    - https://cdn.miami.edu/_assets-common/images/system/um-print-logo.png
+    - https://github.com/Olcmyk/university-rankings-tracker/blob/main/2027%20QS%20World%20University%20Rankings%201.1%20(For%20qs.com).xlsx
+    - https://ror.org/02dgjyy92
+    - https://welcome.miami.edu
+    - https://www.qs.com/insights/qs-world-university-rankings-2027-results-table-excel
+    - https://www.timeshighereducation.com/world-university-rankings/2027/world-ranking
+    - https://www.timeshighereducation.com/world-university-rankings/university-miami
+    - https://www.topuniversities.com/rankings-release-summaries/world-university-rankings-2027-release-summary
+    - https://www.topuniversities.com/student-info/choosing-university/worlds-top-100-universities
+    - https://www.topuniversities.com/world-university-rankings
+  officialSourceUrls:
+    - https://welcome.miami.edu
+logo: uni-ror-02dgjyy92.webp
+university:
+  city: Coral Gables
+  rankings:
+    - system: the
+      rank: =224
+      rankNumber: 224
+      year: 2027
+      source: https://www.timeshighereducation.com/world-university-rankings/university-miami

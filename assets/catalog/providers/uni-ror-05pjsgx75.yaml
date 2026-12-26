@@ -1,0 +1,27 @@
+name: Indian Institute of Technology Kanpur (IITK)
+website: https://www.iitk.ac.in
+country: india
+description: Explore study options at Indian Institute of Technology Kanpur (IITK) in Kanpur, India. Check degree levels, requirements, fees and application dates with the university.
+verification:
+  status: unconfirmed
+  sourceUrls:
+    - https://github.com/Olcmyk/university-rankings-tracker/blob/main/2027%20QS%20World%20University%20Rankings%201.1%20(For%20qs.com).xlsx
+    - https://iitk.ac.in/ipr/images/trademark/bluelogoR.png
+    - https://ror.org/05pjsgx75
+    - https://www.iitk.ac.in
+    - https://www.qs.com/insights/qs-world-university-rankings-2027-results-table-excel
+    - https://www.timeshighereducation.com/world-university-rankings/2027/world-ranking
+    - https://www.topuniversities.com/rankings-release-summaries/world-university-rankings-2027-release-summary
+    - https://www.topuniversities.com/student-info/choosing-university/worlds-top-100-universities
+    - https://www.topuniversities.com/world-university-rankings
+  officialSourceUrls:
+    - https://www.iitk.ac.in
+logo: uni-ror-05pjsgx75.webp
+university:
+  city: Kanpur
+  rankings:
+    - system: qs
+      rank: =221
+      rankNumber: 221
+      year: 2027
+      source: https://www.topuniversities.com/world-university-rankings

@@ -1,0 +1,28 @@
+name: Scuola Normale Superiore di Pisa
+website: https://www.sns.it
+country: italy
+description: Explore study options at Scuola Normale Superiore di Pisa in Pisa, Italy. Check degree levels, requirements, fees and application dates with the university.
+verification:
+  status: unconfirmed
+  sourceUrls:
+    - https://github.com/Olcmyk/university-rankings-tracker/blob/main/2027%20QS%20World%20University%20Rankings%201.1%20(For%20qs.com).xlsx
+    - https://ror.org/03aydme10
+    - https://www.qs.com/insights/qs-world-university-rankings-2027-results-table-excel
+    - https://www.sns.it
+    - https://www.sns.it/sites/default/files/logo-sns%402x_0.png
+    - https://www.timeshighereducation.com/world-university-rankings/2027/world-ranking
+    - https://www.timeshighereducation.com/world-university-rankings/scuola-normale-superiore-di-pisa
+    - https://www.topuniversities.com/rankings-release-summaries/world-university-rankings-2027-release-summary
+    - https://www.topuniversities.com/student-info/choosing-university/worlds-top-100-universities
+    - https://www.topuniversities.com/world-university-rankings
+  officialSourceUrls:
+    - https://www.sns.it
+logo: uni-ror-03aydme10.webp
+university:
+  city: Pisa
+  rankings:
+    - system: the
+      rank: =147
+      rankNumber: 147
+      year: 2027
+      source: https://www.timeshighereducation.com/world-university-rankings/scuola-normale-superiore-di-pisa

@@ -1,0 +1,21 @@
+name: Fulbright Doctoral Degree
+primaryProvider: aminef
+destinations:
+  - usa
+destinationsComplete: false
+description: US doctoral study support for Indonesian citizens with academic and
+  leadership potential. The described grant supports three years; check funding
+  for any remaining doctoral study.
+website: https://www.aminef.or.id/grants-for-indonesians/fulbright-programs/scholarship/fulbright-doctoral-degree-phd-scholarship/
+verification:
+  status: unconfirmed
+  sourceUrls:
+    - https://www.aminef.or.id/grants-for-indonesians/fulbright-programs/scholarship/fulbright-doctoral-degree-phd-scholarship/
+  officialSourceUrls: []
+  lastCheckedAt: 2026-12-03
+levels:
+  - S3
+logo: provider-fulbright-phd
+funding: Doctoral study support within grant duration and conditions
+eligibleUniversitiesComplete: false
+applicationMethod: unknown

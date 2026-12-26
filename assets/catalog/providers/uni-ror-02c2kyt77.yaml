@@ -1,0 +1,33 @@
+name: Eindhoven University of Technology
+website: https://www.tue.nl
+country: netherlands
+description: Explore study options at Eindhoven University of Technology in Eindhoven, Netherlands. Check degree levels, requirements, fees and application dates with the university.
+verification:
+  status: unconfirmed
+  sourceUrls:
+    - https://github.com/Olcmyk/university-rankings-tracker/blob/main/2027%20QS%20World%20University%20Rankings%201.1%20(For%20qs.com).xlsx
+    - https://ror.org/02c2kyt77
+    - https://www.google.com/s2/favicons?domain=www.tue.nl&sz=128
+    - https://www.qs.com/insights/qs-world-university-rankings-2027-results-table-excel
+    - https://www.timeshighereducation.com/world-university-rankings/2027/world-ranking
+    - https://www.timeshighereducation.com/world-university-rankings/eindhoven-university-technology
+    - https://www.topuniversities.com/rankings-release-summaries/world-university-rankings-2027-release-summary
+    - https://www.topuniversities.com/student-info/choosing-university/worlds-top-100-universities
+    - https://www.topuniversities.com/world-university-rankings
+    - https://www.tue.nl
+  officialSourceUrls:
+    - https://www.tue.nl
+logo: uni-ror-02c2kyt77.webp
+university:
+  city: Eindhoven
+  rankings:
+    - system: qs
+      rank: "152"
+      rankNumber: 152
+      year: 2027
+      source: https://www.topuniversities.com/world-university-rankings
+    - system: the
+      rank: =180
+      rankNumber: 180
+      year: 2027
+      source: https://www.timeshighereducation.com/world-university-rankings/eindhoven-university-technology

@@ -1,0 +1,28 @@
+name: Rutgers University–New Brunswick
+website: https://www.rutgers.edu/
+country: usa
+description: Explore study options at Rutgers University–New Brunswick in New Brunswick, United States. Check degree levels, requirements, fees and application dates with the university.
+verification:
+  status: unconfirmed
+  sourceUrls:
+    - https://github.com/Olcmyk/university-rankings-tracker/blob/main/2027%20QS%20World%20University%20Rankings%201.1%20(For%20qs.com).xlsx
+    - https://ror.org/05vt9qd57
+    - https://www.google.com/s2/favicons?domain=www.rutgers.edu&sz=128
+    - https://www.qs.com/insights/qs-world-university-rankings-2027-results-table-excel
+    - https://www.rutgers.edu/
+    - https://www.timeshighereducation.com/world-university-rankings/2027/world-ranking
+    - https://www.timeshighereducation.com/world-university-rankings/rutgers-university-new-brunswick-0
+    - https://www.topuniversities.com/rankings-release-summaries/world-university-rankings-2027-release-summary
+    - https://www.topuniversities.com/student-info/choosing-university/worlds-top-100-universities
+    - https://www.topuniversities.com/world-university-rankings
+  officialSourceUrls:
+    - https://www.rutgers.edu/
+logo: uni-ror-05vt9qd57.webp
+university:
+  city: New Brunswick
+  rankings:
+    - system: the
+      rank: =299
+      rankNumber: 299
+      year: 2027
+      source: https://www.timeshighereducation.com/world-university-rankings/rutgers-university-new-brunswick-0

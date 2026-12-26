@@ -1,0 +1,28 @@
+name: Universitas Diponegoro
+website: https://undip.ac.id/
+country: indonesia
+description: Explore study options at Universitas Diponegoro in Semarang, Indonesia. Check programmes, entry requirements, fees, and application dates on the university website.
+verification:
+  status: unconfirmed
+  sourceUrls:
+    - https://github.com/Olcmyk/university-rankings-tracker/blob/main/2027%20QS%20World%20University%20Rankings%201.1%20(For%20qs.com).xlsx
+    - https://ror.org/056bjta22
+    - https://undip.ac.id/
+    - https://www.qs.com/insights/qs-world-university-rankings-2027-results-table-excel
+    - https://www.timeshighereducation.com/world-university-rankings/2027/world-ranking
+    - https://www.topuniversities.com/rankings-release-summaries/world-university-rankings-2027-release-summary
+    - https://www.topuniversities.com/sites/default/files/profiles/logos/diponegoro-university_592560cf2aeae70239af4b23_large.jpg
+    - https://www.topuniversities.com/student-info/choosing-university/worlds-top-100-universities
+    - https://www.topuniversities.com/universities/diponegoro-university
+    - https://www.topuniversities.com/world-university-rankings
+  officialSourceUrls:
+    - https://undip.ac.id/
+logo: qs-diponegoro-university.jpg
+university:
+  city: Semarang
+  rankings:
+    - system: qs
+      rank: =662
+      rankNumber: 662
+      year: 2027
+      source: https://www.topuniversities.com/universities/diponegoro-university

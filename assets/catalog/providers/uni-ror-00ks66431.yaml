@@ -1,0 +1,33 @@
+name: University of Surrey
+website: https://www.surrey.ac.uk
+country: uk
+description: Explore study options at University of Surrey in Guildford, United Kingdom. Check degree levels, requirements, fees and application dates with the university.
+verification:
+  status: unconfirmed
+  sourceUrls:
+    - https://github.com/Olcmyk/university-rankings-tracker/blob/main/2027%20QS%20World%20University%20Rankings%201.1%20(For%20qs.com).xlsx
+    - https://ror.org/00ks66431
+    - https://www.qs.com/insights/qs-world-university-rankings-2027-results-table-excel
+    - https://www.surrey.ac.uk
+    - https://www.surrey.ac.uk/themes/custom/surrey_2024/dist/images/uos-logo.svg
+    - https://www.timeshighereducation.com/world-university-rankings/2027/world-ranking
+    - https://www.timeshighereducation.com/world-university-rankings/university-surrey
+    - https://www.topuniversities.com/rankings-release-summaries/world-university-rankings-2027-release-summary
+    - https://www.topuniversities.com/student-info/choosing-university/worlds-top-100-universities
+    - https://www.topuniversities.com/world-university-rankings
+  officialSourceUrls:
+    - https://www.surrey.ac.uk
+logo: uni-ror-00ks66431.webp
+university:
+  city: Guildford
+  rankings:
+    - system: qs
+      rank: =246
+      rankNumber: 246
+      year: 2027
+      source: https://www.topuniversities.com/world-university-rankings
+    - system: the
+      rank: =237
+      rankNumber: 237
+      year: 2027
+      source: https://www.timeshighereducation.com/world-university-rankings/university-surrey

@@ -1,0 +1,3198 @@
+{
+  "version": 1,
+  "inputs": [
+    {
+      "file": "programs.json",
+      "digest": "ac97d85d4c5ca6213c0df2429a5a44f0a6a63d8226cffa84977f3ce8a7bf61cd"
+    },
+    {
+      "file": "universities.json",
+      "digest": "58470a5f09119c7f0dbb6e68f18e0feef92ce5af2c8c62f574b148e158bf4e11"
+    },
+    {
+      "file": "countries.json",
+      "digest": "d63634581b0e8b682f1bd0a35eff1f53fe3730d33d16d406b6df743f24667b74"
+    },
+    {
+      "file": "calendar_events.json",
+      "digest": "8401d9d1c6eebff84a83ba6463195aeae3c4f8efe25f839de3f4472ee65c06ab"
+    },
+    {
+      "file": "scholarship_sources.json",
+      "digest": "3ee2e2c2bb66862727b3d4667e55aa013e7dc2159eeb9d5143efcde7e2c99970"
+    },
+    {
+      "file": "university_sources.json",
+      "digest": "037c727668e65c10ca29e07c7dabeb4f81c7cf62d6c17b9ce1d09cbec3cc1817"
+    },
+    {
+      "file": "programs_v7.json",
+      "digest": "9ad28c126295a7c71682b92288d25638ef7f813a3f48a4fb9a1775a9338989c3"
+    },
+    {
+      "file": "programs_research.json",
+      "digest": "5cdf3af665c33c85f3e3065dde5d2882c6558ab23596bc6591fb02cdc8b4f0cb"
+    },
+    {
+      "file": "scholarship_calendar_findings.json",
+      "digest": "4fa56a28f9dc17389e3a58144aa134cb2b0ccdfcf94d989a1a4cf4efab30bc80"
+    },
+    {
+      "file": "catalog_meta.json",
+      "digest": "6f6defd6d5a1191381e80c5652c20a0cc76d369f9e72677007817b1815f26cbf"
+    }
+  ],
+  "admissions": [
+    {
+      "target": "clarendon",
+      "admission": "oxford-graduate",
+      "provider": "oxford-university"
+    }
+  ],
+  "research": [
+    {
+      "source": "previousListings:mext",
+      "target": "mext",
+      "provider": "mext-provider"
+    },
+    {
+      "source": "previousListings:australia-awards",
+      "target": "australia-awards",
+      "provider": "australian-government"
+    },
+    {
+      "source": "previousListings:melbourne-research",
+      "target": "melbourne-research",
+      "provider": "melbourne-university"
+    },
+    {
+      "source": "previousListings:chevening",
+      "target": "chevening",
+      "provider": "fcdo"
+    },
+    {
+      "source": "previousListings:clarendon",
+      "target": "clarendon",
+      "provider": "oxford-university"
+    },
+    {
+      "source": "previousListings:gks",
+      "target": "gks",
+      "provider": "niied"
+    },
+    {
+      "source": "previousListings:daad-epos",
+      "target": "daad-epos",
+      "provider": "daad"
+    },
+    {
+      "source": "previousListings:tokyo-fellowship",
+      "target": "tokyo-fellowship",
+      "provider": "tokyo-university"
+    },
+    {
+      "source": "previousListings:tokyo-university",
+      "provider": "tokyo-university"
+    },
+    {
+      "source": "previousListings:melbourne-university",
+      "provider": "melbourne-university"
+    },
+    {
+      "source": "previousListings:oxford-university",
+      "provider": "oxford-university"
+    },
+    {
+      "source": "previousListings:ntu-university",
+      "provider": "ntu-university"
+    },
+    {
+      "source": "research:mext",
+      "target": "mext",
+      "provider": "mext-provider"
+    },
+    {
+      "source": "research:australia-awards",
+      "target": "australia-awards",
+      "provider": "australian-government"
+    },
+    {
+      "source": "research:melbourne-research",
+      "target": "melbourne-research",
+      "provider": "melbourne-university"
+    },
+    {
+      "source": "research:chevening",
+      "target": "chevening",
+      "provider": "fcdo"
+    },
+    {
+      "source": "research:clarendon",
+      "target": "clarendon",
+      "provider": "oxford-university"
+    },
+    {
+      "source": "research:gks",
+      "target": "gks",
+      "provider": "niied"
+    },
+    {
+      "source": "research:daad-epos",
+      "target": "daad-epos",
+      "provider": "daad"
+    },
+    {
+      "source": "research:nus-international",
+      "provider": "uni-national-university-singapore-nus",
+      "review": "Research only; no migrated Scholarship or Admission."
+    },
+    {
+      "source": "research:tokyo-fellowship",
+      "target": "tokyo-fellowship",
+      "provider": "tokyo-university"
+    },
+    {
+      "source": "research:ntu",
+      "provider": "ntu-university"
+    },
+    {
+      "source": "scholarshipSources:lpdp",
+      "target": "lpdp",
+      "provider": "lpdp-provider"
+    },
+    {
+      "source": "scholarshipSources:kip-kuliah",
+      "target": "kip-kuliah",
+      "provider": "kemdiktisaintek"
+    },
+    {
+      "source": "scholarshipSources:beasiswa-unggulan",
+      "target": "beasiswa-unggulan",
+      "provider": "kemendikdasmen"
+    },
+    {
+      "source": "scholarshipSources:baznas-cendekia",
+      "target": "baznas-cendekia",
+      "provider": "baznas"
+    },
+    {
+      "source": "scholarshipSources:tanoto-teladan",
+      "target": "tanoto-teladan",
+      "provider": "tanoto-foundation"
+    },
+    {
+      "source": "scholarshipSources:djarum-plus",
+      "target": "djarum-plus",
+      "provider": "djarum-foundation"
+    },
+    {
+      "source": "scholarshipSources:fulbright-masters",
+      "target": "fulbright-masters",
+      "provider": "aminef"
+    },
+    {
+      "source": "scholarshipSources:fulbright-phd",
+      "target": "fulbright-phd",
+      "provider": "aminef"
+    },
+    {
+      "source": "scholarshipSources:erasmus-mundus",
+      "target": "erasmus-mundus",
+      "provider": "erasmus-plus"
+    },
+    {
+      "source": "scholarshipSources:eiffel",
+      "target": "eiffel",
+      "provider": "campus-france"
+    },
+    {
+      "source": "scholarshipSources:si-global-professionals",
+      "target": "si-global-professionals",
+      "provider": "swedish-institute"
+    },
+    {
+      "source": "scholarshipSources:stipendium-hungaricum",
+      "target": "stipendium-hungaricum",
+      "provider": "tempus-public-foundation"
+    },
+    {
+      "source": "scholarshipSources:turkiye",
+      "target": "turkiye",
+      "provider": "turkiye-scholarships"
+    },
+    {
+      "source": "scholarshipSources:taiwan-moe",
+      "target": "taiwan-moe",
+      "provider": "taiwan-ministry-education"
+    },
+    {
+      "source": "scholarshipSources:taiwan-icdf",
+      "target": "taiwan-icdf",
+      "provider": "taiwan-icdf-provider"
+    },
+    {
+      "source": "scholarshipSources:csc",
+      "target": "chinese-government-scholarship",
+      "provider": "china-scholarship-council"
+    },
+    {
+      "source": "scholarshipSources:gates-cambridge",
+      "target": "gates-cambridge",
+      "provider": "uni-university-cambridge"
+    },
+    {
+      "source": "scholarshipSources:knight-hennessy",
+      "target": "knight-hennessy",
+      "provider": "uni-stanford-university"
+    },
+    {
+      "source": "scholarshipSources:schwarzman",
+      "target": "schwarzman",
+      "provider": "uni-tsinghua-university"
+    },
+    {
+      "source": "scholarshipSources:yenching",
+      "target": "yenching",
+      "provider": "uni-peking-university"
+    },
+    {
+      "source": "scholarshipSources:singa",
+      "target": "singa",
+      "provider": "astar"
+    },
+    {
+      "source": "scholarshipSources:adb-jsp",
+      "target": "adb-jsp",
+      "provider": "asian-development-bank"
+    },
+    {
+      "source": "scholarshipSources:manaaki",
+      "target": "manaaki",
+      "provider": "education-new-zealand"
+    },
+    {
+      "source": "scholarshipSources:kaist-undergraduate",
+      "target": "kaist-undergraduate",
+      "provider": "uni-kaist"
+    },
+    {
+      "source": "scholarshipSources:swiss-excellence",
+      "target": "swiss-excellence",
+      "provider": "swiss-confederation"
+    },
+    {
+      "source": "scholarshipSources:goi-ies",
+      "target": "goi-ies",
+      "provider": "higher-education-authority"
+    },
+    {
+      "source": "scholarshipSources:eth-esop",
+      "target": "eth-esop",
+      "provider": "uni-eth-zurich"
+    },
+    {
+      "source": "universitySources:uni-massachusetts-institute-technology-mit",
+      "provider": "uni-massachusetts-institute-technology-mit"
+    },
+    {
+      "source": "universitySources:uni-imperial-college-london",
+      "provider": "uni-imperial-college-london"
+    },
+    {
+      "source": "universitySources:uni-stanford-university",
+      "provider": "uni-stanford-university"
+    },
+    {
+      "source": "universitySources:oxford-university",
+      "provider": "oxford-university"
+    },
+    {
+      "source": "universitySources:uni-harvard-university",
+      "provider": "uni-harvard-university"
+    },
+    {
+      "source": "universitySources:uni-university-cambridge",
+      "provider": "uni-university-cambridge"
+    },
+    {
+      "source": "universitySources:uni-california-institute-technology-caltech",
+      "provider": "uni-california-institute-technology-caltech"
+    },
+    {
+      "source": "universitySources:uni-eth-zurich",
+      "provider": "uni-eth-zurich"
+    },
+    {
+      "source": "universitySources:uni-ucl",
+      "provider": "uni-ucl"
+    },
+    {
+      "source": "universitySources:uni-national-university-singapore-nus",
+      "provider": "uni-national-university-singapore-nus"
+    },
+    {
+      "source": "universitySources:uni-university-hong-kong",
+      "provider": "uni-university-hong-kong"
+    },
+    {
+      "source": "universitySources:ntu-university",
+      "provider": "ntu-university"
+    },
+    {
+      "source": "universitySources:uni-peking-university",
+      "provider": "uni-peking-university"
+    },
+    {
+      "source": "universitySources:uni-tsinghua-university",
+      "provider": "uni-tsinghua-university"
+    },
+    {
+      "source": "universitySources:uni-university-pennsylvania",
+      "provider": "uni-university-pennsylvania"
+    },
+    {
+      "source": "universitySources:uni-cornell-university",
+      "provider": "uni-cornell-university"
+    },
+    {
+      "source": "universitySources:uni-yale-university",
+      "provider": "uni-yale-university"
+    },
+    {
+      "source": "universitySources:uni-chinese-university-hong-kong-cuhk",
+      "provider": "uni-chinese-university-hong-kong-cuhk"
+    },
+    {
+      "source": "universitySources:uni-university-new-south-wales-unsw-sydney",
+      "provider": "uni-university-new-south-wales-unsw-sydney"
+    },
+    {
+      "source": "universitySources:uni-johns-hopkins-university",
+      "provider": "uni-johns-hopkins-university"
+    },
+    {
+      "source": "universitySources:uni-university-california-berkeley-ucb",
+      "provider": "uni-university-california-berkeley-ucb"
+    },
+    {
+      "source": "universitySources:uni-epfl-ecole-polytechnique-federale-de-lausanne",
+      "provider": "uni-epfl-ecole-polytechnique-federale-de-lausanne"
+    },
+    {
+      "source": "universitySources:melbourne-university",
+      "provider": "melbourne-university"
+    },
+    {
+      "source": "universitySources:uni-university-chicago",
+      "provider": "uni-university-chicago"
+    },
+    {
+      "source": "universitySources:uni-technical-university-munich",
+      "provider": "uni-technical-university-munich"
+    },
+    {
+      "source": "universitySources:uni-fudan-university",
+      "provider": "uni-fudan-university"
+    },
+    {
+      "source": "universitySources:uni-princeton-university",
+      "provider": "uni-princeton-university"
+    },
+    {
+      "source": "universitySources:uni-university-sydney",
+      "provider": "uni-university-sydney"
+    },
+    {
+      "source": "universitySources:uni-australian-national-university-anu",
+      "provider": "uni-australian-national-university-anu"
+    },
+    {
+      "source": "universitySources:uni-mcgill-university",
+      "provider": "uni-mcgill-university"
+    },
+    {
+      "source": "universitySources:uni-monash-university",
+      "provider": "uni-monash-university"
+    },
+    {
+      "source": "universitySources:uni-university-toronto",
+      "provider": "uni-university-toronto"
+    },
+    {
+      "source": "universitySources:uni-hong-kong-university-science-technology",
+      "provider": "uni-hong-kong-university-science-technology"
+    },
+    {
+      "source": "universitySources:uni-universite-psl",
+      "provider": "uni-universite-psl"
+    },
+    {
+      "source": "universitySources:uni-university-edinburgh",
+      "provider": "uni-university-edinburgh"
+    },
+    {
+      "source": "universitySources:uni-shanghai-jiao-tong-university",
+      "provider": "uni-shanghai-jiao-tong-university"
+    },
+    {
+      "source": "universitySources:uni-kings-college-london",
+      "provider": "uni-kings-college-london"
+    },
+    {
+      "source": "universitySources:uni-seoul-national-university",
+      "provider": "uni-seoul-national-university"
+    },
+    {
+      "source": "universitySources:tokyo-university",
+      "provider": "tokyo-university"
+    },
+    {
+      "source": "universitySources:uni-university-manchester",
+      "provider": "uni-university-manchester"
+    },
+    {
+      "source": "universitySources:uni-university-queensland",
+      "provider": "uni-university-queensland"
+    },
+    {
+      "source": "universitySources:uni-yonsei-university",
+      "provider": "uni-yonsei-university"
+    },
+    {
+      "source": "universitySources:uni-columbia-university",
+      "provider": "uni-columbia-university"
+    },
+    {
+      "source": "universitySources:uni-institut-polytechnique-de-paris",
+      "provider": "uni-institut-polytechnique-de-paris"
+    },
+    {
+      "source": "universitySources:uni-northwestern-university",
+      "provider": "uni-northwestern-university"
+    },
+    {
+      "source": "universitySources:uni-university-british-columbia",
+      "provider": "uni-university-british-columbia"
+    },
+    {
+      "source": "universitySources:uni-zhejiang-university",
+      "provider": "uni-zhejiang-university"
+    },
+    {
+      "source": "universitySources:uni-delft-university-technology",
+      "provider": "uni-delft-university-technology"
+    },
+    {
+      "source": "universitySources:uni-university-california-los-angeles-ucla",
+      "provider": "uni-university-california-los-angeles-ucla"
+    },
+    {
+      "source": "universitySources:uni-hong-kong-polytechnic-university",
+      "provider": "uni-hong-kong-polytechnic-university"
+    },
+    {
+      "source": "universitySources:uni-university-michigan-ann-arbor",
+      "provider": "uni-university-michigan-ann-arbor"
+    },
+    {
+      "source": "universitySources:uni-city-university-hong-kong-cityuhk",
+      "provider": "uni-city-university-hong-kong-cityuhk"
+    },
+    {
+      "source": "universitySources:uni-korea-university",
+      "provider": "uni-korea-university"
+    },
+    {
+      "source": "universitySources:uni-national-taiwan-university-ntu",
+      "provider": "uni-national-taiwan-university-ntu"
+    },
+    {
+      "source": "universitySources:uni-carnegie-mellon-university",
+      "provider": "uni-carnegie-mellon-university"
+    },
+    {
+      "source": "universitySources:uni-universiti-malaya-um",
+      "provider": "uni-universiti-malaya-um"
+    },
+    {
+      "source": "universitySources:uni-university-bristol",
+      "provider": "uni-university-bristol"
+    },
+    {
+      "source": "universitySources:uni-new-york-university-nyu",
+      "provider": "uni-new-york-university-nyu"
+    },
+    {
+      "source": "universitySources:uni-ku-leuven",
+      "provider": "uni-ku-leuven"
+    },
+    {
+      "source": "universitySources:uni-university-amsterdam",
+      "provider": "uni-university-amsterdam"
+    },
+    {
+      "source": "universitySources:uni-ludwig-maximilians-universitat-munchen",
+      "provider": "uni-ludwig-maximilians-universitat-munchen"
+    },
+    {
+      "source": "universitySources:uni-london-school-economics-political-science-lse",
+      "provider": "uni-london-school-economics-political-science-lse"
+    },
+    {
+      "source": "universitySources:uni-kfupm",
+      "provider": "uni-kfupm"
+    },
+    {
+      "source": "universitySources:uni-kyoto-university",
+      "provider": "uni-kyoto-university"
+    },
+    {
+      "source": "universitySources:uni-kaist",
+      "provider": "uni-kaist"
+    },
+    {
+      "source": "universitySources:uni-brown-university",
+      "provider": "uni-brown-university"
+    },
+    {
+      "source": "universitySources:uni-university-auckland",
+      "provider": "uni-university-auckland"
+    },
+    {
+      "source": "universitySources:uni-university-warwick",
+      "provider": "uni-university-warwick"
+    },
+    {
+      "source": "universitySources:uni-university-birmingham",
+      "provider": "uni-university-birmingham"
+    },
+    {
+      "source": "universitySources:uni-duke-university",
+      "provider": "uni-duke-university"
+    },
+    {
+      "source": "universitySources:uni-lund-university",
+      "provider": "uni-lund-university"
+    },
+    {
+      "source": "universitySources:uni-university-texas-austin",
+      "provider": "uni-university-texas-austin"
+    },
+    {
+      "source": "universitySources:uni-sorbonne-university",
+      "provider": "uni-sorbonne-university"
+    },
+    {
+      "source": "universitySources:uni-university-illinois-urbana-champaign",
+      "provider": "uni-university-illinois-urbana-champaign"
+    },
+    {
+      "source": "universitySources:uni-trinity-college-dublin-university-dublin",
+      "provider": "uni-trinity-college-dublin-university-dublin"
+    },
+    {
+      "source": "universitySources:uni-universite-paris-saclay",
+      "provider": "uni-universite-paris-saclay"
+    },
+    {
+      "source": "universitySources:uni-university-western-australia",
+      "provider": "uni-university-western-australia"
+    },
+    {
+      "source": "universitySources:uni-university-leeds",
+      "provider": "uni-university-leeds"
+    },
+    {
+      "source": "universitySources:uni-adelaide-university",
+      "provider": "uni-adelaide-university"
+    },
+    {
+      "source": "universitySources:uni-university-glasgow",
+      "provider": "uni-university-glasgow"
+    },
+    {
+      "source": "universitySources:uni-university-california-san-diego-ucsd",
+      "provider": "uni-university-california-san-diego-ucsd"
+    },
+    {
+      "source": "universitySources:uni-kth-royal-institute-technology",
+      "provider": "uni-kth-royal-institute-technology"
+    },
+    {
+      "source": "universitySources:uni-university-sheffield",
+      "provider": "uni-university-sheffield"
+    },
+    {
+      "source": "universitySources:uni-universidad-de-buenos-aires-uba",
+      "provider": "uni-universidad-de-buenos-aires-uba"
+    },
+    {
+      "source": "universitySources:uni-durham-university",
+      "provider": "uni-durham-university"
+    },
+    {
+      "source": "universitySources:uni-universitat-heidelberg",
+      "provider": "uni-universitat-heidelberg"
+    },
+    {
+      "source": "universitySources:uni-politecnico-di-milano",
+      "provider": "uni-politecnico-di-milano"
+    },
+    {
+      "source": "universitySources:uni-university-technology-sydney-uts",
+      "provider": "uni-university-technology-sydney-uts"
+    },
+    {
+      "source": "universitySources:uni-uppsala-university",
+      "provider": "uni-uppsala-university"
+    },
+    {
+      "source": "universitySources:uni-nanjing-university",
+      "provider": "uni-nanjing-university"
+    },
+    {
+      "source": "universitySources:uni-university-copenhagen",
+      "provider": "uni-university-copenhagen"
+    },
+    {
+      "source": "universitySources:uni-pennsylvania-state-university",
+      "provider": "uni-pennsylvania-state-university"
+    },
+    {
+      "source": "universitySources:uni-university-washington",
+      "provider": "uni-university-washington"
+    },
+    {
+      "source": "universitySources:uni-boston-university",
+      "provider": "uni-boston-university"
+    },
+    {
+      "source": "universitySources:uni-university-osaka",
+      "provider": "uni-university-osaka"
+    },
+    {
+      "source": "universitySources:uni-university-alberta",
+      "provider": "uni-university-alberta"
+    },
+    {
+      "source": "universitySources:uni-institute-science-tokyo",
+      "provider": "uni-institute-science-tokyo"
+    },
+    {
+      "source": "universitySources:uni-university-nottingham",
+      "provider": "uni-university-nottingham"
+    },
+    {
+      "source": "universitySources:uni-freie-universitaet-berlin",
+      "provider": "uni-freie-universitaet-berlin"
+    },
+    {
+      "source": "universitySources:uni-university-zurich",
+      "provider": "uni-university-zurich"
+    },
+    {
+      "source": "universitySources:uni-purdue-university",
+      "provider": "uni-purdue-university"
+    },
+    {
+      "source": "universitySources:uni-university-college-dublin",
+      "provider": "uni-university-college-dublin"
+    },
+    {
+      "source": "universitySources:uni-universitas-indonesia",
+      "provider": "uni-universitas-indonesia"
+    },
+    {
+      "source": "universitySources:uni-gadjah-mada-university",
+      "provider": "uni-gadjah-mada-university"
+    },
+    {
+      "source": "universitySources:uni-universitas-airlangga",
+      "provider": "uni-universitas-airlangga"
+    },
+    {
+      "source": "universitySources:uni-institut-teknologi-bandung-itb",
+      "provider": "uni-institut-teknologi-bandung-itb"
+    },
+    {
+      "source": "universitySources:uni-ipb-university-aka-bogor-agricultural-university",
+      "provider": "uni-ipb-university-aka-bogor-agricultural-university"
+    },
+    {
+      "source": "universitySources:uni-universitas-padjadjaran-unpad",
+      "provider": "uni-universitas-padjadjaran-unpad"
+    },
+    {
+      "source": "universitySources:uni-institut-teknologi-sepuluh-nopember-its-surabaya",
+      "provider": "uni-institut-teknologi-sepuluh-nopember-its-surabaya"
+    },
+    {
+      "source": "universitySources:uni-universitas-brawijaya",
+      "provider": "uni-universitas-brawijaya"
+    },
+    {
+      "source": "universitySources:uni-diponegoro-university",
+      "provider": "uni-diponegoro-university"
+    },
+    {
+      "source": "universitySources:uni-universitas-hasanuddin",
+      "provider": "uni-universitas-hasanuddin"
+    },
+    {
+      "source": "universitySources:uni-bina-nusantara-university-binus",
+      "provider": "uni-bina-nusantara-university-binus"
+    },
+    {
+      "source": "universitySources:uni-universitas-sebelas-maret-uns",
+      "provider": "uni-universitas-sebelas-maret-uns"
+    },
+    {
+      "source": "universitySources:uni-universitas-sumatera-utara",
+      "provider": "uni-universitas-sumatera-utara"
+    },
+    {
+      "source": "universitySources:uni-telkom-university",
+      "provider": "uni-telkom-university"
+    },
+    {
+      "source": "universitySources:uni-ror-01dq60k83",
+      "provider": "uni-ror-01dq60k83"
+    },
+    {
+      "source": "universitySources:uni-ror-026zzn846",
+      "provider": "uni-ror-026zzn846"
+    },
+    {
+      "source": "universitySources:uni-ror-04xfq0f34",
+      "provider": "uni-ror-04xfq0f34"
+    },
+    {
+      "source": "universitySources:uni-ror-04qtj9h94",
+      "provider": "uni-ror-04qtj9h94"
+    },
+    {
+      "source": "universitySources:uni-ror-04xysgw12",
+      "provider": "uni-ror-04xysgw12"
+    },
+    {
+      "source": "universitySources:uni-ror-02f81g417",
+      "provider": "uni-ror-02f81g417"
+    },
+    {
+      "source": "universitySources:uni-ror-04q78tk20",
+      "provider": "uni-ror-04q78tk20"
+    },
+    {
+      "source": "universitySources:uni-ror-00yhnba62",
+      "provider": "uni-ror-00yhnba62"
+    },
+    {
+      "source": "universitySources:uni-ror-04t3en479",
+      "provider": "uni-ror-04t3en479"
+    },
+    {
+      "source": "universitySources:uni-ror-02be6w209",
+      "provider": "uni-ror-02be6w209"
+    },
+    {
+      "source": "universitySources:uni-ror-01ryk1543",
+      "provider": "uni-ror-01ryk1543"
+    },
+    {
+      "source": "universitySources:uni-ror-01aff2v68",
+      "provider": "uni-ror-01aff2v68"
+    },
+    {
+      "source": "universitySources:uni-ror-04pp8hn57",
+      "provider": "uni-ror-04pp8hn57"
+    },
+    {
+      "source": "universitySources:uni-ror-010pmpe69",
+      "provider": "uni-ror-010pmpe69"
+    },
+    {
+      "source": "universitySources:uni-ror-02wn5qz54",
+      "provider": "uni-ror-02wn5qz54"
+    },
+    {
+      "source": "universitySources:uni-ror-049tgcd06",
+      "provider": "uni-ror-049tgcd06"
+    },
+    {
+      "source": "universitySources:uni-ror-027bh9e22",
+      "provider": "uni-ror-027bh9e22"
+    },
+    {
+      "source": "universitySources:uni-ror-04teye511",
+      "provider": "uni-ror-04teye511"
+    },
+    {
+      "source": "universitySources:uni-ror-04ttjf776",
+      "provider": "uni-ror-04ttjf776"
+    },
+    {
+      "source": "universitySources:uni-ror-008zs3103",
+      "provider": "uni-ror-008zs3103"
+    },
+    {
+      "source": "universitySources:uni-ror-01111rn36",
+      "provider": "uni-ror-01111rn36"
+    },
+    {
+      "source": "universitySources:uni-ror-040af2s02",
+      "provider": "uni-ror-040af2s02"
+    },
+    {
+      "source": "universitySources:uni-ror-002h8g185",
+      "provider": "uni-ror-002h8g185"
+    },
+    {
+      "source": "universitySources:uni-ror-020hwjq30",
+      "provider": "uni-ror-020hwjq30"
+    },
+    {
+      "source": "universitySources:uni-ror-01sf06y89",
+      "provider": "uni-ror-01sf06y89"
+    },
+    {
+      "source": "universitySources:uni-ror-01aj84f44",
+      "provider": "uni-ror-01aj84f44"
+    },
+    {
+      "source": "universitySources:uni-ror-02rgb2k63",
+      "provider": "uni-ror-02rgb2k63"
+    },
+    {
+      "source": "universitySources:uni-ror-00bw8d226",
+      "provider": "uni-ror-00bw8d226"
+    },
+    {
+      "source": "universitySources:uni-ror-01xtthb56",
+      "provider": "uni-ror-01xtthb56"
+    },
+    {
+      "source": "universitySources:uni-ror-01y2jtd41",
+      "provider": "uni-ror-01y2jtd41"
+    },
+    {
+      "source": "universitySources:uni-ror-036rp1748",
+      "provider": "uni-ror-036rp1748"
+    },
+    {
+      "source": "universitySources:uni-ror-02qyf5152",
+      "provider": "uni-ror-02qyf5152"
+    },
+    {
+      "source": "universitySources:uni-ror-04c4dkn09",
+      "provider": "uni-ror-04c4dkn09"
+    },
+    {
+      "source": "universitySources:uni-ror-03yghzc09",
+      "provider": "uni-ror-03yghzc09"
+    },
+    {
+      "source": "universitySources:uni-ror-05rrcem69",
+      "provider": "uni-ror-05rrcem69"
+    },
+    {
+      "source": "universitySources:uni-ror-02e91jd64",
+      "provider": "uni-ror-02e91jd64"
+    },
+    {
+      "source": "universitySources:uni-ror-04xs57h96",
+      "provider": "uni-ror-04xs57h96"
+    },
+    {
+      "source": "universitySources:uni-ror-01hcx6992",
+      "provider": "uni-ror-01hcx6992"
+    },
+    {
+      "source": "universitySources:uni-ror-03prydq77",
+      "provider": "uni-ror-03prydq77"
+    },
+    {
+      "source": "universitySources:uni-ror-01zkghx44",
+      "provider": "uni-ror-01zkghx44"
+    },
+    {
+      "source": "universitySources:uni-ror-00zdnkx70",
+      "provider": "uni-ror-00zdnkx70"
+    },
+    {
+      "source": "universitySources:uni-ror-02grkyz14",
+      "provider": "uni-ror-02grkyz14"
+    },
+    {
+      "source": "universitySources:uni-ror-01tmp8f25",
+      "provider": "uni-ror-01tmp8f25"
+    },
+    {
+      "source": "universitySources:uni-ror-03rc6as71",
+      "provider": "uni-ror-03rc6as71"
+    },
+    {
+      "source": "universitySources:uni-ror-05hffr360",
+      "provider": "uni-ror-05hffr360"
+    },
+    {
+      "source": "universitySources:uni-ror-057w15z03",
+      "provider": "uni-ror-057w15z03"
+    },
+    {
+      "source": "universitySources:uni-ror-01kj2bm70",
+      "provider": "uni-ror-01kj2bm70"
+    },
+    {
+      "source": "universitySources:uni-ror-00cv9y106",
+      "provider": "uni-ror-00cv9y106"
+    },
+    {
+      "source": "universitySources:uni-ror-02s6k3f65",
+      "provider": "uni-ror-02s6k3f65"
+    },
+    {
+      "source": "universitySources:uni-ror-02c2kyt77",
+      "provider": "uni-ror-02c2kyt77"
+    },
+    {
+      "source": "universitySources:uni-ror-03taz7m60",
+      "provider": "uni-ror-03taz7m60"
+    },
+    {
+      "source": "universitySources:uni-ror-04qw24q55",
+      "provider": "uni-ror-04qw24q55"
+    },
+    {
+      "source": "universitySources:uni-ror-046865y68",
+      "provider": "uni-ror-046865y68"
+    },
+    {
+      "source": "universitySources:uni-ror-04chrp450",
+      "provider": "uni-ror-04chrp450"
+    },
+    {
+      "source": "universitySources:uni-ror-012p63287",
+      "provider": "uni-ror-012p63287"
+    },
+    {
+      "source": "universitySources:uni-ror-03v4gjf40",
+      "provider": "uni-ror-03v4gjf40"
+    },
+    {
+      "source": "universitySources:uni-ror-026w31v75",
+      "provider": "uni-ror-026w31v75"
+    },
+    {
+      "source": "universitySources:uni-ror-0130frc33",
+      "provider": "uni-ror-0130frc33"
+    },
+    {
+      "source": "universitySources:uni-ror-04m01e293",
+      "provider": "uni-ror-04m01e293"
+    },
+    {
+      "source": "universitySources:uni-ror-0161xgx34",
+      "provider": "uni-ror-0161xgx34"
+    },
+    {
+      "source": "universitySources:uni-ror-01yc7t268",
+      "provider": "uni-ror-01yc7t268"
+    },
+    {
+      "source": "universitySources:uni-ror-04f2nsd36",
+      "provider": "uni-ror-04f2nsd36"
+    },
+    {
+      "source": "universitySources:uni-ror-021018s57",
+      "provider": "uni-ror-021018s57"
+    },
+    {
+      "source": "universitySources:uni-ror-033vjfk17",
+      "provider": "uni-ror-033vjfk17"
+    },
+    {
+      "source": "universitySources:uni-ror-05f0yaq80",
+      "provider": "uni-ror-05f0yaq80"
+    },
+    {
+      "source": "universitySources:uni-ror-01swzsf04",
+      "provider": "uni-ror-01swzsf04"
+    },
+    {
+      "source": "universitySources:uni-ror-01f5ytq51",
+      "provider": "uni-ror-01f5ytq51"
+    },
+    {
+      "source": "universitySources:uni-ror-03v0r5n49",
+      "provider": "uni-ror-03v0r5n49"
+    },
+    {
+      "source": "universitySources:uni-ror-00p4k0j84",
+      "provider": "uni-ror-00p4k0j84"
+    },
+    {
+      "source": "universitySources:uni-ror-03efmqc40",
+      "provider": "uni-ror-03efmqc40"
+    },
+    {
+      "source": "universitySources:uni-ror-02t274463",
+      "provider": "uni-ror-02t274463"
+    },
+    {
+      "source": "universitySources:uni-ror-040wg7k59",
+      "provider": "uni-ror-040wg7k59"
+    },
+    {
+      "source": "universitySources:uni-ror-02fa3aq29",
+      "provider": "uni-ror-02fa3aq29"
+    },
+    {
+      "source": "universitySources:uni-ror-00hswnk62",
+      "provider": "uni-ror-00hswnk62"
+    },
+    {
+      "source": "universitySources:uni-ror-03q0vrn42",
+      "provider": "uni-ror-03q0vrn42"
+    },
+    {
+      "source": "universitySources:uni-ror-00se2k293",
+      "provider": "uni-ror-00se2k293"
+    },
+    {
+      "source": "universitySources:uni-ror-03kk7td41",
+      "provider": "uni-ror-03kk7td41"
+    },
+    {
+      "source": "universitySources:uni-ror-02e16g702",
+      "provider": "uni-ror-02e16g702"
+    },
+    {
+      "source": "universitySources:uni-ror-02y72wh86",
+      "provider": "uni-ror-02y72wh86"
+    },
+    {
+      "source": "universitySources:uni-ror-05hs6h993",
+      "provider": "uni-ror-05hs6h993"
+    },
+    {
+      "source": "universitySources:uni-ror-03czfpz43",
+      "provider": "uni-ror-03czfpz43"
+    },
+    {
+      "source": "universitySources:uni-ror-03p74gp79",
+      "provider": "uni-ror-03p74gp79"
+    },
+    {
+      "source": "universitySources:uni-ror-042aqky30",
+      "provider": "uni-ror-042aqky30"
+    },
+    {
+      "source": "universitySources:uni-ror-047gc3g35",
+      "provider": "uni-ror-047gc3g35"
+    },
+    {
+      "source": "universitySources:uni-ror-008xxew50",
+      "provider": "uni-ror-008xxew50"
+    },
+    {
+      "source": "universitySources:uni-ror-03ayjn504",
+      "provider": "uni-ror-03ayjn504"
+    },
+    {
+      "source": "universitySources:uni-ror-02n415q13",
+      "provider": "uni-ror-02n415q13"
+    },
+    {
+      "source": "universitySources:uni-ror-01yqg2h08",
+      "provider": "uni-ror-01yqg2h08"
+    },
+    {
+      "source": "universitySources:uni-ror-01b8kcc49",
+      "provider": "uni-ror-01b8kcc49"
+    },
+    {
+      "source": "universitySources:uni-ror-04d836q62",
+      "provider": "uni-ror-04d836q62"
+    },
+    {
+      "source": "universitySources:uni-ror-02k7v4d05",
+      "provider": "uni-ror-02k7v4d05"
+    },
+    {
+      "source": "universitySources:uni-ror-00jtmb277",
+      "provider": "uni-ror-00jtmb277"
+    },
+    {
+      "source": "universitySources:uni-ror-02495e989",
+      "provider": "uni-ror-02495e989"
+    },
+    {
+      "source": "universitySources:uni-ror-05v62cm79",
+      "provider": "uni-ror-05v62cm79"
+    },
+    {
+      "source": "universitySources:uni-ror-01jmxt844",
+      "provider": "uni-ror-01jmxt844"
+    },
+    {
+      "source": "universitySources:uni-ror-02p0gd045",
+      "provider": "uni-ror-02p0gd045"
+    },
+    {
+      "source": "universitySources:uni-ror-02ma4wv74",
+      "provider": "uni-ror-02ma4wv74"
+    },
+    {
+      "source": "universitySources:uni-ror-00rs6vg23",
+      "provider": "uni-ror-00rs6vg23"
+    },
+    {
+      "source": "universitySources:uni-ror-00ntfnx83",
+      "provider": "uni-ror-00ntfnx83"
+    },
+    {
+      "source": "universitySources:uni-ror-04vg4w365",
+      "provider": "uni-ror-04vg4w365"
+    },
+    {
+      "source": "universitySources:uni-ror-00240q980",
+      "provider": "uni-ror-00240q980"
+    },
+    {
+      "source": "universitySources:uni-ror-03w5sq511",
+      "provider": "uni-ror-03w5sq511"
+    },
+    {
+      "source": "universitySources:uni-ror-00bgk9508",
+      "provider": "uni-ror-00bgk9508"
+    },
+    {
+      "source": "universitySources:uni-ror-04mhzgx49",
+      "provider": "uni-ror-04mhzgx49"
+    },
+    {
+      "source": "universitySources:uni-ror-041nas322",
+      "provider": "uni-ror-041nas322"
+    },
+    {
+      "source": "universitySources:uni-ror-00g30e956",
+      "provider": "uni-ror-00g30e956"
+    },
+    {
+      "source": "universitySources:uni-ror-052g8jq94",
+      "provider": "uni-ror-052g8jq94"
+    },
+    {
+      "source": "universitySources:uni-ror-028wp3y58",
+      "provider": "uni-ror-028wp3y58"
+    },
+    {
+      "source": "universitySources:uni-ror-03eyq4y97",
+      "provider": "uni-ror-03eyq4y97"
+    },
+    {
+      "source": "universitySources:uni-ror-02kn6nx58",
+      "provider": "uni-ror-02kn6nx58"
+    },
+    {
+      "source": "universitySources:uni-ror-052czxv31",
+      "provider": "uni-ror-052czxv31"
+    },
+    {
+      "source": "universitySources:uni-ror-0145fw131",
+      "provider": "uni-ror-0145fw131"
+    },
+    {
+      "source": "universitySources:uni-ror-01km6p862",
+      "provider": "uni-ror-01km6p862"
+    },
+    {
+      "source": "universitySources:uni-ror-00f7hpc57",
+      "provider": "uni-ror-00f7hpc57"
+    },
+    {
+      "source": "universitySources:uni-ror-03qxff017",
+      "provider": "uni-ror-03qxff017"
+    },
+    {
+      "source": "universitySources:uni-ror-03265fv13",
+      "provider": "uni-ror-03265fv13"
+    },
+    {
+      "source": "universitySources:uni-ror-04dese585",
+      "provider": "uni-ror-04dese585"
+    },
+    {
+      "source": "universitySources:uni-ror-05pjsgx75",
+      "provider": "uni-ror-05pjsgx75"
+    },
+    {
+      "source": "universitySources:uni-ror-04pznsd21",
+      "provider": "uni-ror-04pznsd21"
+    },
+    {
+      "source": "universitySources:uni-ror-006hf6230",
+      "provider": "uni-ror-006hf6230"
+    },
+    {
+      "source": "universitySources:uni-ror-01tm6cn81",
+      "provider": "uni-ror-01tm6cn81"
+    },
+    {
+      "source": "universitySources:uni-ror-01cby8j38",
+      "provider": "uni-ror-01cby8j38"
+    },
+    {
+      "source": "universitySources:uni-ror-02czsnj07",
+      "provider": "uni-ror-02czsnj07"
+    },
+    {
+      "source": "universitySources:uni-ror-02y3ad647",
+      "provider": "uni-ror-02y3ad647"
+    },
+    {
+      "source": "universitySources:uni-ror-03c4mmv16",
+      "provider": "uni-ror-03c4mmv16"
+    },
+    {
+      "source": "universitySources:uni-ror-03a1kwz48",
+      "provider": "uni-ror-03a1kwz48"
+    },
+    {
+      "source": "universitySources:uni-ror-02sc3r913",
+      "provider": "uni-ror-02sc3r913"
+    },
+    {
+      "source": "universitySources:uni-ror-00n3w3b69",
+      "provider": "uni-ror-00n3w3b69"
+    },
+    {
+      "source": "universitySources:uni-ror-02mhbdp94",
+      "provider": "uni-ror-02mhbdp94"
+    },
+    {
+      "source": "universitySources:uni-ror-019whta54",
+      "provider": "uni-ror-019whta54"
+    },
+    {
+      "source": "universitySources:uni-ror-04zmssz18",
+      "provider": "uni-ror-04zmssz18"
+    },
+    {
+      "source": "universitySources:uni-ror-012tb2g32",
+      "provider": "uni-ror-012tb2g32"
+    },
+    {
+      "source": "universitySources:uni-ror-022k4wk35",
+      "provider": "uni-ror-022k4wk35"
+    },
+    {
+      "source": "universitySources:uni-ror-01c27hj86",
+      "provider": "uni-ror-01c27hj86"
+    },
+    {
+      "source": "universitySources:uni-ror-02zx40v98",
+      "provider": "uni-ror-02zx40v98"
+    },
+    {
+      "source": "universitySources:uni-ror-03pnv4752",
+      "provider": "uni-ror-03pnv4752"
+    },
+    {
+      "source": "universitySources:uni-ror-01rxfrp27",
+      "provider": "uni-ror-01rxfrp27"
+    },
+    {
+      "source": "universitySources:uni-ror-0040r6f76",
+      "provider": "uni-ror-0040r6f76"
+    },
+    {
+      "source": "universitySources:uni-ror-01skt4w74",
+      "provider": "uni-ror-01skt4w74"
+    },
+    {
+      "source": "universitySources:uni-ror-00eae9z71",
+      "provider": "uni-ror-00eae9z71"
+    },
+    {
+      "source": "universitySources:uni-ror-0245cg223",
+      "provider": "uni-ror-0245cg223"
+    },
+    {
+      "source": "universitySources:uni-ror-002t25c44",
+      "provider": "uni-ror-002t25c44"
+    },
+    {
+      "source": "universitySources:uni-ror-00ks66431",
+      "provider": "uni-ror-00ks66431"
+    },
+    {
+      "source": "universitySources:uni-ror-01r9htc13",
+      "provider": "uni-ror-01r9htc13"
+    },
+    {
+      "source": "universitySources:uni-ror-03yjb2x39",
+      "provider": "uni-ror-03yjb2x39"
+    },
+    {
+      "source": "universitySources:uni-ror-05n911h24",
+      "provider": "uni-ror-05n911h24"
+    },
+    {
+      "source": "universitySources:uni-ror-022kthw22",
+      "provider": "uni-ror-022kthw22"
+    },
+    {
+      "source": "universitySources:uni-ror-04gyf1771",
+      "provider": "uni-ror-04gyf1771"
+    },
+    {
+      "source": "universitySources:uni-ror-047s2c258",
+      "provider": "uni-ror-047s2c258"
+    },
+    {
+      "source": "universitySources:uni-ror-02jz4aj89",
+      "provider": "uni-ror-02jz4aj89"
+    },
+    {
+      "source": "universitySources:uni-ror-03grvy078",
+      "provider": "uni-ror-03grvy078"
+    },
+    {
+      "source": "universitySources:uni-ror-043pwc612",
+      "provider": "uni-ror-043pwc612"
+    },
+    {
+      "source": "universitySources:uni-ror-03y7q9t39",
+      "provider": "uni-ror-03y7q9t39"
+    },
+    {
+      "source": "universitySources:uni-ror-001g2fj96",
+      "provider": "uni-ror-001g2fj96"
+    },
+    {
+      "source": "universitySources:uni-ror-0064kty71",
+      "provider": "uni-ror-0064kty71"
+    },
+    {
+      "source": "universitySources:uni-ror-0072zz521",
+      "provider": "uni-ror-0072zz521"
+    },
+    {
+      "source": "universitySources:uni-ror-048g2sh07",
+      "provider": "uni-ror-048g2sh07"
+    },
+    {
+      "source": "universitySources:uni-ror-01y9bpm73",
+      "provider": "uni-ror-01y9bpm73"
+    },
+    {
+      "source": "universitySources:uni-ror-04n0g0b29",
+      "provider": "uni-ror-04n0g0b29"
+    },
+    {
+      "source": "universitySources:uni-ror-05xg72x27",
+      "provider": "uni-ror-05xg72x27"
+    },
+    {
+      "source": "universitySources:uni-ror-02vm5rt34",
+      "provider": "uni-ror-02vm5rt34"
+    },
+    {
+      "source": "universitySources:uni-ror-05j6fvn87",
+      "provider": "uni-ror-05j6fvn87"
+    },
+    {
+      "source": "universitySources:uni-ror-01r4q9n85",
+      "provider": "uni-ror-01r4q9n85"
+    },
+    {
+      "source": "universitySources:uni-ror-0153tk833",
+      "provider": "uni-ror-0153tk833"
+    },
+    {
+      "source": "universitySources:uni-ror-00rcxh774",
+      "provider": "uni-ror-00rcxh774"
+    },
+    {
+      "source": "universitySources:uni-ror-049s0rh22",
+      "provider": "uni-ror-049s0rh22"
+    },
+    {
+      "source": "universitySources:uni-ror-00wjc7c48",
+      "provider": "uni-ror-00wjc7c48"
+    },
+    {
+      "source": "universitySources:uni-ror-0498pcx51",
+      "provider": "uni-ror-0498pcx51"
+    },
+    {
+      "source": "universitySources:uni-ror-024d6js02",
+      "provider": "uni-ror-024d6js02"
+    },
+    {
+      "source": "universitySources:uni-ror-00ayhx656",
+      "provider": "uni-ror-00ayhx656"
+    },
+    {
+      "source": "universitySources:uni-ror-03bea9k73",
+      "provider": "uni-ror-03bea9k73"
+    },
+    {
+      "source": "universitySources:uni-ror-04wffgt70",
+      "provider": "uni-ror-04wffgt70"
+    },
+    {
+      "source": "universitySources:uni-ror-008x57b05",
+      "provider": "uni-ror-008x57b05"
+    },
+    {
+      "source": "universitySources:uni-ror-059636586",
+      "provider": "uni-ror-059636586"
+    },
+    {
+      "source": "universitySources:uni-ror-02rxc7m23",
+      "provider": "uni-ror-02rxc7m23"
+    },
+    {
+      "source": "universitySources:uni-ror-01an3r305",
+      "provider": "uni-ror-01an3r305"
+    },
+    {
+      "source": "universitySources:uni-ror-019787q29",
+      "provider": "uni-ror-019787q29"
+    },
+    {
+      "source": "universitySources:uni-ror-016xsfp80",
+      "provider": "uni-ror-016xsfp80"
+    },
+    {
+      "source": "universitySources:uni-ror-03zga2b32",
+      "provider": "uni-ror-03zga2b32"
+    },
+    {
+      "source": "universitySources:uni-ror-00engpz63",
+      "provider": "uni-ror-00engpz63"
+    },
+    {
+      "source": "universitySources:uni-ror-03yrrjy16",
+      "provider": "uni-ror-03yrrjy16"
+    },
+    {
+      "source": "universitySources:uni-ror-016476m91",
+      "provider": "uni-ror-016476m91"
+    },
+    {
+      "source": "universitySources:uni-ror-05vzafd60",
+      "provider": "uni-ror-05vzafd60"
+    },
+    {
+      "source": "universitySources:uni-ror-039bjqg32",
+      "provider": "uni-ror-039bjqg32"
+    },
+    {
+      "source": "universitySources:uni-ror-031rekg67",
+      "provider": "uni-ror-031rekg67"
+    },
+    {
+      "source": "universitySources:uni-ror-04z6c2n17",
+      "provider": "uni-ror-04z6c2n17"
+    },
+    {
+      "source": "universitySources:uni-ror-059yx9a68",
+      "provider": "uni-ror-059yx9a68"
+    },
+    {
+      "source": "universitySources:uni-ror-013fsnh78",
+      "provider": "uni-ror-013fsnh78"
+    },
+    {
+      "source": "universitySources:uni-ror-006e5kg04",
+      "provider": "uni-ror-006e5kg04"
+    },
+    {
+      "source": "universitySources:uni-ror-05bk57929",
+      "provider": "uni-ror-05bk57929"
+    },
+    {
+      "source": "universitySources:uni-ror-017zhmm22",
+      "provider": "uni-ror-017zhmm22"
+    },
+    {
+      "source": "universitySources:uni-ror-01e6qks80",
+      "provider": "uni-ror-01e6qks80"
+    },
+    {
+      "source": "universitySources:uni-ror-017cjz748",
+      "provider": "uni-ror-017cjz748"
+    },
+    {
+      "source": "universitySources:uni-ror-011ashp19",
+      "provider": "uni-ror-011ashp19"
+    },
+    {
+      "source": "universitySources:uni-ror-00mkhxb43",
+      "provider": "uni-ror-00mkhxb43"
+    },
+    {
+      "source": "universitySources:uni-ror-056d84691",
+      "provider": "uni-ror-056d84691"
+    },
+    {
+      "source": "universitySources:uni-ror-001w7jn25",
+      "provider": "uni-ror-001w7jn25"
+    },
+    {
+      "source": "universitySources:uni-ror-03m2x1q45",
+      "provider": "uni-ror-03m2x1q45"
+    },
+    {
+      "source": "universitySources:uni-ror-0260j1g46",
+      "provider": "uni-ror-0260j1g46"
+    },
+    {
+      "source": "universitySources:uni-ror-051fd9666",
+      "provider": "uni-ror-051fd9666"
+    },
+    {
+      "source": "universitySources:uni-ror-03aydme10",
+      "provider": "uni-ror-03aydme10"
+    },
+    {
+      "source": "universitySources:uni-ror-049tv2d57",
+      "provider": "uni-ror-049tv2d57"
+    },
+    {
+      "source": "universitySources:uni-ror-01y1kjr75",
+      "provider": "uni-ror-01y1kjr75"
+    },
+    {
+      "source": "universitySources:uni-ror-05n3x4p02",
+      "provider": "uni-ror-05n3x4p02"
+    },
+    {
+      "source": "universitySources:uni-ror-00fbnyb24",
+      "provider": "uni-ror-00fbnyb24"
+    },
+    {
+      "source": "universitySources:uni-ror-00wk2mp56",
+      "provider": "uni-ror-00wk2mp56"
+    },
+    {
+      "source": "universitySources:uni-ror-00p991c53",
+      "provider": "uni-ror-00p991c53"
+    },
+    {
+      "source": "universitySources:uni-ror-04cvxnb49",
+      "provider": "uni-ror-04cvxnb49"
+    },
+    {
+      "source": "universitySources:uni-ror-00pd74e08",
+      "provider": "uni-ror-00pd74e08"
+    },
+    {
+      "source": "universitySources:uni-ror-05f82e368",
+      "provider": "uni-ror-05f82e368"
+    },
+    {
+      "source": "universitySources:uni-ror-03s65by71",
+      "provider": "uni-ror-03s65by71"
+    },
+    {
+      "source": "universitySources:uni-ror-05wvpxv85",
+      "provider": "uni-ror-05wvpxv85"
+    },
+    {
+      "source": "universitySources:uni-ror-04h699437",
+      "provider": "uni-ror-04h699437"
+    },
+    {
+      "source": "universitySources:uni-ror-01kg8sb98",
+      "provider": "uni-ror-01kg8sb98"
+    },
+    {
+      "source": "universitySources:uni-ror-000t0f062",
+      "provider": "uni-ror-000t0f062"
+    },
+    {
+      "source": "universitySources:uni-ror-05qpz1x62",
+      "provider": "uni-ror-05qpz1x62"
+    },
+    {
+      "source": "universitySources:uni-ror-02n0bts35",
+      "provider": "uni-ror-02n0bts35"
+    },
+    {
+      "source": "universitySources:uni-ror-04m5j1k67",
+      "provider": "uni-ror-04m5j1k67"
+    },
+    {
+      "source": "universitySources:uni-ror-01y0j0j86",
+      "provider": "uni-ror-01y0j0j86"
+    },
+    {
+      "source": "universitySources:uni-ror-031bsb921",
+      "provider": "uni-ror-031bsb921"
+    },
+    {
+      "source": "universitySources:uni-ror-02dgjyy92",
+      "provider": "uni-ror-02dgjyy92"
+    },
+    {
+      "source": "universitySources:uni-ror-00mcjh785",
+      "provider": "uni-ror-00mcjh785"
+    },
+    {
+      "source": "universitySources:uni-ror-00sse7z02",
+      "provider": "uni-ror-00sse7z02"
+    },
+    {
+      "source": "universitySources:uni-ror-01zqcg218",
+      "provider": "uni-ror-01zqcg218"
+    },
+    {
+      "source": "universitySources:uni-ror-03pt86f80",
+      "provider": "uni-ror-03pt86f80"
+    },
+    {
+      "source": "universitySources:uni-ror-032000t02",
+      "provider": "uni-ror-032000t02"
+    },
+    {
+      "source": "universitySources:uni-ror-02n96ep67",
+      "provider": "uni-ror-02n96ep67"
+    },
+    {
+      "source": "universitySources:uni-ror-05ynxx418",
+      "provider": "uni-ror-05ynxx418"
+    },
+    {
+      "source": "universitySources:uni-ror-03r0ha626",
+      "provider": "uni-ror-03r0ha626"
+    },
+    {
+      "source": "universitySources:uni-ror-01g9ty582",
+      "provider": "uni-ror-01g9ty582"
+    },
+    {
+      "source": "universitySources:uni-ror-04ct4d772",
+      "provider": "uni-ror-04ct4d772"
+    },
+    {
+      "source": "universitySources:uni-ror-03bnmw459",
+      "provider": "uni-ror-03bnmw459"
+    },
+    {
+      "source": "universitySources:uni-ror-01gmqr298",
+      "provider": "uni-ror-01gmqr298"
+    },
+    {
+      "source": "universitySources:uni-ror-036x5ad56",
+      "provider": "uni-ror-036x5ad56"
+    },
+    {
+      "source": "universitySources:uni-ror-00y4zzh67",
+      "provider": "uni-ror-00y4zzh67"
+    },
+    {
+      "source": "universitySources:uni-ror-04t5xt781",
+      "provider": "uni-ror-04t5xt781"
+    },
+    {
+      "source": "universitySources:uni-ror-0563pg902",
+      "provider": "uni-ror-0563pg902"
+    },
+    {
+      "source": "universitySources:uni-ror-025602r80",
+      "provider": "uni-ror-025602r80"
+    },
+    {
+      "source": "universitySources:uni-ror-04tsk2644",
+      "provider": "uni-ror-04tsk2644"
+    },
+    {
+      "source": "universitySources:uni-ror-05htk5m33",
+      "provider": "uni-ror-05htk5m33"
+    },
+    {
+      "source": "universitySources:uni-ror-0207yh398",
+      "provider": "uni-ror-0207yh398"
+    },
+    {
+      "source": "universitySources:uni-ror-0530pts50",
+      "provider": "uni-ror-0530pts50"
+    },
+    {
+      "source": "universitySources:uni-ror-020dggs04",
+      "provider": "uni-ror-020dggs04"
+    },
+    {
+      "source": "universitySources:uni-ror-01hxy9878",
+      "provider": "uni-ror-01hxy9878"
+    },
+    {
+      "source": "universitySources:uni-ror-03jqs2n27",
+      "provider": "uni-ror-03jqs2n27"
+    },
+    {
+      "source": "universitySources:uni-ror-02mpq6x41",
+      "provider": "uni-ror-02mpq6x41"
+    },
+    {
+      "source": "universitySources:uni-ror-0546hnb39",
+      "provider": "uni-ror-0546hnb39"
+    },
+    {
+      "source": "universitySources:uni-ror-00f1zfq44",
+      "provider": "uni-ror-00f1zfq44"
+    },
+    {
+      "source": "universitySources:uni-ror-01nfmeh72",
+      "provider": "uni-ror-01nfmeh72"
+    },
+    {
+      "source": "universitySources:uni-ror-02smfhw86",
+      "provider": "uni-ror-02smfhw86"
+    },
+    {
+      "source": "universitySources:uni-ror-00aft1q37",
+      "provider": "uni-ror-00aft1q37"
+    },
+    {
+      "source": "universitySources:uni-ror-04mjt7f73",
+      "provider": "uni-ror-04mjt7f73"
+    },
+    {
+      "source": "universitySources:uni-ror-02n2fzt79",
+      "provider": "uni-ror-02n2fzt79"
+    },
+    {
+      "source": "universitySources:uni-ror-04a1a1e81",
+      "provider": "uni-ror-04a1a1e81"
+    },
+    {
+      "source": "universitySources:uni-ror-024z2rq82",
+      "provider": "uni-ror-024z2rq82"
+    },
+    {
+      "source": "universitySources:uni-ror-01vjw4z39",
+      "provider": "uni-ror-01vjw4z39"
+    },
+    {
+      "source": "universitySources:uni-ror-03yj89h83",
+      "provider": "uni-ror-03yj89h83"
+    },
+    {
+      "source": "universitySources:uni-ror-04mz5ra38",
+      "provider": "uni-ror-04mz5ra38"
+    },
+    {
+      "source": "universitySources:uni-ror-023b0x485",
+      "provider": "uni-ror-023b0x485"
+    },
+    {
+      "source": "universitySources:uni-ror-006yvnr95",
+      "provider": "uni-ror-006yvnr95"
+    },
+    {
+      "source": "universitySources:uni-ror-05vt9qd57",
+      "provider": "uni-ror-05vt9qd57"
+    },
+    {
+      "source": "universitySources:uni-ror-01wspgy28",
+      "provider": "uni-ror-01wspgy28"
+    }
+  ],
+  "researchMetadata": {
+    "checked_on": "2026-12-03",
+    "institution_logos": {
+      "tokyo": {
+        "name": "The University of Tokyo",
+        "path": "/workspace/scratch/84fc8cee26dd/assets/logos/tokyo.svg",
+        "url": "https://www.u-tokyo.ac.jp/content/400244322.svg",
+        "official_url": "https://www.u-tokyo.ac.jp/en/prospective-students/prospective_students.html"
+      },
+      "ntu": {
+        "name": "Nanyang Technological University",
+        "path": "/workspace/scratch/84fc8cee26dd/assets/logos/ntu.jpeg",
+        "url": "https://www3.ntu.edu.sg/cao3/jobinfair/eventbrochure.pdf",
+        "official_url": "https://www.ntu.edu.sg/education/degree-programmes"
+      }
+    },
+    "extra_universities": [
+      {
+        "id": "ntu",
+        "type": "university",
+        "name": "Nanyang Technological University",
+        "short_name": "NTU Singapore",
+        "provider": "NTU Singapore",
+        "country": "Singapura",
+        "country_code": "SG",
+        "levels": [
+          "S1",
+          "S2",
+          "S3"
+        ],
+        "summary": "Jelajahi program teknik, komputasi, sains, bisnis, serta humaniora di NTU Singapore. Periksa jalur masuk sesuai kualifikasi dan program pilihan.",
+        "official_url": "https://www.ntu.edu.sg/education/degree-programmes",
+        "admissions_url": "https://www.ntu.edu.sg/admissions/undergraduate",
+        "graduate_admissions_url": "https://www.ntu.edu.sg/admissions/graduate",
+        "source_url": "https://www.ntu.edu.sg/education/degree-programmes",
+        "source_ref": "turn514646061search1",
+        "verified_on": "2026-12-03",
+        "logo_path": "/workspace/scratch/84fc8cee26dd/assets/logos/ntu.jpeg",
+        "logo_file": "ntu.jpeg",
+        "logo_key": "ntu.jpeg",
+        "logo_label": "Nanyang Technological University Singapore",
+        "logo_source_url": "https://www3.ntu.edu.sg/cao3/jobinfair/eventbrochure.pdf",
+        "logo_source_note": "Official NTU Career & Attachment Office brochure, first-page original embedded logo extracted without modification.",
+        "deadline": null,
+        "deadline_label": "Cek jadwal program",
+        "requirements": [
+          "Pilih jenjang dan program terlebih dahulu.",
+          "Gunakan panduan masuk sesuai kualifikasi pendidikan.",
+          "Tenggat dan syarat berbeda menurut program serta jenis kualifikasi."
+        ],
+        "verification_notes": "University discovery entry, not a promise of scholarship or admission. Contains no inferred rankings or universal deadlines."
+      }
+    ]
+  },
+  "findings": {
+    "factualCorrections": [
+      "LPDP2026 schemes include StrategicIndustrySTEM andSHARE; do not label current2026 route asBeasiswaReguler automatically.",
+      "StipendiumHungaricum2027/28 stillopeningsoon onofficialsite, noexactdate fabricated.",
+      "SIJanuarydeadline isuniversityadmission, SIawardwindow is8–24February2027, closes14:59CET. Preserve twoevents.",
+      "Eiffel6January2027 isCampusFranceinstitutionaldeadline, studentnominationscancloseearlier. Do notlabeldirectstudentdeadline.",
+      "TaiwanICDFofficial2027window spans1December2026 to15March2027; preserveinteryearrange.",
+      "Manaakiofficialpagepublished1–31March2027; do notapplyPDFoldFebruaryreference tocurrentround.",
+      "KIPaccountregistrationtablecurrentlyends1November2026; earlierthirdparties say31October, useofficialtable.",
+      "ETHESOP2027entrywindowwas1–30November2026 andisclosedasof3December.",
+      "Gatesofficialsite410; programmecontentverifiedusingCambridgefundingdatabase. Noofficialdayeventscreated.",
+      "Djarumprovider503; participantuniversitiesprovideprimaryrulesbutconflictinglocalschedules, sonodayevent.",
+      "SINGAofficialAstarpageverificationwall; programmeexistence/PhDrouteverifiedonNTU. Noofficialdayevent.",
+      "Swiss2027/28postdoctoralawardsended; datasetfocusesdoctoralroute, notgeneralmaster.",
+      "JardineOxfordCambridgeundergraduateschemewaschanged; deliberatelynotaddedfromoldPDFasacurrentscheme."
+    ],
+    "createdAt": "2026-12-03",
+    "newScholarships": 27,
+    "scholarshipsAfterMerge": 35,
+    "calendarEvents": 38,
+    "officialEvents": 13,
+    "referenceEvents": 25,
+    "pdf": {
+      "path": "/workspace/scratch/84fc8cee26dd/upload/Kalender Beasiswa 2026.pdf",
+      "physicalPages": 24,
+      "creator": "Canva",
+      "creationDate": "2025-10-17",
+      "source": "Schoters",
+      "important": "Cover explicitly says timing based on prior-year information/estimates. Many specific dates marked based on2025. Preserve2026 reference month only. Never repeat into2027 or render as official day deadlines. Physicalpage numbering includescover.",
+      "calendarPages": {
+        "1": 2,
+        "2": 3,
+        "3": 5,
+        "4": 6,
+        "5": 8,
+        "6": 10,
+        "7": 11,
+        "8": 13,
+        "9": 14,
+        "10": 16,
+        "11": 17,
+        "12": 18
+      }
+    },
+    "validation": "27 IDsunique, URLsHTTPS, everynewrecordbilingualwith3requirements ineachlanguage. AlleventprogramIDsresolveagainstexisting12+new27. PDFreferenceshavnodaystart/end. All12referencemonthspresent.",
+    "sourceVerification": "Websourcesrecordedin scholarship_sources.json. SwedishInstituteofficialpagewasfetchedsuccessfullythroughurllibafterwebreaderfailed; HTMLcachedbylogoextractorifavailable."
+  },
+  "corrections": [
+    {
+      "index": 0,
+      "target": "lpdp",
+      "provider": "lpdp-provider"
+    },
+    {
+      "index": 1,
+      "target": "stipendium-hungaricum",
+      "provider": "tempus-public-foundation"
+    },
+    {
+      "index": 2,
+      "target": "si-global-professionals",
+      "provider": "swedish-institute"
+    },
+    {
+      "index": 3,
+      "target": "eiffel",
+      "provider": "campus-france"
+    },
+    {
+      "index": 4,
+      "target": "taiwan-icdf",
+      "provider": "taiwan-icdf-provider"
+    },
+    {
+      "index": 5,
+      "target": "manaaki",
+      "provider": "education-new-zealand"
+    },
+    {
+      "index": 6,
+      "target": "kip-kuliah",
+      "provider": "kemdiktisaintek"
+    },
+    {
+      "index": 7,
+      "target": "eth-esop",
+      "provider": "uni-eth-zurich"
+    },
+    {
+      "index": 8,
+      "target": "gates-cambridge",
+      "provider": "uni-university-cambridge"
+    },
+    {
+      "index": 9,
+      "target": "djarum-plus",
+      "provider": "djarum-foundation"
+    },
+    {
+      "index": 10,
+      "target": "singa",
+      "provider": "astar"
+    },
+    {
+      "index": 11,
+      "target": "swiss-excellence",
+      "provider": "swiss-confederation"
+    },
+    {
+      "index": 12,
+      "review": "Unresolved Scholarship; retain as research only."
+    }
+  ],
+  "institutionLogos": {
+    "ntu": "ntu-university",
+    "tokyo": "tokyo-university"
+  },
+  "previousUniversities": [
+    {
+      "type": "university",
+      "id": "tokyo-university",
+      "name": "The University of Tokyo",
+      "provider": "The University of Tokyo",
+      "country": "japan",
+      "logo": "tokyo.svg",
+      "url": "https://www.u-tokyo.ac.jp/en/prospective-students/prospective_students.html",
+      "summary": "Kenali jalur penerimaan internasional, program berbahasa Inggris, dan Graduate School di The University of Tokyo. Persyaratan mengikuti program yang dipilih.",
+      "cardSummary": "Jelajahi jalur studi internasional dan program riset di Tokyo.",
+      "levels": [
+        "S1",
+        "S2",
+        "S3"
+      ],
+      "funding": "Biaya dan pilihan beasiswa mengikuti program studi.",
+      "fundingTag": "Info penerimaan",
+      "logoLabel": "The University of Tokyo",
+      "studyType": "",
+      "note": "Penerimaan kampus dan pendaftaran beasiswa dapat memiliki proses terpisah. Menyimpan kampus tidak otomatis mendaftarkan beasiswa.",
+      "requirements": [
+        "Pilih program dan jenjang yang sesuai dengan latar belakangmu.",
+        "Periksa syarat akademik, bahasa, biaya, serta jadwal program.",
+        "Cari pendanaan yang berlaku untuk program dan kewarganegaraanmu."
+      ]
+    },
+    {
+      "type": "university",
+      "id": "melbourne-university",
+      "name": "The University of Melbourne",
+      "provider": "The University of Melbourne",
+      "country": "australia",
+      "logo": "melbourne.svg",
+      "url": "https://study.unimelb.edu.au/",
+      "summary": "Jelajahi pilihan studi sarjana, pascasarjana, dan riset. Periksa persyaratan masuk, biaya, serta kesempatan pendanaan untuk program yang kamu tuju.",
+      "cardSummary": "Pilihan studi sarjana, pascasarjana, dan riset di Melbourne.",
+      "levels": [
+        "S1",
+        "S2",
+        "S3"
+      ],
+      "funding": "Biaya dan pilihan beasiswa mengikuti program studi.",
+      "fundingTag": "Info penerimaan",
+      "logoLabel": "The University of Melbourne",
+      "studyType": "",
+      "note": "Penerimaan kampus dan pendaftaran beasiswa dapat memiliki proses terpisah. Menyimpan kampus tidak otomatis mendaftarkan beasiswa.",
+      "requirements": [
+        "Pilih program dan jenjang yang sesuai dengan latar belakangmu.",
+        "Periksa syarat akademik, bahasa, biaya, serta jadwal program.",
+        "Cari pendanaan yang berlaku untuk program dan kewarganegaraanmu."
+      ]
+    },
+    {
+      "type": "university",
+      "id": "oxford-university",
+      "name": "University of Oxford",
+      "provider": "University of Oxford",
+      "country": "uk",
+      "logo": "oxford.png",
+      "url": "https://www.ox.ac.uk/admissions",
+      "summary": "Kenali jalur penerimaan sarjana dan graduate di Oxford. Mulailah dari program studi yang sesuai, lalu periksa persyaratan akademik, seleksi, dan pendanaannya.",
+      "cardSummary": "Temukan program studi dan jalur penerimaan yang sesuai di Oxford.",
+      "levels": [
+        "S1",
+        "S2",
+        "S3"
+      ],
+      "funding": "Biaya dan pilihan beasiswa mengikuti program studi.",
+      "fundingTag": "Info penerimaan",
+      "logoLabel": "University of Oxford",
+      "studyType": "",
+      "note": "Penerimaan kampus dan pendaftaran beasiswa dapat memiliki proses terpisah. Menyimpan kampus tidak otomatis mendaftarkan beasiswa.",
+      "requirements": [
+        "Pilih program dan jenjang yang sesuai dengan latar belakangmu.",
+        "Periksa syarat akademik, bahasa, biaya, serta jadwal program.",
+        "Cari pendanaan yang berlaku untuk program dan kewarganegaraanmu."
+      ]
+    },
+    {
+      "type": "university",
+      "id": "ntu-university",
+      "name": "Nanyang Technological University",
+      "provider": "NTU Singapore",
+      "country": "singapore",
+      "logo": "ntu.jpeg",
+      "url": "https://www.ntu.edu.sg/education/degree-programmes",
+      "summary": "Jelajahi program studi sarjana, pascasarjana, dan riset di NTU Singapore. Periksa jalur penerimaan dan persyaratan khusus program pilihanmu.",
+      "cardSummary": "Jelajahi beragam program studi dan riset di NTU Singapore.",
+      "levels": [
+        "S1",
+        "S2",
+        "S3"
+      ],
+      "funding": "Biaya dan pilihan beasiswa mengikuti program studi.",
+      "fundingTag": "Info penerimaan",
+      "logoLabel": "Nanyang Technological University",
+      "studyType": "",
+      "note": "Penerimaan kampus dan pendaftaran beasiswa dapat memiliki proses terpisah. Menyimpan kampus tidak otomatis mendaftarkan beasiswa.",
+      "requirements": [
+        "Pilih program dan jenjang yang sesuai dengan latar belakangmu.",
+        "Periksa syarat akademik, bahasa, biaya, serta jadwal program.",
+        "Cari pendanaan yang berlaku untuk program dan kewarganegaraanmu."
+      ]
+    }
+  ],
+  "events": [
+    {
+      "target": "lpdp",
+      "provider": "lpdp-provider",
+      "round": "2026-2",
+      "record": {
+        "id": "lpdp-round2-2026",
+        "programId": "lpdp",
+        "kind": "official",
+        "title": {
+          "id": "LPDP — pendaftaran tahap 2",
+          "en": "LPDP — second-round applications"
+        },
+        "start": "2026-06-30",
+        "year": 2026,
+        "datePrecision": "day",
+        "sourceUrl": "https://lpdp.kemenkeu.go.id/beasiswa/kebijakan-umum/",
+        "sourceLabel": {
+          "id": "LPDP",
+          "en": "LPDP"
+        },
+        "checkedAt": "2026-12-03",
+        "note": {
+          "id": "Jadwal seleksi tahap 2 yang dipublikasikan pada kebijakan 2026. Siklus ini telah berakhir.",
+          "en": "Second-round schedule published in the 2026 policy. This application cycle has ended."
+        },
+        "end": "2026-07-31"
+      }
+    },
+    {
+      "target": "kip-kuliah",
+      "provider": "kemdiktisaintek",
+      "round": "2026",
+      "record": {
+        "id": "kip-account-2026",
+        "programId": "kip-kuliah",
+        "kind": "official",
+        "title": {
+          "id": "KIP Kuliah — pendaftaran akun",
+          "en": "KIP Kuliah — account registration"
+        },
+        "start": "2026-02-03",
+        "year": 2026,
+        "datePrecision": "day",
+        "sourceUrl": "https://kip-kuliah.kemdiktisaintek.go.id/",
+        "sourceLabel": {
+          "id": "KIP Kuliah",
+          "en": "KIP Kuliah"
+        },
+        "checkedAt": "2026-12-03",
+        "note": {
+          "id": "Ini jadwal akun, bukan tenggat semua jalur seleksi kampus. Tabel resmi saat ditinjau menyebut 1 November.",
+          "en": "This is the account-registration window, not every university admission deadline. The reviewed official table states 1 November."
+        },
+        "end": "2026-11-01"
+      }
+    },
+    {
+      "target": "kip-kuliah",
+      "provider": "kemdiktisaintek",
+      "round": "2026",
+      "record": {
+        "id": "kip-snbp-2026",
+        "programId": "kip-kuliah",
+        "kind": "official",
+        "title": {
+          "id": "KIP Kuliah — pilihan jalur SNBP",
+          "en": "KIP Kuliah — SNBP route selection"
+        },
+        "start": "2026-02-10",
+        "year": 2026,
+        "datePrecision": "day",
+        "sourceUrl": "https://kip-kuliah.kemdiktisaintek.go.id/",
+        "sourceLabel": {
+          "id": "KIP Kuliah",
+          "en": "KIP Kuliah"
+        },
+        "checkedAt": "2026-12-03",
+        "note": {
+          "id": "Jadwal memilih jalur SNBP pada sistem KIP Kuliah, bukan pengumuman hasil.",
+          "en": "Window to select the SNBP route in KIP Kuliah; not an admissions-results date."
+        },
+        "end": "2026-02-18"
+      }
+    },
+    {
+      "target": "kip-kuliah",
+      "provider": "kemdiktisaintek",
+      "round": "2026",
+      "record": {
+        "id": "kip-snbt-2026",
+        "programId": "kip-kuliah",
+        "kind": "official",
+        "title": {
+          "id": "KIP Kuliah — pilihan jalur UTBK-SNBT",
+          "en": "KIP Kuliah — UTBK-SNBT route selection"
+        },
+        "start": "2026-03-25",
+        "year": 2026,
+        "datePrecision": "day",
+        "sourceUrl": "https://kip-kuliah.kemdiktisaintek.go.id/",
+        "sourceLabel": {
+          "id": "KIP Kuliah",
+          "en": "KIP Kuliah"
+        },
+        "checkedAt": "2026-12-03",
+        "note": {
+          "id": "Sumber mencantumkan mulai 15.30 WIB dan tutup 14.30 WIB pada tanggal terakhir.",
+          "en": "The source states a 15:30 WIB opening and 14:30 WIB closing time on the final day."
+        },
+        "end": "2026-04-07"
+      }
+    },
+    {
+      "target": "beasiswa-unggulan",
+      "provider": "kemendikdasmen",
+      "round": "2026",
+      "record": {
+        "id": "unggulan-2026",
+        "programId": "beasiswa-unggulan",
+        "kind": "official",
+        "title": {
+          "id": "Beasiswa Unggulan — pendaftaran 2026",
+          "en": "Beasiswa Unggulan — 2026 applications"
+        },
+        "start": "2026-08-20",
+        "year": 2026,
+        "datePrecision": "day",
+        "sourceUrl": "https://beasiswaunggulan.kemendikdasmen.go.id/",
+        "sourceLabel": {
+          "id": "Beasiswa Unggulan",
+          "en": "Beasiswa Unggulan"
+        },
+        "checkedAt": "2026-12-03",
+        "note": {
+          "id": "Tabel 2026 untuk kategori Masyarakat Berprestasi dan Pegawai Kemendikdasmen.",
+          "en": "The 2026 table covers the high-achieving public and ministry-employee categories."
+        },
+        "end": "2026-08-24"
+      }
+    },
+    {
+      "target": "baznas-cendekia",
+      "provider": "baznas",
+      "round": "2026",
+      "record": {
+        "id": "baznas-2026",
+        "programId": "baznas-cendekia",
+        "kind": "official",
+        "title": {
+          "id": "Cendekia BAZNAS — pendaftaran 2026",
+          "en": "Cendekia BAZNAS — 2026 applications"
+        },
+        "start": "2026-09-09",
+        "year": 2026,
+        "datePrecision": "day",
+        "sourceUrl": "https://baznas.go.id/news-show/BAZNAS_RI_Bersama_Kemendiktisaintek_Resmi_Buka_Beasiswa_Cendekia_2026_di_246_Perguruan_Tinggi/4303",
+        "sourceLabel": {
+          "id": "BAZNAS RI",
+          "en": "BAZNAS RI"
+        },
+        "checkedAt": "2026-12-03",
+        "note": {
+          "id": "Pengumuman BAZNAS untuk mahasiswa aktif di perguruan tinggi peserta.",
+          "en": "BAZNAS announcement for current students at participating universities."
+        },
+        "end": "2026-09-27"
+      }
+    },
+    {
+      "target": "tanoto-teladan",
+      "provider": "tanoto-foundation",
+      "round": "2027",
+      "record": {
+        "id": "teladan-2027",
+        "programId": "tanoto-teladan",
+        "kind": "official",
+        "title": {
+          "id": "TELADAN 2027 — pendaftaran",
+          "en": "TELADAN 2027 — applications"
+        },
+        "start": "2026-07-01",
+        "year": 2026,
+        "datePrecision": "day",
+        "sourceUrl": "https://www.tanotofoundation.org/teladan-2027/",
+        "sourceLabel": {
+          "id": "Tanoto Foundation",
+          "en": "Tanoto Foundation"
+        },
+        "checkedAt": "2026-12-03",
+        "note": {
+          "id": "Nama kohor 2027; periode pendaftarannya berlangsung pada 2026.",
+          "en": "The cohort is named 2027; its application window took place in 2026."
+        },
+        "end": "2026-09-07"
+      }
+    },
+    {
+      "target": "eth-esop",
+      "provider": "uni-eth-zurich",
+      "round": "2027",
+      "record": {
+        "id": "eth-esop-hs27",
+        "programId": "eth-esop",
+        "kind": "official",
+        "title": {
+          "id": "ETH ESOP — aplikasi untuk masuk 2027",
+          "en": "ETH ESOP — applications for 2027 entry"
+        },
+        "start": "2026-11-01",
+        "year": 2026,
+        "datePrecision": "day",
+        "sourceUrl": "https://ethz.ch/students/en/studies/financial/scholarships/excellencescholarship.html",
+        "sourceLabel": {
+          "id": "ETH Zurich",
+          "en": "ETH Zurich"
+        },
+        "checkedAt": "2026-12-03",
+        "note": {
+          "id": "Diajukan melalui aplikasi master pada jendela pertama. Periksa ketentuan waktu di sumber resmi.",
+          "en": "Apply through the first master’s application window. Check the official source for its time-of-day wording."
+        },
+        "end": "2026-11-30"
+      }
+    },
+    {
+      "target": "eiffel",
+      "provider": "campus-france",
+      "round": "2027",
+      "record": {
+        "id": "eiffel-2027-institution",
+        "programId": "eiffel",
+        "kind": "official",
+        "title": {
+          "id": "Eiffel 2027 — batas pengajuan institusi",
+          "en": "Eiffel 2027 — institutional submission deadline"
+        },
+        "start": "2027-01-06",
+        "year": 2027,
+        "datePrecision": "day",
+        "sourceUrl": "https://www.campusfrance.org/en/france-excellence-eiffel-scholarship-program",
+        "sourceLabel": {
+          "id": "Campus France",
+          "en": "Campus France"
+        },
+        "checkedAt": "2026-12-03",
+        "note": {
+          "id": "Kampus mengirim nominasi ke Campus France. Tenggat mahasiswa di kampus biasanya lebih awal; hubungi kampus tujuan.",
+          "en": "Institutions submit nominations to Campus France. Student deadlines at the host institution are usually earlier; contact your institution."
+        }
+      }
+    },
+    {
+      "target": "si-global-professionals",
+      "provider": "swedish-institute",
+      "round": "2027",
+      "record": {
+        "id": "si-masters-2027",
+        "programId": "si-global-professionals",
+        "kind": "official",
+        "title": {
+          "id": "SI — aplikasi master sebelum beasiswa",
+          "en": "SI — master’s application before scholarship"
+        },
+        "start": "2026-10-16",
+        "year": 2026,
+        "datePrecision": "day",
+        "sourceUrl": "https://si.se/en/apply/scholarships/swedish-institute-scholarships-for-global-professionals/",
+        "sourceLabel": {
+          "id": "Swedish Institute",
+          "en": "Swedish Institute"
+        },
+        "checkedAt": "2026-12-03",
+        "note": {
+          "id": "Daftar ke program master eligible melalui University Admissions terlebih dahulu. Ini bukan periode pengajuan beasiswa SI.",
+          "en": "Apply to eligible master’s programmes through University Admissions first. This is not the SI scholarship application window."
+        },
+        "end": "2027-01-15"
+      }
+    },
+    {
+      "target": "si-global-professionals",
+      "provider": "swedish-institute",
+      "round": "2027",
+      "record": {
+        "id": "si-scholarship-2027",
+        "programId": "si-global-professionals",
+        "kind": "official",
+        "title": {
+          "id": "SI Global Professionals — aplikasi beasiswa",
+          "en": "SI Global Professionals — scholarship applications"
+        },
+        "start": "2027-02-08",
+        "year": 2027,
+        "datePrecision": "day",
+        "sourceUrl": "https://si.se/en/apply/scholarships/swedish-institute-scholarships-for-global-professionals/",
+        "sourceLabel": {
+          "id": "Swedish Institute",
+          "en": "Swedish Institute"
+        },
+        "checkedAt": "2026-12-03",
+        "note": {
+          "id": "Portal beasiswa tutup 14.59 CET pada 24 Februari 2027. Aplikasi master memiliki jadwal terpisah.",
+          "en": "The scholarship portal closes at 14:59 CET on 24 February 2027. Master’s applications have a separate schedule."
+        },
+        "end": "2027-02-24"
+      }
+    },
+    {
+      "target": "manaaki",
+      "provider": "education-new-zealand",
+      "round": "2027",
+      "record": {
+        "id": "manaaki-2027",
+        "programId": "manaaki",
+        "kind": "official",
+        "title": {
+          "id": "Manaaki — periode portal 2027",
+          "en": "Manaaki — 2027 portal window"
+        },
+        "start": "2027-03-01",
+        "year": 2027,
+        "datePrecision": "day",
+        "sourceUrl": "https://www.nzscholarships.govt.nz/international-tertiary-students/",
+        "sourceLabel": {
+          "id": "Education New Zealand",
+          "en": "Education New Zealand"
+        },
+        "checkedAt": "2026-12-03",
+        "note": {
+          "id": "Jendela portal tersurat pada sumber resmi. Konfirmasi kelayakan negara, jenjang, dan tahun mulai studi di panduan.",
+          "en": "The official source explicitly states this portal window. Confirm country eligibility, degree level and study-start year in the guide."
+        },
+        "end": "2027-03-31"
+      }
+    },
+    {
+      "target": "taiwan-icdf",
+      "provider": "taiwan-icdf-provider",
+      "round": "2027",
+      "record": {
+        "id": "taiwan-icdf-2027",
+        "programId": "taiwan-icdf",
+        "kind": "official",
+        "title": {
+          "id": "TaiwanICDF 2027 — aplikasi",
+          "en": "TaiwanICDF 2027 — applications"
+        },
+        "start": "2026-12-01",
+        "year": 2026,
+        "datePrecision": "day",
+        "sourceUrl": "https://www.icdf.org.tw/wSite/ct?ctNode=31562&mp=3&xItem=12505",
+        "sourceLabel": {
+          "id": "TaiwanICDF",
+          "en": "TaiwanICDF"
+        },
+        "checkedAt": "2026-12-03",
+        "note": {
+          "id": "Aplikasi kampus mitra dan daftar program/negara eligible tetap harus diperiksa terpisah.",
+          "en": "Partner-university applications and eligible country/programme lists must still be checked separately."
+        },
+        "end": "2027-03-15"
+      }
+    },
+    {
+      "target": "kaist-undergraduate",
+      "provider": "uni-kaist",
+      "review": "Estimate from prior years; no confirmed Round.",
+      "record": {
+        "id": "pdf-kaist-fall-jan",
+        "programId": "kaist-undergraduate",
+        "kind": "reference",
+        "title": {
+          "id": "KAIST — referensi intake musim gugur",
+          "en": "KAIST — autumn-intake reference"
+        },
+        "months": [
+          1
+        ],
+        "year": 2026,
+        "datePrecision": "month",
+        "sourceUrl": "",
+        "sourceLabel": {
+          "id": "Kalender Beasiswa 2026 · dokumen unggahan",
+          "en": "2026 Scholarship Calendar · uploaded document"
+        },
+        "sourcePage": 2,
+        "checkedAt": "2026-12-03",
+        "note": {
+          "id": "Referensi bulan dari PDF, bukan jadwal resmi terverifikasi. Dokumen menggunakan informasi/estimasi tahun sebelumnya; jangan dipakai sebagai tenggat pendaftaran. ",
+          "en": "Month reference from the PDF, not a verified official schedule. The document uses prior-year information/estimates; do not treat it as an application deadline. "
+        }
+      }
+    },
+    {
+      "target": "stipendium-hungaricum",
+      "provider": "tempus-public-foundation",
+      "review": "Estimate from prior years; no confirmed Round.",
+      "record": {
+        "id": "pdf-stipendium-jan",
+        "programId": "stipendium-hungaricum",
+        "kind": "reference",
+        "title": {
+          "id": "Stipendium Hungaricum — referensi bulan",
+          "en": "Stipendium Hungaricum — month reference"
+        },
+        "months": [
+          1
+        ],
+        "year": 2026,
+        "datePrecision": "month",
+        "sourceUrl": "",
+        "sourceLabel": {
+          "id": "Kalender Beasiswa 2026 · dokumen unggahan",
+          "en": "2026 Scholarship Calendar · uploaded document"
+        },
+        "sourcePage": 2,
+        "checkedAt": "2026-12-03",
+        "note": {
+          "id": "Referensi bulan dari PDF, bukan jadwal resmi terverifikasi. Dokumen menggunakan informasi/estimasi tahun sebelumnya; jangan dipakai sebagai tenggat pendaftaran. ",
+          "en": "Month reference from the PDF, not a verified official schedule. The document uses prior-year information/estimates; do not treat it as an application deadline. "
+        }
+      }
+    },
+    {
+      "target": "si-global-professionals",
+      "provider": "swedish-institute",
+      "review": "Estimate from prior years; no confirmed Round.",
+      "record": {
+        "id": "pdf-si-jan",
+        "programId": "si-global-professionals",
+        "kind": "reference",
+        "title": {
+          "id": "Swedish Institute — referensi Januari",
+          "en": "Swedish Institute — January reference"
+        },
+        "months": [
+          1
+        ],
+        "year": 2026,
+        "datePrecision": "month",
+        "sourceUrl": "",
+        "sourceLabel": {
+          "id": "Kalender Beasiswa 2026 · dokumen unggahan",
+          "en": "2026 Scholarship Calendar · uploaded document"
+        },
+        "sourcePage": 2,
+        "checkedAt": "2026-12-03",
+        "note": {
+          "id": "Referensi bulan dari PDF, bukan jadwal resmi terverifikasi. Dokumen menggunakan informasi/estimasi tahun sebelumnya; jangan dipakai sebagai tenggat pendaftaran. Jadwal aplikasi master dan beasiswa SI berbeda.",
+          "en": "Month reference from the PDF, not a verified official schedule. The document uses prior-year information/estimates; do not treat it as an application deadline. Master’s and SI scholarship application schedules differ."
+        }
+      }
+    },
+    {
+      "target": "fulbright-masters",
+      "provider": "aminef",
+      "review": "Estimate from prior years; no confirmed Round.",
+      "record": {
+        "id": "pdf-fulbright-masters-feb",
+        "programId": "fulbright-masters",
+        "kind": "reference",
+        "title": {
+          "id": "Fulbright Master — referensi bulan",
+          "en": "Fulbright Master’s — month reference"
+        },
+        "months": [
+          2
+        ],
+        "year": 2026,
+        "datePrecision": "month",
+        "sourceUrl": "",
+        "sourceLabel": {
+          "id": "Kalender Beasiswa 2026 · dokumen unggahan",
+          "en": "2026 Scholarship Calendar · uploaded document"
+        },
+        "sourcePage": 3,
+        "checkedAt": "2026-12-03",
+        "note": {
+          "id": "Referensi bulan dari PDF, bukan jadwal resmi terverifikasi. Dokumen menggunakan informasi/estimasi tahun sebelumnya; jangan dipakai sebagai tenggat pendaftaran. ",
+          "en": "Month reference from the PDF, not a verified official schedule. The document uses prior-year information/estimates; do not treat it as an application deadline. "
+        }
+      }
+    },
+    {
+      "target": "fulbright-phd",
+      "provider": "aminef",
+      "review": "Estimate from prior years; no confirmed Round.",
+      "record": {
+        "id": "pdf-fulbright-phd-feb",
+        "programId": "fulbright-phd",
+        "kind": "reference",
+        "title": {
+          "id": "Fulbright PhD — referensi bulan",
+          "en": "Fulbright PhD — month reference"
+        },
+        "months": [
+          2
+        ],
+        "year": 2026,
+        "datePrecision": "month",
+        "sourceUrl": "",
+        "sourceLabel": {
+          "id": "Kalender Beasiswa 2026 · dokumen unggahan",
+          "en": "2026 Scholarship Calendar · uploaded document"
+        },
+        "sourcePage": 3,
+        "checkedAt": "2026-12-03",
+        "note": {
+          "id": "Referensi bulan dari PDF, bukan jadwal resmi terverifikasi. Dokumen menggunakan informasi/estimasi tahun sebelumnya; jangan dipakai sebagai tenggat pendaftaran. ",
+          "en": "Month reference from the PDF, not a verified official schedule. The document uses prior-year information/estimates; do not treat it as an application deadline. "
+        }
+      }
+    },
+    {
+      "target": "lpdp",
+      "provider": "lpdp-provider",
+      "review": "Estimate from prior years; no confirmed Round.",
+      "record": {
+        "id": "pdf-lpdp-first-feb",
+        "programId": "lpdp",
+        "kind": "reference",
+        "title": {
+          "id": "LPDP tahap 1 — referensi bulan",
+          "en": "LPDP round 1 — month reference"
+        },
+        "months": [
+          2
+        ],
+        "year": 2026,
+        "datePrecision": "month",
+        "sourceUrl": "",
+        "sourceLabel": {
+          "id": "Kalender Beasiswa 2026 · dokumen unggahan",
+          "en": "2026 Scholarship Calendar · uploaded document"
+        },
+        "sourcePage": 3,
+        "checkedAt": "2026-12-03",
+        "note": {
+          "id": "Referensi bulan dari PDF, bukan jadwal resmi terverifikasi. Dokumen menggunakan informasi/estimasi tahun sebelumnya; jangan dipakai sebagai tenggat pendaftaran. ",
+          "en": "Month reference from the PDF, not a verified official schedule. The document uses prior-year information/estimates; do not treat it as an application deadline. "
+        }
+      }
+    },
+    {
+      "target": "turkiye",
+      "provider": "turkiye-scholarships",
+      "review": "Estimate from prior years; no confirmed Round.",
+      "record": {
+        "id": "pdf-turkiye-feb",
+        "programId": "turkiye",
+        "kind": "reference",
+        "title": {
+          "id": "Türkiye Scholarships — referensi bulan",
+          "en": "Türkiye Scholarships — month reference"
+        },
+        "months": [
+          2
+        ],
+        "year": 2026,
+        "datePrecision": "month",
+        "sourceUrl": "",
+        "sourceLabel": {
+          "id": "Kalender Beasiswa 2026 · dokumen unggahan",
+          "en": "2026 Scholarship Calendar · uploaded document"
+        },
+        "sourcePage": 3,
+        "checkedAt": "2026-12-03",
+        "note": {
+          "id": "Referensi bulan dari PDF, bukan jadwal resmi terverifikasi. Dokumen menggunakan informasi/estimasi tahun sebelumnya; jangan dipakai sebagai tenggat pendaftaran. ",
+          "en": "Month reference from the PDF, not a verified official schedule. The document uses prior-year information/estimates; do not treat it as an application deadline. "
+        }
+      }
+    },
+    {
+      "target": "chinese-government-scholarship",
+      "provider": "china-scholarship-council",
+      "review": "Estimate from prior years; no confirmed Round.",
+      "record": {
+        "id": "pdf-csc-feb",
+        "programId": "csc",
+        "kind": "reference",
+        "title": {
+          "id": "Chinese Government Scholarship — referensi bulan",
+          "en": "Chinese Government Scholarship — month reference"
+        },
+        "months": [
+          2
+        ],
+        "year": 2026,
+        "datePrecision": "month",
+        "sourceUrl": "",
+        "sourceLabel": {
+          "id": "Kalender Beasiswa 2026 · dokumen unggahan",
+          "en": "2026 Scholarship Calendar · uploaded document"
+        },
+        "sourcePage": 3,
+        "checkedAt": "2026-12-03",
+        "note": {
+          "id": "Referensi bulan dari PDF, bukan jadwal resmi terverifikasi. Dokumen menggunakan informasi/estimasi tahun sebelumnya; jangan dipakai sebagai tenggat pendaftaran. Jalur kedutaan dan universitas memiliki jadwal berbeda.",
+          "en": "Month reference from the PDF, not a verified official schedule. The document uses prior-year information/estimates; do not treat it as an application deadline. Embassy and university routes have different schedules."
+        }
+      }
+    },
+    {
+      "target": "manaaki",
+      "provider": "education-new-zealand",
+      "review": "Estimate from prior years; no confirmed Round.",
+      "record": {
+        "id": "pdf-manaaki-feb",
+        "programId": "manaaki",
+        "kind": "reference",
+        "title": {
+          "id": "Manaaki — referensi Februari dari PDF",
+          "en": "Manaaki — PDF February reference"
+        },
+        "months": [
+          2
+        ],
+        "year": 2026,
+        "datePrecision": "month",
+        "sourceUrl": "",
+        "sourceLabel": {
+          "id": "Kalender Beasiswa 2026 · dokumen unggahan",
+          "en": "2026 Scholarship Calendar · uploaded document"
+        },
+        "sourcePage": 3,
+        "checkedAt": "2026-12-03",
+        "note": {
+          "id": "Referensi bulan dari PDF, bukan jadwal resmi terverifikasi. Dokumen menggunakan informasi/estimasi tahun sebelumnya; jangan dipakai sebagai tenggat pendaftaran. Referensi lama ini tidak menggantikan jadwal resmi 2027.",
+          "en": "Month reference from the PDF, not a verified official schedule. The document uses prior-year information/estimates; do not treat it as an application deadline. This old reference does not replace the official 2027 schedule."
+        }
+      }
+    },
+    {
+      "target": "gks",
+      "provider": "niied",
+      "review": "Estimate from prior years; no confirmed Round.",
+      "record": {
+        "id": "pdf-gks-graduate-feb",
+        "programId": "gks",
+        "kind": "reference",
+        "title": {
+          "id": "GKS graduate — referensi jalur kedutaan",
+          "en": "GKS graduate — embassy-track reference"
+        },
+        "months": [
+          2
+        ],
+        "year": 2026,
+        "datePrecision": "month",
+        "sourceUrl": "",
+        "sourceLabel": {
+          "id": "Kalender Beasiswa 2026 · dokumen unggahan",
+          "en": "2026 Scholarship Calendar · uploaded document"
+        },
+        "sourcePage": 3,
+        "checkedAt": "2026-12-03",
+        "note": {
+          "id": "Referensi bulan dari PDF, bukan jadwal resmi terverifikasi. Dokumen menggunakan informasi/estimasi tahun sebelumnya; jangan dipakai sebagai tenggat pendaftaran. PDF menyebut jalur kedutaan GKS-G 2025.",
+          "en": "Month reference from the PDF, not a verified official schedule. The document uses prior-year information/estimates; do not treat it as an application deadline. The PDF explicitly refers to the 2025 GKS graduate embassy track."
+        }
+      }
+    },
+    {
+      "target": "goi-ies",
+      "provider": "higher-education-authority",
+      "review": "Estimate from prior years; no confirmed Round.",
+      "record": {
+        "id": "pdf-goi-march",
+        "programId": "goi-ies",
+        "kind": "reference",
+        "title": {
+          "id": "Government of Ireland — referensi bulan",
+          "en": "Government of Ireland — month reference"
+        },
+        "months": [
+          3
+        ],
+        "year": 2026,
+        "datePrecision": "month",
+        "sourceUrl": "",
+        "sourceLabel": {
+          "id": "Kalender Beasiswa 2026 · dokumen unggahan",
+          "en": "2026 Scholarship Calendar · uploaded document"
+        },
+        "sourcePage": 5,
+        "checkedAt": "2026-12-03",
+        "note": {
+          "id": "Referensi bulan dari PDF, bukan jadwal resmi terverifikasi. Dokumen menggunakan informasi/estimasi tahun sebelumnya; jangan dipakai sebagai tenggat pendaftaran. ",
+          "en": "Month reference from the PDF, not a verified official schedule. The document uses prior-year information/estimates; do not treat it as an application deadline. "
+        }
+      }
+    },
+    {
+      "target": "taiwan-icdf",
+      "provider": "taiwan-icdf-provider",
+      "review": "Estimate from prior years; no confirmed Round.",
+      "record": {
+        "id": "pdf-taiwan-icdf-march",
+        "programId": "taiwan-icdf",
+        "kind": "reference",
+        "title": {
+          "id": "TaiwanICDF — referensi bulan",
+          "en": "TaiwanICDF — month reference"
+        },
+        "months": [
+          3
+        ],
+        "year": 2026,
+        "datePrecision": "month",
+        "sourceUrl": "",
+        "sourceLabel": {
+          "id": "Kalender Beasiswa 2026 · dokumen unggahan",
+          "en": "2026 Scholarship Calendar · uploaded document"
+        },
+        "sourcePage": 5,
+        "checkedAt": "2026-12-03",
+        "note": {
+          "id": "Referensi bulan dari PDF, bukan jadwal resmi terverifikasi. Dokumen menggunakan informasi/estimasi tahun sebelumnya; jangan dipakai sebagai tenggat pendaftaran. ",
+          "en": "Month reference from the PDF, not a verified official schedule. The document uses prior-year information/estimates; do not treat it as an application deadline. "
+        }
+      }
+    },
+    {
+      "target": "taiwan-moe",
+      "provider": "taiwan-ministry-education",
+      "review": "Estimate from prior years; no confirmed Round.",
+      "record": {
+        "id": "pdf-taiwan-moe-march",
+        "programId": "taiwan-moe",
+        "kind": "reference",
+        "title": {
+          "id": "MOE Taiwan — referensi bulan",
+          "en": "MOE Taiwan — month reference"
+        },
+        "months": [
+          3
+        ],
+        "year": 2026,
+        "datePrecision": "month",
+        "sourceUrl": "",
+        "sourceLabel": {
+          "id": "Kalender Beasiswa 2026 · dokumen unggahan",
+          "en": "2026 Scholarship Calendar · uploaded document"
+        },
+        "sourcePage": 5,
+        "checkedAt": "2026-12-03",
+        "note": {
+          "id": "Referensi bulan dari PDF, bukan jadwal resmi terverifikasi. Dokumen menggunakan informasi/estimasi tahun sebelumnya; jangan dipakai sebagai tenggat pendaftaran. ",
+          "en": "Month reference from the PDF, not a verified official schedule. The document uses prior-year information/estimates; do not treat it as an application deadline. "
+        }
+      }
+    },
+    {
+      "target": "australia-awards",
+      "provider": "australian-government",
+      "review": "Estimate from prior years; no confirmed Round.",
+      "record": {
+        "id": "pdf-australia-awards-april",
+        "programId": "australia-awards",
+        "kind": "reference",
+        "title": {
+          "id": "Australia Awards — referensi bulan",
+          "en": "Australia Awards — month reference"
+        },
+        "months": [
+          4
+        ],
+        "year": 2026,
+        "datePrecision": "month",
+        "sourceUrl": "",
+        "sourceLabel": {
+          "id": "Kalender Beasiswa 2026 · dokumen unggahan",
+          "en": "2026 Scholarship Calendar · uploaded document"
+        },
+        "sourcePage": 6,
+        "checkedAt": "2026-12-03",
+        "note": {
+          "id": "Referensi bulan dari PDF, bukan jadwal resmi terverifikasi. Dokumen menggunakan informasi/estimasi tahun sebelumnya; jangan dipakai sebagai tenggat pendaftaran. ",
+          "en": "Month reference from the PDF, not a verified official schedule. The document uses prior-year information/estimates; do not treat it as an application deadline. "
+        }
+      }
+    },
+    {
+      "target": "mext",
+      "provider": "mext-provider",
+      "review": "Estimate from prior years; no confirmed Round.",
+      "record": {
+        "id": "pdf-mext-may",
+        "programId": "mext",
+        "kind": "reference",
+        "title": {
+          "id": "MEXT — referensi bulan Mei",
+          "en": "MEXT — May reference"
+        },
+        "months": [
+          5
+        ],
+        "year": 2026,
+        "datePrecision": "month",
+        "sourceUrl": "",
+        "sourceLabel": {
+          "id": "Kalender Beasiswa 2026 · dokumen unggahan",
+          "en": "2026 Scholarship Calendar · uploaded document"
+        },
+        "sourcePage": 8,
+        "checkedAt": "2026-12-03",
+        "note": {
+          "id": "Referensi bulan dari PDF, bukan jadwal resmi terverifikasi. Dokumen menggunakan informasi/estimasi tahun sebelumnya; jangan dipakai sebagai tenggat pendaftaran. ",
+          "en": "Month reference from the PDF, not a verified official schedule. The document uses prior-year information/estimates; do not treat it as an application deadline. "
+        }
+      }
+    },
+    {
+      "target": "singa",
+      "provider": "astar",
+      "review": "Estimate from prior years; no confirmed Round.",
+      "record": {
+        "id": "pdf-singa-june",
+        "programId": "singa",
+        "kind": "reference",
+        "title": {
+          "id": "SINGA — referensi bulan Juni",
+          "en": "SINGA — June reference"
+        },
+        "months": [
+          6
+        ],
+        "year": 2026,
+        "datePrecision": "month",
+        "sourceUrl": "",
+        "sourceLabel": {
+          "id": "Kalender Beasiswa 2026 · dokumen unggahan",
+          "en": "2026 Scholarship Calendar · uploaded document"
+        },
+        "sourcePage": 10,
+        "checkedAt": "2026-12-03",
+        "note": {
+          "id": "Referensi bulan dari PDF, bukan jadwal resmi terverifikasi. Dokumen menggunakan informasi/estimasi tahun sebelumnya; jangan dipakai sebagai tenggat pendaftaran. ",
+          "en": "Month reference from the PDF, not a verified official schedule. The document uses prior-year information/estimates; do not treat it as an application deadline. "
+        }
+      }
+    },
+    {
+      "target": "lpdp",
+      "provider": "lpdp-provider",
+      "review": "Estimate from prior years; no confirmed Round.",
+      "record": {
+        "id": "pdf-lpdp-second-july",
+        "programId": "lpdp",
+        "kind": "reference",
+        "title": {
+          "id": "LPDP tahap 2 — referensi bulan",
+          "en": "LPDP round 2 — month reference"
+        },
+        "months": [
+          7
+        ],
+        "year": 2026,
+        "datePrecision": "month",
+        "sourceUrl": "",
+        "sourceLabel": {
+          "id": "Kalender Beasiswa 2026 · dokumen unggahan",
+          "en": "2026 Scholarship Calendar · uploaded document"
+        },
+        "sourcePage": 11,
+        "checkedAt": "2026-12-03",
+        "note": {
+          "id": "Referensi bulan dari PDF, bukan jadwal resmi terverifikasi. Dokumen menggunakan informasi/estimasi tahun sebelumnya; jangan dipakai sebagai tenggat pendaftaran. ",
+          "en": "Month reference from the PDF, not a verified official schedule. The document uses prior-year information/estimates; do not treat it as an application deadline. "
+        }
+      }
+    },
+    {
+      "target": "mext",
+      "provider": "mext-provider",
+      "review": "Estimate from prior years; no confirmed Round.",
+      "record": {
+        "id": "pdf-mext-tokyo-august",
+        "programId": "mext",
+        "kind": "reference",
+        "title": {
+          "id": "MEXT UTokyo Engineering — referensi bulan",
+          "en": "MEXT UTokyo Engineering — month reference"
+        },
+        "months": [
+          8
+        ],
+        "year": 2026,
+        "datePrecision": "month",
+        "sourceUrl": "",
+        "sourceLabel": {
+          "id": "Kalender Beasiswa 2026 · dokumen unggahan",
+          "en": "2026 Scholarship Calendar · uploaded document"
+        },
+        "sourcePage": 13,
+        "checkedAt": "2026-12-03",
+        "note": {
+          "id": "Referensi bulan dari PDF, bukan jadwal resmi terverifikasi. Dokumen menggunakan informasi/estimasi tahun sebelumnya; jangan dipakai sebagai tenggat pendaftaran. Entri khusus University of Tokyo, Multidisciplinary Engineering; bukan jadwal semua jalur MEXT.",
+          "en": "Month reference from the PDF, not a verified official schedule. The document uses prior-year information/estimates; do not treat it as an application deadline. Specific to University of Tokyo Multidisciplinary Engineering; not a schedule for every MEXT route."
+        }
+      }
+    },
+    {
+      "target": "kaist-undergraduate",
+      "provider": "uni-kaist",
+      "review": "Estimate from prior years; no confirmed Round.",
+      "record": {
+        "id": "pdf-kaist-spring-sept",
+        "programId": "kaist-undergraduate",
+        "kind": "reference",
+        "title": {
+          "id": "KAIST — referensi intake musim semi",
+          "en": "KAIST — spring-intake reference"
+        },
+        "months": [
+          9
+        ],
+        "year": 2026,
+        "datePrecision": "month",
+        "sourceUrl": "",
+        "sourceLabel": {
+          "id": "Kalender Beasiswa 2026 · dokumen unggahan",
+          "en": "2026 Scholarship Calendar · uploaded document"
+        },
+        "sourcePage": 14,
+        "checkedAt": "2026-12-03",
+        "note": {
+          "id": "Referensi bulan dari PDF, bukan jadwal resmi terverifikasi. Dokumen menggunakan informasi/estimasi tahun sebelumnya; jangan dipakai sebagai tenggat pendaftaran. ",
+          "en": "Month reference from the PDF, not a verified official schedule. The document uses prior-year information/estimates; do not treat it as an application deadline. "
+        }
+      }
+    },
+    {
+      "target": "gks",
+      "provider": "niied",
+      "review": "Estimate from prior years; no confirmed Round.",
+      "record": {
+        "id": "pdf-gks-sept",
+        "programId": "gks",
+        "kind": "reference",
+        "title": {
+          "id": "GKS — referensi September",
+          "en": "GKS — September reference"
+        },
+        "months": [
+          9
+        ],
+        "year": 2026,
+        "datePrecision": "month",
+        "sourceUrl": "",
+        "sourceLabel": {
+          "id": "Kalender Beasiswa 2026 · dokumen unggahan",
+          "en": "2026 Scholarship Calendar · uploaded document"
+        },
+        "sourcePage": 14,
+        "checkedAt": "2026-12-03",
+        "note": {
+          "id": "Referensi bulan dari PDF, bukan jadwal resmi terverifikasi. Dokumen menggunakan informasi/estimasi tahun sebelumnya; jangan dipakai sebagai tenggat pendaftaran. Periksa apakah jalur dan jenjang yang dituju sesuai.",
+          "en": "Month reference from the PDF, not a verified official schedule. The document uses prior-year information/estimates; do not treat it as an application deadline. Check that the referenced route and degree level match your plans."
+        }
+      }
+    },
+    {
+      "target": "melbourne-research",
+      "provider": "melbourne-university",
+      "review": "Estimate from prior years; no confirmed Round.",
+      "record": {
+        "id": "pdf-melbourne-oct",
+        "programId": "melbourne-research",
+        "kind": "reference",
+        "title": {
+          "id": "Melbourne Graduate Research — referensi bulan",
+          "en": "Melbourne Graduate Research — month reference"
+        },
+        "months": [
+          10
+        ],
+        "year": 2026,
+        "datePrecision": "month",
+        "sourceUrl": "",
+        "sourceLabel": {
+          "id": "Kalender Beasiswa 2026 · dokumen unggahan",
+          "en": "2026 Scholarship Calendar · uploaded document"
+        },
+        "sourcePage": 16,
+        "checkedAt": "2026-12-03",
+        "note": {
+          "id": "Referensi bulan dari PDF, bukan jadwal resmi terverifikasi. Dokumen menggunakan informasi/estimasi tahun sebelumnya; jangan dipakai sebagai tenggat pendaftaran. Tenggat berbeda menurut program riset.",
+          "en": "Month reference from the PDF, not a verified official schedule. The document uses prior-year information/estimates; do not treat it as an application deadline. Deadlines vary by research programme."
+        }
+      }
+    },
+    {
+      "target": "chevening",
+      "provider": "fcdo",
+      "review": "Estimate from prior years; no confirmed Round.",
+      "record": {
+        "id": "pdf-chevening-oct",
+        "programId": "chevening",
+        "kind": "reference",
+        "title": {
+          "id": "Chevening — referensi bulan",
+          "en": "Chevening — month reference"
+        },
+        "months": [
+          10
+        ],
+        "year": 2026,
+        "datePrecision": "month",
+        "sourceUrl": "",
+        "sourceLabel": {
+          "id": "Kalender Beasiswa 2026 · dokumen unggahan",
+          "en": "2026 Scholarship Calendar · uploaded document"
+        },
+        "sourcePage": 16,
+        "checkedAt": "2026-12-03",
+        "note": {
+          "id": "Referensi bulan dari PDF, bukan jadwal resmi terverifikasi. Dokumen menggunakan informasi/estimasi tahun sebelumnya; jangan dipakai sebagai tenggat pendaftaran. ",
+          "en": "Month reference from the PDF, not a verified official schedule. The document uses prior-year information/estimates; do not treat it as an application deadline. "
+        }
+      }
+    },
+    {
+      "target": "knight-hennessy",
+      "provider": "uni-stanford-university",
+      "review": "Estimate from prior years; no confirmed Round.",
+      "record": {
+        "id": "pdf-khs-oct",
+        "programId": "knight-hennessy",
+        "kind": "reference",
+        "title": {
+          "id": "Knight-Hennessy — referensi bulan",
+          "en": "Knight-Hennessy — month reference"
+        },
+        "months": [
+          10
+        ],
+        "year": 2026,
+        "datePrecision": "month",
+        "sourceUrl": "",
+        "sourceLabel": {
+          "id": "Kalender Beasiswa 2026 · dokumen unggahan",
+          "en": "2026 Scholarship Calendar · uploaded document"
+        },
+        "sourcePage": 16,
+        "checkedAt": "2026-12-03",
+        "note": {
+          "id": "Referensi bulan dari PDF, bukan jadwal resmi terverifikasi. Dokumen menggunakan informasi/estimasi tahun sebelumnya; jangan dipakai sebagai tenggat pendaftaran. ",
+          "en": "Month reference from the PDF, not a verified official schedule. The document uses prior-year information/estimates; do not treat it as an application deadline. "
+        }
+      }
+    },
+    {
+      "target": "eth-esop",
+      "provider": "uni-eth-zurich",
+      "review": "Estimate from prior years; no confirmed Round.",
+      "record": {
+        "id": "pdf-eth-nov",
+        "programId": "eth-esop",
+        "kind": "reference",
+        "title": {
+          "id": "ETH ESOP — referensi bulan",
+          "en": "ETH ESOP — month reference"
+        },
+        "months": [
+          11
+        ],
+        "year": 2026,
+        "datePrecision": "month",
+        "sourceUrl": "",
+        "sourceLabel": {
+          "id": "Kalender Beasiswa 2026 · dokumen unggahan",
+          "en": "2026 Scholarship Calendar · uploaded document"
+        },
+        "sourcePage": 17,
+        "checkedAt": "2026-12-03",
+        "note": {
+          "id": "Referensi bulan dari PDF, bukan jadwal resmi terverifikasi. Dokumen menggunakan informasi/estimasi tahun sebelumnya; jangan dipakai sebagai tenggat pendaftaran. ",
+          "en": "Month reference from the PDF, not a verified official schedule. The document uses prior-year information/estimates; do not treat it as an application deadline. "
+        }
+      }
+    },
+    {
+      "target": "swiss-excellence",
+      "provider": "swiss-confederation",
+      "review": "Estimate from prior years; no confirmed Round.",
+      "record": {
+        "id": "pdf-swiss-dec",
+        "programId": "swiss-excellence",
+        "kind": "reference",
+        "title": {
+          "id": "Swiss Excellence PhD — referensi Indonesia",
+          "en": "Swiss Excellence PhD — Indonesia reference"
+        },
+        "months": [
+          12
+        ],
+        "year": 2026,
+        "datePrecision": "month",
+        "sourceUrl": "",
+        "sourceLabel": {
+          "id": "Kalender Beasiswa 2026 · dokumen unggahan",
+          "en": "2026 Scholarship Calendar · uploaded document"
+        },
+        "sourcePage": 18,
+        "checkedAt": "2026-12-03",
+        "note": {
+          "id": "Referensi bulan dari PDF, bukan jadwal resmi terverifikasi. Dokumen menggunakan informasi/estimasi tahun sebelumnya; jangan dipakai sebagai tenggat pendaftaran. ",
+          "en": "Month reference from the PDF, not a verified official schedule. The document uses prior-year information/estimates; do not treat it as an application deadline. "
+        }
+      }
+    }
+  ]
+}

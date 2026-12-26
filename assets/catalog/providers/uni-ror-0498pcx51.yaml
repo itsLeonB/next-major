@@ -1,0 +1,27 @@
+name: Taylor's University
+website: https://university.taylors.edu.my/
+country: malaysia
+description: Explore study options at Taylor's University in Subang Jaya, Malaysia. Check degree levels, requirements, fees and application dates with the university.
+verification:
+  status: unconfirmed
+  sourceUrls:
+    - https://github.com/Olcmyk/university-rankings-tracker/blob/main/2027%20QS%20World%20University%20Rankings%201.1%20(For%20qs.com).xlsx
+    - https://ror.org/0498pcx51
+    - https://university.taylors.edu.my/
+    - https://university.taylors.edu.my/content/dam/taylorsrevamp/university/homepage/header/taylors-university-logo-color-198x72.svg
+    - https://www.qs.com/insights/qs-world-university-rankings-2027-results-table-excel
+    - https://www.timeshighereducation.com/world-university-rankings/2027/world-ranking
+    - https://www.topuniversities.com/rankings-release-summaries/world-university-rankings-2027-release-summary
+    - https://www.topuniversities.com/student-info/choosing-university/worlds-top-100-universities
+    - https://www.topuniversities.com/world-university-rankings
+  officialSourceUrls:
+    - https://university.taylors.edu.my/
+logo: uni-ror-0498pcx51.webp
+university:
+  city: Subang Jaya
+  rankings:
+    - system: qs
+      rank: "272"
+      rankNumber: 272
+      year: 2027
+      source: https://www.topuniversities.com/world-university-rankings

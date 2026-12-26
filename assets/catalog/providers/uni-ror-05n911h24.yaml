@@ -1,0 +1,33 @@
+name: Technical University of Darmstadt
+website: https://www.tu-darmstadt.de
+country: germany
+description: Explore study options at Technical University of Darmstadt in Darmstadt, Germany. Check degree levels, requirements, fees and application dates with the university.
+verification:
+  status: unconfirmed
+  sourceUrls:
+    - https://github.com/Olcmyk/university-rankings-tracker/blob/main/2027%20QS%20World%20University%20Rankings%201.1%20(For%20qs.com).xlsx
+    - https://ror.org/05n911h24
+    - https://www.qs.com/insights/qs-world-university-rankings-2027-results-table-excel
+    - https://www.timeshighereducation.com/world-university-rankings/2027/world-ranking
+    - https://www.timeshighereducation.com/world-university-rankings/technical-university-darmstadt
+    - https://www.topuniversities.com/rankings-release-summaries/world-university-rankings-2027-release-summary
+    - https://www.topuniversities.com/student-info/choosing-university/worlds-top-100-universities
+    - https://www.topuniversities.com/world-university-rankings
+    - https://www.tu-darmstadt.de
+    - https://www.tu-darmstadt.de/media/resources/images_1/tu_logo_web_h120.svg
+  officialSourceUrls:
+    - https://www.tu-darmstadt.de
+logo: uni-ror-05n911h24.webp
+university:
+  city: Darmstadt
+  rankings:
+    - system: qs
+      rank: "250"
+      rankNumber: 250
+      year: 2027
+      source: https://www.topuniversities.com/world-university-rankings
+    - system: the
+      rank: =284
+      rankNumber: 284
+      year: 2027
+      source: https://www.timeshighereducation.com/world-university-rankings/technical-university-darmstadt

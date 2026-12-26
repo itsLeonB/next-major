@@ -1,0 +1,28 @@
+name: Macau University of Science and Technology
+website: https://www.must.edu.mo
+country: macao
+description: Explore study options at Macau University of Science and Technology in Macao, Macao. Check degree levels, requirements, fees and application dates with the university.
+verification:
+  status: unconfirmed
+  sourceUrls:
+    - https://github.com/Olcmyk/university-rankings-tracker/blob/main/2027%20QS%20World%20University%20Rankings%201.1%20(For%20qs.com).xlsx
+    - https://ror.org/03jqs2n27
+    - https://www.must.edu.mo
+    - https://www.qs.com/insights/qs-world-university-rankings-2027-results-table-excel
+    - https://www.timeshighereducation.com/cms-academic/sites/default/files/styles/medium/public/migrated_institution_logos/must_logo_image_0.jpg?itok=SmTUtAaH
+    - https://www.timeshighereducation.com/world-university-rankings/2027/world-ranking
+    - https://www.timeshighereducation.com/world-university-rankings/macau-university-science-and-technology
+    - https://www.topuniversities.com/rankings-release-summaries/world-university-rankings-2027-release-summary
+    - https://www.topuniversities.com/student-info/choosing-university/worlds-top-100-universities
+    - https://www.topuniversities.com/world-university-rankings
+  officialSourceUrls:
+    - https://www.must.edu.mo
+logo: uni-ror-03jqs2n27.webp
+university:
+  city: Macao
+  rankings:
+    - system: the
+      rank: =269
+      rankNumber: 269
+      year: 2027
+      source: https://www.timeshighereducation.com/world-university-rankings/macau-university-science-and-technology

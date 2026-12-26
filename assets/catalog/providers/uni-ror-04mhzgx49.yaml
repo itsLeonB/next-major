@@ -1,0 +1,33 @@
+name: Tel Aviv University
+website: https://english.tau.ac.il/
+country: israel
+description: Explore study options at Tel Aviv University in Tel Aviv, Israel. Check degree levels, requirements, fees and application dates with the university.
+verification:
+  status: unconfirmed
+  sourceUrls:
+    - https://english.tau.ac.il/
+    - https://english.tau.ac.il/sites/default/files/TAU_Logo_HomePage_Eng.png
+    - https://github.com/Olcmyk/university-rankings-tracker/blob/main/2027%20QS%20World%20University%20Rankings%201.1%20(For%20qs.com).xlsx
+    - https://ror.org/04mhzgx49
+    - https://www.qs.com/insights/qs-world-university-rankings-2027-results-table-excel
+    - https://www.timeshighereducation.com/world-university-rankings/2027/world-ranking
+    - https://www.timeshighereducation.com/world-university-rankings/tel-aviv-university
+    - https://www.topuniversities.com/rankings-release-summaries/world-university-rankings-2027-release-summary
+    - https://www.topuniversities.com/student-info/choosing-university/worlds-top-100-universities
+    - https://www.topuniversities.com/world-university-rankings
+  officialSourceUrls:
+    - https://english.tau.ac.il/
+logo: uni-ror-04mhzgx49.webp
+university:
+  city: Tel Aviv
+  rankings:
+    - system: qs
+      rank: "208"
+      rankNumber: 208
+      year: 2027
+      source: https://www.topuniversities.com/world-university-rankings
+    - system: the
+      rank: =209
+      rankNumber: 209
+      year: 2027
+      source: https://www.timeshighereducation.com/world-university-rankings/tel-aviv-university

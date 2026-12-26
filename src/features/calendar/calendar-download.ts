@@ -2,7 +2,7 @@ import type { PublicCalendarEvent } from '../../db/calendar.server';
 import type { PersonalDate } from './private-calendar';
 import { validDate } from './calendar-model';
 
-type OfficialDate = Pick<PublicCalendarEvent, 'kind' | 'id' | 'start' | 'end' | 'title' | 'note' | 'sourceUrl'> & { opportunity: { name: string } };
+type OfficialDate = Pick<PublicCalendarEvent, 'id' | 'start' | 'end' | 'title' | 'note' | 'sourceUrl'> & { kind: 'official' | 'reference'; opportunity: { name: string } };
 export type DownloadDate = OfficialDate | PersonalDate;
 // Catalog IDs join bounded source IDs and a field; encoded Milestone names have no length cap.
 const validID = (id: string) => /^[a-z0-9_-]{1,180}$/i.test(id) || /^catalog_[a-z0-9-]{1,180}_[a-z0-9-]{1,180}_[a-z0-9-]{0,180}_(?:[a-z0-9]{1,20}|milestone(?:[0-9a-f]{4})+)$/.test(id);
@@ -42,7 +42,7 @@ export function calendarICS(events: readonly DownloadDate[], now = new Date()) {
     const url = safeURL(personal ? event.url : event.sourceUrl);
     const description = (personal ? [event.title,event.note,event.plan ? `Linked plan: ${event.plan.source.name}` : '',url ? `Your link: ${url}` : '',timed ? 'Personal date set by you. Times use your local calendar time, not a verified application deadline.' : 'Personal date set by you. This is an all-day entry, not a verified application deadline.'] : [event.title,event.note,`Source: ${url}`,'Recheck the provider’s current announcement. All-day dates do not represent an exact closing time.']).filter(Boolean).join('\n');
     const id = personal && event.subtype === 'target' ? `personal-${event.plan!.opportunityId}` : event.id;
-    if (!validID(id)) continue;
+    if (personal && !/^[a-z0-9_-]{1,180}$/i.test(id)) continue;
     lines.push('BEGIN:VEVENT',`UID:nextmajor-calendar-${id}@nextmajor.local`,`DTSTAMP:${stamp}`,
       ...(timed ? [`DTSTART:${event.start.replaceAll('-','')}T${event.time.replace(':','')}00`,`DTEND:${event.end.replaceAll('-','')}T${event.endTime.replace(':','')}00`] : [`DTSTART;VALUE=DATE:${event.start.replaceAll('-','')}`,`DTEND;VALUE=DATE:${exclusiveEnd(event.end)}`]),
       `SUMMARY:${escapeICS(prefix + ': ' + name)}`,`DESCRIPTION:${escapeICS(description)}`,

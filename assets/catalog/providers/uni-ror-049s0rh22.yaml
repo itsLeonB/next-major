@@ -1,0 +1,33 @@
+name: Dartmouth College
+website: https://home.dartmouth.edu
+country: usa
+description: Explore study options at Dartmouth College in Hanover, United States. Check degree levels, requirements, fees and application dates with the university.
+verification:
+  status: unconfirmed
+  sourceUrls:
+    - https://github.com/Olcmyk/university-rankings-tracker/blob/main/2027%20QS%20World%20University%20Rankings%201.1%20(For%20qs.com).xlsx
+    - https://home.dartmouth.edu
+    - https://home.dartmouth.edu/themes/custom/darthome_2021/dist/images/touch-icons/apple-touch-icon-ipad-retina-152x152.png
+    - https://ror.org/049s0rh22
+    - https://www.qs.com/insights/qs-world-university-rankings-2027-results-table-excel
+    - https://www.timeshighereducation.com/world-university-rankings/2027/world-ranking
+    - https://www.timeshighereducation.com/world-university-rankings/dartmouth-college
+    - https://www.topuniversities.com/rankings-release-summaries/world-university-rankings-2027-release-summary
+    - https://www.topuniversities.com/student-info/choosing-university/worlds-top-100-universities
+    - https://www.topuniversities.com/world-university-rankings
+  officialSourceUrls:
+    - https://home.dartmouth.edu
+logo: uni-ror-049s0rh22.webp
+university:
+  city: Hanover
+  rankings:
+    - system: qs
+      rank: =270
+      rankNumber: 270
+      year: 2027
+      source: https://www.topuniversities.com/world-university-rankings
+    - system: the
+      rank: "167"
+      rankNumber: 167
+      year: 2027
+      source: https://www.timeshighereducation.com/world-university-rankings/dartmouth-college

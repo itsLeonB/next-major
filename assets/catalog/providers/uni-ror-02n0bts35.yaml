@@ -1,0 +1,28 @@
+name: Medical University of Graz
+website: https://www.medunigraz.at/
+country: austria
+description: Explore study options at Medical University of Graz in Graz, Austria. Check degree levels, requirements, fees and application dates with the university.
+verification:
+  status: unconfirmed
+  sourceUrls:
+    - https://github.com/Olcmyk/university-rankings-tracker/blob/main/2027%20QS%20World%20University%20Rankings%201.1%20(For%20qs.com).xlsx
+    - https://ror.org/02n0bts35
+    - https://www.medunigraz.at/
+    - https://www.medunigraz.at/_assets/a37ed37a70129c27440ed675b1cf1184/Images/logo-meduni-graz.svg
+    - https://www.qs.com/insights/qs-world-university-rankings-2027-results-table-excel
+    - https://www.timeshighereducation.com/world-university-rankings/2027/world-ranking
+    - https://www.timeshighereducation.com/world-university-rankings/medical-university-graz
+    - https://www.topuniversities.com/rankings-release-summaries/world-university-rankings-2027-release-summary
+    - https://www.topuniversities.com/student-info/choosing-university/worlds-top-100-universities
+    - https://www.topuniversities.com/world-university-rankings
+  officialSourceUrls:
+    - https://www.medunigraz.at/
+logo: uni-ror-02n0bts35.webp
+university:
+  city: Graz
+  rankings:
+    - system: the
+      rank: "221"
+      rankNumber: 221
+      year: 2027
+      source: https://www.timeshighereducation.com/world-university-rankings/medical-university-graz

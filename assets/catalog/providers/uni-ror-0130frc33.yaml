@@ -1,0 +1,33 @@
+name: University of North Carolina at Chapel Hill
+website: https://www.unc.edu
+country: usa
+description: Explore study options at University of North Carolina at Chapel Hill in Chapel Hill, United States. Check degree levels, requirements, fees and application dates with the university.
+verification:
+  status: unconfirmed
+  sourceUrls:
+    - https://github.com/Olcmyk/university-rankings-tracker/blob/main/2027%20QS%20World%20University%20Rankings%201.1%20(For%20qs.com).xlsx
+    - https://ror.org/0130frc33
+    - https://www.qs.com/insights/qs-world-university-rankings-2027-results-table-excel
+    - https://www.timeshighereducation.com/world-university-rankings/2027/world-ranking
+    - https://www.timeshighereducation.com/world-university-rankings/university-north-carolina-chapel-hill
+    - https://www.topuniversities.com/rankings-release-summaries/world-university-rankings-2027-release-summary
+    - https://www.topuniversities.com/student-info/choosing-university/worlds-top-100-universities
+    - https://www.topuniversities.com/world-university-rankings
+    - https://www.unc.edu
+    - https://www.unc.edu/wp-content/uploads/2025/11/cropped-CB_Background-Favicon-300x300.jpg
+  officialSourceUrls:
+    - https://www.unc.edu
+logo: uni-ror-0130frc33.webp
+university:
+  city: Chapel Hill
+  rankings:
+    - system: qs
+      rank: =158
+      rankNumber: 158
+      year: 2027
+      source: https://www.topuniversities.com/world-university-rankings
+    - system: the
+      rank: "85"
+      rankNumber: 85
+      year: 2027
+      source: https://www.timeshighereducation.com/world-university-rankings/university-north-carolina-chapel-hill

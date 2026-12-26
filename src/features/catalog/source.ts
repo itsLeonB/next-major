@@ -34,16 +34,18 @@ export const opportunitySource = z.looseObject({
     if (record[`${key}Rank`] && (!record[`${key}Year`] || !record[`${key}Source`] || !record[`${key}RankNumber`])) context.addIssue({ code: 'custom', message: `Incomplete ${key} ranking` });
   }
 });
-export const countrySource = z.looseObject({ name: z.string().min(1), en: z.string().min(1), tagline: z.string().optional(), taglineEn: z.string().optional(), alt: z.string().optional(), altEn: z.string().optional() });
-// Published cards need neither the legacy ranking nor the requirements list.
-export const publishedPlanSource = z.object({
-  id: sourceID, name: opportunitySource.shape.name, provider: z.string(), summary: z.string(),
-  countryID: z.string(), country: z.string(), type: opportunitySource.shape.type,
-  levels: opportunitySource.shape.levels, url: httpsURL,
-});
-export type PublishedPlanSource = z.infer<typeof publishedPlanSource>;
 export type OpportunitySource = z.infer<typeof opportunitySource>;
-export type CountrySource = z.infer<typeof countrySource>;
+export type PublicOpportunity = {
+  id: string; name: string; provider: string; type: 'university' | 'scholarship';
+  countryID: string; country: string; levels: ('S1' | 'S2' | 'S3')[];
+  funding: string; fundingTag: string; summary: string; cardSummary: string; requirements: string[];
+  studyType?: string; note?: string; url: string; logoLabel: string; logoPath: string; logoDark?: boolean;
+  city?: string; rankingAliases?: string[]; verifiedAt?: string;
+  qsRank?: string; qsRankNumber?: number; qsYear?: number; qsSource?: string;
+  theRank?: string; theRankNumber?: number; theYear?: number; theSource?: string;
+  catalog?: import('./yaml-source').CatalogEvidence;
+  catalogSummary?: import('./yaml-source').CatalogSummary;
+};
 export const catalogInput = z.strictObject({});
 export const catalogSearch = z.object({
   q: z.string().max(250).catch('').default(''), country: sourceID.or(z.literal('')).catch('').default(''),
@@ -53,6 +55,5 @@ export const catalogSearch = z.object({
   page: z.coerce.number().int().min(1).max(100_000).catch(1).default(1),
 });
 export type CatalogSearch = z.infer<typeof catalogSearch>;
-export const catalogReadInput = catalogInput.extend({ filters: catalogSearch });
 export const detailInput = catalogInput.extend({ id: sourceID });
 export const comparisonInput = catalogInput.extend({ ids: z.array(sourceID).min(2).max(3).refine(ids => new Set(ids).size === ids.length, 'Duplicate comparison ID') });

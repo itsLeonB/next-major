@@ -3,6 +3,7 @@ import { cp, mkdtemp, mkdir, readFile, readdir, rename, rm, symlink, writeFile }
 import { tmpdir } from 'node:os';
 import { join, resolve } from 'node:path';
 import { parse } from 'yaml';
+import { buildCatalog } from '../../scripts/build-catalog';
 import { roundSchedule } from '../../src/features/calendar/calendar-model';
 import { calendarICS } from '../../src/features/calendar/calendar-download';
 import type { ApplicationRound } from '../../src/features/catalog/yaml-source';
@@ -53,6 +54,54 @@ async function review(cwd: string, base: string, head: string, output: string) {
   const [stdout, stderr, code] = await Promise.all([new Response(child.stdout).text(), new Response(child.stderr).text(), child.exited]);
   return { code, stdout, stderr };
 }
+
+test('the deployed Catalog covers each reconciled identity once and only contains matched public assets', () => fixture(async (_, output) => {
+  expect((await build('assets/catalog', output)).code).toBe(0);
+  const index = await Bun.file(join(output, 'v1/discovery.json')).json();
+  const ids = new Set(index.entries.map((entry: { id: string }) => entry.id));
+  expect(ids.size).toBe(index.entries.length);
+  for (const report of ['universities', 'scholarships']) {
+    const { mappings } = await Bun.file('docs/research/catalog-archive/reports/' + report + '.json').json();
+    for (const { target } of mappings) expect(ids.has(target)).toBe(true);
+  }
+  expect(await readdir(output)).toEqual(['v1']);
+  expect((await readdir(join(output, 'v1'))).sort()).toEqual([index.version, 'discovery.json'].sort());
+  expect(await readdir(join(output, 'v1', index.version))).toHaveLength(ids.size);
+  const privateData = /"(studentId|initiatingSessionId|notes|targetDate|tasks|plans|awards|history|research|unexplainedLoss)":|pdf-csc-feb|manual-private/;
+  expect(JSON.stringify(index)).not.toMatch(privateData);
+  for (const { id, detailPath, card } of index.entries) {
+    expect(card.catalog).toBeUndefined();
+    expect(detailPath).toBe('/assets/catalog/v1/' + index.version + '/' + id + '.json');
+    const bytes = await readFile(join(output, 'v1', index.version, id + '.json'), 'utf8');
+    expect(bytes).not.toMatch(privateData);
+    expect(JSON.parse(bytes)).toMatchObject({ schemaVersion: index.schemaVersion, version: index.version, card: { id, name: card.name } });
+  }
+}));
+
+test('a misplaced YAML record blocks replacement of both discovery and detail assets', () => fixture(async (source, output) => {
+  expect((await build(source, output)).code).toBe(0);
+  const index = join(output, 'v1/discovery.json');
+  const before = await readFile(index, 'utf8');
+  const detail = join(output, 'v1', JSON.parse(before).version, 'chevening.json');
+  const original = await readFile(detail, 'utf8');
+  await writeFile(join(source, 'providers/fcdo.yaml'), JSON.stringify({ ...provider, name: 'Changed' }));
+  await writeFile(join(source, 'misplaced.yaml'), 'private: not a Catalog record');
+  expect((await build(source, output)).code).not.toBe(0);
+  expect(await readFile(index, 'utf8')).toBe(before);
+  expect(await readFile(detail, 'utf8')).toBe(original);
+
+  await rm(join(source, 'misplaced.yaml'));
+  await buildCatalog(source, output);
+  const corrected = JSON.parse(await readFile(index, 'utf8'));
+  expect(corrected.version).not.toBe(JSON.parse(before).version);
+  expect(corrected.entries[0].card.provider).toBe('Changed');
+  expect(await Bun.file(detail).exists()).toBe(false);
+  await rename(join(source, 'scholarships/chevening'), join(source, 'scholarships/replacement'));
+  await buildCatalog(source, output);
+  const retired = JSON.parse(await readFile(index, 'utf8'));
+  expect(retired.entries.map((entry: { id: string }) => entry.id)).toEqual(['replacement']);
+  expect(await Bun.file(join(output, 'v1', corrected.version, 'chevening.json')).exists()).toBe(false);
+}));
 
 test('reviews exact committed Catalog revisions, not misleading PR prose or the working tree', () => reviewFixture(async (root, output) => {
   const base = await commit(root, 'Known base');
@@ -529,7 +578,7 @@ test('shows full-Catalog validation errors without credentials or replacing a us
 
 const roundsFixture = 'tests/fixtures/catalog-rounds';
 async function publishRounds(source: string, output: string) {
-  expect(await build(source, output)).toEqual({ code: 0, stderr: '' });
+  await buildCatalog(source, output);
   const published = await files(output);
   expect(published['v1/discovery.json']).not.toContain('"rounds"');
   const { version } = JSON.parse(published['v1/discovery.json']!);
@@ -538,7 +587,7 @@ async function publishRounds(source: string, output: string) {
 
 test('keeps historical Round terms and scoped IDs when a later Round changes', () => fixture(async (source, output) => {
   await cp('assets/catalog/scholarships/commonwealth-masters', join(source, 'scholarships/commonwealth-masters'), { recursive: true });
-  await cp('assets/catalog/providers', join(source, 'providers'), { recursive: true });
+  for (const file of ['csc.yaml', 'fcdo.yaml', 'oxford-university.yaml']) await cp(join('assets/catalog/providers', file), join(source, 'providers', file));
   await cp('assets/catalog/admissions', join(source, 'admissions'), { recursive: true });
   await cp(roundsFixture, source, { recursive: true });
   const first = await publishRounds(source, output);
@@ -609,7 +658,7 @@ test('rejects duplicate, unannounced or invalid Rounds without replacing the las
   const round = { name: 'Award', officialExistenceSources: ['https://provider.example/announcement'], verification: provider.verification };
   const route = { id: 'embassy', name: 'Embassy', verification: provider.verification };
   await writeFile(join(path, 'award.yaml'), JSON.stringify(round));
-  expect((await build(source, output)).code).toBe(0);
+  await buildCatalog(source, output);
   const previous = await files(output);
   for (const [file, record] of [
     ['award.yml', round],
@@ -636,7 +685,7 @@ test('rejects duplicate, unannounced or invalid Rounds without replacing the las
     ['other.yaml', { ...round, applicationWindow: { opens: '2024-02', closes: '2024-01-31' } }],
   ] as const) {
     await writeFile(join(path, file), JSON.stringify(record));
-    expect((await build(source, output)).code).not.toBe(0);
+    await expect(buildCatalog(source, output)).rejects.toThrow();
     expect(await files(output)).toEqual(previous);
     await rm(join(path, file));
   }
@@ -766,7 +815,7 @@ test('publishes typed retained facts only when their content matches the owning 
   const writeProvider = (prior: unknown) => writeFile(join(source, 'providers/fcdo.yaml'), JSON.stringify({ ...provider, university,
     verification: disputed('university', prior, university, changed) }));
   await writeProvider(changed);
-  expect((await build(source, output)).code).not.toBe(0);
+  await expect(buildCatalog(source, output)).rejects.toThrow();
   await writeProvider(university);
   const round = { name: 'Award', officialExistenceSources: urls };
   for (const [field, actual, other] of [
@@ -783,14 +832,14 @@ test('publishes typed retained facts only when their content matches the owning 
       expect((await publishRounds(source, output)).rounds('chevening')[0].verification.conflicts[0].previousValue).toEqual(equivalent);
     }
     await write(other);
-    expect((await build(source, output)).code).not.toBe(0);
+    await expect(buildCatalog(source, output)).rejects.toThrow();
     await write(String(actual));
-    expect((await build(source, output)).code).not.toBe(0);
+    await expect(buildCatalog(source, output)).rejects.toThrow();
   }
   const documents = ['Passport'];
   await writeFile(join(dir, 'award.yaml'), JSON.stringify({ ...round, documents,
     verification: disputed('documents', documents, documents, documents) }));
-  expect((await build(source, output)).code).not.toBe(0);
+  await expect(buildCatalog(source, output)).rejects.toThrow();
 }));
 
 test('requires conflicting claims to match the disputed field even without a prior fact', () => fixture(async (source, output) => {
@@ -809,10 +858,10 @@ test('requires conflicting claims to match the disputed field even without a pri
   const timed = { date: day, time: '09:00', timeZone: 'Asia/Tokyo' };
   for (const other of ['2030-07', '2030-07-05', timed]) {
     await write('applicationWindow.closes', day, other);
-    expect((await build(source, output)).code).toBe(0);
+    await buildCatalog(source, output);
   }
   await write('studyIntake', timed, { ...timed, timeZone: 'UTC' });
-  expect((await build(source, output)).code).toBe(0);
+  await buildCatalog(source, output);
   const previous = await files(output);
   for (const [field, first, second] of [
     ['applicationWindow.closes', day, { date: day }], ['studyIntake', '2030', { date: '2030' }],
@@ -823,7 +872,7 @@ test('requires conflicting claims to match the disputed field even without a pri
     ['studyIntake', '2030', 'not a date'], ['constructor', 'A', 'B'], ['deadline', '2030', '2031'],
   ] as const) {
     await write(field, first, second);
-    expect((await build(source, output)).code).not.toBe(0);
+    await expect(buildCatalog(source, output)).rejects.toThrow();
     expect(await files(output)).toEqual(previous);
   }
 }));
@@ -900,14 +949,14 @@ test('publishes retained Round and Route dates only at their original precision,
   await write(round);
   expect((await publishRounds(source, output)).rounds('chevening')[0]).toMatchObject(round);
   await write({ ...round, verification: disputed('applicationWindow.opens', opens) });
-  expect((await build(source, output)).code).toBe(0);
+  await buildCatalog(source, output);
   for (const prior of [deadline.date, { ...deadline, time: '10:00' }, { ...deadline, timeZone: 'UTC' }]) {
     await write({ ...round, routes: [{ ...route, verification: disputed('deadline', prior) }] });
-    expect((await build(source, output)).code).not.toBe(0);
+    await expect(buildCatalog(source, output)).rejects.toThrow();
   }
   for (const field of ['applicationWindow.opens', 'applicationWindow.closes', 'applicationWindow.constructor']) {
     await write({ ...round, verification: disputed(field, '2030-06-01') });
-    expect((await build(source, output)).code).not.toBe(0);
+    await expect(buildCatalog(source, output)).rejects.toThrow();
   }
 }));
 
@@ -918,7 +967,7 @@ test('blocks replacement of retained facts on Providers, Opportunities, Rounds a
   const round = { name: 'Award', officialExistenceSources: urls, verification: provider.verification };
   const rounds = 'scholarships/chevening/rounds';
   await mkdir(join(source, rounds));
-  expect((await build(source, output)).code).toBe(0);
+  await buildCatalog(source, output);
   const previous = await files(output);
   for (const [file, record] of [
     ['providers/fcdo.yaml', { ...provider, verification: disputed('name', 'Former name') }],
@@ -931,7 +980,7 @@ test('blocks replacement of retained facts on Providers, Opportunities, Rounds a
   ] as const) {
     const path = join(source, file);
     await writeFile(path, JSON.stringify(record));
-    expect((await build(source, output)).code).not.toBe(0);
+    await expect(buildCatalog(source, output)).rejects.toThrow();
     expect(await files(output)).toEqual(previous);
     if (file.startsWith(rounds)) await rm(path);
     else await writeFile(path, JSON.stringify(file.startsWith('providers') ? provider : opportunity));

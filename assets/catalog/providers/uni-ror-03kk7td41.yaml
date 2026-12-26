@@ -1,0 +1,33 @@
+name: Cardiff University
+website: https://www.cardiff.ac.uk/
+country: uk
+description: Explore study options at Cardiff University in Cardiff, United Kingdom. Check degree levels, requirements, fees and application dates with the university.
+verification:
+  status: unconfirmed
+  sourceUrls:
+    - https://github.com/Olcmyk/university-rankings-tracker/blob/main/2027%20QS%20World%20University%20Rankings%201.1%20(For%20qs.com).xlsx
+    - https://ror.org/03kk7td41
+    - https://www.cardiff.ac.uk/
+    - https://www.google.com/s2/favicons?domain=www.cardiff.ac.uk&sz=128
+    - https://www.qs.com/insights/qs-world-university-rankings-2027-results-table-excel
+    - https://www.timeshighereducation.com/world-university-rankings/2027/world-ranking
+    - https://www.timeshighereducation.com/world-university-rankings/cardiff-university
+    - https://www.topuniversities.com/rankings-release-summaries/world-university-rankings-2027-release-summary
+    - https://www.topuniversities.com/student-info/choosing-university/worlds-top-100-universities
+    - https://www.topuniversities.com/world-university-rankings
+  officialSourceUrls:
+    - https://www.cardiff.ac.uk/
+logo: uni-ror-03kk7td41.webp
+university:
+  city: Cardiff
+  rankings:
+    - system: qs
+      rank: =179
+      rankNumber: 179
+      year: 2027
+      source: https://www.topuniversities.com/world-university-rankings
+    - system: the
+      rank: =257
+      rankNumber: 257
+      year: 2027
+      source: https://www.timeshighereducation.com/world-university-rankings/cardiff-university

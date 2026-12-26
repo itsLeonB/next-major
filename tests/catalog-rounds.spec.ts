@@ -50,6 +50,48 @@ for (const width of [390, 1440]) test('Round terms, Route deadlines and independ
   await expect(dialog).not.toContainText('Sample 2024 award');
 });
 
+test('Calendar keeps SI milestone dates distinct from the scholarship cutoff', async ({ page }) => {
+  await page.clock.install({ time: new Date('2027-01-10T05:00:00Z') });
+  await page.goto('/calendar?year=2027&month=1&opportunity=si-global-professionals');
+  const round = page.getByRole('region', { name: 'SI Global Professionals 2027' });
+  const prerequisite = page.getByRole('article', { name: 'SI — master’s application before scholarship' });
+  await expect(round).toContainText('Application status: Upcoming');
+  await expect(prerequisite).toContainText('Includes today');
+  await page.getByRole('button', { name: '10 Jan 2027, 1 dated events' }).click();
+  await expect(page.getByText('Dates for your selected day', { exact: true })).toBeVisible();
+  await expect(prerequisite.getByRole('button', { name: 'Download .ics' })).toBeEnabled();
+
+  await page.clock.setSystemTime(new Date('2027-02-24T13:57:00Z'));
+  await page.goto('/calendar?year=2027&month=2&opportunity=si-global-professionals');
+  await expect(round).toContainText('Application status: Open');
+  await page.clock.pauseAt(new Date('2027-02-24T13:58:00Z'));
+  await page.clock.fastForward(60_000);
+  await expect(round).toContainText('Application status: Closed');
+  const scholarship = page.getByRole('article', { name: 'SI Global Professionals — scholarship applications' });
+  await expect(scholarship).toContainText('14:59 CET');
+  await expect(scholarship).toContainText('Includes today');
+  await expect(scholarship).not.toContainText('Within application window');
+});
+
+test('Calendar keeps historical scholarship windows separate from prerequisites and PDF estimates', async ({ page }) => {
+  await page.clock.install({ time: new Date('2028-01-01T12:00:00Z') });
+  await page.goto('/explore?detail=si-global-professionals');
+  const round = page.getByRole('region', { name: 'SI Global Professionals 2027' });
+  await expect(round).toContainText('Application status: Closed');
+  await expect(round).toContainText('Application window: 2027-02-08 to 2027-02-24 14:59 CET');
+  await expect(round).toContainText('Last checked: 2026-12-03');
+  await expect(round).not.toContainText('Last successful official verification');
+  await page.goto('/calendar?year=2027&month=1&opportunity=si-global-professionals');
+  await page.getByRole('button', { name: '15 Jan 2027, 1 dated events', exact: true }).click();
+  await expect(round).toContainText('SI — master’s application before scholarship: 2026-10-16 to 2027-01-15');
+  await page.goto('/calendar?year=2027&month=2&opportunity=si-global-professionals');
+  await expect(page.getByRole('button', { name: '24 Feb 2027, 1 dated events', exact: true })).toBeVisible();
+  await expect(page.getByRole('button', { name: 'Download this month’s dates (.ics)' })).toBeEnabled();
+  await expect(page.getByRole('status').filter({ hasText: '1 dates and references' })).toBeVisible();
+  await page.goto('/calendar?year=2026&month=2&opportunity=chinese-government-scholarship');
+  await expect(page.getByText('No official dates or references for this selection.')).toBeVisible();
+});
+
 test('evidence link names include visible facts and hostnames', async ({ page }) => {
   await page.goto('/explore?detail=commonwealth-masters');
   const dialog = page.getByRole('dialog');
@@ -127,6 +169,10 @@ for (const path of ['/explore?detail=commonwealth-masters', '/calendar?opportuni
   test('published precision and live Tokyo boundaries in ' + path, async ({ page }) => {
     await page.clock.install({ time: new Date('2030-06-30T23:58:00Z') });
     await page.goto(path);
+    if (path.startsWith('/calendar')) {
+      await expect(page.getByRole('article', { name: 'Interviews' })).toBeVisible();
+      await page.getByRole('button', { name: 'Show full month', exact: true }).click();
+    }
     const round = page.getByRole('region', { name: 'Sample rolling award' });
     const disputed = page.getByRole('region', { name: 'Sample 2024 award' }).getByRole('region', { name: 'University', exact: true });
     await expect(disputed).toContainText('Application status: Unknown');

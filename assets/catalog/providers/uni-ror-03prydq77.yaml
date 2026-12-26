@@ -1,0 +1,33 @@
+name: University of Vienna
+website: https://www.univie.ac.at
+country: austria
+description: Explore study options at University of Vienna in Vienna, Austria. Check degree levels, requirements, fees and application dates with the university.
+verification:
+  status: unconfirmed
+  sourceUrls:
+    - https://github.com/Olcmyk/university-rankings-tracker/blob/main/2027%20QS%20World%20University%20Rankings%201.1%20(For%20qs.com).xlsx
+    - https://ror.org/03prydq77
+    - https://www.qs.com/insights/qs-world-university-rankings-2027-results-table-excel
+    - https://www.timeshighereducation.com/world-university-rankings/2027/world-ranking
+    - https://www.timeshighereducation.com/world-university-rankings/university-vienna
+    - https://www.topuniversities.com/rankings-release-summaries/world-university-rankings-2027-release-summary
+    - https://www.topuniversities.com/student-info/choosing-university/worlds-top-100-universities
+    - https://www.topuniversities.com/world-university-rankings
+    - https://www.univie.ac.at
+    - https://www.univie.ac.at/_assets/12d6b27de3745b4c3b247e6ea4f9bbcc/Images/Logos/univie.svg
+  officialSourceUrls:
+    - https://www.univie.ac.at
+logo: uni-ror-03prydq77.webp
+university:
+  city: Vienna
+  rankings:
+    - system: qs
+      rank: =140
+      rankNumber: 140
+      year: 2027
+      source: https://www.topuniversities.com/world-university-rankings
+    - system: the
+      rank: "95"
+      rankNumber: 95
+      year: 2027
+      source: https://www.timeshighereducation.com/world-university-rankings/university-vienna

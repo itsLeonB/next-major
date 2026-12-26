@@ -1,0 +1,28 @@
+name: IPB University
+website: https://ipb.ac.id/
+country: indonesia
+description: Explore study options at IPB University in Bogor, Indonesia. Check programmes, entry requirements, fees, and application dates on the university website.
+verification:
+  status: unconfirmed
+  sourceUrls:
+    - https://github.com/Olcmyk/university-rankings-tracker/blob/main/2027%20QS%20World%20University%20Rankings%201.1%20(For%20qs.com).xlsx
+    - https://ipb.ac.id/
+    - https://ror.org/05smgpd89
+    - https://www.qs.com/insights/qs-world-university-rankings-2027-results-table-excel
+    - https://www.timeshighereducation.com/world-university-rankings/2027/world-ranking
+    - https://www.topuniversities.com/rankings-release-summaries/world-university-rankings-2027-release-summary
+    - https://www.topuniversities.com/sites/default/files/profiles/logos/bogor-agricultural-university_704_large.jpg
+    - https://www.topuniversities.com/student-info/choosing-university/worlds-top-100-universities
+    - https://www.topuniversities.com/universities/ipb-university-aka-bogor-agricultural-university
+    - https://www.topuniversities.com/world-university-rankings
+  officialSourceUrls:
+    - https://ipb.ac.id/
+logo: qs-ipb-university-aka-bogor-agricultural-university.jpg
+university:
+  city: Bogor
+  rankings:
+    - system: qs
+      rank: =419
+      rankNumber: 419
+      year: 2027
+      source: https://www.topuniversities.com/universities/ipb-university-aka-bogor-agricultural-university

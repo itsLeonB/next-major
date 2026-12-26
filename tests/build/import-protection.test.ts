@@ -33,7 +33,7 @@ export const Route = createFileRoute('/discovery-probe.${suffix}')({ component: 
 }, 120_000);
 
 for (const [module, name, call] of [
-  ['db/catalog.server', 'readOpportunity', "readOpportunity('en')"],
+  ['features/catalog/static-catalog.server', 'readStaticOpportunity', "readStaticOpportunity('mext')"],
   ['db/calendar.server', 'readCalendar', "readCalendar('en')"],
   ['features/auth/session.server', 'readSession', 'readSession()'],
   ['features/plans/plans.server', 'listPlans', "listPlans('not-a-session')"],
@@ -43,7 +43,6 @@ for (const [module, name, call] of [
   ['db/tasks.store.server', 'selectTasks', "selectTasks(null as never, 'not-an-owner')"],
   ['db/personal-events.store.server', 'selectEvents', "selectEvents(null as never, 'not-an-owner')"],
   ['db/private-opportunities.store.server', 'createPrivate', "createPrivate(null as never, 'not-an-owner', null as never)"],
-  ['db/catalog-publication.server', 'publishCatalog', 'publishCatalog(null as never, [], {})'],
 ]) {
   test(`production build rejects the server-only browser import: ${module}`, async () => {
     await withBuildWorkspace(async root => {

@@ -3,10 +3,10 @@ import { test, expect, beforeAll, afterAll } from 'bun:test';
 import { mkdir, mkdtemp, cp, readFile, writeFile } from 'node:fs/promises';
 import { join } from 'node:path';
 import { getPlatformProxy } from 'wrangler';
-import { saveCatalogPlans, selectPlans, recordCheck, writeNotes, readProgress } from '../../src/db/plans.store.server';
+import { recordCheck, writeNotes, readProgress } from '../../src/db/plans.store.server';
+import { saveCatalogPlans, selectPlans } from './fixtures/static-plans';
 import { changePlanLifecycle } from '../../src/db/lifecycle.store.server';
 import { localDay } from '../../src/features/plans/lifecycle';
-import { importOpportunity } from '../../scripts/import-opportunity';
 import { seedPreRetirementCatalog } from './fixtures/pre-retirement-catalog';
 
 let proxy: Awaited<ReturnType<typeof getPlatformProxy<Env>>>;
@@ -28,7 +28,6 @@ beforeAll(async () => {
   await seedPreRetirementCatalog(db);
   await db.prepare("INSERT INTO plans (id, student_id, opportunity_id, last_source, logo_path, created_at) SELECT 'lifecycle-migration', 'migration', id, source, logo_path, '2026-07-01' FROM catalog_opportunities WHERE id = 'mext'").run();
   expect(migrate().exitCode).toBe(0);
-  await importOpportunity(db);
   expect((await selectPlans(db, 'migration'))[0]).toMatchObject({ targetDate: '', submittedAt: '', state: 'saved', archived: false });
   expect(migrate().exitCode).toBe(0);
 }, 60_000);
@@ -74,13 +73,11 @@ test('archive/restore preserves stable identity, notes, checks, dates and awards
   await changePlanLifecycle(db, 'archive', plan.id, { action: 'archive', archived: true });
   expect((await selectPlans(db, 'archive', plan.id))[0]).toEqual({ ...before, archived: true });
   expect(await readProgress(db, 'archive')).toMatchObject({ xp: 90, requirementsReviewed: false, submissionRecorded: false });
-  await db.prepare("DELETE FROM catalog_opportunities WHERE id = 'mext'").run();
   expect(await changePlanLifecycle(db, 'archive', plan.id, { action: 'archive', archived: false })).toEqual({ found: true, gained: 0 });
-  expect((await selectPlans(db, 'archive', plan.id))[0]).toMatchObject({ id: before.id, archived: false, state: 'submitted', notes: before.notes, notesVersion: before.notesVersion, checks: before.checks, progress: before.progress, targetDate: before.targetDate, submittedAt: before.submittedAt, awardedChecks: before.awardedChecks });
+  expect((await selectPlans(db, 'archive', plan.id, async () => undefined))[0]).toMatchObject({ unavailable: true, id: before.id, archived: false, state: 'submitted', notes: before.notes, notesVersion: before.notesVersion, checks: before.checks, progress: before.progress, targetDate: before.targetDate, submittedAt: before.submittedAt, awardedChecks: before.awardedChecks });
   expect((await saveCatalogPlans(db, 'archive', ['mext']))?.plans[0].id).toBe(plan.id);
   expect(await selectPlans(db, 'archive')).toHaveLength(1);
   expect(await readProgress(db, 'archive')).toMatchObject({ xp: 90, submissionRecorded: true });
-  await importOpportunity(db);
 });
 
 test('normal and comparison saves restore archived owned choices atomically without losing contents or farming awards', async () => {
@@ -101,15 +98,14 @@ test('normal and comparison saves restore archived owned choices atomically with
     expect(await selectPlans(db, owner)).toEqual([{ ...before, archived: true }]);
     expect(await readProgress(db, owner)).toMatchObject({ xp: 90, compared: false });
   } finally { await db.prepare('DROP TRIGGER fail_restore_award').run(); }
-  await db.prepare("UPDATE catalog_opportunities SET active=0 WHERE id='mext'").run();
-  try {
-    expect(await saveCatalogPlans(db, owner, ['mext', 'chevening'], true)).toMatchObject({ gained: 20, plans: [{ ...before, unavailable: true }, { opportunityId: 'chevening', archived: false }] });
-    await changePlanLifecycle(db, owner, plan.id, { action: 'archive', archived: true });
-    expect(await saveCatalogPlans(db, owner, ['mext', 'chevening'], true)).toMatchObject({ gained: 0, plans: [{ id: plan.id, archived: false }, { opportunityId: 'chevening' }] });
-    expect(await selectPlans(db, owner)).toHaveLength(2);
-    expect(await readProgress(db, owner)).toMatchObject({ xp: 110 });
-    expect(await saveCatalogPlans(db, 'resave-stranger', ['mext'])).toBeNull();
-  } finally { await importOpportunity(db); }
+  expect(await saveCatalogPlans(db, owner, ['mext', 'chevening'], true, async () => undefined)).toBeNull();
+  expect(await selectPlans(db, owner)).toEqual([{ ...before, archived: true }]);
+  expect(await saveCatalogPlans(db, owner, ['mext', 'chevening'], true)).toMatchObject({ gained: 20, plans: [before, { opportunityId: 'chevening', archived: false }] });
+  await changePlanLifecycle(db, owner, plan.id, { action: 'archive', archived: true });
+  expect(await saveCatalogPlans(db, owner, ['mext', 'chevening'], true)).toMatchObject({ gained: 0, plans: [{ id: plan.id, archived: false }, { opportunityId: 'chevening' }] });
+  expect(await selectPlans(db, owner)).toHaveLength(2);
+  expect(await readProgress(db, owner)).toMatchObject({ xp: 110 });
+  expect(await saveCatalogPlans(db, 'resave-stranger', ['mext'], false, async () => undefined)).toBeNull();
 });
 
 test('the persistence boundary rejects invalid dates, future submissions and every foreign-owner lifecycle write', async () => {

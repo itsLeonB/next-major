@@ -41,10 +41,10 @@ test.describe('touch login policy', () => {
       await expect(opener).toBeFocused();
       await page.goto(`/explore?lang=${lang}`);
       await catalogReady(page);
-      const detail = page.getByRole('article', { name: 'MEXT Scholarship', exact: true }).getByRole('button', { name: 'View details', exact: true });
+      const detail = page.getByRole('article', { name: 'ADB–Japan Scholarship Program', exact: true }).getByRole('button', { name: 'View details', exact: true });
       await detail.tap();
       const parent = page.getByRole('dialog');
-      await expect(parent.getByRole('heading', { name: 'MEXT Scholarship', exact: true })).toBeFocused();
+      await expect(parent.getByRole('heading', { name: 'ADB–Japan Scholarship Program', exact: true })).toBeFocused();
       await parent.evaluate(async element => { await Promise.all(element.getAnimations().map(animation => animation.finished)); });
       await page.clock.pauseAt(await page.evaluate(() => Date.now() + 1_000));
       const save = page.getByRole('button', { name: 'Save & start a plan', exact: true });

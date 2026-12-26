@@ -1,0 +1,33 @@
+name: University of Cologne
+website: https://uni-koeln.de/
+country: germany
+description: Explore study options at University of Cologne in Cologne, Germany. Check degree levels, requirements, fees and application dates with the university.
+verification:
+  status: unconfirmed
+  sourceUrls:
+    - https://github.com/Olcmyk/university-rankings-tracker/blob/main/2027%20QS%20World%20University%20Rankings%201.1%20(For%20qs.com).xlsx
+    - https://ror.org/00rcxh774
+    - https://uni-koeln.de/
+    - https://uni-koeln.de/_assets/c6624514e77e256c735fa7cd2a8ad8b8/Icons/favicons/uzk/favicon-192x192.png
+    - https://www.qs.com/insights/qs-world-university-rankings-2027-results-table-excel
+    - https://www.timeshighereducation.com/world-university-rankings/2027/world-ranking
+    - https://www.timeshighereducation.com/world-university-rankings/university-cologne
+    - https://www.topuniversities.com/rankings-release-summaries/world-university-rankings-2027-release-summary
+    - https://www.topuniversities.com/student-info/choosing-university/worlds-top-100-universities
+    - https://www.topuniversities.com/world-university-rankings
+  officialSourceUrls:
+    - https://uni-koeln.de/
+logo: uni-ror-00rcxh774.webp
+university:
+  city: Cologne
+  rankings:
+    - system: qs
+      rank: "269"
+      rankNumber: 269
+      year: 2027
+      source: https://www.topuniversities.com/world-university-rankings
+    - system: the
+      rank: =163
+      rankNumber: 163
+      year: 2027
+      source: https://www.timeshighereducation.com/world-university-rankings/university-cologne

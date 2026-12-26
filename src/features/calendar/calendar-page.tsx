@@ -6,7 +6,7 @@ import { Route } from '../../routes/calendar';
 import { animateListMove } from '../../lib/list-motion';
 import { calendarQuery } from './calendar.queries';
 import { calendarSearch, type CalendarSearch } from './calendar-source';
-import { inMonth, roundSchedule, localToday, markers, nextDate, shiftMonth, validDate, formatDate } from './calendar-model';
+import { includesDay, inMonth, roundSchedule, localToday, markers, nextDate, shiftMonth, validDate, formatDate } from './calendar-model';
 import { CalendarHeader } from './calendar-header';
 import { CalendarCard } from './calendar-card';
 import { CalendarGrid, calendarLabel, calendarSelect, calendarTextButton } from './calendar-grid';
@@ -22,7 +22,7 @@ import { OpportunityDetail, RoundDetails } from '../catalog/catalog-dialogs';
 import { useStudent } from '../auth/auth-provider';
 import { LoginDialog } from '../auth/login-dialog';
 import { usePlanAccount } from '../plans/use-plan-account';
-import { plansQuery } from '../plans/plans.queries';
+import { isOpenPlan, plansQuery } from '../plans/plans.queries';
 import { tasksQuery } from '../tasks/tasks.queries';
 import { TaskEditor } from '../tasks/tasks-section';
 import { personalEventsQuery, type PersonalEvent } from './personal-events.queries';
@@ -71,36 +71,42 @@ function CalendarView({ data, privateData }: { data: CalendarData; privateData?:
   const linked = data.events.filter(event => event.programId === opportunity);
   const next = nextDate(linked, today);
   const day = routeDay || (search.year === undefined && search.month === undefined && opportunity ? next : '');
-  const linkedDate = next || (linked[0]?.kind === 'reference' ? `${linked[0].year}-${String(linked[0].months[0]).padStart(2, '0')}-01` : linked[0]?.start) || today;
+  const linkedDate = next || linked[0]?.start || today;
   const anchor = day || (opportunity ? linkedDate : today);
   const year = day ? Number(day.slice(0, 4)) : search.year ?? Number(anchor.slice(0, 4));
   const month = day ? Number(day.slice(5, 7)) : search.month ?? Number(anchor.slice(5, 7));
   const query = q || (opportunity ? data.opportunities.find(item => item.id === opportunity)?.name || '' : '');
   const term = query.trim().toLocaleLowerCase('en-GB');
-  const savedPlan = (opportunityId: string) => privateData?.plans.some(plan => plan.opportunityId === opportunityId && !plan.archived);
+  const savedPlan = (item: CalendarData['schedules'][number]) => privateData?.plans.some(plan => isOpenPlan(plan, item.id, item.kind));
   const matches = (name: string) => name.toLocaleLowerCase('en-GB').includes(term);
-  const allSchedules = data.schedules.map(item => ({ ...item, rounds: item.rounds.map(round => ({ ...round, ...roundSchedule(round) })) }));
-  const activeSchedules = data.events.filter(event => event.kind === 'official' && event.end >= today).length
-    + allSchedules.flatMap(item => item.rounds).filter(round => round.events.some(event => event.end >= today)).length;
-  const schedules = allSchedules.filter(item => kind !== 'personal' && (!saved || !privateData || savedPlan(item.id))
+  const cards = new Map(data.events.map(event => [event.id, event]));
+  const allSchedules = data.schedules.map(item => ({
+    ...item,
+    rounds: item.rounds.map(round => {
+      const schedule = roundSchedule(round);
+      const events = schedule.events.map(date => {
+        const id = `catalog_${item.id}_${round.id}_${date.key}`;
+        return cards.get(id) ?? { ...date, id, kind: 'official' as const, subtype: 'event' as const, opportunity: { name: item.name } };
+      });
+      return { ...round, references: schedule.references, events };
+    }),
+  }));
+  const activeSchedules = allSchedules.flatMap(item => item.rounds).filter(round => round.events.some(event => event.end >= today)).length;
+  const schedules = allSchedules.filter(item => kind !== 'personal' && (!saved || !privateData || savedPlan(item))
     && (!country || item.destinations.includes(country)))
     .map(item => ({ ...item, rounds: item.rounds.filter(round => !term || matches(item.name) || matches(item.provider)
+      || round.events.some(event => matches([item.name, item.provider, event.title, event.note].join(' ')))
       || [round, ...round.routes ?? []].some(record => matches(record.name) || record.milestones?.some(event => matches(event.name)))) }));
-  const catalogDays = schedules.flatMap(item => item.rounds.flatMap(round => round.events.map(date => ({
-    ...date, kind: 'official' as const, subtype: 'event' as const, opportunity: { name: item.name },
-    id: `catalog_${item.id}_${round.id}_${date.key}`,
-  }))));
-  const agendaRounds = schedules.map(item => ({ ...item, rounds: day ? item.rounds.filter(round => round.events.some(({ start, end }) => start <= day && day <= end)) : item.rounds }))
+  const catalogDays = schedules.flatMap(item => item.rounds.flatMap(round => round.events));
+  const agendaRounds = schedules.map(item => ({ ...item, rounds: day ? item.rounds.filter(round => round.events.some(event => includesDay(event, day))) : item.rounds }))
     .filter(item => item.rounds.length);
-  const filtered = data.events.filter(event => kind !== 'personal' && (!saved || !privateData || savedPlan(event.programId)) && (!country || event.opportunity.countryID === country) && (!term || `${event.opportunity.name} ${event.opportunity.provider} ${event.title} ${event.note}`.toLocaleLowerCase('en-GB').includes(term)));
   const matchesPersonal = (event: import('./private-calendar').PersonalDate) => kind !== 'official' && (!country || event.plan?.source.country === country) && (!saved || (event.plan && !event.plan.archived)) && (!term || `${event.plan?.source.name ?? ''} ${((event.plan?.source.en.provider)) ?? ''} ${event.title} ${event.location} ${event.note}`.toLocaleLowerCase('en-GB').includes(term));
   const privateFiltered = personal.filter(matchesPersonal);
-  const personalList = privateFiltered.filter(event => inMonth(event, year, month) && (!day || markers([event], day).length)).sort((a,b) => a.start.localeCompare(b.start));
-  const visible = filtered.filter(event => inMonth(event, year, month));
-  const exact = visible.filter(event => event.kind === 'official');
-  const publicDates = [...exact, ...catalogDays.filter(event => inMonth(event, year, month))];
+  const personalList = privateFiltered.filter(event => inMonth(event, year, month) && (!day || includesDay(event, day))).sort((a,b) => a.start.localeCompare(b.start));
+  const publicDates = catalogDays.filter(event => inMonth(event, year, month));
+  const exact = publicDates.filter(event => 'programId' in event);
   const dated = [...publicDates, ...privateFiltered.filter(event => inMonth(event, year, month))];
-  const list = [...(day ? markers(exact, day) : [...exact]).sort((a, b) => a.start.localeCompare(b.start)), ...visible.filter(event => event.kind === 'reference')];
+  const list = (day ? markers(exact, day) : [...exact]).sort((a, b) => a.start.localeCompare(b.start));
   const filename = `NextMajor_Calendar_${year}-${String(month).padStart(2,'0')}.ics`;
   const exportDates = (events: DownloadDate[]) => { downloadFile({ filename,content: calendarICS(events),type: 'text/calendar;charset=utf-8' }); setDownloadMessage(previous => ({ message: 'The calendar file is ready to import into your calendar app.',sequence: (previous?.sequence ?? 0) + 1 })); };
   const prefix = day || `${year}-${String(month).padStart(2, '0')}`;
@@ -108,7 +114,7 @@ function CalendarView({ data, privateData }: { data: CalendarData; privateData?:
   const references = day ? [] : catalogReferences
     .filter(reference => 'name' in reference ? term && matches(reference.name) : reference.start <= prefix && prefix <= reference.end);
   const catalogCount = references.length + catalogDays.filter(event => event.start.slice(0, prefix.length) <= prefix && event.end.slice(0, prefix.length) >= prefix).length;
-  const upcoming = nextDate([...filtered,...privateFiltered,...catalogDays], today);
+  const upcoming = nextDate([...privateFiltered,...catalogDays], today);
   const referenceYears = catalogReferences.flatMap(reference => {
     if ('name' in reference) return [];
     const start = Number(reference.start.slice(0, 4)), end = Number(reference.end.slice(0, 4));
@@ -191,7 +197,7 @@ function CalendarView({ data, privateData }: { data: CalendarData; privateData?:
     <Footer />
     {downloadMessage && <DownloadFeedback key={downloadMessage.sequence} message={downloadMessage.message}/>}
     {privateData && <><Dialog open={editor !== null} onOpenChange={open => { if (!open) setEditor(null); }}>{editor && <EventEditor key={editor.id} sessionId={privateData.sessionId} account={account} eventId={editor.id} event={editor.event} date={editor.date} finalFocus={focusReturn} onSaved={date => { if (currentEditor.current !== editor) return; if (editor.event && editor.event.date !== date) focusReturn.current = addButton.current; goToSavedDate(date); setEditor(null); setAnnouncement('Event saved.'); }}/>}</Dialog><Dialog open={removing !== null} onOpenChange={open => { if (!open) setRemoving(null); }}>{removing && <EventDelete key={removing.event.id} sessionId={privateData.sessionId} account={account} event={removing.event} finalFocus={focusReturn} onSaved={() => { if (currentRemoving.current !== removing) return; focusReturn.current = addButton.current; setRemoving(null); setAnnouncement('Event removed.'); }}/>}</Dialog><Dialog open={taskEditor !== null} onOpenChange={open => { if (!open) setTaskEditor(null); }}>{taskEditor && <TaskEditor key={taskEditor.task.id} sessionId={privateData.sessionId} account={account} taskId={taskEditor.task.id} task={taskEditor.task} finalFocus={focusReturn} onSaved={task => { if (currentTaskEditor.current !== taskEditor) return; if (task.completed || !task.dueDate || task.dueDate !== taskEditor.task.dueDate) focusReturn.current = addButton.current; if (!task.completed && task.dueDate) goToSavedDate(task.dueDate); setTaskEditor(null); setAnnouncement('Task saved.'); }}/>}</Dialog></>}
-    <p role="status" className="sr-only">{announcement} {`${list.length + personalList.length + catalogCount} dates and references`}{day ? ` · ${formatDate(day)}` : ''}</p>
+    <p role="status" className="sr-only">{announcement} {`${personalList.length + catalogCount} dates and references`}{day ? ` · ${formatDate(day)}` : ''}</p>
     <Dialog open={detail !== null} onOpenChange={open => { if (!open) setDetail(null); }}>{detail && <OpportunityDetail id={detail} finalFocus={focusReturn} onCalendar={() => setDetail(null)}/>}</Dialog>
   </div>;
 }

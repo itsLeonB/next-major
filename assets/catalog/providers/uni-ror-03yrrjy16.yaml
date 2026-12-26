@@ -1,0 +1,33 @@
+name: University of Southern Denmark (SDU)
+website: https://www.sdu.dk
+country: denmark
+description: Explore study options at University of Southern Denmark (SDU) in Odense, Denmark. Check degree levels, requirements, fees and application dates with the university.
+verification:
+  status: unconfirmed
+  sourceUrls:
+    - https://github.com/Olcmyk/university-rankings-tracker/blob/main/2027%20QS%20World%20University%20Rankings%201.1%20(For%20qs.com).xlsx
+    - https://ror.org/03yrrjy16
+    - https://www.qs.com/insights/qs-world-university-rankings-2027-results-table-excel
+    - https://www.sdu.dk
+    - https://www.timeshighereducation.com/world-university-rankings/2027/world-ranking
+    - https://www.timeshighereducation.com/world-university-rankings/university-southern-denmark
+    - https://www.topuniversities.com/rankings-release-summaries/world-university-rankings-2027-release-summary
+    - https://www.topuniversities.com/sites/default/files/profiles/logos/university-of-southern-denmark_592560cf2aeae70239af4c53_large.jpg
+    - https://www.topuniversities.com/student-info/choosing-university/worlds-top-100-universities
+    - https://www.topuniversities.com/world-university-rankings
+  officialSourceUrls:
+    - https://www.sdu.dk
+logo: uni-ror-03yrrjy16.webp
+university:
+  city: Odense
+  rankings:
+    - system: qs
+      rank: =283
+      rankNumber: 283
+      year: 2027
+      source: https://www.topuniversities.com/world-university-rankings
+    - system: the
+      rank: =277
+      rankNumber: 277
+      year: 2027
+      source: https://www.timeshighereducation.com/world-university-rankings/university-southern-denmark

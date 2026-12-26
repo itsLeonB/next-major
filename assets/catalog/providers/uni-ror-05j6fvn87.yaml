@@ -1,0 +1,27 @@
+name: Singapore University of Technology and Design
+website: https://www.sutd.edu.sg
+country: singapore
+description: Explore study options at Singapore University of Technology and Design in Singapore, Singapore. Check degree levels, requirements, fees and application dates with the university.
+verification:
+  status: unconfirmed
+  sourceUrls:
+    - https://github.com/Olcmyk/university-rankings-tracker/blob/main/2027%20QS%20World%20University%20Rankings%201.1%20(For%20qs.com).xlsx
+    - https://ror.org/05j6fvn87
+    - https://www.qs.com/insights/qs-world-university-rankings-2027-results-table-excel
+    - https://www.sutd.edu.sg
+    - https://www.sutd.edu.sg/wp-content/uploads/2024/10/SUTDLogo_Dark@2x.png
+    - https://www.timeshighereducation.com/world-university-rankings/2027/world-ranking
+    - https://www.topuniversities.com/rankings-release-summaries/world-university-rankings-2027-release-summary
+    - https://www.topuniversities.com/student-info/choosing-university/worlds-top-100-universities
+    - https://www.topuniversities.com/world-university-rankings
+  officialSourceUrls:
+    - https://www.sutd.edu.sg
+logo: uni-ror-05j6fvn87.webp
+university:
+  city: Singapore
+  rankings:
+    - system: qs
+      rank: "266"
+      rankNumber: 266
+      year: 2027
+      source: https://www.topuniversities.com/world-university-rankings

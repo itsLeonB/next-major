@@ -1,0 +1,34 @@
+name: Durham University
+website: https://www.durham.ac.uk/
+country: uk
+description: Explore study options at Durham University in Durham, United Kingdom. Check programmes, entry requirements, fees, and application dates on the university website.
+verification:
+  status: unconfirmed
+  sourceUrls:
+    - https://github.com/Olcmyk/university-rankings-tracker/blob/main/2027%20QS%20World%20University%20Rankings%201.1%20(For%20qs.com).xlsx
+    - https://ror.org/01v29qb04
+    - https://www.durham.ac.uk/
+    - https://www.qs.com/insights/qs-world-university-rankings-2027-results-table-excel
+    - https://www.timeshighereducation.com/world-university-rankings/2027/world-ranking
+    - https://www.timeshighereducation.com/world-university-rankings/durham-university
+    - https://www.topuniversities.com/rankings-release-summaries/world-university-rankings-2027-release-summary
+    - https://www.topuniversities.com/sites/default/files/durham-university_170_small.jpg
+    - https://www.topuniversities.com/student-info/choosing-university/worlds-top-100-universities
+    - https://www.topuniversities.com/universities/durham-university
+    - https://www.topuniversities.com/world-university-rankings
+  officialSourceUrls:
+    - https://www.durham.ac.uk/
+logo: qs-durham-university.jpg
+university:
+  city: Durham
+  rankings:
+    - system: qs
+      rank: "85"
+      rankNumber: 85
+      year: 2027
+      source: https://www.topuniversities.com/universities/durham-university
+    - system: the
+      rank: =157
+      rankNumber: 157
+      year: 2027
+      source: https://www.timeshighereducation.com/world-university-rankings/durham-university

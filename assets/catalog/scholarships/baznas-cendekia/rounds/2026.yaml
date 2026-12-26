@@ -1,0 +1,18 @@
+name: Cendekia BAZNAS 2026
+officialExistenceSources:
+  - https://baznas.go.id/news-show/BAZNAS_RI_Bersama_Kemendiktisaintek_Resmi_Buka_Beasiswa_Cendekia_2026_di_246_Perguruan_Tinggi/4303
+verification:
+  status: confirmed
+  sourceUrls:
+    - https://baznas.go.id/news-show/BAZNAS_RI_Bersama_Kemendiktisaintek_Resmi_Buka_Beasiswa_Cendekia_2026_di_246_Perguruan_Tinggi/4303
+  officialSourceUrls:
+    - https://baznas.go.id/news-show/BAZNAS_RI_Bersama_Kemendiktisaintek_Resmi_Buka_Beasiswa_Cendekia_2026_di_246_Perguruan_Tinggi/4303
+  lastCheckedAt: 2026-12-03
+milestones:
+  - name: Cendekia BAZNAS — 2026 applications
+    period:
+      start: 2026-09-09
+      end: 2026-09-27
+applicationWindow:
+  opens: 2026-09-09
+  closes: 2026-09-27

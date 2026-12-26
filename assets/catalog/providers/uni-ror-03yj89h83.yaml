@@ -1,0 +1,28 @@
+name: University of Oulu
+website: https://www.oulu.fi
+country: finland
+description: Explore study options at University of Oulu in Oulu, Finland. Check degree levels, requirements, fees and application dates with the university.
+verification:
+  status: unconfirmed
+  sourceUrls:
+    - https://github.com/Olcmyk/university-rankings-tracker/blob/main/2027%20QS%20World%20University%20Rankings%201.1%20(For%20qs.com).xlsx
+    - https://ror.org/03yj89h83
+    - https://www.oulu.fi
+    - https://www.oulu.fi/sites/default/files/favicons/apple-touch-icon.png
+    - https://www.qs.com/insights/qs-world-university-rankings-2027-results-table-excel
+    - https://www.timeshighereducation.com/world-university-rankings/2027/world-ranking
+    - https://www.timeshighereducation.com/world-university-rankings/university-oulu
+    - https://www.topuniversities.com/rankings-release-summaries/world-university-rankings-2027-release-summary
+    - https://www.topuniversities.com/student-info/choosing-university/worlds-top-100-universities
+    - https://www.topuniversities.com/world-university-rankings
+  officialSourceUrls:
+    - https://www.oulu.fi
+logo: uni-ror-03yj89h83.webp
+university:
+  city: Oulu
+  rankings:
+    - system: the
+      rank: =284
+      rankNumber: 284
+      year: 2027
+      source: https://www.timeshighereducation.com/world-university-rankings/university-oulu

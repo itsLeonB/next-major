@@ -1,0 +1,7 @@
+name: Education New Zealand
+website: https://www.nzscholarships.govt.nz/
+verification:
+  status: unconfirmed
+  sourceUrls:
+    - https://www.nzscholarships.govt.nz/international-tertiary-students/
+  officialSourceUrls: []

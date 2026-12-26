@@ -1,0 +1,33 @@
+name: Central European University
+website: https://www.ceu.edu
+country: austria
+description: Explore study options at Central European University in Vienna, Austria. Check degree levels, requirements, fees and application dates with the university.
+verification:
+  status: unconfirmed
+  sourceUrls:
+    - https://github.com/Olcmyk/university-rankings-tracker/blob/main/2027%20QS%20World%20University%20Rankings%201.1%20(For%20qs.com).xlsx
+    - https://ror.org/02zx40v98
+    - https://www.ceu.edu
+    - https://www.qs.com/insights/qs-world-university-rankings-2027-results-table-excel
+    - https://www.timeshighereducation.com/cms-academic/sites/default/files/styles/medium/public/2026-02/CEU%20primary%20logo.png?itok=b-7xCiIG
+    - https://www.timeshighereducation.com/world-university-rankings/2027/world-ranking
+    - https://www.timeshighereducation.com/world-university-rankings/central-european-university
+    - https://www.topuniversities.com/rankings-release-summaries/world-university-rankings-2027-release-summary
+    - https://www.topuniversities.com/student-info/choosing-university/worlds-top-100-universities
+    - https://www.topuniversities.com/world-university-rankings
+  officialSourceUrls:
+    - https://www.ceu.edu
+logo: uni-ror-02zx40v98.webp
+university:
+  city: Vienna
+  rankings:
+    - system: qs
+      rank: "239"
+      rankNumber: 239
+      year: 2027
+      source: https://www.topuniversities.com/world-university-rankings
+    - system: the
+      rank: =269
+      rankNumber: 269
+      year: 2027
+      source: https://www.timeshighereducation.com/world-university-rankings/central-european-university

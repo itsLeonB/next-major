@@ -1,0 +1,33 @@
+name: Washington University in St. Louis
+website: https://wustl.edu/
+country: usa
+description: Explore study options at Washington University in St. Louis in St Louis, United States. Check degree levels, requirements, fees and application dates with the university.
+verification:
+  status: unconfirmed
+  sourceUrls:
+    - https://github.com/Olcmyk/university-rankings-tracker/blob/main/2027%20QS%20World%20University%20Rankings%201.1%20(For%20qs.com).xlsx
+    - https://ror.org/01yc7t268
+    - https://wustl.edu/
+    - https://www.qs.com/insights/qs-world-university-rankings-2027-results-table-excel
+    - https://www.timeshighereducation.com/world-university-rankings/2027/world-ranking
+    - https://www.timeshighereducation.com/world-university-rankings/washington-university-st-louis
+    - https://www.topuniversities.com/rankings-release-summaries/world-university-rankings-2027-release-summary
+    - https://www.topuniversities.com/sites/default/files/profiles/logos/250209012951am920550WashU-Shield-FullColor-RGB-200x200-200x200.jpg
+    - https://www.topuniversities.com/student-info/choosing-university/worlds-top-100-universities
+    - https://www.topuniversities.com/world-university-rankings
+  officialSourceUrls:
+    - https://wustl.edu/
+logo: uni-ror-01yc7t268.webp
+university:
+  city: St Louis
+  rankings:
+    - system: qs
+      rank: =162
+      rankNumber: 162
+      year: 2027
+      source: https://www.topuniversities.com/world-university-rankings
+    - system: the
+      rank: =66
+      rankNumber: 66
+      year: 2027
+      source: https://www.timeshighereducation.com/world-university-rankings/washington-university-st-louis

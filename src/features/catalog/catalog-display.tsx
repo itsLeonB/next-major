@@ -1,6 +1,6 @@
 import { countryNames } from './country-names';
 import { Badge } from '../../components/ui/badge';
-import type { PublicOpportunity } from '../../db/catalog.server';
+import type { PublicOpportunity } from './source';
 
 import { degreeName } from '../goals/goals';
 import { cn } from '../../lib/utils';

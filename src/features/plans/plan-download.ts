@@ -4,11 +4,11 @@ import { CHECKS } from './preparation';
 import { CHECK_TEXT } from './preparation-copy';
 import { displayPlanDate } from './lifecycle';
 
-type SummaryPlan = Pick<Plan,'id' | 'state' | 'targetDate' | 'submittedAt' | 'checks' | 'notes' | 'country' | 'isPrivate'> & { source: Pick<Plan['source'],'name' | 'type' | 'url'> };
+type SummaryPlan = Pick<Plan,'id' | 'state' | 'targetDate' | 'submittedAt' | 'checks' | 'notes' | 'country' | 'isPrivate'> & Partial<Pick<Plan, 'kind' | 'round' | 'roundUnavailable' | 'unavailable'>> & { source: Pick<Plan['source'],'name' | 'type' | 'url'> };
 export function planSummary(plan: SummaryPlan, tasks: Pick<Task,'planId' | 'title' | 'dueDate' | 'completed'>[]) {
   const date = (value: string) => displayPlanDate(value);
   const status = plan.state === 'submitted' ? 'Submission recorded on ' + date(plan.submittedAt) : 'In preparation';
-  return ['NEXTMAJOR · STUDY PLAN',plan.source.name,`${plan.country['en']} | ${plan.source.type === 'university' ? 'University' : 'Scholarship'}`,'',`Status: ${status}`,`Personal target: ${date(plan.targetDate)} (not an official deadline)`,`${plan.isPrivate ? 'Your source' : 'Official source'}: ${plan.source.url || 'Not added'}`,'','PREPARATION',...CHECKS.map(key => `[${plan.checks[key] ? 'x' : ' '}] ${CHECK_TEXT[key][0]}`),'','PERSONAL TASKS',...tasks.filter(task => task.planId === plan.id).map(task => `[${task.completed ? 'x' : ' '}] ${task.title}${task.dueDate ? ' · ' + date(task.dueDate) : ''}`),'','NOTES',plan.notes || 'No notes yet.','','This summary is a personal plan. Submit applications through the official portal and check the latest requirements.',''].join('\n');
+  return ['NEXTMAJOR · STUDY PLAN',plan.source.name,`${plan.country['en']} | ${plan.kind === 'admission' ? 'Admission' : plan.source.type === 'university' ? 'University' : 'Scholarship'}`,...(plan.unavailable ? ['No longer in the Catalog'] : []),...(plan.round ? ['Round: ' + plan.round.name + (plan.roundUnavailable ? ' (unavailable)' : '')] : []),'',`Status: ${status}`,`Personal target: ${date(plan.targetDate)} (not an official deadline)`,`${plan.isPrivate ? 'Your source' : 'Official source'}: ${plan.source.url || 'Not added'}`,'','PREPARATION',...CHECKS.map(key => `[${plan.checks[key] ? 'x' : ' '}] ${CHECK_TEXT[key][0]}`),'','PERSONAL TASKS',...tasks.filter(task => task.planId === plan.id).map(task => `[${task.completed ? 'x' : ' '}] ${task.title}${task.dueDate ? ' · ' + date(task.dueDate) : ''}`),'','NOTES',plan.notes || 'No notes yet.','','This summary is a personal plan. Submit applications through the official portal and check the latest requirements.',''].join('\n');
 }
 export const essayTemplate = `STUDY ESSAY OUTLINE
 

@@ -1,0 +1,7 @@
+name: LPDP
+website: https://lpdp.kemenkeu.go.id/
+verification:
+  status: unconfirmed
+  sourceUrls:
+    - https://lpdp.kemenkeu.go.id/beasiswa/kebijakan-umum/
+  officialSourceUrls: []

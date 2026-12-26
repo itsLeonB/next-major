@@ -1,0 +1,33 @@
+name: Beijing Institute of Technology
+website: https://bit.edu.cn
+country: china
+description: Explore study options at Beijing Institute of Technology in Beijing, China. Check degree levels, requirements, fees and application dates with the university.
+verification:
+  status: unconfirmed
+  sourceUrls:
+    - https://bit.edu.cn
+    - https://github.com/Olcmyk/university-rankings-tracker/blob/main/2027%20QS%20World%20University%20Rankings%201.1%20(For%20qs.com).xlsx
+    - https://ror.org/01skt4w74
+    - https://www.qs.com/insights/qs-world-university-rankings-2027-results-table-excel
+    - https://www.timeshighereducation.com/cms-academic/sites/default/files/styles/medium/public/2024-11/download.png?itok=Lap-ZEzj
+    - https://www.timeshighereducation.com/world-university-rankings/2027/world-ranking
+    - https://www.timeshighereducation.com/world-university-rankings/beijing-institute-technology
+    - https://www.topuniversities.com/rankings-release-summaries/world-university-rankings-2027-release-summary
+    - https://www.topuniversities.com/student-info/choosing-university/worlds-top-100-universities
+    - https://www.topuniversities.com/world-university-rankings
+  officialSourceUrls:
+    - https://bit.edu.cn
+logo: uni-ror-01skt4w74.webp
+university:
+  city: Beijing
+  rankings:
+    - system: qs
+      rank: "243"
+      rankNumber: 243
+      year: 2027
+      source: https://www.topuniversities.com/world-university-rankings
+    - system: the
+      rank: "234"
+      rankNumber: 234
+      year: 2027
+      source: https://www.timeshighereducation.com/world-university-rankings/beijing-institute-technology

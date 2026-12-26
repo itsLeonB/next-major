@@ -1,5 +1,5 @@
 import type { MouseEvent } from 'react';
-import type { PublicOpportunity } from '../../db/catalog.server';
+import type { PublicOpportunity } from './source';
 
 import { Button } from '../../components/ui/button';
 import { Card, CardHeader, CardTitle, CardDescription, CardContent, CardFooter } from '../../components/ui/card';
@@ -15,7 +15,7 @@ export function CatalogCard({ opportunity: p, compared, onCompare, onDetail, rea
   const provider = !university && p.provider.trim().toLowerCase() !== p.name.trim().toLowerCase();
   return <Card role="article" aria-labelledby={'name-' + p.id} data-opportunity={p.id} className="motion-element min-w-0 [&_.institution-logo]:max-w-[calc(100%-52px)] backdrop-blur-[10px] backdrop-saturate-[104%] [@media(width<=760px)]:[backdrop-filter:blur(6px)] motion-safe:animate-reveal">
     <CardHeader>
-      <div className="flex items-center justify-between gap-3 px-5 pt-5"><Logo opportunity={p}/><SavePlanButton opportunityId={p.id} name={p.name}/></div>
+      <div className="flex items-center justify-between gap-3 px-5 pt-5"><Logo opportunity={p}/><SavePlanButton opportunityId={p.id} kind={p.catalogSummary!.kind} name={p.name}/></div>
       <div className="mx-5 mt-[15px] mb-[5px] flex items-start gap-[6px] text-[13px] text-muted-foreground [&_.icon]:size-[15px]"><Icon name={university ? 'school' : 'sparkles'}/><span>{listingType(p).toUpperCase()} · {p.country}</span></div>
       <CardTitle id={'name-' + p.id}><Button variant="title" onClick={onDetail}>{p.name}</Button></CardTitle>
       {provider && <CardDescription>{p.provider}</CardDescription>}

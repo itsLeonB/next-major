@@ -3,8 +3,8 @@ import { test, expect, beforeAll, afterAll } from 'bun:test';
 import { mkdir, mkdtemp, cp, readFile, writeFile } from 'node:fs/promises';
 import { join } from 'node:path';
 import { getPlatformProxy } from 'wrangler';
-import { saveCatalogPlans, selectPlans, recordCheck, writeNotes, readProgress } from '../../src/db/plans.store.server';
-import { importOpportunity } from '../../scripts/import-opportunity';
+import { changeCatalogTarget, recordCheck, writeNotes, readProgress } from '../../src/db/plans.store.server';
+import { saveCatalogPlans, selectPlans, lookup } from './fixtures/static-plans';
 import { seedPreRetirementCatalog } from './fixtures/pre-retirement-catalog';
 
 let proxy: Awaited<ReturnType<typeof getPlatformProxy<Env>>>;
@@ -26,7 +26,6 @@ beforeAll(async () => {
   await seedPreRetirementCatalog(db);
   await db.prepare("INSERT INTO plans (id, student_id, opportunity_id, last_source, logo_path, created_at) SELECT 'preparation-migration', 'migration-owner', id, source, logo_path, '2026-07-01' FROM catalog_opportunities WHERE id = 'mext'").run();
   expect(migrate().exitCode).toBe(0);
-  await importOpportunity(db);
   expect((await selectPlans(db, 'migration-owner'))[0]).toMatchObject({ id: 'preparation-migration', notes: '', notesVersion: 0, checks: { eligibility: false, cv: false, academic: false, statement: false, reference: false } });
   expect(migrate().exitCode).toBe(0);
 }, 60_000);
@@ -35,7 +34,7 @@ afterAll(async () => { await proxy?.dispose(); });
 test('published Plans save without legacy rows and restore with a mixed comparison', async () => {
   const owner = 'published';
   const id = 'commonwealth-masters';
-  expect(await db.prepare('SELECT id FROM catalog_opportunities WHERE id = ?').bind(id).first()).toBeNull();
+  expect(await db.prepare('SELECT name FROM sqlite_master WHERE name = ?').bind('catalog_opportunities').first()).toBeNull();
   const saved = await saveCatalogPlans(db, owner, [id]);
   expect(saved?.plans[0]).toMatchObject({ opportunityId: id, unavailable: false, country: { en: 'United Kingdom' }, source: { name: 'Commonwealth Master’s Scholarships' } });
   const plan = saved!.plans[0];
@@ -55,6 +54,45 @@ test('published Plans save without legacy rows and restore with a mixed comparis
   expect(await saveCatalogPlans(db, owner, ids, true)).toEqual({ plans: compared!.plans, gained: 0 });
   expect(await selectPlans(db, owner)).toHaveLength(3);
   expect((await saveCatalogPlans(db, owner, ['oxford-university']))?.plans[0]).toMatchObject({ source: { name: 'University of Oxford' }, unavailable: false });
+});
+
+test('a Plan saved from an earlier published card opens with its original identity and award', async () => {
+  const owner = 'published-card';
+  const id = 'oxford-graduate';
+  const [plan] = (await saveCatalogPlans(db, owner, [id]))!.plans;
+  const { name, provider, summary, countryID, country, type, levels, url } = (await lookup(id))!;
+  await db.prepare('UPDATE plans SET last_source=? WHERE id=?').bind(JSON.stringify({ id, name, provider, summary, countryID, country, type, levels, url }), plan.id).run();
+  await recordCheck(db, owner, plan.id, 'cv', true);
+  expect((await selectPlans(db, owner))[0]).toMatchObject({ id: plan.id, kind: 'admission', unavailable: false, awardedChecks: { cv: true } });
+  const retired = { kind: 'admission', unavailable: true, source: { name }, country: { en: country }, awardedChecks: { cv: true } };
+  expect((await selectPlans(db, owner, plan.id, async () => undefined))[0]).toMatchObject(retired);
+  const university = (await lookup('oxford-university'))!;
+  const replacement = async (key: string) => key === id ? { ...university, id } : lookup(key);
+  expect((await selectPlans(db, owner, plan.id, replacement))[0]).toMatchObject(retired);
+  expect(await changeCatalogTarget(db, owner, { planId: plan.id, opportunityId: id }, replacement)).toBe(false);
+  await writeNotes(db, owner, plan.id, 'Private draft', 0);
+  for (const archived of [false, true]) {
+    if (archived) await db.prepare('UPDATE plans SET archived=1 WHERE id=?').bind(plan.id).run();
+    const before = await selectPlans(db, owner, undefined, replacement);
+    expect(await saveCatalogPlans(db, owner, [id], false, replacement)).toBeNull();
+    expect(await saveCatalogPlans(db, owner, ['mext', id], true, replacement)).toBeNull();
+    expect(await selectPlans(db, owner, undefined, replacement)).toEqual(before);
+    expect(await readProgress(db, owner)).toMatchObject({ xp: 10, compared: false });
+    expect(await saveCatalogPlans(db, owner, [id])).toMatchObject({ plans: [
+      { id: plan.id, archived: false, kind: 'admission', notes: 'Private draft', awardedChecks: { cv: true } },
+    ] });
+  }
+});
+
+test('a legacy card with the wrong ID cannot restore a Plan or earn comparison XP', async () => {
+  const owner = 'legacy-id-mismatch';
+  const [plan] = (await saveCatalogPlans(db, owner, ['clarendon']))!.plans;
+  const { id, name, provider, summary, countryID, country, type, levels, url } = (await lookup('mext'))!;
+  await db.prepare('UPDATE plans SET archived=1, last_source=? WHERE id=?')
+    .bind(JSON.stringify({ id, name, provider, summary, countryID, country, type, levels, url }), plan.id).run();
+  expect(await saveCatalogPlans(db, owner, ['clarendon', 'oxford-university'], true)).toBeNull();
+  expect(await selectPlans(db, owner)).toMatchObject([{ id: plan.id, archived: true, unavailable: true }]);
+  expect(await readProgress(db, owner)).toMatchObject({ xp: 0, compared: false });
 });
 
 test('a retired published Plan retains the saved details without a legacy row', async () => {
@@ -148,10 +186,8 @@ test('invalid comparison cannot partly write; Catalog update and retirement reta
   const [plan] = (await saveCatalogPlans(db, 'catalog', ['mext']))!.plans;
   await writeNotes(db, 'catalog', plan.id, 'Retain my work', 0);
   await recordCheck(db, 'catalog', plan.id, 'eligibility', true);
-  await db.prepare("UPDATE catalog_opportunities SET source = json_set(source, '$.name', 'Updated MEXT') WHERE id = 'mext'").run();
-  expect((await selectPlans(db, 'catalog', plan.id))[0]).toMatchObject({ source: { name: 'Updated MEXT' }, notes: 'Retain my work', progress: { completed: 1 } });
-  await db.prepare("DELETE FROM catalog_opportunities WHERE id = 'mext'").run();
-  expect((await saveCatalogPlans(db, 'catalog', ['mext']))!.plans[0]).toMatchObject({ id: plan.id, source: { name: 'MEXT Scholarship' }, notes: 'Retain my work', progress: { completed: 1 } });
+  const updated = async () => ({ ...(await lookup('mext'))!, name: 'Updated MEXT' });
+  expect((await selectPlans(db, 'catalog', plan.id, updated))[0]).toMatchObject({ source: { name: 'Updated MEXT' }, notes: 'Retain my work', progress: { completed: 1 } });
+  expect((await selectPlans(db, 'catalog', plan.id, async () => undefined))[0]).toMatchObject({ id: plan.id, unavailable: true, source: { name: 'Japanese Government (MEXT) Scholarship' }, notes: 'Retain my work', progress: { completed: 1 } });
   expect(await readProgress(db, 'catalog')).toMatchObject({ xp: 25 });
-  await importOpportunity(db);
 });

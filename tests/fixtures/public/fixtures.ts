@@ -3,12 +3,6 @@ import { sql, publish } from './control';
 import { guardApiRequests, installBrowserGuards } from './network';
 export { expect, sql };
 const origin = () => `http://127.0.0.1:${process.env.NEXTMAJOR_NORMAL_PORT || 4398}`;
-// These public fixtures have no matching legacy D1 listing.
-export const yamlOnlyListings = [
-  { name: 'Commonwealth Master’s Scholarships', type: 'scholarship' },
-  { name: 'Oxford graduate admissions', type: 'admission' },
-  { name: 'Sample University', type: 'university' },
-];
 export async function catalogReady(page: Page) {
   // The SSR buttons are visible but none is in the tab order until hydration.
   const types = page.getByRole('group', { name: /^(Opportunity type|Jenis peluang)$/ });
@@ -46,9 +40,6 @@ export const test = base.extend<{ managedPublication: typeof publish; resetPriva
   managedPublication: async ({}, use) => {
     await publish('restore');
     try { await use(publish); }
-    finally {
-      try { await sql('DROP TRIGGER IF EXISTS reject_publication'); }
-      finally { await publish('restore'); }
-    }
+    finally { await publish('restore'); }
   },
 });

@@ -1,0 +1,27 @@
+name: Université Paris 1 Panthéon-Sorbonne
+website: https://www.pantheonsorbonne.fr
+country: france
+description: Explore study options at Université Paris 1 Panthéon-Sorbonne in Paris, France. Check degree levels, requirements, fees and application dates with the university.
+verification:
+  status: unconfirmed
+  sourceUrls:
+    - https://github.com/Olcmyk/university-rankings-tracker/blob/main/2027%20QS%20World%20University%20Rankings%201.1%20(For%20qs.com).xlsx
+    - https://ror.org/002t25c44
+    - https://upload.wikimedia.org/wikipedia/commons/b/b4/Logo_Universit%C3%A9_Paris_1_Panth%C3%A9on-Sorbonne_2024.svg
+    - https://www.pantheonsorbonne.fr
+    - https://www.qs.com/insights/qs-world-university-rankings-2027-results-table-excel
+    - https://www.timeshighereducation.com/world-university-rankings/2027/world-ranking
+    - https://www.topuniversities.com/rankings-release-summaries/world-university-rankings-2027-release-summary
+    - https://www.topuniversities.com/student-info/choosing-university/worlds-top-100-universities
+    - https://www.topuniversities.com/world-university-rankings
+  officialSourceUrls:
+    - https://www.pantheonsorbonne.fr
+logo: uni-ror-002t25c44.webp
+university:
+  city: Paris
+  rankings:
+    - system: qs
+      rank: =246
+      rankNumber: 246
+      year: 2027
+      source: https://www.topuniversities.com/world-university-rankings

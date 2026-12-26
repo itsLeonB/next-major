@@ -1,0 +1,27 @@
+name: Charles University
+website: https://www.cuni.cz
+country: czechia
+description: Explore study options at Charles University in Prague, Czechia. Check degree levels, requirements, fees and application dates with the university.
+verification:
+  status: unconfirmed
+  sourceUrls:
+    - https://cuni.cz/UK-1-version1-afoto2.png
+    - https://github.com/Olcmyk/university-rankings-tracker/blob/main/2027%20QS%20World%20University%20Rankings%201.1%20(For%20qs.com).xlsx
+    - https://ror.org/024d6js02
+    - https://www.cuni.cz
+    - https://www.qs.com/insights/qs-world-university-rankings-2027-results-table-excel
+    - https://www.timeshighereducation.com/world-university-rankings/2027/world-ranking
+    - https://www.topuniversities.com/rankings-release-summaries/world-university-rankings-2027-release-summary
+    - https://www.topuniversities.com/student-info/choosing-university/worlds-top-100-universities
+    - https://www.topuniversities.com/world-university-rankings
+  officialSourceUrls:
+    - https://www.cuni.cz
+logo: uni-ror-024d6js02.webp
+university:
+  city: Prague
+  rankings:
+    - system: qs
+      rank: =273
+      rankNumber: 273
+      year: 2027
+      source: https://www.topuniversities.com/world-university-rankings

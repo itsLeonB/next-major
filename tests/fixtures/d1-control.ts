@@ -3,7 +3,7 @@ import { createServer } from 'node:http';
 export type PublicationMode = 'update' | 'retire' | 'restore';
 
 // Unix socket only. The app has no route or binding for these test controls.
-export function createD1Control(db: D1Database, publish: (mode: PublicationMode) => Promise<void>, options: {
+export function createD1Control(db: () => D1Database, publish: (mode: PublicationMode) => Promise<void>, options: {
   check?: () => void;
   errorMessage: (error: unknown) => string;
 }) {
@@ -21,7 +21,7 @@ export function createD1Control(db: D1Database, publish: (mode: PublicationMode)
       if (typeof value !== 'string') throw Error('Invalid fixture value');
       const result = [];
       if (operation === 'sql') {
-        try { result.push(await db.prepare(value).all()); }
+        try { result.push(await db().prepare(value).all()); }
         catch (error) { if (/^\s*DROP\s+TRIGGER/i.test(value)) restoreFailed = true; throw error; }
       } else if (operation === 'publish' && (value === 'update' || value === 'retire' || value === 'restore')) {
         try { await publish(value); }

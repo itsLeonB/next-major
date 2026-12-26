@@ -1,0 +1,33 @@
+name: Sungkyunkwan University (SKKU)
+website: https://skku.edu
+country: korea
+description: Explore study options at Sungkyunkwan University (SKKU) in Suwon, South Korea. Check degree levels, requirements, fees and application dates with the university.
+verification:
+  status: unconfirmed
+  sourceUrls:
+    - https://github.com/Olcmyk/university-rankings-tracker/blob/main/2027%20QS%20World%20University%20Rankings%201.1%20(For%20qs.com).xlsx
+    - https://ror.org/04q78tk20
+    - https://skku.edu
+    - https://www.qs.com/insights/qs-world-university-rankings-2027-results-table-excel
+    - https://www.timeshighereducation.com/cms-academic/sites/default/files/styles/medium/public/2025-03/01_University%20Logo.png?itok=KXQd1qMO
+    - https://www.timeshighereducation.com/world-university-rankings/2027/world-ranking
+    - https://www.timeshighereducation.com/world-university-rankings/sungkyunkwan-university-skku
+    - https://www.topuniversities.com/rankings-release-summaries/world-university-rankings-2027-release-summary
+    - https://www.topuniversities.com/student-info/choosing-university/worlds-top-100-universities
+    - https://www.topuniversities.com/world-university-rankings
+  officialSourceUrls:
+    - https://skku.edu
+logo: uni-ror-04q78tk20.webp
+university:
+  city: Suwon
+  rankings:
+    - system: qs
+      rank: "108"
+      rankNumber: 108
+      year: 2027
+      source: https://www.topuniversities.com/world-university-rankings
+    - system: the
+      rank: "68"
+      rankNumber: 68
+      year: 2027
+      source: https://www.timeshighereducation.com/world-university-rankings/sungkyunkwan-university-skku

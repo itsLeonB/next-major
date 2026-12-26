@@ -1,0 +1,28 @@
+name: Hunan University
+website: https://www.hnu.edu.cn
+country: china
+description: Explore study options at Hunan University in Changsha, China. Check degree levels, requirements, fees and application dates with the university.
+verification:
+  status: unconfirmed
+  sourceUrls:
+    - https://github.com/Olcmyk/university-rankings-tracker/blob/main/2027%20QS%20World%20University%20Rankings%201.1%20(For%20qs.com).xlsx
+    - https://ror.org/05htk5m33
+    - https://www.google.com/s2/favicons?domain=www.hnu.edu.cn&sz=128
+    - https://www.hnu.edu.cn
+    - https://www.qs.com/insights/qs-world-university-rankings-2027-results-table-excel
+    - https://www.timeshighereducation.com/world-university-rankings/2027/world-ranking
+    - https://www.timeshighereducation.com/world-university-rankings/hunan-university
+    - https://www.topuniversities.com/rankings-release-summaries/world-university-rankings-2027-release-summary
+    - https://www.topuniversities.com/student-info/choosing-university/worlds-top-100-universities
+    - https://www.topuniversities.com/world-university-rankings
+  officialSourceUrls:
+    - https://www.hnu.edu.cn
+logo: uni-ror-05htk5m33.webp
+university:
+  city: Changsha
+  rankings:
+    - system: the
+      rank: =263
+      rankNumber: 263
+      year: 2027
+      source: https://www.timeshighereducation.com/world-university-rankings/hunan-university

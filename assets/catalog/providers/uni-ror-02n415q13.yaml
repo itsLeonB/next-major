@@ -1,0 +1,33 @@
+name: Curtin University
+website: https://www.curtin.edu.au
+country: australia
+description: Explore study options at Curtin University in Perth, Australia. Check degree levels, requirements, fees and application dates with the university.
+verification:
+  status: unconfirmed
+  sourceUrls:
+    - https://github.com/Olcmyk/university-rankings-tracker/blob/main/2027%20QS%20World%20University%20Rankings%201.1%20(For%20qs.com).xlsx
+    - https://ror.org/02n415q13
+    - https://www.curtin.edu.au
+    - https://www.qs.com/insights/qs-world-university-rankings-2027-results-table-excel
+    - https://www.timeshighereducation.com/cms-academic/sites/default/files/styles/medium/public/2024-06/Master%20brand%20stacked.png?itok=Snn9_OPM
+    - https://www.timeshighereducation.com/world-university-rankings/2027/world-ranking
+    - https://www.timeshighereducation.com/world-university-rankings/curtin-university
+    - https://www.topuniversities.com/rankings-release-summaries/world-university-rankings-2027-release-summary
+    - https://www.topuniversities.com/student-info/choosing-university/worlds-top-100-universities
+    - https://www.topuniversities.com/world-university-rankings
+  officialSourceUrls:
+    - https://www.curtin.edu.au
+logo: uni-ror-02n415q13.webp
+university:
+  city: Perth
+  rankings:
+    - system: qs
+      rank: "189"
+      rankNumber: 189
+      year: 2027
+      source: https://www.topuniversities.com/world-university-rankings
+    - system: the
+      rank: =292
+      rankNumber: 292
+      year: 2027
+      source: https://www.timeshighereducation.com/world-university-rankings/curtin-university

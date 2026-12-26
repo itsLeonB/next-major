@@ -1,0 +1,33 @@
+name: University of Antwerp
+website: https://www.uantwerpen.be/en/
+country: belgium
+description: Explore study options at University of Antwerp in Antwerp, Belgium. Check degree levels, requirements, fees and application dates with the university.
+verification:
+  status: unconfirmed
+  sourceUrls:
+    - https://github.com/Olcmyk/university-rankings-tracker/blob/main/2027%20QS%20World%20University%20Rankings%201.1%20(For%20qs.com).xlsx
+    - https://ror.org/008x57b05
+    - https://www.qs.com/insights/qs-world-university-rankings-2027-results-table-excel
+    - https://www.timeshighereducation.com/world-university-rankings/2027/world-ranking
+    - https://www.timeshighereducation.com/world-university-rankings/university-antwerp
+    - https://www.topuniversities.com/rankings-release-summaries/world-university-rankings-2027-release-summary
+    - https://www.topuniversities.com/student-info/choosing-university/worlds-top-100-universities
+    - https://www.topuniversities.com/world-university-rankings
+    - https://www.uantwerpen.be/en/
+    - https://www.uantwerpen.be/img/logo-en.svg
+  officialSourceUrls:
+    - https://www.uantwerpen.be/en/
+logo: uni-ror-008x57b05.webp
+university:
+  city: Antwerp
+  rankings:
+    - system: qs
+      rank: =277
+      rankNumber: 277
+      year: 2027
+      source: https://www.topuniversities.com/world-university-rankings
+    - system: the
+      rank: =185
+      rankNumber: 185
+      year: 2027
+      source: https://www.timeshighereducation.com/world-university-rankings/university-antwerp

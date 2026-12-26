@@ -1,0 +1,28 @@
+name: Universitas Gadjah Mada
+website: https://ugm.ac.id/
+country: indonesia
+description: Explore study options at Universitas Gadjah Mada in Yogyakarta, Indonesia. Check programmes, entry requirements, fees, and application dates on the university website.
+verification:
+  status: unconfirmed
+  sourceUrls:
+    - https://github.com/Olcmyk/university-rankings-tracker/blob/main/2027%20QS%20World%20University%20Rankings%201.1%20(For%20qs.com).xlsx
+    - https://ror.org/03ke6d638
+    - https://ugm.ac.id/
+    - https://www.qs.com/insights/qs-world-university-rankings-2027-results-table-excel
+    - https://www.timeshighereducation.com/world-university-rankings/2027/world-ranking
+    - https://www.topuniversities.com/rankings-release-summaries/world-university-rankings-2027-release-summary
+    - https://www.topuniversities.com/sites/default/files/profiles/logos/gadjah-mada-university_219_large.jpg
+    - https://www.topuniversities.com/student-info/choosing-university/worlds-top-100-universities
+    - https://www.topuniversities.com/universities/gadjah-mada-university
+    - https://www.topuniversities.com/world-university-rankings
+  officialSourceUrls:
+    - https://ugm.ac.id/
+logo: qs-gadjah-mada-university.jpg
+university:
+  city: Yogyakarta
+  rankings:
+    - system: qs
+      rank: =206
+      rankNumber: 206
+      year: 2027
+      source: https://www.topuniversities.com/universities/gadjah-mada-university

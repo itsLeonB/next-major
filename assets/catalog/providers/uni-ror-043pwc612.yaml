@@ -1,0 +1,27 @@
+name: University of Porto
+website: https://www.up.pt
+country: portugal
+description: Explore study options at University of Porto in Porto, Portugal. Check degree levels, requirements, fees and application dates with the university.
+verification:
+  status: unconfirmed
+  sourceUrls:
+    - https://github.com/Olcmyk/university-rankings-tracker/blob/main/2027%20QS%20World%20University%20Rankings%201.1%20(For%20qs.com).xlsx
+    - https://ror.org/043pwc612
+    - https://www.qs.com/insights/qs-world-university-rankings-2027-results-table-excel
+    - https://www.timeshighereducation.com/world-university-rankings/2027/world-ranking
+    - https://www.topuniversities.com/rankings-release-summaries/world-university-rankings-2027-release-summary
+    - https://www.topuniversities.com/student-info/choosing-university/worlds-top-100-universities
+    - https://www.topuniversities.com/world-university-rankings
+    - https://www.up.pt
+    - https://www.up.pt/portal/static/images/favicons/favicon.ico
+  officialSourceUrls:
+    - https://www.up.pt
+logo: uni-ror-043pwc612.webp
+university:
+  city: Porto
+  rankings:
+    - system: qs
+      rank: =255
+      rankNumber: 255
+      year: 2027
+      source: https://www.topuniversities.com/world-university-rankings

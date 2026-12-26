@@ -1,0 +1,33 @@
+name: Nagoya University
+website: https://en.nagoya-u.ac.jp/
+country: japan
+description: Explore study options at Nagoya University in Nagoya, Japan. Check degree levels, requirements, fees and application dates with the university.
+verification:
+  status: unconfirmed
+  sourceUrls:
+    - https://en.nagoya-u.ac.jp/
+    - https://en.nagoya-u.ac.jp/assets/img/common/logo-nagoya-university.svg
+    - https://github.com/Olcmyk/university-rankings-tracker/blob/main/2027%20QS%20World%20University%20Rankings%201.1%20(For%20qs.com).xlsx
+    - https://ror.org/04chrp450
+    - https://www.qs.com/insights/qs-world-university-rankings-2027-results-table-excel
+    - https://www.timeshighereducation.com/world-university-rankings/2027/world-ranking
+    - https://www.timeshighereducation.com/world-university-rankings/nagoya-university
+    - https://www.topuniversities.com/rankings-release-summaries/world-university-rankings-2027-release-summary
+    - https://www.topuniversities.com/student-info/choosing-university/worlds-top-100-universities
+    - https://www.topuniversities.com/world-university-rankings
+  officialSourceUrls:
+    - https://en.nagoya-u.ac.jp/
+logo: uni-ror-04chrp450.webp
+university:
+  city: Nagoya
+  rankings:
+    - system: qs
+      rank: "156"
+      rankNumber: 156
+      year: 2027
+      source: https://www.topuniversities.com/world-university-rankings
+    - system: the
+      rank: =242
+      rankNumber: 242
+      year: 2027
+      source: https://www.timeshighereducation.com/world-university-rankings/nagoya-university

@@ -36,8 +36,13 @@ test('note/check/comparison boundaries retain limits and reject forged owners, v
   for (const checked of [null, 'true', 1, [], {}]) expect(checkInput.safeParse({ ...base, key: 'eligibility', checked }).success).toBe(false);
   for (const key of ['__proto__', 'constructor', 'prototype', 'eligibility.other', 'no-check']) expect(checkInput.safeParse({ ...base, key, checked: true }).success).toBe(false);
   expect(checkInput.parse({ ...base, key: 'cv', checked: false }).checked).toBe(false);
-  const compare = { initiatingSessionId: 'sess_real', opportunityIds: ['mext', 'tokyo-university'] };
+  const mext = { opportunityId: 'mext', kind: 'scholarship' } as const;
+  const tokyo = { opportunityId: 'tokyo-university', kind: 'university' } as const;
+  const compare = { initiatingSessionId: 'sess_real', targets: [mext, tokyo] };
   expect(comparisonInput.parse(compare)).toEqual(compare);
-  for (const opportunityIds of [[], ['mext'], ['mext', 'mext'], ['mext', 'one', 'two', 'three']]) expect(comparisonInput.safeParse({ ...compare, opportunityIds }).success).toBe(false);
+  for (const targets of [[], [mext], [mext, { ...mext, kind: 'admission' }], [mext, { ...tokyo, kind: 'unknown' }],
+    [mext, tokyo, { ...mext, opportunityId: 'two' }, { ...mext, opportunityId: 'three' }]]) {
+    expect(comparisonInput.safeParse({ ...compare, targets }).success).toBe(false);
+  }
   expect(comparisonInput.safeParse({ ...compare, points: 20 }).success).toBe(false);
 });

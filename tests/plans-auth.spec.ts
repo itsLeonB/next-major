@@ -10,7 +10,7 @@ test.describe('Plans features with mock Clerk sessions and local D1', () => {
     await expect(page.getByRole('link', { name: 'My plans', exact: true })).toBeVisible();
   }
   const signOut = signOutStudent;
-  const save = (page: Page) => page.getByRole('button', { name: 'Save MEXT Scholarship', exact: true });
+  const save = (page: Page) => page.getByRole('button', { name: 'Save Chevening Scholarship', exact: true });
   const isSave = (request: Request) => request.method() === 'POST' && request.url().includes('/_serverFn/') && Boolean(request.postData()?.includes('opportunityId'));
   async function plans(page: Page) { await page.getByRole('link', { name: 'Plans', exact: true }).click(); }
   const assertEmpty = async (page: Page) => { await expect(page.getByText('No saved plans yet.', { exact: true })).toBeVisible(); await expect(page.getByRole('article')).toHaveCount(0); };
@@ -20,7 +20,7 @@ test.describe('Plans features with mock Clerk sessions and local D1', () => {
       await page.setViewportSize({ width, height: 900 });
       await page.emulateMedia({ reducedMotion: 'reduce' });
       await login(page, studentA!, lang);
-      const button = page.getByRole('button', { name: 'Save ' + 'MEXT Scholarship', exact: true });
+      const button = page.getByRole('button', { name: 'Save ' + 'Chevening Scholarship', exact: true });
       const plansLink = page.getByRole('link', { name: 'Plans', exact: true });
       await expect(plansLink.locator('[data-slot=badge]')).toHaveCount(0);
       await button.focus(); await page.keyboard.press('Enter');
@@ -32,7 +32,7 @@ test.describe('Plans features with mock Clerk sessions and local D1', () => {
       await page.reload();
       await expect(page.getByRole('article')).toHaveCount(1);
       await page.evaluate(() => document.fonts.ready);
-      await expect(page.getByRole('article')).toHaveScreenshot(['reference', 'preparation', `${width}-${lang}-0-card.png`]);
+      await expect(page.getByRole('article')).toHaveScreenshot(['current-catalog', 'preparation', `${width}-${lang}-0-card.png`]);
     });
   }
 
@@ -61,9 +61,10 @@ test.describe('Plans features with mock Clerk sessions and local D1', () => {
     await expect(dialog.getByRole('link', { name: /Check official requirements/ })).toHaveAttribute('href', 'https://www.ox.ac.uk/admissions/graduate/application-guide');
   });
 
-  test('published Plans save together with legacy choices', async ({ page, studentA }) => {
+  test('published Plans save together with migrated choices', async ({ page, studentA }) => {
     await login(page, studentA);
-    await page.getByRole('checkbox', { name: 'Compare MEXT Scholarship', exact: true }).check();
+    await page.getByRole('searchbox').fill('MEXT');
+    await page.getByRole('checkbox', { name: 'Compare Japanese Government (MEXT) Scholarship', exact: true }).check();
     await page.getByRole('searchbox').fill('Commonwealth');
     await page.getByRole('checkbox', { name: 'Compare Commonwealth Master’s Scholarships', exact: true }).check();
     await page.getByRole('button', { name: 'Compare (2)' }).click();
@@ -71,7 +72,7 @@ test.describe('Plans features with mock Clerk sessions and local D1', () => {
     await expect(page.getByRole('button', { name: /20 XP/ })).toBeVisible();
     await page.reload();
     await expect(page.getByRole('article')).toHaveCount(2);
-    for (const name of ['Commonwealth Master’s Scholarships', 'MEXT Scholarship']) await expect(page.getByRole('link', { name, exact: true })).toBeVisible();
+    for (const name of ['Commonwealth Master’s Scholarships', 'Japanese Government (MEXT) Scholarship']) await expect(page.getByRole('link', { name, exact: true })).toBeVisible();
   });
 
   test('duplicate confirmed requests create one Plan and another A session reads D1', async ({ page, browser, studentA }) => {
@@ -94,7 +95,7 @@ test.describe('Plans features with mock Clerk sessions and local D1', () => {
       expect(await currentSessionId(other)).not.toBe(await currentSessionId(page));
       await plans(other);
       await expect(other.getByRole('article')).toHaveCount(1);
-      await expect(other.getByRole('article')).toContainText('MEXT Scholarship');
+      await expect(other.getByRole('article')).toContainText('Chevening Scholarship');
     } finally { await second.close(); }
   });
 
@@ -118,7 +119,7 @@ test.describe('Plans features with mock Clerk sessions and local D1', () => {
       const headers = { 'x-tsr-serverfn': 'true', origin: new URL(request.url()).origin };
       const replay = await context.request.get(request.url(), { headers });
       expect(replay.status()).toBe(403); // Captured A session ID cannot bind B's request.
-      expect(await replay.text()).not.toContain('MEXT Scholarship');
+      expect(await replay.text()).not.toContain('Chevening Scholarship');
       expect(replay.headers()['cache-control']).toContain('no-store');
       const currentSession = await currentSessionId(other);
       expect(currentSession).toBeTruthy();
@@ -126,10 +127,10 @@ test.describe('Plans features with mock Clerk sessions and local D1', () => {
       expect(ownedRequest).not.toBe(request.url());
       const foreign = await context.request.get(ownedRequest, { headers });
       expect(foreign.status()).toBe(404); // Valid B session, but A owns the resource.
-      expect(await foreign.text()).not.toContain('MEXT Scholarship');
+      expect(await foreign.text()).not.toContain('Chevening Scholarship');
       const guest = await anonymous.request.get(request.url(), { headers });
       expect(guest.status()).toBe(401);
-      expect(await guest.text()).not.toContain('MEXT Scholarship');
+      expect(await guest.text()).not.toContain('Chevening Scholarship');
       await other.goto('/explore?lang=en');
       const write = other.waitForRequest(isSave); await save(other).click();
       const ownWrite = await write;
@@ -188,7 +189,7 @@ test.describe('Plans features with mock Clerk sessions and local D1', () => {
           await page.unrouteAll({ behavior: 'wait' });
           await signOut(page); await login(page, studentA); await plans(page);
           await expect(page.getByRole('article')).toHaveCount(1);
-          await expect(page.getByRole('article')).toContainText('MEXT Scholarship');
+          await expect(page.getByRole('article')).toContainText('Chevening Scholarship');
         }
       } finally { release(); }
     });
@@ -201,10 +202,10 @@ test.describe('Plans features with mock Clerk sessions and local D1', () => {
       if (!isSave(route.request())) return route.continue();
       writes++; return route.abort('failed');
     });
-    await page.getByRole('searchbox').fill('MEXT');
+    await page.getByRole('searchbox').fill('Chevening');
     await save(page).click();
     await expect(page.getByRole('alert')).toContainText('Not saved.');
-    await expect(page.getByRole('searchbox')).toHaveValue('MEXT');
+    await expect(page.getByRole('searchbox')).toHaveValue('Chevening');
     await expect(page.getByRole('status').filter({ hasText: 'Saved.' })).toHaveCount(0);
     await context.setOffline(true); await context.setOffline(false);
     await plans(page); await assertEmpty(page);
@@ -238,8 +239,8 @@ test.describe('Plans features with mock Clerk sessions and local D1', () => {
       await page.emulateMedia({ reducedMotion: 'reduce' });
       await login(page, studentA!, lang);
       const compare = async () => {
-        await page.getByRole('checkbox', { name: 'Compare ' + 'MEXT Scholarship', exact: true }).check();
-        await page.getByRole('checkbox', { name: 'Compare ' + 'Australia Awards', exact: true }).check();
+        await page.getByRole('checkbox', { name: 'Compare ' + 'Chevening Scholarship', exact: true }).check();
+        await page.getByRole('checkbox', { name: 'Compare ' + 'Australia Awards Scholarships — Indonesia', exact: true }).check();
         await page.getByRole('button', { name: 'Compare (2)', exact: true }).click();
         await page.getByRole('button', { name: 'Save choices & continue', exact: true }).click();
         await expect(page).toHaveURL(/\/plans\?/);
@@ -250,9 +251,9 @@ test.describe('Plans features with mock Clerk sessions and local D1', () => {
       await compare();
       await page.getByRole('link', { name: 'Explore', exact: true }).click();
       await compare(); // The same Plans and one comparison award, not two new records.
-      const card = page.getByRole('article').filter({ has: page.getByRole('link', { name: 'MEXT Scholarship', exact: true }) });
+      const card = page.getByRole('article').filter({ has: page.getByRole('link', { name: 'Chevening Scholarship', exact: true }) });
       await page.evaluate(() => document.fonts.ready);
-      await card.getByRole('link', { name: 'MEXT Scholarship', exact: true }).click();
+      await card.getByRole('link', { name: 'Chevening Scholarship', exact: true }).click();
       const dialog = page.getByRole('dialog');
       const names = (['Review official requirements', 'CV or activity record ready', 'Academic documents ready', 'Essay or study plan ready', 'Additional documents reviewed']);
       const checklist = dialog.getByRole('group', { name: 'Preparation checklist', exact: true }).locator('.preparation-checks');
@@ -289,7 +290,7 @@ test.describe('Plans features with mock Clerk sessions and local D1', () => {
       await expect(page.getByRole('textbox', { name: 'Notes to yourself', exact: true })).toHaveValue('Confirm language requirements.');
       await page.getByRole('button', { name: 'Done for now', exact: true }).click();
       await expect(page.getByRole('dialog')).toHaveCount(0);
-      await expect(page.getByRole('link', { name: 'MEXT Scholarship', exact: true })).toBeFocused();
+      await expect(page.getByRole('link', { name: 'Chevening Scholarship', exact: true })).toBeFocused();
       await expect(page.getByRole('button', { name: /85 XP/ })).toBeVisible();
       await page.getByRole('button', { name: /85 XP/ }).click();
       await expect(page.getByRole('dialog')).toContainText('Opportunity seeker');

@@ -1,0 +1,28 @@
+name: University of Duisburg-Essen
+website: https://www.uni-due.de
+country: germany
+description: Explore study options at University of Duisburg-Essen in Essen, Germany. Check degree levels, requirements, fees and application dates with the university.
+verification:
+  status: unconfirmed
+  sourceUrls:
+    - https://github.com/Olcmyk/university-rankings-tracker/blob/main/2027%20QS%20World%20University%20Rankings%201.1%20(For%20qs.com).xlsx
+    - https://ror.org/04mz5ra38
+    - https://www.qs.com/insights/qs-world-university-rankings-2027-results-table-excel
+    - https://www.timeshighereducation.com/world-university-rankings/2027/world-ranking
+    - https://www.timeshighereducation.com/world-university-rankings/university-duisburg-essen
+    - https://www.topuniversities.com/rankings-release-summaries/world-university-rankings-2027-release-summary
+    - https://www.topuniversities.com/student-info/choosing-university/worlds-top-100-universities
+    - https://www.topuniversities.com/world-university-rankings
+    - https://www.uni-due.de
+    - https://www.uni-due.de/portal/4/images/UDE-logo-claim.svg
+  officialSourceUrls:
+    - https://www.uni-due.de
+logo: uni-ror-04mz5ra38.webp
+university:
+  city: Essen
+  rankings:
+    - system: the
+      rank: =292
+      rankNumber: 292
+      year: 2027
+      source: https://www.timeshighereducation.com/world-university-rankings/university-duisburg-essen

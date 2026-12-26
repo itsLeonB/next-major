@@ -44,7 +44,7 @@ for (const preference of ['device', 'app'] as const) {
     const mascot = page.locator('img[src="/assets/majo-v12/explore.webp"]').locator('..');
     await expect(mascot).toHaveCSS('animation-name', 'none');
     await expect(page.getByRole('article').first()).toHaveCSS('animation-name', 'none');
-    await page.getByRole('article', { name: 'MEXT Scholarship', exact: true }).getByRole('button', { name: 'View details', exact: true }).click();
+    await page.getByRole('article', { name: 'ADB–Japan Scholarship Program', exact: true }).getByRole('button', { name: 'View details', exact: true }).click();
     await expect(page.getByRole('dialog')).toHaveCSS('animation-name', 'none');
     await expect(page.getByRole('link', { name: 'Official website', exact: true })).toBeVisible();
     await page.keyboard.press('Escape');
@@ -61,7 +61,7 @@ test('existing cards move from their live positions with the pre-port duration a
   await page.emulateMedia({ reducedMotion: 'no-preference' });
   await page.clock.install();
   await page.goto('/explore?lang=en');
-  const card = page.getByRole('article', { name: 'MEXT Scholarship', exact: true });
+  const card = page.getByRole('article', { name: 'ADB–Japan Scholarship Program', exact: true });
   await expect(card).toBeVisible();
   await card.evaluate(element => element.getAnimations().forEach(animation => animation.finish()));
   const before = await card.boundingBox();
@@ -83,7 +83,7 @@ test('existing cards move from their live positions with the pre-port duration a
 test('keyboard dismissal restores focus to the detail trigger', async ({ page }) => {
   await page.goto('/explore?lang=en');
   await catalogReady(page);
-  const button = page.getByRole('article', { name: 'MEXT Scholarship', exact: true }).getByRole('button', { name: 'View details', exact: true });
+  const button = page.getByRole('article', { name: 'ADB–Japan Scholarship Program', exact: true }).getByRole('button', { name: 'View details', exact: true });
   await button.focus();
   await page.keyboard.press('Enter');
   await expect(page.getByRole('dialog')).toBeVisible();

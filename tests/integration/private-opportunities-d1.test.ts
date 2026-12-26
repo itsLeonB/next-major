@@ -5,8 +5,8 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { getPlatformProxy } from 'wrangler';
 import { createPrivate, editPrivate } from '../../src/db/private-opportunities.store.server';
-import { selectPlans, recordCheck, writeNotes, readProgress, saveCatalogPlans } from '../../src/db/plans.store.server';
-import { importOpportunity } from '../../scripts/import-opportunity';
+import { recordCheck, writeNotes, readProgress } from '../../src/db/plans.store.server';
+import { saveCatalogPlans, selectPlans, lookup } from './fixtures/static-plans';
 import { privateDetails, privateSource } from '../../src/features/private-opportunities/private-opportunity';
 let proxy: Awaited<ReturnType<typeof getPlatformProxy<Env>>>;
 let db: D1Database;
@@ -16,7 +16,6 @@ beforeAll(async () => {
   const path = await mkdtemp(join(tmpdir(), 'nextmajor-private-opportunities-'));
   expect(migrateD1(path).exitCode).toBe(0);
   proxy = await getPlatformProxy<Env>({ persist: { path: join(path, 'v3') } }); db = proxy.env.DB;
-  await importOpportunity(db);
 }, 60_000);
 afterAll(async () => { await proxy?.dispose(); });
 
@@ -42,13 +41,10 @@ test('private creation atomically opens one shared Plan on repeated and concurre
   expect(await editPrivate(db, 'b', edit)).toBeNull();
   expect(await saveCatalogPlans(db, 'b', ['manual-test'])).toBeNull();
   expect(await saveCatalogPlans(db, 'b', ['manual-test', 'mext'], true)).toBeNull();
-  await importOpportunity(db);
   expect((await selectPlans(db, 'a'))[0]).toMatchObject({ id: plan.id, source: { name: 'Edited scholarship' }, notes: 'Newer note', targetDate: '2027-01-01' });
-  const publicRows = await db.prepare("SELECT id FROM catalog_opportunities WHERE id = 'manual-test'").all();
-  expect(publicRows.results).toHaveLength(0);
-  // Even a Catalog ID collision cannot turn an unowned private ID into a public save.
-  await db.prepare("INSERT INTO catalog_opportunities (id, source, country_source, calendar_source, catalog_meta, sources, logo_path) SELECT 'manual-test', json_set(source, '$.id','manual-test'), country_source, calendar_source, catalog_meta, sources, logo_path FROM catalog_opportunities LIMIT 1").run();
-  expect(await saveCatalogPlans(db, 'b', ['manual-test'])).toBeNull();
+  expect(await lookup('manual-test')).toBeUndefined();
+  const collision = async () => ({ ...(await lookup('mext'))!, id: 'manual-test' });
+  expect(await saveCatalogPlans(db, 'b', ['manual-test'], false, collision)).toBeNull();
   expect((await selectPlans(db, 'a'))[0].source.name).toBe('Edited scholarship');
 });
 
@@ -74,18 +70,20 @@ test('foreign Plan references and stale notes cannot change a private source or 
   expect((await selectPlans(db, 'foreign-a', plan.id))[0]).toMatchObject({ notes: 'Newer confirmed note', source: { name: details.name } });
 });
 
-test('normal and compared resaves restore private owned choices without changing versions or private details', async () => {
+test('only the owner can restore a private choice through its lifecycle, never a Catalog save', async () => {
   const owner = 'private-restore';
   const created = (await createPrivate(db, owner, { ...input, opportunityId: 'manual-restore' }))!.plan;
   await recordCheck(db, owner, created.id, 'eligibility', true);
   await editPrivate(db, owner, { ...input, opportunityId: 'manual-restore', planId: created.id, version: 0, notesVersion: 0, expectedTargetDate: input.targetDate, details: { ...details, name: 'Private restored source' } });
   const before = (await selectPlans(db, owner))[0];
   await db.prepare('UPDATE plans SET archived=1 WHERE id=?').bind(created.id).run();
-  expect(await saveCatalogPlans(db, owner, ['manual-restore'])).toMatchObject({ gained: 0, plans: [before] });
-  await db.prepare('UPDATE plans SET archived=1 WHERE id=?').bind(created.id).run();
-  expect(await saveCatalogPlans(db, owner, ['manual-restore','mext'], true)).toMatchObject({ gained: 20, plans: [before, { opportunityId: 'mext' }] });
-  expect((await selectPlans(db, owner)).find(plan => plan.id === created.id)).toEqual(before);
-  expect(await readProgress(db, owner)).toMatchObject({ xp: 45 });
+  expect(await saveCatalogPlans(db, owner, ['manual-restore'])).toBeNull();
+  expect(await saveCatalogPlans(db, owner, ['manual-restore','mext'], true)).toBeNull();
+  expect(await selectPlans(db, owner)).toEqual([{ ...before, archived: true }]);
+  const { changePlanLifecycle } = await import('../../src/db/lifecycle.store.server');
+  await changePlanLifecycle(db, owner, created.id, { action: 'archive', archived: false });
+  expect(await selectPlans(db, owner)).toEqual([before]);
+  expect(await readProgress(db, owner)).toMatchObject({ xp: 25 });
   expect(await saveCatalogPlans(db, 'private-restore-stranger', ['manual-restore','mext'], true)).toBeNull();
   expect(await selectPlans(db, 'private-restore-stranger')).toHaveLength(0);
 });

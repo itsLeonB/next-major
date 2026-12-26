@@ -1,50 +1,42 @@
 import { expect } from '@playwright/test';
 import { decodeServerFnRequest, encodeServerFnRequest } from './fixtures/server-fn-request';
 import { test } from './fixtures/public/fixtures';
-import { sql, publish } from './fixtures/public/control';
-import calendar from '../assets/calendar_events.json' with { type: 'json' };
-import { retryAfterRestore, withHeldHydration } from './fixtures/public-recovery';
+import calendar from '../docs/research/catalog-archive/calendar_events.json' with { type: 'json' };
+import { retryAfterRestore } from './fixtures/public-recovery';
 
-const seed = () => publish('restore');
 
-test('Calendar reads the stored public document through a validated GET server function', async ({ page, request }) => {
-  const marker = 'Current public D1 Calendar evidence';
-  await sql(`UPDATE catalog_documents SET source = json_set(source, '$[0].note.en', '${marker}') WHERE id = 'calendar'`);
-  try {
-    await page.goto('/?lang=en');
-    await expect(page.getByRole('status').filter({ hasText: 'Loading more destinations…' })).toHaveCount(0);
-    const rpc = page.waitForRequest(request => request.url().includes('/_serverFn/'));
-    const response = page.waitForResponse(response => response.url().includes('/_serverFn/'));
-    await page.getByRole('link', { name: 'Calendar', exact: true }).click();
-    const sourceURL = new URL((await rpc).url());
-    expect((await response).ok()).toBe(true);
-    expect(await (await request.get('/calendar?lang=en')).text()).toContain(marker);
-    const body = await (await request.get(sourceURL.toString(), { headers: { 'x-tsr-serverfn': 'true', origin: sourceURL.origin } })).text();
-    expect(body).toContain(marker);
-    for (const key of ['studentId','targetDate','submissionDate','awards','tasks','plans']) expect(body).not.toContain(`"${key}"`);
-    const payload = sourceURL.searchParams.get('payload')!;
-    expect(payload).toBeTruthy();
-    const obsolete = decodeServerFnRequest(payload);
-    obsolete.data.language = 'id';
-    sourceURL.searchParams.set('payload', await encodeServerFnRequest(obsolete));
-    const invalid = await request.get(sourceURL.toString(), { headers: { 'x-tsr-serverfn': 'true', origin: sourceURL.origin } });
-    const rejected = await invalid.text();
-    // Start sends function errors in a 200 response envelope; assert validation, not CSRF rejection.
-    expect(invalid.status()).not.toBe(403); expect(rejected).toContain('"error"');
-    expect(rejected).toContain('unrecognized_keys'); expect(rejected).toContain('language'); expect(rejected).not.toContain(marker);
-    await page.getByLabel('Year', { exact: true }).selectOption('2026');
-    await page.getByLabel('Month', { exact: true }).selectOption('7');
-    await expect(page.getByRole('article', { name: calendar[0]!.title.en, exact: true })).toContainText(marker);
-  } finally { await seed(); }
+test('Calendar reads the versioned public schedule through a validated GET server function', async ({ page, request }) => {
+  const marker = 'LPDP 2026 second round';
+  await page.goto('/?lang=en');
+  await expect(page.getByRole('status').filter({ hasText: 'Loading more destinations…' })).toHaveCount(0);
+  const rpc = page.waitForRequest(request => request.url().includes('/_serverFn/'));
+  const response = page.waitForResponse(response => response.url().includes('/_serverFn/'));
+  await page.getByRole('link', { name: 'Calendar', exact: true }).click();
+  const sourceURL = new URL((await rpc).url());
+  expect((await response).ok()).toBe(true);
+  expect(await (await request.get('/calendar?lang=en')).text()).toContain(marker);
+  const body = await (await request.get(sourceURL.toString(), { headers: { 'x-tsr-serverfn': 'true', origin: sourceURL.origin } })).text();
+  expect(body).toContain(marker);
+  for (const key of ['studentId','targetDate','submissionDate','awards','tasks','plans']) expect(body).not.toContain(`"${key}"`);
+  const payload = sourceURL.searchParams.get('payload')!;
+  expect(payload).toBeTruthy();
+  const obsolete = decodeServerFnRequest(payload);
+  obsolete.data.language = 'id';
+  sourceURL.searchParams.set('payload', await encodeServerFnRequest(obsolete));
+  const invalid = await request.get(sourceURL.toString(), { headers: { 'x-tsr-serverfn': 'true', origin: sourceURL.origin } });
+  const rejected = await invalid.text();
+  // Start sends function errors in a 200 response envelope; assert validation, not CSRF rejection.
+  expect(invalid.status()).not.toBe(403); expect(rejected).toContain('"error"');
+  expect(rejected).toContain('unrecognized_keys'); expect(rejected).toContain('language'); expect(rejected).not.toContain(marker);
+  await page.getByLabel('Year', { exact: true }).selectOption('2026');
+  await page.getByLabel('Month', { exact: true }).selectOption('7');
+  await expect(page.getByRole('article', { name: calendar[0]!.title.en, exact: true })).toContainText(marker);
 });
 
-test('Opportunity entry resolves a no-record name from the public D1 Catalog', async ({ page }) => {
-  await sql("UPDATE catalog_opportunities SET source = json_set(source, '$.name', 'Published DAAD name') WHERE id = 'daad-epos'");
-  try {
-    await page.goto('/calendar?lang=en&opportunity=daad-epos');
-    await expect(page.getByRole('searchbox')).toHaveValue('Published DAAD name');
-    await expect(page.getByRole('article')).toHaveCount(0);
-  } finally { await seed(); }
+test('Opportunity entry resolves a no-record name from the static Catalog', async ({ page }) => {
+  await page.goto('/calendar?lang=en&opportunity=daad-epos');
+  await expect(page.getByRole('searchbox')).toHaveValue('Development-Related Postgraduate Courses (EPOS)');
+  await expect(page.getByRole('article')).toHaveCount(0);
 });
 
 test('public Calendar loading waits for a real pending response', async ({ page }) => {
@@ -61,32 +53,21 @@ test('public Calendar loading waits for a real pending response', async ({ page 
   } finally { release(); }
 });
 
-test('a corrupt Calendar reference fails safely rather than dropping a record', async ({ page, managedPublication: publish }) => {
+test('an incompatible Calendar request fails safely; retry reads the matching release', async ({ page }) => {
   await page.clock.install({ time: new Date('2026-07-01T05:00:00Z') });
-  await page.goto('/support?lang=en');
-  await sql("UPDATE catalog_documents SET source = json_set(source, '$[0].programId', 'missing-opportunity') WHERE id = 'calendar'");
-  try {
-    await page.getByRole('link', { name: 'Calendar', exact: true }).click();
-    await expect(page.getByRole('alert')).toContainText('Could not load calendar.');
-    await expect(page.getByRole('article')).toHaveCount(0);
-    await retryAfterRestore(page, 'Try again', () => publish('restore'));
-    await expect(page.getByRole('article').first()).toBeVisible();
-  } finally { await publish('restore'); }
-});
-
-test('SSR corrupt Calendar reference recovers during hydration without a retry click', async ({ page, managedPublication: publish }) => {
-  await sql("UPDATE catalog_documents SET source = json_set(source, '$[0].programId', 'missing-opportunity') WHERE id = 'calendar'");
-  try {
-    await withHeldHydration(page, async release => {
-      await page.goto('/calendar?lang=en&year=2026&month=7', { waitUntil: 'commit' });
-      await expect(page.getByRole('alert')).toContainText('Could not load calendar.');
-      await expect(page.getByRole('article')).toHaveCount(0);
-      await publish('restore');
-      release();
-      await expect(page.getByRole('article').first()).toBeVisible();
-      await expect(page.getByRole('alert')).toHaveCount(0);
-    });
-  } finally { await publish('restore'); }
+  await page.goto('/support');
+  await page.route('**/_serverFn/**', async route => {
+    const url = new URL(route.request().url());
+    const payload = decodeServerFnRequest(url.searchParams.get('payload')!);
+    payload.data.version = 'obsolete';
+    url.searchParams.set('payload', await encodeServerFnRequest(payload));
+    await route.continue({ url: url.href });
+  });
+  await page.getByRole('link', { name: 'Calendar', exact: true }).click();
+  await expect(page.getByRole('alert')).toContainText('Could not load calendar.');
+  await expect(page.getByRole('article')).toHaveCount(0);
+  await retryAfterRestore(page, 'Try again', () => page.unroute('**/_serverFn/**'));
+  await expect(page.getByRole('article').first()).toBeVisible();
 });
 
 test('route inputs cannot produce impossible days or unbounded months', async ({ page }) => {

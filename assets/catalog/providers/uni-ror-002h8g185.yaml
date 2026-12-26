@@ -1,0 +1,33 @@
+name: University of Bath
+website: https://www.bath.ac.uk/
+country: uk
+description: Explore study options at University of Bath in Bath, United Kingdom. Check degree levels, requirements, fees and application dates with the university.
+verification:
+  status: unconfirmed
+  sourceUrls:
+    - https://github.com/Olcmyk/university-rankings-tracker/blob/main/2027%20QS%20World%20University%20Rankings%201.1%20(For%20qs.com).xlsx
+    - https://ror.org/002h8g185
+    - https://www.bath.ac.uk/
+    - https://www.qs.com/insights/qs-world-university-rankings-2027-results-table-excel
+    - https://www.timeshighereducation.com/cms-academic/sites/default/files/styles/medium/public/2025-10/Uni%20of%20Bath%20logo%20%28slate%29.png?itok=_jid_di9
+    - https://www.timeshighereducation.com/world-university-rankings/2027/world-ranking
+    - https://www.timeshighereducation.com/world-university-rankings/university-bath
+    - https://www.topuniversities.com/rankings-release-summaries/world-university-rankings-2027-release-summary
+    - https://www.topuniversities.com/student-info/choosing-university/worlds-top-100-universities
+    - https://www.topuniversities.com/world-university-rankings
+  officialSourceUrls:
+    - https://www.bath.ac.uk/
+logo: uni-ror-002h8g185.webp
+university:
+  city: Bath
+  rankings:
+    - system: qs
+      rank: "125"
+      rankNumber: 125
+      year: 2027
+      source: https://www.topuniversities.com/world-university-rankings
+    - system: the
+      rank: =284
+      rankNumber: 284
+      year: 2027
+      source: https://www.timeshighereducation.com/world-university-rankings/university-bath

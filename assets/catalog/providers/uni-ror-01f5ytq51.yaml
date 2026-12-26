@@ -1,0 +1,33 @@
+name: Texas A&M University
+website: https://www.tamu.edu/
+country: usa
+description: Explore study options at Texas A&M University in College Station, United States. Check degree levels, requirements, fees and application dates with the university.
+verification:
+  status: unconfirmed
+  sourceUrls:
+    - https://github.com/Olcmyk/university-rankings-tracker/blob/main/2027%20QS%20World%20University%20Rankings%201.1%20(For%20qs.com).xlsx
+    - https://ror.org/01f5ytq51
+    - https://www.qs.com/insights/qs-world-university-rankings-2027-results-table-excel
+    - https://www.tamu.edu/
+    - https://www.tamu.edu/_files/icons/favicon/android-chrome-192x192.png
+    - https://www.timeshighereducation.com/world-university-rankings/2027/world-ranking
+    - https://www.timeshighereducation.com/world-university-rankings/texas-am-university
+    - https://www.topuniversities.com/rankings-release-summaries/world-university-rankings-2027-release-summary
+    - https://www.topuniversities.com/student-info/choosing-university/worlds-top-100-universities
+    - https://www.topuniversities.com/world-university-rankings
+  officialSourceUrls:
+    - https://www.tamu.edu/
+logo: uni-ror-01f5ytq51.webp
+university:
+  city: College Station
+  rankings:
+    - system: qs
+      rank: "169"
+      rankNumber: 169
+      year: 2027
+      source: https://www.topuniversities.com/world-university-rankings
+    - system: the
+      rank: "153"
+      rankNumber: 153
+      year: 2027
+      source: https://www.timeshighereducation.com/world-university-rankings/texas-am-university

@@ -1,0 +1,28 @@
+name: Huazhong University of Science and Technology
+website: https://english.hust.edu.cn/
+country: china
+description: Explore study options at Huazhong University of Science and Technology in Wuhan, China. Check degree levels, requirements, fees and application dates with the university.
+verification:
+  status: unconfirmed
+  sourceUrls:
+    - https://english.hust.edu.cn/
+    - https://github.com/Olcmyk/university-rankings-tracker/blob/main/2027%20QS%20World%20University%20Rankings%201.1%20(For%20qs.com).xlsx
+    - https://ror.org/00p991c53
+    - https://www.qs.com/insights/qs-world-university-rankings-2027-results-table-excel
+    - https://www.timeshighereducation.com/cms-academic/sites/default/files/styles/medium/public/2024-08/logo_49.png?itok=25rnhRwA
+    - https://www.timeshighereducation.com/world-university-rankings/2027/world-ranking
+    - https://www.timeshighereducation.com/world-university-rankings/huazhong-university-science-and-technology
+    - https://www.topuniversities.com/rankings-release-summaries/world-university-rankings-2027-release-summary
+    - https://www.topuniversities.com/student-info/choosing-university/worlds-top-100-universities
+    - https://www.topuniversities.com/world-university-rankings
+  officialSourceUrls:
+    - https://english.hust.edu.cn/
+logo: uni-ror-00p991c53.webp
+university:
+  city: Wuhan
+  rankings:
+    - system: the
+      rank: =191
+      rankNumber: 191
+      year: 2027
+      source: https://www.timeshighereducation.com/world-university-rankings/huazhong-university-science-and-technology

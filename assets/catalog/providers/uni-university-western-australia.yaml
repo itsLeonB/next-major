@@ -1,0 +1,34 @@
+name: The University of Western Australia
+website: https://www.uwa.edu.au/
+country: australia
+description: Explore study options at The University of Western Australia in Perth, Australia. Check programmes, entry requirements, fees, and application dates on the university website.
+verification:
+  status: unconfirmed
+  sourceUrls:
+    - https://github.com/Olcmyk/university-rankings-tracker/blob/main/2027%20QS%20World%20University%20Rankings%201.1%20(For%20qs.com).xlsx
+    - https://ror.org/047272k79
+    - https://www.qs.com/insights/qs-world-university-rankings-2027-results-table-excel
+    - https://www.timeshighereducation.com/world-university-rankings/2027/world-ranking
+    - https://www.timeshighereducation.com/world-university-rankings/university-western-australia
+    - https://www.topuniversities.com/rankings-release-summaries/world-university-rankings-2027-release-summary
+    - https://www.topuniversities.com/sites/default/files/the-university-of-western-australia_673_small.jpg
+    - https://www.topuniversities.com/student-info/choosing-university/worlds-top-100-universities
+    - https://www.topuniversities.com/universities/university-western-australia
+    - https://www.topuniversities.com/world-university-rankings
+    - https://www.uwa.edu.au/
+  officialSourceUrls:
+    - https://www.uwa.edu.au/
+logo: qs-university-western-australia.jpg
+university:
+  city: Perth
+  rankings:
+    - system: qs
+      rank: =77
+      rankNumber: 77
+      year: 2027
+      source: https://www.topuniversities.com/universities/university-western-australia
+    - system: the
+      rank: =173
+      rankNumber: 173
+      year: 2027
+      source: https://www.timeshighereducation.com/world-university-rankings/university-western-australia

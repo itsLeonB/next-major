@@ -1,0 +1,33 @@
+name: University of Maryland, College Park
+website: https://umd.edu
+country: usa
+description: Explore study options at University of Maryland, College Park in College Park, United States. Check degree levels, requirements, fees and application dates with the university.
+verification:
+  status: unconfirmed
+  sourceUrls:
+    - https://github.com/Olcmyk/university-rankings-tracker/blob/main/2027%20QS%20World%20University%20Rankings%201.1%20(For%20qs.com).xlsx
+    - https://ror.org/047s2c258
+    - https://umd-main.files.svdcdn.com/production/umd/logos/default/primary-logo-dark.svg?dm=1722455539
+    - https://umd.edu
+    - https://www.qs.com/insights/qs-world-university-rankings-2027-results-table-excel
+    - https://www.timeshighereducation.com/world-university-rankings/2027/world-ranking
+    - https://www.timeshighereducation.com/world-university-rankings/university-maryland-college-park
+    - https://www.topuniversities.com/rankings-release-summaries/world-university-rankings-2027-release-summary
+    - https://www.topuniversities.com/student-info/choosing-university/worlds-top-100-universities
+    - https://www.topuniversities.com/world-university-rankings
+  officialSourceUrls:
+    - https://umd.edu
+logo: uni-ror-047s2c258.webp
+university:
+  city: College Park
+  rankings:
+    - system: qs
+      rank: =252
+      rankNumber: 252
+      year: 2027
+      source: https://www.topuniversities.com/world-university-rankings
+    - system: the
+      rank: "123"
+      rankNumber: 123
+      year: 2027
+      source: https://www.timeshighereducation.com/world-university-rankings/university-maryland-college-park

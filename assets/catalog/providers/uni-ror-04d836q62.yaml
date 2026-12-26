@@ -1,0 +1,27 @@
+name: Technische Universität Wien
+website: https://www.tuwien.at
+country: austria
+description: Explore study options at Technische Universität Wien in Vienna, Austria. Check degree levels, requirements, fees and application dates with the university.
+verification:
+  status: unconfirmed
+  sourceUrls:
+    - https://github.com/Olcmyk/university-rankings-tracker/blob/main/2027%20QS%20World%20University%20Rankings%201.1%20(For%20qs.com).xlsx
+    - https://ror.org/04d836q62
+    - https://www.qs.com/insights/qs-world-university-rankings-2027-results-table-excel
+    - https://www.timeshighereducation.com/world-university-rankings/2027/world-ranking
+    - https://www.topuniversities.com/rankings-release-summaries/world-university-rankings-2027-release-summary
+    - https://www.topuniversities.com/student-info/choosing-university/worlds-top-100-universities
+    - https://www.topuniversities.com/world-university-rankings
+    - https://www.tuwien.at
+    - https://www.tuwien.at/apple-touch-icon.png
+  officialSourceUrls:
+    - https://www.tuwien.at
+logo: uni-ror-04d836q62.webp
+university:
+  city: Vienna
+  rankings:
+    - system: qs
+      rank: =191
+      rankNumber: 191
+      year: 2027
+      source: https://www.topuniversities.com/world-university-rankings

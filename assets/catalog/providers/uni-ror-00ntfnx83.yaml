@@ -1,0 +1,27 @@
+name: Waseda University
+website: https://www.waseda.jp/top/
+country: japan
+description: Explore study options at Waseda University in Tokyo, Japan. Check degree levels, requirements, fees and application dates with the university.
+verification:
+  status: unconfirmed
+  sourceUrls:
+    - https://github.com/Olcmyk/university-rankings-tracker/blob/main/2027%20QS%20World%20University%20Rankings%201.1%20(For%20qs.com).xlsx
+    - https://ror.org/00ntfnx83
+    - https://www.qs.com/insights/qs-world-university-rankings-2027-results-table-excel
+    - https://www.timeshighereducation.com/world-university-rankings/2027/world-ranking
+    - https://www.topuniversities.com/rankings-release-summaries/world-university-rankings-2027-release-summary
+    - https://www.topuniversities.com/student-info/choosing-university/worlds-top-100-universities
+    - https://www.topuniversities.com/world-university-rankings
+    - https://www.waseda.jp/top/
+    - https://www.waseda.jp/top/assets/themes/waseda-template-engine-main/img/logo-header-off.png
+  officialSourceUrls:
+    - https://www.waseda.jp/top/
+logo: uni-ror-00ntfnx83.webp
+university:
+  city: Tokyo
+  rankings:
+    - system: qs
+      rank: =201
+      rankNumber: 201
+      year: 2027
+      source: https://www.topuniversities.com/world-university-rankings

@@ -1,0 +1,33 @@
+name: Tohoku University
+website: https://www.tohoku.ac.jp/en/
+country: japan
+description: Explore study options at Tohoku University in Sendai, Japan. Check degree levels, requirements, fees and application dates with the university.
+verification:
+  status: unconfirmed
+  sourceUrls:
+    - https://github.com/Olcmyk/university-rankings-tracker/blob/main/2027%20QS%20World%20University%20Rankings%201.1%20(For%20qs.com).xlsx
+    - https://ror.org/01dq60k83
+    - https://www.qs.com/insights/qs-world-university-rankings-2027-results-table-excel
+    - https://www.timeshighereducation.com/world-university-rankings/2027/world-ranking
+    - https://www.timeshighereducation.com/world-university-rankings/tohoku-university
+    - https://www.tohoku.ac.jp/assets/img/svgs/logo.svg
+    - https://www.tohoku.ac.jp/en/
+    - https://www.topuniversities.com/rankings-release-summaries/world-university-rankings-2027-release-summary
+    - https://www.topuniversities.com/student-info/choosing-university/worlds-top-100-universities
+    - https://www.topuniversities.com/world-university-rankings
+  officialSourceUrls:
+    - https://www.tohoku.ac.jp/en/
+logo: uni-ror-01dq60k83.webp
+university:
+  city: Sendai
+  rankings:
+    - system: qs
+      rank: "102"
+      rankNumber: 102
+      year: 2027
+      source: https://www.topuniversities.com/world-university-rankings
+    - system: the
+      rank: =106
+      rankNumber: 106
+      year: 2027
+      source: https://www.timeshighereducation.com/world-university-rankings/tohoku-university

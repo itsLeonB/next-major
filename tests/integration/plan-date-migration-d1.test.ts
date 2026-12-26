@@ -3,9 +3,9 @@ import { test, expect } from 'bun:test';
 import { mkdir, mkdtemp, cp, readFile, writeFile } from 'node:fs/promises';
 import { join } from 'node:path';
 import { getPlatformProxy } from 'wrangler';
-import { importOpportunity } from '../../scripts/import-opportunity';
 import { seedPreRetirementCatalog } from './fixtures/pre-retirement-catalog';
-import { selectPlans, readProgress } from '../../src/db/plans.store.server';
+import { readProgress } from '../../src/db/plans.store.server';
+import { selectPlans } from './fixtures/static-plans';
 import { displayPlanDate } from '../../src/features/plans/lifecycle';
 
 test('populated pre-date D1 Plans retain personal data and render unknown submission dates in ID/EN', async () => {
@@ -41,7 +41,6 @@ test('populated pre-date D1 Plans retain personal data and render unknown submis
     const earned = await awards();
     expect(before).toHaveLength(4);
     expect(migrate().exitCode).toBe(0);
-  await importOpportunity(db);
     const after = await rows();
     expect(after.map(({ target_date, submitted_at, private_version, ...row }) => row)).toEqual(before);
     expect(after.every(row => row.target_date === '' && row.submitted_at === '' && row.private_version === 0)).toBe(true);

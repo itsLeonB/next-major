@@ -1,6 +1,6 @@
 import { test, expect } from 'bun:test';
 import { validDate, normalizeCalendar, status, inMonth, markers, nextDate, formatDate, localToday, shiftMonth } from './calendar-model';
-import calendar from '../../../assets/calendar_events.json' with { type: 'json' };
+import calendar from '../../../docs/research/catalog-archive/calendar_events.json' with { type: 'json' };
 
 const official = calendar.find(event => event.id === 'lpdp-round2-2026')!;
 const events = normalizeCalendar(calendar);
@@ -23,14 +23,14 @@ test('source dates, IDs, months and years survive without creating dates for mon
   }
 });
 
-test('official windows include closing day; single dates have a distinct deadline status', () => {
+test('official periods include the last day without implying application status', () => {
   const [event] = normalizeCalendar([official]);
   expect(status(event!, '2026-06-29')).toBe('upcoming');
-  expect(status(event!, '2026-06-30')).toBe('open');
-  expect(status(event!, '2026-07-31')).toBe('open');
-  expect(status(event!, '2026-08-01')).toBe('closed');
+  expect(status(event!, '2026-06-30')).toBe('current');
+  expect(status(event!, '2026-07-31')).toBe('current');
+  expect(status(event!, '2026-08-01')).toBe('past');
   const [single] = normalizeCalendar([{ ...official, start: '2026-07-01', end: undefined }]);
-  expect(status(single!, '2026-07-01')).toBe('deadline');
+  expect(status(single!, '2026-07-01')).toBe('today');
   expect(single!.end).toBe('2026-07-01');
 });
 
@@ -45,10 +45,10 @@ test('month overlap, leap days, and year boundaries retain date-only semantics',
   expect(shiftMonth(2200, 12, 1)).toEqual({ year: 2200, month: 12 });
 });
 
-test('day markers and next dates use only true boundaries, never approximate months', () => {
+test('markers cover every day of a period; next dates use only boundaries', () => {
   const list = normalizeCalendar([official, ...calendar.filter(event => event.kind === 'reference')]);
   expect(markers(list, '2026-06-30').map(event => event.id)).toEqual([official.id]);
-  expect(markers(list, '2026-07-15')).toEqual([]);
+  expect(markers(list, '2026-07-15').map(event => event.id)).toEqual([official.id]);
   expect(markers(list, '2026-07-31').map(event => event.id)).toEqual([official.id]);
   expect(nextDate(list, '2026-07-01')).toBe('2026-07-31');
   expect(nextDate(list, '2026-07-31')).toBe('2026-07-31');

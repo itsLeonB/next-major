@@ -1,18 +1,18 @@
 import { expect, test, catalogReady } from './fixtures/public/fixtures';
-import programs from '../assets/programs.json' with { type: 'json' };
+import { listings as programs } from './fixtures/public/catalog';
 
 for (const width of [390, 1440]) test(`legacy language inputs cannot change the English Catalog and Calendar: ${width}`, async ({ page }) => {
   await page.setViewportSize({ width, height: 900 });
   await page.addInitScript(() => localStorage.setItem('nextmajor_journey_v7', JSON.stringify({ language: 'id', lang: 'id' })));
-  await page.goto('/explore?lang=id');
+  await page.goto('/explore?q=MEXT&lang=id');
   await catalogReady(page);
   await expect(page.locator('html')).toHaveAttribute('lang', 'en');
   await expect(page.getByRole('navigation', { name: 'Main navigation', exact: true })).toBeVisible();
   const source = programs.find(program => program.id === 'mext')!;
   const card = page.getByRole('article', { name: source.name, exact: true });
-  await expect(card).toContainText(source.en.cardSummary);
+  await expect(card).toContainText(source.cardSummary);
   await card.getByRole('button', { name: 'View details', exact: true }).click();
-  await expect(page.getByRole('dialog')).toContainText(source.en.summary);
+  await expect(page.getByRole('dialog')).toContainText(source.summary);
   await expect(page.getByRole('link', { name: 'Official website', exact: true })).toHaveAttribute('href', source.url);
   await page.keyboard.press('Escape');
   await page.getByRole('button', { name: 'Account menu', exact: true }).click();

@@ -1,14 +1,12 @@
 import { expect } from '@playwright/test';
-import { test, yamlOnlyListings } from './fixtures/public/fixtures';
-import programs from '../assets/programs.json' with { type: 'json' };
-
-const listings = [...programs, ...yamlOnlyListings];
-const universities = listings.filter(p => p.type === 'university');
-const scholarships = listings.filter(p => p.type === 'scholarship');
+import { test } from './fixtures/public/fixtures';
+import { listings } from './fixtures/public/catalog';
+const universities = listings.filter(p => p.catalogSummary?.kind === 'university');
+const scholarships = listings.filter(p => p.catalogSummary?.kind === 'scholarship');
 
 for (const lang of ['en']) {
   for (const pending of [false, true]) {
-    test('type selection keeps keyboard focus and announces the result: ' + lang + (pending ? ' after pending screen' : ''), async ({ page }) => {
+    test('type selection keeps keyboard focus and announces the result: ' + lang + (pending ? ' while server requests stall' : ''), async ({ page }) => {
       await page.goto('/explore?lang=' + lang);
       let release = () => {};
       const gate = new Promise<void>(resolve => { release = resolve; });
@@ -18,7 +16,7 @@ for (const lang of ['en']) {
         await university.focus();
         await page.keyboard.press('Space');
         if (pending) {
-          await expect(page.getByRole('region', { name: 'Loading opportunities' })).toHaveAttribute('aria-busy', 'true');
+          await expect(page.getByRole('region', { name: 'Loading opportunities' })).toHaveCount(0);
           release();
         }
         await expect(page.getByRole('article')).toHaveCount(Math.min(12, universities.length));
@@ -41,7 +39,7 @@ for (const lang of ['en']) {
   }
 }
 
-test('a pending filter does not take focus back from another control', async ({ page }) => {
+test('a local filter does not take focus back from another control', async ({ page }) => {
   await page.goto('/explore?lang=en');
   let release = () => {};
   const gate = new Promise<void>(resolve => { release = resolve; });
@@ -49,7 +47,7 @@ test('a pending filter does not take focus back from another control', async ({ 
   try {
     await page.getByRole('button', { name: 'University', exact: true }).focus();
     await page.keyboard.press('Space');
-    await expect(page.getByRole('region', { name: 'Loading opportunities' })).toHaveAttribute('aria-busy', 'true');
+    await expect(page.getByRole('region', { name: 'Loading opportunities' })).toHaveCount(0);
     const journey = page.getByRole('link', { name: 'My journey', exact: true });
     await journey.focus();
     release();

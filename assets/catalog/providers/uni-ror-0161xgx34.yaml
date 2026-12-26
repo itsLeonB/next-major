@@ -1,0 +1,33 @@
+name: Université de Montréal
+website: https://www.umontreal.ca
+country: canada
+description: Explore study options at Université de Montréal in Montreal, Canada. Check degree levels, requirements, fees and application dates with the university.
+verification:
+  status: unconfirmed
+  sourceUrls:
+    - https://github.com/Olcmyk/university-rankings-tracker/blob/main/2027%20QS%20World%20University%20Rankings%201.1%20(For%20qs.com).xlsx
+    - https://ror.org/0161xgx34
+    - https://www.qs.com/insights/qs-world-university-rankings-2027-results-table-excel
+    - https://www.timeshighereducation.com/world-university-rankings/2027/world-ranking
+    - https://www.timeshighereducation.com/world-university-rankings/universite-de-montreal
+    - https://www.topuniversities.com/rankings-release-summaries/world-university-rankings-2027-release-summary
+    - https://www.topuniversities.com/student-info/choosing-university/worlds-top-100-universities
+    - https://www.topuniversities.com/world-university-rankings
+    - https://www.umontreal.ca
+    - https://www.umontreal.ca/apple-touch-icon.png
+  officialSourceUrls:
+    - https://www.umontreal.ca
+logo: uni-ror-0161xgx34.webp
+university:
+  city: Montreal
+  rankings:
+    - system: qs
+      rank: =162
+      rankNumber: 162
+      year: 2027
+      source: https://www.topuniversities.com/world-university-rankings
+    - system: the
+      rank: "132"
+      rankNumber: 132
+      year: 2027
+      source: https://www.timeshighereducation.com/world-university-rankings/universite-de-montreal

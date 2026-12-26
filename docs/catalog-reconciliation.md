@@ -1,6 +1,6 @@
 # Check legacy Catalog coverage
 
-Run this report before converting the [Catalog](../GLOSSARY.md#catalog). It reads the legacy JSON files without changing files, D1 or published assets. Keep the report outside public assets.
+The [research archive](research/catalog-archive/) holds the original JSON and [conversion reports](research/catalog-archive/reports/). These files document old evidence, not new verification. Builds use only the reviewed YAML for listings. Never copy the archive to public assets.
 
 ## Reproduce the starting inventory
 
@@ -10,7 +10,7 @@ From the repository root, write the report to a local file:
 bun run catalog:reconcile > /tmp/catalog-reconciliation.json
 ```
 
-The current input contains 378 University profiles, 35 scholarships and 413 distinct active listing IDs. The report inventories countries, source records, Calendar entries and research history separately. `programs_v7.json` and `programs_research.json` are history, not extra active listings.
+The archived input contains 378 University profiles, 35 scholarships and 413 distinct active listing IDs. The report inventories countries, source records, Calendar entries and research history separately. `programs_v7.json` and `programs_research.json` are history, not extra active listings.
 
 Each inventory record includes a source key, JSON location, content digest and source URLs. Input file digests identify the exact dataset. Identical inputs produce identical output; no current date affects the report.
 

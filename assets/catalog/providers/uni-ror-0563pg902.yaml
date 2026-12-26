@@ -1,0 +1,28 @@
+name: Lingnan University Hong Kong
+website: https://www.ln.edu.hk
+country: hongkong
+description: Explore study options at Lingnan University Hong Kong in Tuen Mun, Hong Kong SAR. Check degree levels, requirements, fees and application dates with the university.
+verification:
+  status: unconfirmed
+  sourceUrls:
+    - https://github.com/Olcmyk/university-rankings-tracker/blob/main/2027%20QS%20World%20University%20Rankings%201.1%20(For%20qs.com).xlsx
+    - https://ror.org/0563pg902
+    - https://www.ln.edu.hk
+    - https://www.qs.com/insights/qs-world-university-rankings-2027-results-table-excel
+    - https://www.timeshighereducation.com/cms-academic/sites/default/files/styles/medium/public/migrated_institution_logos/lu_timeshedu_logo_400x400px-01.png?itok=wpe5J8Fc
+    - https://www.timeshighereducation.com/world-university-rankings/2027/world-ranking
+    - https://www.timeshighereducation.com/world-university-rankings/lingnan-university-hong-kong
+    - https://www.topuniversities.com/rankings-release-summaries/world-university-rankings-2027-release-summary
+    - https://www.topuniversities.com/student-info/choosing-university/worlds-top-100-universities
+    - https://www.topuniversities.com/world-university-rankings
+  officialSourceUrls:
+    - https://www.ln.edu.hk
+logo: uni-ror-0563pg902.webp
+university:
+  city: Tuen Mun
+  rankings:
+    - system: the
+      rank: =257
+      rankNumber: 257
+      year: 2027
+      source: https://www.timeshighereducation.com/world-university-rankings/lingnan-university-hong-kong

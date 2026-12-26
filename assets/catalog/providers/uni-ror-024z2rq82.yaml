@@ -1,0 +1,28 @@
+name: Heinrich Heine University Düsseldorf
+website: https://www.hhu.de/
+country: germany
+description: Explore study options at Heinrich Heine University Düsseldorf in Düsseldorf, Germany. Check degree levels, requirements, fees and application dates with the university.
+verification:
+  status: unconfirmed
+  sourceUrls:
+    - https://github.com/Olcmyk/university-rankings-tracker/blob/main/2027%20QS%20World%20University%20Rankings%201.1%20(For%20qs.com).xlsx
+    - https://ror.org/024z2rq82
+    - https://www.hhu.de/
+    - https://www.hhu.de/_assets/a92153751098915699a1afa17e77f864/Frontend/Images/hhu_logo.png
+    - https://www.qs.com/insights/qs-world-university-rankings-2027-results-table-excel
+    - https://www.timeshighereducation.com/world-university-rankings/2027/world-ranking
+    - https://www.timeshighereducation.com/world-university-rankings/heinrich-heine-university-dusseldorf
+    - https://www.topuniversities.com/rankings-release-summaries/world-university-rankings-2027-release-summary
+    - https://www.topuniversities.com/student-info/choosing-university/worlds-top-100-universities
+    - https://www.topuniversities.com/world-university-rankings
+  officialSourceUrls:
+    - https://www.hhu.de/
+logo: uni-ror-024z2rq82.webp
+university:
+  city: Düsseldorf
+  rankings:
+    - system: the
+      rank: =284
+      rankNumber: 284
+      year: 2027
+      source: https://www.timeshighereducation.com/world-university-rankings/heinrich-heine-university-dusseldorf

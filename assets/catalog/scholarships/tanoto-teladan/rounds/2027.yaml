@@ -1,0 +1,18 @@
+name: TELADAN 2027
+officialExistenceSources:
+  - https://www.tanotofoundation.org/teladan-2027/
+verification:
+  status: confirmed
+  sourceUrls:
+    - https://www.tanotofoundation.org/teladan-2027/
+  officialSourceUrls:
+    - https://www.tanotofoundation.org/teladan-2027/
+  lastCheckedAt: 2026-12-03
+milestones:
+  - name: TELADAN 2027 — applications
+    period:
+      start: 2026-07-01
+      end: 2026-09-07
+applicationWindow:
+  opens: 2026-07-01
+  closes: 2026-09-07

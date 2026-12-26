@@ -1,0 +1,33 @@
+name: Aarhus University
+website: https://www.au.dk
+country: denmark
+description: Explore study options at Aarhus University in Aarhus, Denmark. Check degree levels, requirements, fees and application dates with the university.
+verification:
+  status: unconfirmed
+  sourceUrls:
+    - https://github.com/Olcmyk/university-rankings-tracker/blob/main/2027%20QS%20World%20University%20Rankings%201.1%20(For%20qs.com).xlsx
+    - https://ror.org/01aj84f44
+    - https://www.au.dk
+    - https://www.google.com/s2/favicons?domain=www.au.dk&sz=128
+    - https://www.qs.com/insights/qs-world-university-rankings-2027-results-table-excel
+    - https://www.timeshighereducation.com/world-university-rankings/2027/world-ranking
+    - https://www.timeshighereducation.com/world-university-rankings/aarhus-university
+    - https://www.topuniversities.com/rankings-release-summaries/world-university-rankings-2027-release-summary
+    - https://www.topuniversities.com/student-info/choosing-university/worlds-top-100-universities
+    - https://www.topuniversities.com/world-university-rankings
+  officialSourceUrls:
+    - https://www.au.dk
+logo: uni-ror-01aj84f44.webp
+university:
+  city: Aarhus
+  rankings:
+    - system: qs
+      rank: =128
+      rankNumber: 128
+      year: 2027
+      source: https://www.topuniversities.com/world-university-rankings
+    - system: the
+      rank: =97
+      rankNumber: 97
+      year: 2027
+      source: https://www.timeshighereducation.com/world-university-rankings/aarhus-university

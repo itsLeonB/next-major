@@ -1,0 +1,34 @@
+name: Universiti Malaya (UM)
+website: https://www.um.edu.my/
+country: malaysia
+description: Explore study options at Universiti Malaya (UM) in Kuala Lumpur, Malaysia. Check programmes, entry requirements, fees, and application dates on the university website.
+verification:
+  status: unconfirmed
+  sourceUrls:
+    - https://github.com/Olcmyk/university-rankings-tracker/blob/main/2027%20QS%20World%20University%20Rankings%201.1%20(For%20qs.com).xlsx
+    - https://ror.org/00rzspn62
+    - https://www.qs.com/insights/qs-world-university-rankings-2027-results-table-excel
+    - https://www.timeshighereducation.com/world-university-rankings/2027/world-ranking
+    - https://www.timeshighereducation.com/world-university-rankings/university-malaya
+    - https://www.topuniversities.com/rankings-release-summaries/world-university-rankings-2027-release-summary
+    - https://www.topuniversities.com/sites/default/files/universiti-malaya-um_383_small.jpg
+    - https://www.topuniversities.com/student-info/choosing-university/worlds-top-100-universities
+    - https://www.topuniversities.com/universities/universiti-malaya-um
+    - https://www.topuniversities.com/world-university-rankings
+    - https://www.um.edu.my/
+  officialSourceUrls:
+    - https://www.um.edu.my/
+logo: qs-universiti-malaya-um.jpg
+university:
+  city: Kuala Lumpur
+  rankings:
+    - system: qs
+      rank: "56"
+      rankNumber: 56
+      year: 2027
+      source: https://www.topuniversities.com/universities/universiti-malaya-um
+    - system: the
+      rank: =194
+      rankNumber: 194
+      year: 2027
+      source: https://www.timeshighereducation.com/world-university-rankings/university-malaya

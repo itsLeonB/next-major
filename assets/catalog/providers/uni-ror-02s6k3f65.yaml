@@ -1,0 +1,33 @@
+name: University of Basel
+website: https://www.unibas.ch
+country: switzerland
+description: Explore study options at University of Basel in Basel, Switzerland. Check degree levels, requirements, fees and application dates with the university.
+verification:
+  status: unconfirmed
+  sourceUrls:
+    - https://github.com/Olcmyk/university-rankings-tracker/blob/main/2027%20QS%20World%20University%20Rankings%201.1%20(For%20qs.com).xlsx
+    - https://ror.org/02s6k3f65
+    - https://www.qs.com/insights/qs-world-university-rankings-2027-results-table-excel
+    - https://www.timeshighereducation.com/world-university-rankings/2027/world-ranking
+    - https://www.timeshighereducation.com/world-university-rankings/university-basel
+    - https://www.topuniversities.com/rankings-release-summaries/world-university-rankings-2027-release-summary
+    - https://www.topuniversities.com/student-info/choosing-university/worlds-top-100-universities
+    - https://www.topuniversities.com/world-university-rankings
+    - https://www.unibas.ch
+    - https://www.unibas.ch/dam/jcr:93abfa0e-58d6-45ed-930a-de414ca40b13/uni-basel-logo.2018-03-26-12-26-39.svg
+  officialSourceUrls:
+    - https://www.unibas.ch
+logo: uni-ror-02s6k3f65.webp
+university:
+  city: Basel
+  rankings:
+    - system: qs
+      rank: =150
+      rankNumber: 150
+      year: 2027
+      source: https://www.topuniversities.com/world-university-rankings
+    - system: the
+      rank: =111
+      rankNumber: 111
+      year: 2027
+      source: https://www.timeshighereducation.com/world-university-rankings/university-basel

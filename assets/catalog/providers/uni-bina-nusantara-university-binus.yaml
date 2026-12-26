@@ -1,0 +1,28 @@
+name: Bina Nusantara University (BINUS)
+website: https://binus.ac.id/
+country: indonesia
+description: Explore study options at Bina Nusantara University (BINUS) in Jakarta, Indonesia. Check programmes, entry requirements, fees, and application dates on the university website.
+verification:
+  status: unconfirmed
+  sourceUrls:
+    - https://binus.ac.id/
+    - https://github.com/Olcmyk/university-rankings-tracker/blob/main/2027%20QS%20World%20University%20Rankings%201.1%20(For%20qs.com).xlsx
+    - https://ror.org/03zmf4s77
+    - https://www.qs.com/insights/qs-world-university-rankings-2027-results-table-excel
+    - https://www.timeshighereducation.com/world-university-rankings/2027/world-ranking
+    - https://www.topuniversities.com/rankings-release-summaries/world-university-rankings-2027-release-summary
+    - https://www.topuniversities.com/sites/default/files/profiles/logos/bina-nusantara-university-binus_937_large.jpg
+    - https://www.topuniversities.com/student-info/choosing-university/worlds-top-100-universities
+    - https://www.topuniversities.com/universities/bina-nusantara-university-binus
+    - https://www.topuniversities.com/world-university-rankings
+  officialSourceUrls:
+    - https://binus.ac.id/
+logo: qs-bina-nusantara-university-binus.jpg
+university:
+  city: Jakarta
+  rankings:
+    - system: qs
+      rank: 901-950
+      rankNumber: 901
+      year: 2027
+      source: https://www.topuniversities.com/universities/bina-nusantara-university-binus

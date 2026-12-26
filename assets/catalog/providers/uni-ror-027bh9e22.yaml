@@ -1,0 +1,33 @@
+name: Leiden University
+website: https://www.leiden.edu/
+country: netherlands
+description: Explore study options at Leiden University in Leiden, Netherlands. Check degree levels, requirements, fees and application dates with the university.
+verification:
+  status: unconfirmed
+  sourceUrls:
+    - https://github.com/Olcmyk/university-rankings-tracker/blob/main/2027%20QS%20World%20University%20Rankings%201.1%20(For%20qs.com).xlsx
+    - https://ror.org/027bh9e22
+    - https://www.leiden.edu/
+    - https://www.qs.com/insights/qs-world-university-rankings-2027-results-table-excel
+    - https://www.timeshighereducation.com/cms-academic/sites/default/files/styles/medium/public/2026-10/f3f7e654-9f5d-4aed-af4d-a63e6bafe13c.png?itok=ToJcu9jR
+    - https://www.timeshighereducation.com/world-university-rankings/2027/world-ranking
+    - https://www.timeshighereducation.com/world-university-rankings/leiden-university
+    - https://www.topuniversities.com/rankings-release-summaries/world-university-rankings-2027-release-summary
+    - https://www.topuniversities.com/student-info/choosing-university/worlds-top-100-universities
+    - https://www.topuniversities.com/world-university-rankings
+  officialSourceUrls:
+    - https://www.leiden.edu/
+logo: uni-ror-027bh9e22.webp
+university:
+  city: Leiden
+  rankings:
+    - system: qs
+      rank: =119
+      rankNumber: 119
+      year: 2027
+      source: https://www.topuniversities.com/world-university-rankings
+    - system: the
+      rank: "69"
+      rankNumber: 69
+      year: 2027
+      source: https://www.timeshighereducation.com/world-university-rankings/leiden-university

@@ -16,7 +16,7 @@ import { countryNames } from './country-names';
 import { CatalogGeography, degreeText, listingType, Logo, rankings } from './catalog-display';
 
 import { catalogSearch } from './source';
-import type { PublicOpportunity } from '../../db/catalog.server';
+import type { PublicOpportunity } from './source';
 import { SavePlanButton } from '../plans/save-button';
 import { ComparisonSave } from '../plans/comparison-save';
 import { useStudent } from '../auth/auth-provider';
@@ -48,7 +48,7 @@ export function OpportunityDetail({ id, finalFocus, onCalendar }: { id: string; 
   const p = query.isError ? undefined : query.data;
   const standaloneUniversity = p?.catalog?.kind === 'provider';
   const reasons = p ? preferenceReasons(p, goals.data?.profile ?? emptyProfile) : [];
-  return <CatalogModal finalFocus={finalFocus} title={p?.name || 'Loading opportunities…'} description={p ? [p.city, p.country, p.levels.map(level => degreeText({ levels: [level] })).join(' / ')].filter(Boolean).join(' · ') : ''} footer={<><DialogClose render={<Button variant="outline"/>}>{'Back'}</DialogClose>{p && <SavePlanButton opportunityId={id} name={p.name}>{'Save & start a plan'}</SavePlanButton>}</>}>
+  return <CatalogModal finalFocus={finalFocus} title={p?.name || 'Loading opportunities…'} description={p ? [p.city, p.country, p.levels.map(level => degreeText({ levels: [level] })).join(' / ')].filter(Boolean).join(' · ') : ''} footer={<><DialogClose render={<Button variant="outline"/>}>{'Back'}</DialogClose>{p && <SavePlanButton opportunityId={id} kind={p.catalogSummary!.kind} name={p.name}>{'Save & start a plan'}</SavePlanButton>}</>}>
     {!p ? <QueryFeedback  error={query.isError} retry={() => void query.refetch()}/> : <>
       <div className="mb-5 flex flex-wrap items-center gap-[18px]"><Logo opportunity={p}/><div><Badge>{listingType(p)}</Badge><p className="mt-[7px] text-[14px] text-muted-foreground">{p.provider} · {p.country}</p></div></div>
       {p.catalog && p.catalog.verification.status !== 'confirmed' && <Alert role={undefined} className="mb-5 flex items-start gap-2"><Icon name="info"/><p className="font-semibold text-foreground">{p.catalog.verification.status === 'conflicting' ? 'Conflicting facts — check both sources below before acting.' : 'Unconfirmed facts — check official sources before acting.'}</p></Alert>}
@@ -76,7 +76,7 @@ export function OpportunityDetail({ id, finalFocus, onCalendar }: { id: string; 
           {!standaloneUniversity && <p className="text-sm text-muted-foreground">{index === 0 ? 'Primary Provider' : 'Additional Provider'}</p>}
           {provider.logoPath && <Logo opportunity={{ logoPath: provider.logoPath, logoLabel: provider.name, logoDark: undefined }}/>}
           {provider.countryName && <p className="text-sm text-muted-foreground">Provider country: {provider.countryName}</p>}
-          {provider.description && <p className="text-sm text-muted-foreground">{provider.description}</p>}
+          {!standaloneUniversity && provider.description && <p className="text-sm text-muted-foreground">{provider.description}</p>}
           <a href={provider.website} target="_blank" rel="noopener noreferrer" aria-label="Provider website" className="inline-flex min-h-11 items-center text-primary underline underline-offset-4">Provider website<span className="sr-only"> (opens in a new tab)</span></a>
           <VerificationSources value={provider.verification} label={provider.name}/>
         </li>)}</ul>
@@ -129,7 +129,7 @@ export function ComparisonDetail({ ids, finalFocus }: { ids: string[];  finalFoc
     ['Schedule', p => p.catalog?.kind === 'provider' ? p.catalog.admissions?.length ? 'Check each admission process.' : 'No admissions are listed yet.' : p.catalog?.rounds?.length ? 'See Application Rounds in details.' : p.catalog ? 'No upcoming Application Round is listed.' : 'Depends on the official program and application route'],
     ['Your preferences', p => preferenceReasons(p, goals.data?.profile ?? emptyProfile).join(' · ') || 'No matching preferences yet'],
   ];
-  return <CatalogModal wide finalFocus={finalFocus} title={'More informed choices.'} description={`Compare ${ids.length} opportunities, then save your choices for a closer look.`} footer={<><DialogClose render={<Button variant="outline"/>}>{'Review again'}</DialogClose>{list && <ComparisonSave ids={ids}/>}</>}>
+  return <CatalogModal wide finalFocus={finalFocus} title={'More informed choices.'} description={`Compare ${ids.length} opportunities, then save your choices for a closer look.`} footer={<><DialogClose render={<Button variant="outline"/>}>{'Review again'}</DialogClose>{list && <ComparisonSave targets={list.map(p => ({ opportunityId: p.id, kind: p.catalogSummary!.kind }))}/>}</>}>
     {!list ? <QueryFeedback  error={query.isError} retry={() => void query.refetch()}/> : <>
       <p className="mb-[10px] hidden text-[13px] text-muted-foreground [@media(width<=760px)]:block">{'Swipe the table sideways to see each choice.'}</p>
       <div role="region" aria-label={'Comparison table, scroll horizontally to see every choice'} tabIndex={0} className="overflow-x-auto rounded-xl border border-border"><table className="w-full min-w-[560px] border-collapse text-[14px] [&_th]:bg-muted [&_th]:font-bold [&_th]:first:w-[140px] [&_th]:first:min-w-[110px] [&_td]:min-w-[175px] [&_td]:bg-white [&_th:not(:first-child)]:min-w-[175px] [&_th]:border-r [&_th]:border-b [&_th]:border-border [&_th]:p-[14px] [&_th]:text-left [&_th]:align-top [&_td]:border-r [&_td]:border-b [&_td]:border-border [&_td]:p-[14px] [&_td]:align-top"><caption className="sr-only">{'Comparison of your selected opportunities'}</caption><thead><tr><th scope="col">{'Aspect'}</th>{list.map(p => <th scope="col" key={p.id}><div className="mb-[10px]"><Logo opportunity={p}/></div><h3 className="leading-[1.25] font-bold tracking-[-.015em]">{p.name}</h3></th>)}</tr></thead><tbody>{rows.map(([label, read]) => <tr key={label}><th scope="row">{label}</th>{list.map(p => <td key={p.id}>{read(p)}</td>)}</tr>)}<tr><th scope="row">{'Source'}</th>{list.map(p => <td key={p.id}><a className="text-[#9a3717] underline underline-offset-[3px]" href={p.url} target="_blank" rel="noopener noreferrer">{'Official website'}<span className="sr-only"> {p.name} {'(new tab)'}</span></a></td>)}</tr></tbody></table></div>

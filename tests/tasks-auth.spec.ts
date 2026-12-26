@@ -50,13 +50,13 @@ test.describe('tasks: mock Clerk and isolated local D1', () => {
     await dialog.getByRole('textbox', { name: 'Task title' }).fill(title);
     await dialog.getByLabel('Due date · optional', { exact: true }).fill(date);
     await dialog.getByRole('textbox', { name: 'Notes · optional', exact: true }).fill(notes);
-    if (linked) await dialog.getByRole('combobox').selectOption({ label: 'MEXT Scholarship' });
+    if (linked) await dialog.getByRole('combobox').selectOption({ label: 'Chevening Scholarship' });
     await dialog.getByRole('button', { name: 'Save task', exact: true }).click();
     await expect(dialog).toHaveCount(0);
   }
   async function savePlan(page: Page, lang = 'en') {
     await page.goto('/explore?lang=' + lang);
-    await page.getByRole('button', { name: 'Save ' + 'MEXT Scholarship', exact: true }).click();
+    await page.getByRole('button', { name: 'Save ' + 'Chevening Scholarship', exact: true }).click();
     await expect(page.getByRole('status').filter({ hasText: 'Saved.' })).toBeVisible();
     await page.getByRole('link', { name: 'Plans', exact: true }).click();
   }
@@ -98,7 +98,7 @@ test.describe('tasks: mock Clerk and isolated local D1', () => {
       const dialog = page.getByRole('dialog');
       await expect(dialog).toHaveScreenshot(['reference', 'tasks', `${width}-${lang}-edit.png`]);
       await page.keyboard.press('Escape'); await expect(edit).toBeFocused();
-      const scholarship = page.getByRole('link', { name: 'MEXT Scholarship', exact: true });
+      const scholarship = page.getByRole('link', { name: 'Chevening Scholarship', exact: true });
       await scholarship.click();
       const linked = page.getByRole('dialog').getByRole('region', { name: /My personal tasks/ });
       await expect(linked.getByRole('checkbox')).toHaveCount(1);
@@ -300,7 +300,7 @@ test.describe('tasks: mock Clerk and isolated local D1', () => {
     await expect(retained.getByRole('textbox', { name: 'Task title' })).toHaveValue('Private A task');
     await expect(retained.getByLabel('Due date · optional', { exact: true })).toHaveValue('');
     await expect(retained.getByRole('textbox', { name: 'Notes · optional', exact: true })).toHaveValue('Private A notes');
-    await expect(retained.getByRole('combobox').locator('option:checked')).toHaveText('MEXT Scholarship');
+    await expect(retained.getByRole('combobox').locator('option:checked')).toHaveText('Chevening Scholarship');
     await page.keyboard.press('Escape');
     const other = await browser.newContext();
     try {

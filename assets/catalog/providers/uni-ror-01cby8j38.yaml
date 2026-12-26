@@ -1,0 +1,27 @@
+name: Universidad Autónoma de Madrid
+website: https://www.uam.es
+country: spain
+description: Explore study options at Universidad Autónoma de Madrid in Madrid, Spain. Check degree levels, requirements, fees and application dates with the university.
+verification:
+  status: unconfirmed
+  sourceUrls:
+    - https://github.com/Olcmyk/university-rankings-tracker/blob/main/2027%20QS%20World%20University%20Rankings%201.1%20(For%20qs.com).xlsx
+    - https://ror.org/01cby8j38
+    - https://www.qs.com/insights/qs-world-university-rankings-2027-results-table-excel
+    - https://www.timeshighereducation.com/world-university-rankings/2027/world-ranking
+    - https://www.topuniversities.com/rankings-release-summaries/world-university-rankings-2027-release-summary
+    - https://www.topuniversities.com/sites/default/files/profiles/logos/230914073612am166112marcaUAM-centroColor-expandHQg-200x200.jpg
+    - https://www.topuniversities.com/student-info/choosing-university/worlds-top-100-universities
+    - https://www.topuniversities.com/world-university-rankings
+    - https://www.uam.es
+  officialSourceUrls:
+    - https://www.uam.es
+logo: uni-ror-01cby8j38.webp
+university:
+  city: Madrid
+  rankings:
+    - system: qs
+      rank: "226"
+      rankNumber: 226
+      year: 2027
+      source: https://www.topuniversities.com/world-university-rankings

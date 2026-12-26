@@ -1,7 +1,7 @@
 import '@tanstack/react-start/server-only';
 import { drizzle } from 'drizzle-orm/d1';
 import { and, eq, sql } from 'drizzle-orm';
-import { plans, awards } from './schema';
+import { plans, awards, awardSubject } from './schema';
 import { canSubmit, lifecycleChange, type LifecycleChange } from '../features/plans/lifecycle';
 
 // studentId comes only from requireSession in production; never from RPC input.
@@ -20,7 +20,7 @@ export async function changePlanLifecycle(binding: D1Database, studentId: string
   const [updated, earned] = await db.batch([
     update,
     db.insert(awards).select(db.select({ studentId: plans.studentId,
-      key: sql<string>`${prefix} || ${plans.opportunityId}`.as('key'), points: sql<number>`${points}`.as('points'),
+      key: sql<string>`${prefix} || ${awardSubject}`.as('key'), points: sql<number>`${points}`.as('points'),
       createdAt: sql<string>`${new Date().toISOString()}`.as('created_at'),
     }).from(plans).where(owner)).onConflictDoNothing({ target: [awards.studentId, awards.key] }).returning({ points: awards.points }),
   ]);

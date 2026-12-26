@@ -1,0 +1,28 @@
+name: Sunway University
+website: https://sunwayuniversity.edu.my
+country: malaysia
+description: Explore study options at Sunway University in Petaling Jaya, Malaysia. Check degree levels, requirements, fees and application dates with the university.
+verification:
+  status: unconfirmed
+  sourceUrls:
+    - https://github.com/Olcmyk/university-rankings-tracker/blob/main/2027%20QS%20World%20University%20Rankings%201.1%20(For%20qs.com).xlsx
+    - https://ror.org/04mjt7f73
+    - https://sunwayuniversity.edu.my
+    - https://www.qs.com/insights/qs-world-university-rankings-2027-results-table-excel
+    - https://www.timeshighereducation.com/cms-academic/sites/default/files/styles/medium/public/2026-01/SU-Logo-Black.png?itok=_mtAbXdJ
+    - https://www.timeshighereducation.com/world-university-rankings/2027/world-ranking
+    - https://www.timeshighereducation.com/world-university-rankings/sunway-university
+    - https://www.topuniversities.com/rankings-release-summaries/world-university-rankings-2027-release-summary
+    - https://www.topuniversities.com/student-info/choosing-university/worlds-top-100-universities
+    - https://www.topuniversities.com/world-university-rankings
+  officialSourceUrls:
+    - https://sunwayuniversity.edu.my
+logo: uni-ror-04mjt7f73.webp
+university:
+  city: Petaling Jaya
+  rankings:
+    - system: the
+      rank: "283"
+      rankNumber: 283
+      year: 2027
+      source: https://www.timeshighereducation.com/world-university-rankings/sunway-university

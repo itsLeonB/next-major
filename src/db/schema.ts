@@ -1,31 +1,18 @@
 import { sqliteTable, text, integer, check, uniqueIndex, foreignKey, index } from 'drizzle-orm/sqlite-core';
 import { sql } from 'drizzle-orm';
-import type { OpportunitySource, PublishedPlanSource, CountrySource } from '../features/catalog/source';
+import type { OpportunitySource, PublicOpportunity } from '../features/catalog/source';
 import { emptyChecks, type Checks } from '../features/plans/preparation';
 import type { Profile } from '../features/goals/goals';
+import type { CatalogSnapshot } from '../features/plans/catalog-target';
 import type { PrivateSource } from '../features/private-opportunities/private-opportunity';
 
-export const catalogDocuments = sqliteTable('catalog_documents', {
-  id: text('id').primaryKey(),
-  source: text('source', { mode: 'json' }).$type<unknown>().notNull(),
-});
-
-export const opportunities = sqliteTable('catalog_opportunities', {
-  id: text('id').primaryKey(),
-  active: integer('active', { mode: 'boolean' }).notNull().default(true),
-  source: text('source', { mode: 'json' }).$type<OpportunitySource>().notNull(),
-  countrySource: text('country_source', { mode: 'json' }).$type<CountrySource>().notNull(),
-  calendarSource: text('calendar_source', { mode: 'json' }).$type<unknown[]>().notNull(),
-  catalogMeta: text('catalog_meta', { mode: 'json' }).$type<Record<string, unknown>>().notNull(),
-  sources: text('sources', { mode: 'json' }).$type<unknown[]>().notNull(),
-  logoPath: text('logo_path').notNull(),
-}, table => [check('source_id_matches', sql`json_extract(${table.source}, '$.id') = ${table.id}`)]);
+type LegacyPublishedCard = Pick<PublicOpportunity, 'id' | 'name' | 'provider' | 'summary' | 'countryID' | 'country' | 'type' | 'levels' | 'url'>;
 
 export const plans = sqliteTable('plans', {
   id: text('id').primaryKey(),
   studentId: text('student_id').notNull(),
   opportunityId: text('opportunity_id').notNull(),
-  lastSource: text('last_source', { mode: 'json' }).$type<OpportunitySource | PublishedPlanSource | PrivateSource>().notNull(),
+  lastSource: text('last_source', { mode: 'json' }).$type<OpportunitySource | LegacyPublishedCard | PrivateSource | CatalogSnapshot>().notNull(),
   privateVersion: integer('private_version').notNull().default(0),
   logoPath: text('logo_path').notNull(),
   state: text('state', { enum: ['saved', 'preparing', 'submitted'] }).notNull().default('saved'),
@@ -43,6 +30,9 @@ export const plans = sqliteTable('plans', {
   check('plans_notes_length', sql`length(${table.notes}) <= 5000`),
   check('plans_notes_version', sql`${table.notesVersion} >= 0`),
 ]);
+
+// Static Plans can change target. Legacy awards are keyed by opportunity ID.
+export const awardSubject = sql<string>`CASE WHEN json_extract(${plans.lastSource}, '$.kind') IS NOT NULL THEN coalesce(json_extract(${plans.lastSource}, '$.legacyAwardId'), 'plan:' || ${plans.id}) ELSE ${plans.opportunityId} END`;
 
 export const studyProfiles = sqliteTable('study_profiles', {
   studentId: text('student_id').primaryKey(),

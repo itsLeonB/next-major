@@ -1,0 +1,18 @@
+name: LPDP 2026 second round
+officialExistenceSources:
+  - https://lpdp.kemenkeu.go.id/beasiswa/kebijakan-umum/
+verification:
+  status: confirmed
+  sourceUrls:
+    - https://lpdp.kemenkeu.go.id/beasiswa/kebijakan-umum/
+  officialSourceUrls:
+    - https://lpdp.kemenkeu.go.id/beasiswa/kebijakan-umum/
+  lastCheckedAt: 2026-12-03
+milestones:
+  - name: LPDP — second-round applications
+    period:
+      start: 2026-06-30
+      end: 2026-07-31
+applicationWindow:
+  opens: 2026-06-30
+  closes: 2026-07-31

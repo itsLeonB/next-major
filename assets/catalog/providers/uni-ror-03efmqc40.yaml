@@ -1,0 +1,33 @@
+name: Arizona State University
+website: https://www.asu.edu
+country: usa
+description: Explore study options at Arizona State University in Tempe, United States. Check degree levels, requirements, fees and application dates with the university.
+verification:
+  status: unconfirmed
+  sourceUrls:
+    - https://github.com/Olcmyk/university-rankings-tracker/blob/main/2027%20QS%20World%20University%20Rankings%201.1%20(For%20qs.com).xlsx
+    - https://ror.org/03efmqc40
+    - https://www.asu.edu
+    - https://www.qs.com/insights/qs-world-university-rankings-2027-results-table-excel
+    - https://www.timeshighereducation.com/cms-academic/sites/default/files/styles/medium/public/migrated_institution_logos/picture1_1_0.png?itok=hMdQHVfJ
+    - https://www.timeshighereducation.com/world-university-rankings/2027/world-ranking
+    - https://www.timeshighereducation.com/world-university-rankings/arizona-state-university-tempe
+    - https://www.topuniversities.com/rankings-release-summaries/world-university-rankings-2027-release-summary
+    - https://www.topuniversities.com/student-info/choosing-university/worlds-top-100-universities
+    - https://www.topuniversities.com/world-university-rankings
+  officialSourceUrls:
+    - https://www.asu.edu
+logo: uni-ror-03efmqc40.webp
+university:
+  city: Tempe
+  rankings:
+    - system: qs
+      rank: "172"
+      rankNumber: 172
+      year: 2027
+      source: https://www.topuniversities.com/world-university-rankings
+    - system: the
+      rank: "200"
+      rankNumber: 200
+      year: 2027
+      source: https://www.timeshighereducation.com/world-university-rankings/arizona-state-university-tempe

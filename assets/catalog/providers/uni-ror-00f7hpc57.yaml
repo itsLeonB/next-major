@@ -1,0 +1,33 @@
+name: Friedrich-Alexander-Universität Erlangen-Nürnberg
+website: https://www.fau.de/
+country: germany
+description: Explore study options at Friedrich-Alexander-Universität Erlangen-Nürnberg in Erlangen, Germany. Check degree levels, requirements, fees and application dates with the university.
+verification:
+  status: unconfirmed
+  sourceUrls:
+    - https://github.com/Olcmyk/university-rankings-tracker/blob/main/2027%20QS%20World%20University%20Rankings%201.1%20(For%20qs.com).xlsx
+    - https://ror.org/00f7hpc57
+    - https://www.fau.de/
+    - https://www.qs.com/insights/qs-world-university-rankings-2027-results-table-excel
+    - https://www.timeshighereducation.com/cms-academic/sites/default/files/styles/medium/public/migrated_institution_logos/fau_800_x_800_0.jpg?itok=_WotpSee
+    - https://www.timeshighereducation.com/world-university-rankings/2027/world-ranking
+    - https://www.timeshighereducation.com/world-university-rankings/university-erlangen-nuremberg
+    - https://www.topuniversities.com/rankings-release-summaries/world-university-rankings-2027-release-summary
+    - https://www.topuniversities.com/student-info/choosing-university/worlds-top-100-universities
+    - https://www.topuniversities.com/world-university-rankings
+  officialSourceUrls:
+    - https://www.fau.de/
+logo: uni-ror-00f7hpc57.webp
+university:
+  city: Erlangen
+  rankings:
+    - system: qs
+      rank: =218
+      rankNumber: 218
+      year: 2027
+      source: https://www.topuniversities.com/world-university-rankings
+    - system: the
+      rank: =201
+      rankNumber: 201
+      year: 2027
+      source: https://www.timeshighereducation.com/world-university-rankings/university-erlangen-nuremberg

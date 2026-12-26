@@ -1,0 +1,34 @@
+name: Stanford University
+website: https://www.stanford.edu/
+country: usa
+description: Explore study options at Stanford University in Stanford, United States. Check programmes, entry requirements, fees, and application dates on the university website.
+verification:
+  status: unconfirmed
+  sourceUrls:
+    - https://github.com/Olcmyk/university-rankings-tracker/blob/main/2027%20QS%20World%20University%20Rankings%201.1%20(For%20qs.com).xlsx
+    - https://ror.org/00f54p054
+    - https://www.qs.com/insights/qs-world-university-rankings-2027-results-table-excel
+    - https://www.stanford.edu/
+    - https://www.timeshighereducation.com/world-university-rankings/2027/world-ranking
+    - https://www.timeshighereducation.com/world-university-rankings/stanford-university
+    - https://www.topuniversities.com/rankings-release-summaries/world-university-rankings-2027-release-summary
+    - https://www.topuniversities.com/sites/default/files/stanford-university_573_small.jpg
+    - https://www.topuniversities.com/student-info/choosing-university/worlds-top-100-universities
+    - https://www.topuniversities.com/universities/stanford-university
+    - https://www.topuniversities.com/world-university-rankings
+  officialSourceUrls:
+    - https://www.stanford.edu/
+logo: qs-stanford-university.jpg
+university:
+  city: Stanford
+  rankings:
+    - system: qs
+      rank: =2
+      rankNumber: 2
+      year: 2027
+      source: https://www.topuniversities.com/universities/stanford-university
+    - system: the
+      rank: =3
+      rankNumber: 3
+      year: 2027
+      source: https://www.timeshighereducation.com/world-university-rankings/stanford-university

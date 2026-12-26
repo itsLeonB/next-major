@@ -1,0 +1,23 @@
+name: Beasiswa Unggulan
+primaryProvider: kemendikdasmen
+destinations:
+  - indonesia
+destinationsComplete: false
+description: Study support for high-achieving applicants and eligible specialist
+  categories. Eligibility and covered costs differ between award categories.
+website: https://beasiswaunggulan.kemendikdasmen.go.id/
+verification:
+  status: unconfirmed
+  sourceUrls:
+    - https://beasiswaunggulan.kemendikdasmen.go.id/
+    - https://beasiswaunggulan.kemendikdasmen.go.id/faq/
+  officialSourceUrls: []
+  lastCheckedAt: 2026-12-03
+levels:
+  - S1
+  - S2
+  - S3
+logo: provider-beasiswa-unggulan
+funding: Education costs and other support by award category
+eligibleUniversitiesComplete: false
+applicationMethod: unknown

@@ -1,0 +1,33 @@
+name: Emory University
+website: https://www.emory.edu
+country: usa
+description: Explore study options at Emory University in Atlanta, United States. Check degree levels, requirements, fees and application dates with the university.
+verification:
+  status: unconfirmed
+  sourceUrls:
+    - https://github.com/Olcmyk/university-rankings-tracker/blob/main/2027%20QS%20World%20University%20Rankings%201.1%20(For%20qs.com).xlsx
+    - https://ror.org/03czfpz43
+    - https://www.emory.edu
+    - https://www.emory.edu/sites/emorymain/files/logos/logo-dark.svg?1785786799
+    - https://www.qs.com/insights/qs-world-university-rankings-2027-results-table-excel
+    - https://www.timeshighereducation.com/world-university-rankings/2027/world-ranking
+    - https://www.timeshighereducation.com/world-university-rankings/emory-university
+    - https://www.topuniversities.com/rankings-release-summaries/world-university-rankings-2027-release-summary
+    - https://www.topuniversities.com/student-info/choosing-university/worlds-top-100-universities
+    - https://www.topuniversities.com/world-university-rankings
+  officialSourceUrls:
+    - https://www.emory.edu
+logo: uni-ror-03czfpz43.webp
+university:
+  city: Atlanta
+  rankings:
+    - system: qs
+      rank: "183"
+      rankNumber: 183
+      year: 2027
+      source: https://www.topuniversities.com/world-university-rankings
+    - system: the
+      rank: "108"
+      rankNumber: 108
+      year: 2027
+      source: https://www.timeshighereducation.com/world-university-rankings/emory-university

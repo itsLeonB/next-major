@@ -1,0 +1,28 @@
+name: Ruhr University Bochum
+website: https://www.ruhr-uni-bochum.de
+country: germany
+description: Explore study options at Ruhr University Bochum in Bochum, Germany. Check degree levels, requirements, fees and application dates with the university.
+verification:
+  status: unconfirmed
+  sourceUrls:
+    - https://github.com/Olcmyk/university-rankings-tracker/blob/main/2027%20QS%20World%20University%20Rankings%201.1%20(For%20qs.com).xlsx
+    - https://ror.org/04tsk2644
+    - https://www.qs.com/insights/qs-world-university-rankings-2027-results-table-excel
+    - https://www.ruhr-uni-bochum.de
+    - https://www.ruhr-uni-bochum.de/themes/custom/rub/logo.svg
+    - https://www.timeshighereducation.com/world-university-rankings/2027/world-ranking
+    - https://www.timeshighereducation.com/world-university-rankings/ruhr-university-bochum
+    - https://www.topuniversities.com/rankings-release-summaries/world-university-rankings-2027-release-summary
+    - https://www.topuniversities.com/student-info/choosing-university/worlds-top-100-universities
+    - https://www.topuniversities.com/world-university-rankings
+  officialSourceUrls:
+    - https://www.ruhr-uni-bochum.de
+logo: uni-ror-04tsk2644.webp
+university:
+  city: Bochum
+  rankings:
+    - system: the
+      rank: =261
+      rankNumber: 261
+      year: 2027
+      source: https://www.timeshighereducation.com/world-university-rankings/ruhr-university-bochum
