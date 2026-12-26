@@ -23,7 +23,9 @@ Show a scholarship only if one Study Option meets all selected conditions togeth
 
 - Match degree level, destination, field and teaching language together. If the rules cover that combination without naming a course, show “Eligible field, no course verified.” A named course search requires evidence for that course.
 - Use standard subject names. Let Students choose a Subject Group or a specific subject. Eligibility for Computer Science can satisfy Technology, but does not establish eligibility for Data Science.
-- Check citizenship and physical location at application separately, including interviews. Let Students exclude Routes that require prior ties to another country, such as citizenship, residence or a degree there.
+- For the first release, check eligibility for Indonesian citizens. Keep nationality rules in the Catalog as published by each Provider. Study destinations remain unrestricted.
+- Default the application location to Indonesia. Let Students abroad choose where they will apply from. Check physical presence requirements for each step, including interviews. Do not infer legal residence from location.
+- Let Students exclude Routes that require prior ties outside Indonesia, such as citizenship, residence or a degree there.
 - Compare one award with tuition, housing and ordinary living costs for the same place and period. Cite the budget, count each cost once and label estimates. A tuition waiver alone does not establish Full Funding. Store the award and cost figures with their currencies and periods. The researcher records the Funding Assessment. The app filters on that assessment instead of recalculating it.
 - “No scholarship requirement to leave” excludes mandatory departure even if it comes later. It says nothing about immigration or work rights.
 
