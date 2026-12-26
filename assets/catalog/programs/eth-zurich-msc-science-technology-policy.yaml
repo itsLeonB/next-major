@@ -1,0 +1,14 @@
+name: Master of Science in Science, Technology and Policy
+universities: [uni-eth-zurich]
+level: S2
+subjects: ["Science, Technology and Policy"]
+teachingLanguages: [English]
+studyLocations: [switzerland]
+verification:
+  status: confirmed
+  sourceUrls: &sources
+    - https://ethz.ch/en/studies/master/degree-programmes/management-and-social-sciences/science-technology-and-policy.html
+    - https://ethz.ch/en/studies/master/application/international-bachelor/prerequisites.html
+  officialSourceUrls: *sources
+  lastCheckedAt: 2026-11-10
+  lastVerifiedAt: 2026-11-10

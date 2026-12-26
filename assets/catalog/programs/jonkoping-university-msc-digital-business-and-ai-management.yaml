@@ -1,0 +1,13 @@
+name: Master of Science in Business Administration – Digital Business and AI Management
+universities: [uni-jonkoping]
+level: S2
+subjects: [Digital Business and AI Management]
+teachingLanguages: [English]
+studyLocations: [sweden]
+verification:
+  status: confirmed
+  sourceUrls: &sources
+    - https://ju.se/en/education/our-programmes/masters-programmes/master-in-digital-business-and-ai-management--jamid?id=a585918e-c6c0-11f0-a255-650837bd40cf
+  officialSourceUrls: *sources
+  lastCheckedAt: 2026-11-26
+  lastVerifiedAt: 2026-11-26
