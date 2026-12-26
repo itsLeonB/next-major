@@ -1,0 +1,13 @@
+name: Académie de recherche et d’enseignement supérieur (ARES)
+website: https://www.ares-ac.be/en/international-training-scholarships-2027-2028
+country: belgium
+description: Federation of higher education institutions in Belgium’s Wallonia-Brussels Federation. Coordinates academic cooperation and International Training Scholarships; not an individual University.
+verification:
+  status: confirmed
+  sourceUrls:
+    - https://www.ares-ac.be/en/international-training-scholarships-2027-2028
+    - https://www.ares-ac.be/sites/default/files/2026-08/fi-2027-2028_document-d-appel-en-vf_2.pdf
+  officialSourceUrls:
+    - https://www.ares-ac.be/en/international-training-scholarships-2027-2028
+    - https://www.ares-ac.be/sites/default/files/2026-08/fi-2027-2028_document-d-appel-en-vf_2.pdf
+  lastCheckedAt: 2026-12-17
