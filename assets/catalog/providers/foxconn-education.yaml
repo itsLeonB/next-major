@@ -1,0 +1,12 @@
+name: Foxconn Education Foundation
+website: https://www.foxconnfoundation.org/plan/technology_award
+country: taiwan
+description: Education foundation in New Taipei City, Taiwan, which offers the Foxconn Technology Award.
+verification:
+  status: confirmed
+  sourceUrls:
+    - https://www.foxconnfoundation.org/plan/technology_award
+  officialSourceUrls:
+    - https://www.foxconnfoundation.org/plan/technology_award
+  lastCheckedAt: 2026-12-08
+  lastVerifiedAt: 2026-12-08

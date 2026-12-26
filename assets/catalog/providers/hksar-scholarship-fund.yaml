@@ -1,0 +1,13 @@
+name: HKSAR Government Scholarship Fund
+website: https://www.edb.gov.hk/en/edu-system/postsecondary/local-higher-edu/publicly-funded-programmes/scholarship.html
+country: hongkong
+description: Provides Hong Kong government scholarships, including Belt and Road scholarships. Universities nominate students under the applicable award terms.
+verification:
+  status: confirmed
+  sourceUrls:
+    - https://www.edb.gov.hk/en/edu-system/postsecondary/local-higher-edu/publicly-funded-programmes/scholarship.html
+  officialSourceUrls:
+    - https://www.edb.gov.hk/en/edu-system/postsecondary/local-higher-edu/publicly-funded-programmes/scholarship.html
+  lastCheckedAt: 2026-12-10
+  lastVerifiedAt: 2026-12-10
+  lastCheckOutcome: verified

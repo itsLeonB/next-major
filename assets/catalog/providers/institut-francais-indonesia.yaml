@@ -1,0 +1,15 @@
+name: Institut français d’Indonésie
+website: https://www.ifi-id.com/
+country: indonesia
+description: French Embassy institute in Indonesia through which the French government offers France Excellence funding to Indonesian students.
+verification:
+  status: confirmed
+  sourceUrls:
+    - https://www.ifi-id.com/pembukaan-pendaftaran-beasiswa-france-excellence-2025/
+    - https://www.indonesie.campusfrance.org/fr/campagne-d-inscription-ouverte-pour-les-bourses-france-excellence-2025
+  officialSourceUrls:
+    - https://www.ifi-id.com/pembukaan-pendaftaran-beasiswa-france-excellence-2025/
+    - https://www.indonesie.campusfrance.org/fr/campagne-d-inscription-ouverte-pour-les-bourses-france-excellence-2025
+  lastCheckedAt: '2026-11-07'
+  lastVerifiedAt: '2026-11-07'
+  lastCheckOutcome: verified
