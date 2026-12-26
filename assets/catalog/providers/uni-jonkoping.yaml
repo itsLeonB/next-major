@@ -1,0 +1,16 @@
+name: Jönköping University
+website: https://ju.se/en
+country: sweden
+description: University in Sweden that hosts master's study. The Swedish Institute administers the SI Scholarship for Global Professionals.
+verification:
+  status: confirmed
+  sourceUrls:
+    - https://ju.se/en
+    - https://jibs.se/en/education/how-to-apply/scholarships-and-funding/swedish-institute-scholarships-for-global-professionals-sisgp
+  officialSourceUrls:
+    - https://ju.se/en
+    - https://jibs.se/en/education/how-to-apply/scholarships-and-funding/swedish-institute-scholarships-for-global-professionals-sisgp
+  lastCheckedAt: '2026-11-26'
+  lastVerifiedAt: '2026-11-26'
+  lastCheckOutcome: verified
+university: {}
