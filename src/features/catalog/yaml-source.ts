@@ -1,6 +1,7 @@
 /// <reference lib="esnext.temporal" />
 import { isDeepStrictEqual } from 'node:util';
 import { z } from 'zod';
+import { subjects } from './study';
 import { consistentFunding, fundingAssessment } from './funding-assessment';
 import { assetName, httpsURL, sourceID } from './source';
 
