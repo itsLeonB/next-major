@@ -1,0 +1,15 @@
+name: Soka University
+website: https://www.soka.ac.jp/en/
+country: japan
+description: Hosts graduate study and selects recipients of its Graduate School Scholarship for International Students in Science and Engineering.
+university: {}
+verification:
+  status: confirmed
+  sourceUrls:
+    - https://www.soka.ac.jp/en/grad-eng/eng_scholarship/
+    - https://www.soka.ac.jp/en/academics/graduate/grad-ips/student-support/housing-support/
+  officialSourceUrls:
+    - https://www.soka.ac.jp/en/grad-eng/eng_scholarship/
+    - https://www.soka.ac.jp/en/academics/graduate/grad-ips/student-support/housing-support/
+  lastCheckedAt: 2026-12-17
+  lastVerifiedAt: 2026-12-17
