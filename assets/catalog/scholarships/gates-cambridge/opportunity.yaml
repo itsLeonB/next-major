@@ -1,23 +1,111 @@
 name: Gates Cambridge Scholarship
 primaryProvider: uni-university-cambridge
+additionalProviders: [gates-cambridge-trust]
 destinations:
   - uk
 destinationsComplete: false
 description: Cambridge postgraduate funding for citizens of countries outside
-  the UK. Not all postgraduate courses qualify; deadlines may differ by course.
+  the UK. Complete the Gates funding section in the Cambridge postgraduate application and arrange a Gates reference.
+  The Trust excludes part-time degrees other than PhDs. Cambridge lists the part-time Future Infrastructure and Built Environment MRes + PhD,
+  but it starts with a part-time MRes. Do not assume the combined course qualifies.
 website: https://www.student-funding.cam.ac.uk/fund/gates-cambridge-scholarship-2026
 verification:
   status: unconfirmed
   sourceUrls:
     - https://www.student-funding.cam.ac.uk/fund/gates-cambridge-scholarship-2026
-  officialSourceUrls: []
+    - &rules https://www.gatescambridge.org/apply/eligibility/
+    - &terms https://www.gatescambridge.org/programme/the-scholarship/
+    - https://www.cst.cam.ac.uk/admissions/acs
+    - &apply https://www.gatescambridge.org/apply/how-to-apply/
+    - https://www.postgraduate.study.cam.ac.uk/courses/directory/egegpdfie
+  officialSourceUrls: [*rules, *terms, *apply]
   lastCheckedAt: 2026-12-03
 levels:
   - S2
   - S3
 logo: qs-university-cambridge.jpg
-funding: Study costs and maintenance under award rules
+funding: >-
+  University Composition Fee, maintenance, economy flights at both ends, inbound visa and Immigration Health Surcharge.
+  Salary or substantial other funding can reduce or remove maintenance. Bench fees and scientific equipment are excluded.
 eligibleUniversities:
   - uni-university-cambridge
 eligibleUniversitiesComplete: false
 applicationMethod: unknown
+sharedFindings:
+  nationality:
+    countries: [indonesia]
+    confidence: confirmed
+    result: pass
+    sources: &eligibility
+      - { url: *rules, checkedAt: 2026-11-14 }
+      - { url: https://www.gatescambridge.org/apply/timeline/, checkedAt: 2026-11-14 }
+  residence:
+    rule: The international round covers eligible applicants other than US citizens resident in the US.
+    result: pass
+    confidence: confirmed
+    sources: *eligibility
+  noPriorTies:
+    rule: Non-UK citizenship and application for an eligible new degree suffice for the award’s nationality and study rules. No prior UK ties are required.
+    result: pass
+    confidence: confirmed
+    sources: *eligibility
+  attendance:
+    result: pass
+    confidence: assumed
+    steps:
+      - { name: Cambridge admissions and funding portal, presence: remote }
+      - { name: Interviews if shortlisted, presence: remote }
+    assumption: The portal accepts applications online and the timetable specifies no required travel.
+    gap: Check interview arrangements with the department and Trust. Advanced Computer Science offers phone or video interviews but also mentions in-person interviews.
+    sources:
+      - { url: *apply, checkedAt: 2026-11-14 }
+      - { url: https://www.gatescambridge.org/apply/timeline/, checkedAt: 2026-11-14 }
+      - &acs { url: https://www.cst.cam.ac.uk/admissions/acs, checkedAt: 2026-11-14 }
+  noDeparture:
+    result: pass
+    confidence: assumed
+    terms: checked-silence
+    assumption: The Trust offers return airfare but neither the award description nor Cambridge’s listing requires departure.
+    gap: Check the individual agreement. The scholarship does not confer work rights.
+    sources:
+      - { url: *terms, checkedAt: 2026-11-16 }
+      - { url: https://www.student-funding.cam.ac.uk/fund/gates-cambridge-scholarship-2026, checkedAt: 2026-11-16 }
+studyOptions:
+  - id: computer-science-2027
+    roundId: international-2027
+    degreeLevel: S2
+    destinationCountry: uk
+    subject: Computer Science
+    teachingLanguage: English
+    sourceUrl: https://www.cst.cam.ac.uk/admissions/acs
+    findings:
+      degreeLevel: &course
+        result: pass
+        confidence: confirmed
+        sources: [*acs, { url: *rules, checkedAt: 2026-11-14 }]
+      destinationCountry: *course
+      subject: *course
+      teachingLanguage:
+        result: pass
+        confidence: assumed
+        assumption: The UK MPhil in Advanced Computer Science includes taught modules, a research project and compulsory written English training.
+        gap: The department names Gates applicants but does not explicitly confirm English for all teaching.
+        sources: [*acs]
+      fullFunding:
+        confidence: unknown
+        gap: >-
+          Cambridge estimates £15,525 for nine months in 2027–28 for one student, including £8,325 rent and utilities.
+          The £23,152 annual allowance for 2026–27 prorates to £17,364 for nine months, not a confirmed 2027–28 rate.
+          Check paid months, reductions, taxes, settling-in costs and course charges.
+        sources:
+          - { url: *terms, checkedAt: 2026-11-14 }
+          - { url: https://www.postgraduate.study.cam.ac.uk/finance/maintenance, checkedAt: 2026-11-14 }
+          - *acs
+  - id: international-phd-2027
+    roundId: international-2027
+    degreeLevel: S3
+    destinationCountry: uk
+    sourceUrl: *rules
+    findings:
+      degreeLevel: &scope { result: pass, confidence: confirmed, sources: *eligibility }
+      destinationCountry: *scope

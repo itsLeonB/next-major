@@ -1,0 +1,21 @@
+name: 2026 CTCI Group Elite Scholarship
+officialExistenceSources: &call
+  - https://ce.nycu.edu.tw/storage/civil_all/2026/09-12/2026-1792637184SUHkt.pdf
+verification:
+  status: confirmed
+  sourceUrls: *call
+  officialSourceUrls: *call
+  lastCheckedAt: 2026-12-06
+  lastVerifiedAt: 2026-12-06
+applicationWindow:
+  closes: { date: 2026-11-06 }
+eligibility: Incoming master’s students need a four-year undergraduate average of at least 75. Continuing students need at least 80 in the prior semester. Conduct standards apply. Applicants must intend to join CTCI and cannot hold another company scholarship with service obligations.
+documents:
+  - Application form, résumé and autobiography
+  - Professor’s recommendation and academic transcript
+  - Proof of master’s admission or student ID
+  - English or Japanese proficiency evidence
+selectionProcess: Email scanned documents. Shortlisted candidates present at a department interview. Successful applicants must return a signed paper contract within two weeks of notice.
+funding: >-
+  At least TWD 60,000 per semester before deductions. First-year recipients participate for four semesters and complete a two-month internship. Second-year recipients participate for two semesters and intern for one month.
+  Recipients must join CTCI within a month of graduation or military discharge. The first-year terms require six months of service per payment. Check the second-year service period. Failure to join or complete service can require full repayment.
