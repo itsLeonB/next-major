@@ -79,26 +79,32 @@ function CalendarView({ data, privateData }: { data: CalendarData; privateData?:
   const term = query.trim().toLocaleLowerCase('en-GB');
   const savedPlan = (opportunityId: string) => privateData?.plans.some(plan => plan.opportunityId === opportunityId && !plan.archived);
   const matches = (name: string) => name.toLocaleLowerCase('en-GB').includes(term);
-  const allSchedules = data.schedules.map(item => ({ ...item, rounds: item.rounds.map(round => ({ ...round, ...roundSchedule(round) })) }));
+  const cards = new Map(data.events.map(event => [event.id, event]));
+  const allSchedules = data.schedules.map(item => ({
+    ...item,
+    rounds: item.rounds.map(round => {
+      const schedule = roundSchedule(round);
+      const events = schedule.events.map(date => {
+        const id = `catalog_${item.id}_${round.id}_${date.key}`;
+        return cards.get(id) ?? { ...date, id, kind: 'official' as const, subtype: 'event' as const, opportunity: { name: item.name } };
+      });
+      return { ...round, references: schedule.references, events };
+    }),
+  }));
   const activeSchedules = allSchedules.flatMap(item => item.rounds).filter(round => round.events.some(event => event.end >= today)).length;
   const schedules = allSchedules.filter(item => kind !== 'personal' && (!saved || !privateData || savedPlan(item.id))
     && (!country || item.destinations.includes(country)))
     .map(item => ({ ...item, rounds: item.rounds.filter(round => !term || matches(item.name) || matches(item.provider)
+      || round.events.some(event => matches([item.name, item.provider, event.title, event.note].join(' ')))
       || [round, ...round.routes ?? []].some(record => matches(record.name) || record.milestones?.some(event => matches(event.name)))) }));
-  const catalogDays = schedules.flatMap(item => item.rounds.flatMap(round => round.events.map(date => ({
-    ...date, kind: 'official' as const, subtype: 'event' as const, opportunity: { name: item.name },
-    id: `catalog_${item.id}_${round.id}_${date.key}`,
-  }))));
+  const catalogDays = schedules.flatMap(item => item.rounds.flatMap(round => round.events));
   const agendaRounds = schedules.map(item => ({ ...item, rounds: day ? item.rounds.filter(round => round.events.some(event => includesDay(event, day))) : item.rounds }))
     .filter(item => item.rounds.length);
-  const filtered = data.events.filter(event => kind !== 'personal' && (!saved || !privateData || savedPlan(event.programId)) && (!country || data.schedules.some(item => item.id === event.programId && item.destinations.includes(country))) && (!term || `${event.opportunity.name} ${event.opportunity.provider} ${event.title} ${event.note}`.toLocaleLowerCase('en-GB').includes(term)));
   const matchesPersonal = (event: import('./private-calendar').PersonalDate) => kind !== 'official' && (!country || event.plan?.source.country === country) && (!saved || (event.plan && !event.plan.archived)) && (!term || `${event.plan?.source.name ?? ''} ${((event.plan?.source.en.provider)) ?? ''} ${event.title} ${event.location} ${event.note}`.toLocaleLowerCase('en-GB').includes(term));
   const privateFiltered = personal.filter(matchesPersonal);
   const personalList = privateFiltered.filter(event => inMonth(event, year, month) && (!day || includesDay(event, day))).sort((a,b) => a.start.localeCompare(b.start));
-  const exact = filtered.filter(event => inMonth(event, year, month));
-  // Download cards repeat published Milestones. Count and mark each date from its Round only.
-  const cards = new Map(exact.map(event => [event.id, event]));
-  const publicDates = catalogDays.filter(event => inMonth(event, year, month)).map(event => cards.get(event.id) ?? event);
+  const publicDates = catalogDays.filter(event => inMonth(event, year, month));
+  const exact = publicDates.filter(event => 'programId' in event);
   const dated = [...publicDates, ...privateFiltered.filter(event => inMonth(event, year, month))];
   const list = (day ? markers(exact, day) : [...exact]).sort((a, b) => a.start.localeCompare(b.start));
   const filename = `NextMajor_Calendar_${year}-${String(month).padStart(2,'0')}.ics`;
@@ -108,7 +114,7 @@ function CalendarView({ data, privateData }: { data: CalendarData; privateData?:
   const references = day ? [] : catalogReferences
     .filter(reference => 'name' in reference ? term && matches(reference.name) : reference.start <= prefix && prefix <= reference.end);
   const catalogCount = references.length + catalogDays.filter(event => event.start.slice(0, prefix.length) <= prefix && event.end.slice(0, prefix.length) >= prefix).length;
-  const upcoming = nextDate([...filtered,...privateFiltered,...catalogDays], today);
+  const upcoming = nextDate([...privateFiltered,...catalogDays], today);
   const referenceYears = catalogReferences.flatMap(reference => {
     if ('name' in reference) return [];
     const start = Number(reference.start.slice(0, 4)), end = Number(reference.end.slice(0, 4));

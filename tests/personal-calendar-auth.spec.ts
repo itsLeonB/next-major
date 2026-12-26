@@ -278,7 +278,9 @@ test.describe('private Calendar: mock Clerk sessions and local D1', () => {
       expect((await readServerFnError(denied)).message).toBe('Sign in required');
     }
     await page.reload(); await expect(page.getByRole('button', { name: 'Get started', exact: true })).toBeVisible();
-    await expect(personal(page)).toHaveCount(0);
+    await expect(personal(page)).toContainText('Sign in to see your personal dates.');
+    await expect(personal(page).getByRole('article')).toHaveCount(0);
+    await expect(page.getByText('Saved before expiry')).toHaveCount(0);
     await login(page, studentA); await eventCard(page).getByRole('button', { name: 'Edit event', exact: true }).click();
     await expect(dialog.getByLabel('Notes · optional', { exact: true })).toHaveValue('Saved before expiry');
   });

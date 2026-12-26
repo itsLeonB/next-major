@@ -3,7 +3,7 @@ import { test, expect, beforeAll, afterAll } from 'bun:test';
 import { mkdir, mkdtemp, cp, readFile, writeFile } from 'node:fs/promises';
 import { join } from 'node:path';
 import { getPlatformProxy } from 'wrangler';
-import { recordCheck, writeNotes, readProgress } from '../../src/db/plans.store.server';
+import { changeCatalogTarget, recordCheck, writeNotes, readProgress } from '../../src/db/plans.store.server';
 import { saveCatalogPlans, selectPlans, lookup } from './fixtures/static-plans';
 import { seedPreRetirementCatalog } from './fixtures/pre-retirement-catalog';
 
@@ -64,7 +64,12 @@ test('a Plan saved from an earlier published card opens with its original identi
   await db.prepare('UPDATE plans SET last_source=? WHERE id=?').bind(JSON.stringify({ id, name, provider, summary, countryID, country, type, levels, url }), plan.id).run();
   await recordCheck(db, owner, plan.id, 'cv', true);
   expect((await selectPlans(db, owner))[0]).toMatchObject({ id: plan.id, kind: 'admission', unavailable: false, awardedChecks: { cv: true } });
-  expect((await selectPlans(db, owner, plan.id, async () => undefined))[0]).toMatchObject({ unavailable: true, source: { name }, country: { en: country } });
+  const retired = { kind: 'admission', unavailable: true, source: { name }, country: { en: country }, awardedChecks: { cv: true } };
+  expect((await selectPlans(db, owner, plan.id, async () => undefined))[0]).toMatchObject(retired);
+  const university = (await lookup('oxford-university'))!;
+  const replacement = async () => ({ ...university, id });
+  expect((await selectPlans(db, owner, plan.id, replacement))[0]).toMatchObject(retired);
+  expect(await changeCatalogTarget(db, owner, { planId: plan.id, opportunityId: id }, replacement)).toBe(false);
 });
 
 test('a retired published Plan retains the saved details without a legacy row', async () => {
