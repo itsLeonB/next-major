@@ -7,7 +7,7 @@ eligibleUniversities: [uni-city-university-hong-kong-cityuhk]
 eligibleUniversitiesComplete: true
 website: &list https://www.cb.cityu.edu.hk/masters/admissions/tuition-fees-scholarship
 description: CityUHK automatically considers admitted students in the Corporate Governance stream of the MSc Professional Accounting and Corporate Governance, subject to funding and annual approval. No separate application. The stream focuses on accounting and governance, not technology, despite one shared Accounting Information Systems course.
-funding: The College of Business lists HKD 348,000 in programme tuition without a fee year. It does not specify the scholarship amount or payment period.
+funding: CityUHK lists HKD 348,000 tuition for 2027 entry. The MSc normally takes one year full-time or two years part-time. The scholarship amount and payment period remain unknown.
 applicationMethod: automatic-consideration
 verification:
   status: confirmed
@@ -15,8 +15,8 @@ verification:
     - *list
     - &programme https://www.cb.cityu.edu.hk/en/masters/our-programmes/department-of-accountancy/msc-professional-accounting-and-corporate-governance
   officialSourceUrls: *sources
-  lastCheckedAt: 2026-12-10
-  lastVerifiedAt: 2026-12-10
+  lastCheckedAt: 2026-12-11
+  lastVerifiedAt: 2026-12-11
 studyOptions:
   - id: corporate-governance
     degreeLevel: S2
@@ -38,7 +38,13 @@ studyOptions:
         confidence: unknown
         gap: Automatic consideration does not confirm Indonesian eligibility. Check nationality and residence rules for this stream.
         sources: *terms
+      noDeparture:
+        confidence: unknown
+        gap: Check the award conditions for any requirement to leave after graduation.
+        sources: *terms
       fullFunding:
         confidence: unknown
-        gap: Check the award amount, duration, tuition and living costs including rent for the same intake.
-        sources: *terms
+        gap: Check the award amount, duration and living costs including rent for the same intake.
+        sources:
+          - { url: *programme, checkedAt: 2026-12-11 }
+          - { url: *list, checkedAt: 2026-12-11 }
