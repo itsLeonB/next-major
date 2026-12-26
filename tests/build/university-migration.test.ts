@@ -45,6 +45,7 @@ async function files(directory: string): Promise<Record<string, string>> {
 
 test('converts all 378 University profiles to repeatable Providers and published discovery/details, not admissions', () => fixture(async (root, assets, catalog, reportPath) => {
   const before = await files(catalog);
+  const profiles: { id: string }[] = JSON.parse(await readFile(join(assets, 'universities.json'), 'utf8'));
   expect(await migrate(assets, catalog, reportPath)).toMatchObject({ code: 0, stderr: '' });
   const report = JSON.parse(await readFile(reportPath, 'utf8'));
   expect(report.counts).toEqual({ profiles: 378, providers: 378, mergedProfiles: 0 });
@@ -52,8 +53,18 @@ test('converts all 378 University profiles to repeatable Providers and published
   expect(new Set(report.mappings.flatMap((mapping: { sources: string[] }) => mapping.sources)).size).toBe(1134);
   expect(report.unexplainedSources).toEqual([]);
   const converted = await files(catalog);
-  expect(Object.entries(converted).filter(([path, content]) => path.startsWith('providers/') && parse(content).university)).toHaveLength(378);
-  for (const [path, content] of Object.entries(before)) if (!path.startsWith('providers/')) expect(converted[path]).toBe(content);
+  const targets = new Set(profiles.map(profile => profile.id));
+  expect(targets.size).toBe(378);
+  expect(report.mappings.map((mapping: { target: string }) => mapping.target).sort()).toEqual([...targets].sort());
+  const universities = [...targets];
+  for (const id of targets) expect(parse(converted[`providers/${id}.yaml`]!).university).toBeTruthy();
+  for (const [path, content] of Object.entries(before)) {
+    const id = path.match(/^providers\/(.+)\.ya?ml$/)?.[1];
+    if (id && targets.has(id)) continue;
+    expect(converted[path]).toBe(content);
+    if (id && parse(content).university) universities.push(id);
+  }
+  expect(Object.keys(converted).sort()).toEqual(Object.keys(before).sort());
   const mit = parse(converted['providers/uni-massachusetts-institute-technology-mit.yaml']!);
   expect(mit).toMatchObject({ name: 'Massachusetts Institute of Technology (MIT)', website: 'https://www.mit.edu/', country: 'usa', logo: 'qs-massachusetts-institute-technology-mit.jpg',
     description: 'Explore study options at Massachusetts Institute of Technology (MIT) in Cambridge, United States. Check programmes, entry requirements, fees, and application dates on the university website.',
@@ -74,7 +85,8 @@ test('converts all 378 University profiles to repeatable Providers and published
   expect(await command('scripts/build-catalog.ts', catalog, output)).toMatchObject({ code: 0, stderr: '' });
   const published = await files(output);
   const index = JSON.parse(published['v1/discovery.json']!);
-  expect(index.entries.filter((entry: { card: { catalogSummary: { kind: string } } }) => entry.card.catalogSummary.kind === 'university')).toHaveLength(378);
+  const publishedUniversities = index.entries.filter((entry: { card: { catalogSummary: { kind: string } } }) => entry.card.catalogSummary.kind === 'university');
+  expect(publishedUniversities.map((entry: { id: string }) => entry.id).sort()).toEqual(universities.sort());
   for (const id of ['uni-massachusetts-institute-technology-mit', 'oxford-university', 'uni-kaist', 'tokyo-university']) {
     const entries = index.entries.filter((entry: { id: string }) => entry.id === id);
     expect(entries).toHaveLength(1);
