@@ -1,0 +1,17 @@
+name: China–Indonesia higher education program 2027–28
+officialExistenceSources: &notice
+  - https://id.china-embassy.gov.cn/eng/whjy/lxxx/202610/t20261027_12047772.htm
+verification: &verified
+  status: confirmed
+  sourceUrls: *notice
+  officialSourceUrls: *notice
+  lastCheckedAt: 2026-11-23
+  lastVerifiedAt: 2026-11-23
+eligibility: Non-Chinese citizens in good health. Master’s applicants need a bachelor’s degree and must be under 35. The 20 places span undergraduate, master’s and doctoral study in marine, medical, health, tourism, education and other required fields.
+funding: The embassy describes a full scholarship excluding international travel. It gives no living budget.
+routes:
+  - id: type-a
+    name: Indonesian embassy Type A
+    requirements: Obtain university pre-admission documents. Submit online to agency 3602 before 14 February 2027. No paper submission to the embassy. Check language requirements with the university.
+    deadline: 2027-02-14
+    verification: *verified

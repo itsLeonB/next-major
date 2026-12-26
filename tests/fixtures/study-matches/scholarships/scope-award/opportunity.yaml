@@ -1,0 +1,77 @@
+name: Scope Award
+primaryProvider: example-college
+levels: [S2, S3]
+destinations: [uk, singapore]
+website: https://college.example/award
+description: Support for graduate research.
+funding: Tuition
+applicationMethod: separate-application
+verification: { status: unconfirmed, sourceUrls: [https://college.example/award] }
+sharedFindings:
+  nationality: { countries: [indonesia, malaysia], result: pass, confidence: confirmed, sources: [{ url: https://college.example/rules, checkedAt: 2025-06-12 }] }
+  residence: { rule: No legal residence required., result: pass, confidence: confirmed, sources: [{ url: https://college.example/rules, checkedAt: 2025-06-12 }] }
+  attendance: { steps: [{ name: Application, presence: remote }, { name: Interview, presence: remote }], result: pass, confidence: confirmed, sources: [{ url: https://college.example/rules, checkedAt: 2025-06-12 }] }
+  noPriorTies: { rule: Only future study in the UK is required., result: pass, confidence: confirmed, sources: [{ url: https://college.example/rules, checkedAt: 2025-06-12 }] }
+  degreeLevel: { result: pass, confidence: confirmed, sources: [{ url: https://college.example/levels, checkedAt: 2025-02-10 }] }
+studyOptions:
+  - id: direct
+    degreeLevel: S2
+    destinationCountry: uk
+    roundId: autumn
+    routeId: campus
+    findings:
+      destinationCountry: { result: pass, confidence: confirmed, sources: [{ url: https://college.example/places, checkedAt: 2025-02-11 }] }
+      teachingLanguage: { confidence: unknown, gap: Language not published. }
+  - id: campus-exception
+    degreeLevel: S2
+    destinationCountry: singapore
+    roundId: autumn
+    routeId: campus
+    findings:
+      destinationCountry: { confidence: unknown, gap: No campus terms published. }
+  - id: nomination
+    teachingLanguage: English
+    degreeLevel: S2
+    destinationCountry: singapore
+    roundId: autumn
+    routeId: partner
+    findings:
+      destinationCountry: { result: pass, confidence: confirmed, sources: [{ url: https://college.example/places, checkedAt: 2025-02-11 }] }
+      degreeLevel: { result: fail, confidence: confirmed, sources: [{ url: https://college.example/exclusion, checkedAt: 2025-03-01 }] }
+  - id: spring
+    degreeLevel: S2
+    destinationCountry: singapore
+    roundId: spring
+    findings:
+      destinationCountry: { confidence: conflicting, sources: [{ url: https://college.example/a, checkedAt: 2025-01-02 }, { url: https://college.example/b, checkedAt: 2025-01-03 }] }
+  - id: doctorate
+    teachingLanguage: English
+    degreeLevel: S3
+    destinationCountry: singapore
+    findings:
+      teachingLanguage:
+        result: pass
+        confidence: assumed
+        assumption: The doctoral handbook lists English.
+        gap: Check the campus language.
+        sources: [{ url: https://college.example/handbook, checkedAt: 2025-04-03 }]
+      destinationCountry:
+        result: pass
+        confidence: assumed
+        assumption: The partner list includes the Singapore campus.
+        gap: The award does not name the campus.
+        sources: [{ url: https://college.example/partners, checkedAt: 2025-04-02 }]
+  - id: missing-destination-evidence
+    degreeLevel: S3
+    destinationCountry: uk
+    roundId: spring
+  - id: earlier-doctorate
+    degreeLevel: S3
+    destinationCountry: uk
+    findings:
+      destinationCountry: { result: pass, confidence: confirmed, sources: [{ url: https://college.example/places, checkedAt: 2025-02-11 }] }
+    pastTerms:
+      year: 2023
+      assumption: The doctoral scheme continues.
+      gap: No current terms for this campus.
+      sources: [{ url: https://college.example/2023, checkedAt: 2025-03-01 }]

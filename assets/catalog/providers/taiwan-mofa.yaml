@@ -1,0 +1,14 @@
+name: Ministry of Foreign Affairs, Republic of China (Taiwan)
+website: https://en.mofa.gov.tw/
+country: taiwan
+description: Taiwan ministry that funds the MOFA Taiwan Scholarship. Diplomatic missions receive applications and recommend candidates; the ministry selects recipients. This is distinct from the Ministry of Education and TaiwanICDF.
+verification:
+  status: confirmed
+  sourceUrls:
+    - https://law.mofa.gov.tw/EngLawContent.aspx?id=54&lan=E
+    - https://en.mofa.gov.tw/cp.aspx?n=1325
+  officialSourceUrls:
+    - https://law.mofa.gov.tw/EngLawContent.aspx?id=54&lan=E
+    - https://en.mofa.gov.tw/cp.aspx?n=1325
+  lastCheckedAt: '2026-12-03'
+  lastVerifiedAt: '2026-12-03'

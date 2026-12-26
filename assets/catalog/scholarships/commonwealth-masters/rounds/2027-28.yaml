@@ -1,0 +1,35 @@
+name: 2027/28 Commonwealth Master’s Scholarships
+officialExistenceSources: &call
+  - https://cscuk.fcdo.gov.uk/scholarships/commonwealth-masters-scholarships/
+verification: &verified
+  status: confirmed
+  sourceUrls: *call
+  officialSourceUrls: *call
+  lastCheckedAt: 2026-11-12
+  lastVerifiedAt: 2026-11-12
+applicationWindow:
+  closes: { date: 2026-10-20, time: '16:00', timeZone: Europe/London }
+eligibility: >-
+  Applicants must hold citizenship or refugee status from an eligible Commonwealth country or be a British Protected Person.
+  They must live permanently in an eligible country, need financial support and be ready to start in September 2027.
+  By then, they normally need a 2:1 honours degree or a 2:2 with a relevant postgraduate qualification.
+  The CSC may consider a contextual nomination for disabled applicants.
+funding: >-
+  The CSC covers approved tuition and return airfare. It quoted monthly stipends of £1,712 outside London and £2,000 in metropolitan London at the time of the call, not guaranteed 2027/28 rates.
+documents:
+  - Valid passport or national ID showing a photo, date of birth and citizenship
+  - Full higher education transcripts with certified translations if not in English
+  - At least two signed references in PDF format
+selectionProcess: >-
+  Apply for university admission first. Apply to both CSC Central and a nominator. The CSC does not accept direct applications alone.
+  The CSC assesses merit, proposal quality and potential development impact at home.
+  Scholars must agree to return home before their student visa expires. The CSC considers extensions only for progression to a PhD under strict conditions.
+routes:
+  - id: national-agency
+    name: National nominating agency
+    requirements: Check the national agency’s eligibility rules and deadline separately from the CSC deadline.
+    verification: *verified
+  - id: ngo-charity
+    name: Selected NGO or charity
+    requirements: Check the participating organisation’s eligibility rules and deadline separately from the CSC deadline.
+    verification: *verified

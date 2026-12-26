@@ -9,12 +9,29 @@ This design describes the target, not the current implementation. See the [gloss
 | Provider | Require a name and official website. Logo, country and description are optional. |
 | University | A Provider with institutional details such as location and rankings. Visitors can discover it without any listed admissions. |
 | Opportunity | Require a name, primary Provider, country information, description and at least one source URL. Allow additional Providers. Keep the official website and other stable details here. |
-| Admission Opportunity | Follow the University’s actual admissions processes. Separate undergraduate and graduate admissions if the University does. Do not model individual degree courses in the first release. |
+| Admission Opportunity | Follow the University’s actual admissions processes. Separate undergraduate and graduate admissions if the University does. Link the Degree Programs that use each process. |
+| Degree Program | Record the course once with its Universities, degree level, fields, teaching languages and study locations. Link it from each applicable scholarship. |
 | Scholarship Opportunity | Separate scholarships that accept independent applications, even if one Provider offers both. Record how Students qualify for consideration: separate application, automatic through admission, nomination or unknown. |
 
 Keep study destinations separate from the Provider’s country and eligible nationalities. A scholarship can cover several countries or allow study abroad. Link eligible Universities and related Admission Opportunities when known. An incomplete list must not imply that other Universities are ineligible.
 
 For example, Oxford is a University. Oxford Graduate Admissions and Clarendon are distinct Opportunities. Clarendon can reference graduate admissions for automatic consideration without requiring a second application.
+
+## How scholarship filters work
+
+Show a scholarship only if one Study Option meets all selected conditions together. Never combine terms from different courses, locations, Rounds or Routes. Record shared rules once and keep exceptions with the courses or Routes they affect.
+
+- Match degree level, destination, field and teaching language together. If the rules cover that combination without naming a course, show “Eligible field, no course verified.” A named course search requires evidence for that course.
+- Use standard subject names. Let Students choose a Subject Group or a specific subject. Eligibility for Computer Science can satisfy Technology, but does not establish eligibility for Data Science.
+- For the first release, check eligibility for Indonesian citizens. Keep nationality rules in the Catalog as published by each Provider. Study destinations remain unrestricted.
+- Default the application location to Indonesia. Let Students abroad choose where they will apply from. Check physical presence requirements for each step, including interviews. Do not infer legal residence from location.
+- Let Students exclude Routes that require prior ties outside Indonesia, such as citizenship, residence or a degree there.
+- Compare one award with tuition, housing and ordinary living costs for the same place and period. Cite the budget, count each cost once and label estimates. A tuition waiver alone does not establish Full Funding. Store the award and cost figures with their currencies and periods. The researcher records the Funding Assessment. The app filters on that assessment instead of recalculating it.
+- “No scholarship requirement to leave” excludes mandatory departure even if it comes later. It says nothing about immigration or work rights.
+
+Show Confirmed Matches by default. Let Students include Likely Matches. Explain each assumption, its source and what could change the result. For example, finding no departure clause after checking the terms supports at most a Likely Match. Unknown or disputed conditions cannot satisfy a filter.
+
+If current terms are unavailable, show the year of the latest applicable past terms. Use them only for Likely Matches, never to infer an open Round or deadline. Exclude discontinued awards from current matches.
 
 ## Rounds, Routes and Milestones
 
@@ -29,7 +46,9 @@ Calculate Application Status from confirmed application dates for the relevant R
 
 ## Evidence visitors can check
 
-Track sources and Verification Status independently for each Provider, Opportunity, Round and Route, not each field. Provider verification does not confirm its scholarships. Official confirmation of a Round’s existence does not confirm every detail.
+Track sources and Verification Status independently for each Provider, Degree Program, Opportunity, Round and Route. Provider verification does not confirm its scholarships. Official confirmation of a Round’s existence does not confirm every detail.
+
+For each filter criterion, record the finding, its evidence and whether the evidence confirms it or supports an assumption. Mark gaps as unknown and unresolved disagreements as conflicting. Never infer a criterion’s confidence from the record’s Verification Status. For example, official rules can confirm tuition coverage while living costs remain unknown.
 
 | Status | Review and display rule |
 | --- | --- |

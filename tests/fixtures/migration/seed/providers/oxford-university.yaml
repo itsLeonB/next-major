@@ -1,0 +1,7 @@
+name: University of Oxford
+website: https://www.ox.ac.uk/admissions
+university: {}
+verification:
+  status: unconfirmed
+  sourceUrls: [https://www.ox.ac.uk/admissions]
+  officialSourceUrls: []

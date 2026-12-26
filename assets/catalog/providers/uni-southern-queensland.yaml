@@ -1,0 +1,15 @@
+name: University of Southern Queensland
+website: https://www.unisq.edu.au/
+country: australia
+description: Hosts research degree study and offers the Domestic and International MRES Scholarship through its Graduate Research School.
+university: {}
+verification:
+  status: confirmed
+  sourceUrls:
+    - https://www.unisq.edu.au/scholarships/domestic-int-mres-scholarship
+    - https://www.unisq.edu.au/study/degrees-and-courses/master-of-research
+  officialSourceUrls:
+    - https://www.unisq.edu.au/scholarships/domestic-int-mres-scholarship
+    - https://www.unisq.edu.au/study/degrees-and-courses/master-of-research
+  lastCheckedAt: 2026-11-27
+  lastVerifiedAt: 2026-11-27

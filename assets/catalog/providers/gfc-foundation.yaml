@@ -1,0 +1,13 @@
+name: GFC Educational Foundation
+website: https://www.gfc.org.tw/
+country: taiwan
+description: Administers the GFC scholarship in Taiwan. NTHU's 2026 announcement links to the foundation's website; the saved funder page could not be read.
+verification:
+  status: unconfirmed
+  sourceUrls:
+    - https://web.ee.nthu.edu.tw/p/406-1175-314535,r58.php?Lang=zh-tw
+    - https://ce.nycu.edu.tw/storage/civil_all/news/scholarship/2026-1772628626rXqdV.pdf
+    - https://www.gfc.org.tw/project-news/2735
+  officialSourceUrls: []
+  lastCheckedAt: 2026-12-08
+  lastCheckOutcome: failed

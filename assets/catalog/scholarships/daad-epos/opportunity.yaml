@@ -10,15 +10,100 @@ website: https://www2.daad.de/deutschland/stipendium/datenbank/en/21148-scholars
 verification:
   status: unconfirmed
   sourceUrls:
-    - https://www.daad-indonesia.org/en/find-funding/daad-scholarships-for-indonesia/
+    - &indonesia https://www.daad-indonesia.org/en/find-funding/daad-scholarships-for-indonesia/
+    - &call https://www2.daad.de/deutschland/stipendium/datenbank/en/21148-scholarship-database/?detail=50076777
+    - &list https://static.daad.de/media/daad_de/pdfs_nicht_barrierefrei/in-deutschland-studieren-forschen-lehren/epos-course_overview__2027_28.pdf
     - https://www2.daad.de/deutschland/stipendium/datenbank/en/21148-scholarship-database?detail=50076777
-  officialSourceUrls: []
+  officialSourceUrls: [*call, *list, *indonesia]
   lastCheckedAt: 2026-12-03
   lastVerifiedAt: 2026-12-03
 levels:
   - S2
   - S3
 logo: daad_full.svg
-funding: Living allowance, insurance, and travel support
+funding: Living allowance, insurance and travel support for 12 to 42 months depending on the course. DAAD lists EUR 992 monthly for graduates and EUR 1400 for doctoral candidates from February 2026. The 2027–28 list names no doctoral course.
 eligibleUniversitiesComplete: false
-applicationMethod: unknown
+applicationMethod: separate-application
+studyOptions:
+  - id: stuttgart-geoinformatics
+    roundId: courses-2027-28
+    degreeLevel: S2
+    destinationCountry: germany
+    subject: Technology
+    teachingLanguage: English
+    sourceUrl: *list
+    findings:
+      degreeLevel: &listed
+        result: pass
+        confidence: confirmed
+        sources:
+          - { url: *list, checkedAt: 2026-11-24 }
+          - &hft { url: https://www.hft-stuttgart.com/geomatics/master-photogrammetry-and-geoinformatics, checkedAt: 2026-11-24 }
+      destinationCountry: *listed
+      subject: *listed
+      teachingLanguage: *listed
+      nationality:
+        countries: [indonesia]
+        result: pass
+        confidence: assumed
+        assumption: DAAD Indonesia lists EPOS and the 2024–25 country list includes Indonesia.
+        gap: Confirm Indonesia on the list for 2027–28.
+        sources:
+          - { url: *indonesia, checkedAt: 2026-11-24 }
+          - { url: https://static.daad.de/media/daad_de/pdfs_nicht_barrierefrei/in-deutschland-studieren-forschen-lehren/dac_laenderliste_epos.pdf, checkedAt: 2026-11-24 }
+      residence:
+        result: pass
+        confidence: confirmed
+        rule: No German residence required. More than 15 months of residence in Germany at the deadline rules out an application.
+        sources: &terms [{ url: *call, checkedAt: 2026-11-24 }]
+      noPriorTies:
+        result: pass
+        confidence: assumed
+        rule: Applicants need a related degree and two years of relevant work after graduation.
+        assumption: The rules do not require study, residence or work outside Indonesia.
+        gap: Confirm course requirements and country rules for this intake.
+        sources: *terms
+      attendance:
+        result: pass
+        confidence: assumed
+        steps:
+          - { name: HFT application, presence: remote }
+          - { name: Telephone interview, presence: remote }
+          - { name: DAAD portal after nomination, presence: remote }
+        assumption: HFT accepts digital applications and DAAD describes a phone interview, so applicants should be able to apply from Indonesia or abroad.
+        gap: Check any additional attendance requirements with HFT.
+        sources:
+          - *hft
+          - &faq { url: https://static.daad.de/media/daad_de/pdfs_nicht_barrierefrei/in-deutschland-studieren-forschen-lehren/epos_faq_en.pdf, checkedAt: 2026-11-24 }
+      noDeparture:
+        terms: checked-silence
+        result: pass
+        confidence: assumed
+        assumption: DAAD asks for a guarantee of employment on return if possible. Neither this request nor its development aims impose a clear duty to return.
+        gap: Check the signed scholarship and employer agreements.
+        sources:
+          - *faq
+          - { url: *call, checkedAt: 2026-11-24 }
+      fullFunding:
+        result: pass
+        confidence: assumed
+        assumption: HFT exempts DAAD scholars from non-EU tuition. At EUR 300 monthly rent the stipend covers the first semester, including enrolment.
+        gap: Rooms can take six months or more. EUR 400 rent leaves a shortfall before insurance support. The University of Stuttgart estimates at least EUR 992 monthly before fees.
+        sources:
+          - { url: *call, checkedAt: 2026-11-24 }
+          - *faq
+          - *hft
+          - { url: https://www.hft-stuttgart.com/studies/international/incoming, checkedAt: 2026-11-24 }
+          - { url: https://www.uni-stuttgart.de/en/study/new-in-stuttgart/finances/international/, checkedAt: 2026-11-24 }
+        assessment:
+          place: HFT Stuttgart, MSc Photogrammetry and Geoinformatics
+          period: First six months of the 18-month course at costs checked in November 2026
+          currency: EUR
+          stipend: 5952
+          tuition: 0
+          tuitionWaiver: 0
+          mandatoryFees: 203.50
+          taxes: 0
+          housing: 1800
+          livingExcludingHousing: 3390
+          limits: Net tuition after exemption. Includes EUR 565 monthly for insurance, transport, food and other costs. Assumes no tax and counts no insurance payment or rent subsidy. Later semester charges were EUR 191.50 each.

@@ -14,7 +14,8 @@ async function fixture(run: (root: string, assets: string, catalog: string, repo
   const root = await mkdtemp(join(tmpdir(), 'nextmajor-universities-'));
   const assets = join(root, 'assets');
   const catalog = join(assets, 'catalog');
-  await cp('assets/catalog', catalog, { recursive: true, filter: path => !path.includes('/generated') });
+  await cp('tests/fixtures/migration/seed', catalog, { recursive: true });
+  await cp('tests/fixtures/catalog-rounds/providers/sample-university.yaml', join(catalog, 'providers/sample-university.yaml'));
   for (const file of ['universities.json', 'programs.json', 'university_sources.json']) await cp(join('docs/research/catalog-archive', file), join(assets, file));
   try { await run(root, assets, catalog, join(root, 'universities-report.json')); }
   finally { await rm(root, { recursive: true, force: true }); }
@@ -23,6 +24,8 @@ const migrate = (assets: string, catalog: string, report: string) => command('sc
 
 test('a reviewed University correction blocks the entire conversion before any writes', () => fixture(async (_, assets, catalog, report) => {
   const path = join(catalog, 'providers/uni-massachusetts-institute-technology-mit.yaml');
+  expect(await migrate(assets, catalog, report)).toMatchObject({ code: 0, stderr: '' });
+  await rm(report);
   const mit = parse(await readFile(path, 'utf8'));
   mit.verification.status = 'confirmed';
   mit.description = 'Reviewed University description.';
@@ -43,17 +46,30 @@ async function files(directory: string): Promise<Record<string, string>> {
   return result;
 }
 
-test('converts all 378 University profiles to repeatable Providers and published discovery/details, not admissions', () => fixture(async (root, assets, catalog, reportPath) => {
+test('converts all archived University profiles to repeatable Providers and published discovery/details, not admissions', () => fixture(async (root, assets, catalog, reportPath) => {
   const before = await files(catalog);
+  const profiles: { id: string }[] = JSON.parse(await readFile(join(assets, 'universities.json'), 'utf8'));
   expect(await migrate(assets, catalog, reportPath)).toMatchObject({ code: 0, stderr: '' });
   const report = JSON.parse(await readFile(reportPath, 'utf8'));
-  expect(report.counts).toEqual({ profiles: 378, providers: 378, mergedProfiles: 0 });
-  expect(report.mappings).toHaveLength(378);
-  expect(new Set(report.mappings.flatMap((mapping: { sources: string[] }) => mapping.sources)).size).toBe(1134);
+  const targets = new Set(profiles.map(profile => profile.id));
+  expect(targets.size).toBe(profiles.length);
+  expect(report.counts).toEqual({ profiles: profiles.length, providers: targets.size, mergedProfiles: 0 });
+  const reviewed = await Bun.file('docs/research/catalog-archive/reports/universities.json').json();
+  expect(report.mappings).toEqual(reviewed.mappings);
   expect(report.unexplainedSources).toEqual([]);
   const converted = await files(catalog);
-  expect(Object.entries(converted).filter(([path, content]) => path.startsWith('providers/') && parse(content).university)).toHaveLength(378);
-  for (const [path, content] of Object.entries(before)) if (!path.startsWith('providers/')) expect(converted[path]).toBe(content);
+  expect(report.mappings.map((mapping: { target: string }) => mapping.target).sort()).toEqual([...targets].sort());
+  const universities = [...targets];
+  for (const id of targets) expect(parse(converted[`providers/${id}.yaml`]!).university).toBeTruthy();
+  for (const [path, content] of Object.entries(before)) {
+    const id = path.match(/^providers\/(.+)\.ya?ml$/)?.[1];
+    if (id && targets.has(id)) continue;
+    expect(converted[path]).toBe(content);
+    if (id && parse(content).university) universities.push(id);
+  }
+  const paths = new Set(Object.keys(before));
+  for (const id of targets) paths.add(`providers/${id}.yaml`);
+  expect(Object.keys(converted).sort()).toEqual([...paths].sort());
   const mit = parse(converted['providers/uni-massachusetts-institute-technology-mit.yaml']!);
   expect(mit).toMatchObject({ name: 'Massachusetts Institute of Technology (MIT)', website: 'https://www.mit.edu/', country: 'usa', logo: 'qs-massachusetts-institute-technology-mit.jpg',
     description: 'Explore study options at Massachusetts Institute of Technology (MIT) in Cambridge, United States. Check programmes, entry requirements, fees, and application dates on the university website.',
@@ -74,7 +90,8 @@ test('converts all 378 University profiles to repeatable Providers and published
   expect(await command('scripts/build-catalog.ts', catalog, output)).toMatchObject({ code: 0, stderr: '' });
   const published = await files(output);
   const index = JSON.parse(published['v1/discovery.json']!);
-  expect(index.entries.filter((entry: { card: { catalogSummary: { kind: string } } }) => entry.card.catalogSummary.kind === 'university')).toHaveLength(378);
+  const publishedUniversities = index.entries.filter((entry: { card: { catalogSummary: { kind: string } } }) => entry.card.catalogSummary.kind === 'university');
+  expect(publishedUniversities.map((entry: { id: string }) => entry.id).sort()).toEqual(universities.sort());
   for (const id of ['uni-massachusetts-institute-technology-mit', 'oxford-university', 'uni-kaist', 'tokyo-university']) {
     const entries = index.entries.filter((entry: { id: string }) => entry.id === id);
     expect(entries).toHaveLength(1);
@@ -94,7 +111,7 @@ test('merges duplicate institution profiles without losing alternative facts or 
   await writeFile(join(assets, 'universities.json'), JSON.stringify(profiles));
   expect(await migrate(assets, catalog, reportPath)).toMatchObject({ code: 0, stderr: '' });
   const report = JSON.parse(await readFile(reportPath, 'utf8'));
-  expect(report.counts).toEqual({ profiles: 379, providers: 378, mergedProfiles: 1 });
+  expect(report.counts).toEqual({ profiles: profiles.length, providers: profiles.length - 1, mergedProfiles: 1 });
   const mapping = report.mappings.find((row: { target: string }) => row.target === mit.id);
   expect(mapping.sources).toContain('universities:duplicate-mit');
   expect(mapping.differences).toContainEqual({ source: 'duplicate-mit', field: 'city', retained: 'Cambridge', alternative: 'Alternative city' });

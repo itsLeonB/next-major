@@ -1,0 +1,15 @@
+name: IMDA
+website: https://www.imda.gov.sg/
+country: singapore
+description: Offers the SG Digital Scholarship postgraduate cybersecurity track in collaboration with the Cyber Security Agency of Singapore.
+verification:
+  status: confirmed
+  sourceUrls:
+    - https://www.ntu.edu.sg/docs/librariesprovider118/pg/sg-digital-scholarship-(pg-cybersecurity).pdf?sfvrsn=a0bf9ed2_3
+    - https://isomer-user-content.by.gov.sg/36/71d7fb08-77cf-46cb-9fd3-452145203d5f/imda-scholarship-2024_info.pdf
+  officialSourceUrls:
+    - https://www.ntu.edu.sg/docs/librariesprovider118/pg/sg-digital-scholarship-(pg-cybersecurity).pdf?sfvrsn=a0bf9ed2_3
+    - https://isomer-user-content.by.gov.sg/36/71d7fb08-77cf-46cb-9fd3-452145203d5f/imda-scholarship-2024_info.pdf
+  lastCheckedAt: '2026-11-27'
+  lastVerifiedAt: '2026-11-27'
+  lastCheckOutcome: verified

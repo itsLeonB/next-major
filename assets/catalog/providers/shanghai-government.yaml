@@ -1,0 +1,14 @@
+name: Shanghai Municipal People's Government
+website: https://english.shanghai.gov.cn/
+country: china
+description: Municipal government that established the Shanghai Government Scholarship for international students at higher education institutions in Shanghai. Participating universities handle applications and annual reviews.
+verification:
+  status: confirmed
+  sourceUrls:
+    - https://edu.sh.gov.cn/study_en_scholarships/20240904/5d8add31c7ce44a4b1e0d5bdfafe1495.html
+    - https://english.shanghai.gov.cn/en-Individuals-HigherEducation-Scholarships/20260813/f1060aadeac645bfa23ac14a0ae29af2.html
+  officialSourceUrls:
+    - https://edu.sh.gov.cn/study_en_scholarships/20240904/5d8add31c7ce44a4b1e0d5bdfafe1495.html
+    - https://english.shanghai.gov.cn/en-Individuals-HigherEducation-Scholarships/20260813/f1060aadeac645bfa23ac14a0ae29af2.html
+  lastCheckedAt: '2026-11-24'
+  lastVerifiedAt: '2026-11-24'

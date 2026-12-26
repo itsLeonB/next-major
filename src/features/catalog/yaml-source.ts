@@ -1,6 +1,9 @@
 /// <reference lib="esnext.temporal" />
 import { isDeepStrictEqual } from 'node:util';
 import { z } from 'zod';
+import { isCountry } from './eligibility';
+import { subjects } from './study';
+import { consistentFunding, fundingAssessment } from './funding-assessment';
 import { assetName, httpsURL, sourceID } from './source';
 
 const text = z.string().trim().min(1);
@@ -141,17 +144,71 @@ const providerFields = z.strictObject({
   university: university.optional(),
 });
 export const providerRecord = providerFields.refine(validConflicts(providerFields.shape), conflictError);
+const level = z.enum(['S1', 'S2', 'S3']);
+const programFields = z.strictObject({
+  name: text, universities: z.array(sourceID).min(1), level,
+  subjects: z.array(text).min(1), teachingLanguages: z.array(text).min(1),
+  studyLocations: z.array(sourceID).min(1), verification,
+});
+export const programRecord = programFields.refine(validConflicts(programFields.shape), conflictError);
+export type DegreeProgram = z.infer<typeof programRecord> & { id: string };
+export type PublishedProgram = Omit<DegreeProgram, 'universities'> & {
+  universities: { id: string; name: string }[];
+  admissions: { id: string; name: string }[];
+  scholarships: { id: string; name: string }[];
+};
 const admission = z.strictObject({
+  degreePrograms: z.array(sourceID).optional(),
   name: text, primaryProvider: sourceID, additionalProviders: z.array(sourceID).optional(),
   destinations: z.array(sourceID).min(1), destinationsComplete: z.boolean().default(false),
   eligibleNationalities: z.array(sourceID).optional(),
   description: text, website: httpsURL, verification,
-  levels: z.array(z.enum(['S1', 'S2', 'S3'])).min(1),
+  levels: z.array(level).min(1),
   logo: assetName.optional(),
 });
 export const admissionRecord = admission.refine(validConflicts(admission.shape), conflictError);
+const sources = z.array(z.strictObject({ url: httpsURL, checkedAt: z.iso.date() })).min(1);
+const support = { assumption: text, gap: text, sources };
+const confirmed = z.strictObject({ confidence: z.literal('confirmed'), result: z.enum(['pass', 'fail']), sources });
+const assumed = z.strictObject({ confidence: z.literal('assumed'), result: z.literal('pass'), ...support });
+const unknown = z.strictObject({ confidence: z.literal('unknown'), gap: text, sources: sources.optional() });
+const conflicting = z.strictObject({ confidence: z.literal('conflicting'), gap: text.optional(), sources: sources.refine(items =>
+  new Set(items.map(item => new URL(item.url).href)).size >= 2, 'Conflict needs two sources') });
+const finding = z.discriminatedUnion('confidence', [confirmed, assumed, unknown, conflicting]);
+const noDeparture = z.union([
+  confirmed.extend({ terms: z.literal('explicit'), result: z.literal('pass') }),
+  confirmed.extend({ terms: z.enum(['mandatory', 'deferred']), result: z.literal('fail') }),
+  assumed.extend({ terms: z.literal('checked-silence') }),
+  unknown, conflicting,
+]);
+function ruleFinding<T extends z.ZodRawShape>(rule: T) {
+  const [confirmed, assumed, unknown, conflicting] = finding.options;
+  return z.discriminatedUnion('confidence', [confirmed.extend(rule), assumed.extend(rule), unknown, conflicting]);
+}
+const country = sourceID.refine(isCountry, 'Unknown country');
+const step = z.strictObject({ name: text, presence: z.literal('remote').or(z.array(country).min(1)) });
+const findings = z.strictObject({
+  studyMode: finding, degreeProgramId: finding, degreeLevel: finding, destinationCountry: finding, subject: finding, teachingLanguage: finding,
+  nationality: ruleFinding({ countries: z.array(country) }),
+  attendance: ruleFinding({ steps: z.array(step).min(1) }),
+  residence: ruleFinding({ rule: text }),
+  noPriorTies: ruleFinding({ rule: text }),
+  noDeparture,
+  fullFunding: ruleFinding({ assessment: fundingAssessment }).refine(consistentFunding, 'Full Funding finding contradicts the budget'),
+}).partial();
+const studyOption = z.strictObject({
+  id: sourceID, degreeProgramId: sourceID.optional(), degreeLevel: level, destinationCountry: sourceID,
+  studyMode: z.enum(['coursework', 'research']).optional(), sourceUrl: httpsURL.optional(),
+  subject: z.enum(subjects).optional(), teachingLanguage: text.optional(), roundId: sourceID.optional(), routeId: sourceID.optional(),
+  findings: findings.optional(),
+  pastTerms: z.strictObject({ year: z.number().int().min(1900).max(new Date().getUTCFullYear()), ...support }).optional(),
+});
+export type StudyOption = z.infer<typeof studyOption>;
 const scholarship = admission.extend({
+  discontinued: z.boolean().optional(),
+  sharedFindings: findings.optional(), studyOptions: z.array(studyOption).min(1).optional(),
   funding: text,
+  eligibleFields: z.array(text).min(1).optional(),
   eligibleUniversities: z.array(sourceID).optional(),
   eligibleUniversitiesComplete: z.boolean().default(false),
   relatedAdmissions: z.array(sourceID).optional(),
@@ -161,7 +218,15 @@ export const scholarshipRecord = scholarship.refine(validConflicts(scholarship.s
 export type Provider = z.infer<typeof providerRecord> & { id: string };
 export type Scholarship = z.infer<typeof scholarshipRecord> & { id: string; kind: 'scholarship' };
 export type Admission = z.infer<typeof admissionRecord> & { id: string; kind: 'admission' };
+export type OptionSummary = Omit<StudyOption, 'findings' | 'pastTerms'> & {
+  degreeProgramName?: string;
+  pastYear?: number;
+  requiredPresence?: ('remote' | string[])[];
+  confidence: Partial<Record<keyof NonNullable<StudyOption['findings']>, 'confirmed' | 'assumed'>>;
+};
 export type CatalogSummary = {
+  discontinued?: boolean;
+  studyOptions?: OptionSummary[];
   verificationStatus?: Verification['status'];
   hasRounds?: boolean;
   kind: 'admission' | 'scholarship' | 'university';
@@ -172,8 +237,12 @@ export type CatalogSummary = {
   applicationMethod?: Scholarship['applicationMethod'];
 };
 export type CatalogEvidence = {
+  sharedFindings?: Scholarship['sharedFindings'];
+  studyOptions?: StudyOption[];
   kind: 'provider' | 'opportunity';
   rounds?: ApplicationRound[];
+  degreePrograms?: string[];
+  eligibleFields?: string[];
   verification: z.infer<typeof verification>;
   providers: (Provider & { logoPath?: string; countryName?: string })[];
   eligibleUniversities?: { id: string; name: string }[];

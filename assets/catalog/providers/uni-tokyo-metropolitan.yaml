@@ -1,0 +1,15 @@
+name: Tokyo Metropolitan University
+website: https://www.tmu.ac.jp/english/index.html
+country: japan
+description: Hosts graduate study and administers the Tokyo Global Partner Scholarship Program established by the Tokyo Metropolitan Government.
+university: {}
+verification:
+  status: confirmed
+  sourceUrls:
+    - https://www.ic.tmu.ac.jp/tokyogp/en/index.html
+    - https://www.ic.tmu.ac.jp/tokyogp/en/file/application_guidelines.pdf?260715=
+  officialSourceUrls:
+    - https://www.ic.tmu.ac.jp/tokyogp/en/index.html
+    - https://www.ic.tmu.ac.jp/tokyogp/en/file/application_guidelines.pdf?260715=
+  lastCheckedAt: 2026-12-08
+  lastVerifiedAt: 2026-12-08

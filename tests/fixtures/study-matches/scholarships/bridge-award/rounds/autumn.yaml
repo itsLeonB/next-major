@@ -1,0 +1,25 @@
+name: Autumn intake
+officialExistenceSources: [https://college.example/autumn]
+verification: { status: unconfirmed, sourceUrls: [https://college.example/autumn] }
+routes:
+  - id: home
+    name: Home interview
+    verification: { status: unconfirmed, sourceUrls: [https://college.example/routes] }
+  - id: tokyo
+    name: Tokyo interview
+    verification: { status: unconfirmed, sourceUrls: [https://college.example/routes] }
+  - id: resident
+    name: Resident application
+    verification: { status: unconfirmed, sourceUrls: [https://college.example/routes] }
+  - id: local
+    name: Local citizens
+    verification: { status: unconfirmed, sourceUrls: [https://college.example/routes] }
+  - id: split
+    name: Split attendance
+    verification: { status: unconfirmed, sourceUrls: [https://college.example/routes] }
+  - id: unknown
+    name: Unverified interview
+    verification: { status: unconfirmed, sourceUrls: [https://college.example/routes] }
+  - id: degree
+    name: Overseas degree
+    verification: { status: unconfirmed, sourceUrls: [https://college.example/routes] }

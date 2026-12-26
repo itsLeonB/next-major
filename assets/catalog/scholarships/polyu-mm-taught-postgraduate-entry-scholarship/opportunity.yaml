@@ -1,0 +1,230 @@
+name: PolyU MM Taught Postgraduate Entry Scholarship
+primaryProvider: uni-hong-kong-polytechnic-university
+levels: [S2]
+destinations: [hongkong]
+destinationsComplete: true
+eligibleUniversities: [uni-hong-kong-polytechnic-university]
+eligibleUniversitiesComplete: true
+eligibleFields: [Business Analytics, Human Resource Management, International Management and Leadership, Marketing Management]
+website: &award https://www.polyu.edu.hk/mm/study/tpg/ba/
+description: The Department of Management and Marketing invites outstanding applicants to apply in May 2027. It considers academic and non-academic performance. The invitation is not an award or a deadline.
+funding: A full tuition waiver is possible. Non-local applicants may also receive up to HKD 50,000 for living costs. With both benefits, the estimated gap is HKD 128,200 over 18 months.
+applicationMethod: separate-application
+verification:
+  status: confirmed
+  sourceUrls: &official
+    - *award
+    - &course https://www.polyu.edu.hk/study/pg/tpg/2027/23090-maf-map
+    - &language https://www.polyu.edu.hk/mm/-/media/department/mm/content/study/booklet/tpg/prog_req_doc/2025/ba-prd_2526-_website.pdf
+    - &admission https://www.polyu.edu.hk/mm/study/tpg/ba/admissions/
+    - &nonlocal https://www.polyu.edu.hk/study/pg/taught-postgraduate/non-local-applicants-tpg
+    - &online https://www.polyu.edu.hk/study/pg/taught-postgraduate/online-application-tpg
+    - &hrm https://www.polyu.edu.hk/mm/study/tpg/hrm/
+    - &iml https://www.polyu.edu.hk/mm/study/tpg/iml/
+    - &mm https://www.polyu.edu.hk/mm/study/tpg/mm/
+    - &budget https://www.polyu.edu.hk/sd/study/study-at-polyu-design/living-in-hong-kong-budgeting-guide-for-non-local-students/
+  officialSourceUrls: *official
+  lastCheckedAt: 2026-12-07
+  lastVerifiedAt: 2026-12-07
+studyOptions:
+  - id: business-analytics
+    roundId: intake-2027
+    degreeLevel: S2
+    destinationCountry: hongkong
+    studyMode: coursework
+    subject: Technology
+    teachingLanguage: English
+    sourceUrl: *award
+    findings:
+      degreeLevel: &study0
+        result: pass
+        confidence: confirmed
+        sources:
+          - { url: *award, checkedAt: 2026-12-07 }
+      destinationCountry: *study0
+      subject:
+        result: pass
+        confidence: confirmed
+        sources:
+          - { url: *course, checkedAt: 2026-12-07 }
+      studyMode: *study0
+      teachingLanguage:
+        result: pass
+        confidence: assumed
+        assumption: Business Analytics lists information systems and machine learning. Its 2025/26 rules specify English instruction.
+        gap: Confirm that the 2027/28 intake retains English instruction.
+        sources:
+          - { url: *language, checkedAt: 2026-12-07 }
+          - { url: *course, checkedAt: 2026-12-07 }
+      nationality:
+        countries: [indonesia]
+        result: pass
+        confidence: assumed
+        assumption: PolyU accepts non-local applicants and the award offers them living support without a nationality list.
+        gap: Check the invitation for country restrictions.
+        sources: &access
+          - { url: *award, checkedAt: 2026-12-07 }
+          - { url: *admission, checkedAt: 2026-12-07 }
+          - { url: *nonlocal, checkedAt: 2026-12-07 }
+      residence: &ties
+        result: pass
+        confidence: assumed
+        rule: The standard route accepts a recognised bachelor’s degree without specifying a country of study or prior residence.
+        assumption: Non-local access and the degree requirements suggest no prior foreign ties are necessary.
+        gap: Check any additional invitation conditions.
+        sources: *access
+      noPriorTies: *ties
+      attendance:
+        result: pass
+        confidence: assumed
+        steps:
+          - { name: Admission and invitation-only scholarship application, presence: remote }
+          - { name: Interview if shortlisted, presence: remote }
+        assumption: PolyU uses eAdmission and states no requirement to travel for selection.
+        gap: Check invitation instructions and interview location.
+        sources:
+          - { url: *award, checkedAt: 2026-12-07 }
+          - { url: *online, checkedAt: 2026-12-07 }
+          - { url: *admission, checkedAt: 2026-12-07 }
+      noDeparture:
+        terms: checked-silence
+        result: pass
+        confidence: assumed
+        assumption: The award and admission rules state no requirement to leave Hong Kong after study.
+        gap: Check the individual agreement. Work rights depend on separate immigration rules.
+        sources: *access
+      fullFunding:
+        result: fail
+        confidence: confirmed
+        assessment:
+          place: Hong Kong
+          period: 2027/28 Business Analytics, 18 months full-time
+          currency: HKD
+          tuition: 399000
+          tuitionWaiver: 399000
+          stipend: 50000
+          housing: 117000
+          livingExcludingHousing: 61200
+          mandatoryFees: 0
+          taxes: 0
+          limits: Assume a full waiver and one maximum allowance. Renewal and payment dates are unknown. PolyU’s undated estimate uses HKD 6,500 shared rent and HKD 3,400 other costs per month. Actual costs vary. The estimate excludes unknown fees and taxes.
+        sources:
+          - { url: *award, checkedAt: 2026-12-07 }
+          - { url: *budget, checkedAt: 2026-12-07 }
+  - id: human-resource-management
+    roundId: intake-2027
+    degreeLevel: S2
+    destinationCountry: hongkong
+    studyMode: coursework
+    subject: Management
+    sourceUrl: *hrm
+    findings:
+      degreeLevel: &study1
+        result: pass
+        confidence: confirmed
+        sources:
+          - { url: *hrm, checkedAt: 2026-12-07 }
+      destinationCountry: *study1
+      subject: *study1
+      studyMode: *study1
+      nationality: &nationality
+        confidence: unknown
+        gap: The non-local allowance does not establish Indonesian eligibility or prior tie rules.
+      attendance: &attendance
+        confidence: unknown
+        gap: Confirm how to apply after invitation and whether travel is necessary.
+      noDeparture: &departure
+        confidence: unknown
+        gap: Check the award agreement for any requirement to leave after graduation.
+      fullFunding:
+        result: fail
+        confidence: confirmed
+        assessment:
+          place: Hong Kong
+          period: 2027/28 Human Resource Management, 18 months full-time
+          currency: HKD
+          tuition: 375000
+          tuitionWaiver: 375000
+          stipend: 50000
+          housing: 117000
+          livingExcludingHousing: 61200
+          mandatoryFees: 0
+          taxes: 0
+          limits: Assume a full waiver and one maximum allowance. Renewal and payment dates are unknown. PolyU’s undated estimate uses HKD 6,500 shared rent and HKD 3,400 other costs per month. Actual costs vary. The estimate excludes unknown fees and taxes.
+        sources:
+          - { url: *hrm, checkedAt: 2026-12-07 }
+          - { url: *budget, checkedAt: 2026-12-07 }
+  - id: international-management-and-leadership
+    roundId: intake-2027
+    degreeLevel: S2
+    destinationCountry: hongkong
+    studyMode: coursework
+    subject: Management
+    sourceUrl: *iml
+    findings:
+      degreeLevel: &study2
+        result: pass
+        confidence: confirmed
+        sources:
+          - { url: *iml, checkedAt: 2026-12-07 }
+      destinationCountry: *study2
+      subject: *study2
+      studyMode: *study2
+      nationality: *nationality
+      attendance: *attendance
+      noDeparture: *departure
+      fullFunding:
+        result: fail
+        confidence: confirmed
+        assessment:
+          place: Hong Kong
+          period: 2027/28 International Management and Leadership, 18 months full-time
+          currency: HKD
+          tuition: 417000
+          tuitionWaiver: 417000
+          stipend: 50000
+          housing: 117000
+          livingExcludingHousing: 61200
+          mandatoryFees: 0
+          taxes: 0
+          limits: Assume a full waiver and one maximum allowance. Renewal and payment dates are unknown. PolyU’s undated estimate uses HKD 6,500 shared rent and HKD 3,400 other costs per month. Actual costs vary. The estimate excludes unknown fees and taxes.
+        sources:
+          - { url: *iml, checkedAt: 2026-12-07 }
+          - { url: *budget, checkedAt: 2026-12-07 }
+  - id: marketing-management
+    roundId: intake-2027
+    degreeLevel: S2
+    destinationCountry: hongkong
+    studyMode: coursework
+    subject: Marketing
+    sourceUrl: *mm
+    findings:
+      degreeLevel: &study3
+        result: pass
+        confidence: confirmed
+        sources:
+          - { url: *mm, checkedAt: 2026-12-07 }
+      destinationCountry: *study3
+      subject: *study3
+      studyMode: *study3
+      nationality: *nationality
+      attendance: *attendance
+      noDeparture: *departure
+      fullFunding:
+        result: fail
+        confidence: confirmed
+        assessment:
+          place: Hong Kong
+          period: 2027/28 Marketing Management, 18 months full-time
+          currency: HKD
+          tuition: 387000
+          tuitionWaiver: 387000
+          stipend: 50000
+          housing: 117000
+          livingExcludingHousing: 61200
+          mandatoryFees: 0
+          taxes: 0
+          limits: Assume a full waiver and one maximum allowance. Renewal and payment dates are unknown. PolyU’s undated estimate uses HKD 6,500 shared rent and HKD 3,400 other costs per month. Actual costs vary. The estimate excludes unknown fees and taxes.
+        sources:
+          - { url: *mm, checkedAt: 2026-12-07 }
+          - { url: *budget, checkedAt: 2026-12-07 }

@@ -1,0 +1,10 @@
+name: MSc Data Systems
+universities: [example-college, partner-college]
+level: S2
+subjects: [Data Science, Computer Science]
+teachingLanguages: [English]
+studyLocations: [uk, japan]
+verification:
+  status: confirmed
+  sourceUrls: [https://college.example/data-msc]
+  officialSourceUrls: [https://college.example/data-msc]

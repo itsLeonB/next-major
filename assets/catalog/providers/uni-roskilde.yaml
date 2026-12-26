@@ -1,0 +1,15 @@
+name: Roskilde University
+website: https://ruc.dk/en/step-5-tuition-fees-tuition-fee-waivers-and-scholarships
+country: denmark
+description: Hosts degree study in Denmark and administers Danish state scholarships for selected master’s programmes.
+university: {}
+verification:
+  status: confirmed
+  sourceUrls:
+    - https://ruc.dk/en/step-5-tuition-fees-tuition-fee-waivers-and-scholarships
+    - https://ruc.dk/sites/default/files/2026-07/Getting_Started_2026-27.pdf
+  officialSourceUrls:
+    - https://ruc.dk/en/step-5-tuition-fees-tuition-fee-waivers-and-scholarships
+    - https://ruc.dk/sites/default/files/2026-07/Getting_Started_2026-27.pdf
+  lastCheckedAt: 2026-11-25
+  lastVerifiedAt: 2026-11-25

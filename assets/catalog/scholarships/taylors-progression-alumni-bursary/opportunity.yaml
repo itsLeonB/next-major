@@ -1,0 +1,103 @@
+name: "Taylor’s Progression & Alumni Bursary"
+primaryProvider: uni-ror-0498pcx51
+levels: [S2]
+destinations: [malaysia]
+destinationsComplete: true
+eligibleUniversities: [uni-ror-0498pcx51]
+eligibleUniversitiesComplete: true
+website: &award https://university.taylors.edu.my/content/dam/taylorsrevamp/university/study/scholarships-and-financial-aid/postgraduate-studies/files/brochures/taylors-scholarships-bursaries-PG-brochure-2027-v17112026.pdf
+description: >-
+  For 2027 intakes at Taylor’s University in Malaysia. Taylor’s bachelor’s students and alumni can progress to taught study except the online Postgraduate Certificate in Education. Page 10 includes alumni, but page 13 excludes current and former students under the new registration rule. Confirm which rule applies before relying on this offer.
+  Submit the bursary form at enrolment. Obtain approval and settle first-semester fees before study. Taylor’s allocates limited places in application order.
+applicationMethod: separate-application
+funding: >-
+  Conventional tuition reductions reach RM7,000 on meeting entry requirements or RM10,000 with CGPA 3.30 or higher. Online study has a separate RM3,500 cap.
+  The waiver pays no cash and excludes housing, other fees and repeats. Only one award applies. Non-Malaysians pay 6% service tax on taxable charges after deductions.
+verification:
+  status: unconfirmed
+  sourceUrls: &sources
+    - *award
+    - &fee https://university.taylors.edu.my/content/dam/taylorsrevamp/university/study/scholarships-and-financial-aid/fees-schedule/school-of-computer-science/postgraduate/taylors-fees-schedule-pg-master-of-applied-computing-usd.pdf
+    - &cost https://university.taylors.edu.my/en/student-life/news/2026/living-the-dream-cost-guide-for-indian-students-at-taylors.html
+  officialSourceUrls: *sources
+  lastCheckedAt: 2026-12-15
+sharedFindings:
+  degreeLevel: &study
+    confidence: confirmed
+    result: pass
+    sources: &evidence
+      - { url: *award, checkedAt: 2026-12-15 }
+  destinationCountry: *study
+  studyMode: *study
+  nationality:
+    confidence: unknown
+    gap: The Malaysian-only rule excepts alumni and TEG student bursaries. Check Indonesian access against the bursary form and the conflicting enrolment rules.
+    sources: *evidence
+  noPriorTies:
+    confidence: confirmed
+    result: fail
+    rule: Taylor’s requires prior bachelor’s study there. Alumni admission must rely on a Taylor’s Education Group transcript.
+    sources: *evidence
+  attendance:
+    confidence: unknown
+    gap: Check whether applicants can complete enrolment and submit the form from Indonesia.
+    sources: *evidence
+  noDeparture:
+    confidence: unknown
+    gap: Check the complete award conditions for any requirement to leave Malaysia after study.
+    sources: *evidence
+studyOptions:
+  - id: conventional-masters
+    degreeLevel: S2
+    destinationCountry: malaysia
+    studyMode: coursework
+    sourceUrl: *award
+    findings:
+      fullFunding:
+        confidence: confirmed
+        result: fail
+        sources:
+          - { url: *award, checkedAt: 2026-12-15 }
+          - { url: *fee, checkedAt: 2026-12-15 }
+          - { url: *cost, checkedAt: 2026-12-15 }
+        assessment:
+          place: Taylor’s University, Subang Jaya, Malaysia
+          period: February 2027 to January 2028, conventional study example
+          currency: MYR
+          stipend: 0
+          tuition: 52111
+          tuitionWaiver: 10000
+          mandatoryFees: 0
+          taxes: 0
+          housing: 8400
+          livingExcludingHousing: 10200
+          limits: >-
+            Applied Computing illustrates full-time fees, not verified course eligibility. Even the highest waiver leaves RM42,111 before tax and other fees. Zero entries omit those charges.
+            The January 2026 guide for Indian students estimates RM1,800–4,000 monthly including housing. The example uses only RM700 rent and RM850 food, utilities and transport monthly for 12 months.
+            The full annual estimate is RM21,600–48,000 including rent once. Actual 2027 costs vary.
+  - id: online-masters
+    degreeLevel: S2
+    destinationCountry: malaysia
+    studyMode: coursework
+    sourceUrl: *award
+    findings:
+      fullFunding:
+        confidence: confirmed
+        result: fail
+        sources:
+          - { url: *award, checkedAt: 2026-12-15 }
+          - { url: *cost, checkedAt: 2026-12-15 }
+        assessment:
+          place: Taylor’s University, Subang Jaya, Malaysia
+          period: One month near campus, January 2026 estimate
+          currency: MYR
+          stipend: 0
+          tuition: 0
+          tuitionWaiver: 0
+          mandatoryFees: 0
+          taxes: 0
+          housing: 700
+          livingExcludingHousing: 850
+          limits: >-
+            The campus estimate illustrates local costs only, not a requirement to live there. The 2027 tuition-only waiver excludes housing and pays no cash. Zero tuition, waiver, fee and tax entries omit these items from the living-cost test.
+            The January 2026 guide for Indian students estimates RM700 rent and RM850 for food, utilities and transport at the low end. Actual 2027 costs remain unknown.

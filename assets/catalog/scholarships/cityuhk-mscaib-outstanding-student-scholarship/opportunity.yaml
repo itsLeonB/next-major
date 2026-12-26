@@ -1,0 +1,53 @@
+name: CityUHK MScAIB Outstanding Student Scholarship
+primaryProvider: uni-city-university-hong-kong-cityuhk
+levels: [S2]
+destinations: [hongkong]
+eligibleUniversities: [uni-city-university-hong-kong-cityuhk]
+eligibleFields: [Artificial Intelligence in Business]
+website: &college https://www.cb.cityu.edu.hk/masters/admissions/tuition-fees-scholarship
+description: CityUHK offers this scholarship to outstanding students in the MSc Artificial Intelligence in Business. The 2027/28 brochure lists it separately from the Hong Kong Future Talents Scholarship Scheme. Check selection and application rules with the Department of Information Systems.
+funding: Up to HKD 50,000. At full 2027/28 tuition of HKD 393,000, even the maximum leaves HKD 343,000 unpaid before living costs.
+applicationMethod: unknown
+verification:
+  status: unconfirmed
+  sourceUrls: &sources
+    - *college
+    - &brochure https://www.cb.cityu.edu.hk/home/doc/programmes/masters/CityUHK_CB_Masters-Programme-Brochure.pdf
+    - &course https://www.cb.cityu.edu.hk/is/postgraduate-degrees/taught-postgraduate/msc-artificial-intelligence-in-business
+  officialSourceUrls: *sources
+  lastCheckedAt: 2026-12-10
+studyOptions:
+  - id: mscaib-2027
+    degreeLevel: S2
+    destinationCountry: hongkong
+    studyMode: coursework
+    subject: Technology
+    sourceUrl: *brochure
+    findings:
+      degreeLevel: &study
+        confidence: confirmed
+        result: pass
+        sources:
+          - { url: *brochure, checkedAt: 2026-12-10 }
+          - { url: *course, checkedAt: 2026-12-10 }
+      destinationCountry: *study
+      studyMode: *study
+      subject: *study
+      fullFunding:
+        confidence: confirmed
+        result: fail
+        sources:
+          - { url: *brochure, checkedAt: 2026-12-10 }
+          - { url: *college, checkedAt: 2026-12-10 }
+        assessment:
+          place: Hong Kong
+          period: 2027/28 intake, full MScAIB programme
+          currency: HKD
+          stipend: 50000
+          tuitionWaiver: 0
+          tuition: 393000
+          taxes: 0
+          mandatoryFees: 0
+          housing: 0
+          livingExcludingHousing: 0
+          limits: Page 13 lists the maximum, not a guaranteed payment. Count it all against tuition, subject to university approval. Zeros exclude unverified fees, taxes, housing and living costs from this minimum shortfall. No fee reductions or other awards included.

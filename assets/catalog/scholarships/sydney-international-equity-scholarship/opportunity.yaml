@@ -1,0 +1,67 @@
+name: Sydney International Equity Scholarship
+primaryProvider: uni-university-sydney
+eligibleUniversities: [uni-university-sydney]
+levels: [S2]
+destinations: [australia]
+website: &terms https://www.sydney.edu.au/scholarships/e/sydney-international-equity-scholarship.html
+description: International students must apply for full-time postgraduate coursework before starting study. A partner must nominate them. Applicants must hold citizenship in a country where the partner operates and be active members of a community it serves. A second Sydney degree is ineligible.
+funding: For up to two years, Sydney covers tuition, on-campus housing, single health cover, the student services and amenities fee and the visa application fee. Annual support includes AUD 12,000 for living costs, AUD 1,000 for textbooks and AUD 3,000 for course expenses. Flights have an AUD 4,000 cap.
+applicationMethod: nomination
+verification:
+  status: unconfirmed
+  sourceUrls:
+    - *terms
+    - &history https://www.sydney.edu.au/news-opinion/news/2024/08/21/sydney-international-equity-scholarship.html
+  officialSourceUrls: [*terms, *history]
+  lastCheckedAt: 2026-11-27
+studyOptions:
+  - id: partner-coursework
+    degreeLevel: S2
+    destinationCountry: australia
+    studyMode: coursework
+    subject: Data Science
+    teachingLanguage: English
+    sourceUrl: *terms
+    findings:
+      degreeLevel: &study
+        confidence: confirmed
+        result: pass
+        sources:
+          - { url: *terms, checkedAt: 2026-11-27 }
+          - { url: *history, checkedAt: 2026-11-27 }
+      destinationCountry: *study
+      studyMode: *study
+      subject:
+        confidence: assumed
+        result: pass
+        assumption: Sydney funded a Master of Data Science student in 2024. The coursework rules do not exclude that field.
+        gap: Confirm that the current partner accepts Data Science.
+        sources:
+          - { url: *history, checkedAt: 2026-11-27 }
+          - { url: *terms, checkedAt: 2026-11-27 }
+      teachingLanguage:
+        confidence: assumed
+        result: pass
+        assumption: English is the usual teaching language in Australia.
+        gap: Check the course language with Sydney.
+        sources: &rules [{ url: *terms, checkedAt: 2026-11-27 }]
+      nationality:
+        confidence: unknown
+        gap: The available terms do not confirm a nomination route for Indonesian citizens. This does not establish exclusion.
+        sources: *rules
+      noPriorTies:
+        confidence: unknown
+        gap: Check whether an active community member can qualify through ties to Indonesia alone.
+        sources: *rules
+      attendance:
+        confidence: unknown
+        gap: Check where the nominating partner requires applicants to attend selection.
+        sources: *rules
+      noDeparture:
+        confidence: unknown
+        gap: Partner agreements may require return. The conditional flight home does not establish a general duty to leave.
+        sources: *rules
+      fullFunding:
+        confidence: unknown
+        gap: Compare AUD 12,000 a year with Sydney living costs excluding housing. Check taxes, extra fees and any shorter partner limit.
+        sources: *rules

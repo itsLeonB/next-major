@@ -1,0 +1,12 @@
+name: PKU graduate scholarship 2027
+officialExistenceSources: &terms
+  - https://isd.pku.edu.cn/en/detail.php?id=839
+  - https://isd.pku.edu.cn/en/detail.php?id=861
+verification:
+  status: confirmed
+  sourceUrls: *terms
+  officialSourceUrls: *terms
+  lastCheckedAt: 2026-11-29
+  lastVerifiedAt: 2026-11-29
+eligibility: New international graduate students may apply. The School of Computer Science lists this award for admitted students.
+funding: Full or partial tuition, monthly living expenses and medical insurance. PKU does not specify the stipend or separate housing support.

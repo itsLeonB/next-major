@@ -1,0 +1,8 @@
+name: World College
+website: https://study.example/
+country: canada
+university: {}
+verification:
+  status: confirmed
+  sourceUrls: [https://study.example/college]
+  officialSourceUrls: [https://study.example/college]

@@ -1,0 +1,71 @@
+name: MSc Digital Transformation and Technological Innovation Scholarships
+primaryProvider: uni-city-university-hong-kong-cityuhk
+eligibleUniversities: [uni-city-university-hong-kong-cityuhk]
+levels: [S2]
+destinations: [hongkong]
+website: &list https://www.cityu.edu.hk/sds/-/media/project/cityuhk/admin-department/sds/files/slr/scholarship/scholarship_internship_list_2026.pdf?rev=bc24d0e5d3f945f0a8f539ee222c0a9f
+description: CityUHK academic units nominate students through AIMS for SFA 1705. Two extracts of the 2026/27 list disagree on timing (May–June or July–August 2027). Check with your unit. The separate Future Talents scheme does not establish eligibility here.
+funding: CityUHK does not state the award amount or coverage in the list.
+applicationMethod: nomination
+verification:
+  status: unconfirmed
+  sourceUrls: &sources
+    - *list
+    - &msc https://www.cb.cityu.edu.hk/en/masters/our-programmes/department-of-information-systems/msc-digital-transformation-and-technological-innovation
+    - &courses https://www.cb.cityu.edu.hk/is/postgraduate-degrees/taught-postgraduate/msc-digital-transformation-and-technological-innovation/course-description
+    - &outline https://www.cityu.edu.hk/catalogue/pg/202526/course/IS6608.pdf
+  officialSourceUrls: *sources
+  lastCheckedAt: 2026-12-13
+studyOptions:
+  - id: digital-transformation
+    roundId: nomination-2026-27
+    degreeLevel: S2
+    destinationCountry: hongkong
+    studyMode: coursework
+    subject: Information Systems
+    teachingLanguage: English
+    sourceUrl: *msc
+    findings:
+      degreeLevel: &study
+        confidence: confirmed
+        result: pass
+        sources: &terms
+          - { url: *list, checkedAt: 2026-12-13 }
+          - { url: *msc, checkedAt: 2026-12-13 }
+      destinationCountry: *study
+      subject: *study
+      studyMode:
+        confidence: confirmed
+        result: pass
+        sources: [{ url: *courses, checkedAt: 2026-12-13 }]
+      teachingLanguage:
+        confidence: assumed
+        result: pass
+        assumption: The core course IS6608 used English for teaching and assessment in 2025/26. The MSc also sets English entry requirements.
+        gap: Confirm the language of all courses for this intake.
+        sources:
+          - { url: *courses, checkedAt: 2026-12-13 }
+          - { url: *outline, checkedAt: 2026-12-13 }
+          - { url: *msc, checkedAt: 2026-12-13 }
+      nationality:
+        confidence: unknown
+        gap: The list gives no nationality rules. Confirm Indonesian eligibility in AIMS.
+        sources: *terms
+      attendance:
+        confidence: assumed
+        result: pass
+        steps: [{ name: Academic unit nomination, presence: remote }]
+        assumption: The unit submits the nomination online, so the student may not need to attend in person.
+        gap: Check enrolment and any extra steps. This is not a direct application from abroad.
+        sources: *terms
+      noDeparture:
+        confidence: assumed
+        result: pass
+        terms: checked-silence
+        assumption: The public nomination information lists no duty to leave Hong Kong after study.
+        gap: Check the award agreement in AIMS. This does not establish work or residence rights.
+        sources: *terms
+      fullFunding:
+        confidence: unknown
+        gap: The MSc lists HKD 306,000 tuition for 2027 entry. Confirm the intake, award value, duration, fees, taxes and living costs before comparing them.
+        sources: *terms
