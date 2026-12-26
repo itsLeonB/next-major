@@ -50,6 +50,7 @@ export const catalogInput = z.strictObject({});
 export const catalogSearch = z.object({
   q: z.string().max(250).catch('').default(''), country: sourceID.or(z.literal('')).catch('').default(''),
   degree: degree.or(z.literal('')).catch('').default(''), type: z.enum(['all', 'scholarship', 'admission', 'university']).catch('all').default('all'),
+  noDeparture: z.boolean().catch(false).default(false),
   likely: z.boolean().catch(false).default(false),
   detail: sourceID.optional().catch(undefined),
   sort: z.enum(['recommended', 'name', 'qs', 'the']).catch('recommended').default('recommended'),

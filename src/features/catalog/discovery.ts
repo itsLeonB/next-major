@@ -23,7 +23,8 @@ export function discover(filters: CatalogSearch, profile?: Profile) {
   const matched = staticCatalog.filter(p => {
     const options = p.catalogSummary?.studyOptions;
     if (p.catalogSummary?.discontinued) return false;
-    if (options && (filters.degree || filters.country || options.every(option => option.pastYear))) {
+    if (filters.noDeparture && !options) return false;
+    if (options && (filters.noDeparture || filters.degree || filters.country || options.every(option => option.pastYear))) {
       const match = studyMatch(options, filters);
       if (!match) return false;
       matches.set(p.id, match);

@@ -2,8 +2,9 @@ import type { CatalogEvidence } from './yaml-source';
 import type { StudyMatch } from './study-match';
 import { countryNames } from './country-names';
 import { degreeText } from './catalog-display';
+import { departureTerms } from './departure';
 
-const labels = { degreeLevel: 'Degree level', destinationCountry: 'Destination', subject: 'Subject', teachingLanguage: 'Teaching language' };
+const labels = { noDeparture: 'Scholarship departure terms', degreeLevel: 'Degree level', destinationCountry: 'Destination', subject: 'Subject', teachingLanguage: 'Teaching language' };
 
 export function MatchDetails({ match, catalog }: { match: StudyMatch; catalog: CatalogEvidence }) {
   const option = catalog.studyOptions?.find(item => item.id === match.id);
@@ -21,7 +22,11 @@ export function MatchDetails({ match, catalog }: { match: StudyMatch; catalog: C
       <Sources sources={option.pastTerms.sources}/>
     </div>}
     {Object.entries(findings).map(([key, fact]) => <div key={key}>
-      <strong>{labels[key as keyof typeof labels]}: {'result' in fact && fact.result === 'fail' ? 'not eligible' : fact.confidence}</strong>
+      <strong>{labels[key as keyof typeof labels]}: {key !== 'noDeparture' && 'result' in fact && fact.result === 'fail' ? 'not eligible' : fact.confidence}</strong>
+      {key === 'noDeparture' && <>
+        {'terms' in fact && <p>{departureTerms[fact.terms]}</p>}
+        <p>Check immigration rules, employment conditions and work rights separately.</p>
+      </>}
       {'assumption' in fact && <p>Assumption: {fact.assumption}</p>}
       {'gap' in fact && fact.gap && <p>Still to check: {fact.gap}</p>}
       {fact.sources && <Sources sources={fact.sources}/>}

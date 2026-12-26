@@ -166,14 +166,21 @@ const admission = z.strictObject({
 export const admissionRecord = admission.refine(validConflicts(admission.shape), conflictError);
 const sources = z.array(z.strictObject({ url: httpsURL, checkedAt: z.iso.date() })).min(1);
 const support = { assumption: text, gap: text, sources };
-const finding = z.discriminatedUnion('confidence', [
-  z.strictObject({ confidence: z.literal('confirmed'), result: z.enum(['pass', 'fail']), sources }),
-  z.strictObject({ confidence: z.literal('assumed'), result: z.literal('pass'), ...support }),
-  z.strictObject({ confidence: z.literal('unknown'), gap: text, sources: sources.optional() }),
-  z.strictObject({ confidence: z.literal('conflicting'), gap: text.optional(), sources: sources.refine(items =>
-    new Set(items.map(item => new URL(item.url).href)).size >= 2, 'Conflict needs two sources') }),
+const confirmed = z.strictObject({ confidence: z.literal('confirmed'), result: z.enum(['pass', 'fail']), sources });
+const assumed = z.strictObject({ confidence: z.literal('assumed'), result: z.literal('pass'), ...support });
+const unknown = z.strictObject({ confidence: z.literal('unknown'), gap: text, sources: sources.optional() });
+const conflicting = z.strictObject({ confidence: z.literal('conflicting'), gap: text.optional(), sources: sources.refine(items =>
+  new Set(items.map(item => new URL(item.url).href)).size >= 2, 'Conflict needs two sources') });
+const finding = z.discriminatedUnion('confidence', [confirmed, assumed, unknown, conflicting]);
+const noDeparture = z.union([
+  confirmed.extend({ terms: z.literal('explicit'), result: z.literal('pass') }),
+  confirmed.extend({ terms: z.enum(['mandatory', 'deferred']), result: z.literal('fail') }),
+  assumed.extend({ terms: z.literal('checked-silence') }),
+  unknown, conflicting,
 ]);
-const findings = z.partialRecord(z.enum(['degreeLevel', 'destinationCountry', 'subject', 'teachingLanguage']), finding);
+const findings = z.strictObject({
+  degreeLevel: finding, destinationCountry: finding, subject: finding, teachingLanguage: finding, noDeparture,
+}).partial();
 const studyOption = z.strictObject({
   id: sourceID, degreeProgramId: sourceID.optional(), degreeLevel: level, destinationCountry: sourceID,
   subject: text.optional(), teachingLanguage: text.optional(), roundId: sourceID.optional(), routeId: sourceID.optional(),
