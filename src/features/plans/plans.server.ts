@@ -5,7 +5,7 @@ import { requireSession } from '../auth/session.server';
 import type { TargetChange } from './catalog-target';
 import { changeCatalogTarget, selectPlans, saveCatalogPlans, recordCheck, writeNotes, readProgress } from '../../db/plans.store.server';
 import { readStaticOpportunity } from '../catalog/static-catalog.server';
-import type { CheckKey } from './preparation';
+import type { CatalogTarget, CheckKey } from './preparation';
 
 function missing(): never { setResponseStatus(404); throw new Error('Plan or opportunity unavailable'); }
 export async function listPlans(initiatingSessionId: string) {
@@ -17,14 +17,13 @@ export async function readPlan(initiatingSessionId: string, planId: string) {
   const [plan] = await selectPlans(env.DB, session.userId, planId, readStaticOpportunity);
   return plan ?? missing();
 }
-export async function savePlan(initiatingSessionId: string, opportunityId: string) {
+export async function saveTargets(initiatingSessionId: string, targets: CatalogTarget[]) {
   const session = await requireSession(initiatingSessionId);
-  const saved = await saveCatalogPlans(env.DB, session.userId, [opportunityId], false, readStaticOpportunity);
-  return saved?.plans[0] ?? missing();
-}
-export async function saveComparison(initiatingSessionId: string, opportunityIds: string[]) {
-  const session = await requireSession(initiatingSessionId);
-  return await saveCatalogPlans(env.DB, session.userId, opportunityIds, true, readStaticOpportunity) ?? missing();
+  const ids = targets.map(target => target.opportunityId);
+  return await saveCatalogPlans(env.DB, session.userId, ids, ids.length > 1, async id => {
+    const card = await readStaticOpportunity(id);
+    return targets.some(target => target.opportunityId === id && target.kind === card?.catalogSummary?.kind) ? card : undefined;
+  }) ?? missing();
 }
 export async function updateTarget(initiatingSessionId: string, input: TargetChange) {
   const session = await requireSession(initiatingSessionId);

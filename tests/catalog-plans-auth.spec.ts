@@ -5,7 +5,14 @@ import { test, signInStudent, signOutStudent, sql } from './fixtures/clerk-mock/
 test.use({ trace: 'off' });
 test('a Student refines an Oxford Plan, chooses a Round and saves funding separately', async ({ page, studentA, studentB }) => {
   await signInStudent(page, studentA, 'en', '/explore?q=University%20of%20Oxford');
+  const saving = page.waitForRequest(req => req.method() === 'POST' && Boolean(req.postData()?.includes('oxford-university')));
   await page.getByRole('button', { name: 'Save University of Oxford', exact: true }).click();
+  const save = await saving;
+  const stale = decodeServerFnRequest(save.postData()!);
+  expect(stale.data.kind).toBe('university');
+  stale.data.kind = 'admission';
+  const rejected = await page.request.post(save.url(), { data: await encodeServerFnRequest(stale), headers: save.headers() });
+  expect(rejected.status()).toBe(404);
   await page.getByRole('button', { name: 'Open plan University of Oxford', exact: true }).click();
   const dialog = page.getByRole('dialog');
   const notes = dialog.getByRole('textbox', { name: 'Notes to yourself' });
@@ -37,6 +44,28 @@ test('a Student refines an Oxford Plan, chooses a Round and saves funding separa
   await signOutStudent(page);
   await signInStudent(page, studentB, 'en', '/plans');
   await expect(page.getByText('No saved plans yet.')).toBeVisible();
+});
+
+for (const archived of [false, true]) test(`a replacement cannot open or restore a ${archived ? 'previously archived' : 'current'} Plan`, async ({ page, studentA }) => {
+  const snapshot = { id: 'oxford-graduate', kind: 'university', name: 'Former University', provider: 'Original provider', summary: 'Saved summary',
+    country: 'uk', countryName: 'United Kingdom', url: 'https://example.org/', levels: [] };
+  await sql(`INSERT INTO plans (id, student_id, opportunity_id, last_source, logo_path, created_at, archived)
+    VALUES ('${crypto.randomUUID()}', 'user_mockA', '${snapshot.id}', '${JSON.stringify(snapshot)}', '/assets/brand.svg', '2025-01-01', ${Number(archived)})`);
+  await signInStudent(page, studentA, 'en', '/explore?q=Oxford');
+  const save = page.getByRole('button', { name: 'Save Oxford graduate admissions', exact: true });
+  const rejected = () => page.waitForResponse(response => response.request().method() === 'POST' && Boolean(response.request().postData()?.includes('oxford-graduate')));
+  const single = rejected();
+  await save.click();
+  expect((await single).status()).toBe(404);
+  await expect(page.getByText('Not saved.', { exact: false })).toBeVisible();
+  await expect(save).toBeVisible();
+  await page.getByRole('checkbox', { name: 'Compare Oxford graduate admissions', exact: true }).check();
+  await page.getByRole('checkbox', { name: 'Compare University of Oxford', exact: true }).check();
+  await page.getByRole('button', { name: 'Compare (2)' }).click();
+  const comparison = rejected();
+  await page.getByRole('button', { name: 'Save choices & continue' }).click();
+  expect((await comparison).status()).toBe(404);
+  await expect(page.getByText('Choices not saved.', { exact: false })).toBeVisible();
 });
 
 test('a Student sees current details for a saved ID and the saved snapshot for a retired ID', async ({ page, studentA }) => {

@@ -7,26 +7,28 @@ import { Button } from '../../components/ui/button';
 import { Icon } from '../../components/icon';
 import { Route } from '../../routes/__root';
 import { createPlan } from './plans.functions';
-import { plansQuery } from './plans.queries';
+import { isOpenPlan, plansQuery } from './plans.queries';
+import type { CatalogTarget } from './preparation';
 
-export function SavePlanButton({ opportunityId, name, children }: { opportunityId: string; name: string; children?: ReactNode }) {
+export function SavePlanButton({ opportunityId, kind, name, children }: CatalogTarget & { name: string; children?: ReactNode }) {
   const search = Route.useSearch();
   const { sessionId, ready, account, refresh } = usePlanAccount();
   const navigate = useNavigate();
   const savedPlans = useQuery({ ...plansQuery(sessionId ?? ''), enabled: Boolean(sessionId && ready) });
   const mutation = useMutation({
-    mutationKey: ['private', sessionId, 'save-plan', opportunityId], retry: false, networkMode: 'always',
+    mutationKey: ['private', sessionId, 'save-plan', opportunityId, kind], retry: false, networkMode: 'always',
     mutationFn: async (initiatingSessionId: string) => {
       if (!navigator.onLine || account.current !== initiatingSessionId) throw new Error('Save unavailable');
-      return createPlan({ data: { opportunityId, initiatingSessionId } });
+      return createPlan({ data: { opportunityId, kind, initiatingSessionId } });
     },
     onSuccess: (_plan, initiatingSessionId) => {
       void refresh(initiatingSessionId);
     },
   });
   const focus = usePendingFocus(mutation.isPending);
-  const confirmed = savedPlans.data?.find(plan => plan.opportunityId === opportunityId) ?? (mutation.isSuccess && mutation.variables === sessionId ? mutation.data : undefined);
-  const saved = confirmed?.archived ? undefined : confirmed;
+  const confirmed = savedPlans.data?.find(plan => plan.opportunityId === opportunityId)
+    ?? (mutation.isSuccess && mutation.variables === sessionId ? mutation.data : undefined);
+  const saved = confirmed && isOpenPlan(confirmed, opportunityId, kind) ? confirmed : undefined;
   const appearance = children ? { variant: 'default' as const } : { variant: 'save' as const, size: 'icon' as const, className: '[&_svg]:size-[19px]' };
   const trigger = <Button {...appearance} disabled={!ready} aria-label={children ? undefined : 'Save ' + name} />;
   if (!sessionId) return <LoginDialog trigger={trigger}><Icon name="bookmark"/>{children}</LoginDialog>;

@@ -12,11 +12,11 @@ export async function readCalendar() {
   const schedules = await Promise.all(staticCatalog.filter(item => item.catalogSummary?.hasRounds).map(async item => {
     const rounds = (await readStaticOpportunity(item.id))?.catalog?.rounds;
     if (!rounds) throw new Error('Calendar Rounds unavailable');
-    return { id: item.id, name: item.name, provider: item.provider, destinations: item.catalogSummary!.destinations, rounds };
+    return { id: item.id, kind: item.catalogSummary!.kind, name: item.name, provider: item.provider, destinations: item.catalogSummary!.destinations, rounds };
   }));
-  const events = schedules.flatMap(({ id, rounds }) => {
+  const events = schedules.flatMap(({ id, kind, rounds }) => {
     const { name, provider, countryID, country, logoPath, logoLabel, logoDark } = staticCatalog.find(item => item.id === id)!;
-    const opportunity = { id, name, provider, countryID, country, logoPath, logoLabel, logoDark };
+    const opportunity = { id, kind, name, provider, countryID, country, logoPath, logoLabel, logoDark };
     return rounds.flatMap(round => [round, ...round.routes ?? []].flatMap(record => {
       if (record.verification.status !== 'confirmed') return [];
       return (record.milestones ?? []).flatMap(milestone => {

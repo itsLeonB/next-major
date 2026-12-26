@@ -3,13 +3,14 @@ import { useNavigate } from '@tanstack/react-router';
 import { Button } from '../../components/ui/button';
 import { LoginDialog } from '../auth/login-dialog';
 import { Route } from '../../routes/__root';
+import type { CatalogTarget } from './preparation';
 import { createComparedPlans } from './plans.functions';
 import { usePlanAccount, usePendingFocus } from './use-plan-account';
 
 declare module '@tanstack/react-router' {
   interface HistoryState { planSave?: { sessionId: string; gained: number; count: number } }
 }
-export function ComparisonSave({ ids }: { ids: string[] }) {
+export function ComparisonSave({ targets }: { targets: CatalogTarget[] }) {
   const search = Route.useSearch();
   const { sessionId, ready, account, refresh } = usePlanAccount();
   const navigate = useNavigate();
@@ -17,7 +18,7 @@ export function ComparisonSave({ ids }: { ids: string[] }) {
     mutationKey: ['private', sessionId, 'comparison'], retry: false, networkMode: 'always',
     mutationFn: (initiatingSessionId: string) => {
       if (!navigator.onLine || account.current !== initiatingSessionId) throw new Error('Save unavailable');
-      return createComparedPlans({ data: { initiatingSessionId, opportunityIds: ids } });
+      return createComparedPlans({ data: { initiatingSessionId, targets } });
     },
     onSuccess: async (result, initiatingSessionId) => {
       await refresh(initiatingSessionId);

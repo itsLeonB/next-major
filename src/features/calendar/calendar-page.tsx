@@ -22,7 +22,7 @@ import { OpportunityDetail, RoundDetails } from '../catalog/catalog-dialogs';
 import { useStudent } from '../auth/auth-provider';
 import { LoginDialog } from '../auth/login-dialog';
 import { usePlanAccount } from '../plans/use-plan-account';
-import { plansQuery } from '../plans/plans.queries';
+import { isOpenPlan, plansQuery } from '../plans/plans.queries';
 import { tasksQuery } from '../tasks/tasks.queries';
 import { TaskEditor } from '../tasks/tasks-section';
 import { personalEventsQuery, type PersonalEvent } from './personal-events.queries';
@@ -77,7 +77,7 @@ function CalendarView({ data, privateData }: { data: CalendarData; privateData?:
   const month = day ? Number(day.slice(5, 7)) : search.month ?? Number(anchor.slice(5, 7));
   const query = q || (opportunity ? data.opportunities.find(item => item.id === opportunity)?.name || '' : '');
   const term = query.trim().toLocaleLowerCase('en-GB');
-  const savedPlan = (opportunityId: string) => privateData?.plans.some(plan => plan.opportunityId === opportunityId && !plan.archived);
+  const savedPlan = (item: CalendarData['schedules'][number]) => privateData?.plans.some(plan => isOpenPlan(plan, item.id, item.kind));
   const matches = (name: string) => name.toLocaleLowerCase('en-GB').includes(term);
   const cards = new Map(data.events.map(event => [event.id, event]));
   const allSchedules = data.schedules.map(item => ({
@@ -92,7 +92,7 @@ function CalendarView({ data, privateData }: { data: CalendarData; privateData?:
     }),
   }));
   const activeSchedules = allSchedules.flatMap(item => item.rounds).filter(round => round.events.some(event => event.end >= today)).length;
-  const schedules = allSchedules.filter(item => kind !== 'personal' && (!saved || !privateData || savedPlan(item.id))
+  const schedules = allSchedules.filter(item => kind !== 'personal' && (!saved || !privateData || savedPlan(item))
     && (!country || item.destinations.includes(country)))
     .map(item => ({ ...item, rounds: item.rounds.filter(round => !term || matches(item.name) || matches(item.provider)
       || round.events.some(event => matches([item.name, item.provider, event.title, event.note].join(' ')))

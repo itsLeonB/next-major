@@ -1,6 +1,6 @@
 import type { PublicOpportunity } from '../catalog/source';
 import { z } from 'zod';
-import { planInput } from './preparation';
+import { catalogTarget, planInput } from './preparation';
 import { httpsURL, sourceID } from '../catalog/source';
 
 export const targetInput = planInput.extend({ opportunityId: sourceID, roundId: sourceID.optional() });
@@ -11,7 +11,7 @@ export type CatalogLookup = (id: string) => Promise<PublicOpportunity | undefine
 export const catalogSnapshot = z.object({
   legacyAwardId: sourceID.optional(),
   round: z.object({ id: sourceID, name: z.string() }).optional(),
-  id: sourceID, kind: z.enum(['university', 'admission', 'scholarship']),
+  id: sourceID, kind: catalogTarget.shape.kind,
   name: z.string(), provider: z.string(), summary: z.string(), url: httpsURL,
   country: z.string(), countryName: z.string(), levels: z.array(z.enum(['S1', 'S2', 'S3'])),
 });
