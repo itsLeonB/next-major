@@ -3,6 +3,9 @@ import { cp, mkdtemp, mkdir, readFile, readdir, rename, rm, symlink, writeFile }
 import { tmpdir } from 'node:os';
 import { join, resolve } from 'node:path';
 import { parse } from 'yaml';
+import { roundSchedule } from '../../src/features/calendar/calendar-model';
+import { calendarICS } from '../../src/features/calendar/calendar-download';
+import type { ApplicationRound } from '../../src/features/catalog/yaml-source';
 
 const provider = { name: 'Foreign, Commonwealth & Development Office', website: 'https://www.gov.uk/government/organisations/foreign-commonwealth-development-office', country: 'uk', verification: { status: 'confirmed', sourceUrls: ['https://www.chevening.org/scholarship/indonesia/'], officialSourceUrls: ['https://www.chevening.org/scholarship/indonesia/'] } };
 const opportunity = { name: 'Chevening Scholarship', primaryProvider: 'fcdo', destinations: ['uk'], description: 'A fully funded one-year master’s degree in the UK.', website: 'https://www.chevening.org/scholarships/', levels: ['S2'], funding: 'Full funding', applicationMethod: 'separate-application', verification: { status: 'confirmed', sourceUrls: ['https://www.chevening.org/scholarships/'], officialSourceUrls: ['https://www.chevening.org/scholarships/'] } };
@@ -511,6 +514,44 @@ test('keeps historical Round terms and scoped IDs when a later Round changes', (
   expect(updated.rounds('commonwealth-masters')[1].eligibility).toBe('Graduates');
 }));
 
+test('built Catalog Milestone UIDs survive reordering and date corrections across scoped exports', () => fixture(async (source, output) => {
+  await cp('assets/catalog/scholarships/commonwealth-masters', join(source, 'scholarships/commonwealth-masters'), { recursive: true });
+  await cp('assets/catalog/providers', join(source, 'providers'), { recursive: true });
+  await cp('assets/catalog/admissions', join(source, 'admissions'), { recursive: true });
+  await cp(roundsFixture, source, { recursive: true });
+  const path = join(source, 'scholarships/commonwealth-masters/rounds/2030.yaml');
+  const record = parse(await readFile(path, 'utf8'));
+  const longName = '面接 🌸 / _ ; '.repeat(100);
+  record.milestones.push({ name: longName, date: '2030-07-06' });
+  record.routes.push(...['first', 'second'].map(id => ({ id, name: id, verification: record.verification,
+    milestones: [{ name: 'Interviews', date: '2030-07-07' }] })));
+  await writeFile(path, JSON.stringify(record));
+  await writeFile(join(source, 'scholarships/commonwealth-masters/rounds/2031.yaml'), JSON.stringify({ ...record, name: 'Another Round' }));
+  await cp(join(source, 'scholarships/commonwealth-masters'), join(source, 'scholarships/another-award'), { recursive: true });
+  const exported = async () => {
+    const published = await publishRounds(source, output);
+    const rows = ['commonwealth-masters', 'another-award'].flatMap(id =>
+      (published.rounds(id) as ApplicationRound[]).flatMap(round => roundSchedule(round).events.map(event => ({
+        ...event, id: `catalog_${id}_${round.id}_${event.key}`, kind: 'official' as const, opportunity: { name: id },
+      }))));
+    const text = calendarICS(rows).replace(/\r\n[ \t]/g, '');
+    const entries = text.split('BEGIN:VEVENT\r\n').slice(1);
+    expect(entries).toHaveLength(rows.length);
+    const uids = entries.map(entry => entry.match(/^UID:(.+)$/m)![1]);
+    expect(new Set(uids).size).toBe(rows.length);
+    expect(text).toContain('DTSTART;VALUE=DATE:20300706');
+    expect(text).not.toContain('Results');
+    return Object.fromEntries(entries.map(entry => [entry.match(/^SUMMARY:(.+)$/m)![1] + entry.match(/^DESCRIPTION:([^\\\r]+)/m)![1], entry.match(/^UID:(.+)$/m)![1]]));
+  };
+  const first = await exported();
+  record.milestones.reverse();
+  await writeFile(path, JSON.stringify(record));
+  expect(await exported()).toEqual(first);
+  record.milestones.find((item: { name: string }) => item.name === 'Interviews').period = { start: '2030-07-03', end: '2030-07-05' };
+  await writeFile(path, JSON.stringify(record));
+  expect(await exported()).toEqual(first);
+}));
+
 test('rejects duplicate, unannounced or invalid Rounds without replacing the last publication', () => fixture(async (source, output) => {
   const path = join(source, 'scholarships/chevening/rounds');
   await mkdir(path);
@@ -535,6 +576,8 @@ test('rejects duplicate, unannounced or invalid Rounds without replacing the las
     }] as const),
     ['other.yaml', { ...round, officialExistenceSources: undefined }],
     ['other.yaml', { ...round, officialExistenceSources: [] }],
+    ['other.yaml', { ...round, milestones: [{ name: 'Review', date: '2030-07-02' }, { name: ' Review ', date: '2030-07-03' }] }],
+    ['other.yaml', { ...round, routes: [{ ...route, milestones: [{ name: 'Review' }, { name: 'Review', date: '2030-07-03' }] }] }],
     ['other.yaml', { ...round, studentNotes: 'PRIVATE_SENTINEL' }],
     ['other.yaml', { ...round, routes: [{ ...route, studentNotes: 'PRIVATE_SENTINEL' }] }],
     ['other.yaml', { ...round, routes: [route, route] }],
@@ -546,7 +589,7 @@ test('rejects duplicate, unannounced or invalid Rounds without replacing the las
     expect(await files(output)).toEqual(previous);
     await rm(join(path, file));
   }
-}));
+}), 30_000);
 
 async function files(root: string): Promise<Record<string, string>> {
   const result: Record<string, string> = {};
@@ -733,6 +776,61 @@ test('requires conflicting claims to match the disputed field even without a pri
     expect(await files(output)).toEqual(previous);
   }
 }));
+
+const clockDate = (time: string) => ({ date: '2030-07-04', time, timeZone: 'Asia/Tokyo' });
+const clockFactCases: [string, string, (time: string) => unknown][] = [
+  ['Round intake', 'studyIntake', clockDate],
+  ['Round window opening', 'applicationWindow.opens', clockDate],
+  ['Round window closing', 'applicationWindow.closes', clockDate],
+  ['Round window', 'applicationWindow', time => ({ opens: clockDate(time) })],
+  ['Round milestone', 'milestones', time => [{ name: 'Review', date: clockDate(time) }]],
+  ['Round milestone period', 'milestones', time => [{ name: 'Review', period: { start: clockDate(time) } }]],
+  ['Route opening', 'opens', clockDate],
+  ['Route deadline', 'deadline', clockDate],
+  ['Route milestone', 'milestones', time => [{ name: 'Review', date: clockDate(time) }]],
+  ['Route milestone period', 'milestones', time => [{ name: 'Review', period: { end: clockDate(time) } }]],
+];
+for (const [name, field, fact] of clockFactCases) {
+  test(`rejects clock-equivalent ${name} claims without replacing the publication`, () => fixture(async (source, output) => {
+    const urls = ['https://a.example/', 'https://b.example/'];
+    const dir = join(source, 'scholarships/chevening/rounds');
+    await mkdir(dir);
+    const write = (second: string) => {
+      const verification = { status: 'conflicting', sourceUrls: urls, officialSourceUrls: urls,
+        conflicts: [{ field, claims: [{ sourceUrl: urls[0], value: fact('09:00') }, { sourceUrl: urls[1], value: fact(second) }] }] };
+      const round = { name: 'Award', officialExistenceSources: urls, verification: provider.verification };
+      return writeFile(join(dir, 'award.yaml'), JSON.stringify(name.startsWith('Route')
+        ? { ...round, routes: [{ id: 'direct', name: 'Direct', verification }] } : { ...round, verification }));
+    };
+    await write('09:00:01');
+    expect((await build(source, output)).code).toBe(0);
+    const previous = await files(output);
+    await write('09:00:00');
+    expect((await build(source, output)).code).not.toBe(0);
+    expect(await files(output)).toEqual(previous);
+  }));
+
+  test(`retains clock-equivalent ${name} facts with original published spelling`, () => fixture(async (source, output) => {
+    const urls = ['https://a.example/', 'https://b.example/'];
+    const dir = join(source, 'scholarships/chevening/rounds');
+    await mkdir(dir);
+    for (const [current, prior] of [['09:00', '09:00:00'], ['09:00:00', '09:00'], ['09:00:01', '09:00:01']]) {
+      const verification = { status: 'conflicting', sourceUrls: urls, officialSourceUrls: urls,
+        conflicts: [{ field, previousValue: fact(prior!), claims: [{ sourceUrl: urls[0], value: fact('09:00') }, { sourceUrl: urls[1], value: fact('09:00:01') }] }] };
+      const owner = field.startsWith('applicationWindow.') ? { applicationWindow: { [field.split('.')[1]!]: fact(current!) } } : { [field]: fact(current!) };
+      const round = { name: 'Award', officialExistenceSources: urls, verification: provider.verification };
+      const record = name.startsWith('Route') ? { ...round, routes: [{ id: 'direct', name: 'Direct', ...owner, verification }] } : { ...round, ...owner, verification };
+      await writeFile(join(dir, 'award.yaml'), JSON.stringify(record));
+      expect((await publishRounds(source, output)).rounds('chevening')[0]).toMatchObject(record);
+      const previous = await files(output);
+      const invalid = { ...verification, conflicts: [{ ...verification.conflicts[0], previousValue: fact('09:00:02') }] };
+      await writeFile(join(dir, 'award.yaml'), JSON.stringify(name.startsWith('Route')
+        ? { ...record, routes: [{ id: 'direct', name: 'Direct', ...owner, verification: invalid }] } : { ...record, verification: invalid }));
+      expect((await build(source, output)).code).not.toBe(0);
+      expect(await files(output)).toEqual(previous);
+    }
+  }));
+}
 
 test('publishes retained Round and Route dates only at their original precision, time and zone', () => fixture(async (source, output) => {
   const urls = ['https://a.example/', 'https://b.example/'];

@@ -15,4 +15,4 @@
 
 - Mock sign-in checks app behavior, not real identity verification or email delivery.
 - Local checks do not replace owner verification of deployed sign-in and private data access.
-- Use development credentials locally; keep secrets out of Git and leave production data and settings unchanged.
+- [Set up local data and development login](docs/development.md); keep secrets out of Git and production settings unchanged.

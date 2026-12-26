@@ -50,6 +50,24 @@ for (const width of [390, 1440]) test('Round terms, Route deadlines and independ
   await expect(dialog).not.toContainText('Sample 2024 award');
 });
 
+test('evidence link names include visible facts and hostnames', async ({ page }) => {
+  await page.goto('/explore?detail=commonwealth-masters');
+  const dialog = page.getByRole('dialog');
+  await expect(dialog).toBeVisible();
+  await expect(dialog.getByRole('listitem').filter({ hasText: 'Official source' }).first()).toBeVisible();
+  await expect(dialog.getByRole('listitem').filter({ hasText: 'Secondary source' }).first()).toBeVisible();
+  const sources = dialog.getByRole('link', { name: / source \d+/ });
+  const claims = dialog.getByRole('link', { name: / claim \d+/ });
+  expect(await sources.count()).toBeGreaterThan(0);
+  expect(await claims.count()).toBeGreaterThan(0);
+  for (const link of [...await sources.all(), ...await claims.all()]) {
+    const visible = (await link.innerText()).trim();
+    await expect.soft(link).toHaveAccessibleName(new RegExp(visible.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')), { timeout: 300 });
+    await expect(link).toHaveAttribute('target', '_blank');
+    await expect(link).toHaveAttribute('rel', 'noopener noreferrer');
+  }
+});
+
 test('Calendar marks confirmed days but never invents a day for partial dates', async ({ page }) => {
   await page.goto('/calendar?year=2030&month=7&q=Interviews');
   const award = page.getByRole('region', { name: 'Sample rolling award' });
@@ -65,6 +83,16 @@ test('Calendar marks confirmed days but never invents a day for partial dates', 
   await page.getByRole('button', { name: 'Next month' }).click();
   await expect(page.getByRole('button', { name: '1 Aug 2030, 0 dated events', exact: true })).toBeVisible();
   await expect(page.getByRole('region', { name: 'Sample rolling award' })).toContainText('Results: 2030-08');
+});
+
+test('Calendar offers reference years without inventing days or downloads', async ({ page }) => {
+  await page.clock.setFixedTime(new Date('2026-01-01T00:00:00Z'));
+  await page.goto('/calendar?year=2030&month=1&q=Placement');
+  const year = page.getByLabel('Year', { exact: true });
+  for (const option of ['2033', '2032']) await expect(year.getByRole('option', { name: option })).toHaveCount(1);
+  await year.selectOption('2033');
+  await expect(page.getByRole('button', { name: '1 Jan 2033, 0 dated events', exact: true })).toBeVisible();
+  await expect(page.getByRole('button', { name: 'Download this month’s dates (.ics)' })).toBeDisabled();
 });
 
 test('Calendar counts partial periods once per covered month without marking days', async ({ page }) => {

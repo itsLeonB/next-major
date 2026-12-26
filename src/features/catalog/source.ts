@@ -35,6 +35,13 @@ export const opportunitySource = z.looseObject({
   }
 });
 export const countrySource = z.looseObject({ name: z.string().min(1), en: z.string().min(1), tagline: z.string().optional(), taglineEn: z.string().optional(), alt: z.string().optional(), altEn: z.string().optional() });
+// Published cards need neither the legacy ranking nor the requirements list.
+export const publishedPlanSource = z.object({
+  id: sourceID, name: opportunitySource.shape.name, provider: z.string(), summary: z.string(),
+  countryID: z.string(), country: z.string(), type: opportunitySource.shape.type,
+  levels: opportunitySource.shape.levels, url: httpsURL,
+});
+export type PublishedPlanSource = z.infer<typeof publishedPlanSource>;
 export type OpportunitySource = z.infer<typeof opportunitySource>;
 export type CountrySource = z.infer<typeof countrySource>;
 export const catalogInput = z.strictObject({});
