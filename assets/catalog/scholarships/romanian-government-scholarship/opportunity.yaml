@@ -1,0 +1,75 @@
+name: Romanian Government MFA Scholarship
+primaryProvider: romania-foreign-affairs
+levels: [S1, S2, S3]
+destinations: [romania]
+destinationsComplete: true
+website: https://scholarships.studyinromania.gov.ro
+description: The Ministry of Foreign Affairs offers non-EU citizens study at accredited Romanian institutions. Master's degrees last 1, 1.5 or 2 years and use Romanian only, with a funded language preparatory year when needed. Medicine, Dental Medicine and Pharmacy are excluded. The portal accepts three prior consecutive years of Romanian schooling for a language-year exemption; the general scholarship page says four. This exemption remains disputed; a Romanian B1 certificate or language test provides separate alternatives. No named technology course is verified.
+funding: Tuition and a monthly scholarship during the preparatory year and degree, within the normal study duration. Dormitory support stays within the allocated subsidy and depends on available places. The student pays visa costs. The amount, local budget and full housing coverage remain unknown; Full Funding is not established.
+applicationMethod: separate-application
+verification:
+  status: unconfirmed
+  sourceUrls: &sources
+    - &terms https://scholarships.studyinromania.gov.ro/scholarship-about
+    - &general https://studyinromania.gov.ro/scholarships
+  officialSourceUrls: *sources
+  lastCheckedAt: 2026-11-12
+sharedFindings:
+  nationality:
+    result: pass
+    confidence: confirmed
+    countries: [indonesia]
+    sources: &rules [{ url: *terms, checkedAt: 2026-11-12 }]
+  noPriorTies:
+    result: pass
+    confidence: confirmed
+    rule: The non-EU route does not require prior foreign citizenship, residence or study. Romanian-origin and historical-community applicants, protected or recognized stateless persons in Romania, diplomatic and international-organization staff and covered families, and Romanian state scholars at the same cycle have separate exclusions. A funded preparatory year is available without prior Romanian study.
+    sources: *rules
+  residence:
+    confidence: unknown
+    gap: The saved screening does not separately resolve all residence and university placement conditions. Do not infer residence from online submission.
+    sources: *rules
+  attendance:
+    result: pass
+    confidence: assumed
+    steps:
+      - { name: Scholarship file submission, presence: remote }
+    assumption: The mandatory online-only scholarship submission supports applying from Indonesia.
+    gap: Check any course-specific aptitude test and later enrolment steps. Doctoral applicants need a tutor agreement and admission interview. Online scholarship submission does not confirm every university step.
+    sources: *rules
+  noDeparture:
+    result: pass
+    confidence: assumed
+    terms: checked-silence
+    assumption: The saved scholarship obligations list no duty to leave after study.
+    gap: Check the signed university study contract and any later terms. This is not permission to work or remain in Romania.
+    sources: *rules
+studyOptions:
+  - id: romanian-taught-masters-2026
+    degreeLevel: S2
+    destinationCountry: romania
+    teachingLanguage: Romanian
+    roundId: academic-2026-2027
+    sourceUrl: *terms
+    pastTerms:
+      year: 2026
+      assumption: The 2026 application terms are the latest saved dated call for this route.
+      gap: No later call or deadline is confirmed. University placement and teaching-language exemptions need separate checks.
+      sources: *rules
+    findings:
+      degreeLevel: &scope
+        result: pass
+        confidence: confirmed
+        sources: *rules
+      destinationCountry: *scope
+      teachingLanguage: *scope
+      subject:
+        confidence: unknown
+        gap: All fields except Medicine, Dental Medicine and Pharmacy are allowed, but the sources verify no named technology master's or course placement.
+        sources: *rules
+      fullFunding:
+        confidence: unknown
+        gap: The stipend amount and a local budget are absent. Accommodation stays within an allocated subsidy and depends on places. Visa costs fall to the student. A tuition waiver and a monthly scholarship do not prove Full Funding. The general page's state-scholarship summary assigns dorm costs to students; use the MFA-specific terms without treating that broader summary as proof of free housing.
+        sources:
+          - { url: *terms, checkedAt: 2026-11-12 }
+          - { url: *general, checkedAt: 2026-11-12 }

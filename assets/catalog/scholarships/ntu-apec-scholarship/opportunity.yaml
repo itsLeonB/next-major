@@ -1,0 +1,88 @@
+name: APEC Scholarship for the Nanyang MBA
+primaryProvider: ntu-university
+levels: [S2]
+destinations: [singapore]
+destinationsComplete: true
+eligibleUniversities: [ntu-university]
+eligibleUniversitiesComplete: true
+eligibleFields: [Full-time Nanyang Master of Business Administration]
+eligibleNationalities: &nationalities [australia, brunei, canada, chile, china, hongkong, indonesia, japan, korea, malaysia, mexico, newzealand, papuanewguinea, peru, philippines, russia, taiwan, thailand, usa, vietnam]
+website: &award https://www.ntu.edu.sg/business/admissions/graduate-studies/nanyang-mba/admissions/scholarships
+description: >-
+  NTU lists this distinct APEC award for the full-time Nanyang MBA. It accepts nationals of the listed APEC economies, including Indonesia, but excludes Singaporeans and Singapore Permanent Residents.
+  Applicants need a good bachelor's degree, at least two years of full-time management or professional experience, English proficiency and a good GMAT or GRE score.
+  Paid employment and concurrent scholarships, fellowships, bursaries or top-up allowances are prohibited during the award; unpaid internships are allowed.
+  Select the scholarship in the Nanyang MBA application and complete its essay. The listed 31 March deadline has no intake year; no new application is confirmed.
+funding: >-
+  The saved undated terms state full tuition, SGD 1,350 monthly, SGD 500 for books, health insurance, examination and other approved fees, one overseas Business Study Mission and travel from and back to the home country.
+  Tenure is three trimesters, about 12 months. No separate housing benefit is stated. The funding-policy screening did not support adequate living-cost coverage; it did not prove a shortfall for every recipient.
+  NTU says there is no bond and no deferment. Return travel alone does not establish mandatory departure. A second undated page omits the stipend; this does not cancel the earlier amount.
+applicationMethod: separate-application
+verification:
+  status: unconfirmed
+  sourceUrls: &official
+    - *award
+    - &secondary https://www.ntu.edu.sg/business/admissions/graduate-studies/nanyang-mba/scholarship-fellowship
+    - &budget https://www.ntu.edu.sg/admissions/graduate/financialmatters/scholarships/INSTEP
+    - &eee https://www.ntu.edu.sg/eee/admissions/programmes/graduate-programmes/international-students
+    - &guide https://www.ntu.edu.sg/admissions/graduate/cwadmissionguide
+  officialSourceUrls: *official
+  lastCheckedAt: 2026-11-27
+studyOptions:
+  - id: nanyang-mba
+    degreeLevel: S2
+    destinationCountry: singapore
+    subject: Business
+    sourceUrl: *award
+    findings:
+      degreeLevel: &study
+        confidence: confirmed
+        result: pass
+        sources: &terms [{ url: *award, checkedAt: 2026-11-27 }]
+      destinationCountry: *study
+      subject: *study
+      studyMode:
+        confidence: unknown
+        gap: The APEC terms specify a full-time MBA, not its coursework or research classification. Do not import another Nanyang scholarship's terms.
+        sources: *terms
+      teachingLanguage:
+        confidence: unknown
+        gap: English proficiency is required, but English-taught technology scope was not checked after the funding-policy stop. No named Degree Program was verified.
+        sources: *terms
+      nationality:
+        confidence: confirmed
+        result: pass
+        countries: *nationalities
+        sources: *terms
+      residence:
+        confidence: unknown
+        gap: Singapore Permanent Residents cannot apply. The full route and any other residence conditions remain unchecked.
+        sources: *terms
+      noPriorTies:
+        confidence: unknown
+        gap: The nationality list includes Indonesia, but all prior-tie conditions were not assessed after the funding-policy stop.
+        sources: *terms
+      attendance:
+        confidence: unknown
+        gap: Submit the scholarship through the online MBA form with an essay. Other admission and selection steps, interview location and remote application from Indonesia remain unchecked.
+        sources: *terms
+      noDeparture:
+        confidence: unknown
+        gap: NTU states no bond and pays return travel. Neither establishes an explicit duty to leave Singapore or permission to stay. Complete departure terms were not assessed; INSTEP's return requirement belongs to a different award.
+        sources: *terms
+      fullFunding:
+        confidence: unknown
+        gap: >-
+          Funding-policy rejection of the assessed SGD 1,350 monthly stipend, not an award-wide proven shortfall.
+          NTU's undated Singapore student budget gives monthly estimates: double graduate housing 562, meals 450–630, personal expenses 230–550, transport 50–250 and phone from 30.
+          The lowest combination is 1,322, leaving 28; single housing at 735 with the upper listed costs gives 2,195 before phone charges above 30.
+          Rent appears once. A room and these low costs are not guaranteed; actual spending varies. The SGD 500 book grant is not recurring living income.
+          NTU's EEE estimate is 1,300–1,600 including housing but may be dated; the coursework guide's cost section was updated in March 2024 and does not label its period clearly.
+          The stipend's intake year, gross or net status, taxes and any uncovered mandatory fees remain unknown. No reliable same-intake budget establishes Full Funding.
+          The second undated scholarship page omits the stipend without contradicting it. Confirm current amounts and housing coverage before changing this finding.
+        sources:
+          - { url: *award, checkedAt: 2026-11-27 }
+          - { url: *secondary, checkedAt: 2026-11-27 }
+          - { url: *budget, checkedAt: 2026-11-27 }
+          - { url: *eee, checkedAt: 2026-11-27 }
+          - { url: *guide, checkedAt: 2026-11-27 }

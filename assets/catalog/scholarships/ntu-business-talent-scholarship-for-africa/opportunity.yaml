@@ -1,0 +1,53 @@
+name: NTU Business Talent Scholarship for Africa
+primaryProvider: ntu-university
+levels: [S2]
+destinations: [singapore]
+destinationsComplete: true
+eligibleUniversities: [ntu-university]
+eligibleUniversitiesComplete: true
+eligibleFields: [Full-time Nanyang MBA]
+website: &award https://www.ntu.edu.sg/business/admissions/graduate-studies/nanyang-mba/admissions/scholarships
+description: >-
+  Nanyang Business School seeks talent from Africa with a solid academic background and a commitment
+  to expand African businesses in Asia and vice versa. Select the scholarship in the Nanyang MBA
+  application and complete the essay. NTU lists 31 March without a call year.
+  The saved terms do not establish an Indonesian nationality route or a current Application Round.
+funding: >-
+  Partial scholarship; amount and stipend unknown. The earlier rejection used a partial-award policy,
+  not a total-cost comparison. That label alone does not establish a funding failure under the revised policy.
+applicationMethod: separate-application
+verification:
+  status: confirmed
+  sourceUrls: &sources [*award]
+  officialSourceUrls: *sources
+  lastCheckedAt: 2026-11-27
+  lastVerifiedAt: 2026-11-27
+studyOptions:
+  - id: full-time-nanyang-mba
+    degreeLevel: S2
+    destinationCountry: singapore
+    studyMode: coursework
+    subject: Business
+    sourceUrl: *award
+    findings:
+      degreeLevel: &confirmed
+        confidence: confirmed
+        result: pass
+        sources: &terms [{ url: *award, checkedAt: 2026-11-27 }]
+      destinationCountry: *confirmed
+      studyMode: *confirmed
+      subject: *confirmed
+      nationality:
+        confidence: unknown
+        gap: The page seeks talent from Africa but does not establish a complete nationality rule or an Indonesian route.
+        sources: *terms
+      fullFunding:
+        confidence: unknown
+        gap: Confirm the award amount, tuition, fees, housing and other living costs for the same intake.
+        sources: *terms
+      attendance:
+        confidence: unknown
+        gap: The saved screening did not check all application and interview attendance requirements.
+      noDeparture:
+        confidence: unknown
+        gap: The saved screening stopped before checking departure conditions.
