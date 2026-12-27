@@ -1,0 +1,152 @@
+name: GREAT Scholarships
+primaryProvider: british-council
+levels: [S2]
+destinations: [uk]
+destinationsComplete: true
+eligibleUniversities: [uni-ror-01ryk1543, uni-ror-04m01e293, uni-university-nottingham]
+website: &southampton https://www.southampton.ac.uk/study/fees-funding/scholarships/great-scholarships-indonesia
+description: >-
+  The British Council, GREAT Britain Campaign and UK universities support one-year taught master’s degrees.
+  Southampton and York require a course application and a separate scholarship form.
+  Southampton’s 2027 award requires an Indonesian passport and permanent residence in Indonesia. York’s listed terms apply only to 2026 entry.
+funding: >-
+  IntoCyber reports at least GBP 10,000 towards tuition and no living support for 2026/27. This does not cover housing and living costs.
+  Southampton offers a GBP 10,000 tuition reduction for its 2027 Indonesia award, not cash for living expenses.
+applicationMethod: separate-application
+verification:
+  status: unconfirmed
+  sourceUrls:
+    - *southampton
+    - &previous https://www.southampton.ac.uk/study/fees-funding/international/scholarships/great-scholarships-indonesia
+    - &york https://www.york.ac.uk/study/international/fees-funding/great-scholarships/
+    - &guide https://intocyber.uk/great-scholarships-the-complete-guide/
+  officialSourceUrls: [*southampton, *previous, *york]
+  lastCheckedAt: 2026-11-27
+studyOptions:
+  - id: southampton-indonesia-2026
+    degreeLevel: S2
+    destinationCountry: uk
+    studyMode: coursework
+    roundId: indonesia-2026
+    routeId: southampton
+    sourceUrl: *previous
+    findings:
+      degreeLevel: &study0
+        confidence: confirmed
+        result: pass
+        sources: &terms0 [{ url: *previous, checkedAt: 2026-09-11 }]
+      destinationCountry: *study0
+      studyMode: *study0
+      nationality:
+        confidence: confirmed
+        result: pass
+        countries: [indonesia]
+        sources: *terms0
+      residence:
+        confidence: confirmed
+        result: fail
+        rule: Southampton requires at least three years of residence in Indonesia before study. Time elsewhere solely for study does not change permanent residence.
+        sources: *terms0
+      noPriorTies:
+        confidence: confirmed
+        result: pass
+        rule: The passport and residence requirements concern Indonesia, not another country.
+        sources: *terms0
+      attendance:
+        confidence: unknown
+        gap: Check whether selection requires travel after submitting the form.
+        sources: *terms0
+      fullFunding:
+        confidence: unknown
+        gap: IntoCyber reports no living support for 2026/27. Check local tuition, housing and other costs for a full budget.
+        sources:
+          - { url: *previous, checkedAt: 2026-09-11 }
+          - { url: *guide, checkedAt: 2026-11-27 }
+      noDeparture:
+        confidence: unknown
+        gap: Check the signed award terms for a requirement to leave the UK.
+        sources: *terms0
+  - id: york-indonesia-2026
+    degreeLevel: S2
+    destinationCountry: uk
+    studyMode: coursework
+    roundId: indonesia-2026
+    routeId: york
+    sourceUrl: *york
+    findings:
+      degreeLevel: &study1
+        confidence: confirmed
+        result: pass
+        sources: &terms1 [{ url: *york, checkedAt: 2026-09-11 }]
+      destinationCountry: *study1
+      studyMode: *study1
+      nationality:
+        confidence: confirmed
+        result: pass
+        countries: [indonesia]
+        sources: *terms1
+      residence:
+        confidence: confirmed
+        result: fail
+        rule: York requires permanent residence in Indonesia for the Indonesian place.
+        sources: *terms1
+      noPriorTies:
+        confidence: confirmed
+        result: pass
+        rule: The passport and residence requirements concern Indonesia, not another country.
+        sources: *terms1
+      attendance:
+        confidence: unknown
+        gap: Check whether selection requires travel after submitting the form.
+        sources: *terms1
+      fullFunding:
+        confidence: unknown
+        gap: IntoCyber reports no living support for 2026/27. Check local tuition, housing and other costs for a full budget.
+        sources:
+          - { url: *york, checkedAt: 2026-09-11 }
+          - { url: *guide, checkedAt: 2026-11-27 }
+      noDeparture:
+        confidence: unknown
+        gap: Check the signed award terms for a requirement to leave the UK.
+        sources: *terms1
+  - id: southampton-indonesia-2027
+    degreeLevel: S2
+    destinationCountry: uk
+    studyMode: coursework
+    roundId: indonesia-2027
+    routeId: southampton
+    sourceUrl: *southampton
+    findings:
+      degreeLevel: &study2
+        confidence: confirmed
+        result: pass
+        sources: &terms2 [{ url: *southampton, checkedAt: 2026-11-27 }]
+      destinationCountry: *study2
+      studyMode: *study2
+      nationality:
+        confidence: confirmed
+        result: pass
+        countries: [indonesia]
+        sources: *terms2
+      residence:
+        confidence: confirmed
+        result: fail
+        rule: Southampton requires at least three years of residence in Indonesia before study. Time elsewhere solely for study does not change permanent residence.
+        sources: *terms2
+      noPriorTies:
+        confidence: confirmed
+        result: pass
+        rule: The passport and residence requirements concern Indonesia, not another country.
+        sources: *terms2
+      attendance:
+        confidence: unknown
+        gap: Check whether selection requires travel after submitting the form.
+        sources: *terms2
+      fullFunding:
+        confidence: unknown
+        gap: The fee reduction cannot pay rent or living costs. Check the full course fee and Southampton budget for 2027.
+        sources: *terms2
+      noDeparture:
+        confidence: unknown
+        gap: Check the signed award terms for a requirement to leave the UK.
+        sources: *terms2
