@@ -1,0 +1,76 @@
+name: Khazanah Asia Scholarship – CIMB Niaga
+primaryProvider: yayasan-khazanah
+levels: [S2]
+destinations: [malaysia]
+eligibleNationalities: [indonesia]
+eligibleUniversities: [uni-universiti-malaya-um, uni-ror-00bw8d226, uni-ror-02e91jd64, uni-ror-02rgb2k63]
+eligibleFields: [Economics, International Business, Finance, Banking, Management, Business Administration]
+website: &qa https://ditmawa.ugm.ac.id/new/wp-content/uploads/sites/1212/2014/12/QA-Khazanah-Asia-Scholarship-ID-2015.pdf
+description: For the 2015 intake, Indonesian applicants emailed a CV to CIMB Niaga and applied separately to a Malaysian university. Scholars had to return to Indonesia after study but did not have to work for either sponsor.
+funding: The 2015 award covered tuition, books, accommodation, a monthly living allowance, research costs, travel home, passport and visa costs, insurance and medical care. A master's normally took two years.
+applicationMethod: separate-application
+verification:
+  status: confirmed
+  sourceUrls: [*qa]
+  officialSourceUrls: [*qa]
+  lastCheckedAt: 2026-12-16
+  lastVerifiedAt: 2026-12-16
+studyOptions:
+  - id: economics-2015
+    roundId: masters-2015
+    degreeLevel: S2
+    destinationCountry: malaysia
+    subject: Economics
+    sourceUrl: *qa
+    pastTerms: &terms
+      year: 2015
+      assumption: The 2015 Q&A is the latest evidence for CIMB Niaga selection.
+      gap: Check whether CIMB Niaga still accepts applications and which universities participate.
+      sources: &sources [{ url: https://ditmawa.ugm.ac.id/new/wp-content/uploads/sites/1212/2014/12/QA-Khazanah-Asia-Scholarship-ID-2015.pdf, checkedAt: 2026-12-16 }]
+    findings: &facts
+      degreeLevel: &pass { result: pass, confidence: confirmed, sources: *sources }
+      destinationCountry: *pass
+      subject: *pass
+      nationality: { countries: [indonesia], result: pass, confidence: confirmed, sources: *sources }
+      noPriorTies:
+        result: pass
+        confidence: confirmed
+        rule: The 2015 eligibility list requires Indonesian citizenship but no prior ties abroad.
+        sources: *sources
+      residence:
+        result: pass
+        confidence: assumed
+        rule: The Q&A lists citizenship, not residence.
+        assumption: The detailed eligibility list and email process suggest applicants need no particular legal residence.
+        gap: Verify any residence check on the second-stage form.
+        sources: *sources
+      attendance:
+        result: pass
+        confidence: assumed
+        steps:
+          - { name: CV and online tests, presence: remote }
+          - { name: Assessment and interview, presence: [indonesia] }
+        assumption: CIMB Niaga's Jakarta office ran selection for Indonesian citizens with email submission and online tests. We assume no travel abroad for later steps.
+        gap: The Q&A does not give the location of the assessment or interview.
+        sources: *sources
+      fullFunding:
+        confidence: unknown
+        gap: The Q&A lists accommodation separately but gives no tuition cap, allowance amount or local budget. Check fees and taxes too.
+        sources: *sources
+      noDeparture: { result: fail, confidence: confirmed, terms: mandatory, sources: *sources }
+  - id: finance-2015
+    roundId: masters-2015
+    degreeLevel: S2
+    destinationCountry: malaysia
+    subject: Finance
+    sourceUrl: *qa
+    pastTerms: *terms
+    findings: *facts
+  - id: management-2015
+    roundId: masters-2015
+    degreeLevel: S2
+    destinationCountry: malaysia
+    subject: Management
+    sourceUrl: *qa
+    pastTerms: *terms
+    findings: *facts
