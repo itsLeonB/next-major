@@ -1,0 +1,93 @@
+name: Danish Government Scholarship at the University of Copenhagen
+primaryProvider: uni-university-copenhagen
+additionalProviders: [denmark-government]
+levels: [S2]
+destinations: [denmark]
+destinationsComplete: true
+eligibleUniversities: [uni-university-copenhagen]
+eligibleUniversitiesComplete: true
+website: &award https://www.ku.dk/studies/admission/scholarships-for-full-degree-students
+description: Copenhagen automatically considers eligible admitted non-EU/EEA/Swiss master’s applicants. University management selects scholarship programmes each year; the saved terms name no selected programmes. Computer Science scholarship coverage is unknown. Selection uses academic merit, not financial need. Applicants need a study residence permit; equivalent Danish rights, eligibility for Danish educational grants and certain residence statuses can exclude applicants. Programme admission rules and deadlines apply separately.
+funding: Full tuition waiver and DKK 11,225 monthly for 22 months at the 2026 level. A low-cost shared-housing budget can fit, but higher costs exceed the grant. Future amounts, programme selection and availability are unknown.
+applicationMethod: automatic-consideration
+verification:
+  status: confirmed
+  sourceUrls:
+    - *award
+    - &budget https://studyindenmark.dk/live-in-denmark/bank-budget
+    - &course https://www.ku.dk/studies/masters/computer-science
+  officialSourceUrls: [*award, *budget, *course]
+  lastCheckedAt: 2026-11-24
+  lastVerifiedAt: 2026-11-24
+studyOptions:
+  - id: selected-masters
+    degreeLevel: S2
+    destinationCountry: denmark
+    sourceUrl: *award
+    pastTerms:
+      year: 2026
+      assumption: The saved 2026 amount is the latest supported award rate, not proof of a new application opportunity.
+      gap: Confirm the intended intake, selected programme and offer. No later Round is established.
+      sources: &terms [{ url: *award, checkedAt: 2026-11-24 }]
+    findings:
+      degreeLevel: &study { confidence: confirmed, result: pass, sources: *terms }
+      destinationCountry: *study
+      subject:
+        confidence: unknown
+        gap: Management selects programmes annually and the saved terms name none. The English Computer Science degree alone does not establish technology coverage by this award.
+        sources: &scope [{ url: *award, checkedAt: 2026-11-24 }, { url: *course, checkedAt: 2026-11-24 }]
+      teachingLanguage:
+        confidence: unknown
+        gap: Computer Science uses English, but its scholarship selection is unknown. Do not combine the course language with funding for an unnamed selected programme.
+        sources: *scope
+      degreeProgramId:
+        confidence: unknown
+        gap: No source confirms this scholarship for the University of Copenhagen MSc Computer Science. Keep the shared Degree Program unlinked.
+        sources: *scope
+      nationality:
+        confidence: confirmed
+        result: pass
+        countries: [indonesia]
+        sources: *terms
+      residence:
+        confidence: confirmed
+        result: pass
+        rule: The study permit concerns future study, not required prior Danish residence. Equivalent Danish rights, SU eligibility and certain residence statuses can exclude applicants.
+        sources: *terms
+      noPriorTies:
+        confidence: confirmed
+        result: pass
+        rule: The non-EU/EEA/Swiss route does not require prior foreign citizenship, residence or a foreign degree. The study permit concerns the funded course.
+        sources: *terms
+      attendance:
+        confidence: assumed
+        result: pass
+        steps: [{ name: Online admission with automatic scholarship consideration, presence: remote }]
+        assumption: The reviewed online admission and automatic consideration instructions state no application-location restriction, supporting application from Indonesia.
+        gap: Confirm the selected programme's admission steps and any later permit appointments.
+        sources: *terms
+      noDeparture:
+        confidence: assumed
+        result: pass
+        terms: checked-silence
+        assumption: The applicable university scholarship terms state no post-study return or departure requirement.
+        gap: Check the signed award terms. This does not establish immigration or work permission.
+        sources: *terms
+      fullFunding:
+        confidence: assumed
+        result: pass
+        assumption: Saving part of the 22 monthly grants could cover 24 months of the low-end shared-housing budget at the saved 2026 rate.
+        gap: Confirm the selected programme's duration, payment schedule, tax, fees, deposits and housing. Higher costs or deductions can remove the margin.
+        assessment:
+          place: Copenhagen, using the national Danish student budget
+          period: Two-year study budget against 22 funded months at the 2026 level
+          currency: DKK
+          stipend: 246950
+          tuition: 0
+          tuitionWaiver: 0
+          mandatoryFees: 0
+          taxes: 0
+          housing: 72000
+          livingExcludingHousing: 130800
+          limits: DKK 11,225 times 22 months versus DKK 3,000 rent and DKK 5,450 other costs times 24 months. Tuition is net of the full waiver; rent appears once. The DKK 44,150 margin assumes savings from paid months cover the two unpaid months. National low-end estimates are not guaranteed Copenhagen costs. Zero tax and fees mean unknown amounts excluded, not exemptions. The saved monthly range totals DKK 8,450–14,450; high-cost budgets fail this estimate. This assessment does not establish scholarship coverage for Computer Science or later intakes.
+        sources: [{ url: *award, checkedAt: 2026-11-24 }, { url: *budget, checkedAt: 2026-11-24 }]
