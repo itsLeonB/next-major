@@ -5,17 +5,80 @@ destinations:
 destinationsComplete: false
 description: US master’s study for Indonesian citizens with academic achievement
   and leadership potential. Medicine involving patient care or clinical patient
-  contact is excluded.
+  contact is excluded. Applicants must commit to return to Indonesia. The FAQ
+  requires willingness to work there for at least five years before retirement.
 website: https://www.aminef.or.id/grants-for-indonesians/fulbright-programs/scholarship/fulbright-masters-degree-scholarship/
 verification:
   status: unconfirmed
-  sourceUrls:
-    - https://www.aminef.or.id/grants-for-indonesians/fulbright-programs/scholarship/fulbright-masters-degree-scholarship/
-  officialSourceUrls: []
+  sourceUrls: &official
+    - &call https://www.aminef.or.id/grants-for-indonesians/fulbright-programs/scholarship/fulbright-masters-degree-scholarship/
+    - &faq https://www.aminef.or.id/grants-for-indonesians/faq/
+    - &scores https://www.aminef.or.id/minimum-english-test-score-guidelines-by-field-of-study/
+  officialSourceUrls: *official
   lastCheckedAt: 2026-12-03
 levels:
   - S2
 logo: provider-fulbright-masters
 funding: Study, living, health and travel support within grant limits
 eligibleUniversitiesComplete: false
-applicationMethod: unknown
+applicationMethod: separate-application
+eligibleNationalities: [indonesia]
+sharedFindings:
+  nationality:
+    countries: [indonesia]
+    result: pass
+    confidence: confirmed
+    sources: &rules
+      - { url: *call, checkedAt: 2026-11-07 }
+      - { url: *faq, checkedAt: 2026-11-07 }
+  residence:
+    result: fail
+    confidence: confirmed
+    rule: Applicants must live in Indonesia. AMINEF excludes people studying, living or working abroad.
+    sources: *rules
+  attendance:
+    result: pass
+    confidence: assumed
+    steps:
+      - { name: Online application, presence: remote }
+      - { name: Shortlist interview, presence: [indonesia] }
+    assumption: Online submission and local selection suggest no travel abroad for selection.
+    gap: Confirm the interview location with AMINEF.
+    sources: *rules
+  noPriorTies:
+    result: pass
+    confidence: confirmed
+    rule: AMINEF requires Indonesian citizenship and residence, not a prior foreign tie. US citizens and permanent residents cannot apply.
+    sources: *rules
+  noDeparture:
+    result: fail
+    confidence: confirmed
+    terms: mandatory
+    sources: *rules
+  fullFunding:
+    confidence: unknown
+    gap: The USD 52,000 annual cap may not cover tuition, fees, housing and living costs at the assigned university.
+    sources: *rules
+studyOptions:
+  - id: us-2027
+    roundId: indonesia-2027
+    degreeLevel: S2
+    destinationCountry: usa
+    subject: Computer Science
+    teachingLanguage: English
+    sourceUrl: *call
+    findings:
+      degreeLevel: &scope { result: pass, confidence: confirmed, sources: *rules }
+      destinationCountry: *scope
+      subject:
+        result: pass
+        confidence: confirmed
+        sources:
+          - { url: *call, checkedAt: 2026-11-07 }
+          - { url: *scores, checkedAt: 2026-11-07 }
+      teachingLanguage:
+        result: pass
+        confidence: assumed
+        assumption: US placement and the English test requirements support English instruction.
+        gap: Check the language of the assigned course.
+        sources: *rules

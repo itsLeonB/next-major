@@ -1,0 +1,113 @@
+name: NTHU CoSR International Student Scholarship
+primaryProvider: uni-ror-00zdnkx70
+levels: [S2, S3]
+destinations: [taiwan]
+destinationsComplete: true
+eligibleUniversities: [uni-ror-00zdnkx70]
+eligibleUniversitiesComplete: true
+eligibleFields: [Semiconductor research]
+website: &rules https://cosr.site.nthu.edu.tw/var/file/536/1536/img/539039684.pdf
+description: >-
+  Indicate interest in the online admission form for the College of Semiconductor Research. Applicants need international student status. Students from mainland China, Hong Kong and Macau cannot apply.
+  Payment requires full-time enrolment and advisor approval. In-service students, holders of work visas and recipients of other government scholarships cannot receive this award.
+  Master’s students need 20 credits in year one to continue. Apply each year for up to two years, subject to review and available funds.
+funding: >-
+  Master’s Type A covers tuition, miscellaneous and credit fees plus NT$10,000 monthly. Type B pays the same stipend but leaves credit fees unpaid. Type C covers all three fees without a stipend.
+  Even Type A falls NT$44,510 short of the estimated annual budget. Individual costs vary. No other award counts toward this comparison.
+applicationMethod: separate-application
+verification:
+  status: confirmed
+  sourceUrls: &sources
+    - *rules
+    - &admissions https://cosr.site.nthu.edu.tw/p/412-1536-22126.php?Lang=en
+    - &chinese https://cosr.site.nthu.edu.tw/p/412-1536-22126.php?Lang=zh-tw
+    - &eligibility https://apply.nthu.edu.tw/en/article/94-eligibility
+    - &costs https://anth.site.nthu.edu.tw/p/404-1394-300559.php?Lang=zh-tw
+    - &housing https://sthousing.site.nthu.edu.tw/var/file/254/1254/img/1020/11410HousingRates.pdf
+    - &fees https://oga.site.nthu.edu.tw/var/file/524/1524/img/4520/847786807.pdf
+  officialSourceUrls: *sources
+  lastCheckedAt: 2026-12-04
+studyOptions:
+  - id: masters-type-a
+    degreeLevel: S2
+    destinationCountry: taiwan
+    subject: Technology
+    sourceUrl: *rules
+    findings:
+      degreeLevel: &study
+        confidence: confirmed
+        result: pass
+        sources: &studySources
+          - &award { url: *rules, checkedAt: 2026-12-04 }
+          - &portal { url: *admissions, checkedAt: 2026-12-04 }
+      destinationCountry: *study
+      subject: *study
+      teachingLanguage:
+        confidence: conflicting
+        gap: The English page says English. An earlier search extract from the Chinese page says partly English. The saved page now omits the language. Check whether all required courses run in English.
+        sources:
+          - *portal
+          - { url: *chinese, checkedAt: 2026-12-04 }
+      nationality:
+        confidence: assumed
+        result: pass
+        countries: [indonesia]
+        assumption: The international route does not exclude Indonesians. Assume a foreign national who never held Taiwan citizenship and has no Overseas Chinese student status qualifies on nationality.
+        gap: NTHU does not name Indonesia. Check individual status.
+        sources: &access
+          - *award
+          - { url: *eligibility, checkedAt: 2026-12-04 }
+      residence:
+        confidence: assumed
+        result: pass
+        rule: No prior residence requirement found for this international route.
+        assumption: The international admission rules allow application while living in Indonesia. Enrolment comes later.
+        gap: Check residence rules for applicants with another status.
+        sources: *access
+      noPriorTies:
+        confidence: assumed
+        result: pass
+        rule: A relevant bachelor’s degree is required, with no specific country stated.
+        assumption: An Indonesian degree and citizenship suffice without another foreign tie under the international rules.
+        gap: Confirm recognition of the individual qualification.
+        sources:
+          - *portal
+          - { url: *eligibility, checkedAt: 2026-12-04 }
+      attendance:
+        confidence: assumed
+        result: pass
+        steps: [{ name: Online admission and scholarship request, presence: remote }]
+        assumption: The online form and lack of an in-person step suggest applicants can apply from Indonesia.
+        gap: Confirm any interview arrangements. Advisor approval applies before payment.
+        sources: *studySources
+      noDeparture:
+        confidence: assumed
+        result: pass
+        terms: checked-silence
+        assumption: The regulations restrict absences during study but state no duty to leave Taiwan after graduation.
+        gap: Check the signed terms. This does not establish permission to stay or work.
+        sources: [*award]
+      fullFunding:
+        confidence: confirmed
+        result: fail
+        sources:
+          - *award
+          - { url: *costs, checkedAt: 2026-12-04 }
+          - { url: *housing, checkedAt: 2026-12-03 }
+          - { url: *fees, checkedAt: 2026-12-04 }
+        assessment:
+          place: Hsinchu, Taiwan
+          period: One year of master’s study, Type A
+          currency: TWD
+          stipend: 120000
+          tuition: 72600
+          tuitionWaiver: 72600
+          mandatoryFees: 12302
+          housing: 26208
+          livingExcludingHousing: 126000
+          taxes: 0
+          limits: >-
+            Two semesters at NT$36,300 including miscellaneous fees. Covered credit fees cancel out.
+            The 2025/26 shared room estimate includes summer. Availability and current rates vary.
+            Undated estimates cover meals, transport, personal costs and books. Fees include NT$9,912 health insurance and NT$2,390 safety insurance, internet and sports fees.
+            The estimate excludes taxes, deposits and electricity because amounts are unknown.

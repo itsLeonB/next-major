@@ -1,0 +1,14 @@
+name: 13th GFC Scholarship
+officialExistenceSources: &rules
+  - https://ce.nycu.edu.tw/storage/civil_all/news/scholarship/2026-1772628626rXqdV.pdf
+verification:
+  status: confirmed
+  sourceUrls: *rules
+  officialSourceUrls: *rules
+  lastCheckedAt: 2026-12-08
+  lastVerifiedAt: 2026-12-08
+applicationWindow:
+  closes: { date: 2026-03-20, time: '12:00', timeZone: Asia/Taipei }
+eligibility: Taiwanese undergraduates with financial need in listed engineering, computing and architecture fields need a prior semester, an average of 75 or more, top-quarter rank, no failed subjects and conduct of at least 80. Information management does not qualify. Other corporate awards with work or internship obligations disqualify applicants.
+funding: TWD 50,000 per recipient, subject to final approval. Recipients must attend the May event and complete community service.
+selectionProcess: Submit the form and documents online and confirm receipt via LINE. The foundation reviews documents and may interview applicants or visit their homes.

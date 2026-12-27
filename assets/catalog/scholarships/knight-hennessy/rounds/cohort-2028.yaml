@@ -1,0 +1,12 @@
+name: 2028 cohort
+officialExistenceSources: &sources
+  - https://knight-hennessy.stanford.edu/admission
+  - https://knight-hennessy.stanford.edu/admission/preparing-your-applications/application-deadlines
+verification:
+  status: confirmed
+  sourceUrls: *sources
+  officialSourceUrls: *sources
+  lastCheckedAt: 2026-11-10
+  lastVerifiedAt: 2026-11-10
+applicationWindow:
+  opens: '2027-06'
