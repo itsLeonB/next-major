@@ -1,0 +1,33 @@
+name: 2027 Spring second graduate admission selection
+studyIntake: 2027-02
+officialExistenceSources: &sources
+  - https://admg-intl.unist.ac.kr/admg-eng/community/graduate_admissions.do?articleNo=307609&attachNo=592196&mode=download
+verification:
+  status: confirmed
+  sourceUrls: *sources
+  officialSourceUrls: *sources
+  lastCheckedAt: 2026-11-29
+  lastVerifiedAt: 2026-11-29
+applicationWindow:
+  opens: 2026-10-06
+  closes: 2026-10-15
+eligibility: Master's applicants need a bachelor's degree or equivalent by the first day of class. Government/UNIST applicants employed outside UNIST must resign before that day. Foreign applicants need an accepted English score unless an exemption applies. Major and category restrictions apply; some employer and semiconductor routes admit Korean nationals only.
+funding: Select Government / UNIST Scholarship in the admission application. Evaluation determines the category and benefits; Government conversion after registration applies only to internally designated majors, not every registrant. Engineering and natural sciences master's minimum support differs from Management Engineering. See the scoped Study Options for the budget limits.
+documents:
+  - Application form and checklist
+  - Bachelor's transcript and degree or expected-graduation certificate
+  - Study plan and personal statement
+  - Accepted English proficiency report unless exempt
+selectionProcess: Document screening followed by an online or face-to-face interview set by the department. The application fee for foreign nationals is KRW 50,000 including commission and is non-refundable. The saved schedule is tentative; no later selection or annual recurrence is inferred. The guide gives clock times without an explicit time zone in the saved extract, so these dates do not promise exact cutoff instants.
+milestones:
+  - name: Supporting-document upload deadline
+    date: 2026-10-16
+  - name: First-stage results
+    date: 2026-11-24
+  - name: Department interview period
+    period: { start: 2026-11-27, end: 2026-12-08 }
+  - name: Final results
+    date: 2026-12-22
+  - name: Registration pledge period, not tuition payment
+    period: { start: 2026-12-22, end: 2026-12-29 }
+  - name: Government Scholarship conversion selection after registration, designated majors only

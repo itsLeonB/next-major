@@ -1,0 +1,19 @@
+name: MRES study in 2027
+studyIntake: '2027'
+officialExistenceSources: &sources
+  - https://www.unisq.edu.au/scholarships/domestic-int-mres-scholarship
+verification:
+  status: confirmed
+  sourceUrls: *sources
+  officialSourceUrls: *sources
+  lastCheckedAt: 2026-11-27
+  lastVerifiedAt: 2026-11-27
+eligibility: Domestic and international applicants with a bachelor's GPA above 5 or equivalent, who have applied to or enrolled in MRES and commence or continue study in 2027. Full-time applicants are preferred; PhD students are excluded. Confirm individual admission requirements.
+funding: International wording is “Stipend & Tuition Fees of AUD $39,000 per annum”, at most two full-time-equivalent years minus prior study. The allocation between tuition and living support remains unconfirmed.
+documents:
+  - Student and supervisor Statement of Claim
+  - Curriculum vitae with research publications or presentations
+  - Preliminary research thesis topic proposal
+  - Citizenship documentation
+  - Degree certificates and academic transcripts
+selectionProcess: Apply online for the scholarship and separately start admission. Selection considers academic achievement, research capability, research project and environment, and supervisory team. The optional Industry Stream requires a 60-day internship, an industry partner Letter of Support and contractual agreements before commencement; those terms do not apply to every applicant. The saved award extract confirms 2027 study but not a closing date; do not infer a deadline or recurrence.

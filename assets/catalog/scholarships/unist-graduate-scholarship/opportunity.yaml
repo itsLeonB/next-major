@@ -1,0 +1,92 @@
+name: UNIST Graduate Government and UNIST Scholarships
+primaryProvider: uni-ror-017cjz748
+destinations: [korea]
+destinationsComplete: true
+description: UNIST assigns the Government or UNIST Scholarship category through graduate admissions evaluation. The assessed options cover engineering and natural sciences master's study, not GKS, employer awards or individual professor-funded offers. Both require research and academic activity in an affiliated laboratory. The minimum-support comparison fails the saved funding policy, not every recipient's budget.
+website: &guide https://admg-intl.unist.ac.kr/admg-eng/community/graduate_admissions.do?articleNo=307609&attachNo=592196&mode=download
+verification:
+  status: confirmed
+  sourceUrls: &urls
+    - *guide
+    - &listing https://www.studyinkorea.go.kr/ko/search/universityInfo.do?tab=univ-basic-info&univCd=100316
+    - &budget https://www.yorku.ca/international/wp-content/uploads/sites/380/2025/11/7.-UNIST-Exchange-Program-Leaflet.pdf
+    - &exchange https://www.federalreserve.gov/RELEASES/g5a/20250106/
+  officialSourceUrls: *urls
+  lastCheckedAt: 2026-11-29
+  lastVerifiedAt: 2026-11-29
+levels: [S2, S3]
+funding: For engineering and natural sciences master's students, Government Scholarship pays full KRW 3,840,000 semester tuition plus a stipend above KRW 9,600,000 annually (stated as KRW 800,000 monthly). UNIST Scholarship pays above KRW 17,280,000 annually including tuition; students pay tuition first and advisors reimburse it during the semester. Subtracting two semesters leaves the same KRW 800,000 monthly minimum benchmark before unknown deductions. These are alternatives, not additive awards; actual laboratory support can be higher. Dormitory costs are paid by students. Exclusions include professional-special graduate schools, Management Engineering under these rates, students beyond the study period and specified outside scholarship recipients. The government listing warns that only one fifth of regular tuition is waived after the coursework period, with possible extra tuition.
+eligibleUniversities: [uni-ror-017cjz748]
+eligibleUniversitiesComplete: true
+eligibleFields: [Engineering and natural sciences, including Computer Science and Engineering and Artificial Intelligence; category and major restrictions apply]
+applicationMethod: automatic-consideration
+studyOptions:
+  - id: government-engineering-masters
+    degreeLevel: S2
+    destinationCountry: korea
+    subject: Computer Science
+    teachingLanguage: English
+    roundId: spring-2027-second
+    sourceUrl: *guide
+    findings: &terms
+      degreeLevel: &confirmed
+        result: pass
+        confidence: confirmed
+        sources: &admission [{ url: *guide, checkedAt: 2026-11-29 }]
+      destinationCountry: *confirmed
+      subject: *confirmed
+      teachingLanguage:
+        result: pass
+        confidence: confirmed
+        sources: [{ url: *listing, checkedAt: 2026-11-29 }]
+      nationality:
+        countries: [indonesia]
+        result: pass
+        confidence: assumed
+        assumption: The international guide lists no general nationality restriction for these Computer Science Government/UNIST categories; assume Indonesian applicants are included.
+        gap: Confirm the selected major and category. Korean-only semiconductor and employer-linked routes do not establish access to those separate routes.
+        sources: *admission
+      noPriorTies:
+        rule: The general master's route accepts a bachelor's degree or equivalent by the first day of class; an English test can meet the language requirement without a foreign degree.
+        result: pass
+        confidence: assumed
+        assumption: The general international route states no required prior third-country tie.
+        gap: Confirm department and category-specific terms; do not import employer or local-worker route conditions.
+        sources: *admission
+      attendance:
+        confidence: unknown
+        gap: The guide permits online or face-to-face interviews and departments notify applicants. It does not guarantee an applicant in Indonesia a remote interview. Online submission alone does not establish an entirely remote route.
+        sources: *admission
+      noDeparture:
+        confidence: unknown
+        gap: The guide and FAQ do not supply complete applicable scholarship regulations. No departure requirement was established, but incomplete sources do not establish checked silence or permission to stay.
+        sources:
+          - { url: *guide, checkedAt: 2026-11-29 }
+          - { url: https://admg-intl.unist.ac.kr/admg-eng/community/graduate_admissions.do?articleNo=308862&attachNo=593357&mode=download, checkedAt: 2026-11-29 }
+      fullFunding:
+        result: fail
+        confidence: confirmed
+        sources:
+          - { url: *guide, checkedAt: 2026-11-29 }
+          - { url: *budget, checkedAt: 2026-11-29 }
+          - { url: *exchange, checkedAt: 2026-11-29 }
+        assessment:
+          place: UNIST campus, Ulsan, South Korea
+          period: One minimum-funded month for spring 2027 engineering or natural sciences master's study, compared with the closest saved campus budget (2024)
+          currency: KRW
+          stipend: 800000
+          tuition: 0
+          tuitionWaiver: 0
+          housing: 272688
+          livingExcludingHousing: 654450
+          mandatoryFees: 0
+          taxes: 0
+          limits: Funding-policy rejection of the minimum benchmark only, not a guaranteed deficit. Normalize tuition to zero after Government support or UNIST reimbursement; UNIST requires upfront payment. Use the leaflet's lower USD 680 monthly total including USD 200 housing, converted at the 2024 annual average KRW 1,363.4381 per USD. Housing is counted once; the remaining USD 480 gives the other costs. The leaflet's components sum to at least USD 750, not USD 680; preserve that inconsistency and use the lower total conservatively. Historical exchange-student costs do not establish a precise 2027 graduate budget. Actual stipends, tax, required fees and costs vary or remain unknown; zero tax and extra fees are comparison assumptions. Extra tuition after the coursework period is outside this full-support comparison.
+  - id: unist-engineering-masters
+    degreeLevel: S2
+    destinationCountry: korea
+    subject: Computer Science
+    teachingLanguage: English
+    roundId: spring-2027-second
+    sourceUrl: *guide
+    findings: *terms
