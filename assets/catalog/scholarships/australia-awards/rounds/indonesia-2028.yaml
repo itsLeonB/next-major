@@ -1,0 +1,15 @@
+name: Indonesia awards for study commencing in 2028
+officialExistenceSources: &official
+  - https://www.australiaawardsindonesia.org/content/31/12/long-term-awards
+verification:
+  status: confirmed
+  sourceUrls: *official
+  officialSourceUrls: *official
+  lastCheckedAt: 2026-11-14
+  lastVerifiedAt: 2026-11-14
+applicationWindow:
+  opens: { date: 2027-02-01 }
+  closes: { date: 2027-04-28, time: '11:00', timeZone: Asia/Jakarta }
+studyIntake: '2028'
+eligibility: The saved official dates page confirms this intake and its application dates. A 2028 country profile, course conditions, test validity rules and living allowance rate were not verified. Do not copy the 2027 profile into this Round.
+selectionProcess: The page states selection takes at least four months after the deadline. It does not confirm every selection date or an unrestricted application route from abroad.

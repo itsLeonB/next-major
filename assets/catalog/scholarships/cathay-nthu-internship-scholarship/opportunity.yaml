@@ -1,0 +1,90 @@
+name: Cathay United Bank Internship Scholarship at NTHU
+primaryProvider: cathay-united-bank
+additionalProviders: [uni-ror-00zdnkx70]
+levels: [S2]
+destinations: [taiwan]
+destinationsComplete: true
+eligibleUniversities: [uni-ror-00zdnkx70]
+eligibleUniversitiesComplete: true
+website: &listing https://www.oga.nthu.edu.tw/TabContentView/49
+description: >-
+  NTHU lists Cathay United Bank's internship scholarship for international master's students. Submit a CV through the announcement link.
+  The English poster welcomes all majors, especially Business, STEM and Law, and offers possible conversion to employment based on internship performance.
+  Current dated application terms, Indonesian eligibility and English-taught technology coverage remain unchecked.
+funding: TWD 100,000 plus a conditional TWD 45,000 reward for passing the designated Mandarin test. NTHU's listing says 18 months; the undated English poster says one academic year. The applicable version is unresolved. Neither modeled duration meets the assessed NTHU stand-alone budget; wages, taxes and permission to combine awards are unknown.
+applicationMethod: separate-application
+verification:
+  status: conflicting
+  sourceUrls: &official
+    - *listing
+    - &poster https://oga.site.nthu.edu.tw/var/file/524/1524/img/Attachment2-EDM(Eng).png
+    - &costs https://anth.site.nthu.edu.tw/p/404-1394-300559.php?Lang=zh-tw
+    - &brochure https://oga.site.nthu.edu.tw/var/file/524/1524/img/4520/305594307.pdf
+  officialSourceUrls: *official
+  conflicts:
+    - field: funding
+      claims:
+        - sourceUrl: *listing
+          value: TWD 100,000 over 18 months plus a conditional TWD 45,000 Chinese-test reward.
+        - sourceUrl: *poster
+          value: TWD 100,000 for one academic year of internship plus a conditional TWD 45,000 Mandarin-test reward.
+  lastCheckedAt: 2026-12-03
+sharedFindings:
+  degreeLevel: &scope
+    confidence: confirmed
+    result: pass
+    sources: &terms [{ url: *listing, checkedAt: 2026-12-03 }, { url: *poster, checkedAt: 2026-12-03 }]
+  destinationCountry: *scope
+  nationality:
+    confidence: unknown
+    gap: NTHU describes international students, but full bank eligibility terms were not verified. Do not infer either an Indonesian route or an overseas-compatriot-only restriction.
+    sources: *terms
+  attendance:
+    confidence: unknown
+    gap: A CV submission route does not establish every application or interview step. Full bank terms and any enrolment or location conditions remain unconfirmed.
+    sources: *terms
+  noDeparture:
+    confidence: unknown
+    gap: Possible conversion to employment is not confirmation that no departure requirement applies. Complete bank terms were not reviewed and do not establish work rights.
+    sources: *terms
+studyOptions:
+  - id: nthu-listed-masters-package
+    degreeLevel: S2
+    destinationCountry: taiwan
+    sourceUrl: *listing
+    findings:
+      subject:
+        confidence: unknown
+        gap: The poster welcomes STEM and other majors, but an English-taught technology master's combination was not checked after the funding stop.
+        sources: *terms
+      teachingLanguage:
+        confidence: unknown
+        gap: The Mandarin-test reward does not establish the language of academic instruction or exclude English teaching.
+        sources: *terms
+      fullFunding:
+        confidence: confirmed
+        result: fail
+        sources:
+          - { url: *listing, checkedAt: 2026-12-03 }
+          - { url: *poster, checkedAt: 2026-12-03 }
+          - { url: *costs, checkedAt: 2026-12-03 }
+          - { url: *brochure, checkedAt: 2026-12-03 }
+        assessment:
+          place: NTHU, Hsinchu, Taiwan
+          period: Modeled 12 months, with a separate 18-month sensitivity; award and cost estimate years unresolved
+          currency: TWD
+          stipend: 145000
+          tuition: 66000
+          tuitionWaiver: 0
+          housing: 21840
+          livingExcludingHousing: 126000
+          mandatoryFees: 0
+          taxes: 0
+          limits: >-
+            Grant the full conditional language reward: TWD 145,000 still falls 68,840 below the 213,840 model.
+            Two low semester science tuition amounts of 33,000 and dorm charges of 10,920 combine with 12 months of itemised living and books at 10,500.
+            Rent appears once; do not also add the overlapping general living estimate. Dorm availability, summer rent and credit fees remain unknown.
+            An 18-month model gives 320,760, a 175,760 gap. One academic year is not necessarily 12 months; these are models of both disputed descriptions, not a resolved duration.
+            The 2027 brochure's Chinese and English fee-year labels differ. Zero fees and taxes omit unknown deductions and extra costs, not confirmed exemptions.
+            This is a funding-policy rejection of the assessed stand-alone package, not a shortfall proven for every recipient. Internship wages are unknown.
+            Hypothetical NTHU Category A support is a separate award; compatibility, selection and duration were not established and no combined funding is counted.

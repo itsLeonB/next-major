@@ -1,0 +1,106 @@
+name: CECI Engineering Consultants Scholarship
+primaryProvider: ceci
+levels: [S2]
+destinations: [taiwan]
+destinationsComplete: true
+website: &rules https://www.ad.ntust.edu.tw/wp-content/uploads/2026/09/台灣世曦公司獎學金辦法.pdf
+description: >-
+  CECI's company scholarship supports regular master's students in departments related to its business, excluding continuing-education and in-service courses.
+  Mail and email the application. Shortlisted applicants must attend an interview at the company in Taipei under the rules used in 2026.
+  Recipients must join the company after graduation or military service. Indonesian identity-document eligibility and English-taught technology coverage remain unchecked.
+  This is not CTCI, Sinotech or the separate CECI foundation's undergraduate award.
+funding: >-
+  The July 2025 general rules used for the 2026 call give TWD 50,000–100,000 per semester for at most four semesters, up to TWD 400,000.
+  The September 2026 company letter to NTNU Geography gives TWD 80,000 per semester for up to four semesters, within that range, not an award-wide replacement.
+  The superseded August 2023 rules gave TWD 50,000 per semester. The general 2026 maximum still falls below the assessed NYCU Civil Engineering budget; other institutions' costs are unknown.
+applicationMethod: separate-application
+verification:
+  status: unconfirmed
+  sourceUrls: &official
+    - *rules
+    - &ntust https://www.ad.ntust.edu.tw/3784-2/
+    - &nkust https://www.ce.nkust.edu.tw/scholarship_info.php?id=608
+    - &letter https://www.geo.ntnu.edu.tw/wp-content/uploads/2026/09/台灣世曦115年度獎學金.pdf
+    - &older https://ce.nycu.edu.tw/storage/civil_all/news/scholarship/-1693537515sKA8F.pdf
+    - &tuition https://aa.nycu.edu.tw/aa/ch/app/data/doc?detailNo=1508649597608660992&module=nycu0038&type=s
+    - &costs https://www.nycu.edu.tw/oia/en/app/artwebsite/view?id=793&module=artwebsite&serno=956748ed-280d-465c-a69e-c9ce53c2561e
+  officialSourceUrls: *official
+  lastCheckedAt: 2026-12-08
+sharedFindings:
+  degreeLevel: &scope
+    confidence: confirmed
+    result: pass
+    sources: &terms [{ url: *rules, checkedAt: 2026-12-08 }]
+  destinationCountry: *scope
+  nationality:
+    confidence: unknown
+    gap: The rules do not state a citizenship restriction, but the application and contract require national identity-card details or copies. No substitute-document route for Indonesians was checked. Current enrolment alone is not a required prior foreign tie.
+    sources: *terms
+  attendance:
+    confidence: confirmed
+    result: fail
+    steps:
+      - { name: Mail and email application, presence: remote }
+      - { name: Shortlisted interview at the company in Taipei, presence: [taiwan] }
+    sources: *terms
+  noDeparture:
+    confidence: unknown
+    gap: Join the company within two months after graduation or military service. Each payment requires six months of service, up to two years. This is an employment duty, not a proven return-home rule; work location and complete post-study conditions remain unchecked. No work rights follow from the scholarship.
+    sources: *terms
+studyOptions:
+  - id: nycu-civil-engineering-2026
+    roundId: '2026'
+    degreeLevel: S2
+    destinationCountry: taiwan
+    subject: Civil Engineering
+    sourceUrl: *rules
+    pastTerms: &past
+      year: 2026
+      assumption: The saved 2026 call uses the July 2025 company rules, not a confirmed later call.
+      gap: Check any later call, allocation and interview exceptions separately.
+      sources: *terms
+    findings:
+      subject:
+        confidence: unknown
+        gap: NYCU Civil Engineering is the assessed cost route; the department and thesis must fit company business. No named English-taught degree was verified.
+        sources: [{ url: *rules, checkedAt: 2026-12-08 }, { url: *older, checkedAt: 2026-12-08 }]
+      teachingLanguage:
+        confidence: unknown
+        gap: An English proficiency test does not establish English-medium study. Screening stopped after the location failure.
+        sources: *terms
+      fullFunding:
+        confidence: confirmed
+        result: fail
+        sources:
+          - { url: *rules, checkedAt: 2026-12-08 }
+          - { url: *tuition, checkedAt: 2026-12-08 }
+          - { url: *costs, checkedAt: 2026-12-08 }
+        assessment:
+          place: NYCU Chiaotung campus, Civil Engineering, Taiwan
+          period: One semester at 2026 tuition and November 2025 living-cost estimates
+          currency: TWD
+          stipend: 100000
+          tuition: 41250
+          tuitionWaiver: 0
+          housing: 8000
+          livingExcludingHousing: 55000
+          mandatoryFees: 0
+          taxes: 0
+          limits: >-
+            At the general ceiling, TWD 104,250 in estimated tuition, rent and living costs exceeds TWD 100,000 by 4,250.
+            Halve annual living costs of 110,000; count rent once and assume a low-cost dormitory place is available.
+            The high core estimate is 136,750. Four semesters cost 417,000–547,000 against at most 400,000 support.
+            NTNU's 80,000 letter amount is not confirmed for NYCU; do not substitute it for NYCU's unknown allocation.
+            Zero fees and taxes omit unknown deductions and extra costs. Insurance, books and facilities would raise the estimate.
+            This is a funding-policy rejection for the assessed route, not proof of every recipient's spending or a shortfall at all universities. No second award is counted.
+  - id: company-related-masters-2026
+    roundId: '2026'
+    degreeLevel: S2
+    destinationCountry: taiwan
+    sourceUrl: *rules
+    pastTerms: *past
+    findings:
+      fullFunding:
+        confidence: unknown
+        gap: Check the actual semester allocation, tuition, housing, living costs, fees and taxes at the chosen department. NTNU Geography's 80,000 lies within the general range, but does not set other universities' amounts. Do not apply the NYCU budget everywhere.
+        sources: [{ url: *rules, checkedAt: 2026-12-08 }, { url: *letter, checkedAt: 2026-12-08 }]

@@ -1,0 +1,112 @@
+name: ASE Environmental Thesis Award
+primaryProvider: ase-environment
+levels: [S2, S3]
+destinations: [taiwan]
+destinationsComplete: true
+website: &notice https://ce.nycu.edu.tw/en/posts/981
+description: >-
+  The 13th award supports environmental theses by master's and doctoral students enrolled at Taiwan universities in 2026–27 and graduating by 31 August 2027.
+  Topics include green energy, wastewater, remediation, ecology and environmental policy or law. Submit an online form and mail documents to the foundation.
+  Indonesian access and English-taught technology coverage remain unchecked.
+funding: Master's prizes are TWD 10,000 after stage one and TWD 40,000 after stage two, before tax. Doctoral prizes are TWD 10,000 and TWD 70,000. Even treating both master's prizes as cumulative, TWD 50,000 falls below the assessed NYCU Civil Engineering semester budget, not necessarily every university's costs.
+applicationMethod: separate-application
+verification:
+  status: unconfirmed
+  sourceUrls: &official
+    - *notice
+    - &rules https://ce.nycu.edu.tw/storage/civil_all/2026/09-12/-1788487795JcU0k.pdf
+    - &tuition https://aa.nycu.edu.tw/aa/ch/app/data/doc?detailNo=1508649597608660992&module=nycu0038&type=s
+    - &costs https://www.nycu.edu.tw/oia/en/app/artwebsite/view?id=793&module=artwebsite&serno=956748ed-280d-465c-a69e-c9ce53c2561e
+  officialSourceUrls: *official
+  lastCheckedAt: 2026-12-07
+sharedFindings:
+  degreeLevel: &scope
+    confidence: confirmed
+    result: pass
+    sources: &terms [{ url: *rules, checkedAt: 2026-12-07 }]
+  destinationCountry: *scope
+  nationality:
+    confidence: unknown
+    gap: Taiwan university enrolment is required. Citizenship and any other application routes were not checked after the funding stop; enrolment does not itself establish a prior foreign tie.
+    sources: *terms
+  attendance:
+    confidence: unknown
+    gap: The first stage uses an online form and mailed documents. All selection steps and physical attendance requirements remain unchecked.
+    sources: *terms
+  noDeparture:
+    confidence: unknown
+    gap: Post-study conditions were not checked after the route-level funding stop. Do not infer permission to stay or work.
+    sources: *terms
+studyOptions:
+  - id: nycu-civil-engineering-13th
+    roundId: 13th-2026
+    degreeLevel: S2
+    destinationCountry: taiwan
+    studyMode: research
+    subject: Civil Engineering
+    sourceUrl: *notice
+    pastTerms: &past
+      year: 2026
+      assumption: This is the saved 13th call, not confirmation of a later award.
+      gap: Check later calls separately.
+      sources: *terms
+    findings:
+      studyMode: *scope
+      subject:
+        confidence: unknown
+        gap: NYCU Civil Engineering advertises the award, but the thesis must fit the environmental topics. No named English-taught course was verified.
+        sources: [{ url: *notice, checkedAt: 2026-12-07 }, { url: *rules, checkedAt: 2026-12-07 }]
+      teachingLanguage:
+        confidence: unknown
+        gap: The saved screening did not verify English instruction at NYCU Civil Engineering.
+        sources: *terms
+      fullFunding:
+        confidence: confirmed
+        result: fail
+        sources:
+          - { url: *rules, checkedAt: 2026-12-07 }
+          - { url: *tuition, checkedAt: 2026-12-07 }
+          - { url: *costs, checkedAt: 2026-12-07 }
+        assessment:
+          place: NYCU Chiaotung campus, Civil Engineering, Taiwan
+          period: One semester at 2026 tuition and closest saved living-cost estimates
+          currency: TWD
+          stipend: 50000
+          tuition: 41250
+          tuitionWaiver: 0
+          housing: 8000
+          livingExcludingHousing: 55000
+          mandatoryFees: 0
+          taxes: 0
+          limits: >-
+            Compare the entire optimistic cumulative prize with only one semester: TWD 104,250 costs exceed TWD 50,000 by 54,250.
+            Halve the TWD 110,000 annual living estimate and count rent once, separately from living costs. Dormitory availability is not guaranteed.
+            The OIA estimate was last dated November 2025; tuition is for 2026. Costs vary and are not guaranteed charges.
+            Zero fees and taxes omit unknown extra costs; prizes are subject to withholding. Books, insurance and facilities would add costs.
+            This funding-policy rejection applies to the assessed route, not all universities, recipients or combined awards.
+  - id: environmental-masters-13th
+    roundId: 13th-2026
+    degreeLevel: S2
+    destinationCountry: taiwan
+    studyMode: research
+    sourceUrl: *rules
+    pastTerms: *past
+    findings:
+      studyMode: *scope
+      fullFunding:
+        confidence: unknown
+        gap: Compare the one-time master's prizes with the chosen university's full study costs. The NYCU budget does not establish a shortfall everywhere.
+        sources: *terms
+  - id: environmental-doctorates-13th
+    roundId: 13th-2026
+    degreeLevel: S3
+    destinationCountry: taiwan
+    studyMode: research
+    sourceUrl: *rules
+    pastTerms: *past
+    findings:
+      studyMode: *scope
+      fullFunding:
+        confidence: unknown
+        gap: No doctoral cost comparison was completed. Do not reuse the master's prize or budget conclusion.
+        sources: *terms

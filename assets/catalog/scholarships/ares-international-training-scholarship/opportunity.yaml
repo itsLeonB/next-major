@@ -1,0 +1,70 @@
+name: ARES International Training Scholarships
+primaryProvider: ares
+levels: [S1, S2]
+destinations: [belgium]
+destinationsComplete: true
+website: &page https://www.ares-ac.be/en/international-training-scholarships-2027-2028
+description: >-
+  The 2027–2028 call funds one listed specialised bachelor's or master's course in Belgium.
+  Indonesian applicants can qualify while residing and working in Indonesia, with at least two years of relevant professional experience.
+  Apply through GIRAF. The listed cybersecurity course is a continuing-education certificate, not a master's.
+  English-taught technology master's coverage remains unconfirmed; the saved research stop did not establish an award-wide failure.
+funding: Tuition, subsistence, travel, visa-related costs and insurance under the 2027–2028 terms. The monthly subsistence amount is unknown. No separate housing benefit or full local budget was established.
+applicationMethod: separate-application
+verification:
+  status: unconfirmed
+  sourceUrls: &official
+    - *page
+    - &call https://www.ares-ac.be/sites/default/files/2026-08/fi-2027-2028_document-d-appel-en-vf_2.pdf
+    - &certificate https://www.ares-ac.be/fr/certificat-en-operations-de-cybersecurite-et-gouvernance-des-risques
+  officialSourceUrls: *official
+  lastCheckedAt: 2026-12-17
+sharedFindings:
+  degreeLevel: &scope
+    confidence: confirmed
+    result: pass
+    sources: &terms [{ url: *page, checkedAt: 2026-12-17 }, { url: *call, checkedAt: 2026-12-17 }]
+  destinationCountry: *scope
+  nationality:
+    confidence: confirmed
+    result: pass
+    countries: [benin, bolivia, burkinafaso, burundi, cambodia, cameroon, cuba, congokinshasa, ecuador, ethiopia, haiti, indonesia, cotedivoire, kenya, madagascar, mali, morocco, mozambique, nepal, niger, palestinianterritories, peru, philippines, guinea, rwanda, senegal, southafrica, tanzania, tunisia, uganda, vietnam, zimbabwe]
+    sources: *terms
+  residence: &ties
+    confidence: confirmed
+    result: pass
+    rule: Permanent residence and work in an eligible country are required. Indonesia qualifies; no foreign residence or degree is required for this route.
+    sources: *terms
+  noPriorTies: *ties
+  attendance:
+    confidence: unknown
+    gap: GIRAF submission is online, but all selection steps and course-specific requirements were not checked. Online submission alone does not establish that every step is available from Indonesia.
+    sources: *terms
+  noDeparture:
+    confidence: unknown
+    gap: The call requires an employer re-employment commitment and return guarantees in selection. Whether the signed award imposes a binding departure duty remains unresolved. Do not infer permission to stay or work.
+    sources: *terms
+studyOptions:
+  - id: specialised-masters-2027-2028
+    roundId: '2027-2028'
+    degreeLevel: S2
+    destinationCountry: belgium
+    sourceUrl: *page
+    findings:
+      subject:
+        confidence: unknown
+        gap: None of the eight listed master's titles clearly establishes technology coverage. Curricula were not fully checked. Cybersecurity is a six-month certificate, not an eligible master's Study Option.
+        sources: [{ url: *page, checkedAt: 2026-12-17 }, { url: *certificate, checkedAt: 2026-12-17 }]
+      teachingLanguage:
+        confidence: unknown
+        gap: Applicants must know the course language. English titles for economics and microfinance do not confirm an English-taught technology combination.
+        sources: *terms
+      fullFunding:
+        confidence: unknown
+        gap: The call describes a monthly package for 12 months plus a reduced thirteenth month, without an amount. Check the stipend, housing, living costs, fees, taxes and actual study period before claiming Full Funding.
+        sources: *terms
+  - id: specialised-bachelors-2027-2028
+    roundId: '2027-2028'
+    degreeLevel: S1
+    destinationCountry: belgium
+    sourceUrl: *page
