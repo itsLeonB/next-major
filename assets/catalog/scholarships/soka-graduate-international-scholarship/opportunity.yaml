@@ -1,0 +1,74 @@
+name: Soka University Graduate School Scholarship for International Students
+primaryProvider: uni-soka
+eligibleUniversities: [uni-soka]
+eligibleUniversitiesComplete: true
+destinations: [japan]
+destinationsComplete: true
+levels: [S2, S3]
+website: &english https://www.soka.ac.jp/en/grad-eng/eng_scholarship/
+description: These terms cover Science and Engineering, not every Soka graduate school. Selection uses high entrance examination scores, international admission eligibility and a scholarship request with the eligible examination application. The September 2027 master’s quota is filled, so no master’s scholarship selection will take place for that entry. One doctoral place remains in the saved notice. The Japanese page says earlier international fee waivers, Makiguchi international scholarships and TA/RA support merged into this scheme from 2025; their separate availability on the English page remains unclear.
+funding: JPY 600,000 a year for up to two master’s years, or JPY 500,000 a year for up to three doctoral years. Payments follow enrollment and required procedures, in spring and autumn installments. They cannot pay enrollment-procedure fees. The stand-alone master’s award falls JPY 300,000 below the 2027 annual tuition and practical fees before admission and living costs. Do not add older schemes to this award.
+applicationMethod: separate-application
+verification:
+  status: unconfirmed
+  sourceUrls: &official
+    - *english
+    - &japanese https://www.soka.ac.jp/grad-eng/scholarship/
+    - &fees https://www.soka.ac.jp/campuslife/fees/
+  officialSourceUrls: *official
+  lastCheckedAt: 2026-12-17
+sharedFindings:
+  degreeLevel: &study
+    confidence: confirmed
+    result: pass
+    sources: &terms
+      - { url: *english, checkedAt: 2026-12-17 }
+      - { url: *japanese, checkedAt: 2026-12-17 }
+  destinationCountry: *study
+  nationality:
+    confidence: unknown
+    gap: International admission eligibility is required. Indonesian citizenship rules and entrance-examination qualifications were not checked after the funding screen.
+    sources: *terms
+  attendance:
+    confidence: unknown
+    gap: Scholarship selection uses international spring-entry examinations, with autumn selection only for remaining places. Internal, general and working-adult or returnee examinations do not qualify. Examination attendance and any other required travel were not checked.
+    sources: *terms
+  noDeparture:
+    confidence: unknown
+    gap: Applicable departure and signed award terms were not checked. Do not infer permission to stay or work.
+    sources: *terms
+studyOptions:
+  - id: science-engineering-masters
+    degreeLevel: S2
+    destinationCountry: japan
+    sourceUrl: *japanese
+    findings:
+      fullFunding:
+        confidence: confirmed
+        result: fail
+        assessment:
+          place: Soka University, Japan, Science and Engineering master’s
+          period: One year using 2027-entry fees and the annual master’s award
+          currency: JPY
+          stipend: 600000
+          tuition: 790000
+          tuitionWaiver: 0
+          mandatoryFees: 110000
+          housing: 0
+          livingExcludingHousing: 0
+          taxes: 0
+          limits: JPY 790,000 tuition plus JPY 110,000 practical fees exceeds the award by JPY 300,000 before living costs. Zero housing, living and tax entries omit unknown expenses; they do not mean those costs are free. The separate JPY 200,000 admission fee and any exemption need an individual check. This comparison replaces the older 2024 fee estimate, not the award amount. The master’s quota for September 2027 is filled. No combined funding or other school is assessed.
+        sources:
+          - { url: *english, checkedAt: 2026-12-17 }
+          - { url: *japanese, checkedAt: 2026-12-17 }
+          - { url: *fees, checkedAt: 2026-12-17 }
+  - id: science-engineering-doctorate
+    degreeLevel: S3
+    destinationCountry: japan
+    roundId: september-2027
+    sourceUrl: *english
+    findings:
+      fullFunding:
+        confidence: unknown
+        gap: The annual doctoral award is JPY 500,000 for up to three years. No doctoral housing, living, fees and tax comparison was completed.
+        sources: *terms
