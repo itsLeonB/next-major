@@ -1,0 +1,10 @@
+name: PhD fellowships 2027/28
+officialExistenceSources: &sources [https://cerg1.ugc.edu.hk/hkpfs/index.html]
+verification:
+  status: confirmed
+  sourceUrls: *sources
+  officialSourceUrls: *sources
+  lastCheckedAt: 2026-12-10
+eligibility: Apply for admission as a new full-time PhD student at one of the eight participating universities.
+funding: The Council announces 400 fellowships. It quotes stipend and travel amounts for 2026/27 only.
+selectionProcess: Two panels review shortlisted applications by field. Academic excellence comes first. Panels also consider research potential, communication, interpersonal skills and leadership.
