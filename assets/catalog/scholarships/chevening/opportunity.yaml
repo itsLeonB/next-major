@@ -2,7 +2,7 @@ name: Chevening Scholarship
 primaryProvider: fcdo
 destinations:
   - uk
-description: UK government scholarships for a fully funded one-year master's degree in the UK, focused on leadership and impact.
+description: UK government scholarships for a fully funded one-year master's degree in the UK, focused on leadership and impact. Scholars must return home for at least two years after the award. The 2027–28 Indonesia call is closed; full and part awards differ. Greenwich’s September full-time MSc Computer Science is a supported course-eligibility assumption, not a confirmed placement or funding guarantee.
 website: https://www.chevening.org/scholarship/indonesia/
 levels:
   - S2
@@ -14,8 +14,120 @@ verification:
   sourceUrls:
     - https://www.chevening.org/scholarships/
     - https://www.chevening.org/scholarship/indonesia/
+    - &return https://www.chevening.org/faqs/can-i-apply-for-the-graduate-route-visa-and-stay-in-the-uk-at-the-end-of-my-course/
+    - &terms https://www.chevening.org/wp-content/uploads/2026/08/Terms-Conditions-Scholarships_-August-2026-1.pdf
+    - &eligibility https://www.chevening.org/resource-hub/guidance/eligibility/
+    - &online https://www.chevening.org/resource-hub/guidance/online-application-system/
+    - &timeline https://www.chevening.org/scholarships/application-timeline/
+    - &courses https://www.chevening.org/resource-hub/guidance/courses/
+    - &benefits https://www.chevening.org/faqs/what-does-a-chevening-scholarship-cover/
+    - &finances https://www.chevening.org/resource-hub/scholar-support/finances/
+    - &greenwich https://www.gre.ac.uk/postgraduate-courses/engsci/computer-science-msc/2027
+    - &finder https://www.postgrad.com/search/chevening/?q=Greenwich
+    - &partner https://www.chevening.org/partners/university-of-greenwich/
   officialSourceUrls:
     - https://www.chevening.org/scholarships/
     - https://www.chevening.org/scholarship/indonesia/
+    - *return
+    - *terms
+    - *eligibility
+    - *online
+    - *timeline
+    - *courses
+    - *benefits
+    - *finances
+    - *greenwich
+    - *partner
   lastCheckedAt: '2026-12-24'
   lastVerifiedAt: '2026-12-24'
+degreePrograms: [university-of-greenwich-msc-computer-science]
+eligibleUniversities: [uni-greenwich]
+eligibleUniversitiesComplete: false
+sharedFindings:
+  noDeparture:
+    result: fail
+    confidence: confirmed
+    terms: mandatory
+    sources:
+      - { url: *return, checkedAt: 2026-11-16 }
+      - { url: *terms, checkedAt: 2026-11-09 }
+  nationality:
+    result: pass
+    confidence: confirmed
+    countries: [indonesia]
+    sources:
+      - { url: https://www.chevening.org/scholarship/indonesia/, checkedAt: 2026-11-14 }
+      - { url: *eligibility, checkedAt: 2026-11-14 }
+  noPriorTies:
+    result: pass
+    confidence: confirmed
+    rule: The standard Indonesia route does not require prior foreign citizenship, residence or a foreign degree. Other eligibility gates still apply, including 2,800 hours of work after undergraduate study and exclusions for British citizenship and prior UK government-funded study.
+    sources: [{ url: *eligibility, checkedAt: 2026-11-14 }]
+  residence:
+    confidence: unknown
+    gap: Applicants for ODA-country awards must reside in an ODA-eligible country and cannot reside in the UK. Do not treat citizenship or physical application location as proof of legal residence; eligibility from each country abroad needs a separate check.
+    sources: [{ url: *eligibility, checkedAt: 2026-11-14 }]
+  attendance:
+    confidence: unknown
+    gap: The application is online, but shortlisted applicants attend embassy or high commission interviews and scholars must attend a home-country pre-departure briefing. The saved evidence does not settle interview venue or mode for every applicant abroad. Do not promise an entirely remote route.
+    sources:
+      - { url: *online, checkedAt: 2026-11-09 }
+      - { url: *timeline, checkedAt: 2026-11-14 }
+      - { url: *courses, checkedAt: 2026-11-14 }
+  fullFunding:
+    confidence: unknown
+    gap: Full awards normally pay tuition and a stipend for accommodation and living costs; part awards may pay tuition only or stipend and allowances only. The 2027–28 stipend amount and paid dates are unknown. Greenwich’s 20% tuition contribution is unconfirmed; a missing contribution can require a course change or personal payment. The MBA cap is GBP 22,000. No same-period budget proves Full Funding for this course. The scheme’s Full funding label does not establish Full Funding for every award.
+    sources:
+      - { url: *benefits, checkedAt: 2026-11-14 }
+      - { url: *terms, checkedAt: 2026-11-09 }
+      - { url: *courses, checkedAt: 2026-11-14 }
+      - { url: *finances, checkedAt: 2026-11-13 }
+studyOptions:
+  - id: indonesia-taught-masters-2027-28
+    degreeLevel: S2
+    destinationCountry: uk
+    studyMode: coursework
+    roundId: 2027-28
+    routeId: indonesia
+    sourceUrl: *courses
+    findings:
+      degreeLevel: &courseRule
+        result: pass
+        confidence: confirmed
+        sources: [{ url: *courses, checkedAt: 2026-11-14 }]
+      destinationCountry: *courseRule
+      studyMode: *courseRule
+  - id: greenwich-computer-science-september-2027
+    degreeProgramId: university-of-greenwich-msc-computer-science
+    degreeLevel: S2
+    destinationCountry: uk
+    studyMode: coursework
+    subject: Computer Science
+    teachingLanguage: English (assumed for UK study)
+    roundId: 2027-28
+    routeId: indonesia
+    sourceUrl: *greenwich
+    findings:
+      degreeLevel: *courseRule
+      destinationCountry: *courseRule
+      studyMode: *courseRule
+      subject:
+        result: pass
+        confidence: confirmed
+        sources: [{ url: *greenwich, checkedAt: 2026-11-14 }]
+      degreeProgramId:
+        result: pass
+        confidence: assumed
+        assumption: The September one-year full-time taught MSc Computer Science meets the published Chevening course rules and appears in its linked finder. This concerns the standard Indonesia award, not Greenwich’s separate country-specific partner awards.
+        gap: The finder gives no intake year. Chevening must confirm final course eligibility for 2027–28. January starts and part-time study are excluded; Greenwich’s tuition contribution is unconfirmed.
+        sources:
+          - { url: *greenwich, checkedAt: 2026-11-14 }
+          - { url: *finder, checkedAt: 2026-11-14 }
+          - { url: *courses, checkedAt: 2026-11-14 }
+          - { url: *partner, checkedAt: 2026-11-13 }
+      teachingLanguage:
+        result: pass
+        confidence: assumed
+        assumption: The pinned screening rules assume English teaching for this UK course; no contrary course rule was found.
+        gap: Confirm the course teaching language directly. The saved evidence supports assumed, not verified, English instruction.
+        sources: [{ url: *greenwich, checkedAt: 2026-11-14 }]

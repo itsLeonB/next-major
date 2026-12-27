@@ -1,0 +1,35 @@
+name: AC Best Student Award
+primaryProvider: uni-city-university-hong-kong-cityuhk
+levels: [S1]
+destinations: [hongkong]
+destinationsComplete: true
+eligibleUniversities: [uni-city-university-hong-kong-cityuhk]
+eligibleUniversitiesComplete: true
+website: &department https://www.cb.cityu.edu.hk/ac/programmes/List%20of%20Scholarship/List%20of%20Scholarship/
+description: CityUHK’s Department of Accountancy Best Student Award is for bachelor’s students only in the 2026/27 list (SFA 550), not master’s students. Academic units nominate students in July or August 2027. Later terms and other eligibility rules remain unknown.
+funding: Amount, duration and coverage unknown.
+applicationMethod: nomination
+verification:
+  status: confirmed
+  sourceUrls: &sources
+    - *department
+    - &list https://www.cityu.edu.hk/sds/-/media/project/cityuhk/admin-department/sds/files/slr/scholarship/scholarship_internship_list_2026.pdf?rev=bc24d0e5d3f945f0a8f539ee222c0a9f
+  officialSourceUrls: *sources
+  lastCheckedAt: 2026-12-11
+  lastVerifiedAt: 2026-12-11
+studyOptions:
+  - id: bachelor-2026-27
+    degreeLevel: S1
+    destinationCountry: hongkong
+    roundId: 2026-27
+    sourceUrl: *list
+    findings:
+      degreeLevel: &confirmed
+        result: pass
+        confidence: confirmed
+        sources: [{ url: *list, checkedAt: 2026-12-11 }]
+      destinationCountry: *confirmed
+      fullFunding:
+        confidence: unknown
+        gap: No award amount or coverage supports a comparison with tuition, fees, taxes, housing and living costs for the same period. Other awards cannot fill this evidence gap.
+        sources: [{ url: *list, checkedAt: 2026-12-11 }]
