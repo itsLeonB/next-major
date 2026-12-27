@@ -1,0 +1,77 @@
+name: Khazanah Asia Scholarship – XL Axiata
+primaryProvider: yayasan-khazanah
+levels: [S2]
+destinations: [malaysia]
+eligibleNationalities: [indonesia]
+eligibleUniversities: [uni-universiti-malaya-um, uni-ror-00bw8d226, uni-ror-02e91jd64, uni-ror-02rgb2k63, uni-ror-026w31v75]
+eligibleFields: [Business Administration, Management, Marketing, Data Communications and Networking, Telecommunications Engineering]
+website: &report https://jakartakita.com/2016/12/01/xl-tawarkan-beasiswa-s2-di-perguruan-tinggi-malaysia/
+description: >-
+  For 2017, Indonesian applicants emailed a CV to XL by 11 December 2016. The report lists a maximum age of 27, a bachelor's GPA of at least 3.50, English proficiency, leadership, extracurricular or social activity and good health.
+  INDBeasiswa reports that XL staff and their families could not apply. It lists information technology among the fields.
+  Hasanuddin's undated notice lists the fields shown here and an age limit of 35. Check the intake before relying on either limit or the field list.
+funding: Reports list tuition, living support and training. One lists accommodation without a duration. Another specifies housing for development activities, not necessarily throughout study.
+applicationMethod: separate-application
+verification:
+  status: unconfirmed
+  sourceUrls:
+    - *report
+    - &notice https://fikp.unhas.ac.id/the-khazanah-asia-scholarship-in-collaboration-with-bank-cimb-niaga-and-xl-axiata/
+    - &terms https://indbeasiswa.com/beasiswa-s2-di-malaysia-xl-khazanah/
+    - &bulletin https://www.yayasankhazanah.com.my/clients/asset_5D8023D9-86C9-4871-A576-2A8754316676/contentms/img/documents/publications/yk-link-bumper/yk-link-bumper-issue-2017.pdf
+  officialSourceUrls: [*bulletin]
+  lastCheckedAt: 2026-12-16
+studyOptions:
+  - id: xl-masters-2017
+    degreeLevel: S2
+    destinationCountry: malaysia
+    sourceUrl: *report
+    pastTerms:
+      year: 2017
+      assumption: The report on the 2017 intake is the latest dated account of XL selection here.
+      gap: Confirm whether XL still accepts applications and which fields and universities qualify.
+      sources: &sources [{ url: *report, checkedAt: 2026-12-16 }]
+    findings:
+      degreeLevel: &pass { result: pass, confidence: confirmed, sources: *sources }
+      destinationCountry: *pass
+      nationality: { countries: [indonesia], result: pass, confidence: confirmed, sources: *sources }
+      noPriorTies:
+        confidence: confirmed
+        result: pass
+        rule: The published requirements for Indonesian graduates list no prior ties abroad.
+        sources:
+          - { url: *report, checkedAt: 2026-12-16 }
+          - { url: *notice, checkedAt: 2026-12-16 }
+      attendance:
+        confidence: assumed
+        result: pass
+        steps:
+          - { name: CV and first test, presence: remote }
+          - { name: Further tests, presence: [indonesia] }
+          - { name: Task and interview, presence: [indonesia] }
+        assumption: Email submission and an online first test for Indonesian applicants suggest they could finish selection in Indonesia.
+        gap: Check where XL held the later tests, task and interview. The reports do not say.
+        sources: &reports
+          - { url: *report, checkedAt: 2026-12-16 }
+          - { url: *terms, checkedAt: 2026-12-16 }
+      residence:
+        confidence: assumed
+        result: pass
+        rule: XL invited Indonesian citizens and accepted CVs by email.
+        assumption: The reported eligibility criteria and remote first steps suggest no separate legal residence requirement.
+        gap: Check the complete XL application form for residence restrictions.
+        sources: *reports
+      teachingLanguage:
+        confidence: unknown
+        gap: An English requirement does not confirm teaching in English for the listed fields.
+        sources: [{ url: *notice, checkedAt: 2026-12-16 }]
+      fullFunding:
+        confidence: unknown
+        gap: Check study housing, tuition limits, allowance amounts, taxes, fees and a local budget for the same period.
+        sources: *reports
+      noDeparture:
+        confidence: unknown
+        gap: The foundation describes return after graduation. XL expressed hope that scholars would return. Neither establishes a binding XL requirement without the agreement.
+        sources:
+          - { url: *bulletin, checkedAt: 2026-12-16 }
+          - { url: *report, checkedAt: 2026-12-16 }
