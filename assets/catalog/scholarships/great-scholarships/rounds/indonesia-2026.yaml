@@ -1,0 +1,88 @@
+name: 2026 entry for Indonesian applicants
+officialExistenceSources: &sources
+  - &southampton https://www.southampton.ac.uk/study/fees-funding/international/scholarships/great-scholarships-indonesia
+  - &york https://www.york.ac.uk/study/international/fees-funding/great-scholarships/
+  - &soas https://www.soas.ac.uk/study/student-life/finance/scholarships/soas-great-scholarships-indonesia-and-pakistan
+  - &nottingham https://www.nottingham.ac.uk/pgstudy/funding/great-scholarships
+  - &anglia-ruskin https://www.aru.ac.uk/international/international-scholarships/great-scholarship
+  - &birkbeck https://www.bbk.ac.uk/international/finance/great-scholarship-indonesia
+  - &robert-gordon https://www.rgu.ac.uk/study/finance-funding/funding-and-scholarships/great-scholarship
+verification:
+  status: confirmed
+  sourceUrls: *sources
+  officialSourceUrls: *sources
+  lastCheckedAt: 2026-09-11
+  lastVerifiedAt: 2026-09-11
+eligibility: Check the university’s requirements for Indonesian applicants. Southampton and York require an Indonesian passport, permanent residence in Indonesia, a course offer and proof of English by the scholarship deadline.
+funding: Southampton reduces tuition by GBP 10,000. York deducts at least GBP 10,000 from tuition. See the other university routes for their terms.
+routes:
+  - id: southampton
+    name: University of Southampton
+    requirements: Apply for a one-year in-person master’s and complete the expression of interest. Meet all offer conditions by 30 June.
+    deadline: { date: 2026-04-30, time: '17:00', timeZone: Europe/London }
+    verification:
+      status: confirmed
+      sourceUrls: [*southampton]
+      officialSourceUrls: [*southampton]
+      lastCheckedAt: 2026-09-11
+      lastVerifiedAt: 2026-09-11
+  - id: york
+    name: University of York
+    requirements: >-
+      One Indonesian place. New overseas fee payers apply online for a one-year full-time taught course.
+      York excludes medical school, pathway and distance courses, full sponsorship and full tuition scholarships.
+    deadline: { date: 2026-05-11, time: '23:59', timeZone: Europe/London }
+    verification:
+      status: confirmed
+      sourceUrls: [*york]
+      officialSourceUrls: [*york]
+      lastCheckedAt: 2026-09-11
+      lastVerifiedAt: 2026-09-11
+  - id: soas
+    name: SOAS University of London
+    requirements: Indonesian passport, overseas fees and a confirmed offer for a one-year full-time taught course on campus starting September 2026. GBP 10,000 fee waiver.
+    deadline: { date: 2026-05-24, time: '23:59', timeZone: Europe/London }
+    verification:
+      status: confirmed
+      sourceUrls: [*soas]
+      officialSourceUrls: [*soas]
+      lastCheckedAt: 2026-09-11
+      lastVerifiedAt: 2026-09-11
+  - id: nottingham
+    name: University of Nottingham
+    requirements: One place for an Indonesian national and resident with an offer for an eligible full-time master’s at a UK campus in September 2026. Excludes MRes. At least GBP 10,000 off tuition.
+    deadline: { date: 2026-05-05, time: '17:00', timeZone: GMT }
+    verification:
+      status: confirmed
+      sourceUrls: [*nottingham]
+      officialSourceUrls: [*nottingham]
+      lastCheckedAt: 2026-09-11
+      lastVerifiedAt: 2026-09-11
+  - id: anglia-ruskin
+    name: Anglia Ruskin University
+    requirements: One place for an Indonesian passport holder on a full-time master’s. GBP 10,000 off tuition. No other scholarships or discounts. Applications closed.
+    verification:
+      status: confirmed
+      sourceUrls: [*anglia-ruskin]
+      officialSourceUrls: [*anglia-ruskin]
+      lastCheckedAt: 2026-09-11
+      lastVerifiedAt: 2026-09-11
+  - id: birkbeck
+    name: Birkbeck, University of London
+    requirements: One place for an Indonesian passport holder permanently resident in Indonesia with an autumn 2026 full-time taught master’s offer. Check the eight course exclusions. GBP 10,000 off first-year tuition. No other Birkbeck scholarships.
+    deadline: { date: 2026-06-07, time: '23:59', timeZone: GMT }
+    verification:
+      status: confirmed
+      sourceUrls: [*birkbeck]
+      officialSourceUrls: [*birkbeck]
+      lastCheckedAt: 2026-09-11
+      lastVerifiedAt: 2026-09-11
+  - id: robert-gordon
+    name: Robert Gordon University
+    requirements: Two GBP 10,000 awards across Indonesia and Pakistan for full-time postgraduate study on campus. The university closed applications for September 2026.
+    verification:
+      status: confirmed
+      sourceUrls: [*robert-gordon]
+      officialSourceUrls: [*robert-gordon]
+      lastCheckedAt: 2026-09-11
+      lastVerifiedAt: 2026-09-11

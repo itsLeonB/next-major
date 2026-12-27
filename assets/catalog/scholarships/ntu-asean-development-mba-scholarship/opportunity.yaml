@@ -1,0 +1,62 @@
+name: ASEAN Development Scholarship for the Nanyang MBA
+primaryProvider: ntu-university
+levels: [S2]
+destinations: [singapore]
+destinationsComplete: true
+eligibleUniversities: [ntu-university]
+eligibleUniversitiesComplete: true
+eligibleFields: [Full-time Nanyang MBA]
+eligibleNationalities: [brunei, cambodia, indonesia, laos, malaysia, myanmarburma, philippines, thailand, vietnam]
+website: &award https://www.ntu.edu.sg/business/admissions/graduate-studies/nanyang-mba/admissions/scholarships
+description: >-
+  For ASEAN nationals except Singaporeans; Singapore Permanent Residents cannot apply.
+  Applicants need an excellent academic record, good English, at least two years of post-degree work
+  and a good GMAT/GRE score. Apply online with the scholarship essay.
+  NTU states there is no bond and permits only unpaid internships during the award.
+  Paid employment and concurrent awards are not allowed. The page lists 31 March without a call year;
+  no current Application Round is confirmed. This is not the Master in Management award of the same name.
+funding: >-
+  SGD 25,000 towards tuition, SGD 1,350 monthly and a one-time book allowance of unspecified value
+  for one year. The earlier partial-award rejection did not establish a shortfall;
+  Full Funding remains unknown without a budget for the same intake.
+applicationMethod: separate-application
+verification:
+  status: confirmed
+  sourceUrls: &sources [*award]
+  officialSourceUrls: *sources
+  lastCheckedAt: 2026-11-27
+  lastVerifiedAt: 2026-11-27
+studyOptions:
+  - id: full-time-nanyang-mba
+    degreeLevel: S2
+    destinationCountry: singapore
+    studyMode: coursework
+    subject: Business
+    sourceUrl: *award
+    findings:
+      degreeLevel: &confirmed
+        confidence: confirmed
+        result: pass
+        sources: &terms [{ url: *award, checkedAt: 2026-11-27 }]
+      destinationCountry: *confirmed
+      studyMode: *confirmed
+      subject: *confirmed
+      nationality:
+        confidence: confirmed
+        result: pass
+        countries: [brunei, cambodia, indonesia, laos, malaysia, myanmarburma, philippines, thailand, vietnam]
+        sources: *terms
+      fullFunding:
+        confidence: unknown
+        gap: >-
+          The award page calls this partial, but that label alone does not prove failure.
+          Confirm tuition, fees, the book allowance, housing and living costs for the same intake.
+        sources: *terms
+      attendance:
+        confidence: unknown
+        gap: The application is online; the saved screening did not establish all interview requirements.
+        sources: *terms
+      noDeparture:
+        confidence: unknown
+        gap: NTU states no bond, but the saved screening did not assess all departure conditions.
+        sources: *terms
