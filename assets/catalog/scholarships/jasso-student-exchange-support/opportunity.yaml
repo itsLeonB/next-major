@@ -1,0 +1,57 @@
+name: JASSO Student Exchange Support Program
+primaryProvider: jasso
+levels: [S1, S2, S3]
+destinations: [japan]
+destinationsComplete: true
+website: &exchange https://www.jasso.go.jp/en/ryugaku/scholarship_j/ukeire.html
+description: This award funds an exchange of eight days to one year, not a Japanese degree. Only the Japanese host school can apply under an exchange agreement or arrangement. Students must finish their studies at their home school outside Japan.
+funding: JPY 80,000 monthly. Students must demonstrate financial need. Other scholarships for study in Japan must not exceed JPY 80,000 monthly in total.
+applicationMethod: nomination
+verification:
+  status: confirmed
+  sourceUrls: &urls [*exchange]
+  officialSourceUrls: *urls
+  lastCheckedAt: 2026-09-11
+sharedFindings:
+  degreeLevel:
+    result: fail
+    confidence: confirmed
+    sources: &terms [{ url: *exchange, checkedAt: 2026-09-11 }]
+  destinationCountry: { result: pass, confidence: confirmed, sources: *terms }
+  nationality:
+    confidence: unknown
+    gap: JASSO accepts students from countries with diplomatic relations with Japan, plus Taiwan and Palestine. Check eligibility and the exchange agreement with your home school.
+    sources: *terms
+  attendance:
+    confidence: unknown
+    gap: The host selects students. Ask your home school about selection steps, dates and locations.
+    sources: *terms
+  noDeparture:
+    result: fail
+    confidence: confirmed
+    terms: mandatory
+    sources: *terms
+  fullFunding:
+    confidence: unknown
+    gap: The exchange page does not specify tuition, insurance or travel support. Check fees, rent and other living costs for the host and exchange period.
+    sources: *terms
+studyOptions:
+  - id: undergraduate-exchange
+    degreeLevel: S1
+    destinationCountry: japan
+    sourceUrl: *exchange
+    pastTerms: &past
+      year: 2024
+      assumption: JASSO’s January 2024 terms may still apply to an exchange under an existing agreement.
+      gap: Confirm current terms and host selection. Students need host acceptance, excellent academic and personal records and student visa eligibility. For stays up to 90 days the host arranges residence status.
+      sources: *terms
+  - id: masters-exchange
+    degreeLevel: S2
+    destinationCountry: japan
+    sourceUrl: *exchange
+    pastTerms: *past
+  - id: doctoral-exchange
+    degreeLevel: S3
+    destinationCountry: japan
+    sourceUrl: *exchange
+    pastTerms: *past

@@ -1,0 +1,26 @@
+name: September or October 2026 intake
+officialExistenceSources: &sources
+  - https://mtcp.kln.gov.my/storage/scholarship/admin/1777383818_APPLICATION%20GUIDELINES%20FOR%20MTCP%20SCHOLARSHIP%202026.pdf
+verification:
+  status: confirmed
+  sourceUrls: *sources
+  officialSourceUrls: *sources
+  lastCheckedAt: 2026-11-12
+  lastVerifiedAt: 2026-11-12
+applicationWindow:
+  opens: 2026-05-04
+  closes: 2026-06-12
+eligibility: >-
+  Applicants from recipient countries must be 45 or younger and hold at least upper second-class honours, CGPA 3.0 or equivalent.
+  Show IELTS 6, TOEFL iBT 60 or a previous degree taught in English. A doctor must certify excellent health.
+  Obtain a full offer for an in-person, full-time master’s at a supported Malaysian university. Nursing, medicine and clinical pharmacy do not qualify.
+funding: MTCP pays tuition during sponsorship, a monthly allowance and economy travel to Malaysia and home. Applicants pay for the medical check and visa. Paid work during study requires written approval from both the university and MTCP.
+documents:
+  - Passport information page with at least 12 months of validity
+  - Undergraduate transcript and official grading scale
+  - English test result or letter confirming English as the medium of instruction
+  - CV
+  - Medical report valid within six months of application
+  - Recommendations from two referees
+  - Full offer letter for September or October 2026
+selectionProcess: Apply online. MTCP assesses academic and extracurricular results, English proficiency and preparation for the course. Priority fields include ICT and STEM.

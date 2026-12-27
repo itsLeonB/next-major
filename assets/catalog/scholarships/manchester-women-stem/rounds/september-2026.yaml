@@ -1,0 +1,17 @@
+name: September 2026 entry
+studyIntake: 2026-09
+officialExistenceSources: &sources [https://www.manchester.ac.uk/study/masters/fees-and-funding/masters-student-funding/database/display/?id=00000508]
+verification: &check
+  status: confirmed
+  sourceUrls: *sources
+  officialSourceUrls: *sources
+  lastCheckedAt: 2026-11-27
+  lastVerifiedAt: 2026-11-27
+eligibility: Women applying for selected full-time postgraduate taught courses. Applicants normally need a completed undergraduate degree. The British Council can consider pending results individually. No deferral.
+selectionProcess: Manchester planned to notify successful applicants by 12 June 2026.
+routes:
+  - id: invitation
+    name: Manchester email invitation
+    requirements: Obtain an eligible course offer before the deadline to receive a scholarship application by email.
+    deadline: 2026-04-30
+    verification: *check
