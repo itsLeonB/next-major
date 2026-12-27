@@ -1,0 +1,27 @@
+name: 2027 cohort
+officialExistenceSources: [&dates https://knight-hennessy.stanford.edu/admission/preparing-your-applications/application-deadlines]
+verification:
+  status: confirmed
+  sourceUrls: &sources
+    - *dates
+    - https://knight-hennessy.stanford.edu/admission/before-you-apply/eligibility
+    - https://knight-hennessy.stanford.edu/admission/preparing-your-applications/your-applications
+    - https://knight-hennessy.stanford.edu/admission/after-you-apply/evaluation-processes
+    - https://knight-hennessy.stanford.edu/admission/faqs-frequently-asked-questions
+  officialSourceUrls: *sources
+  lastCheckedAt: 2026-11-10
+  lastVerifiedAt: 2026-11-10
+applicationWindow:
+  opens: 2026-06-01
+  closes: { date: 2026-10-06, time: '13:00', timeZone: America/Los_Angeles }
+eligibility: >-
+  All nationalities qualify. Earn a first bachelor's degree or equivalent from January 2020 through September 2027. Military service extends the start to January 2018.
+  Start an eligible full-time Stanford degree with the award. Apply separately by the earlier of the program's KHS deadline and 1 December 2026. MBA applicants must use Round 1.
+  Students with deferred admission and first-year Stanford PhD students starting KHS in year two need no new degree application.
+  Current graduate students can apply for a new full-time degree. Stanford excludes coterminal degrees, the Honors Cooperative Program, MLA, JSD, MLS and a same-discipline MA or MS added to a current Stanford PhD.
+documents: [Online form, Resume, Transcripts, Program-required test scores, Two recommendations, Short answers, Essay]
+selectionProcess: Stanford invites selected applicants to submit a video in January. Finalists interview online in mid-February and must attend Immersion Weekend unless unforeseen circumstances or immediate family obligations prevent attendance.
+milestones:
+  - { name: Finalists notified, date: 2027-01-27 }
+  - { name: Immersion Weekend, period: { start: 2027-03-05, end: 2027-03-06 } }
+  - { name: Scholars notified, date: 2027-03-16 }
