@@ -1,0 +1,76 @@
+name: Taiwan Water Environment Reclamation Association research grant
+primaryProvider: twea
+levels: [S1, S2, S3]
+destinations: [taiwan]
+eligibleUniversities: [uni-ror-00se2k293]
+eligibleFields: [Environmental engineering research on sewerage and water reclamation]
+website: &rules https://ce.nycu.edu.tw/storage/civil_all/2026/06/16/115-1781583305JwISO.pdf
+description: >-
+  Supports environmental engineering research on sewerage and water reclamation.
+  The rules include first-year graduate students, doctoral students and specified fourth-year undergraduate research or combined-degree students.
+  Applicants need a previous academic-year average of at least 80 and a supervisor’s recommendation, normally one nominee per supervisor.
+  Submit the application and prior-year transcript to the association. Recipients must report their research at the association’s annual seminar in the following year.
+  The funding comparison covers only the NYCU Civil Engineering route, not every institution or combination.
+applicationMethod: separate-application
+funding: >-
+  NT$30,000 per recipient per academic year, paid once after receipt and bank details; at most 20 recipients per academic year.
+  Tax treatment is unknown. This grant alone falls below the saved one-semester NYCU Civil Engineering cost estimate.
+verification:
+  status: confirmed
+  sourceUrls: &sources
+    - *rules
+    - &notice https://ce.nycu.edu.tw/en/posts/949
+    - &tuition https://aa.nycu.edu.tw/aa/ch/app/data/doc?detailNo=1508649597608660992&module=nycu0038&type=s
+    - &cost https://www.nycu.edu.tw/oia/en/app/artwebsite/view?id=793&module=artwebsite&serno=956748ed-280d-465c-a69e-c9ce53c2561e
+  officialSourceUrls: *sources
+  lastCheckedAt: 2026-12-08
+studyOptions:
+  - id: nycu-civil-masters-2026
+    degreeLevel: S2
+    destinationCountry: taiwan
+    roundId: grant-2026
+    sourceUrl: *rules
+    findings:
+      degreeLevel: &study
+        confidence: confirmed
+        result: pass
+        sources: &evidence [{ url: *rules, checkedAt: 2026-12-08 }]
+      destinationCountry: *study
+      subject:
+        confidence: unknown
+        gap: Sewerage and water reclamation research does not establish the selected technology subject or an eligible English-taught course.
+        sources: *evidence
+      nationality:
+        confidence: unknown
+        gap: Indonesian access and all enrolment requirements were not assessed after the funding stop.
+        sources: *evidence
+      attendance:
+        confidence: unknown
+        gap: Confirm application requirements for enrolled students and whether an applicant can complete them from Indonesia.
+        sources: *evidence
+      noDeparture:
+        confidence: unknown
+        gap: Departure terms were not assessed after the funding stop. The next-year research report is not itself a return-home requirement.
+        sources: *evidence
+      fullFunding:
+        confidence: confirmed
+        result: fail
+        sources:
+          - { url: *rules, checkedAt: 2026-12-08 }
+          - { url: *tuition, checkedAt: 2026-12-08 }
+          - { url: *cost, checkedAt: 2026-12-07 }
+        assessment:
+          place: National Yang Ming Chiao Tung University, Chiaotung campus, Taiwan
+          period: 2026 Civil Engineering master’s, full annual award against one semester of costs
+          currency: TWD
+          stipend: 30000
+          tuition: 41250
+          tuitionWaiver: 0
+          mandatoryFees: 0
+          taxes: 0
+          housing: 8000
+          livingExcludingHousing: 55000
+          limits: >-
+            The full annual grant falls NT$74,250 below one semester’s low estimate of NT$104,250 before insurance and other fees.
+            Tuition is NT$41,250 per semester; dormitory costs NT$8,000–20,500 per semester and ordinary living costs NT$110,000–150,000 per year. Half the low annual living figure gives NT$55,000 for one semester, with rent counted once separately.
+            Dormitory places are not guaranteed; actual costs vary. This is a scoped funding-policy rejection, not a shortfall proven for every recipient or institution. Zero tax and fee entries omit unknown costs, not confirm exemption. Tax treatment and separate funding remain unknown.

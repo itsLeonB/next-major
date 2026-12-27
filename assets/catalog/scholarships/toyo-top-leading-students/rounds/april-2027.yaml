@@ -1,0 +1,24 @@
+name: April 2027 scholarship entrance examination
+officialExistenceSources: [&terms https://www.toyo.ac.jp/assets/gs/hakusan/1_Application_Guidelines_Top_Leading_Students_Scholarship_0910revised.pdf]
+studyIntake: 2027-04
+applicationWindow:
+  opens: { date: 2026-09-28, timeZone: Asia/Tokyo }
+  closes: { date: 2026-10-02, timeZone: Asia/Tokyo }
+eligibility: Non-Japanese nationality, Toyo as first choice, a qualifying degree, Toyo-calculated undergraduate coefficient of at least 2.5, required language scores and successful pre-application matching. Obtain Student residence status by admission. English tests must date from 1 April 2025 onward.
+selectionProcess: Complete pre-application matching before applying. Register online, pay the application fee and upload the required documents. Toyo conducts the entrance interview online through its chosen web conference system.
+funding: Full tuition and fees during the standard study period and ¥120,000 monthly including housing; paid TA work is compulsory but its pay is unknown. Renewal depends on activity reports.
+milestones:
+  - name: Pre-application matching
+    period:
+      start: { date: 2026-09-01, timeZone: Asia/Tokyo }
+      end: { date: 2026-09-18, timeZone: Asia/Tokyo }
+  - name: Entrance examination
+    period:
+      start: { date: 2026-10-05, timeZone: Asia/Tokyo }
+      end: { date: 2026-10-23, timeZone: Asia/Tokyo }
+  - { name: Results, date: { date: 2026-12-02, timeZone: Asia/Tokyo } }
+verification:
+  status: confirmed
+  sourceUrls: &sources [*terms]
+  officialSourceUrls: *sources
+  lastCheckedAt: 2026-11-28
