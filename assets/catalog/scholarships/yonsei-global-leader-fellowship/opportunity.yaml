@@ -1,0 +1,73 @@
+name: Yonsei Global Leader Fellowship
+primaryProvider: uni-yonsei-university
+eligibleUniversities: [uni-yonsei-university]
+eligibleUniversitiesComplete: true
+levels: [S2, S3]
+destinations: [korea]
+destinationsComplete: true
+website: &guide https://gsis.yonsei.ac.kr/_res/graduate_en/etc/scholar_guide_2025-2_eng.pdf
+discontinued: true
+description: Historical graduate fellowship for international students recommended by a college or school. The fall 2025 guide lists the award, but Yonsei's later notice of 30 May 2025 abolishes new selection and continues payments for recipients selected through spring 2025. The undated scholarship table still lists the fellowship; it does not confirm a new call. No current selection is confirmed. The replacement scholarship is a separate offer, not this record.
+funding: The 2025 guide lists full entrance and tuition fees plus KRW 500,000 monthly for up to four master's semesters. Study in Korea estimates KRW 750,000–1,000,000 monthly living costs, including KRW 500,000–700,000 housing. The national estimate is not specific to Yonsei or dated to the 2025 award. The saved funding-policy rejection does not prove a shortfall for every recipient. Tax treatment and current payment terms are unknown. An undated table omits the stipend amount without overriding the earlier amount.
+applicationMethod: nomination
+verification:
+  status: confirmed
+  sourceUrls: &sources
+    - *guide
+    - &reform https://graduate.yonsei.ac.kr/urban/notice/notice.do?articleNo=447929&mode=view
+    - &table https://graduate.yonsei.ac.kr/graduate_en/scholar/foreigner_scholar.do
+    - &cost https://www.studyinkorea.go.kr/eng/life/livingExpense.do
+  officialSourceUrls: *sources
+  lastCheckedAt: 2026-11-28
+studyOptions:
+  - id: historical-masters-2025
+    degreeLevel: S2
+    destinationCountry: korea
+    sourceUrl: *guide
+    pastTerms:
+      year: 2025
+      assumption: The 2025 guide supports the historical award amount and duration only. The later reform notice ends new selection and retains payments for earlier recipients.
+      gap: No new selection confirmed. The undated scholarship table does not establish a current offer.
+      sources: [{ url: *guide, checkedAt: 2026-11-28 }, { url: *reform, checkedAt: 2026-11-28 }, { url: *table, checkedAt: 2026-11-28 }]
+    findings:
+      degreeLevel:
+        confidence: confirmed
+        result: pass
+        sources: [{ url: *guide, checkedAt: 2026-11-28 }]
+      nationality:
+        confidence: unknown
+        gap: Indonesian eligibility and any required foreign ties were not checked after the funding-policy rejection.
+      subject:
+        confidence: unknown
+        gap: English-taught technology coverage was not checked after the funding-policy rejection. No Degree Program link is established.
+      teachingLanguage:
+        confidence: unknown
+        gap: Teaching language was not checked after the funding-policy rejection.
+      attendance:
+        confidence: unknown
+        gap: Application steps and physical attendance were not checked after the funding-policy rejection.
+      residence:
+        confidence: unknown
+        gap: Residence rules were not checked after the funding-policy rejection.
+      noPriorTies:
+        confidence: unknown
+        gap: Required prior foreign ties were not checked after the funding-policy rejection.
+      noDeparture:
+        confidence: unknown
+        gap: Applicable departure obligations were not checked after the funding-policy rejection. This record grants no work or immigration rights.
+      fullFunding:
+        confidence: confirmed
+        result: fail
+        sources: [{ url: *guide, checkedAt: 2026-11-28 }, { url: *cost, checkedAt: 2026-11-28 }]
+        assessment:
+          place: South Korea, national estimate; historical Yonsei Seoul award
+          period: One paid month under 2025 terms against an undated estimate saved in November 2026
+          currency: KRW
+          stipend: 500000
+          tuitionWaiver: 0
+          tuition: 0
+          mandatoryFees: 0
+          taxes: 0
+          housing: 500000
+          livingExcludingHousing: 250000
+          limits: The guide covers full entrance and tuition fees, so tuition is the net payable zero and no cash-equivalent waiver is added. Compare the low-end national total of KRW 750,000 with the stipend for the same one-month duration. Housing is part of that total, not added twice. This is a policy rejection, not proof of a shortfall for every student; costs vary. The national undated estimate is not a Yonsei-specific or matching-2025 budget. Zero fees and taxes are unquantified lower bounds, not confirmed exemptions. Four master's semesters are the stated support limit; paid months per semester and current terms remain unknown.
