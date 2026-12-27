@@ -1,0 +1,83 @@
+name: NYCU Excellent Student Research Results Incentive
+primaryProvider: uni-ror-00se2k293
+eligibleUniversities: [uni-ror-00se2k293]
+levels: [S2]
+destinations: [taiwan]
+website: &rules https://ord.nycu.edu.tw/ord/ch/app/news/doc?module=headnews&detailNo=1554704627310530560&type=s
+applicationMethod: separate-application
+description: NYCU rewards qualifying competitions, conference papers and journal papers completed during enrolment. This record covers the Civil Engineering master's screening, not a guaranteed entry scholarship or degree-length support. Students complete an online form and submit signed paper documents through their department. The 2025 foreign-student form asks departments to confirm 183 days of Taiwan residence; its effect and use in 2026 remain unresolved.
+funding: The September 2026 rules award points per research result and let NYCU set the cash conversion annually. The latest exact rate found is TWD 8,000 per point for 2021 results, recorded in July 2022; no current rate or degree total is verified. Six points is a single-result ceiling, not a student lifetime cap. A newer omission does not cancel the earlier rate. No tuition waiver or separate housing benefit is established.
+verification:
+  status: unconfirmed
+  sourceUrls:
+    - *rules
+    - &call https://ce.nycu.edu.tw/en/posts/1008
+    - &minutes https://ord.nycu.edu.tw/ord/ch/app/data/doc?detailNo=1373830654998876160&module=nycu0038&type=s
+    - &form https://int.nycu.edu.tw/wp-content/uploads/2025/09/%E3%80%90%E9%99%84%E4%BB%B62%E3%80%91-%E7%94%B3%E8%AB%8B%E8%A1%A8-%E4%B8%AD%E6%96%87%E7%89%88.ods
+    - &language https://ce.nycu.edu.tw/en/enprogram/about-info
+    - &masters https://aa.nycu.edu.tw/userfiles/aach/files/20260730112557930.pdf
+    - &tuition https://aa.nycu.edu.tw/aa/ch/app/data/doc?detailNo=1508649597608660992&module=nycu0038&type=s
+    - &cost https://www.nycu.edu.tw/oia/en/app/artwebsite/view?id=793&module=artwebsite&serno=956748ed-280d-465c-a69e-c9ce53c2561e
+  officialSourceUrls: [*rules, *call, *minutes, *form, *language, *masters, *tuition, *cost]
+  lastCheckedAt: 2026-12-08
+studyOptions:
+  - id: civil-engineering-masters-2026
+    degreeLevel: S2
+    destinationCountry: taiwan
+    subject: Technology
+    teachingLanguage: English
+    roundId: "2026"
+    sourceUrl: *call
+    pastTerms:
+      year: 2026
+      assumption: The saved call and September 2026 rules cover the 2026 research-results round only.
+      gap: No later call, current conversion rate or recurrence is confirmed.
+      sources: &terms [{ url: *rules, checkedAt: 2026-12-08 }, { url: *call, checkedAt: 2026-12-08 }]
+    findings:
+      degreeLevel:
+        confidence: assumed
+        result: pass
+        assumption: The rules cover enrolled NYCU students and a master's programme repeats the call. A master's student can receive an award for eligible research.
+        gap: This is not a promise of funding before admission or throughout a degree.
+        sources: [{ url: *rules, checkedAt: 2026-12-08 }, { url: *masters, checkedAt: 2026-12-08 }]
+      destinationCountry: { confidence: confirmed, result: pass, sources: *terms }
+      subject: &scope
+        confidence: assumed
+        result: pass
+        assumption: Civil Engineering reports English-taught graduate courses, its master's requirements include AI and data mining, and the incentive rules exclude neither this field nor language.
+        gap: An all-English degree completion plan is not verified. This supports broad screening only, not a named Degree Program link.
+        sources: [{ url: *rules, checkedAt: 2026-12-08 }, { url: *language, checkedAt: 2026-12-08 }, { url: *masters, checkedAt: 2026-12-08 }]
+      teachingLanguage: *scope
+      nationality:
+        confidence: assumed
+        result: pass
+        countries: [indonesia]
+        assumption: The rules name no nationality exclusion and the application form addresses foreign students.
+        gap: Resolve the historical residence checkbox separately before treating a route from Indonesia as supported.
+        sources: [{ url: *rules, checkedAt: 2026-12-08 }, { url: *form, checkedAt: 2026-12-08 }]
+      noPriorTies:
+        confidence: assumed
+        result: pass
+        rule: NYCU enrolment and eligible research during study are required.
+        assumption: Enrolment and any residence accumulated during the course are not a prior foreign tie.
+        gap: The 183-day checkbox's purpose and current applicability remain unknown; no accepted below-183-day route is verified.
+        sources: [{ url: *rules, checkedAt: 2026-12-08 }, { url: *form, checkedAt: 2026-12-08 }]
+      attendance:
+        confidence: unknown
+        gap: Online forms and signed paper delivery do not require personal delivery, but the 2025 form's 183-day check and current generated forms remain unresolved. The saved follow-up withdraws the earlier application-from-Indonesia assumption.
+        sources: [{ url: *call, checkedAt: 2026-12-08 }, { url: *form, checkedAt: 2026-12-08 }]
+      residence:
+        confidence: unknown
+        gap: The 2025 form asks the department to confirm at least 183 Taiwan residence days that year. It does not say whether this controls eligibility or payment, or require presence on submission day. The 2026 generated form needs account access. The newer rules' omission does not cancel the older form.
+        sources: [{ url: *rules, checkedAt: 2026-12-08 }, { url: *form, checkedAt: 2026-12-08 }]
+      noDeparture:
+        confidence: assumed
+        result: pass
+        terms: checked-silence
+        assumption: The reviewed rules and call state no award departure or return duty.
+        gap: Check signed conditions. This gives no visa, work-permit or employment rights.
+        sources: *terms
+      fullFunding:
+        confidence: unknown
+        gap: The current cash conversion, number of payable results, degree total, payment timing and tax are unknown. The 2026 Civil Engineering core budget is TWD 104,250–136,750 per semester (tuition TWD 41,250, dormitory TWD 8,000–20,500 and living costs excluding housing TWD 55,000–75,000). Books, facilities and insurance increase this to TWD 116,750–154,250 before other gaps. A single six-point result at the historical rate is TWD 48,000, but neither that rate nor a six-point total cap is established for 2026. Do not claim an award-wide shortfall or combine separate awards.
+        sources: [{ url: *rules, checkedAt: 2026-12-08 }, { url: *minutes, checkedAt: 2026-12-08 }, { url: *tuition, checkedAt: 2026-12-08 }, { url: *cost, checkedAt: 2026-12-08 }]

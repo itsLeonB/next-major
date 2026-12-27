@@ -1,0 +1,45 @@
+name: NUS ASEAN Master’s Scholarship
+primaryProvider: uni-national-university-singapore-nus
+eligibleUniversities: [uni-national-university-singapore-nus]
+levels: [S2]
+destinations: [singapore]
+website: &guide https://oia.ugm.ac.id/wp-content/uploads/sites/326/2025/02/DiscoverNUS-NUS-ASEAN-Masters-Scholarship-Programme-Guide-FOR-SEM-1-2025.pdf
+applicationMethod: automatic-consideration
+description: The 2025 NUS guide describes a two-part programme. A partner university first nominates an undergraduate for a DiscoverNUS semester in Singapore. Participants who later gain admission to a one-year NUS master's receive automatic scholarship consideration. The guide identifies no master's route without that prior Singapore study. Admission and scholarship selection are not guaranteed. Student permission does not grant permission to stay or work after study.
+funding: The 2025 guide states full master's tuition, subsidised campus housing and possible needs-based housing aid. A living stipend and complete budget are unknown. Students pay travel and other personal and academic costs for the earlier DiscoverNUS semester. A master's acceptance fee may be required and is refunded on matriculation, not on withdrawal.
+verification:
+  status: unconfirmed
+  sourceUrls: [*guide]
+  officialSourceUrls: [*guide]
+  lastCheckedAt: 2026-11-27
+studyOptions:
+  - id: discovernus-masters-2025
+    degreeLevel: S2
+    destinationCountry: singapore
+    roundId: "2025"
+    sourceUrl: *guide
+    pastTerms:
+      year: 2025
+      assumption: The saved NUS-authored guide hosted by Universitas Gadjah Mada covers the 2025 programme only.
+      gap: Later NUS and partner announcements were inaccessible in the saved research. No current scholarship terms or recurring call is established.
+      sources: &terms [{ url: *guide, checkedAt: 2026-11-27 }]
+    findings:
+      degreeLevel: &study { confidence: confirmed, result: pass, sources: *terms }
+      destinationCountry: *study
+      noPriorTies:
+        confidence: confirmed
+        result: fail
+        rule: The stated master's route requires a completed DiscoverNUS semester in Singapore before the scholarship. This is a prior foreign-study tie, not study during the funded master's. The guide names no alternative route.
+        sources: *terms
+      fullFunding:
+        confidence: unknown
+        gap: Full tuition and possible housing aid do not establish living-cost coverage. A stipend, matched budget, fees and taxes were not assessed after the prior-ties failure.
+        sources: *terms
+      nationality:
+        confidence: unknown
+        gap: Check Indonesian citizenship rules and eligible partner nominations. No complete nationality screening followed the prior-ties failure.
+        sources: *terms
+      noDeparture:
+        confidence: unknown
+        gap: The guide distinguishes student permission from work visas; this does not establish a scholarship duty to depart or a right to stay. Departure conditions were not screened.
+        sources: *terms
