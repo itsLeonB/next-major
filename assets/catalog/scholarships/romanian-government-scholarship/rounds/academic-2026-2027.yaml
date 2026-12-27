@@ -1,0 +1,18 @@
+name: 2026–27 MFA scholarship call
+officialExistenceSources: &sources
+  - https://scholarships.studyinromania.gov.ro/scholarship-about
+verification:
+  status: confirmed
+  sourceUrls: *sources
+  officialSourceUrls: *sources
+  lastCheckedAt: 2026-11-12
+applicationWindow:
+  opens: 2026-02-16
+  closes: 2026-03-31
+eligibility: Non-EU citizens, subject to the stated Romanian-origin, protection, diplomatic, international-organization and same-cycle scholarship exclusions. The last completed school must show an average of at least 7 on Romania's scale or Good; no Indonesian GPA conversion is supplied. Master's study is Romanian-only; a funded preparatory year is available. Applicants under 18 at course start need notarized parental consent. Medicine, Dental Medicine and Pharmacy are excluded.
+funding: Tuition, a monthly scholarship and dormitory costs within the allocated subsidy and available places. Visa costs are not covered. Benefits depend on attendance, credits and compliance with the study contract and normal course duration.
+documents:
+  - Diplomas and transcripts, with authorized translations where required; study documents must be apostilled or authenticated.
+  - Birth certificate, first three pages of a valid passport and CV; upload documents separately as PDFs.
+  - Applicable language proof, name-change proof or parental consent; doctoral applicants also need a research letter and tutor agreement.
+selectionProcess: Apply through the online platform only; submissions to ministries, e-mail addresses or embassies are rejected. Selection results were expected around 15 July 2026. The education ministry issues the acceptance letter and may propose another institution in the same field if the preferred choice cannot be met. Selected students accept or decline through the platform and check enrolment with the host university.
