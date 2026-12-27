@@ -1,0 +1,56 @@
+name: Research Students 2027 entry · Indonesia embassy recommendation
+officialExistenceSources:
+  - &embassy https://www.id.emb-japan.go.jp/itpr_id/sch_rs.html
+verification:
+  status: unconfirmed
+  sourceUrls: [*embassy]
+  officialSourceUrls: [*embassy]
+  lastCheckedAt: 2026-08-29
+applicationWindow:
+  opens: 2026-04-01
+  closes: 2026-04-22
+studyIntake: '2027'
+eligibility: >-
+  Indonesian Research Students route for S2/S3. Born on or after 2 April 1992;
+  D4, bachelor's or master's degree; minimum GPA 3.2. Accepted language proof:
+  TOEFL iBT 72, IELTS 5.5, TOEIC L&R 785 or S&W 310, or JLPT N2,
+  issued July 2024 or later under the embassy's issuer rules. The field must
+  match or relate to the previous degree. Other MEXT categories keep their own rules.
+funding: >-
+  Full tuition; JPY 143,000 monthly for non-degree research students,
+  JPY 144,000 for master's students and JPY 145,000 for doctoral students;
+  return Indonesia–Japan airfare and visa processing fee waiver. Campus housing
+  depends on availability, not a separate housing guarantee. Spring non-degree
+  study runs April 2027–March 2029; autumn runs September/October 2027–March 2029.
+  Extension into a degree requires approval; non-degree placement is not a master's award.
+documents:
+  - Application form with photo
+  - Field of Study and Research Plan, at most two pages
+  - Degree transcript and diploma with university stamps
+  - Academic recommendation and employer recommendation if employed
+  - Research abstract, language certificate and permitted supporting documents
+selectionProcess: >-
+  Embassy document screening, written Japanese and English examinations,
+  interview, provisional acceptance search and final MEXT selection.
+  The saved call confirms only this cycle, not a new application or annual recurrence.
+routes:
+  - id: indonesia-embassy
+    name: Indonesia embassy recommendation
+    requirements: >-
+      Register and submit the required documents to the Japanese Embassy in Indonesia.
+      Written examinations take place in designated Indonesian cities; the interview
+      takes place in Jakarta. The university-recommendation route is separate and
+      depends on a participating university's quota; these embassy dates do not apply to it.
+    verification:
+      status: unconfirmed
+      sourceUrls: [*embassy]
+      officialSourceUrls: [*embassy]
+      lastCheckedAt: 2026-08-29
+    opens: 2026-04-01
+    deadline: 2026-04-22
+    milestones:
+      - { name: Document screening results, date: 2026-06-08 }
+      - { name: Written examinations, period: { start: 2026-06, end: 2026-07 } }
+      - { name: Written examination results, date: 2026-07-03 }
+      - { name: Interview, period: { start: 2026-07, end: 2026-08 } }
+      - { name: Provisional acceptance search, date: 2026-08 }

@@ -1,0 +1,173 @@
+name: NTHU TSE Scholarship
+primaryProvider: uni-ror-00zdnkx70
+destinations: [taiwan]
+destinationsComplete: true
+description: >-
+  Competitive scholarships at National Tsing Hua University's Taipei School of
+  Economics and Political Science, not general NTHU funding. All admission applicants
+  receive automatic consideration; admission does not guarantee an award. The English
+  political economy MA has five tracks: Asian Political Economy, Global Political
+  Economy, Economic Development, Public Policy and Comparative Political Thought.
+  Public Policy includes AI, semiconductor and technology-policy courses.
+  This is policy study, not a computing degree.
+  Coursework, an English thesis and defense are required. The master's page says
+  minimum residence is two years/four semesters; the 2027 guidelines permit 1–4 years.
+  Keep that duration difference unresolved and do not infer four years of funding.
+website: https://www.tse.nthu.edu.tw/page/aid
+verification:
+  status: unconfirmed
+  sourceUrls:
+    - &aid https://www.tse.nthu.edu.tw/page/aid
+    - &prospectus https://www.tse.nthu.edu.tw/_attachment?id=150
+    - &rules https://www.tse.nthu.edu.tw/_attachment?id=152
+    - &masters https://www.tse.nthu.edu.tw/page/masters-programs
+    - &admissions https://www.tse.nthu.edu.tw/page/admissions
+    - &budget https://anth.site.nthu.edu.tw/p/404-1394-300559.php?Lang=zh-tw
+    - &housing https://sthousing.site.nthu.edu.tw/var/file/254/1254/img/1020/11410HousingRates.pdf
+    - &books https://com.site.nthu.edu.tw/p/412-1173-16388.php?Lang=en
+    - &recipient https://leannv88.wixsite.com/wildworldvoyager/post/taiwan-for-grad-school-and-10-reasons-taipei-school-of-is-basically-a-cheat-cod-economics
+  officialSourceUrls: [*aid, *prospectus, *rules, *masters, *admissions, *budget, *housing, *books]
+  lastCheckedAt: 2026-12-07
+levels: [S2, S3]
+funding: >-
+  Full MA award: tuition waiver plus up to NT$18,000/month; full PhD award:
+  waiver plus up to NT$24,000/month. Half awards waive tuition only. Selection
+  depends on academic performance and annual renewal. The full fellowship includes
+  teaching/research assistantship; current hours and deductions remain unknown.
+  No separate housing, travel or settling-in benefit is stated. The maximum MA
+  assessment assumes twelve payments, renewal and affordable shared housing;
+  it does not establish affordability for a lower award or PhD study.
+eligibleUniversities: [uni-ror-00zdnkx70]
+eligibleUniversitiesComplete: true
+applicationMethod: automatic-consideration
+sharedFindings:
+  degreeLevel: &ma
+    result: pass
+    confidence: confirmed
+    sources: [{ url: *rules, checkedAt: 2026-12-07 }]
+  destinationCountry: *ma
+  teachingLanguage: *ma
+  studyMode:
+    result: pass
+    confidence: confirmed
+    sources:
+      - { url: *rules, checkedAt: 2026-12-07 }
+      - { url: *masters, checkedAt: 2026-12-07 }
+  subject:
+    result: pass
+    confidence: assumed
+    assumption: The Public Policy track's AI, semiconductor and technology-policy courses support Technology-related policy study within the political economy MA.
+    gap: This is not Computer Science, Software Engineering or a dedicated computing degree. Track availability and course choices need confirmation; the inference does not apply to every TSE track.
+    sources:
+      - { url: *masters, checkedAt: 2026-12-07 }
+      - { url: *rules, checkedAt: 2026-12-07 }
+  nationality:
+    countries: [indonesia]
+    result: pass
+    confidence: confirmed
+    sources: [{ url: *rules, checkedAt: 2026-12-07 }]
+  noPriorTies:
+    result: pass
+    confidence: confirmed
+    rule: The ordinary foreign-national route requires no prior ties outside Indonesia. It covers applicants who never held ROC citizenship and have no Overseas Chinese student status or prior Overseas Chinese placement; other nationality statuses have separate rules.
+    sources: [{ url: *rules, checkedAt: 2026-12-07 }]
+  residence:
+    result: pass
+    confidence: confirmed
+    rule: The assessed ordinary foreign-national route does not require prior legal residence in Taiwan. Dual/former ROC and other special-status routes have separate residence rules; study residence after admission is distinct.
+    sources: [{ url: *rules, checkedAt: 2026-12-07 }]
+  attendance:
+    result: pass
+    confidence: assumed
+    steps:
+      - { name: Online application and documents, presence: remote }
+      - { name: Video admission interview if required, presence: remote }
+    assumption: An ordinary Indonesian applicant with an Indonesian degree can arrange the unspecified document steps from Indonesia; the application and any admission interview use online/video channels.
+    gap: Foreign credentials need authentication in the degree country after admission. Confirm document handling for degrees from other countries. On-site registration and health checks follow admission, not application.
+    sources:
+      - { url: *rules, checkedAt: 2026-12-07 }
+      - { url: *admissions, checkedAt: 2026-12-07 }
+  noDeparture:
+    result: pass
+    confidence: assumed
+    terms: checked-silence
+    assumption: The reviewed TSE award and international MA rules state no post-study departure or return-home duty.
+    gap: Check the individual award letter. This assumption establishes no immigration permission, work permit or job.
+    sources:
+      - { url: *aid, checkedAt: 2026-12-07 }
+      - { url: *rules, checkedAt: 2026-12-07 }
+studyOptions:
+  - id: public-policy-maximum-ma-2027
+    degreeLevel: S2
+    destinationCountry: taiwan
+    subject: Technology
+    teachingLanguage: English
+    studyMode: research
+    roundId: international-ma-fall-2027
+    routeId: international-online
+    sourceUrl: *masters
+    findings:
+      fullFunding:
+        result: pass
+        confidence: assumed
+        assumption: The maximum NT$18,000 stipend pays twelve months with annual renewal through the planned two-year MA; the full waiver covers the bundled tuition charge and a shared dorm remains available. Rent and insurance appear once.
+        gap: Current official payment months and funded maximum duration remain unknown. The master's page states minimum two years while the 2027 rules permit 1–4; neither guarantees funding beyond two years. Check net pay, assistantship hours, renewal, summer housing, start-up cash and the award letter before relying on this estimate.
+        sources: &fundingSources
+          - { url: *aid, checkedAt: 2026-12-07 }
+          - { url: *prospectus, checkedAt: 2026-12-07 }
+          - { url: *rules, checkedAt: 2026-12-07 }
+          - { url: *masters, checkedAt: 2026-12-07 }
+          - { url: *budget, checkedAt: 2026-12-07 }
+          - { url: *housing, checkedAt: 2026-12-07 }
+          - { url: *books, checkedAt: 2026-12-07 }
+          - { url: *recipient, checkedAt: 2026-12-07 }
+        assessment:
+          place: NTHU TSE, Hsinchu · shared graduate twin dorm and modest spending
+          period: Annual planning comparison for Fall 2027 using 2027 tuition and 2025–2026 local cost estimates
+          currency: TWD
+          stipend: 216000
+          tuitionWaiver: 270000
+          taxes: 0
+          tuition: 270000
+          mandatoryFees: 23954
+          housing: 39840
+          livingExcludingHousing: 140000
+          limits: >-
+            Two semesters at NT$135,000 give the waived academic charge. Housing:
+            2 × 16,600 plus 6,640 summer. Food/travel/personal: 120,000; books: 20,000.
+            Fees: 9,912 NHI + 362 student insurance + 1,200 internet + estimated 480
+            sports + 12,000 analyst reserve, not a verified utility bill. Total
+            NT$203,794 leaves NT$12,206. Twelve NHI months replace rather than duplicate
+            initial health insurance. Zero taxes assumes no deduction that exhausts
+            the margin, not a verified exemption. The housing PDF title/Chinese dates
+            identify Fall 2025, but its English remarks name February–June 2025;
+            retain this source error, not a verified 2027 summer tariff. Summer needs
+            a separate housing application. Deposits, bedding, travel, visa/ARC,
+            health checks and first-payment timing are not fully priced. Lower stipend,
+            higher spending or no cheap dorm can cause a shortfall.
+  - id: public-policy-tuition-only-ma-2027
+    degreeLevel: S2
+    destinationCountry: taiwan
+    subject: Technology
+    teachingLanguage: English
+    studyMode: research
+    roundId: international-ma-fall-2027
+    routeId: international-online
+    sourceUrl: *aid
+    findings:
+      fullFunding:
+        result: fail
+        confidence: confirmed
+        sources: *fundingSources
+        assessment:
+          place: NTHU TSE, Hsinchu · shared graduate twin dorm and modest spending
+          period: Annual planning comparison for Fall 2027 using 2027 tuition and 2025–2026 local cost estimates
+          currency: TWD
+          stipend: 0
+          tuitionWaiver: 270000
+          taxes: 0
+          tuition: 270000
+          mandatoryFees: 23954
+          housing: 39840
+          livingExcludingHousing: 140000
+          limits: The half award waives tuition but states no living stipend. Using the same annual shared-dorm estimate leaves NT$203,794 unfunded. This failure applies to the tuition-only award, not the maximum full award. Do not combine it with another scholarship to pass Full Funding.
