@@ -51,17 +51,36 @@ test('disputed Indonesian access excludes DAAD even with Likely Matches enabled'
   await expect(page.getByRole('status')).toHaveText('0 opportunities');
 });
 
-test('the 2026 embassy route supports only a Likely Match for KAIST Data Science', async ({ page }) => {
-  const search = '/explore?type=scholarship&country=korea&degree=S2&studyMode=research&subject=Technology'
-    + '&teachingLanguage=English&degreeProgramId=kaist-msc-data-science&noPriorTies=true&fullFunding=true&noDeparture=true';
-  await page.goto(search);
-  await expect(page.getByRole('status')).toHaveText('0 opportunities');
-  await page.getByRole('button', { name: 'Filters', exact: true }).click();
+test('the original search keeps real evidence, historical terms and application location distinct', async ({ page }) => {
+  await page.goto('/explore?type=scholarship');
+  const filters = page.getByRole('button', { name: 'Filters', exact: true });
+  const apply = page.getByRole('button', { name: 'Apply filters' });
+  await filters.click();
+  await expect(page.getByText('Citizenship: Indonesian', { exact: true })).toBeVisible();
+  await expect(page.getByLabel('Apply from', { exact: true })).toHaveValue('indonesia');
+  await expect(page.getByRole('checkbox', { name: 'Include Likely Matches' })).not.toBeChecked();
+  await page.getByLabel('Degree level').selectOption('S2');
+  await page.getByLabel('Subject or group').selectOption('Technology');
+  await page.getByLabel('Teaching language').selectOption('English');
+  await page.getByLabel('Exclude required prior foreign ties').check();
+  await page.getByRole('checkbox', { name: 'Full Funding', exact: true }).check();
+  await page.getByLabel('No scholarship requirement to leave', { exact: true }).check();
+  await page.getByLabel('Destination', { exact: true }).selectOption('singapore');
+  for (const destination of ['japan', 'korea', 'china', 'taiwan', 'hongkong', 'uk', 'region-europe', 'malaysia', 'australia']) {
+    await page.getByLabel('Add destination').selectOption(destination);
+  }
+  await apply.click();
+  const search = page.url();
+  const gks = page.getByRole('article', { name: 'Global Korea Scholarship', exact: true });
+  await expect(gks).toHaveCount(0);
+  await expect(page.getByRole('article').filter({ hasText: 'Likely Match' })).toHaveCount(0);
+  await filters.click();
   await page.getByRole('checkbox', { name: 'Include Likely Matches' }).check();
   await page.getByRole('button', { name: 'Apply filters' }).click();
-  const gks = page.getByRole('article', { name: 'Global Korea Scholarship' });
   await expect(gks).toContainText('Likely Match · 2026 terms');
-  await expect(page.getByRole('article')).toHaveCount(1);
+  const erasmus = page.getByRole('article', { name: 'Erasmus Mundus Joint Masters', exact: true });
+  await expect(erasmus).toContainText('Likely Match');
+  await expect(erasmus).not.toContainText('2026 terms');
   await gks.getByRole('button', { name: 'View details' }).click();
   const detail = page.getByRole('region', { name: 'Likely Match' });
   await expect(detail).toContainText('Master of Science in Data Science');
@@ -74,4 +93,60 @@ test('the 2026 embassy route supports only a Likely Match for KAIST Data Science
   await expect(detail).toContainText('Residence rules: confirmed');
   await expect(detail).toContainText('The embassy has not confirmed the interview location');
   await expect(detail.getByRole('link', { name: 'mo.kaist.ac.kr · checked 2026-11-16' })).toHaveAttribute('href', /2026-Fall.pdf$/);
+  await expect(detail).toContainText('Indonesian citizenship: confirmed');
+  await expect(detail).toContainText('No required prior foreign ties: confirmed');
+  await expect(detail).toContainText('Interview if required: in person in Indonesia');
+  await expect(detail).toContainText('Check immigration rules, employment conditions and work rights separately.');
+  await page.keyboard.press('Escape');
+  await erasmus.getByRole('button', { name: 'View details' }).click();
+  const current = page.getByRole('region', { name: 'Likely Match', exact: true });
+  await expect(current).toContainText('EDISS EMJM 2027–29 offer');
+  await expect(current).toContainText('Eligible field, no course verified');
+  await expect(current).not.toContainText('No new application confirmed');
+  await page.keyboard.press('Escape');
+  await filters.click();
+  await page.getByLabel('Apply from', { exact: true }).selectOption('japan');
+  await expect(page.getByText('Citizenship: Indonesian', { exact: true })).toBeVisible();
+  await apply.click();
+  await expect(page).toHaveURL(/applyFrom=japan/);
+  await expect(gks).toHaveCount(0);
+  await expect(erasmus).toContainText('Likely Match');
+  await erasmus.getByRole('button', { name: 'View details' }).click();
+  await expect(current).toContainText('Residence rules: confirmed');
+  await expect(current).toContainText('Studyinfo submission and uploaded documents: remote');
+  await expect(current).toContainText('Indonesian citizenship: confirmed');
+  await page.keyboard.press('Escape');
+  for (const [id, name, reason] of [
+    ['adb-jsp', 'ADB–Japan Scholarship Program', 'return home and work there for at least two years'],
+    ['chevening', 'Chevening Scholarship', 'return home for at least two years'],
+    ['invest-your-talent-italy', 'Invest Your Talent in Italy', 'Residence rules: unknown'],
+    ['eth-esop', 'ETH Excellence Scholarship & Opportunity Programme', 'Full Funding: unknown'],
+    ['daad-all-disciplines', 'Study Scholarships – Master Studies for All Academic Disciplines', 'Indonesian citizenship: conflicting'],
+  ] as const) {
+    await page.goto(search + '&likely=true&q=' + encodeURIComponent(name) + '&detail=' + id);
+    await expect(page.getByRole('dialog')).toContainText(reason);
+    await page.keyboard.press('Escape');
+    await expect(page.getByRole('article', { name, exact: true })).toHaveCount(0);
+  }
+});
+
+test('Spärck cannot borrow Southampton funding for the Newcastle coursework route', async ({ page }) => {
+  const search = '/explore?type=scholarship&q=Sp%C3%A4rck&degree=S2&subject=Technology&teachingLanguage=English'
+    + '&country=uk&applyFrom=indonesia&noPriorTies=true&fullFunding=true&noDeparture=true&likely=true';
+  await page.goto(search);
+  const award = page.getByRole('article', { name: 'Spärck AI Scholarship', exact: true });
+  await expect(award).toContainText('Likely Match · 2026 terms');
+  await award.getByRole('button', { name: 'View details' }).click();
+  const match = page.getByRole('region', { name: 'Likely Match', exact: true });
+  await expect(match).toContainText('Southampton');
+  await expect(match).toContainText('Full Funding: supported estimate');
+  await expect(match.getByText('2026 entry · university-managed applications · Newcastle', { exact: true })).toHaveCount(0);
+  await page.goto(search + '&studyMode=coursework&detail=sparck-ai');
+  const assessments = page.getByRole('region', { name: 'Funding Assessment', exact: true });
+  const newcastle = assessments.filter({ has: page.getByText('2026 entry · university-managed applications · Newcastle', { exact: true }) });
+  await expect(newcastle).toContainText('Residence rules: unknown');
+  await expect(newcastle).toContainText('Full Funding: unknown');
+  await expect(newcastle).toContainText('Application location and Indonesian citizenship do not prove this condition.');
+  await page.keyboard.press('Escape');
+  await expect(award).toHaveCount(0);
 });
