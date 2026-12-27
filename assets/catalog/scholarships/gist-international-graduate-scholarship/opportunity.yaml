@@ -1,0 +1,127 @@
+name: GIST International Graduate Scholarship
+primaryProvider: uni-gist
+destinations: [korea]
+destinationsComplete: true
+levels: [S2, S3]
+website: &award https://www.gist.ac.kr/iadm/html/sub04/0401.html
+description: GIST grants this scholarship to international graduate students without a separate application. The Spring 2027 admission notice excludes dual citizens of Korea and requires a completed degree by enrollment. Research payments vary and a dorm place is not guaranteed.
+verification:
+  status: unconfirmed
+  sourceUrls: &official
+    - *award
+    - &faq https://www.gist.ac.kr/iadm/html/sub05/0503.html
+    - &study https://www.gist.ac.kr/iadm/html/sub03/0301.html
+    - &notice https://www.gist.ac.kr/iadm/html/sub05/0502.html?mode=V&no=222702
+    - &process https://www.gist.ac.kr/iadm/html/sub02/020102.html
+    - &documents https://www.gist.ac.kr/iadm/html/sub02/020103.html
+  officialSourceUrls: *official
+  lastCheckedAt: 2026-11-28
+funding: GIST covers tuition (KRW 3,607,000 per semester), 60% of national health insurance and reimbursement for a one-way flight to Korea. Nine prior semester credits qualify students for monthly student and meal allowances (KRW 140,000 for master’s or 295,000 for PhD, plus about 100,000 for meals). A prior GPA of 3.0/4.5 qualifies for another 120,000 monthly. The one-time KRW 680,000 matriculation fee may be waived.
+applicationMethod: automatic-consideration
+eligibleUniversities: [uni-gist]
+eligibleUniversitiesComplete: true
+sharedFindings:
+  destinationCountry: &scope
+    result: pass
+    confidence: confirmed
+    sources:
+      - { url: *study, checkedAt: 2026-11-28 }
+      - { url: *faq, checkedAt: 2026-11-28 }
+      - { url: https://www.studyinkorea.go.kr/ko/search/universityInfo.do?tab=univ-basic-info&univCd=100082, checkedAt: 2026-11-28 }
+  degreeLevel: *scope
+  nationality:
+    countries: [indonesia]
+    result: pass
+    confidence: assumed
+    assumption: This assessment covers Indonesia only. The international notice excludes Korean dual citizens but does not exclude Indonesians without Korean citizenship.
+    gap: Confirm citizenship rules for the intended intake.
+    sources: &admissions
+      - { url: *notice, checkedAt: 2026-11-28 }
+      - { url: *documents, checkedAt: 2026-11-28 }
+      - { url: *faq, checkedAt: 2026-11-28 }
+  residence:
+    result: pass
+    confidence: assumed
+    rule: The international procedure lists no prior legal residence requirement.
+    assumption: The listed application documents suggest applicants can live in Indonesia.
+    gap: Confirm residence rules for the intake.
+    sources: *admissions
+  noPriorTies:
+    result: pass
+    confidence: assumed
+    rule: Applicants need a qualifying degree by enrollment.
+    assumption: The international notice does not require a degree, residence or citizenship in another country.
+    gap: Check department and intake requirements.
+    sources: *admissions
+  attendance:
+    result: pass
+    confidence: assumed
+    steps:
+      - { name: Online submission and payment with references, presence: remote }
+      - { name: Possible department interview, presence: remote }
+      - { name: Enrollment documents by post, presence: remote }
+    assumption: Online submission and postal enrollment suggest travel is unnecessary. The procedure does not name an interview venue.
+    gap: Confirm that the department permits remote interviews.
+    sources:
+      - { url: *process, checkedAt: 2026-11-28 }
+      - { url: *faq, checkedAt: 2026-11-28 }
+  noDeparture:
+    result: pass
+    confidence: assumed
+    terms: checked-silence
+    assumption: The scholarship and international admission terms state no duty to leave Korea after graduation.
+    gap: Check individual contracts. This does not establish permission to work.
+    sources:
+      - { url: *award, checkedAt: 2026-11-28 }
+      - { url: *faq, checkedAt: 2026-11-28 }
+      - { url: *notice, checkedAt: 2026-11-28 }
+      - { url: *process, checkedAt: 2026-11-28 }
+      - { url: *documents, checkedAt: 2026-11-28 }
+studyOptions:
+  - id: international-masters
+    degreeLevel: S2
+    destinationCountry: korea
+    subject: Computer Science
+    teachingLanguage: English
+    sourceUrl: *study
+    findings:
+      subject: *scope
+      teachingLanguage:
+        result: pass
+        confidence: assumed
+        assumption: GIST lists computer science and says over 90% of lectures use English. Study in Korea lists English for graduate courses.
+        gap: Check required courses for the intended semester.
+        sources:
+          - { url: *faq, checkedAt: 2026-11-28 }
+          - { url: https://www.studyinkorea.go.kr/ko/search/universityInfo.do?tab=univ-basic-info&univCd=100082, checkedAt: 2026-11-28 }
+      fullFunding:
+        result: fail
+        confidence: confirmed
+        assessment:
+          place: GIST, Gwangju
+          period: One month at 2026 planned dorm rates, with semester tuition spread over six months
+          currency: KRW
+          tuition: 601167
+          tuitionWaiver: 601167
+          housing: 90100
+          livingExcludingHousing: 580000
+          stipend: 360000
+          taxes: 0
+          mandatoryFees: 0
+          limits: This monthly estimate excludes unknown taxes and the one-time fee. Even all conditional allowances fall below the low USAC estimate with GIST rent substituted once, before taxes, utilities and entry fees. With the reported 2024 research average (KRW 10,286,982 annually), monthly support reaches about 1,217,249 before deductions against 670,100–1,131,740. The 2025 guide lists total monthly minimums of KRW 600,000 and 700,000 for years one and two, not extra payments. Their current scope is unknown. Neither the reported average nor the higher 2025 general incentive guarantees individual support. This is not a proven shortfall for every student.
+        sources:
+          - { url: *award, checkedAt: 2026-11-28 }
+          - { url: https://www.gist.ac.kr/kr/html/sub05/050209.html?file_id=80594&mode=D&no=220776, checkedAt: 2026-11-28 }
+          - { url: https://usac.edu/study-abroad-programs/korea/gwangju/budget-sheet/2026-27/yearlong/8245, checkedAt: 2026-11-28 }
+          - { url: https://transforme.id/checklist-lengkap-pendaftaran-gist-2026-dokumen-yang-harus-kamu-siapkan/, checkedAt: 2026-11-28 }
+          - { url: https://www.koicascholarship.com/wp-content/uploads/2025/04/AdmissionGuide.pdf, checkedAt: 2026-11-28 }
+          - { url: https://webzine.gist.ac.kr/2026_vol40_en/page13.html, checkedAt: 2026-11-28 }
+  - id: international-doctoral
+    degreeLevel: S3
+    destinationCountry: korea
+    sourceUrl: *study
+    findings:
+      fullFunding:
+        confidence: unknown
+        gap: No comparable doctoral budget and individual research payment were established.
+        sources: [{ url: *award, checkedAt: 2026-11-28 }]

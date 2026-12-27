@@ -5,17 +5,87 @@ destinations:
 destinationsComplete: false
 description: US doctoral study support for Indonesian citizens with academic and
   leadership potential. The described grant supports three years; check funding
-  for any remaining doctoral study.
+  for any remaining doctoral study. Applicants must commit to return to Indonesia.
+  The FAQ requires willingness to work there for at least five years before retirement.
+  The call lists USD 50,000 per year but the FAQ lists USD 43,000.
 website: https://www.aminef.or.id/grants-for-indonesians/fulbright-programs/scholarship/fulbright-doctoral-degree-phd-scholarship/
 verification:
-  status: unconfirmed
-  sourceUrls:
-    - https://www.aminef.or.id/grants-for-indonesians/fulbright-programs/scholarship/fulbright-doctoral-degree-phd-scholarship/
-  officialSourceUrls: []
+  status: conflicting
+  sourceUrls: &official
+    - &call https://www.aminef.or.id/grants-for-indonesians/fulbright-programs/scholarship/fulbright-doctoral-degree-phd-scholarship/
+    - &faq https://www.aminef.or.id/grants-for-indonesians/faq/
+    - &scores https://www.aminef.or.id/minimum-english-test-score-guidelines-by-field-of-study/
+  officialSourceUrls: *official
+  conflicts:
+    - field: funding
+      previousValue: Doctoral study support within grant duration and conditions
+      claims:
+        - { sourceUrl: *call, value: "Up to USD 50,000 per year for three years" }
+        - { sourceUrl: *faq, value: "Up to USD 43,000 per year for three years" }
   lastCheckedAt: 2026-12-03
 levels:
   - S3
 logo: provider-fulbright-phd
 funding: Doctoral study support within grant duration and conditions
 eligibleUniversitiesComplete: false
-applicationMethod: unknown
+applicationMethod: separate-application
+eligibleNationalities: [indonesia]
+sharedFindings:
+  nationality:
+    countries: [indonesia]
+    result: pass
+    confidence: confirmed
+    sources: &rules
+      - { url: *call, checkedAt: 2026-11-07 }
+      - { url: *faq, checkedAt: 2026-11-07 }
+  residence:
+    result: fail
+    confidence: confirmed
+    rule: Applicants must live in Indonesia. AMINEF excludes people studying, living or working abroad.
+    sources: *rules
+  attendance:
+    result: pass
+    confidence: assumed
+    steps:
+      - { name: Online application, presence: remote }
+      - { name: Shortlist interview, presence: [indonesia] }
+    assumption: Online submission and local selection suggest no travel abroad for selection.
+    gap: Confirm the interview location with AMINEF.
+    sources: *rules
+  noPriorTies:
+    result: pass
+    confidence: confirmed
+    rule: AMINEF requires Indonesian citizenship and residence, not a prior foreign tie. US citizens and permanent residents cannot apply.
+    sources: *rules
+  noDeparture:
+    result: fail
+    confidence: confirmed
+    terms: mandatory
+    sources: *rules
+  fullFunding:
+    confidence: conflicting
+    gap: Confirm the annual cap (USD 50,000 in the call or USD 43,000 in the FAQ) and check tuition, fees, housing and living costs at the assigned university.
+    sources: *rules
+studyOptions:
+  - id: us-2027
+    roundId: indonesia-2027
+    degreeLevel: S3
+    destinationCountry: usa
+    subject: Computer Science
+    teachingLanguage: English
+    sourceUrl: *call
+    findings:
+      degreeLevel: &scope { result: pass, confidence: confirmed, sources: *rules }
+      destinationCountry: *scope
+      subject:
+        result: pass
+        confidence: confirmed
+        sources:
+          - { url: *call, checkedAt: 2026-11-07 }
+          - { url: *scores, checkedAt: 2026-11-07 }
+      teachingLanguage:
+        result: pass
+        confidence: assumed
+        assumption: US placement and the English test requirements support English instruction.
+        gap: Check the language of the assigned course.
+        sources: *rules

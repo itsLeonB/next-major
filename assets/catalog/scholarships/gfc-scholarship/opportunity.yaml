@@ -1,0 +1,57 @@
+name: GFC Scholarship
+primaryProvider: gfc-foundation
+destinations: [taiwan]
+destinationsComplete: true
+levels: [S1]
+website: &listing https://web.ee.nthu.edu.tw/p/406-1175-314535,r58.php?Lang=zh-tw
+description: The March and October 2026 offers require Republic of China (Taiwan) citizenship and financial need. Only undergraduates in eligible fields qualify, not master’s students. NTHU listed 12 October at noon for direct applications. The foundation’s October page could not be checked.
+verification:
+  status: unconfirmed
+  sourceUrls:
+    - *listing
+    - &rules https://ce.nycu.edu.tw/storage/civil_all/news/scholarship/2026-1772628626rXqdV.pdf
+    - https://www.gfc.org.tw/project-news/2735
+  officialSourceUrls: [*rules]
+  lastCheckedAt: 2026-12-08
+funding: Both 2026 notices list 40 awards of TWD 50,000 per semester. The foundation decides the final amount. Living costs and tuition coverage remain unknown.
+applicationMethod: separate-application
+eligibleUniversitiesComplete: false
+eligibleNationalities: [taiwan]
+sharedFindings:
+  nationality:
+    countries: [taiwan]
+    result: fail
+    confidence: confirmed
+    sources: &evidence
+      - { url: *listing, checkedAt: 2026-12-08 }
+      - { url: *rules, checkedAt: 2026-12-08 }
+  noPriorTies:
+    result: fail
+    confidence: confirmed
+    rule: Applicants need Taiwanese citizenship and must already study in Taiwan.
+    sources: *evidence
+  fullFunding:
+    confidence: unknown
+    gap: The 2026 notices give an award amount but no comparable budget for tuition, housing and living costs.
+    sources: *evidence
+studyOptions:
+  - id: march-2026
+    roundId: march-2026
+    degreeLevel: S1
+    destinationCountry: taiwan
+    subject: Computer Science
+    sourceUrl: *rules
+    findings:
+      degreeLevel: &scope { result: pass, confidence: confirmed, sources: *evidence }
+      destinationCountry: *scope
+      subject:
+        result: pass
+        confidence: confirmed
+        sources: [{ url: *rules, checkedAt: 2026-12-08 }]
+  - id: october-2026
+    degreeLevel: S1
+    destinationCountry: taiwan
+    sourceUrl: *listing
+    findings:
+      degreeLevel: *scope
+      destinationCountry: *scope
