@@ -1,0 +1,17 @@
+name: AMINEF 2027 application
+officialExistenceSources:
+  - &call https://www.aminef.or.id/grants-for-indonesians/fulbright-programs/scholarship/fulbright-masters-degree-scholarship/
+verification:
+  status: confirmed
+  sourceUrls: &sources
+    - *call
+    - https://www.aminef.or.id/grants-for-indonesians/faq/
+    - https://www.aminef.or.id/minimum-english-test-score-guidelines-by-field-of-study/
+  officialSourceUrls: *sources
+  lastCheckedAt: 2026-11-07
+  lastVerifiedAt: 2026-11-07
+applicationWindow:
+  closes: { date: 2027-02-15, time: '23:59', timeZone: Asia/Jakarta }
+eligibility: Indonesian citizens living in Indonesia need a completed bachelor’s degree, a stated minimum GPA of 3.0/4.0 and a recent English score. IELTS starts at 6.5; Computer Science lists 7.0. Applicants must commit to return. AMINEF excludes US government exchange participants from the previous three years and applicants pursuing another degree.
+funding: Up to USD 52,000 a year for up to two years for tuition, fees and living costs. Travel and health support also apply. Students may need to cover a shortfall or choose a cheaper university.
+selectionProcess: Apply online to AMINEF for one Fulbright program. Shortlisted applicants interview before nomination and university placement.
