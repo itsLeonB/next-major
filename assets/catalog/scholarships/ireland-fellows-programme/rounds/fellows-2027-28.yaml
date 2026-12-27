@@ -1,0 +1,9 @@
+name: Ireland Fellows Programme 2027/28
+officialExistenceSources: &sources
+  - https://api.ireland.ie/en/ireland-fellows-programme/applying-for-the-ireland-fellows-programme/
+verification:
+  status: confirmed
+  sourceUrls: *sources
+  officialSourceUrls: *sources
+  lastCheckedAt: 2026-11-16
+selectionProcess: The government reported that applications had closed for the Africa, Latin America, Small Island Developing States and Asia streams. Check the relevant strand for embassy guidance.

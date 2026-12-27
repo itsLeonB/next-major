@@ -1,0 +1,45 @@
+name: Hong Kong PhD Fellowship Scheme
+primaryProvider: hong-kong-rgc
+levels: [S3]
+destinations: [hongkong]
+destinationsComplete: true
+eligibleUniversities:
+  - uni-city-university-hong-kong-cityuhk
+  - uni-ror-0145fw131
+  - uni-ror-0563pg902
+  - uni-chinese-university-hong-kong-cuhk
+  - uni-ror-000t0f062
+  - uni-hong-kong-polytechnic-university
+  - uni-hong-kong-university-science-technology
+  - uni-university-hong-kong
+eligibleUniversitiesComplete: true
+website: &scheme https://cerg1.ugc.edu.hk/hkpfs/index.html
+description: The Council accepts new full-time PhD applicants at eight universities regardless of origin. It does not fund master’s study.
+funding: In 2026/27, the annual stipend was HKD 344,400 plus HKD 14,400 for conference and research travel for up to three years. The Council lists 400 fellowships for 2027/28 but gives no new amounts.
+applicationMethod: unknown
+verification:
+  status: confirmed
+  sourceUrls: &sources [*scheme]
+  officialSourceUrls: *sources
+  lastCheckedAt: 2026-12-10
+sharedFindings:
+  degreeLevel: &confirmed
+    result: pass
+    confidence: confirmed
+    sources: &terms [{ url: *scheme, checkedAt: 2026-12-10 }]
+  destinationCountry: *confirmed
+  nationality: { result: pass, confidence: confirmed, sources: *terms, countries: [] }
+  attendance:
+    confidence: unknown
+    gap: Check application and interview locations with the chosen university.
+    sources: *terms
+  fullFunding:
+    confidence: unknown
+    gap: Check the 2027/28 stipend, tuition, fees and living costs at the chosen university. Travel funds have a separate purpose. University support after three years is not guaranteed.
+    sources: *terms
+studyOptions:
+  - id: full-time-phd
+    degreeLevel: S3
+    destinationCountry: hongkong
+    roundId: phd-2027-28
+    sourceUrl: *scheme
