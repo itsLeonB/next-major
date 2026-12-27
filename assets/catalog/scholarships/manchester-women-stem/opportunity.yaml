@@ -1,0 +1,77 @@
+name: Manchester Women in STEM Scholarships
+primaryProvider: uni-university-manchester
+additionalProviders: [british-council]
+eligibleUniversities: [uni-university-manchester]
+levels: [S2]
+destinations: [uk]
+eligibleFields: [Biomaterials, Chemical Engineering, Earth and Environmental Sciences, Electrical and Electronic Engineering, Mechanical Engineering]
+website: &award https://www.manchester.ac.uk/study/masters/fees-and-funding/masters-student-funding/database/display/?id=00000508
+description: >-
+  Manchester and the British Council offered five scholarships for full-time taught master’s study in September 2026. Manchester invited eligible offer holders by email.
+  A secondary account reports South Asian residence and travel document rules and a duty to return home for at least two years unless impossible or unsafe. Manchester’s detailed terms were unavailable.
+funding: >-
+  Tuition and GBP 1,731.67 per month for up to 12 months, including accommodation. The award also covers return economy travel, visa and health costs, eligible study expenses and an IELTS test if needed. Continued support depends on satisfactory progress.
+applicationMethod: separate-application
+verification:
+  status: unconfirmed
+  sourceUrls:
+    - *award
+    - &account https://www.ukscholarships.uk/scholarships/women-in-stem-scholarships-at-university-of-manchester-2026
+  officialSourceUrls: [*award]
+  lastCheckedAt: 2026-11-27
+studyOptions:
+  - id: south-asia-2026
+    roundId: september-2026
+    routeId: invitation
+    degreeLevel: S2
+    destinationCountry: uk
+    studyMode: coursework
+    teachingLanguage: English
+    sourceUrl: *award
+    pastTerms:
+      year: 2026
+      assumption: The latest saved Manchester invitation covers September 2026 only. The separate 2025 ASEAN-UK SAGE offer does not establish eligibility here.
+      gap: Check any later invitation and its country list.
+      sources: &terms [{ url: *award, checkedAt: 2026-11-27 }]
+    findings:
+      degreeLevel: &study
+        confidence: confirmed
+        result: pass
+        sources: &both
+          - { url: *award, checkedAt: 2026-11-27 }
+          - { url: *account, checkedAt: 2026-11-27 }
+      destinationCountry: *study
+      studyMode: *study
+      teachingLanguage:
+        confidence: assumed
+        result: pass
+        assumption: English is the usual teaching language in the UK and the entry rules require English proficiency.
+        gap: Check the language of the selected course.
+        sources: *both
+      nationality:
+        confidence: unknown
+        gap: Indonesian citizenship alone does not qualify. The travel document rule allows some refugees and stateless applicants, so it does not establish a citizenship-only test.
+        sources: *both
+      residence:
+        confidence: confirmed
+        result: fail
+        rule: The February 2026 account requires permanent residence in Bangladesh, India, Nepal, Pakistan or Sri Lanka.
+        sources: *both
+      noPriorTies:
+        confidence: confirmed
+        result: fail
+        rule: Applicants also need a valid passport or recognised travel document from an eligible country and must qualify for a UK visa.
+        sources: *both
+      attendance:
+        confidence: unknown
+        gap: The email invitation does not establish where applicants can complete all selection steps.
+        sources: *terms
+      fullFunding:
+        confidence: unknown
+        gap: Compare the stipend with Manchester rent and other living costs over the same period. Check payment duration, taxes and extra fees. The stipend includes housing, not a separate rent payment.
+        sources: *terms
+      noDeparture:
+        confidence: confirmed
+        result: fail
+        terms: mandatory
+        sources: [{ url: *account, checkedAt: 2026-11-27 }]
