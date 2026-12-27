@@ -1,0 +1,112 @@
+name: NTHU Outstanding Overseas Compatriot Graduate Scholarship
+primaryProvider: uni-ror-00zdnkx70
+levels: [S2, S3]
+destinations: [taiwan]
+destinationsComplete: true
+eligibleUniversities: [uni-ror-00zdnkx70]
+eligibleUniversitiesComplete: true
+eligibleFields: [Graduate study except Taipei School of Economics and Political Science and College of Semiconductor Research]
+website: &listing https://www.oga.nthu.edu.tw/TabContentView/49
+description: >-
+  NTHU supports overseas compatriot and Hong Kong or Macao master's and doctoral students.
+  The listing excludes Taipei School of Economics and Political Science and College of Semiconductor Research.
+  Applicants need GPA 3.38 (80 points) or above and no misconduct record. Students holding another organization's scholarship or grant that semester cannot apply.
+  Apply to the Office of Global Affairs after registration; the 2024 rules require submission within two weeks of classes.
+funding: >-
+  The listing states TWD 10,000 monthly and 2–3 years for master's students or five years for doctoral students.
+  The 24 October 2024 rules instead normally provide at least TWD 10,000 monthly for up to three six-month periods per degree level.
+  Higher awards are possible; the duration conflict remains unresolved. The published baseline does not support the modeled master's budget, not a shortfall for every recipient.
+applicationMethod: separate-application
+verification:
+  status: conflicting
+  sourceUrls: &official
+    - *listing
+    - &rules https://drive.google.com/file/d/10rodFKiV43Pj2dojei_ZpbJJwdg4EEFh/view?usp=drive_link
+    - &costs https://anth.site.nthu.edu.tw/p/404-1394-300559.php?Lang=zh-tw
+    - &housing https://sthousing.site.nthu.edu.tw/p/450-1254-304576,c0.php?Lang=en
+    - &law https://law.moj.gov.tw/ENG/LawClass/LawAll.aspx?pcode=H0100001
+  officialSourceUrls: *official
+  lastCheckedAt: 2026-12-03
+  conflicts:
+    - field: funding
+      claims:
+        - sourceUrl: *listing
+          value: TWD 10,000 monthly; master's students 2–3 years and doctoral students five years.
+        - sourceUrl: *rules
+          value: Normally at least TWD 10,000 monthly; six-month periods and normally at most three awards per degree level.
+sharedFindings:
+  degreeLevel: &study
+    confidence: confirmed
+    result: pass
+    sources: &terms
+      - { url: *rules, checkedAt: 2026-12-03 }
+      - { url: *listing, checkedAt: 2026-12-03 }
+  destinationCountry: *study
+  subject:
+    confidence: unknown
+    gap: English-taught technology scope was not checked after the funding-policy stop. The two excluded colleges cannot establish eligible fields.
+    sources: *terms
+  teachingLanguage:
+    confidence: unknown
+    gap: No award-specific English-taught course was verified.
+    sources: *terms
+  nationality:
+    confidence: unknown
+    gap: >-
+      Indonesian citizenship alone does not establish overseas compatriot status. The general route requires Chinese descent,
+      qualifying overseas residence and OCAC validation; Indonesian citizenship and residence can supply the overseas documents.
+      Separate Hong Kong or Macao routes require their own qualifying status. No award-wide Indonesian rejection was established.
+    sources: &routes
+      - { url: *rules, checkedAt: 2026-12-03 }
+      - { url: *law, checkedAt: 2026-12-03 }
+  residence:
+    confidence: unknown
+    gap: Check the statutory route and qualifying overseas residence. Do not substitute general international-student admission rules.
+    sources: *routes
+  noPriorTies:
+    confidence: unknown
+    gap: The general route can use Indonesian overseas residence, but Chinese descent and OCAC approval remain required. Hong Kong or Macao routes have separate prior ties; their full rules remain unchecked.
+    sources: *routes
+  attendance:
+    confidence: unknown
+    gap: Apply after registration and within two weeks of classes under the 2024 rules. Overseas admission submission does not establish remote scholarship application or selection from Indonesia.
+    sources: *terms
+  noDeparture:
+    confidence: unknown
+    gap: The award rules have no express return clause. Article 21 of the general overseas compatriot law discusses graduates leaving Taiwan for their country of residence; its applicability as an obligation remains unresolved. No work rights are established.
+    sources: *routes
+studyOptions:
+  - id: overseas-compatriot-masters
+    degreeLevel: S2
+    destinationCountry: taiwan
+    sourceUrl: *rules
+    findings:
+      degreeLevel: *study
+      destinationCountry: *study
+      fullFunding:
+        confidence: unknown
+        gap: >-
+          Funding-policy rejection of the published TWD 10,000 monthly baseline only: a modeled Hsinchu budget is TWD 12,684 monthly before tuition, insurance and required fees.
+          Annualize the fall 2026 graduate twin dorm tariff as (10,920 × 2 + 4,368 summer) / 12 = 2,184 monthly, assuming a room.
+          Add meals 8,000, transport 1,000, personal items 1,000 and books 500 monthly (3,000 per semester). Rent appears once.
+          A generous 12 paid months gives 120,000 against 152,208 before tuition and fees, a 32,208 gap.
+          The undated university cost guidance references 2025 fees and 2026 admissions; the fall housing tariff covers September 2026 to January 2027.
+          These are estimates, not a universal minimum. No higher actual award, net payment, tax treatment, technology tuition or guaranteed room was established.
+          The 2024 rules permit higher awards and normally three six-month periods, while the undated listing says 2–3 years.
+          Full Funding for the actual award remains unknown; do not treat this baseline model as a failure for every recipient.
+        sources:
+          - { url: *rules, checkedAt: 2026-12-03 }
+          - { url: *listing, checkedAt: 2026-12-03 }
+          - { url: *costs, checkedAt: 2026-12-03 }
+          - { url: *housing, checkedAt: 2026-12-03 }
+  - id: overseas-compatriot-doctoral
+    degreeLevel: S3
+    destinationCountry: taiwan
+    sourceUrl: *rules
+    findings:
+      degreeLevel: *study
+      destinationCountry: *study
+      fullFunding:
+        confidence: unknown
+        gap: No doctoral budget was assessed. Actual amounts, tuition, housing, fees, taxes and funded duration remain unknown. The listing says five years; the 2024 rules normally limit funding to three six-month periods per degree level.
+        sources: *terms

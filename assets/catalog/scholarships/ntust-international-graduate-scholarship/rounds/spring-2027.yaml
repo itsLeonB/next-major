@@ -1,0 +1,15 @@
+name: 2027 spring international graduate scholarship call
+officialExistenceSources: &sources
+  - https://www.admission.ntust.edu.tw/var/file/52/1052/img/2629/784348636.pdf
+verification:
+  status: confirmed
+  sourceUrls: *sources
+  officialSourceUrls: *sources
+  lastCheckedAt: 2026-11-30
+  lastVerifiedAt: 2026-11-30
+applicationWindow:
+  opens: 2026-07-01
+  closes: { date: 2026-09-11, time: '12:00' }
+eligibility: International full-time English-taught master’s and doctoral applicants apply through the admission system. Departments choose the award type and may require an oral interview. Chinese-taught programmes receive no NTUST Scholarship under this call.
+funding: Full master’s stipend TWD 12,000 monthly, partial master’s TWD 9,000; tuition and credit fees waived. Recipients pay internet, insurance and dormitory expenses. Renewal depends on performance; master’s support lasts at most two years.
+selectionProcess: Departments assess application documents and may require an interview. Admission and scholarship selection are not guaranteed. The guide gives the closing time without a time zone.

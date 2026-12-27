@@ -1,0 +1,122 @@
+name: NTUST International Graduate Scholarship
+primaryProvider: uni-ntust
+levels: [S2, S3]
+destinations: [taiwan]
+destinationsComplete: true
+eligibleUniversities: [uni-ntust]
+eligibleUniversitiesComplete: true
+eligibleFields: [English-taught graduate programmes]
+website: &guide https://www.admission.ntust.edu.tw/var/file/52/1052/img/2629/784348636.pdf
+description: >-
+  Apply for the NTUST Scholarship through international graduate admission for full-time English-taught study.
+  Departments select the scholarship type. Support lasts one year, with renewal based on academic and
+  research performance, up to two years for master’s students. The 2027 spring guide confirms English-taught
+  computing and information management master’s study. No named Degree Program link is established here.
+  The undated EECS English-Taught Program Scholarship lists NT$10,000 monthly; its identity and continuing
+  availability as a separate award remain unresolved. Do not treat it as a confirmed former name or replace its amount.
+funding: >-
+  For spring 2027, the full master’s option pays TWD 12,000 monthly plus tuition and credit fees;
+  the partial master’s option pays TWD 9,000 monthly. Internet, insurance and dormitory fees remain payable.
+  The department/advisor contribution forms part of the stipend, not extra funding.
+  Full and partial PhD stipends are TWD 18,000 and TWD 12,500 monthly for up to three years;
+  a fourth-year tuition waiver requires an advisor recommendation.
+  The saved full master’s funding assessment does not prove a shortfall for every recipient.
+applicationMethod: separate-application
+verification:
+  status: confirmed
+  sourceUrls: &sources
+    - *guide
+    - &rules https://oia.ntust.edu.tw/var/file/60/1060/img/GuidelinesforNTUSTScholarshipsAvailabletoInternationalGraduateStudents(202406ver.).pdf
+    - &oia https://www.oia.ntust.edu.tw/p/412-1060-8931.php?Lang=en
+    - &budget https://iatp.ntust.edu.tw/p/404-1041-68774.php
+    - &eecs https://www.ceecs.ntust.edu.tw/p/412-1001-2959.php?Lang=en
+    - &notice https://www.admission.ntust.edu.tw/p/450-1052-131557,c0.php?Lang=en
+  officialSourceUrls: *sources
+  lastCheckedAt: 2026-11-30
+  lastVerifiedAt: 2026-11-30
+studyOptions:
+  - id: spring-2027-full-masters-computing
+    degreeLevel: S2
+    destinationCountry: taiwan
+    subject: Computer Science
+    teachingLanguage: English
+    roundId: spring-2027
+    sourceUrl: *guide
+    findings:
+      degreeLevel: &confirmed
+        confidence: confirmed
+        result: pass
+        sources: &terms [{ url: *guide, checkedAt: 2026-11-30 }]
+      destinationCountry: *confirmed
+      subject: *confirmed
+      teachingLanguage: *confirmed
+      nationality:
+        confidence: assumed
+        result: pass
+        countries: [indonesia]
+        assumption: An Indonesian citizen with an accredited Indonesian degree can use the international route, subject to Taiwan's status rules.
+        gap: Check dual nationality, Taiwan or China status and overseas-Chinese exclusions for the individual applicant.
+        sources: &eligibility
+          - { url: *guide, checkedAt: 2026-11-30 }
+          - { url: *rules, checkedAt: 2026-11-30 }
+          - { url: *notice, checkedAt: 2026-11-30 }
+      noPriorTies:
+        confidence: assumed
+        result: pass
+        rule: A degree outside Taiwan can be an Indonesian degree; no qualifying tie outside Indonesia is established for this route.
+        assumption: The international route accepts an Indonesian degree without another foreign qualifying tie.
+        gap: The 2025 notice supports home-country degrees but does not replace individual status checks for spring 2027.
+        sources: *eligibility
+      residence:
+        confidence: assumed
+        result: pass
+        rule: No legal residence in Taiwan or another foreign country is required before application under the reviewed international route.
+        assumption: An Indonesian applicant who meets the international-student status rules can apply while resident in Indonesia.
+        gap: The general rules do not expressly address every residence history; check individual status and any department-specific conditions.
+        sources: *eligibility
+      attendance:
+        confidence: assumed
+        result: pass
+        steps:
+          - { name: Admission and scholarship submission, presence: remote }
+          - { name: Department interview if required, presence: remote }
+        assumption: Online submission and any unspecified interview can take place from Indonesia.
+        gap: Some departments may require an oral interview; the guide does not specify its location or mode. Check the department's instructions.
+        sources: *terms
+      noDeparture:
+        confidence: assumed
+        result: pass
+        terms: checked-silence
+        assumption: The reviewed scholarship rules and spring 2027 guide state no post-study departure obligation.
+        gap: A separate agreement or later rule could change this. This finding grants no immigration or work rights.
+        sources:
+          - { url: *guide, checkedAt: 2026-11-30 }
+          - { url: *rules, checkedAt: 2026-11-30 }
+          - { url: *oia, checkedAt: 2026-11-30 }
+      fullFunding:
+        confidence: confirmed
+        result: fail
+        sources:
+          - { url: *guide, checkedAt: 2026-11-30 }
+          - { url: *budget, checkedAt: 2026-11-30 }
+        assessment:
+          place: Taiwan Tech, Taipei
+          period: One funded month in spring 2027 compared with the saved 2026 living-cost estimate
+          currency: TWD
+          stipend: 12000
+          tuition: 0
+          tuitionWaiver: 0
+          taxes: 0
+          mandatoryFees: 0
+          housing: 8000
+          livingExcludingHousing: 8700
+          limits: >-
+            Tuition is net of the tuition and credit-fee waiver, not a zero programme price.
+            The 2026 IATP undergraduate estimate is a location proxy, not a graduate-recipient budget:
+            TWD 8,000 shared-flat rent plus TWD 7,500 meals and TWD 1,200 transport, counted once.
+            Its TWD 16,700–20,700 monthly range exceeds the stipend; this does not prove every recipient has a shortfall.
+            An illustrative five-month dorm scenario from the same source totals TWD 11,287.20 monthly,
+            including rent, meals, transport, insurance and internet, leaving TWD 712.80 before personal costs and materials.
+            That scenario does not establish complete graduate coverage or guaranteed dorm access.
+            Zero tax and fee entries exclude unknown taxes and additional required fees.
+            Graduate charges, 2027 costs, materials and a complete dorm budget remain unknown.

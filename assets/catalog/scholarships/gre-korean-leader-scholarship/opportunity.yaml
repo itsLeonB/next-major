@@ -1,0 +1,57 @@
+name: GRE Korean Leader Scholarship
+primaryProvider: ntu-university
+levels: [S2]
+destinations: [singapore]
+destinationsComplete: true
+eligibleUniversities: [ntu-university]
+eligibleUniversitiesComplete: true
+eligibleNationalities: [korea]
+eligibleFields: [Full-time Nanyang MBA]
+website: &award https://www.ntu.edu.sg/business/admissions/graduate-studies/nanyang-mba/admissions/scholarships
+description: >-
+  NTU requires South Korean citizenship, excellent academic results, good English, a good GRE score and at least two years of professional experience after graduation.
+  Select the scholarship in the online MBA application and complete the extra essay.
+funding: NTU does not specify the amount or costs covered for this scholarship.
+applicationMethod: unknown
+verification:
+  status: unconfirmed
+  sourceUrls: &sources [*award]
+  officialSourceUrls: *sources
+  lastCheckedAt: 2026-11-27
+studyOptions:
+  - id: full-time-nanyang-mba
+    degreeLevel: S2
+    destinationCountry: singapore
+    subject: Business
+    studyMode: coursework
+    sourceUrl: *award
+    findings:
+      degreeLevel: &study
+        confidence: confirmed
+        result: pass
+        sources: &terms [{ url: *award, checkedAt: 2026-11-27 }]
+      destinationCountry: *study
+      subject: *study
+      studyMode: *study
+      nationality:
+        confidence: confirmed
+        result: fail
+        countries: [korea]
+        sources: *terms
+      noPriorTies:
+        confidence: confirmed
+        result: fail
+        rule: Applicants must hold South Korean citizenship.
+        sources: *terms
+      attendance:
+        confidence: unknown
+        gap: Check whether any step after the online application requires travel.
+        sources: *terms
+      fullFunding:
+        confidence: unknown
+        gap: Compare the award amount and duration with tuition, housing and other costs in Singapore for the same MBA intake.
+        sources: *terms
+      noDeparture:
+        confidence: unknown
+        gap: Check whether the award requires departure from Singapore after study.
+        sources: *terms
