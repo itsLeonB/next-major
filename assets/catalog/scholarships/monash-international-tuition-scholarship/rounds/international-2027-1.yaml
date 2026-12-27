@@ -1,0 +1,8 @@
+name: International round 1, 2027
+officialExistenceSources: &sources
+  - https://www.monash.edu/study/fees-scholarships/scholarships/find-a-scholarship/international-tuition-scholarship
+verification:
+  status: unconfirmed
+  sourceUrls: *sources
+  officialSourceUrls: *sources
+  lastCheckedAt: 2026-12-17

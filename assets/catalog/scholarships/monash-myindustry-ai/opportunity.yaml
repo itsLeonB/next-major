@@ -1,0 +1,44 @@
+name: Monash MYIndustry AI Scholarship Programme
+primaryProvider: &monash uni-monash-university
+eligibleUniversities: [*monash]
+levels: [S2]
+destinations: [malaysia]
+eligibleNationalities: [malaysia]
+website: &award https://www.monash.edu.my/it/industry-partnerships/industry-scholarship/myindustry-ai-scholarship-programme
+description: Monash University Malaysia lists this industry partnership for a Master of Philosophy by research in artificial intelligence. Malaysia Digital Economy Corporation requires Malaysian citizenship for this route. The undated page links to an application but does not confirm a current call.
+funding: Full tuition and RM2,500 per month for 18–24 months. Housing and living cost coverage remain unknown.
+applicationMethod: separate-application
+verification:
+  status: unconfirmed
+  sourceUrls: [*award]
+  officialSourceUrls: [*award]
+  lastCheckedAt: 2026-12-15
+studyOptions:
+  - id: malaysia-ai-mphil
+    degreeLevel: S2
+    destinationCountry: malaysia
+    studyMode: research
+    subject: Technology
+    sourceUrl: *award
+    findings:
+      degreeLevel: &study
+        confidence: confirmed
+        result: pass
+        sources: &terms [{ url: *award, checkedAt: 2026-12-15 }]
+      destinationCountry: *study
+      studyMode: *study
+      subject: *study
+      nationality:
+        confidence: confirmed
+        result: fail
+        countries: [malaysia]
+        sources: *terms
+      noPriorTies:
+        confidence: confirmed
+        result: fail
+        rule: Applicants must already hold Malaysian citizenship.
+        sources: *terms
+      fullFunding:
+        confidence: unknown
+        gap: Check the local budget, fees and taxes against the stipend.
+        sources: *terms
