@@ -1,0 +1,94 @@
+name: POSCO Global Scholarship in Korea
+primaryProvider: posco-tj-park
+destinations: [korea]
+destinationsComplete: true
+levels: [S2, S3]
+website: &award https://postf.org/en/asia/abroad/business
+description: The POSCO TJ Park Foundation selects non-Korean graduate students after admission and nomination by their Korean graduate school. A bachelor's degree or expected degree is required. Korean dual citizens are excluded. The tentative institution list names KDI School, Korea University, POSTECH, Seoul National University, the Academy of Korean Studies and Yonsei University; it confirms no individual course. Confirm current nomination availability. General timelines are not deadlines.
+funding: General master's terms provide full tuition for four semesters, KRW 1,000,000 monthly for 22 months, a one-time KRW 1,000,000 settlement payment and NHIS premiums. Doctoral or integrated terms cover six semesters and 36 monthly payments. KDI Spring 2027 instead pays KRW 1,400,000 monthly for 11 months, February–December 2027. POSTECH's 2026–27 guide omits the amount and duration; that omission does not cancel the foundation's general terms. Do not combine these scopes.
+applicationMethod: nomination
+eligibleFields: [Humanities, Social sciences, Natural sciences and engineering]
+eligibleUniversities: [uni-kdi-school, uni-korea-university, uni-ror-04xysgw12, uni-seoul-national-university, uni-yonsei-university]
+eligibleUniversitiesComplete: false
+verification:
+  status: confirmed
+  sourceUrls: &official
+    - *award
+    - &faq https://postf.org/en/asia/abroad/faq
+    - &purpose https://postf.org/en/asia/abroad/purpose
+    - &announcement https://postf.org/en/news/newsroom/5001047
+    - &kdi https://kdischool.ac.kr/board.es?act=view&bid=0039&list_no=20269&mid=a60501040000&nPage=1&tag=
+    - &guide https://adm-g.postech.ac.kr/ENG/wp-content/uploads/2026/10/20261029111621_AdHis9PHmk.pdf
+    - &language https://adm-g.postech.ac.kr/ENG/category/board/faq/
+    - &budget https://international.postech.ac.kr/user/comm/board/10fff3188677d83313790724c1af9255/index.do
+    - &fx https://wise.com/us/currency-converter/usd-to-krw-rate/history/17-11-2026
+  officialSourceUrls: [*award, *faq, *purpose, *announcement, *kdi, *guide, *language, *budget]
+  lastCheckedAt: 2026-11-17
+  lastVerifiedAt: 2026-11-17
+sharedFindings:
+  degreeLevel: { result: pass, confidence: confirmed, sources: [{ url: *award, checkedAt: 2026-11-17 }] }
+  destinationCountry: { result: pass, confidence: confirmed, sources: [{ url: *award, checkedAt: 2026-11-17 }] }
+  nationality:
+    countries: [indonesia]
+    result: pass
+    confidence: assumed
+    assumption: Indonesia appears in the foundation's tentative eligible-country list.
+    gap: Confirm the current list. The FAQ names 26 countries while the January 2026 announcement says 27; neither establishes a final list for every intake.
+    sources: [{ url: *faq, checkedAt: 2026-11-17 }, { url: *announcement, checkedAt: 2026-11-17 }]
+  noPriorTies:
+    result: pass
+    confidence: confirmed
+    rule: The checked Indonesian route requires non-Korean nationality, a bachelor's degree and future Korean graduate admission and nomination, not a prior foreign citizenship, residence or degree. Korean dual citizens are excluded.
+    sources: [{ url: *award, checkedAt: 2026-11-17 }, { url: *faq, checkedAt: 2026-11-17 }]
+  residence:
+    result: pass
+    confidence: assumed
+    rule: The reviewed foundation pages name no required country of legal residence.
+    assumption: Applicants can seek admission and nomination without prior Korean residence under the saved location-screening rule.
+    gap: Confirm any school- or intake-specific residence condition; the general pages do not settle it.
+    sources: [{ url: *award, checkedAt: 2026-11-17 }, { url: *faq, checkedAt: 2026-11-17 }]
+  attendance:
+    result: pass
+    confidence: assumed
+    steps: [{ name: Graduate application and school nomination, presence: remote }, { name: Foundation interview, presence: remote }]
+    assumption: The reviewed foundation pages specify no physical application or interview location; remote completion from Indonesia is assumed.
+    gap: Confirm the school's submission rules and the foundation's interview location for the same intake.
+    sources: [{ url: *award, checkedAt: 2026-11-17 }]
+  noDeparture:
+    terms: checked-silence
+    result: pass
+    confidence: assumed
+    assumption: No binding departure or return duty appears in the reviewed foundation programme, FAQ or purpose pages.
+    gap: Unpublished award conditions may differ. This does not establish immigration or work rights.
+    sources: [{ url: *award, checkedAt: 2026-11-17 }, { url: *faq, checkedAt: 2026-11-17 }, { url: *purpose, checkedAt: 2026-11-17 }]
+studyOptions:
+  - id: postech-masters-general-terms
+    degreeLevel: S2
+    destinationCountry: korea
+    subject: Technology
+    teachingLanguage: English
+    sourceUrl: *faq
+    findings:
+      subject:
+        result: pass
+        confidence: assumed
+        assumption: The foundation permits natural sciences and engineering and tentatively lists POSTECH, whose graduate programmes teach in English. This supports a broad technology pathway, not a verified course.
+        gap: Confirm a specific programme's nomination and scholarship availability for the intake; the institution list gives no course roster.
+        sources: [{ url: *faq, checkedAt: 2026-11-17 }, { url: *language, checkedAt: 2026-11-17 }]
+      teachingLanguage: { result: pass, confidence: confirmed, sources: [{ url: *language, checkedAt: 2026-11-17 }] }
+      fullFunding:
+        confidence: unknown
+        gap: General terms pay KRW 1,000,000 monthly for 22 months, not a confirmed full 24-month stay. The undated POSTECH FAQ estimates USD 125 housing plus USD 535 other monthly costs, excluding USD 55 insurance already funded. At the saved KRW 1,335/USD rate this is KRW 881,100 monthly, below the stipend during paid months only. Dorm access, current graduate costs, fees, taxes, unpaid months and current POSTECH terms remain unknown. KDI's 11-month period does not apply here.
+        sources: [{ url: *award, checkedAt: 2026-11-17 }, { url: *budget, checkedAt: 2026-11-17 }, { url: *fx, checkedAt: 2026-11-17 }, { url: *guide, checkedAt: 2026-11-17 }]
+  - id: kdi-spring-2027-masters
+    roundId: kdi-spring-2027
+    degreeLevel: S2
+    destinationCountry: korea
+    sourceUrl: *kdi
+    findings:
+      subject: { confidence: unknown, gap: The nomination notice does not establish an English-taught technology course., sources: [{ url: *kdi, checkedAt: 2026-11-17 }] }
+      teachingLanguage: { confidence: unknown, gap: The notice does not establish the teaching language of a nominated course., sources: [{ url: *kdi, checkedAt: 2026-11-17 }] }
+      fullFunding:
+        confidence: unknown
+        gap: KDI Spring 2027 covers four semesters of tuition but pays KRW 1,400,000 monthly only for February–December 2027, plus KRW 1,000,000 settlement and insurance during support. A matching KDI living budget, full course support period, fees and taxes remain unknown; do not use the POSTECH budget.
+        sources: [{ url: *kdi, checkedAt: 2026-11-17 }]
