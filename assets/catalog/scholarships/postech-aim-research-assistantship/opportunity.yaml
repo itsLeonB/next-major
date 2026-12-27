@@ -1,0 +1,74 @@
+name: POSTECH AIM Lab Research Assistantship
+primaryProvider: uni-ror-04xysgw12
+destinations: [korea]
+destinationsComplete: true
+levels: [S2, S3]
+website: &lab https://aim.postech.ac.kr/join.html
+description: AIM Lab supports graduate students through research assistantships on funded projects. Its two-year MS combines coursework and an industry-facing research project. Contact the lab before applying through POSTECH graduate admissions. The lab names Industrial and Management Engineering, AI Convergence, Industrial Data Science and Defense Science and Technology as entry routes, not a verified scholarship roster. Confirm each route's international access, MS availability and advisor offer. A bachelor's degree before enrollment is required. The ordinary international route requires foreign citizenship for the applicant and both parents; Korean dual citizens do not qualify on that route. IELTS 6.0 or listed English-test or English-medium alternatives apply. No general age, GPA or work minimum was found; department rules may differ.
+funding: POSTECH's 2026 regular master's TA/RA rates list KRW 884,000 tuition and KRW 966,000 living allowance per month, with actual amounts set by the lab and advisor and later payments linked to achievement. The 2026–27 guide describes tuition, living and dormitory coverage for advisor-selected assistants. Applying those general terms to AIM is an inference, not an individual offer. Confirm the amount, paid months, dormitory treatment, fees and taxes. Do not add another award or a separate housing payment to this rate.
+applicationMethod: separate-application
+eligibleUniversities: [uni-ror-04xysgw12]
+eligibleUniversitiesComplete: true
+eligibleFields: [AIM Lab project research in process mining and data-driven operations]
+verification:
+  status: confirmed
+  sourceUrls: &official
+    - *lab
+    - &policy https://adm-g.postech.ac.kr/ENG/graduate-info/support-policy/
+    - &guide https://adm-g.postech.ac.kr/ENG/wp-content/uploads/2026/10/20261029111621_AdHis9PHmk.pdf
+  officialSourceUrls: *official
+  lastCheckedAt: 2026-11-23
+  lastVerifiedAt: 2026-11-23
+sharedFindings:
+  degreeLevel: { result: pass, confidence: confirmed, sources: [{ url: *lab, checkedAt: 2026-11-23 }, { url: *guide, checkedAt: 2026-11-23 }] }
+  destinationCountry: { result: pass, confidence: confirmed, sources: [{ url: *guide, checkedAt: 2026-11-23 }] }
+  nationality:
+    countries: [indonesia]
+    result: pass
+    confidence: confirmed
+    sources: [{ url: *guide, checkedAt: 2026-11-23 }]
+  noPriorTies:
+    result: pass
+    confidence: confirmed
+    rule: The ordinary international route requires non-Korean citizenship for applicants and parents, not a prior foreign residence or degree. The separate Korean-national overseas-education route is not the basis of this finding.
+    sources: [{ url: *guide, checkedAt: 2026-11-23 }]
+  residence:
+    result: pass
+    confidence: assumed
+    rule: The reviewed international admission rules state citizenship and degree conditions but no prior Korean residence condition for this route.
+    assumption: The ordinary international route can accept applicants resident in Indonesia under the saved location-screening rule.
+    gap: Confirm the chosen department's and lab's conditions for the intake.
+    sources: [{ url: *guide, checkedAt: 2026-11-23 }, { url: *lab, checkedAt: 2026-11-23 }]
+  attendance:
+    result: pass
+    confidence: assumed
+    steps: [{ name: Lab contact and online application with documents by post, presence: remote }, { name: Department evaluation or interview, presence: remote }]
+    assumption: Lab contact, online submission and posted documents can start in Indonesia. Remote evaluation is assumed for this route, not confirmed by the lab.
+    gap: The guide permits online or offline interviews or written evaluation by department. Confirm that all required steps can occur from Indonesia; do not treat remote attendance as guaranteed.
+    sources: [{ url: *lab, checkedAt: 2026-11-23 }, { url: *guide, checkedAt: 2026-11-23 }]
+  noDeparture:
+    terms: checked-silence
+    result: pass
+    confidence: assumed
+    assumption: No general TA/RA return-home condition was found in the reviewed lab page, support policy and admissions guide.
+    gap: Check the individual project and advisor terms. External fellowships and immigration or work rights have separate rules.
+    sources: [{ url: *lab, checkedAt: 2026-11-23 }, { url: *policy, checkedAt: 2026-11-23 }, { url: *guide, checkedAt: 2026-11-23 }]
+studyOptions:
+  - id: aim-masters-2026-terms
+    degreeLevel: S2
+    destinationCountry: korea
+    subject: Technology
+    teachingLanguage: English
+    sourceUrl: *lab
+    pastTerms:
+      year: 2026
+      assumption: The 2026 TA/RA rates and 2026–27 guide are the latest saved general funding evidence for the lab's MS route.
+      gap: No later AIM award or intake terms are confirmed. The general admissions second round closed on 11 September 2026; this is not an AIM scholarship deadline or Round.
+      sources: [{ url: *policy, checkedAt: 2026-11-23 }, { url: *guide, checkedAt: 2026-11-23 }]
+    findings:
+      subject: { result: pass, confidence: confirmed, sources: [{ url: *lab, checkedAt: 2026-11-23 }] }
+      teachingLanguage: { result: pass, confidence: confirmed, sources: [{ url: *lab, checkedAt: 2026-11-23 }] }
+      fullFunding:
+        confidence: unknown
+        gap: General 2026 master's support is KRW 884,000 tuition plus KRW 966,000 living allowance monthly, but actual AIM payments, duration and the treatment of dormitory fees are not confirmed. The guide lists annual tuition KRW 10,608,000, unmarried dormitory KRW 2,246,000, matriculation KRW 898,000 and insurance costs, but no complete same-period ordinary-living budget was established for this offer. General coverage does not confirm Full Funding for a two-year AIM MS. Do not double-count rent or combine awards.
+        sources: [{ url: *lab, checkedAt: 2026-11-23 }, { url: *policy, checkedAt: 2026-11-23 }, { url: *guide, checkedAt: 2026-11-23 }]

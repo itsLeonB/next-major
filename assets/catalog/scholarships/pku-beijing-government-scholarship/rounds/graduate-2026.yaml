@@ -1,0 +1,17 @@
+name: PKU Beijing Government Scholarship graduate 2026
+officialExistenceSources: &existence
+  - https://isd.pku.edu.cn/en/detail.php?id=819
+verification:
+  status: confirmed
+  sourceUrls: &sources
+    - https://isd.pku.edu.cn/en/detail.php?id=819
+    - https://web.archive.org/web/20260611123833/https://www.isd.pku.edu.cn/cn/scholarship/detail.php?id=819
+  officialSourceUrls: *existence
+  lastCheckedAt: 2026-11-30
+  lastVerifiedAt: 2026-11-30
+applicationWindow:
+  closes: { date: 2026-03-09, time: '09:00', timeZone: Asia/Shanghai }
+eligibility: Applicants must have submitted a 2026 full-time self-funded international graduate admission application and meet PKU admission rules. No concurrent Chinese government, social-organisation or admitting-institution scholarships except one-time awards. Do not import the separate CSC or PKU award’s joint-training exclusion into this category.
+funding: The 12 January 2026 notice lists full or partial tuition for two to three master’s years or four to five doctoral years. It does not expressly deny the other benefits in the standing categories. PKU standing terms disallow extensions while municipal rules allow exceptional doctoral extensions; this Round does not resolve that difference.
+documents: [Official transcripts of previous education, Supporting documents]
+selectionProcess: Submit once through PKU’s online new-student scholarship application for consideration across three awards. Only one may be awarded. The notice says scholarship materials need not be mailed; PKU may request extra documents. Expected July–August 2026 results are not a future recurrence.
