@@ -1,0 +1,66 @@
+name: SG Digital Scholarship (Postgraduate – Cybersecurity Track)
+primaryProvider: imda
+levels: [S2, S3]
+destinations: [singapore, international]
+website: &flyer https://www.ntu.edu.sg/docs/librariesprovider118/pg/sg-digital-scholarship-(pg-cybersecurity).pdf?sfvrsn=a0bf9ed2_3
+description: IMDA offers this track with Singapore's Cyber Security Agency. Its undated flyer requires Singapore citizenship and cybersecurity-related master's or PhD study at a local autonomous or renowned overseas university. Students already enrolled need at least one academic year left; new students must start within one year of the award. Online or distance courses, part-time overseas master's and part-time PhD study are excluded. The 2024 flyer also addresses Singaporeans; neither confirms current call terms.
+funding: The undated track flyer lists tuition, compulsory university fees, eligible stipends and allowances, and mandatory insurance or visa costs. Benefits depend on location, degree and study mode; no amount or matching budget is verified. Master's bonds range from one to three years by local or overseas and full-term or mid-term route; part-time local master's support is bond-free. Do not infer Full Funding or departure terms from these benefits or bond lengths.
+applicationMethod: unknown
+eligibleNationalities: [singapore]
+eligibleFields: [Cybersecurity]
+verification:
+  status: unconfirmed
+  sourceUrls: &sources
+    - *flyer
+    - &dated https://isomer-user-content.by.gov.sg/36/71d7fb08-77cf-46cb-9fd3-452145203d5f/imda-scholarship-2024_info.pdf
+    - https://www.csa.gov.sg/about-csa/careers/scholarships/sg-digital-scholarship/
+  officialSourceUrls: *sources
+  lastCheckedAt: 2026-11-27
+sharedFindings:
+  nationality:
+    result: fail
+    confidence: confirmed
+    countries: [singapore]
+    sources: &rules
+      - { url: *flyer, checkedAt: 2026-11-27 }
+      - { url: *dated, checkedAt: 2026-11-27 }
+  noPriorTies:
+    result: fail
+    confidence: confirmed
+    rule: Singapore citizenship is required for this track. Indonesian citizenship alone does not qualify under the saved earlier terms. This is not a finding about every SG Digital scholarship.
+    sources: *rules
+  residence:
+    confidence: unknown
+    gap: The screening stopped at nationality. Residence requirements remain unchecked.
+  attendance:
+    confidence: unknown
+    gap: The screening stopped at nationality. Application steps, location and interview mode remain unchecked.
+  noDeparture:
+    confidence: unknown
+    gap: The screening stopped at nationality. The flyer lists different bonds but does not establish a no-departure route or current signed obligations.
+    sources: *rules
+studyOptions:
+  - id: local-cybersecurity-masters
+    degreeLevel: S2
+    destinationCountry: singapore
+    subject: Cybersecurity
+    sourceUrl: *flyer
+    pastTerms:
+      year: 2024
+      assumption: The 2024 flyer corroborates this postgraduate cybersecurity track and its Singaporean eligibility. The detailed track flyer is undated.
+      gap: Neither source confirms a current call. Local university, course, paid period and later terms require checks.
+      sources: *rules
+    findings:
+      degreeLevel: &scope
+        result: pass
+        confidence: confirmed
+        sources: [{ url: *flyer, checkedAt: 2026-11-27 }]
+      destinationCountry: *scope
+      subject: *scope
+      teachingLanguage:
+        confidence: unknown
+        gap: No teaching language or named Degree Program was verified for the local track.
+      fullFunding:
+        confidence: unknown
+        gap: No stipend amount, housing cost, paid period or local budget was assessed. The annual living allowance is for overseas study; do not copy it to the local master's option. Enhanced stipends apply only to full-time study.
+        sources: *rules

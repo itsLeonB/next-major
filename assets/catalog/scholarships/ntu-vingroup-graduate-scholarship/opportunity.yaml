@@ -1,0 +1,79 @@
+name: NTU VinGroup Graduate Scholarship
+primaryProvider: ntu-university
+levels: [S2, S3]
+destinations: [singapore]
+destinationsComplete: true
+eligibleUniversities: [ntu-university]
+eligibleUniversitiesComplete: true
+eligibleNationalities: [vietnam]
+eligibleFields: [Selected STEM fields]
+website: &award https://www.ntu.edu.sg/graduate-college/admissions/scholarships/vingroup-graduate-scholarship
+description: >-
+  NTU and VinGroup support Vietnamese students in selected full-time STEM master’s and PhD programmes.
+  Applicants need at least Honours (Distinction) or equivalent. Indicate interest in the scholarship
+  section of the NTU application; shortlisted candidates face an interview.
+  Coursework scholars must take a dissertation project where offered. Paid employment and concurrent
+  awards need prior approval. Research scholars must perform unpaid teaching or laboratory duties.
+  Master’s recipients must return to Vietnam within one year of graduation and work or serve there
+  for the number of years funded. PhD recipients must return within two years. VinGroup must approve
+  any deviation. These delayed obligations fail the no-departure condition.
+  The saved terms state no intake year. The sponsor's Provider link awaits identity evidence.
+funding: >-
+  Annual tuition and miscellaneous fees; SGD 1,500 monthly for master’s students,
+  SGD 1,500 once for settling in and SGD 500 once for airfare.
+  Initially one year, renewable for good progress up to two years for master’s and four years for PhD study.
+  PhD stipends are SGD 2,200 before and SGD 2,700 after the qualifying examination, subject to performance.
+  Housing and a complete same-period budget remain unchecked; the provider's fully funded label is not a Funding Assessment.
+applicationMethod: separate-application
+verification:
+  status: confirmed
+  sourceUrls: &sources [*award]
+  officialSourceUrls: *sources
+  lastCheckedAt: 2026-11-27
+  lastVerifiedAt: 2026-11-27
+studyOptions:
+  - id: masters
+    degreeLevel: S2
+    destinationCountry: singapore
+    sourceUrl: *award
+    findings:
+      degreeLevel: &confirmed
+        confidence: confirmed
+        result: pass
+        sources: &terms [{ url: *award, checkedAt: 2026-11-27 }]
+      destinationCountry: *confirmed
+      nationality:
+        confidence: confirmed
+        result: fail
+        countries: [vietnam]
+        sources: *terms
+      noDeparture:
+        confidence: confirmed
+        result: fail
+        terms: deferred
+        sources: *terms
+      attendance:
+        confidence: unknown
+        gap: NTU requires an interview for shortlisted applicants but does not state its mode or location.
+        sources: *terms
+      fullFunding:
+        confidence: unknown
+        gap: Housing coverage, taxes and a complete same-period living budget were not checked.
+        sources: *terms
+  - id: phd
+    degreeLevel: S3
+    destinationCountry: singapore
+    sourceUrl: *award
+    findings:
+      degreeLevel: *confirmed
+      destinationCountry: *confirmed
+      nationality:
+        confidence: confirmed
+        result: fail
+        countries: [vietnam]
+        sources: *terms
+      noDeparture:
+        confidence: confirmed
+        result: fail
+        terms: deferred
+        sources: *terms

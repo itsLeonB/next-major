@@ -1,0 +1,79 @@
+name: Shanghai Municipal Government Scholarship Category A
+primaryProvider: shanghai-government
+levels: [S2]
+destinations: [china]
+destinationsComplete: true
+eligibleUniversities: [uni-ror-03rc6as71]
+eligibleUniversitiesComplete: false
+website: &municipal https://english.shanghai.gov.cn/en-Individuals-HigherEducation-Scholarships/20260813/f1060aadeac645bfa23ac14a0ae29af2.html
+description: Category A supports international study in Shanghai. Universities handle applications and annual reviews. Tongji's 2027 guide supports a master's option but does not verify an English-taught technology course. An older signed Category A form requires return home after study. The current form's guarantee was not available in text extraction, so current departure obligations remain unresolved; the municipal guide's silence does not cancel the older requirement.
+funding: Category A covers tuition, accommodation, living expenses and medical insurance during the funded study period. Tongji's 2027 guide states CNY 3,000 monthly for master's students, with campus housing or a subsidy if full. The local budget, housing subsidy amount, fees, taxes and paid months remain unchecked; no Full Funding assessment is confirmed.
+applicationMethod: separate-application
+verification:
+  status: unconfirmed
+  sourceUrls: &sources
+    - *municipal
+    - &tongji https://study.tongji.edu.cn/en/info/1049/1002.htm
+    - &older https://study.tongji.edu.cn/__local/6/76/5F/A4F1A85EAC5AB7BBB81C304A11D_85EC012C_2990F.pdf
+    - &current https://study.tongji.edu.cn/shanghaishizhengfujiangxuejinshenqingbiao.pdf
+  officialSourceUrls: *sources
+  lastCheckedAt: 2026-11-24
+studyOptions:
+  - id: tongji-masters-2027
+    degreeLevel: S2
+    destinationCountry: china
+    roundId: tongji-autumn-2027
+    sourceUrl: *tongji
+    findings:
+      degreeLevel: &scope
+        result: pass
+        confidence: confirmed
+        sources:
+          - { url: *municipal, checkedAt: 2026-11-24 }
+          - { url: *tongji, checkedAt: 2026-11-24 }
+      destinationCountry: *scope
+      nationality:
+        result: pass
+        confidence: confirmed
+        countries: [indonesia]
+        sources: &rules [{ url: *municipal, checkedAt: 2026-11-24 }]
+      noPriorTies:
+        result: pass
+        confidence: confirmed
+        rule: The municipal route requires foreign nationality, without an additional prior foreign citizenship, residence or degree requirement. Host University and course requirements still apply.
+        sources: *rules
+      residence:
+        confidence: unknown
+        gap: The saved screening does not separately establish all Tongji residence conditions. Online submission does not establish residence eligibility.
+        sources:
+          - { url: *municipal, checkedAt: 2026-11-24 }
+          - { url: *tongji, checkedAt: 2026-11-24 }
+      attendance:
+        result: pass
+        confidence: assumed
+        steps:
+          - { name: Tongji application and payment, presence: remote }
+        assumption: Tongji gives online application instructions and an overseas payment route without a stated location restriction.
+        gap: Confirm any course-specific interview or other application step. This is not an award-wide promise of remote selection.
+        sources: [{ url: *tongji, checkedAt: 2026-11-24 }]
+      subject:
+        confidence: unknown
+        gap: The saved sources do not establish eligible English-taught technology study at Tongji.
+        sources: [{ url: *tongji, checkedAt: 2026-11-24 }]
+      teachingLanguage:
+        confidence: unknown
+        gap: Tongji excludes English-taught undergraduate courses, but that does not prove an eligible English-taught master's course. Check course-specific language rules.
+        sources: [{ url: *tongji, checkedAt: 2026-11-24 }]
+      fullFunding:
+        confidence: unknown
+        gap: Tuition, housing or a subsidy, and CNY 3,000 monthly do not establish coverage without matching local costs and paid months. Check subsidy availability, fees and taxes. Do not combine Category A with another award or copy Category B terms.
+        sources:
+          - { url: *municipal, checkedAt: 2026-11-24 }
+          - { url: *tongji, checkedAt: 2026-11-24 }
+      noDeparture:
+        confidence: unknown
+        gap: The older undated signed form states on page 8, “I shall return to my home country as soon as I complete my scheduled study program in China”. This fails the no-departure criterion for that form. Tongji's 2027 guide links a different form whose guarantee text was not available in extraction. The municipal guide is silent, not a cancellation of the older obligation. Obtain the applicable signed terms before deciding current scope or permitting a no-departure match.
+        sources:
+          - { url: *older, checkedAt: 2026-11-24 }
+          - { url: *current, checkedAt: 2026-11-24 }
+          - { url: *municipal, checkedAt: 2026-11-24 }
