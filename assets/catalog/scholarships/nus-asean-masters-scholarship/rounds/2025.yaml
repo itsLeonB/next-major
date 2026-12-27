@@ -1,0 +1,10 @@
+name: 2025 DiscoverNUS and NUS ASEAN Master’s Scholarship programme
+officialExistenceSources: &sources
+  - https://oia.ugm.ac.id/wp-content/uploads/sites/326/2025/02/DiscoverNUS-NUS-ASEAN-Masters-Scholarship-Programme-Guide-FOR-SEM-1-2025.pdf
+eligibility: The NUS-authored 2025 guide requires prior participation in DiscoverNUS. Participants admitted to a one-year NUS master's receive automatic scholarship consideration. No alternative route is identified.
+funding: Full master's tuition, subsidised campus housing and possible needs-based housing aid. A living stipend is not established.
+verification:
+  status: unconfirmed
+  sourceUrls: *sources
+  officialSourceUrls: *sources
+  lastCheckedAt: 2026-11-27

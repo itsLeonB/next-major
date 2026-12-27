@@ -1,0 +1,68 @@
+name: NYCU International Student Scholarship
+primaryProvider: uni-ror-00se2k293
+eligibleUniversities: [uni-ror-00se2k293]
+levels: [S1, S2, S3]
+destinations: [taiwan]
+website: &listing https://ce.nycu.edu.tw/en/enprogram/scholarships
+applicationMethod: separate-application
+description: NYCU reviews outstanding international students for stipends and tuition scholarships. New-student rules exclude recipients of government scholarships or grants. Awards normally start with one year and depend on college budgets and review; the master's maximum is two years. Renewal depends on academic performance and advisor review. The Fall 2027 admission guide has a conditional Taiwanese-guarantor rule whose application to Indonesians remains unresolved.
+funding: The rules amended 8 May 2024 permit a stipend and tuition scholarship separately or together. Tuition support can waive tuition and credit fees fully or charge local-student rates. The undated Civil Engineering listing gives a master's ceiling of TWD 22,000 monthly and/or a tuition waiver, not a guaranteed English-taught technology package. The Fall 2027 Chiaotung budget estimates TWD 151,000–226,000 yearly after a full waiver; amount, paid months and coverage for a compatible package remain unconfirmed.
+verification:
+  status: unconfirmed
+  sourceUrls:
+    - *listing
+    - &rules https://drive.google.com/file/d/1Q5NUOTV3LWmAD-2-Y3spxpH4jH_pYIZd/view
+    - &guide https://drive.google.com/file/d/1CdN3QFB1Zf0bXKbtrh2mMUbmsB8W0NsA/view?usp=sharing
+    - &route https://oia.nycu.edu.tw/oia/en/app/artwebsite/view?module=artwebsite&id=788&serno=26969921-df03-4ec7-8ad1-f360e404c507
+    - &english https://github.com/itsLeonB/masters-scholarship-research/blob/280338c61bce0c9d8288118bc2f52ef1996b10c5/raw/shared/nycu-english-degree-programs-2026-12-03.pdf
+  officialSourceUrls: [*listing, *rules, *guide, *route]
+  lastCheckedAt: 2026-12-03
+studyOptions:
+  - id: international-masters-technology
+    degreeLevel: S2
+    destinationCountry: taiwan
+    subject: Technology
+    teachingLanguage: English
+    sourceUrl: *rules
+    findings:
+      degreeLevel: &study
+        confidence: confirmed
+        result: pass
+        sources: &terms [{ url: *rules, checkedAt: 2026-12-03 }]
+      destinationCountry: *study
+      subject: &scope
+        confidence: assumed
+        result: pass
+        assumption: The 2026 English-programme list names the master's EECS International Graduate Program, and the general scholarship rules do not exclude its field or language. This supports English-taught technology scope, not a guaranteed award or named course link.
+        gap: The programme list concerns Taiwan Scholarship recipients. Confirm this scholarship's coverage and package for the same course before adding a Degree Program link.
+        sources: [{ url: *rules, checkedAt: 2026-12-03 }, { url: *english, checkedAt: 2026-12-03 }]
+      teachingLanguage: *scope
+      nationality:
+        confidence: assumed
+        result: pass
+        countries: [indonesia]
+        assumption: The international-student award rules name no Indonesian nationality exclusion.
+        gap: This nationality assumption does not resolve the separate conditional visa-guarantor rule or all admission requirements.
+        sources: *terms
+      noPriorTies:
+        confidence: unknown
+        gap: The Fall 2027 guide requires a Taiwanese guarantor for countries on the MOFA designated list. Indonesia's inclusion and whether the contact must be a prior applicant-arranged tie remain unknown. Do not treat this as a confirmed failure or a pass.
+        sources: [{ url: *guide, checkedAt: 2026-12-03 }]
+      attendance:
+        confidence: assumed
+        result: pass
+        steps: [{ name: International admission application, presence: remote }]
+        assumption: The saved admission route is online and states no required physical application location or in-person interview. Assume application from Indonesia is possible.
+        gap: Confirm every departmental step and the scholarship decision process. The saved route does not establish a separate award call.
+        sources: [{ url: *route, checkedAt: 2026-12-03 }, { url: *guide, checkedAt: 2026-12-03 }]
+      noDeparture:
+        confidence: assumed
+        result: pass
+        terms: checked-silence
+        assumption: The full scholarship rules contain no home-return or departure requirement; graduation ends the award, not permission to remain.
+        gap: Check signed award terms. This finding gives no immigration or work rights.
+        sources: *terms
+      fullFunding:
+        confidence: unknown
+        gap: No verified English-tech master's stipend, combined waiver package or paid months. The TWD 22,000 departmental ceiling is not an award-wide guarantee. The Fall 2027 guide estimates annual tuition of TWD 68,190–115,890, shared dormitory of TWD 16,000–41,000, living costs excluding housing of TWD 110,000–150,000, books of TWD 12,000–22,000, facilities of TWD 3,000 and insurance of TWD 10,000. These total TWD 219,190–341,890, or TWD 151,000–226,000 after a full tuition waiver. Dormitory availability, future fees, taxes and award duration remain unconfirmed. No award-wide shortfall or Full Funding pass follows.
+        sources: [{ url: *rules, checkedAt: 2026-12-03 }, { url: *listing, checkedAt: 2026-12-03 }, { url: *guide, checkedAt: 2026-12-03 }]
