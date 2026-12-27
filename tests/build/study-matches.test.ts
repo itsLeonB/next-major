@@ -59,6 +59,21 @@ test('a sourced residence requirement can stay unknown without losing its rule',
   expect(entries.find((entry: { id: string }) => entry.id === 'archive-award').card.catalogSummary.studyOptions[0].confidence.residence).toBeUndefined();
 }));
 
+test('publishes current course failures without filling missing descriptors from historical terms', () => fixture(async (_, output) => {
+  const { entries } = await Bun.file(join(output, 'v1/discovery.json')).json();
+  const options = entries.find((entry: { id: string }) => entry.id === 'overlap-award').card.catalogSummary.studyOptions;
+  expect(options).toHaveLength(9);
+  for (const id of ['current-it', 'current-data']) {
+    const current = options.find((option: { id: string }) => option.id === id);
+    expect(current.confidence.nationality).toBeUndefined();
+    expect(current.subject).toBeUndefined();
+    expect(current.studyMode).toBeUndefined();
+    expect(current.teachingLanguage).toBeUndefined();
+  }
+  expect(options[0]).toMatchObject({ pastYear: 2021, subject: 'Information Technology', confidence: { nationality: 'confirmed', degreeProgramId: 'confirmed', subject: 'confirmed' } });
+  expect(options[2]).toMatchObject({ pastYear: 2021, subject: 'Data Science', studyMode: 'coursework', teachingLanguage: 'English' });
+}));
+
 test('past terms keep their dated assumption without creating a Round or deadline', () => fixture(async (_, output) => {
   const { version } = await Bun.file(join(output, 'v1/discovery.json')).json();
   const { card } = await Bun.file(join(output, 'v1', version, 'archive-award.json')).json();

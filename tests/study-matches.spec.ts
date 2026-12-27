@@ -122,6 +122,23 @@ test('newer failed terms block older generous terms only for the same scope', as
   await expect(page.getByRole('status')).toHaveText('0 opportunities');
 });
 
+for (const [course, missing] of [['it-msc', 'subject'], ['data-msc', 'optional descriptors']] as const) {
+  for (const subject of ['', '&subject=Technology']) {
+    test(`current course failure blocks historical terms with missing ${missing}${subject}`, async ({ page }) => {
+      await page.goto('/explore?q=Overlap&likely=true&degreeProgramId=' + course + subject);
+      await expect(page.getByRole('status')).toHaveText('0 opportunities');
+    });
+  }
+}
+
+test('explicit field, mode, language and location differences preserve independent terms for the same course', async ({ page }) => {
+  await page.goto('/explore?q=Overlap&likely=true&degreeProgramId=overlap-msc&subject=Technology&studyMode=coursework&teachingLanguage=English&country=uk');
+  const award = page.getByRole('article', { name: 'Overlap Award', exact: true });
+  await expect(award).toContainText('Likely Match · 2021 terms');
+  await award.getByRole('button', { name: 'View details' }).click();
+  await expect(page.getByRole('region', { name: 'Likely Match' })).toContainText('These remain the latest terms for this course.');
+});
+
 test('a past exception cannot replace current terms, and a missing finding cannot pass', async ({ page }) => {
   await page.goto('/explore?q=Scope&degree=S3&country=uk&likely=true');
   await expect(page.getByRole('status')).toHaveText('0 opportunities');

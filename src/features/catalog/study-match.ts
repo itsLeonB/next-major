@@ -17,8 +17,10 @@ export function studyMatch(options: OptionSummary[], filters: CatalogSearch): St
   for (const option of options) {
     // Compare terms before eligibility: a newer failure still replaces older terms in the same scope.
     const superseded = options.some(newer => (newer.pastYear ?? Infinity) > (option.pastYear ?? Infinity)
-      && (['degreeProgramId', 'degreeLevel', 'studyMode', 'destinationCountry', 'subject', 'teachingLanguage'] as const)
-        .every(key => newer[key] === option[key])
+      && (['degreeProgramId', 'degreeLevel', 'destinationCountry'] as const).every(key => newer[key] === option[key])
+      // A named course keeps its identity when either version omits an optional descriptor.
+      && (['studyMode', 'subject', 'teachingLanguage'] as const).every(key => newer[key] === option[key]
+        || (!!option.degreeProgramId && (!newer[key] || !option[key])))
       && (!newer.roundId || !option.roundId || newer.roundId === option.roundId)
       && (!newer.routeId || !option.routeId || newer.routeId === option.routeId));
     if (superseded || !matchesStudy(option, filters)) continue;
