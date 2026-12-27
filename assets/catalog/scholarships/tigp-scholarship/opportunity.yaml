@@ -1,0 +1,50 @@
+name: Taiwan International Graduate Program scholarship
+primaryProvider: academia-sinica
+levels: [S3]
+destinations: [taiwan]
+destinationsComplete: true
+website: &notice https://tigp.sinica.edu.tw/posts/192139
+description: >-
+  The Fall 2027 Taiwan International Graduate Program (TIGP) offers 14 PhD programs, not a funded master’s degree.
+  The stipend is for admitted TIGP students. A bachelor’s or master’s used for PhD admission does not establish master’s funding.
+  This restriction does not classify other Academia Sinica or partner-university awards. Apply online for TIGP admission; no application fee is required for Fall 2027.
+applicationMethod: automatic-consideration
+funding: >-
+  Admitted TIGP students receive a tax-free NT$40,000 monthly stipend in the first year.
+  Good performance can extend the stipend for one more year. After that period, support depends on individual thesis advisors.
+  Tuition, housing and living-cost coverage have not been assessed.
+verification:
+  status: confirmed
+  sourceUrls: &sources
+    - *notice
+    - &stipend https://tigp.sinica.edu.tw/posts/164618
+  officialSourceUrls: *sources
+  lastCheckedAt: 2026-12-08
+studyOptions:
+  - id: doctoral-fall-2027
+    degreeLevel: S3
+    destinationCountry: taiwan
+    roundId: fall-2027
+    sourceUrl: *notice
+    findings:
+      degreeLevel: &study
+        confidence: confirmed
+        result: pass
+        sources: &evidence [{ url: *notice, checkedAt: 2026-12-08 }]
+      destinationCountry: *study
+      fullFunding:
+        confidence: unknown
+        gap: No tuition, housing or living-cost comparison after the master’s degree screening failed. Later advisor support is not guaranteed.
+        sources: [{ url: *stipend, checkedAt: 2026-12-08 }]
+      nationality:
+        confidence: unknown
+        gap: Indonesian eligibility and prior foreign ties were not assessed after the degree-level stop.
+        sources: *evidence
+      attendance:
+        confidence: unknown
+        gap: Online admission is available, but the complete process from Indonesia was not assessed.
+        sources: *evidence
+      noDeparture:
+        confidence: unknown
+        gap: Post-study departure terms were not checked after the degree-level stop.
+        sources: *evidence

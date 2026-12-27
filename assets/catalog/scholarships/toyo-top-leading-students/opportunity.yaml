@@ -1,0 +1,90 @@
+name: Toyo Top Leading Students Scholarship
+primaryProvider: uni-toyo
+levels: [S2]
+destinations: [japan]
+destinationsComplete: true
+eligibleUniversities: [uni-toyo]
+eligibleUniversitiesComplete: true
+website: &terms https://www.toyo.ac.jp/assets/gs/hakusan/1_Application_Guidelines_Top_Leading_Students_Scholarship_0910revised.pdf
+description: >-
+  For April 2027 master’s admission at Toyo University. Non-Japanese applicants must pass prior supervisor matching, meet the degree and language requirements and name Toyo as their first choice.
+  A Toyo-calculated undergraduate coefficient of at least 2.5 and Student residence status by admission are required. Even native English speakers need a listed English test; IELTS Academic 7.0 is one option.
+  Recipients must work as paid teaching assistants, take part in exchange activities, report research and other activities, and cooperate with university requests after study.
+  Renewal depends on activity reports. Suspension or loss can require repayment. The Japanese guidelines prevail if versions differ.
+applicationMethod: separate-application
+funding: >-
+  Full tuition and fees during the standard study period and ¥120,000 monthly including housing, plus paid teaching assistant work whose pay is unknown.
+  Dormitory fees come from the stipend; priority does not guarantee a room. Prepare at least US$2,000 while waiting one to one-and-a-half months for the first payment.
+  Toyo does not cover travel to Japan or return travel. External awards and the research-presentation grant have separate combination rules; other Toyo awards cannot be combined.
+verification:
+  status: confirmed
+  sourceUrls: &sources
+    - *terms
+    - &cost https://www.studyinjapan.go.jp/en/life/cost-of-living/
+    - https://www.toyo.ac.jp/academics/gadmissions/other_admissions_en/
+  officialSourceUrls: *sources
+  lastCheckedAt: 2026-11-28
+studyOptions:
+  - id: masters-april-2027
+    degreeLevel: S2
+    destinationCountry: japan
+    roundId: april-2027
+    sourceUrl: *terms
+    findings:
+      degreeLevel: &study
+        confidence: confirmed
+        result: pass
+        sources: &evidence [{ url: *terms, checkedAt: 2026-11-28 }]
+      destinationCountry: *study
+      nationality:
+        confidence: confirmed
+        result: pass
+        countries: [indonesia]
+        sources: *evidence
+      attendance:
+        confidence: confirmed
+        result: pass
+        steps:
+          - { name: Application, presence: remote }
+          - { name: Entrance interview, presence: remote }
+        sources: *evidence
+      teachingLanguage:
+        confidence: unknown
+        gap: Global Innovation Studies is marked English, but bilingual technology course listings do not prove an entirely English-taught technology master’s.
+        sources: *evidence
+      residence:
+        confidence: confirmed
+        result: pass
+        rule: Applicants can live in Japan or abroad; obtain Student residence status by admission, not before applying.
+        sources: *evidence
+      noPriorTies:
+        confidence: confirmed
+        result: pass
+        rule: Non-Japanese applicants can qualify without a prior foreign degree or residence; Student status is required by admission, not a prior qualifying tie.
+        sources: *evidence
+      noDeparture:
+        confidence: unknown
+        gap: The exclusion of return travel costs does not order departure. Clarify the duty to cooperate with Toyo’s requests after study and complete award conditions; no permission to stay or work is established.
+        sources: *evidence
+      fullFunding:
+        confidence: confirmed
+        result: fail
+        sources:
+          - { url: *terms, checkedAt: 2026-11-28 }
+          - { url: *cost, checkedAt: 2026-11-28 }
+        assessment:
+          place: Toyo University campuses in Tokyo and Saitama, Kanto, Japan
+          period: April 2027 master’s, illustrative first 12 months
+          currency: JPY
+          stipend: 1440000
+          tuition: 0
+          tuitionWaiver: 0
+          mandatoryFees: 0
+          taxes: 0
+          housing: 0
+          livingExcludingHousing: 1476000
+          limits: >-
+            Twelve ¥120,000 payments fall ¥36,000 below twelve months at JASSO’s 2023 Kanto average of ¥123,000 including housing once.
+            The living entry includes housing; zero housing avoids counting rent twice. Tuition and fees are fully waived within the standard study period, so both tuition entries omit the covered charge.
+            The regional average excludes study and research costs and is neither a Toyo-specific budget nor a 2027 forecast. Lower actual costs could change the result; this is a funding-policy rejection, not a shortfall proven for every recipient.
+            Tax treatment and compulsory TA pay are unknown; neither unknown TA pay nor separate scholarships fund this comparison. Upfront cash and travel costs remain outside it.

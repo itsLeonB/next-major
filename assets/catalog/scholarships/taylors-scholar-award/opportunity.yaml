@@ -1,0 +1,57 @@
+name: Taylor’s Scholar Award
+primaryProvider: uni-ror-0498pcx51
+levels: [S2, S3]
+destinations: [malaysia]
+destinationsComplete: true
+eligibleUniversities: [uni-ror-0498pcx51]
+eligibleUniversitiesComplete: true
+website: &terms https://university.taylors.edu.my/content/dam/taylorsrevamp/university/study/scholarships-and-financial-aid/postgraduate-studies/files/brochures/taylors-scholarships-bursaries-PG-brochure-2027-v17112026.pdf
+description: >-
+  For full-time research master’s and PhD study at Taylor’s University in Malaysia in 2027.
+  A master’s applicant needs a recognised bachelor’s degree with CGPA 3.00; a PhD applicant needs a coursework or mixed-mode master’s with CGPA 3.00 or a research master’s.
+  Submit a research proposal or statement; shortlisted applicants attend an interview.
+  Before graduation, master’s recipients need one accepted research output and PhD recipients need two, under the brochure’s publication, policy paper or intellectual property rules.
+applicationMethod: unknown
+funding: >-
+  Full tuition waiver for up to 24 months for a master’s or 36 months for a PhD. No living stipend is listed.
+  International tuition-related fees are covered except deposit, enrolment, visa-related fees and applicable service tax; check annexure B of the award letter.
+  External sponsorship ends this award. Full Funding has not been assessed; a tuition waiver alone does not establish living-cost coverage.
+verification:
+  status: confirmed
+  sourceUrls: &sources [*terms]
+  officialSourceUrls: *sources
+  lastCheckedAt: 2026-12-15
+sharedFindings:
+  degreeLevel: &study
+    confidence: confirmed
+    result: pass
+    sources: &evidence [{ url: *terms, checkedAt: 2026-12-15 }]
+  destinationCountry: *study
+  studyMode: *study
+  fullFunding:
+    confidence: unknown
+    gap: No completed budget comparison for this award. Confirm any living support, excluded fees, taxes and costs for the same study period; do not import another Taylor’s award’s stipend.
+    sources: *evidence
+  nationality:
+    confidence: unknown
+    gap: International fee provisions do not establish an Indonesian application route without prior foreign ties.
+    sources: *evidence
+  attendance:
+    confidence: unknown
+    gap: Confirm the interview mode and whether all application steps can be completed from Indonesia.
+    sources: *evidence
+  noDeparture:
+    confidence: unknown
+    gap: Check the award letter and supplementary handbook for departure requirements. The brochure’s employment preference names Graduate Research Scholarship recipients, not this award.
+    sources: *evidence
+studyOptions:
+  - id: research-masters-2027
+    degreeLevel: S2
+    destinationCountry: malaysia
+    studyMode: research
+    sourceUrl: *terms
+  - id: research-phd-2027
+    degreeLevel: S3
+    destinationCountry: malaysia
+    studyMode: research
+    sourceUrl: *terms
