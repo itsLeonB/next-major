@@ -1,0 +1,98 @@
+name: NTU Research Scholarship
+primaryProvider: ntu-university
+levels: [S2, S3]
+destinations: [singapore]
+destinationsComplete: true
+eligibleUniversities: [ntu-university]
+eligibleUniversitiesComplete: true
+eligibleFields: [Full-time graduate research programmes]
+website: &award https://www.ntu.edu.sg/admissions/graduate/financialmatters/scholarships/rss
+description: Nanyang Technological University in Singapore funds full-time research master’s and PhD candidates, not coursework study or Taiwan’s National Taiwan University. Applicants need Honours (Distinction) or equivalent and indicate scholarship interest in the admission application. International recipients perform teaching or laboratory-supervision duties under the Graduate Assistantship Programme. The award starts with one year and can renew with good progress, school approval and available research funding, up to two years for a master’s or four for a PhD. No finite scholarship-eligible course roster was saved; the admissions directory and NIE’s three research courses do not confirm individual funding. Admission windows and English-test requirements vary by school and do not establish a scholarship Round.
+funding: Annual tuition plus a monthly stipend from January 2026. Master’s rates are SGD 3,800 for Singapore citizens, SGD 3,000 for permanent residents and SGD 2,900 for international students; PhD rates are SGD 3,800, SGD 3,400 and SGD 3,000 respectively. CPF contributions apply to citizens only. A possible PhD increase after the qualifying examination is not a master’s benefit. NTU can vary the stipend. The international master’s stipend covers the saved on-campus budget example, not every housing arrangement or unfunded period.
+applicationMethod: automatic-consideration
+verification:
+  status: confirmed
+  sourceUrls: &official
+    - *award
+    - &guide https://www.ntu.edu.sg/admissions/graduate/radmissionguide
+    - &directory https://www.ntu.edu.sg/admissions/graduate/programme-listing
+    - &nie https://www.ntu.edu.sg/nie/admissions/graduate-education/graduate-programmes-application-exercise
+    - &cost https://www.ntu.edu.sg/nie/admissions/graduate-education/international-students
+  officialSourceUrls: *official
+  lastCheckedAt: 2026-11-16
+  lastVerifiedAt: 2026-11-16
+sharedFindings:
+  degreeLevel: &scope
+    confidence: confirmed
+    result: pass
+    sources: &terms
+      - { url: *award, checkedAt: 2026-11-12 }
+  destinationCountry: *scope
+  studyMode: *scope
+  nationality:
+    confidence: confirmed
+    result: pass
+    countries: [indonesia]
+    sources: *terms
+  noPriorTies: &ties
+    confidence: confirmed
+    result: pass
+    rule: Local and international applicants may apply with Honours (Distinction) or equivalent. No prior citizenship, residence or degree outside Indonesia is required by the award; programme admission conditions still apply.
+    sources: *terms
+  residence: *ties
+  attendance:
+    confidence: assumed
+    result: pass
+    steps:
+      - { name: Admission application and any school assessment, presence: remote }
+    assumption: Applicants indicate scholarship interest in their admission application; the saved award and admissions guidance state no required application presence outside Indonesia.
+    gap: Confirm the school’s interview mode and location. No universal remote interview guarantee was saved.
+    sources:
+      - { url: *award, checkedAt: 2026-11-12 }
+      - { url: *guide, checkedAt: 2026-11-12 }
+  noDeparture:
+    confidence: assumed
+    result: pass
+    terms: checked-silence
+    assumption: NTU explicitly states that no bond attaches, and the checked scholarship page states no return requirement.
+    gap: Check the individual award agreement. This finding gives no immigration or work permission.
+    sources:
+      - { url: *award, checkedAt: 2026-11-16 }
+  subject:
+    confidence: unknown
+    gap: The graduate research scope and admissions directory do not establish an award-specific English-taught technology option. The Computing and Data Science MEng remains an unverified funding lead; NIE coverage is also unconfirmed.
+    sources:
+      - { url: *award, checkedAt: 2026-11-12 }
+      - { url: *directory, checkedAt: 2026-11-12 }
+      - { url: *nie, checkedAt: 2026-11-12 }
+  teachingLanguage:
+    confidence: unknown
+    gap: A TOEFL or IELTS admission requirement does not prove teaching language for a funded course. Confirm the course and intake together.
+    sources:
+      - { url: *guide, checkedAt: 2026-11-12 }
+  fullFunding:
+    confidence: assumed
+    result: pass
+    assumption: Annual tuition is covered. Twelve months of the international master’s stipend exceed an NTU on-campus example using housing SGD 600, meals 630, personal costs 330, transport 250 and phone 50 per month, plus SGD 500 annual books.
+    gap: Confirm housing availability, phone use, deposits, extra insurance, fees, taxes and the approved paid months. The NIE cost page is an NTU campus example, not evidence that NIE courses receive the award. Renewal beyond year one is conditional.
+    sources:
+      - { url: *award, checkedAt: 2026-11-12 }
+      - { url: *cost, checkedAt: 2026-11-13 }
+    assessment:
+      place: NTU, Singapore, on-campus example
+      period: Twelve funded months at January 2026 stipend rates and costs checked 13 November 2026
+      currency: SGD
+      stipend: 34800
+      tuition: 0
+      tuitionWaiver: 0
+      housing: 7200
+      livingExcludingHousing: 15620
+      taxes: 0
+      mandatoryFees: 0
+      limits: Net tuition after full cover, not an advertised zero fee. Housing counted once; living includes annual books. Uses component costs rather than NTU’s rounded SGD 1,300–1,600 total. Phone SGD 50 is a starting estimate, not a ceiling. Assumes no deductions or extra fees; excludes deposits, travel and extra insurance. No guarantee of a room or funding outside the approved term.
+studyOptions:
+  - id: international-research-masters
+    degreeLevel: S2
+    destinationCountry: singapore
+    studyMode: research
+    sourceUrl: *award

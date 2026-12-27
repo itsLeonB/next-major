@@ -1,0 +1,97 @@
+name: Beijing Government Scholarship at Peking University
+primaryProvider: beijing-government
+additionalProviders: [uni-peking-university]
+levels: [S1, S2, S3]
+destinations: [china]
+destinationsComplete: true
+eligibleUniversities: [uni-peking-university]
+eligibleUniversitiesComplete: true
+eligibleFields: [PKU programmes with regular tuition fees; programme and campus coverage must be checked]
+degreePrograms: [peking-university-computer-science-and-technology-masters-beijing]
+website: &award https://isd.pku.edu.cn/en/detail.php?id=765
+description: Beijing municipal funding administered through Peking University, not national CSC funding or PKU’s own scholarship. Prospective graduate applicants first apply for full-time self-funded admission and pass preliminary review, then submit the scholarship application under the annual notice. Master’s applicants need a recognised bachelor’s degree and must be no older than 35 at enrollment; non-Chinese citizenship and valid passport rules apply, including extra rules for former Chinese citizens. Category A normally requires a QS top-500 university and average 85 or GPA 3.6, with exceptional cases subject to institutional review. For English study, municipal Category A requires TOEFL 85, IELTS 6.5 or equivalent; the programme may require more. Concurrent Chinese government, social-organisation or PKU scholarships are barred except one-time awards. The 2027 School of Computer Science guide lists this scholarship for its three-year full-time Chinese or English master’s at Changping, with IELTS above 6.5 or other stated proof. This supports the Beijing course link, not a guarantee of selection or full cover. Shenzhen, Global MiM and Global MBA remain unlinked because their campus and regular-tuition eligibility are unconfirmed. Undergraduates receive automatic consideration under the standing terms; current students in year two or later apply under the September notice for one academic year. The Study Options below cover prospective master’s study only.
+funding: Type A covers full tuition for regular-tuition programmes, on-campus housing, a monthly living allowance and medical insurance; approved off-campus housing may receive an allowance. Type B covers tuition, housing and insurance but states no living allowance; Type C covers tuition and insurance only. The Type A stipend amount and paid months remain unknown. Annual review can change the category or end support. PKU’s standing terms fund the standard degree duration without extension, while municipal rules allow exceptional doctoral extensions; PKU doctoral extension eligibility is unresolved. The 2026 incoming notice lists full or partial tuition only; this omission does not cancel the fuller standing and 2027 terms. No other award is added to this funding.
+applicationMethod: separate-application
+verification:
+  status: confirmed
+  sourceUrls: &official
+    - *award
+    - &municipal https://english.beijing.gov.cn/studyinginbeijing/news/202601/t20260123_4459326.html
+    - &guide https://isd.pku.edu.cn/en/detail.php?id=839
+    - &cs https://isd.pku.edu.cn/en/detail.php?id=857
+    - &call https://isd.pku.edu.cn/en/detail.php?id=819
+    - &archived https://web.archive.org/web/20260611123833/https://www.isd.pku.edu.cn/cn/scholarship/detail.php?id=819
+    - &cost https://isdplus.pku.edu.cn/ORIENTATION/zwb/cyxx1/bjsh/shfyyg.htm
+  officialSourceUrls: [*award, *municipal, *guide, *cs, *call, *cost]
+  lastCheckedAt: 2026-11-30
+  lastVerifiedAt: 2026-11-30
+studyOptions:
+  - id: changping-type-a-masters-2027
+    roundId: graduate-2027
+    degreeProgramId: peking-university-computer-science-and-technology-masters-beijing
+    degreeLevel: S2
+    destinationCountry: china
+    teachingLanguage: English
+    sourceUrl: *cs
+    findings: &changping
+      degreeProgramId: &study
+        confidence: confirmed
+        result: pass
+        sources: &current
+          - { url: *cs, checkedAt: 2026-11-30 }
+          - { url: *guide, checkedAt: 2026-11-30 }
+      degreeLevel: *study
+      destinationCountry: *study
+      subject: *study
+      teachingLanguage: *study
+      nationality:
+        confidence: confirmed
+        result: pass
+        countries: [indonesia]
+        sources:
+          - { url: *cs, checkedAt: 2026-11-30 }
+          - { url: *municipal, checkedAt: 2026-11-30 }
+      noPriorTies: &ties
+        confidence: confirmed
+        result: pass
+        rule: Non-Chinese applicants need a recognised bachelor’s degree, not prior citizenship, residence or study outside Indonesia. Foreign-degree authentication is not a requirement for a degree from a third country. Extra citizenship-history rules apply to former Chinese citizens.
+        sources: *current
+      residence: *ties
+      attendance:
+        confidence: assumed
+        result: pass
+        steps:
+          - { name: Online admission and scholarship application, presence: remote }
+          - { name: March 2027 school interview, presence: remote }
+          - { name: Pre-admission documents by delivery or mail, presence: remote }
+        assumption: The 2026 scholarship notice used online submission, and the 2027 course guide permits mailed documents. No interview location is specified, so applying from Indonesia is assumed possible under the saved screening rule.
+        gap: Confirm the 2027 scholarship procedure and interview mode and location; March is an admission interview, not a scholarship deadline.
+        sources:
+          - { url: *cs, checkedAt: 2026-11-30 }
+          - { url: *archived, checkedAt: 2026-11-30 }
+      noDeparture:
+        confidence: assumed
+        result: pass
+        terms: checked-silence
+        assumption: The checked PKU standing terms, municipal procedures and current programme guide state no scholarship duty to leave China after study.
+        gap: Check the signed award agreement. This assumption gives no immigration or work permission.
+        sources:
+          - { url: *award, checkedAt: 2026-11-30 }
+          - { url: *municipal, checkedAt: 2026-11-30 }
+          - { url: *cs, checkedAt: 2026-11-30 }
+      fullFunding:
+        confidence: unknown
+        gap: Type A states tuition, separate housing and a living stipend, so the saved screening policy permits a qualitative assumption that remaining living costs are covered. No numeric assessment can verify it without the stipend amount, paid months, net tuition, fees and taxes. Confirm that the CNY 50,000 annual English-track tuition is fully covered under the regular-tuition rule. The undated Beijing budget gives rent about CNY 4,000 monthly, food 1,500 monthly and transport and miscellaneous costs 5,000 per academic year; it is not a Changping-specific budget. Do not add rent when housing is provided. Types B and C state no stipend and cannot inherit Type A’s assumption. No universal shortfall is proved.
+        sources:
+          - { url: *award, checkedAt: 2026-11-30 }
+          - { url: *municipal, checkedAt: 2026-11-30 }
+          - { url: *cs, checkedAt: 2026-11-30 }
+          - { url: *cost, checkedAt: 2026-11-29 }
+  - id: changping-computer-science-type-a-2027
+    roundId: graduate-2027
+    degreeLevel: S2
+    destinationCountry: china
+    subject: Computer Science
+    teachingLanguage: English
+    sourceUrl: *cs
+    findings: *changping
