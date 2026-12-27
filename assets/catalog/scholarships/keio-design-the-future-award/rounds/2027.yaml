@@ -1,0 +1,23 @@
+name: 2027 academic-year Design the Future call
+officialExistenceSources: &sources
+  - https://www.ic.keio.ac.jp/en/doc/eDFAward_applicationinfo.pdf
+  - https://www.ic.keio.ac.jp/en/life/scholarship/dfaward.html
+verification: &verified
+  status: confirmed
+  sourceUrls: *sources
+  officialSourceUrls: *sources
+  lastCheckedAt: 2026-11-14
+  lastVerifiedAt: 2026-11-14
+eligibility: International full-time master's, doctoral or professional degree entrants in April or September 2027 or April 2028, recommended by their prospective graduate school. At least 15 years of schooling outside Japan and an undergraduate degree obtained or expected before entry; Japanese undergraduate degrees are ineligible. No concurrent Keio or public-institution research-support funding, including the government-affiliated programmes named in the guidelines. Recipients may not reside outside Japan for more than six months during support. School admission requirements still apply.
+funding: Full academic fees and expenses, except for double-degree international students; JPY 200,000 per month for living expenses and JPY 150,000 once for relocation including travel. Master's duration up to two years; doctoral or professional up to three, ending at graduation or the standard duration if earlier. Double-degree support lasts only while enrolled in a Keio graduate degree and excludes academic fees. Disbursement follows enrolment confirmation and requires a Japanese bank account; recipients awaiting arrival and an account must wait for payment.
+documents: [Prescribed resume, School-specific documents]
+selectionProcess: Graduate-school screening and nomination, followed by committee review and interview in English or Japanese. The committee interview is scheduled for 12 December 2026 at Mita Campus; applicants outside Japan may attend remotely after a connection test. The award is revoked if the applicant fails the entrance examination or does not enrol as specified. Deadlines differ by school; the IGP dates do not apply to all schools.
+milestones:
+  - { name: Award committee interview, date: 2026-12-12 }
+routes:
+  - id: science-and-technology
+    name: Science and Technology IGP nomination
+    opens: 2026-09-01
+    deadline: 2026-10-16
+    requirements: Complete the International Graduate Program online application and obtain a prospective-advisor recommendation. Only this school's 2027 award procedure supports these dates. Admission selection, school nomination and committee selection remain separate conditions.
+    verification: *verified
