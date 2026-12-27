@@ -1,0 +1,60 @@
+name: NTHU Short Overseas Visit Scholarship
+primaryProvider: uni-ror-00zdnkx70
+levels: [S1, S2, S3]
+destinations: [international]
+website: &rules https://oga.site.nthu.edu.tw/var/file/524/1524/img/5749/NTHURegulationsfortheShortOverseasVisitScholarshipandPilotProgram_2026.pdf
+description: >-
+  NTHU funds short overseas activities by enrolled students, not a master's degree.
+  Advisor-recommended research or study, student club exchanges, professor-recommended internships and university competitions can qualify.
+  Graduate students receive priority for research or study visits. Submit a proposal and application to the college.
+  Recipients must sign a declaration and repay funding if they breach it. Visit destinations remain unspecified; Taiwan is the home university's location, not a verified visit destination.
+funding: >-
+  The standard subsidy is normally up to TWD 20,000 once per year, not degree funding.
+  Depending on available funds, the Pilot Program supports research or study visits of at least one month excluding travel.
+  Pilot amounts depend on destination, duration and annual funds; the standard TWD 20,000 limit does not establish the Pilot amount.
+  Other funding may be held only when its own rules permit it. No tuition, housing or living-cost comparison was assessed.
+applicationMethod: separate-application
+verification:
+  status: confirmed
+  sourceUrls: &official
+    - *rules
+    - &listing https://apply.nthu.edu.tw/en/article/158-scholarships
+    - &call https://dls.site.nthu.edu.tw/p/406-1473-313600,r7379.php?Lang=en
+  officialSourceUrls: *official
+  lastCheckedAt: 2026-12-08
+  lastVerifiedAt: 2026-12-08
+sharedFindings:
+  degreeLevel:
+    confidence: confirmed
+    result: fail
+    sources: &terms
+      - { url: *rules, checkedAt: 2026-12-08 }
+      - { url: *call, checkedAt: 2026-12-08 }
+  destinationCountry:
+    confidence: unknown
+    gap: The rules cover overseas visits without naming a country. NTHU enrolment does not establish Taiwan as the funded destination.
+    sources: *terms
+  nationality:
+    confidence: unknown
+    gap: Check the current funding source and college rules. The 2026 Pilot call excludes Mainland China students; Indonesian eligibility was not assessed after the non-degree failure.
+    sources: *terms
+  residence:
+    confidence: unknown
+    gap: Current NTHU enrolment is required. No separate residence assessment was completed.
+    sources: *terms
+  noPriorTies:
+    confidence: unknown
+    gap: Prior ties were not assessed after the non-degree failure. Current enrolment does not establish a prior foreign residence requirement.
+    sources: *terms
+  attendance:
+    confidence: unknown
+    gap: Apply through the college. The 2026 Pilot departmental notice specifies office submission; remote submission and other selection steps remain unconfirmed.
+    sources: *terms
+  noDeparture:
+    confidence: unknown
+    gap: Post-study departure terms were not assessed. A temporary overseas visit is not a scholarship requirement to leave a degree-study country after graduation.
+    sources: *terms
+  fullFunding:
+    confidence: unknown
+    gap: Screening stopped because this is visit support, not degree funding. Visit-specific costs, duration, fees and taxes remain unchecked; do not combine awards to claim Full Funding.
+    sources: *terms

@@ -1,0 +1,30 @@
+name: 2026 Pilot Program for short overseas research or study
+officialExistenceSources: &official
+  - &call https://dls.site.nthu.edu.tw/p/406-1473-313600,r7379.php?Lang=en
+verification:
+  status: confirmed
+  sourceUrls: &sources
+    - *call
+    - &rules https://oga.site.nthu.edu.tw/var/file/524/1524/img/5749/NTHURegulationsfortheShortOverseasVisitScholarshipandPilotProgram_2026.pdf
+  officialSourceUrls: *sources
+  lastCheckedAt: 2026-12-08
+  lastVerifiedAt: 2026-12-08
+eligibility: >-
+  Currently enrolled NTHU students in eligible colleges and departments need an advisor's recommendation for short research or advanced study at an overseas university.
+  Master's and doctoral students receive priority. The call is not available to Mainland China students or College of Semiconductor Research students.
+  The College of Life Sciences and Medicine has one slot; this is not a university-wide quota or a degree award.
+funding: >-
+  OGA and the recommending unit fund amounts based on destination and visit duration. The unit must provide 35% matching funds but has no duty to provide support.
+  Under the regulations, Pilot visits last at least one month excluding travel days; the standard visit subsidy does not establish the Pilot amount.
+documents: [Proposal, Completed application form]
+routes:
+  - id: life-sciences-medicine
+    name: Department of Life Science, Department of Medical Science and Interdisciplinary Program of Life Science
+    requirements: Submit application materials to the department office in Life Science Building II, Room R205. Other departments set their own deadlines; this date does not apply university-wide.
+    deadline: { date: 2026-09-14, time: '17:00' }
+    verification:
+      status: confirmed
+      sourceUrls: *official
+      officialSourceUrls: *official
+      lastCheckedAt: 2026-12-08
+      lastVerifiedAt: 2026-12-08
