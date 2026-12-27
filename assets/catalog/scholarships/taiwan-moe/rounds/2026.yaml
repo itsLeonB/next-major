@@ -1,0 +1,31 @@
+name: MOE Taiwan Scholarship 2026 · Indonesia
+officialExistenceSources: &call
+  - https://studiditaiwan.blogspot.com/2026/01/2026-ministry-of-education-moe-taiwan.html
+verification:
+  status: confirmed
+  sourceUrls: *call
+  officialSourceUrls: *call
+  lastCheckedAt: 2026-11-16
+  lastVerifiedAt: 2026-11-16
+studyIntake: 2026-09
+eligibility: Foreign nationals with strong academic results and good character. Republic of China nationals, overseas compatriot students and students from mainland China, Hong Kong and Macau are excluded. Restrictions also cover current or prior same-level Taiwan study, exchange or joint-degree arrangements, scholarship revocation, five years of prior Taiwan Scholarship support and concurrent Taiwan government or educational-institution funding. Permitted university discounts for approved fees above the cap are an exception. MOE directions specify 3.5 on a 4.5 scale for master's selection, subject to office conversion or a local excellence standard; Jakarta's conversion is unknown. No age or work-experience requirement appears in the reviewed call and directions.
+funding: Up to NTD 40,000 per semester for approved tuition and miscellaneous fees. Monthly NTD 15,000 for bachelor's and NTD 20,000 for master's or doctoral study. Maximum four, two and four years respectively, with a five-year total limit. Administration, thesis supervision, insurance, accommodation and internet are not separate benefits. The student pays any excess unless an allowed university discount covers it.
+documents:
+  - Completed scholarship application and identity documents
+  - Academic diploma and transcripts, with required translation and legalisation
+  - Proof of a separate university admission application
+  - Two signed original recommendation letters
+  - TOEFL or another internationally recognised English test for fully English-taught study; TOCFL B1 or higher for other teaching languages
+selectionProcess: TETO Jakarta selects recipients and requests admission evidence. The 2026 call states that successful applicants receive an email before 15 June. An English degree must appear on the call's English checklist or receive university-level, not department-level, certification as fully English-taught. Certification that merely offers enough English courses for graduation is not accepted. January and April reference lists differ and do not establish exclusive eligibility. Check the next call for new dates and requirements.
+routes:
+  - id: indonesia-jakarta
+    name: TETO Jakarta · Indonesia
+    opens: 2026-02-01
+    deadline: 2026-03-31
+    requirements: Apply separately to the university for Fall 2026. Complete both the online scholarship registration and shipment of scholarship documents to TETO Jakarta. The call does not accept online ride-hailing delivery such as Gojek or Grab and does not return documents. The quota was 41 students. Follow its admission-letter and selection instructions. English-test acceptance and local grade conversion need confirmation for the applicant.
+    verification:
+      status: confirmed
+      sourceUrls: *call
+      officialSourceUrls: *call
+      lastCheckedAt: 2026-11-16
+      lastVerifiedAt: 2026-11-16
