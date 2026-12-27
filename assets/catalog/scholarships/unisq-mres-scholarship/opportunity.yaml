@@ -1,0 +1,94 @@
+name: UniSQ Domestic and International MRES Scholarship
+primaryProvider: uni-southern-queensland
+destinations: [australia]
+destinationsComplete: true
+description: Competitive support for Master by Research students commencing or continuing in 2027. Research must align with UniSQ flagship areas; full-time study is preferred. Admission and scholarship applications are separate. The international tuition and stipend split remains unconfirmed. PhD students are not eligible for this offer.
+website: &site https://www.unisq.edu.au/scholarships/domestic-int-mres-scholarship
+verification:
+  status: confirmed
+  sourceUrls: &urls
+    - *site
+    - &chinese https://www.unisq.cn/fees-and-scholarships/international-mres-scholarship
+    - &international https://www.unisq.edu.au/international
+    - &degree https://www.unisq.edu.au/study/degrees-and-courses/master-of-research
+    - &flagships https://www.unisq.edu.au/about-unisq/flagships
+    - &procedure https://policy.unisq.edu.au/documents/21720PL
+  officialSourceUrls:
+    - *site
+    - *international
+    - *degree
+    - *flagships
+    - *procedure
+  lastCheckedAt: 2026-11-27
+  lastVerifiedAt: 2026-11-27
+levels: [S2]
+funding: The 2027 English page states “Stipend & Tuition Fees of AUD $39,000 per annum” for international students, for at most two full-time-equivalent years minus prior study. UniSQ's linked Chinese-language site describes combined scholarship and tuition support up to AUD 39,000 annually, not a confirmed separate full waiver plus AUD 39,000 living stipend. The exact allocation and international tuition remain unknown. No recipient-wide shortfall is established. Industry top-ups and other awards are not included in this assessment.
+eligibleUniversities: [uni-southern-queensland]
+eligibleUniversitiesComplete: true
+eligibleFields: [Research aligned with UniSQ flagship areas, including computer science and robotics-related research]
+applicationMethod: separate-application
+studyOptions:
+  - id: international-mres-2027
+    degreeLevel: S2
+    destinationCountry: australia
+    studyMode: research
+    subject: Computer Science
+    teachingLanguage: English
+    roundId: study-2027
+    sourceUrl: *site
+    findings:
+      degreeLevel: &confirmed
+        result: pass
+        confidence: confirmed
+        sources: &award [{ url: *site, checkedAt: 2026-11-27 }]
+      destinationCountry: *confirmed
+      studyMode: *confirmed
+      subject:
+        result: pass
+        confidence: confirmed
+        sources:
+          - { url: *site, checkedAt: 2026-11-27 }
+          - { url: *degree, checkedAt: 2026-11-27 }
+          - { url: *flagships, checkedAt: 2026-11-27 }
+      teachingLanguage:
+        result: pass
+        confidence: assumed
+        assumption: Assume English teaching for this Australian research degree; the saved terms state no contrary language rule.
+        gap: Confirm the selected project's full teaching and supervision language.
+        sources: [{ url: *degree, checkedAt: 2026-11-27 }]
+      nationality:
+        countries: [indonesia]
+        result: pass
+        confidence: assumed
+        assumption: The offer accepts international applicants without a stated country restriction; assume Indonesian applicants are included.
+        gap: Confirm individual eligibility and 2027 admission conditions.
+        sources: *award
+      noPriorTies:
+        rule: The published award eligibility requires a bachelor's degree with GPA above 5 or equivalent and an MRES application or enrollment, not a prior foreign qualification.
+        result: pass
+        confidence: assumed
+        assumption: The retrieved award terms state no required prior third-country tie.
+        gap: Check the detailed scholarship procedure and individual conditions before relying on an unrestricted route.
+        sources: *award
+      attendance:
+        confidence: unknown
+        gap: Online applications do not resolve the HDR procedure's requirement to be located in Australia. Its timing and effect on application from Indonesia remain unconfirmed; do not use the earlier remote-application assumption.
+        sources: [{ url: *procedure, checkedAt: 2026-11-27 }, { url: *site, checkedAt: 2026-11-27 }]
+      residence:
+        confidence: unknown
+        gap: Confirm whether the procedure's Australia-location condition concerns residence or presence during the award, rather than the application.
+        sources: [{ url: *procedure, checkedAt: 2026-11-27 }]
+      noDeparture:
+        confidence: unknown
+        gap: The complete applicable award conditions have not been checked for departure or return requirements. The award page alone cannot establish silence.
+        sources: *award
+      fullFunding:
+        confidence: unknown
+        gap: The AUD 39,000 international allocation and international tuition are unresolved. UniSQ links the Chinese-language site, but the saved research did not establish its ownership; its combined reading does not contradict a definite separate-stipend promise in the ambiguous English text. A conditional annual Toowoomba living illustration is AUD 21,182–25,446 including AUD 8,892 rent (AUD 171 weekly for 52 weeks); some items use Brisbane proxies. Do not add rent again. The AUD 37,200 degree-page fee is domestic, not a verified international fee. Tax, extra costs and actual allocation remain unknown; no funding failure or Full Funding pass is established.
+        sources:
+          - { url: *site, checkedAt: 2026-11-27 }
+          - { url: *chinese, checkedAt: 2026-11-27 }
+          - { url: *international, checkedAt: 2026-11-27 }
+          - { url: https://www.unisq.edu.au/about-unisq/accommodation/fees-and-scholarships, checkedAt: 2026-11-27 }
+          - { url: https://study.uq.edu.au/university-life/living-in-queensland/cost-living?studentType=international, checkedAt: 2026-11-27 }
+          - { url: *degree, checkedAt: 2026-11-27 }

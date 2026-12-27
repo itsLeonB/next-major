@@ -1,0 +1,15 @@
+name: Medicine 2026 fellowship selection
+studyIntake: '2026'
+officialExistenceSources:
+  - &call https://koryu.m.u-tokyo.ac.jp/Ev34MKFs/wp-content/uploads/2026/02/%E6%9D%B1%E5%A4%A7%E3%83%95%E3%82%A7%E3%83%AD%E3%83%BC%E5%8B%9F%E9%9B%862026_HP.pdf
+verification:
+  status: confirmed
+  sourceUrls: &sources
+    - *call
+    - https://www.u-tokyo.ac.jp/content/400281411.pdf
+  officialSourceUrls: *sources
+  lastCheckedAt: 2026-12-17
+  lastVerifiedAt: 2026-12-17
+eligibility: The Graduate School of Medicine's 2026 April call includes enrolled first-year master's and doctoral students. This does not establish an English-taught technology master's or an application route from Indonesia.
+funding: The 2026 university guidelines state JPY 200,000 monthly for the standard program duration. Tuition exemption applicants are expected to withdraw if accepted; payments follow enrollment confirmation every three months.
+selectionProcess: Apply through the affiliated or proposed graduate school under its own rules. The saved screening does not establish a deadline for this call or a later selection. The US/UK KOGA Shinsuke route is not the general international route.

@@ -12,15 +12,86 @@ verification:
   status: unconfirmed
   sourceUrls:
     - https://www.u-tokyo.ac.jp/en/prospective-students/fellowship.html
-  officialSourceUrls: []
-  lastCheckedAt: 2026-12-03
+    - &rules https://www.u-tokyo.ac.jp/content/400281411.pdf
+    - &medicine https://koryu.m.u-tokyo.ac.jp/Ev34MKFs/wp-content/uploads/2026/02/%E6%9D%B1%E5%A4%A7%E3%83%95%E3%82%A7%E3%83%AD%E3%83%BC%E5%8B%9F%E9%9B%862026_HP.pdf
+    - &ipads https://ipads.a.u-tokyo.ac.jp/admissions/cost-scholarship/
+    - &living https://www.u-tokyo.ac.jp/adm/inbound/en/finance-living.html
+    - &ist https://www.i.u-tokyo.ac.jp/edu/inter_ex/oir/scholarship_e.shtml
+    - &frontier https://www.k.u-tokyo.ac.jp/en/assets/files/TodaiFellow_2026_EN.pdf
+  officialSourceUrls:
+    - *rules
+    - *medicine
+    - *ipads
+    - *living
+    - *ist
+    - *frontier
+  lastCheckedAt: 2026-12-17
   lastVerifiedAt: 2026-12-03
 levels:
   - S2
   - S3
 logo: tokyo.svg
-funding: Research allowance according to program conditions
+funding: Research allowance according to program conditions. The 2026 university guidelines state JPY 200,000 monthly until the end of the standard program duration, paid every three months after enrollment confirmation. Recipients are expected to withdraw tuition exemption applications; this is not a tuition waiver. Upfront funds may be needed. Complete Tokyo living costs, tax treatment and other fees remain unconfirmed.
 eligibleUniversities:
   - tokyo-university
 eligibleUniversitiesComplete: false
 applicationMethod: unknown
+studyOptions:
+  - id: medicine-masters-2026
+    degreeLevel: S2
+    destinationCountry: japan
+    roundId: medicine-2026
+    sourceUrl: *medicine
+    pastTerms:
+      year: 2026
+      assumption: The 2026 university guidelines and Medicine call are the latest saved applicable terms, not confirmation of another selection.
+      gap: Check the relevant school's next offer; the technology school routes found are doctoral only.
+      sources: &award
+        - { url: *rules, checkedAt: 2026-12-17 }
+        - { url: *medicine, checkedAt: 2026-12-17 }
+    findings:
+      degreeLevel: &confirmed { result: pass, confidence: confirmed, sources: *award }
+      destinationCountry: *confirmed
+      subject:
+        confidence: unknown
+        gap: The 2026 Medicine call includes first-year master's students but does not establish technology study. The Information Science and Technology and Frontier Sciences fellowship routes checked are doctoral only; that is not an award-wide master's exclusion.
+        sources:
+          - { url: *medicine, checkedAt: 2026-12-17 }
+          - { url: *ist, checkedAt: 2026-12-17 }
+          - { url: *frontier, checkedAt: 2026-12-17 }
+      teachingLanguage:
+        confidence: unknown
+        gap: No eligible English-taught technology master's route is established by the saved school-specific evidence.
+        sources: *award
+      nationality:
+        countries: [indonesia]
+        result: pass
+        confidence: assumed
+        assumption: The general guidelines include self-financed international graduate students without a nationality restriction; assume Indonesian access to the general offer, subject to school rules.
+        gap: Confirm school-specific eligibility. The US/UK-only KOGA Shinsuke route is separate and does not establish Indonesian eligibility.
+        sources: *award
+      noPriorTies:
+        rule: The general rules require student residence status during study, not a stated prior third-country qualification.
+        result: pass
+        confidence: assumed
+        assumption: The general international route states no required prior foreign tie.
+        gap: Confirm the selected school's conditions; this does not establish an overseas application route for enrolled Medicine students.
+        sources: *award
+      attendance:
+        confidence: unknown
+        gap: Medicine's call covers enrolled first-year students. School-specific master's application steps from Indonesia have not been checked; general graduate-school nomination does not establish a remote route.
+        sources: *award
+      noDeparture:
+        terms: checked-silence
+        result: pass
+        confidence: assumed
+        assumption: The 2026 university guidelines' termination and reporting rules state no post-study departure requirement.
+        gap: School-specific recipient terms remain unchecked. This does not establish work rights, residence permission or a job.
+        sources: [{ url: *rules, checkedAt: 2026-12-17 }]
+      fullFunding:
+        confidence: unknown
+        gap: For an illustrative two-year master's at the October 2026 IPADS fee rate, JPY 200,000 for 24 months gives JPY 4,800,000; two years of JPY 535,800 tuition plus JPY 282,000 admission leave JPY 143,600 monthly before tax and other fees. IPADS fees do not establish Medicine or a technology route's costs. UTokyo's Tokyo rent and food estimates alone total JPY 130,000–160,000 monthly; a complete same-route budget or supported affordable housing option is missing. Do not add rent twice or substitute a national living-cost average for Tokyo. Fellowship tax treatment, payment timing and required fees remain unknown; no Full Funding pass or universal shortfall is established.
+        sources:
+          - { url: *rules, checkedAt: 2026-12-17 }
+          - { url: *ipads, checkedAt: 2026-12-17 }
+          - { url: *living, checkedAt: 2026-12-17 }
