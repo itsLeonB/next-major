@@ -1,0 +1,19 @@
+name: MOST Taiwan Scholarship
+primaryProvider: taiwan-nstc
+levels: [S2, S3]
+destinations: [taiwan]
+discontinued: true
+website: &notice https://www.cgu.edu.tw/oia/Subject/Detail/66429?nodeId=10736
+description: Taiwan’s National Science and Technology Council stopped administering this scholarship on 21 April 2025. The former rules no longer apply. NYCU still lists MOST, but the listing does not confirm a restart or a new application route.
+funding: The 2015 rules offered NT$30,000 per month for up to two years for a master’s degree. Students paid tuition and housing from the stipend. These are historical terms only.
+applicationMethod: unknown
+verification:
+  status: confirmed
+  sourceUrls:
+    - *notice
+    - &letter https://www.cgu.edu.tw/oia/ServerFile/Get/1a4911cb-7cd9-4b06-bf6a-cc989318b767?nodeId=10736&sId=66429&isCms=False
+    - &rules https://taiwanscholarship.moe.gov.tw/web/data/most/MOSTTaiwanScholarshipProgramGuidelines.pdf
+    - https://ce.nycu.edu.tw/en/enprogram/scholarships
+  officialSourceUrls: [*notice, *letter, *rules]
+  lastCheckedAt: 2026-12-07
+  lastVerifiedAt: 2026-12-07

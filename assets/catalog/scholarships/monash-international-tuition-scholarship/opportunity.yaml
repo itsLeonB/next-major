@@ -1,0 +1,49 @@
+name: Monash International Tuition Scholarship
+primaryProvider: &monash uni-monash-university
+eligibleUniversities: [*monash]
+levels: [S2, S3]
+destinations: [australia]
+website: &award https://www.monash.edu/study/fees-scholarships/scholarships/find-a-scholarship/international-tuition-scholarship
+description: International research master’s and doctoral students at Australian campuses apply through Monash graduate research myApp. Check the deadline with Monash. The page header says 31 March and 31 July, but the application section says 28 February for international round 1 in 2027 and 31 August for round 3.
+funding: MITS covers course tuition and single Overseas Student Health Cover. A stipend usually awarded alongside MITS is a separate scholarship.
+applicationMethod: unknown
+verification:
+  status: unconfirmed
+  sourceUrls: &sources
+    - *award
+    - &fees https://www.monash.edu/graduate-research/study/scholarships/fees-scholarships
+    - &rent https://www.monash.edu/accommodation/on-campus-accommodation/pricing
+  officialSourceUrls: *sources
+  lastCheckedAt: 2026-12-17
+studyOptions:
+  - id: research-masters
+    degreeLevel: S2
+    destinationCountry: australia
+    studyMode: research
+    sourceUrl: *award
+    findings:
+      degreeLevel: &study
+        confidence: confirmed
+        result: pass
+        sources: [{ url: *award, checkedAt: 2026-12-17 }]
+      destinationCountry: *study
+      studyMode: *study
+      fullFunding:
+        confidence: confirmed
+        result: fail
+        sources:
+          - { url: *award, checkedAt: 2026-12-17 }
+          - { url: *fees, checkedAt: 2026-12-17 }
+          - { url: *rent, checkedAt: 2026-12-17 }
+        assessment:
+          place: Clayton, Australia
+          period: 42 weeks in 2027
+          currency: AUD
+          stipend: 0
+          tuition: 0
+          tuitionWaiver: 0
+          housing: 14949.90
+          livingExcludingHousing: 0
+          mandatoryFees: 0
+          taxes: 0
+          limits: MITS alone pays no rent. A shared flat costs AUD 355.95 weekly including utilities and internet. This is one example, not guaranteed housing. Zeros omit covered tuition and its waiver, food, other costs, fees and taxes. Award duration needs confirmation.
