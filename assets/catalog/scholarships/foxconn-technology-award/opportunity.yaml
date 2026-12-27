@@ -1,0 +1,48 @@
+name: Foxconn Technology Award
+primaryProvider: foxconn-education
+levels: [S2, S3]
+destinations: [taiwan]
+website: &call https://www.foxconnfoundation.org/plan/technology_award
+applicationMethod: separate-application
+description: Both 2026 research prize categories required Republic of China nationality, even for students abroad. Master’s and doctoral students and 2026 graduates could apply with an eligible research paper.
+funding: In 2026 the academic prize paid TWD 250,000 and the applied prize paid TWD 100,000. Neither amount establishes degree funding.
+verification:
+  status: unconfirmed
+  sourceUrls:
+    - *call
+  officialSourceUrls: [*call]
+  lastCheckedAt: 2026-12-08
+studyOptions:
+  - id: masters-2026
+    roundId: "2026"
+    degreeLevel: S2
+    destinationCountry: taiwan
+    sourceUrl: *call
+    subject: Technology
+    pastTerms: &past
+      year: 2026
+      assumption: The latest available prize rules cover 2026.
+      gap: Check future categories, dates and nationality rules.
+      sources: &terms [{ url: *call, checkedAt: 2026-12-08 }]
+    findings: &facts
+      degreeLevel: &study { confidence: confirmed, result: pass, sources: *terms }
+      destinationCountry: *study
+      subject: *study
+      nationality: { confidence: confirmed, result: fail, countries: [taiwan], sources: *terms }
+      noPriorTies:
+        confidence: confirmed
+        result: fail
+        rule: Both categories require Republic of China nationality for study in Taiwan or abroad.
+        sources: *terms
+      fullFunding:
+        confidence: unknown
+        gap: The prizes reward research. No degree cost comparison is available.
+        sources: *terms
+  - id: doctoral-2026
+    roundId: "2026"
+    degreeLevel: S3
+    destinationCountry: taiwan
+    sourceUrl: *call
+    subject: Technology
+    pastTerms: *past
+    findings: *facts

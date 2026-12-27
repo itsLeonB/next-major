@@ -1,0 +1,12 @@
+name: EdUHK MEd Entrance Scholarship for Outstanding Non-local Students 2027
+officialExistenceSources:
+  - https://gs.eduhk.hk/prospective/med/
+verification:
+  status: confirmed
+  sourceUrls: &sources
+    - https://gs.eduhk.hk/prospective/med/
+  officialSourceUrls: *sources
+  lastCheckedAt: 2026-11-27
+  lastVerifiedAt: 2026-11-27
+eligibility: Register full-time for one year. Final-year applicants must prove the required GPA after graduation.
+selectionProcess: Submit the form, an English personal statement of 800 to 1,000 words and any supporting documents by email after invitation.

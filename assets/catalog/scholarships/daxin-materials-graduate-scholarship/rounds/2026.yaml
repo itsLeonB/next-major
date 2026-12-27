@@ -1,0 +1,14 @@
+name: Daxin Materials Graduate Scholarship 2026
+officialExistenceSources:
+  - https://www.daxinmat.com/recruitment/students/scholarship
+verification:
+  status: confirmed
+  sourceUrls: &sources
+    - https://www.daxinmat.com/recruitment/students/scholarship
+    - https://ce.nycu.edu.tw/storage/civil_all/2026/0529/2026-1780035551BjV0r.pdf
+  officialSourceUrls: *sources
+  lastCheckedAt: 2026-12-08
+  lastVerifiedAt: 2026-12-08
+applicationWindow: { closes: 2026-07-31 }
+eligibility: The Taiwan path covered current or incoming students at National Taiwan University, National Tsing Hua University, National Yang Ming Chiao Tung University and National Cheng Kung University. The overseas path required graduation from a listed department there. Minimum undergraduate GPA of 3.7/4.3. Restrictions apply to other awards with service obligations.
+selectionProcess: Apply online. Daxin interviews shortlisted applicants after document review.
