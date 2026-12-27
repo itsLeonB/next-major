@@ -1,0 +1,18 @@
+name: 2026–27 Invest Your Talent call
+officialExistenceSources: &sources
+  - https://investyourtalentapplication.esteri.it/IYT/SitoIYT/EN/pdf/CALL_IYT_ENGLISH_2026.pdf
+  - https://investyourtalentapplication.esteri.it/sitoiyt/en/pdf/Regulations_of_the_IYT_Scholaship.pdf
+verification:
+  status: confirmed
+  sourceUrls: *sources
+  officialSourceUrls: *sources
+  lastCheckedAt: 2026-11-16
+  lastVerifiedAt: 2026-11-16
+applicationWindow:
+  opens: 2026-04-20
+  closes: { date: 2026-05-11, time: '18:00', timeZone: Europe/Rome }
+studyIntake: 2026-10-01
+eligibility: Citizens of 23 listed countries, including Indonesia, must be permanently resident in their country of citizenship. New applicants must be born on or after 1 January 2000 and hold a completed qualification valid for the chosen master's or postgraduate course; students about to graduate are ineligible. Excludes current Italian university students and holders of Italian university degrees. Apply for pre-admission to one listed IYT course; a second preference is allowed only for limited-enrolment courses. Requires B2 English evidence or accepted English-medium degree evidence, and Italian certification or a commitment to study Italian before departure. No exception for unlisted courses or institutions. Incompatible with other Italian government or public funding, including Erasmus+ and regional grants.
+funding: EUR 10,800 for nine months from 1 October 2026. EUR 4,800 for October–December is paid in December/January after arrival, enrolment and pre-departure Italian-course checks; EUR 3,000 for January–March requires at least one exam, and EUR 3,000 for April–June requires two. Recipients need an Italian bank account. Tuition exemption excludes regional tax, stamp duty and required insurance; no separate housing or travel benefit. Article 9 states IRPEF exemption. Year-two renewal requires 30 credits by 20 July 2027, Italian-course attendance and an internship declaration; the call also states 20 January 2027 for internship-start paperwork. Do not shift either date or promise renewal.
+documents: [Final transcript with degree mark or CGPA and completion evidence, English language evidence, Italian language certificate or commitment, Video of at most 59 seconds, CV of at most one page, Valid passport]
+selectionProcess: Apply separately to a participating university and online to IYT. The MAECI–ICE–Uni-Italia Technical Committee compares applications within country quotas and emails results in summer 2026. A compulsory full-time internship at an Italian company runs for three consecutive months (480 hours) before study ends. No international mobility, internship abroad or thesis research abroad under the award. Courses may be withdrawn if the university does not ratify participation within 60 days. Check the chosen course's admission rules.

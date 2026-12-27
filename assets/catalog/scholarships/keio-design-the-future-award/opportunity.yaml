@@ -1,0 +1,127 @@
+name: Keio Design the Future Award
+primaryProvider: uni-ror-02kn6nx58
+levels: [S2, S3]
+destinations: [japan]
+destinationsComplete: true
+eligibleUniversities: [uni-ror-02kn6nx58]
+eligibleUniversitiesComplete: true
+degreePrograms: [keio-international-graduate-program-advanced-science-and-technology-masters]
+website: &award https://www.ic.keio.ac.jp/en/life/scholarship/dfaward.html
+description: Keio's graduate-school nomination award for international full-time degree students. The named Study Option covers the Science and Technology International Graduate Program master's only, excluding double degrees from its tuition-covered budget. School procedures differ; admission and nomination do not guarantee selection.
+funding: Full academic fees and expenses except for double-degree international students, JPY 200,000 monthly living stipend and JPY 150,000 once for relocation including travel. Master's support lasts up to two years; doctoral or professional support up to three, ending at graduation or the standard duration if earlier. A Japanese bank account is required; payment can wait until arrival.
+applicationMethod: nomination
+verification:
+  status: confirmed
+  sourceUrls: &official
+    - *award
+    - &call https://www.ic.keio.ac.jp/en/doc/eDFAward_applicationinfo.pdf
+    - &application https://www.st.keio.ac.jp/en/admissions/application.html
+    - &english https://www.keio.ac.jp/en/academics/programs-offered-in-english/
+    - &curriculum https://www.st.keio.ac.jp/en/admissions/masters_program.html
+    - &cost https://www.studyinjapan.go.jp/en/life/cost-of-living/
+    - &rent https://www.studyinjapan.go.jp/en/life/accomodation/
+  officialSourceUrls: *official
+  lastCheckedAt: 2026-11-16
+  lastVerifiedAt: 2026-11-16
+sharedFindings:
+  degreeLevel: &degree
+    result: pass
+    confidence: confirmed
+    sources: &rules [{ url: *call, checkedAt: 2026-11-14 }]
+  destinationCountry: *degree
+  nationality:
+    result: pass
+    confidence: assumed
+    countries: [indonesia]
+    assumption: The guidelines admit international students without a country list; Indonesian applicants appear included.
+    gap: Confirm nationality and all school-specific admission conditions with Keio.
+    sources: *rules
+  noPriorTies:
+    result: pass
+    confidence: confirmed
+    rule: Requires at least 15 years of schooling outside Japan and an undergraduate degree obtained or expected before entry, not from a Japanese institution. Indonesian schooling and a degree in Indonesia can meet this rule without prior foreign ties.
+    sources: *rules
+  residence:
+    result: pass
+    confidence: assumed
+    rule: The published award rules set no prior Japanese residence condition. Recipients may not reside outside Japan for more than six months during support.
+    assumption: Residence in Japan is a funded-study condition, not an application prerequisite.
+    gap: Check the chosen graduate school's admissions rules and the individual award agreement.
+    sources: *rules
+  noDeparture:
+    result: pass
+    confidence: assumed
+    terms: checked-silence
+    assumption: The reviewed 2027 award guidelines contain no post-study departure requirement. The six-month absence limit governs residence during the award, not a duty to leave after it.
+    gap: Check the signed award terms. This finding does not establish immigration or work rights.
+    sources: *rules
+studyOptions:
+  - id: science-and-technology-igp-masters
+    roundId: '2027'
+    routeId: science-and-technology
+    degreeProgramId: keio-international-graduate-program-advanced-science-and-technology-masters
+    degreeLevel: S2
+    destinationCountry: japan
+    studyMode: research
+    teachingLanguage: English
+    sourceUrl: *award
+    findings:
+      degreeProgramId: &program
+        result: pass
+        confidence: confirmed
+        sources:
+          - { url: *award, checkedAt: 2026-11-14 }
+          - { url: *english, checkedAt: 2026-11-16 }
+          - { url: *curriculum, checkedAt: 2026-11-16 }
+      subject: *program
+      teachingLanguage: *program
+      studyMode: *program
+      attendance: &attendance
+        result: pass
+        confidence: assumed
+        steps:
+          - { name: IGP online application and posted documents, presence: remote }
+          - { name: Advisor recommendation and school admission selection, presence: [indonesia] }
+          - { name: Award committee interview for applicants outside Japan, presence: remote }
+        assumption: IGP online submission and post, plus the express remote award-interview option for applicants outside Japan, support applying from Indonesia.
+        gap: Confirm every school admission and nomination step. The award interview permission alone does not settle the entrance-exam arrangements.
+        sources:
+          - { url: *call, checkedAt: 2026-11-14 }
+          - { url: *application, checkedAt: 2026-11-16 }
+      fullFunding: &budget
+        result: pass
+        confidence: assumed
+        assumption: For a non-double-degree IGP recipient, twelve monthly stipends exceed a Kanto survey-based annual housing and living budget plus the IGP application fee by JPY 914,000. Academic fees are covered separately; rent is counted once.
+        gap: The double-degree fee exception makes this assessment inapplicable to double degrees. The 2023 Kanto survey is a regional proxy, not a Kanagawa rent offer or a 2027 cost guarantee. Confirm actual housing, fees, taxes and payment timing. Arrival cash can be needed before the Japanese bank account and first payment; the relocation grant is not advance funding.
+        sources:
+          - { url: *call, checkedAt: 2026-11-14 }
+          - { url: *cost, checkedAt: 2026-11-16 }
+          - { url: *rent, checkedAt: 2026-11-16 }
+          - { url: *application, checkedAt: 2026-11-16 }
+        assessment:
+          place: Keio Science and Technology, Kanagawa, Japan; Kanto survey proxy
+          period: Twelve funded months under the 2027 academic-year award
+          currency: JPY
+          stipend: 2400000
+          tuition: 0
+          tuitionWaiver: 0
+          housing: 612000
+          livingExcludingHousing: 864000
+          taxes: 0
+          mandatoryFees: 10000
+          limits: Net academic fees after the award's full coverage for non-double-degree students. JASSO's 2023 Kanto total is JPY 123,000 monthly including JPY 51,000 rent; JPY 72,000 is the remainder, including utilities. Multiply each by twelve, without adding rent twice. Include the non-waivable IGP application fee once. Taxes are unpriced, not a verified exemption; assume other charges fit the margin. Excludes the JPY 150,000 relocation grant and any dormitory scholarship. Actual costs, arrival liquidity and second-year continuity remain unverified.
+  - id: science-and-technology-field
+    roundId: '2027'
+    routeId: science-and-technology
+    degreeLevel: S2
+    destinationCountry: japan
+    studyMode: research
+    subject: Technology
+    teachingLanguage: English
+    sourceUrl: *award
+    findings:
+      subject: *program
+      teachingLanguage: *program
+      studyMode: *program
+      attendance: *attendance
+      fullFunding: *budget

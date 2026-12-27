@@ -1,0 +1,87 @@
+name: Invest Your Talent in Italy
+primaryProvider: italy-maeci
+levels: [S2]
+destinations: [italy]
+destinationsComplete: true
+website: &portal https://investyourtalentapplication.esteri.it/SITOIYT/EN/current-call
+description: MAECI's separate work-study scholarship with ICE and Uni-Italia. The 2026–27 call covers listed English-taught master's and postgraduate courses with a compulsory internship in Italy. This is not the general MAECI Scholarship.
+funding: EUR 10,800 for nine months from October 2026, plus exemption from enrolment fees and university contributions. Regional tax, stamp duty, insurance, housing and travel remain the student's responsibility. Renewal has separate conditions; Full Funding is unverified.
+applicationMethod: separate-application
+eligibleFields: [Engineering and Advanced Technologies, Architecture and Design, Economics and Management]
+verification:
+  status: confirmed
+  sourceUrls: &official
+    - *portal
+    - &call https://investyourtalentapplication.esteri.it/IYT/SitoIYT/EN/pdf/CALL_IYT_ENGLISH_2026.pdf
+    - &courses https://investyourtalentapplication.esteri.it/SITOIYT/EN/courses
+    - &ministry https://www.esteri.it/en/servizi-opportunita/opportunita/borse-di-studio/per-cittadini-stranieri/progetti-speciali/invest-your-talent-in-italy/
+    - &regulations https://investyourtalentapplication.esteri.it/sitoiyt/en/pdf/Regulations_of_the_IYT_Scholaship.pdf
+    - &faq https://investyourtalentapplication.esteri.it/sitoiyt/EN/frequently-asked-questions
+  officialSourceUrls: *official
+  lastCheckedAt: 2026-11-16
+  lastVerifiedAt: 2026-11-16
+sharedFindings:
+  degreeLevel: &degree
+    result: pass
+    confidence: confirmed
+    sources: &rules [{ url: *call, checkedAt: 2026-11-07 }]
+  destinationCountry: *degree
+  nationality:
+    result: pass
+    confidence: confirmed
+    countries: [indonesia]
+    sources: *rules
+  noPriorTies:
+    result: pass
+    confidence: confirmed
+    rule: Indonesian citizens permanently resident in Indonesia qualify without prior foreign ties. Current Italian university students and holders of Italian degrees are excluded.
+    sources: *rules
+  residence:
+    result: pass
+    confidence: confirmed
+    rule: Indonesian applicants must be permanently resident in Indonesia. Being physically in Indonesia alone does not prove permanent residence; this option does not establish eligibility for Indonesian permanent residents of another country.
+    sources: *rules
+  attendance:
+    result: pass
+    confidence: assumed
+    steps:
+      - { name: IYT scholarship application, presence: remote }
+      - { name: University pre-admission and any selection steps, presence: [indonesia] }
+    assumption: The scholarship portal is online and the call states no foreign attendance requirement. Application from Indonesia is plausible for a listed course that permits remote pre-admission.
+    gap: Confirm the chosen university's admission and interview steps. The scholarship call does not settle all course-specific attendance rules.
+    sources: *rules
+  noDeparture:
+    result: pass
+    confidence: assumed
+    terms: checked-silence
+    assumption: The reviewed call and recipient regulations state no duty to leave Italy after study. Restrictions on mobility, thesis research and the compulsory internship apply during study.
+    gap: Check the individual award agreement and later terms. This is not permission to stay or work; the internship must occur before study ends.
+    sources:
+      - { url: *call, checkedAt: 2026-11-16 }
+      - { url: *regulations, checkedAt: 2026-11-16 }
+      - { url: *faq, checkedAt: 2026-11-16 }
+studyOptions:
+  - id: listed-technology-masters
+    roundId: 2026-27
+    degreeLevel: S2
+    destinationCountry: italy
+    subject: Technology
+    teachingLanguage: English
+    sourceUrl: *courses
+    pastTerms:
+      year: 2026
+      assumption: The saved 2026–27 call is the latest verified basis for this option, not evidence of another call.
+      gap: Confirm later terms and the exact course before applying. Do not infer annual recurrence or a new deadline.
+      sources: *rules
+    findings:
+      subject: &technology
+        result: pass
+        confidence: confirmed
+        sources:
+          - { url: *ministry, checkedAt: 2026-11-07 }
+          - { url: *courses, checkedAt: 2026-11-07 }
+      teachingLanguage: *technology
+      fullFunding:
+        confidence: unknown
+        gap: The EUR 10,800 stipend and tuition exemption do not establish Full Funding. No same-place budget covers housing, living costs, regional tax, stamp duty and required insurance. Nine funded months do not cover every month of a two-year degree. Payments begin after arrival and enrolment; renewal is conditional.
+        sources: *rules
