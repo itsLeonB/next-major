@@ -7,7 +7,7 @@ import { StudyTerms } from './catalog-display';
 
 const labels = {
   noDeparture: 'Scholarship departure terms',
-  nationality: 'Indonesian citizenship', attendance: 'Required steps', residence: 'No legal residence required', noPriorTies: 'No required prior foreign ties',
+  nationality: 'Indonesian citizenship', attendance: 'Required steps', residence: 'Residence rules', noPriorTies: 'No required prior foreign ties',
   studyMode: 'Master’s study', degreeProgramId: 'Degree program', degreeLevel: 'Degree level', destinationCountry: 'Destination', subject: 'Subject', teachingLanguage: 'Teaching language' };
 
 export function MatchDetails({ match, catalog, options }: { match?: StudyMatch; catalog: CatalogEvidence; options?: OptionSummary[] }) {

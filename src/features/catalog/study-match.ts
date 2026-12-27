@@ -14,10 +14,14 @@ export function studyMatch(options: OptionSummary[], filters: CatalogSearch): St
     if (filters[key]) active.push(key);
   }
   let likely: StudyMatch | undefined;
-  // A failed current rule must not fall back to older, more generous terms.
-  const latest = Math.max(...options.map(option => option.pastYear ?? Infinity));
   for (const option of options) {
-    if ((option.pastYear ?? Infinity) !== latest || !matchesStudy(option, filters)) continue;
+    // Compare terms before eligibility: a newer failure still replaces older terms in the same scope.
+    const superseded = options.some(newer => (newer.pastYear ?? Infinity) > (option.pastYear ?? Infinity)
+      && (['degreeProgramId', 'degreeLevel', 'studyMode', 'destinationCountry', 'subject', 'teachingLanguage'] as const)
+        .every(key => newer[key] === option[key])
+      && (!newer.roundId || !option.roundId || newer.roundId === option.roundId)
+      && (!newer.routeId || !option.routeId || newer.routeId === option.routeId));
+    if (superseded || !matchesStudy(option, filters)) continue;
     if (!canAttend(option, filters.applyFrom)) continue;
     if (!active.every(key => option.confidence[key])) continue;
     if (!option.pastYear && active.every(key => option.confidence[key] === 'confirmed')) {

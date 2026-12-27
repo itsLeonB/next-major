@@ -3,6 +3,7 @@ import { cp, mkdtemp, rm } from 'node:fs/promises';
 import { join } from 'node:path';
 import { tmpdir } from 'node:os';
 import { buildCatalog } from '../../scripts/build-catalog';
+import { parse, stringify } from 'yaml';
 
 async function fixture(run: (source: string, output: string) => Promise<void>) {
   const root = await mkdtemp(join(tmpdir(), 'study-matches-'));
@@ -40,6 +41,22 @@ test('invalid evidence and broken scopes cannot replace the published Catalog', 
     await expect(buildCatalog(source, output)).rejects.toThrow();
     expect(await index.text()).toBe(published);
   }
+}));
+
+test('a sourced residence requirement can stay unknown without losing its rule', () => fixture(async (source, output) => {
+  const path = join(source, 'scholarships/archive-award/opportunity.yaml');
+  const record = parse(await Bun.file(path).text());
+  record.sharedFindings.residence = {
+    confidence: 'unknown', rule: 'Permanent residence in Indonesia is required.',
+    gap: 'Application location does not establish permanent residence.',
+    sources: [{ url: 'https://college.example/residence', checkedAt: '2025-06-12' }],
+  };
+  await Bun.write(path, stringify(record));
+  await buildCatalog(source, output);
+  const { version, entries } = await Bun.file(join(output, 'v1/discovery.json')).json();
+  const { card } = await Bun.file(join(output, 'v1', version, 'archive-award.json')).json();
+  expect(card.catalog.sharedFindings.residence).toEqual(record.sharedFindings.residence);
+  expect(entries.find((entry: { id: string }) => entry.id === 'archive-award').card.catalogSummary.studyOptions[0].confidence.residence).toBeUndefined();
 }));
 
 test('past terms keep their dated assumption without creating a Round or deadline', () => fixture(async (_, output) => {

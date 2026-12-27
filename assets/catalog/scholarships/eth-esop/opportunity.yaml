@@ -55,12 +55,14 @@ studyOptions:
       subject: *course
   - id: cyber-security-eth-entry
     degreeProgramId: eth-zurich-msc-cyber-security
+    subject: Cybersecurity
     roundId: '2027'
     degreeLevel: S2
     destinationCountry: switzerland
     teachingLanguage: English
     sourceUrl: *award
-    findings: &courseFindings
+    findings:
+      subject: *course
       degreeProgramId: *course
       degreeLevel: *course
       destinationCountry: *course
@@ -86,7 +88,11 @@ studyOptions:
     destinationCountry: switzerland
     teachingLanguage: English
     sourceUrl: *award
-    findings: *courseFindings
+    findings: &courseFindings
+      degreeProgramId: *course
+      degreeLevel: *course
+      destinationCountry: *course
+      teachingLanguage: *course
   - id: robotics-systems-control
     degreeProgramId: eth-zurich-msc-robotics-systems-control
     roundId: '2027'

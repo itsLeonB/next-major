@@ -57,6 +57,7 @@ studyOptions:
   - id: indonesia-uq-information-technology-2027
     roundId: indonesia-2027
     degreeProgramId: university-of-queensland-master-of-information-technology
+    subject: Information Technology
     degreeLevel: S2
     destinationCountry: australia
     studyMode: coursework
@@ -90,10 +91,10 @@ studyOptions:
         countries: [indonesia]
         sources: *intake
       residence: &residence
-        confidence: confirmed
-        result: pass
+        confidence: unknown
         rule: The standard Indonesia route requires Indonesian citizenship and residence and application from Indonesia. Separate DFAT exceptions need their own checks.
         sources: &location [{ url: *requirements, checkedAt: 2026-11-14 }, { url: *handbook, checkedAt: 2026-11-07 }]
+        gap: The search does not establish the applicant's legal residence or residence history. Application location and Indonesian citizenship do not prove this condition.
       noPriorTies: &ties
         confidence: confirmed
         result: pass

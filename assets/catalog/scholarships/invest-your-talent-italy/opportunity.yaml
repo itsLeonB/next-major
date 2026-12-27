@@ -37,10 +37,10 @@ sharedFindings:
     rule: Indonesian citizens permanently resident in Indonesia qualify without prior foreign ties. Current Italian university students and holders of Italian degrees are excluded.
     sources: *rules
   residence:
-    result: pass
-    confidence: confirmed
+    confidence: unknown
     rule: Indonesian applicants must be permanently resident in Indonesia. Being physically in Indonesia alone does not prove permanent residence; this option does not establish eligibility for Indonesian permanent residents of another country.
     sources: *rules
+    gap: The search does not establish the applicant's legal residence or residence history. Application location and Indonesian citizenship do not prove this condition.
   attendance:
     result: pass
     confidence: assumed

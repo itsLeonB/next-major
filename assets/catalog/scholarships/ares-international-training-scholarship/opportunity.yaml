@@ -30,12 +30,16 @@ sharedFindings:
     result: pass
     countries: [benin, bolivia, burkinafaso, burundi, cambodia, cameroon, cuba, congokinshasa, ecuador, ethiopia, haiti, indonesia, cotedivoire, kenya, madagascar, mali, morocco, mozambique, nepal, niger, palestinianterritories, peru, philippines, guinea, rwanda, senegal, southafrica, tanzania, tunisia, uganda, vietnam, zimbabwe]
     sources: *terms
-  residence: &ties
+  residence:
+    confidence: unknown
+    rule: Permanent residence and work in an eligible country are required. Indonesia qualifies; no foreign residence or degree is required for this route.
+    sources: *terms
+    gap: The search does not establish the applicant's legal residence or residence history. Application location and Indonesian citizenship do not prove this condition.
+  noPriorTies:
     confidence: confirmed
     result: pass
     rule: Permanent residence and work in an eligible country are required. Indonesia qualifies; no foreign residence or degree is required for this route.
     sources: *terms
-  noPriorTies: *ties
   attendance:
     confidence: unknown
     gap: GIRAF submission is online, but all selection steps and course-specific requirements were not checked. Online submission alone does not establish that every step is available from Indonesia.

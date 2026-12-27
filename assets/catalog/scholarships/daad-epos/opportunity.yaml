@@ -52,10 +52,10 @@ studyOptions:
           - { url: *indonesia, checkedAt: 2026-11-24 }
           - { url: https://static.daad.de/media/daad_de/pdfs_nicht_barrierefrei/in-deutschland-studieren-forschen-lehren/dac_laenderliste_epos.pdf, checkedAt: 2026-11-24 }
       residence:
-        result: pass
-        confidence: confirmed
+        confidence: unknown
         rule: No German residence required. More than 15 months of residence in Germany at the deadline rules out an application.
         sources: &terms [{ url: *call, checkedAt: 2026-11-24 }]
+        gap: The search does not establish the applicant's legal residence or residence history. Application location and Indonesian citizenship do not prove this condition.
       noPriorTies:
         result: pass
         confidence: assumed

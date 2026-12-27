@@ -3,7 +3,7 @@ import type { CatalogSearch } from './source';
 import type { StudyOption } from './yaml-source';
 
 export const subjectGroups = {
-  Technology: ['Computer Science', 'Software Engineering', 'Information Systems', 'Data Science', 'Cybersecurity', 'FinTech'],
+  Technology: ['Computer Science', 'Software Engineering', 'Information Systems', 'Data Science', 'Cybersecurity', 'FinTech', 'Informatics', 'Information Technology'],
   Business: ['Accounting', 'Finance', 'Management', 'Marketing'],
   Engineering: ['Civil Engineering', 'Electrical Engineering', 'Mechanical Engineering'],
   Science: ['Biology', 'Chemistry', 'Mathematics', 'Physics'],

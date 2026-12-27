@@ -50,10 +50,10 @@ studyOptions:
         countries: [indonesia]
         sources: *terms
       residence:
-        confidence: confirmed
-        result: pass
+        confidence: unknown
         rule: The study permit concerns future study, not required prior Danish residence. Equivalent Danish rights, SU eligibility and certain residence statuses can exclude applicants.
         sources: *terms
+        gap: The search does not establish the applicant's legal residence or residence history. Application location and Indonesian citizenship do not prove this condition.
       noPriorTies:
         confidence: confirmed
         result: pass

@@ -63,6 +63,7 @@ studyOptions:
     degreeLevel: S2
     destinationCountry: japan
     studyMode: research
+    subject: Informatics
     teachingLanguage: English
     sourceUrl: *award
     findings:

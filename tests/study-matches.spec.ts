@@ -73,6 +73,55 @@ test('only the latest past terms support a Likely Match, never an open Round or 
   await expect(page.getByRole('status')).toHaveText('0 opportunities');
 });
 
+for (const [scope, name, query] of [
+  ['doctoral', 'Archive Award', 'degree=S3&country=singapore'],
+  ['named course', 'Scope Award', 'degreeProgramId=data-msc&country=uk'],
+  ['named Information Technology course', 'Scope Award', 'degreeProgramId=it-msc&subject=Technology&country=uk'],
+  ['specific Information Technology subject', 'Scope Award', 'degreeProgramId=it-msc&subject=Information%20Technology&country=uk'],
+  ['field and language', 'Scope Award', 'subject=Technology&teachingLanguage=English&country=uk'],
+] as const) {
+  test('independent historical terms survive newer unrelated scopes: ' + scope, async ({ page }) => {
+    await page.goto('/explore?q=' + encodeURIComponent(name) + '&likely=true&' + query);
+    const award = page.getByRole('article', { name, exact: true });
+    await expect(award).toContainText('Likely Match · 2021 terms');
+    await award.getByRole('button', { name: 'View details' }).click();
+    await expect(page.getByRole('region', { name: 'Likely Match' })).toContainText('These remain the latest terms for this scope.');
+  });
+}
+
+for (const [language, terms] of [['', 'Campus application'], ['&teachingLanguage=Japanese', 'spring intake']] as const) {
+  test('independent Round and Route terms survive newer failures: ' + terms, async ({ page }) => {
+    await page.goto('/explore?q=Scope&country=uk&degree=S1&likely=true' + language);
+    const award = page.getByRole('article', { name: 'Scope Award', exact: true });
+    await expect(award).toContainText('Likely Match · 2021 terms');
+    await award.getByRole('button', { name: 'View details' }).click();
+    await expect(page.getByRole('region', { name: 'Likely Match' })).toContainText(terms);
+  });
+}
+
+test('residence rules stay unknown even when the applicant applies from the required country', async ({ page }) => {
+  const search = '/explore?q=Scope&country=singapore&degree=S1&teachingLanguage=Japanese&applyFrom=indonesia&likely=true';
+  await page.goto(search);
+  await expect(page.getByRole('status')).toHaveText('0 opportunities');
+  await page.goto(search + '&detail=scope-award');
+  const detail = page.getByRole('region', { name: 'Funding Assessment' });
+  await expect(detail).toContainText('Residence rules: unknown');
+  await expect(detail).toContainText('Permanent residence in Indonesia is required.');
+  await expect(detail).not.toContainText('No legal residence required:');
+});
+
+test('newer scoped terms also block older unscoped terms when compatible', async ({ page }) => {
+  await page.goto('/explore?q=Scope&country=singapore&degree=S1&likely=true');
+  await expect(page.getByRole('status')).toHaveText('0 opportunities');
+});
+
+test('newer failed terms block older generous terms only for the same scope', async ({ page }) => {
+  await page.goto('/explore?q=Scope&degree=S2&country=uk&subject=Cybersecurity&likely=true');
+  await expect(page.getByRole('status')).toHaveText('0 opportunities');
+  await page.goto('/explore?q=Scope&degreeProgramId=software-msc&likely=true');
+  await expect(page.getByRole('status')).toHaveText('0 opportunities');
+});
+
 test('a past exception cannot replace current terms, and a missing finding cannot pass', async ({ page }) => {
   await page.goto('/explore?q=Scope&degree=S3&country=uk&likely=true');
   await expect(page.getByRole('status')).toHaveText('0 opportunities');

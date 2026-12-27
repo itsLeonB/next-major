@@ -1,6 +1,6 @@
 name: Archive Award
 primaryProvider: example-college
-levels: [S2]
+levels: [S1, S2, S3]
 destinations: [singapore]
 website: https://college.example/award
 description: Support for graduate research.
@@ -31,3 +31,17 @@ studyOptions:
       assumption: The graduate scheme still covers Singapore.
       gap: Current terms unavailable.
       sources: [{ url: https://college.example/2024, checkedAt: 2025-03-01 }]
+  - id: doctoral
+    degreeLevel: S3
+    destinationCountry: singapore
+    pastTerms: &historical
+      year: 2021
+      assumption: These remain the latest terms for this scope.
+      gap: Current terms unavailable.
+      sources: [{ url: https://college.example/2021, checkedAt: 2025-03-01 }]
+  - id: current-bachelors
+    degreeLevel: S1
+    destinationCountry: singapore
+    findings:
+      nationality: { countries: [indonesia], result: fail, confidence: confirmed, sources: [{ url: https://college.example/exclusion, checkedAt: 2025-03-01 }] }
+      degreeLevel: { result: fail, confidence: confirmed, sources: [{ url: https://college.example/exclusion, checkedAt: 2025-03-01 }] }

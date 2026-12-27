@@ -47,10 +47,10 @@ studyOptions:
         countries: [indonesia]
         sources: &eligibility [{ url: *award, checkedAt: 2026-11-24 }, { url: *national, checkedAt: 2026-11-24 }]
       residence:
-        confidence: confirmed
-        result: pass
+        confidence: unknown
         rule: The study residence permit concerns future full-degree study. Certain residence categories and eligibility for Danish state support exclude applicants.
         sources: *eligibility
+        gap: The search does not establish the applicant's legal residence or residence history. Application location and Indonesian citizenship do not prove this condition.
       noPriorTies:
         confidence: confirmed
         result: pass

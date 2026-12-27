@@ -1,7 +1,8 @@
 name: Scope Award
 primaryProvider: example-college
-levels: [S2, S3]
+levels: [S1, S2, S3]
 destinations: [uk, singapore]
+degreePrograms: [data-msc, software-msc, it-msc]
 website: https://college.example/award
 description: Support for graduate research.
 funding: Tuition
@@ -75,3 +76,135 @@ studyOptions:
       assumption: The doctoral scheme continues.
       gap: No current terms for this campus.
       sources: [{ url: https://college.example/2023, checkedAt: 2025-03-01 }]
+  - id: older-campus
+    degreeLevel: S1
+    destinationCountry: uk
+    roundId: autumn
+    routeId: campus
+    findings:
+      destinationCountry: &historyPass { result: pass, confidence: confirmed, sources: [{ url: https://college.example/places, checkedAt: 2025-02-11 }] }
+    pastTerms: &routePast
+      year: 2021
+      assumption: These are the latest terms for this route and round.
+      gap: Current terms unavailable.
+      sources: [{ url: https://college.example/rules, checkedAt: 2025-06-12 }]
+  - id: newer-partner
+    degreeLevel: S1
+    destinationCountry: uk
+    roundId: autumn
+    routeId: partner
+    findings: &historyFailed
+      nationality: { countries: [indonesia], result: fail, confidence: confirmed, sources: [{ url: https://college.example/rules, checkedAt: 2025-06-12 }] }
+  - id: older-spring
+    teachingLanguage: Japanese
+    degreeLevel: S1
+    destinationCountry: uk
+    roundId: spring
+    pastTerms: *routePast
+    findings:
+      destinationCountry: *historyPass
+      teachingLanguage: *historyPass
+  - id: newer-autumn
+    teachingLanguage: Japanese
+    degreeLevel: S1
+    destinationCountry: uk
+    roundId: autumn
+    routeId: campus
+    findings: *historyFailed
+  - id: unproven-residence
+    teachingLanguage: Japanese
+    degreeLevel: S1
+    destinationCountry: singapore
+    findings:
+      residence:
+        confidence: unknown
+        rule: Permanent residence in Indonesia is required.
+        gap: Application location does not establish permanent residence.
+        sources: [{ url: https://college.example/rules, checkedAt: 2025-06-12 }]
+      fullFunding:
+        confidence: unknown
+        gap: No living-cost budget is available.
+  - id: older-generic
+    degreeLevel: S1
+    destinationCountry: singapore
+    pastTerms: *routePast
+  - id: newer-scoped
+    degreeLevel: S1
+    destinationCountry: singapore
+    roundId: autumn
+    routeId: campus
+    findings: *historyFailed
+  - id: named-data
+    degreeLevel: S2
+    destinationCountry: uk
+    degreeProgramId: data-msc
+    pastTerms: &coursePast
+      year: 2021
+      assumption: These remain the latest terms for this scope.
+      gap: Current terms unavailable.
+      sources: [{ url: https://college.example/2021, checkedAt: 2025-03-01 }]
+    findings:
+      degreeProgramId: &course { result: pass, confidence: confirmed, sources: [{ url: https://college.example/data-msc, checkedAt: 2025-03-01 }] }
+      destinationCountry: *historyPass
+  - id: named-it
+    degreeLevel: S2
+    destinationCountry: uk
+    degreeProgramId: it-msc
+    subject: Information Technology
+    pastTerms: *coursePast
+    findings:
+      degreeProgramId: &it { result: pass, confidence: confirmed, sources: [{ url: https://college.example/it-msc, checkedAt: 2025-03-01 }] }
+      destinationCountry: *historyPass
+      subject: *it
+  - id: named-software
+    degreeLevel: S2
+    destinationCountry: uk
+    degreeProgramId: software-msc
+    findings:
+      degreeProgramId: { result: fail, confidence: confirmed, sources: [{ url: https://college.example/software-msc, checkedAt: 2025-03-01 }] }
+      nationality: &ineligible { countries: [indonesia], result: fail, confidence: confirmed, sources: [{ url: https://college.example/exclusion, checkedAt: 2025-03-01 }] }
+  - id: computing-english
+    degreeLevel: S2
+    destinationCountry: uk
+    subject: Computer Science
+    teachingLanguage: English
+    pastTerms: *coursePast
+    findings:
+      subject: *course
+      teachingLanguage: *course
+      destinationCountry: *historyPass
+  - id: data-english
+    degreeLevel: S2
+    destinationCountry: uk
+    subject: Data Science
+    teachingLanguage: English
+    findings:
+      subject: { result: fail, confidence: confirmed, sources: [{ url: https://college.example/exclusion, checkedAt: 2025-03-01 }] }
+      nationality: *ineligible
+  - id: computing-japanese
+    degreeLevel: S2
+    destinationCountry: uk
+    subject: Computer Science
+    teachingLanguage: Japanese
+    findings:
+      teachingLanguage: { result: fail, confidence: confirmed, sources: [{ url: https://college.example/exclusion, checkedAt: 2025-03-01 }] }
+      nationality: *ineligible
+  - id: generous-australia
+    degreeLevel: S2
+    destinationCountry: uk
+    subject: Cybersecurity
+    findings:
+      subject: *course
+      destinationCountry: *historyPass
+    pastTerms: *coursePast
+  - id: latest-australia
+    degreeLevel: S2
+    destinationCountry: uk
+    subject: Cybersecurity
+    pastTerms:
+      year: 2025
+      assumption: These remain the latest Australian terms.
+      gap: Current terms unavailable.
+      sources: [{ url: https://college.example/2025, checkedAt: 2025-03-01 }]
+    findings:
+      degreeLevel: { result: fail, confidence: confirmed, sources: [{ url: https://college.example/exclusion, checkedAt: 2025-03-01 }] }

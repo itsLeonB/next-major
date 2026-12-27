@@ -54,10 +54,10 @@ studyOptions:
         sources: [{ url: https://www.tmu.ac.jp/english/education/english-taught_degree_programs.html, checkedAt: 2026-12-08 }]
       nationality: { countries: [indonesia], result: pass, confidence: confirmed, sources: *rules }
       residence:
-        result: pass
-        confidence: confirmed
+        confidence: unknown
         rule: An Indonesian institution can qualify. Japanese citizenship and permanent residence exclude applicants. Student status applies during study.
         sources: *rules
+        gap: The search does not establish the applicant's legal residence or residence history. Application location and Indonesian citizenship do not prove this condition.
       attendance:
         confidence: unknown
         gap: The school sets the oral exam venue. Email and postal submission do not confirm remote examination or attendance from Indonesia.

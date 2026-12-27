@@ -43,10 +43,10 @@ sharedFindings:
     confidence: confirmed
     sources: [{ url: *call, checkedAt: 2026-11-26 }]
   residence:
-    result: pass
-    confidence: confirmed
+    confidence: unknown
     rule: Applicants need not reside in their citizenship country when applying. The call's exclusions for Swedish residence, permits, university study and specified citizenships still apply.
     sources: [{ url: *call, checkedAt: 2026-11-26 }]
+    gap: The search does not establish the applicant's legal residence or residence history. Application location and Indonesian citizenship do not prove this condition.
   attendance:
     result: pass
     confidence: assumed

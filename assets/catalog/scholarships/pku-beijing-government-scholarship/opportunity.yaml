@@ -29,6 +29,7 @@ studyOptions:
   - id: changping-type-a-masters-2027
     roundId: graduate-2027
     degreeProgramId: peking-university-computer-science-and-technology-masters-beijing
+    subject: Computer Science
     degreeLevel: S2
     destinationCountry: china
     teachingLanguage: English

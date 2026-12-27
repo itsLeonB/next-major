@@ -191,7 +191,10 @@ const findings = z.strictObject({
   studyMode: finding, degreeProgramId: finding, degreeLevel: finding, destinationCountry: finding, subject: finding, teachingLanguage: finding,
   nationality: ruleFinding({ countries: z.array(country) }),
   attendance: ruleFinding({ steps: z.array(step).min(1) }),
-  residence: ruleFinding({ rule: text }),
+  residence: z.discriminatedUnion('confidence', [
+    confirmed.extend({ rule: text }), assumed.extend({ rule: text }),
+    unknown.extend({ rule: text.optional() }), conflicting.extend({ rule: text.optional() }),
+  ]),
   noPriorTies: ruleFinding({ rule: text }),
   noDeparture,
   fullFunding: ruleFinding({ assessment: fundingAssessment }).refine(consistentFunding, 'Full Funding finding contradicts the budget'),

@@ -80,14 +80,12 @@ studyOptions:
           - { url: *process, checkedAt: 2026-11-10 }
           - { url: *faq, checkedAt: 2026-11-10 }
       residence:
-        result: pass
-        confidence: assumed
+        confidence: unknown
         rule: Stanford cannot process applications from people in Iran or ordinarily resident there, even if abroad.
-        assumption: Outside this restriction, the two eligibility requirements and Stanford's acceptance of undocumented applicants suggest no specific legal residence is necessary.
-        gap: Confirm ordinary residence and any separate department rules. Physical presence in the US alone does not resolve this restriction.
         sources:
           - { url: *eligibility, checkedAt: 2026-11-10 }
           - { url: *faq, checkedAt: 2026-11-10 }
+        gap: The search does not establish the applicant's legal residence or residence history. Application location and Indonesian citizenship do not prove this condition.
       fullFunding:
         confidence: unknown
         gap: The stipend includes rent. Check its after-tax amount against housing and other Stanford costs over the funded quarters. Stanford does not reimburse stipend tax.

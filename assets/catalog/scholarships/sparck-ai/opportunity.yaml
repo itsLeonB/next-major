@@ -131,9 +131,9 @@ studyOptions:
         sources: [{ url: *government, checkedAt: 2026-11-27 }, { url: *newcastle, checkedAt: 2026-11-27 }]
       residence:
         rule: Applicants must be domiciled in one of the listed countries, including Indonesia, at application.
-        result: pass
-        confidence: confirmed
+        confidence: unknown
         sources: *newcastle-terms
+        gap: The search does not establish the applicant's legal residence or residence history. Application location and Indonesian citizenship do not prove this condition.
       noPriorTies:
         rule: Indonesia is an accepted domicile; no prior foreign tie is required on this route for an applicant domiciled there.
         result: pass
