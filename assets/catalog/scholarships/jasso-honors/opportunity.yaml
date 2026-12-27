@@ -1,0 +1,126 @@
+name: JASSO Honors Scholarship for Privately-Financed International Students
+primaryProvider: jasso
+levels: [S1, S2, S3]
+destinations: [japan]
+destinationsComplete: true
+eligibleUniversities: [uni-naist]
+eligibleUniversitiesComplete: false
+website: &award https://www.jasso.go.jp/en/ryugaku/scholarship_j/shoreihi/about.html
+description: >-
+  JASSO supports privately financed international students with strong academic and character records and financial need.
+  Apply through your school, not directly to JASSO. School nomination limits can prevent an application.
+  Recipients need Student residence status, must meet grade and language conditions and sign monthly at their school.
+  English CEFR B2 or the listed Japanese qualifications meet the general language condition; this does not prove that a course runs in English.
+  Allowances excluding enrollment and tuition fees must average no more than JPY 90,000 monthly. A financial supporter in Japan must earn less than JPY 5 million annually.
+  Incompatible scholarships and JASSO Student Exchange Support cannot be held with Honors. Honors is not the separate Japanese Government (MEXT) Scholarship.
+funding: >-
+  JPY 48,000 monthly for graduate and undergraduate study: 12 months from April to March or six months from October to March.
+  No tuition waiver or housing benefit is stated. Amounts can change by academic year; continuation for a whole degree is not established.
+  The 2023 national average living cost was JPY 105,000 monthly excluding study costs, above the stipend, but not a minimum for every recipient.
+  At NAIST, a low-end shared-dorm estimate totals JPY 47,835 monthly including estimated insurance, leaving only JPY 165 and omitting some ordinary costs.
+  Full Funding remains unknown. Do not add NAIST's separate scholarship or an ordinary waiver without route-specific compatibility evidence.
+applicationMethod: nomination
+verification:
+  status: confirmed
+  sourceUrls: &urls
+    - *award
+    - &reservation https://www.jasso.go.jp/en/ryugaku/scholarship_j/shoreihi/yoyaku_tonichimae.html
+    - &spring https://www.jasso.go.jp/ryugaku/scholarship_j/shoreihi/__icsFiles/afieldfile/2026/01/23/graduate_2026s.pdf
+    - &autumn https://www.jasso.go.jp/ryugaku/scholarship_j/shoreihi/__icsFiles/afieldfile/2026/06/24/graduate_2026f.pdf
+    - &naist https://www.naist.jp/en/international_students/prospective_students/financial_support/jasso_honors_scholarship.html
+    - &costs https://www.naist.jp/en/ciss/coming/cost.html
+    - &housing https://www.naist.jp/en/campuslife/student_dormitories.html
+    - &insurance https://www.city.ikoma.lg.jp/0000034877.html
+    - &health https://www.naist.jp/en/international_students/current_students/required_procedures/after_arriving_in_japan/national_health_insurance.html
+    - &survey https://www.studyinjapan.go.jp/en/life/cost-of-living/
+    - &handbook https://www.naist.jp/en/publication/docs/StudentHandbook2026_en.pdf
+    - &scholar https://www.naist.jp/en/international_students/current_students/privatelyfinanced/naist_international_scholar_program.html
+    - &regulations https://reiki.naist.jp/kiyaku/pdf/02235.pdf
+    - &admission https://www.naist.jp/en/international_students/prospective_students/admission_information/file/2026_Master%27s_course_fall.pdf
+    - &language https://www.naist.jp/en/about_naist/president/message.html
+  officialSourceUrls: *urls
+  lastCheckedAt: 2026-11-17
+sharedFindings:
+  degreeLevel:
+    result: pass
+    confidence: confirmed
+    sources: &terms [{ url: *award, checkedAt: 2026-11-17 }]
+  destinationCountry: { result: pass, confidence: confirmed, sources: *terms }
+  nationality:
+    confidence: unknown
+    gap: The general rules state no citizenship exclusion but require privately financed status and Student residence status. Confirm the intended school's nomination terms before treating Indonesian access as supported.
+    sources: *terms
+  residence:
+    confidence: unknown
+    gap: The ordinary route requires enrollment and Student status in Japan. A pre-arrival admission route exists, but school-level scholarship nomination steps need a separate check.
+    sources: [{ url: *reservation, checkedAt: 2026-11-17 }]
+  noPriorTies:
+    confidence: unknown
+    gap: Do not treat destination enrollment during study as a prior foreign tie. Confirm all qualifying conditions for the chosen school and application route.
+    sources: *terms
+  attendance:
+    confidence: unknown
+    gap: Pre-arrival admission requires no trip to Japan for admission selection, but does not establish that every scholarship application step can be completed from Indonesia.
+    sources: [{ url: *reservation, checkedAt: 2026-11-17 }]
+  noDeparture:
+    confidence: unknown
+    gap: The general and pre-arrival pages state no return rule. School-level award conditions were not fully checked; no stay assumption is established. This is not immigration or work permission.
+    sources:
+      - { url: *award, checkedAt: 2026-11-17 }
+      - { url: *reservation, checkedAt: 2026-11-17 }
+  fullFunding:
+    confidence: unknown
+    gap: >-
+      Assess this award alone. The national average exceeds JPY 48,000 but proves no universal shortfall.
+      The NAIST JPY 47,835 subtotal counts rent once: JPY 12,100 shared dorm including management, 20,000 food, 10,000 utilities, 2,000 consumables, 2,000 mobile and 1,735 estimated insurance.
+      It assumes a dorm place, low-end spending, adequate mobile connectivity, an under-40 single household with no assessed income, a 70% reduction of fiscal-2026 insurance flat charges and pension postponement.
+      It omits medical copayments, transport, clothing, study materials, unexpected expenses and setup costs; the optional dorm network costs JPY 1,650 extra.
+      Tuition coverage is not part of Honors. NAIST's general handbook allows all or part tuition relief, but its specific master's hardship policy states half; full ordinary master's exemption remains unproven.
+      The named NAIST International Scholar Program is separate. Compatibility remains unresolved, not categorically allowed or prohibited. Six or twelve months does not fund a two-year degree.
+    sources:
+      - { url: *award, checkedAt: 2026-11-17 }
+      - { url: *survey, checkedAt: 2026-11-17 }
+      - { url: *costs, checkedAt: 2026-11-17 }
+      - { url: *housing, checkedAt: 2026-11-17 }
+      - { url: *insurance, checkedAt: 2026-11-17 }
+      - { url: *health, checkedAt: 2026-11-17 }
+      - { url: *handbook, checkedAt: 2026-11-17 }
+      - { url: *naist, checkedAt: 2026-11-17 }
+      - { url: *scholar, checkedAt: 2026-11-17 }
+      - { url: *regulations, checkedAt: 2026-11-17 }
+studyOptions:
+  - id: naist-masters-pre-arrival-2026
+    degreeLevel: S2
+    destinationCountry: japan
+    subject: Technology
+    roundId: graduate-reservation-2026
+    sourceUrl: *reservation
+    findings:
+      degreeLevel:
+        confidence: confirmed
+        result: pass
+        sources:
+          - { url: *spring, checkedAt: 2026-11-17 }
+          - { url: *autumn, checkedAt: 2026-11-17 }
+      subject:
+        confidence: confirmed
+        result: pass
+        sources: [{ url: *admission, checkedAt: 2026-11-17 }]
+      teachingLanguage:
+        confidence: unknown
+        gap: NAIST supports an information-science master's route and English study, but the language of every required module remains unverified. The reservation's English-courses category is undergraduate, not proof for graduate study.
+        sources:
+          - { url: *admission, checkedAt: 2026-11-17 }
+          - { url: *language, checkedAt: 2026-11-17 }
+      attendance:
+        confidence: unknown
+        gap: NAIST requires overseas residence at admission application, no admission-selection travel to Japan and residence in Japan at nomination. April entrants receive information after enrollment; October entrants in September. Confirm the exact graduate reservation process before claiming application from Indonesia.
+        sources: [{ url: *naist, checkedAt: 2026-11-17 }]
+  - id: undergraduate-enrolled
+    degreeLevel: S1
+    destinationCountry: japan
+    sourceUrl: *award
+  - id: doctoral-enrolled
+    degreeLevel: S3
+    destinationCountry: japan
+    sourceUrl: *award

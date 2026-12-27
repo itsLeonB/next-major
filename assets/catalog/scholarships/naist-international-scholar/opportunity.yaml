@@ -1,0 +1,99 @@
+name: NAIST International Scholar Program
+primaryProvider: uni-naist
+levels: [S2, S3]
+destinations: [japan]
+destinationsComplete: true
+eligibleUniversities: [uni-naist]
+eligibleUniversitiesComplete: true
+website: &award https://www.naist.jp/en/international_students/current_students/privatelyfinanced/naist_international_scholar_program.html
+description: >-
+  NAIST selects privately financed international master's and doctoral entrants through Screening of International Students by Special Recommendation.
+  Applicants need strong prior academic results. The internal committee screens candidates and the President approves awards; places depend on the university budget.
+  The rules exclude students receiving Japanese or foreign government scholarships. Do not infer that JASSO Honors falls within that definition from its name alone.
+  Research-assistant recipients cannot apply to other organizations' scholarship schemes except separately specified awards. The exception list and compatibility with JASSO Honors remain unknown.
+funding: >-
+  Support includes travel assistance to Japan at enrollment and full entrance-fee and tuition exemptions, plus other support that the President approves.
+  The Japanese regulations, amended 24 June 2025, allow up to two master's years or three doctoral years, excluding leave, with possible extension for unavoidable leave.
+  The English page mentions only doctoral duration; its omission does not cancel the master's duration in the regulations and 2026 handbook.
+  No fixed living stipend or housing benefit is stated. Other support, including research-assistant work, has no confirmed amount or guarantee. Full Funding remains unknown; no other award is added.
+applicationMethod: nomination
+verification:
+  status: confirmed
+  sourceUrls: &urls
+    - *award
+    - &rules https://reiki.naist.jp/kiyaku/pdf/02235.pdf
+    - &handbook https://www.naist.jp/en/publication/docs/StudentHandbook2026_en.pdf
+    - &jasso https://www.naist.jp/en/international_students/prospective_students/financial_support/jasso_honors_scholarship.html
+    - &honors https://www.jasso.go.jp/en/ryugaku/scholarship_j/shoreihi/about.html
+    - &costs https://www.naist.jp/en/ciss/coming/cost.html
+    - &housing https://www.naist.jp/en/campuslife/student_dormitories.html
+    - &admission https://www.naist.jp/en/international_students/prospective_students/admission_information/file/2026_Master%27s_course_fall.pdf
+    - &language https://www.naist.jp/en/about_naist/president/message.html
+  officialSourceUrls: *urls
+  lastCheckedAt: 2026-11-17
+sharedFindings:
+  degreeLevel:
+    confidence: confirmed
+    result: pass
+    sources: &terms
+      - { url: *award, checkedAt: 2026-11-17 }
+      - { url: *rules, checkedAt: 2026-11-17 }
+  destinationCountry: { confidence: confirmed, result: pass, sources: *terms }
+  nationality:
+    confidence: unknown
+    gap: The scholarship covers privately financed international entrants, but the saved review did not settle every Special Recommendation admission condition for an Indonesian applicant. Government-funded students are excluded; the treatment of JASSO Honors under NAIST's definition remains unresolved.
+    sources: *terms
+  residence:
+    confidence: unknown
+    gap: Confirm residence conditions for Special Recommendation admission and this scholarship. The separate JASSO nomination rules do not establish this award's application route.
+    sources: *terms
+  noPriorTies:
+    confidence: unknown
+    gap: Confirm the recommending institution and qualification rules for the intended Special Recommendation route. No unrestricted Indonesian route is established by the saved scholarship description alone.
+    sources: *terms
+  attendance:
+    confidence: unknown
+    gap: The saved scholarship description and regulations do not settle all admission and award application steps or whether each can be completed from Indonesia.
+    sources: *terms
+  noDeparture:
+    confidence: assumed
+    result: pass
+    terms: checked-silence
+    assumption: The scholarship description and Japanese regulations state no duty to leave Japan or return home after study. Assume no award departure requirement for recipients under these terms.
+    gap: Confirm any signed terms and additional provisions made by the President. This does not establish immigration or work permission.
+    sources: *terms
+  fullFunding:
+    confidence: unknown
+    gap: >-
+      The full entrance-fee and tuition exemptions do not establish housing or ordinary living support. A fixed stipend, paid months and a complete standalone budget are missing.
+      NAIST's low-end shared-dorm budget used in the separate JASSO investigation is incomplete and is not an award benefit.
+      NAIST's JASSO page bars other organizational scholarships, while these regulations specifically restrict other scholarship applications for RA-employed recipients and allow unspecified exceptions.
+      Neither source resolves tuition-only International Scholar recipients or the exact JASSO graduate reservation. Keep both rules; compatibility is unresolved, not confirmed or categorically prohibited.
+    sources:
+      - { url: *award, checkedAt: 2026-11-17 }
+      - { url: *rules, checkedAt: 2026-11-17 }
+      - { url: *handbook, checkedAt: 2026-11-17 }
+      - { url: *jasso, checkedAt: 2026-11-17 }
+      - { url: *honors, checkedAt: 2026-11-17 }
+      - { url: *costs, checkedAt: 2026-11-17 }
+      - { url: *housing, checkedAt: 2026-11-17 }
+studyOptions:
+  - id: masters-special-recommendation
+    degreeLevel: S2
+    destinationCountry: japan
+    sourceUrl: *award
+    findings:
+      subject:
+        confidence: unknown
+        gap: The saved admission guide supports information-science study, but coverage under the intended Special Recommendation selection needs confirmation. No Degree Program link is established.
+        sources: [{ url: *admission, checkedAt: 2026-11-17 }]
+      teachingLanguage:
+        confidence: unknown
+        gap: The language evidence does not confirm every required module for the intended Special Recommendation master's route.
+        sources:
+          - { url: *admission, checkedAt: 2026-11-17 }
+          - { url: *language, checkedAt: 2026-11-17 }
+  - id: doctoral-special-recommendation
+    degreeLevel: S3
+    destinationCountry: japan
+    sourceUrl: *award

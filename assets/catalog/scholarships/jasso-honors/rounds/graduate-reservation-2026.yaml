@@ -1,0 +1,20 @@
+name: 2026 graduate pre-arrival admission reservation
+studyIntake: '2026'
+officialExistenceSources: &lists
+  - &spring https://www.jasso.go.jp/ryugaku/scholarship_j/shoreihi/__icsFiles/afieldfile/2026/01/23/graduate_2026s.pdf
+  - &autumn https://www.jasso.go.jp/ryugaku/scholarship_j/shoreihi/__icsFiles/afieldfile/2026/06/24/graduate_2026f.pdf
+eligibility: >-
+  Full-time degree students entering a listed graduate school by pre-arrival admission. Research students and other non-degree categories are excluded from this reservation.
+  NAIST Graduate School of Science and Technology master's course appears in spring row 136 and autumn row 176.
+  Admission listing does not guarantee nomination or selection. Complete the school's procedures; JASSO does not accept direct student applications.
+funding: JPY 48,000 monthly, subject to academic-year changes. April entrants receive 12 months through March; September or October entrants receive six months from October through March. No whole-degree continuation is confirmed.
+selectionProcess: The school submits the application. Confirm its nomination steps, location and schedule. The pre-arrival admission definition does not settle the scholarship application location.
+verification:
+  status: confirmed
+  sourceUrls: &sources
+    - *spring
+    - *autumn
+    - https://www.jasso.go.jp/en/ryugaku/scholarship_j/shoreihi/yoyaku_tonichimae.html
+    - https://www.naist.jp/en/international_students/prospective_students/financial_support/jasso_honors_scholarship.html
+  officialSourceUrls: *sources
+  lastCheckedAt: 2026-11-17
