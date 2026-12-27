@@ -1,0 +1,100 @@
+name: SKKU International Graduate STEM Scholarship
+primaryProvider: uni-ror-04q78tk20
+levels: [S2, S3]
+destinations: [korea]
+destinationsComplete: true
+eligibleUniversities: [uni-ror-04q78tk20]
+eligibleUniversitiesComplete: true
+eligibleFields: [Science, Technology, Engineering, Mathematics]
+website: &award https://oiss.skku.edu/oiss/scholarship.do
+description: International STEM graduate applicants need an academic advisor's recommendation and confirmation of supported living costs above KRW 600,000 per month. Department evaluation sets the tuition waiver. Later semesters need professor recommendation. English admission scores alone do not establish English instruction. The official 2027 guide was inaccessible in the saved check; no current scholarship call or deadline is confirmed.
+funding: Up to 100% tuition. Eligible graduates of overseas universities receive full tuition, the admission fee and KRW 600,000 once for settlement under the 2026 academic guide. Advisor-confirmed monthly support has no established payer, actual amount, duration or tax status. Keep separate professor-funded stipends outside this single-award assessment. The STEM waiver cannot combine with the specified SKKU merit scholarship.
+applicationMethod: nomination
+verification:
+  status: unconfirmed
+  sourceUrls:
+    - *award
+    - &academic https://oiss.skku.edu/oiss/notice_recruitment.do?articleNo=216001&attachNo=196669&mode=download
+    - &saihst https://en.saihst.kr/scholarship
+    - &admission https://www.studyinkorea.go.kr/cmm/fms/FileDown.do?atchFileId=FILE_000000000477836&fileSn=1
+    - &article https://primstudyabroad.com/sungkyunkwan-university-spring-2027/
+    - &recipient https://globalscholarships.com/scholarship-posts/muhammad-omer/
+    - &budget https://www.studyinkorea.go.kr/en/life/livingExpense.do
+    - &dorm https://www.skku.edu/eng/International/StudySKKU/BulletinBoard.do?articleNo=135564&attachNo=112745&mode=download
+  officialSourceUrls: [*award, *academic, *saihst, *admission, *budget, *dorm]
+  lastCheckedAt: 2026-11-29
+sharedFindings:
+  degreeLevel: &confirmed
+    result: pass
+    confidence: confirmed
+    sources: &official
+      - { url: *academic, checkedAt: 2026-11-29 }
+      - { url: *award, checkedAt: 2026-11-29 }
+  destinationCountry: *confirmed
+  subject: *confirmed
+  teachingLanguage:
+    confidence: unknown
+    gap: STEM scope and English admission requirements do not establish a wholly English-taught technology degree. One recipient's mostly English medical-image-processing classes do not establish all courses or degree requirements.
+    sources:
+      - { url: *admission, checkedAt: 2026-11-29 }
+      - { url: *recipient, checkedAt: 2026-11-29 }
+  nationality:
+    result: pass
+    confidence: assumed
+    countries: [indonesia]
+    assumption: The fall 2026 foreign-citizenship route admits foreign applicants whose parents also hold foreign citizenships. Indonesian families can meet this without third-country ties.
+    gap: Check the intended intake's official nationality rules and both parents' citizenship. The 2027 official guide was inaccessible.
+    sources: &route [{ url: *admission, checkedAt: 2026-11-29 }]
+  noPriorTies:
+    result: pass
+    confidence: assumed
+    rule: The 2026 foreign-applicant route requires foreign citizenship for the applicant and parents, not citizenship or a prior degree in another foreign country.
+    assumption: Indonesian applicant and parental citizenship can satisfy this route without prior foreign ties.
+    gap: Confirm the intended intake's rules; do not extend the 2026 route to an unverified 2027 call.
+    sources: *route
+  attendance:
+    result: pass
+    confidence: assumed
+    steps:
+      - { name: Online application and possible postal documents, presence: remote }
+    assumption: The 2026 guide states no application-location restriction; departments without interviews select on documents.
+    gap: Each department sets interview arrangements, which may change this inference. Current official 2027 arrangements remain unverified.
+    sources: *route
+  noDeparture:
+    terms: checked-silence
+    result: pass
+    confidence: assumed
+    assumption: The saved scholarship pages and 2026 admission guide state no duty to leave Korea. Under the pinned screening rule, unavailable current terms remain an explicit gap rather than proof of a restriction.
+    gap: Check the actual award agreement and current official guide. The saved 2027 guide returned 404. This is not a work permit or permission to remain.
+    sources:
+      - { url: *award, checkedAt: 2026-11-29 }
+      - { url: *academic, checkedAt: 2026-11-29 }
+      - { url: *admission, checkedAt: 2026-11-29 }
+  fullFunding:
+    confidence: unknown
+    gap: The historical funding-policy rejection is not a verified failure under the revised budget rule. Primstudyabroad's 9 November 2026 spring 2027 article says no monthly stipend and not fully funded; current official terms were inaccessible. The 2026 guide requires support above KRW 600,000 monthly but identifies neither payer nor actual payment. A recipient reports a separate professor stipend, not a universal award benefit. The one-time KRW 600,000 settlement grant is not monthly income. Neither the threshold nor a partial-funding label proves adequacy or a shortfall. The national KRW 750,000–1,000,000 monthly estimate includes housing once; it is not a Suwon budget. Suwon exchange housing of USD 1,400 per four months excludes meals and is not guaranteed to degree students. Confirm single-award amounts, payment months, taxes, fees and a same-period local budget before matching.
+    sources:
+      - { url: *award, checkedAt: 2026-11-29 }
+      - { url: *academic, checkedAt: 2026-11-29 }
+      - { url: *saihst, checkedAt: 2026-11-29 }
+      - { url: *article, checkedAt: 2026-11-29 }
+      - { url: *recipient, checkedAt: 2026-11-29 }
+      - { url: *budget, checkedAt: 2026-11-29 }
+      - { url: *dorm, checkedAt: 2026-11-29 }
+studyOptions:
+  - id: stem-masters
+    degreeLevel: S2
+    destinationCountry: korea
+    subject: Technology
+    sourceUrl: *award
+    pastTerms: &past
+      year: 2026
+      assumption: Use the latest accessible official 2026 route with the undated STEM scholarship page; keep the newer non-official spring 2027 claim separate.
+      gap: Confirm current official terms. No recurrence or 2027 application availability is inferred.
+      sources: *route
+  - id: stem-doctoral
+    degreeLevel: S3
+    destinationCountry: korea
+    subject: Technology
+    sourceUrl: *award
+    pastTerms: *past

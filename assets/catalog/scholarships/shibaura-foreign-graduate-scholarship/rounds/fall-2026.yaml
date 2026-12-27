@@ -1,0 +1,16 @@
+name: Fall 2026 doctoral scholarship
+studyIntake: '2026'
+applicationWindow:
+  closes: { date: 2026-06-19, time: '17:00', timeZone: Asia/Tokyo }
+officialExistenceSources: &sources
+  - https://www.shibaura-it.ac.jp/assets/2_EN_2026_Fall_Foreign_Scholarship_application_guideline_Rev_20260421.pdf
+verification:
+  status: confirmed
+  sourceUrls: *sources
+  officialSourceUrls: *sources
+  lastCheckedAt: 2026-11-28
+  lastVerifiedAt: 2026-11-28
+eligibility: Overseas applicants to the doctoral program with outstanding academic records. Come to Japan at entry and hold or expect College Student residence status. Master's applicants do not qualify.
+funding: Full tuition waiver and JPY 142,000 per month for one year; annual review can extend support to a maximum of three years. Do not infer funding adequacy or a later call.
+documents: [Research achievements documents, Supervising professor recommendation]
+selectionProcess: The committee screens applicants and the president decides nominees. Results arrive through TAO around mid-to-late July. The guideline schedules separate instructions for doctoral examination applicants on 8 June 2026; this is not a confirmed application opening date. Consult the recommending supervisor before submission through the designated website or email.
