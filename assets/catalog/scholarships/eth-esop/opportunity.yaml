@@ -3,21 +3,146 @@ primaryProvider: uni-eth-zurich
 destinations:
   - switzerland
 destinationsComplete: false
-description: Master’s funding for applicants with excellent undergraduate
-  results at ETH Zurich. Applicants already holding or pursuing a master’s
-  degree are ineligible.
+description: Master’s funding at ETH Zurich, excluding MAS. Applicants who hold a master’s degree or already study in an ETH master’s programme cannot apply. Applicants self-assess a top-10% bachelor’s result, meet course admission and language rules, and select ESOP inside eApply with a thesis pre-proposal and two professor references. The six linked courses concern ETH admission only; the joint Cyber Security degree does not extend ESOP to EPFL admission. Legacy ETH-D documents do not confirm another current track. Exchange and compulsory internships can suspend the stipend, and funding cannot move to another programme.
 website: https://ethz.ch/students/en/studies/financial/scholarships/excellencescholarship.html
 verification:
   status: unconfirmed
-  sourceUrls:
-    - https://ethz.ch/students/en/studies/financial/scholarships/excellencescholarship.html
-  officialSourceUrls: []
+  sourceUrls: &sources
+    - &award https://ethz.ch/students/en/studies/financial/scholarships/excellencescholarship.html
+    - &faq https://ethz.ch/students/en/studies/financial/scholarships/excellencescholarship/faq.html
+    - &directive https://ethz.ch/content/dam/ethz/common/docs/weisungssammlung/files-de/esop.pdf
+  officialSourceUrls: *sources
   lastCheckedAt: 2026-12-03
 levels:
   - S2
 logo: qs-eth-zurich.jpg
-funding: Tuition waiver and study/living-cost grant
+funding: Tuition waiver and study/living-cost grant. CHF 13,500 per semester from autumn 2027, CHF 12,000 before that, for the regular three or four semesters. ETH describes full study and living costs; a same-period housing and living budget is missing. Travel, visa, health insurance and semester-fee coverage need checks.
 eligibleUniversities:
   - uni-eth-zurich
 eligibleUniversitiesComplete: false
-applicationMethod: unknown
+applicationMethod: separate-application
+degreePrograms:
+  - eth-zurich-msc-computer-science
+  - eth-zurich-msc-cyber-security
+  - eth-zurich-msc-data-science
+  - eth-zurich-msc-management-technology-economics
+  - eth-zurich-msc-robotics-systems-control
+  - eth-zurich-msc-science-technology-policy
+studyOptions:
+  - id: computer-science
+    degreeProgramId: eth-zurich-msc-computer-science
+    roundId: '2027'
+    degreeLevel: S2
+    destinationCountry: switzerland
+    subject: Computer Science
+    teachingLanguage: English
+    sourceUrl: *award
+    findings:
+      degreeProgramId: &course
+        confidence: confirmed
+        result: pass
+        sources:
+          - { url: https://ethz.ch/students/en/studies/financial/scholarships/excellencescholarship.html, checkedAt: 2026-11-10 }
+          - { url: https://ethz.ch/en/studies/master/degree-programmes/engineering-sciences/computer-science.html, checkedAt: 2026-11-10 }
+          - { url: https://ethz.ch/en/studies/master/degree-programmes/engineering-sciences/cyber-security.html, checkedAt: 2026-11-10 }
+          - { url: https://ethz.ch/en/studies/master/degree-programmes/engineering-sciences/data-science.html, checkedAt: 2026-11-10 }
+          - { url: https://ethz.ch/en/studies/master/degree-programmes/management-and-social-sciences/management-technology-and-economics.html, checkedAt: 2026-11-10 }
+          - { url: https://ethz.ch/en/studies/master/degree-programmes/engineering-sciences/robotics-systems-and-control.html, checkedAt: 2026-11-10 }
+          - { url: https://ethz.ch/en/studies/master/degree-programmes/management-and-social-sciences/science-technology-and-policy.html, checkedAt: 2026-11-10 }
+      degreeLevel: *course
+      destinationCountry: *course
+      teachingLanguage: *course
+      subject: *course
+  - id: cyber-security-eth-entry
+    degreeProgramId: eth-zurich-msc-cyber-security
+    roundId: '2027'
+    degreeLevel: S2
+    destinationCountry: switzerland
+    teachingLanguage: English
+    sourceUrl: *award
+    findings: &courseFindings
+      degreeProgramId: *course
+      degreeLevel: *course
+      destinationCountry: *course
+      teachingLanguage: *course
+  - id: data-science
+    degreeProgramId: eth-zurich-msc-data-science
+    roundId: '2027'
+    degreeLevel: S2
+    destinationCountry: switzerland
+    subject: Data Science
+    teachingLanguage: English
+    sourceUrl: *award
+    findings:
+      degreeProgramId: *course
+      degreeLevel: *course
+      destinationCountry: *course
+      teachingLanguage: *course
+      subject: *course
+  - id: management-technology-economics
+    degreeProgramId: eth-zurich-msc-management-technology-economics
+    roundId: '2027'
+    degreeLevel: S2
+    destinationCountry: switzerland
+    teachingLanguage: English
+    sourceUrl: *award
+    findings: *courseFindings
+  - id: robotics-systems-control
+    degreeProgramId: eth-zurich-msc-robotics-systems-control
+    roundId: '2027'
+    degreeLevel: S2
+    destinationCountry: switzerland
+    teachingLanguage: English
+    sourceUrl: *award
+    findings: *courseFindings
+  - id: science-technology-policy
+    degreeProgramId: eth-zurich-msc-science-technology-policy
+    roundId: '2027'
+    degreeLevel: S2
+    destinationCountry: switzerland
+    teachingLanguage: English
+    sourceUrl: *award
+    findings: *courseFindings
+sharedFindings:
+  nationality:
+    confidence: assumed
+    result: pass
+    countries: [indonesia]
+    assumption: The award page, FAQ and directive state no citizenship restriction; Indonesian citizens can apply.
+    gap: Confirm the individual award and admission conditions.
+    sources: &terms [{ url: *award, checkedAt: 2026-11-10 }]
+  noPriorTies:
+    confidence: assumed
+    result: pass
+    rule: ETH accepts foreign bachelor’s applicants without a prior Swiss qualifying tie.
+    assumption: The international master’s application and ESOP rules allow an Indonesian degree subject to recognition and course requirements.
+    gap: Check degree recognition, grades and course-specific admission gates.
+    sources: *terms
+  residence:
+    confidence: assumed
+    result: pass
+    rule: No prior Swiss residence requirement found in the reviewed award rules.
+    assumption: International applicants can apply without residence in Switzerland.
+    gap: Confirm the individual award and admission terms.
+    sources: *terms
+  attendance:
+    confidence: assumed
+    result: pass
+    steps: [{ name: eApply submission and possible phone or video interview, presence: remote }]
+    assumption: eApply and the possible February phone or video interview allow application from Indonesia.
+    gap: Confirm programme-specific steps and interview arrangements.
+    sources: *terms
+  noDeparture:
+    confidence: assumed
+    result: pass
+    terms: checked-silence
+    assumption: The directive, award page and FAQ state no post-study return or departure requirement.
+    gap: The individual award agreement was unavailable. This does not grant Swiss residence or work permission.
+    sources:
+      - { url: *directive, checkedAt: 2026-11-16 }
+      - { url: *award, checkedAt: 2026-11-16 }
+      - { url: *faq, checkedAt: 2026-11-16 }
+  fullFunding:
+    confidence: unknown
+    gap: ETH describes full study and living costs and a tuition waiver, but no same-period Zurich housing and ordinary-living budget supports a numeric comparison. Check semester fees, insurance, tax, travel and payment timing.
+    sources: *terms

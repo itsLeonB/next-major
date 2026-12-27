@@ -1,0 +1,108 @@
+name: Flinders International Postgraduate Research Scholarship
+primaryProvider: uni-flinders
+levels: [S2, S3]
+destinations: [australia]
+destinationsComplete: true
+website: &award https://www.flinders.edu.au/scholarships/flinders-university-international-research-scholarship
+description: Flinders funds full-time research higher degrees in research concentration areas. This is FIPRS, not the federal RTP award, although one international scholarship application considers both. Overseas citizens other than New Zealand can apply; Australian citizenship or permanent residency excludes applicants. Admission, English, supervisor agreement and first Australian research degree rules apply, with stated exceptions. Prior qualifications, recent Australia Awards, paid study leave, academic appointments above 0.2 FTE and concurrent income or awards can exclude applicants. Selection uses academic merit and research potential. The 2027 round closed; no next round is confirmed.
+funding: Full international tuition and AUD 36,061 tax-free annual stipend at the 2026 rate, indexed annually; 2027 rate unknown. Research master’s funding lasts at most two years without extension. Doctoral tuition lasts up to four years, with a 3.5-year stipend and possible six-month extension. Eligible relocation and travel reimbursement is up to AUD 1,485 at the 2026 rate; eligible thesis production up to AUD 500. Insurance coverage remains unknown.
+applicationMethod: separate-application
+eligibleUniversities: [uni-flinders]
+eligibleUniversitiesComplete: true
+eligibleFields: [Research concentration areas; individual project approval required]
+verification:
+  status: unconfirmed
+  sourceUrls: &sources
+    - *award
+    - &conditions https://www.flinders.edu.au/content/dam/documents/scholarships/fiprs-conditions-award-2027.pdf
+    - &apply https://www.flinders.edu.au/international/apply/apply-research-degree/how-to-apply
+    - &cost https://www.flinders.edu.au/international/living-in-adelaide/cost-of-living
+    - &research https://www.flinders.edu.au/college-science-engineering/our-research/data-information-science
+    - &round https://www.flinders.edu.au/international/apply/apply-research-degree/scholarships-fees
+    - &facts https://www.flinders.edu.au/content/dam/documents/scholarships/2027%20hdr-scholarships-international-fact-sheet.pdf
+  officialSourceUrls: *sources
+  lastCheckedAt: 2026-11-27
+studyOptions:
+  - id: technology-research-masters
+    roundId: '2027'
+    degreeLevel: S2
+    destinationCountry: australia
+    studyMode: research
+    subject: Technology
+    teachingLanguage: English
+    sourceUrl: *conditions
+    findings:
+      degreeLevel: &study
+        confidence: confirmed
+        result: pass
+        sources: &terms [{ url: *conditions, checkedAt: 2026-11-27 }]
+      studyMode: *study
+      destinationCountry: *study
+      subject:
+        confidence: assumed
+        result: pass
+        assumption: Flinders reports computing, cybersecurity and AI research within research concentration areas supported by FIPRS.
+        gap: A supervisor and the university must approve the individual project; this is not a course eligibility roster.
+        sources:
+          - { url: *conditions, checkedAt: 2026-11-27 }
+          - { url: *research, checkedAt: 2026-11-27 }
+      teachingLanguage:
+        confidence: assumed
+        result: pass
+        assumption: English instruction is assumed for research study in Australia.
+        gap: Confirm the project language and research degree English requirements.
+        sources: *terms
+      nationality:
+        confidence: confirmed
+        result: pass
+        countries: [indonesia]
+        sources: *terms
+      noPriorTies:
+        confidence: confirmed
+        result: pass
+        rule: Overseas citizens other than New Zealand can apply without prior foreign ties; Australian citizenship or permanent residency excludes applicants.
+        sources: *terms
+      residence:
+        confidence: assumed
+        result: pass
+        rule: No prior Australian residence is required by the published online application route.
+        assumption: Offshore applicants can apply subject to admission and agent rules.
+        gap: Check individual admission and scholarship conditions.
+        sources: [{ url: *apply, checkedAt: 2026-11-27 }]
+      attendance:
+        confidence: assumed
+        result: pass
+        steps: [{ name: 'Supervisor agreement, admission and international scholarship applications', presence: remote }]
+        assumption: Online admission and scholarship submission allow application from Indonesia without travel abroad.
+        gap: Some offshore applicants must use an education agent, which may charge a fee. Confirm interview and supervisor arrangements.
+        sources:
+          - { url: *apply, checkedAt: 2026-11-27 }
+          - { url: *conditions, checkedAt: 2026-11-27 }
+      noDeparture:
+        confidence: assumed
+        result: pass
+        terms: checked-silence
+        assumption: The 2027 award conditions state no post-study return or departure requirement.
+        gap: Check individual award terms. Immigration and work permission remain separate.
+        sources: *terms
+      fullFunding:
+        confidence: assumed
+        result: pass
+        assumption: The AUD 36,061 annual stipend exceeds Flinders’s AUD 29,710 annual single-person living estimate including housing, with full tuition covered.
+        gap: The fact-sheet table was unreadable, so the earlier claim that FIPRS excludes health cover is unverified. Insurance coverage and cost remain unknown. Confirm the 2027 stipend, housing availability, fees, upfront costs and payment timing.
+        sources:
+          - { url: *conditions, checkedAt: 2026-11-27 }
+          - { url: *cost, checkedAt: 2026-11-27 }
+          - { url: *facts, checkedAt: 2026-11-27 }
+        assessment:
+          place: Adelaide
+          period: Twelve months at the 2026 stipend and saved living estimate for the 2027 offer
+          currency: AUD
+          stipend: 36061
+          tuition: 0
+          tuitionWaiver: 0
+          housing: 7800
+          livingExcludingHousing: 21910
+          mandatoryFees: 0
+          taxes: 0
+          limits: Full international tuition is covered separately; its numeric amount is unavailable, so tuition and waiver are both zero here. Split the AUD 29,710 total using the quoted AUD 150 weekly low rent times 52, then subtract rent once. This is an illustrative split, not a published itemised budget or guaranteed room. The quoted housing range is AUD 150–600 weekly; higher actual costs can remove the margin. The stipend is tax-free. Unknown insurance, fees and upfront costs are not proven zero.
