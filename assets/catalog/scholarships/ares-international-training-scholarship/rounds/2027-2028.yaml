@@ -1,0 +1,34 @@
+name: 2027–2028 International Training Scholarships
+officialExistenceSources: &official
+  - https://www.ares-ac.be/en/international-training-scholarships-2027-2028
+  - https://www.ares-ac.be/sites/default/files/2026-08/fi-2027-2028_document-d-appel-en-vf_2.pdf
+verification:
+  status: confirmed
+  sourceUrls: *official
+  officialSourceUrls: *official
+  lastCheckedAt: 2026-12-17
+  lastVerifiedAt: 2026-12-17
+applicationWindow:
+  opens: { date: 2026-08-03 }
+  closes: { date: 2026-09-18 }
+studyIntake: '2027'
+milestones:
+  - name: Request GIRAF account creation or validation
+    date: { date: 2026-09-04 }
+  - name: Selection results by email
+    date: { date: 2027-06 }
+eligibility: >-
+  Hold nationality of an eligible country and reside permanently and work in one, including Indonesia.
+  Have at least two years of relevant work after the last relevant higher education qualification.
+  Meet the course's admission and language requirements. The relevant qualification must be no more than 20 years old at course start, extended by one year per childbirth or adoption.
+  Previous ARES grant recipients in Belgium cannot apply. Apply for one course only; prior admission is not required.
+documents:
+  - Two academic or professional recommendations
+  - Certified diplomas and transcripts
+  - Proof of occupancy for the last five years, nationality and residence
+  - Employer commitment to re-employ the applicant
+  - Pre-project where the course requires one
+selectionProcess: >-
+  Submit through GIRAF. Selection considers academic record, professional experience, development impact, diversity and return guarantees.
+  The PDF gives conflicting account-deadline hours and labels Belgian time UTC+1. Dates here do not resolve those clock-time issues.
+funding: One academic year for specialised degrees. Subsistence, tuition, insurance and travel under the call; the allowance amount is not stated. The saved page confirms this call closed. Its notice of an August 2027 next call does not establish later terms or dates.

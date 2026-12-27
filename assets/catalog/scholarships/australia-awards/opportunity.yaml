@@ -3,20 +3,166 @@ primaryProvider: australian-government
 destinations:
   - australia
 destinationsComplete: false
-description: Postgraduate awards for emerging Indonesian leaders, with an
-  emphasis on contributing to development after returning from study.
+description: >-
+  Postgraduate awards for emerging Indonesian leaders, with an emphasis on contributing to development after returning from study.
+  Scholars must leave Australia for at least two years after the scholarship or incur a debt for its total accrued cost.
+  The standard Indonesian route is separate from RTP, LPDP joint awards, Garuda, split-site and maritime schemes.
+  UQ Information Technology is a supported course candidate by inference, not a guarantee of admission, selection or placement.
 website: https://www.australiaawardsindonesia.org/content/12/masters-phd-awards?lang=en
 verification:
   status: unconfirmed
-  sourceUrls:
+  sourceUrls: &official
     - https://www.australiaawardsindonesia.org/content/12/masters-phd-awards?lang=en
-  officialSourceUrls: []
+    - &dfat https://www.dfat.gov.au/people-to-people/australia-awards/australia-awards-scholarships
+    - &handbook https://www.dfat.gov.au/sites/default/files/aus-awards-scholarships-policy-handbook.pdf
+    - &profile https://www.dfat.gov.au/sites/default/files/australia-awards-indonesia-information-for-intake.pdf
+    - &requirements https://www.australiaawardsindonesia.org/content/158/12/general-requirements?sub=true
+    - &fields https://australiaawardsindonesia.org/index.php/content/33/12/priority-fields-of-study?sub=true
+    - &faq https://www.australiaawardsindonesia.org/content/38/12/application-faqs?lang=en&sub=true
+    - &institutions https://www.dfat.gov.au/development/australia-awards-participating-institutions
+    - &uqguide https://global-partnerships.uq.edu.au/files/112851/Australia%20Awards%20Study%20Guide%202026.pdf.pdf
+    - &course https://study.uq.edu.au/study-options/programs/master-information-technology-5581?year=2027
+    - &cricos https://cricos.education.gov.au/Course/CourseDetails.aspx?CourseCode=080723B
+    - &entitlements https://www.australiaawardsindonesia.org/content/86/12/scholarships-entitlement?sub=true
+    - &costs https://study.uq.edu.au/university-life/living-in-queensland/cost-living?studentType=international
+    - &dates https://www.australiaawardsindonesia.org/content/31/12/long-term-awards
+  officialSourceUrls: *official
   lastCheckedAt: 2026-12-03
   lastVerifiedAt: 2026-12-03
 levels:
   - S2
   - S3
 logo: australia_awards_indonesia.png
-funding: Tuition and study support according to the award conditions
+funding: >-
+  Tuition and study support according to the award conditions. Indonesia lists full tuition and compulsory course fees, travel, single-person health cover, establishment support and a contribution to living expenses.
+  The June 2026 handbook gives AUD 99.26 daily from 1 January 2026 and AUD 5,000 on arrival. The 2028 living rate and full-period budget remain unknown; newer pages omit the rate without cancelling it.
 eligibleUniversitiesComplete: false
-applicationMethod: unknown
+applicationMethod: separate-application
+eligibleUniversities: [uni-university-queensland]
+degreePrograms: [university-of-queensland-master-of-information-technology]
+sharedFindings:
+  degreeLevel: &scope
+    confidence: confirmed
+    result: pass
+    sources: &intake [{ url: *profile, checkedAt: 2026-11-07 }]
+  destinationCountry: *scope
+  noDeparture:
+    confidence: confirmed
+    result: fail
+    terms: mandatory
+    sources:
+      - { url: *dfat, checkedAt: 2026-11-07 }
+      - { url: *handbook, checkedAt: 2026-11-07 }
+studyOptions:
+  - id: indonesia-uq-information-technology-2027
+    roundId: indonesia-2027
+    degreeProgramId: university-of-queensland-master-of-information-technology
+    degreeLevel: S2
+    destinationCountry: australia
+    studyMode: coursework
+    teachingLanguage: English
+    sourceUrl: *uqguide
+    findings:
+      degreeProgramId: &courseFit
+        confidence: assumed
+        result: pass
+        assumption: UQ's 2026 guide lists course 5581 among priority coursework programs. DFAT lists UQ, CRICOS registers the degree, and Indonesia prioritises digital transformation. These support course fit when the proposed study serves that priority.
+        gap: No Indonesia-specific DFAT source individually approves this course for 2027. Confirm the development proposal, admission and placement; the general guide is not an award decision. UQ excludes prior degrees in IT, computer science, software or computer engineering, interaction design and multimedia design.
+        sources:
+          - { url: *uqguide, checkedAt: 2026-11-14 }
+          - { url: *fields, checkedAt: 2026-11-14 }
+          - { url: *profile, checkedAt: 2026-11-07 }
+          - { url: *institutions, checkedAt: 2026-11-07 }
+          - { url: *course, checkedAt: 2026-11-14 }
+          - { url: *cricos, checkedAt: 2026-11-14 }
+      subject: *courseFit
+      studyMode:
+        confidence: confirmed
+        result: pass
+        sources: &courseTerms [{ url: *course, checkedAt: 2026-11-14 }, { url: *cricos, checkedAt: 2026-11-14 }]
+      teachingLanguage:
+        confidence: confirmed
+        result: pass
+        sources: [{ url: *cricos, checkedAt: 2026-11-14 }]
+      nationality: &nationality
+        confidence: confirmed
+        result: pass
+        countries: [indonesia]
+        sources: *intake
+      residence: &residence
+        confidence: confirmed
+        result: pass
+        rule: The standard Indonesia route requires Indonesian citizenship and residence and application from Indonesia. Separate DFAT exceptions need their own checks.
+        sources: &location [{ url: *requirements, checkedAt: 2026-11-14 }, { url: *handbook, checkedAt: 2026-11-07 }]
+      noPriorTies: &ties
+        confidence: confirmed
+        result: pass
+        rule: The standard route requires Indonesian ties, not prior foreign citizenship, residence or a foreign degree. Australian and New Zealand citizenship, permanent-residence and relationship restrictions still apply.
+        sources: *location
+      attendance: &attendance
+        confidence: assumed
+        result: pass
+        steps:
+          - { name: Reside and apply from Indonesia, presence: [indonesia] }
+          - { name: Required pre-departure training in Indonesia, presence: [indonesia] }
+        assumption: Online submission and Indonesia-based preparation support applying from Indonesia. The saved profile requires an interview without specifying its venue, so this assumes it can be completed in Indonesia.
+        gap: Confirm the interview arrangements and any exceptions with the country team. This is not an unrestricted route from Japan or another country.
+        sources:
+          - { url: *profile, checkedAt: 2026-11-07 }
+          - { url: *requirements, checkedAt: 2026-11-14 }
+      fullFunding: &budget
+        confidence: unknown
+        gap: >-
+          The 2026 daily AUD 99.26 rate gives 72,459.80 over a model 730 days, not actual award dates.
+          A 24-month Brisbane model uses 35,880 shared rent and 27,096 for food, utilities, phone and minimum transport, totalling 62,976.
+          Annual average books and supplies of 1,212 add 2,424, leaving 7,059.80 before omitted personal and medical costs.
+          Tuition and compulsory fees and single-person health cover are separate award benefits, not cash added to this model.
+          Rent appears once; utilities and internet must not already be included in it. The separate 5,000 establishment allowance is not counted against the same books twice.
+          The complete cost display came from user-supplied public-page text after fetching returned a shell, not an independent full capture. Its estimate year is unknown.
+          Confirm the award period, prices, housing availability, fees, taxes and uncovered medical costs. An extra 100 per week of rent removes the original margin.
+          This model establishes neither Full Funding nor a shortfall for every recipient, and does not establish the 2028 rate.
+        sources:
+          - { url: *handbook, checkedAt: 2026-11-07 }
+          - { url: *entitlements, checkedAt: 2026-11-14 }
+          - { url: *costs, checkedAt: 2026-11-14 }
+  - id: indonesia-priority-technology-masters-2027
+    roundId: indonesia-2027
+    degreeLevel: S2
+    destinationCountry: australia
+    subject: Technology
+    teachingLanguage: English
+    sourceUrl: *fields
+    findings:
+      nationality: *nationality
+      residence: *residence
+      noPriorTies: *ties
+      attendance: *attendance
+      subject: &technology
+        confidence: assumed
+        result: pass
+        assumption: Indonesia prioritises digital transformation and cyber security. UQ's general guide lists technology coursework degrees and its English-taught Information Technology degree supplies a supported example of the combination.
+        gap: The development proposal and course placement still need approval. This is field-level support, not approval for every technology course or for 2028.
+        sources:
+          - { url: *fields, checkedAt: 2026-11-14 }
+          - { url: *uqguide, checkedAt: 2026-11-14 }
+          - { url: *course, checkedAt: 2026-11-14 }
+          - { url: *cricos, checkedAt: 2026-11-14 }
+      teachingLanguage: *technology
+      fullFunding:
+        confidence: unknown
+        gap: Compare the applicable stipend and full costs for the chosen course, place and period. The UQ model does not apply to every university.
+        sources: [{ url: *handbook, checkedAt: 2026-11-07 }]
+  - id: indonesia-phd-2027
+    roundId: indonesia-2027
+    degreeLevel: S3
+    destinationCountry: australia
+    sourceUrl: *profile
+    findings:
+      nationality: *nationality
+      residence: *residence
+      noPriorTies: *ties
+      attendance: *attendance
+      fullFunding:
+        confidence: unknown
+        gap: No full doctoral-period budget was established. Do not reuse the two-year coursework estimate.
+        sources: *intake

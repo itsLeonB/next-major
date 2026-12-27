@@ -1,0 +1,34 @@
+name: Standard Indonesia awards for study commencing in 2027
+officialExistenceSources: &official
+  - https://www.dfat.gov.au/sites/default/files/australia-awards-indonesia-information-for-intake.pdf
+verification:
+  status: confirmed
+  sourceUrls: *official
+  officialSourceUrls: *official
+  lastCheckedAt: 2026-11-07
+  lastVerifiedAt: 2026-11-07
+applicationWindow:
+  opens: { date: 2026-02-01, time: '09:00', timeZone: '+11:00' }
+  closes: { date: 2026-04-30, time: '14:00', timeZone: '+10:00' }
+studyIntake: '2027'
+eligibility: >-
+  Master's and PhD awards only. Meet the DFAT handbook and Indonesia priority-field rules.
+  Hold an undergraduate degree for a master's or a master's degree for a PhD.
+  Master's GPA floor is 2.9/4.0, or 2.75 for equity target groups. The corresponding application IELTS floors are 6.0 and 4.5; other accepted tests have separate thresholds.
+  PhD GPA is 3.0, or 2.75 for equity target groups. Doctoral awards primarily target future policy leaders and researchers in Indonesia's development priorities.
+  Do not treat application English thresholds as university placement thresholds.
+  The profile says tests must be valid on 1 January 2027 but also says the test date must be no later than 1 January 2025.
+  Its document table instead names 1 January 2026 and 1 January 2024. These statements do not resolve test validity; obtain clarification.
+documents:
+  - Birth certificate, Indonesian ID and current CV
+  - Certified degrees, certificates and transcripts
+  - Current accepted English test results, with validity dates to clarify
+  - One academic and one other referee report, or two academic reports for research master's and PhD
+  - Supporting documents for targeted categories where applicable
+selectionProcess: >-
+  Apply through the Indonesia online Cognitoform, with documents grouped into legible colour PDFs. Successful applicants receive help with OASIS.
+  Shortlisting includes eligibility review and an interview assessing academic competence, development impact and leadership.
+  Required full-time pre-departure training in Indonesia runs from three weeks to 12 months according to English needs.
+  The priority-fields page asks for two CRICOS course preferences at application; the FAQ says course choice occurs during EAP training.
+  Check the application form with the country team. Neither statement requires an advance university offer.
+funding: Full tuition, living contribution, establishment allowance, return travel, introductory academic program, single-person health cover and conditional academic or fieldwork support. The June 2026 handbook rate is not a confirmed 2028 rate. The minimum approved course period and preparation determine award duration. Recipients must leave Australia for at least two years after completion or incur a debt for the accrued award cost.
