@@ -1,0 +1,58 @@
+name: NTHU International Student Scholarship
+primaryProvider: uni-ror-00zdnkx70
+levels: [S1, S2, S3]
+destinations: [taiwan]
+destinationsComplete: true
+eligibleUniversities: [uni-ror-00zdnkx70]
+eligibleUniversitiesComplete: true
+website: &rules https://oga.site.nthu.edu.tw/var/file/524/1524/img/4516/(20260518)NTHUInternationalStudentScholarship.pdf
+description: >-
+  International degree applicants apply with admission. Continuing students must meet NTHU’s academic standards and follow its review schedule.
+  The Taipei college of political economy and the College of Semiconductor Research have separate awards. Taiwan employment or investment resident visa holders cannot apply.
+  NTHU restricts concurrent Taiwanese government and institutional scholarships, with limited exceptions.
+funding: >-
+  Type A waives tuition, miscellaneous and credit fees and pays NT$5,000 monthly for undergraduate and master’s students. Type B waives those fees without a stipend.
+  Master’s funding lasts up to two years with renewal, or three for Humanities and Social Sciences, Counseling Psychology and the intercollegiate Teaching Chinese as a Second/Foreign Language program.
+  The master’s stipend falls below estimated meal costs alone.
+applicationMethod: separate-application
+verification:
+  status: confirmed
+  sourceUrls: &sources
+    - *rules
+    - &listing https://www.oga.nthu.edu.tw/TabContentView/49
+    - &costs https://anth.site.nthu.edu.tw/p/404-1394-300559.php?Lang=zh-tw
+  officialSourceUrls: *sources
+  lastCheckedAt: 2026-12-03
+studyOptions:
+  - id: masters-type-a
+    degreeLevel: S2
+    destinationCountry: taiwan
+    sourceUrl: *rules
+    findings:
+      degreeLevel: &study
+        confidence: confirmed
+        result: pass
+        sources:
+          - &award { url: *rules, checkedAt: 2026-12-03 }
+          - { url: *listing, checkedAt: 2026-12-03 }
+      destinationCountry: *study
+      fullFunding:
+        confidence: confirmed
+        result: fail
+        sources:
+          - *award
+          - { url: *costs, checkedAt: 2026-12-03 }
+        assessment:
+          place: Hsinchu, Taiwan
+          period: One month of master’s study, Type A
+          currency: TWD
+          stipend: 5000
+          tuition: 0
+          tuitionWaiver: 0
+          mandatoryFees: 0
+          housing: 0
+          livingExcludingHousing: 8000
+          taxes: 0
+          limits: >-
+            NTHU estimates NT$8,000–10,000 for meals alone. Do not add the overlapping NT$8,000–15,000 living estimate.
+            Zeros omit waived charges, rent, other fees and unknown taxes, not free housing. Estimates are undated and costs vary.
