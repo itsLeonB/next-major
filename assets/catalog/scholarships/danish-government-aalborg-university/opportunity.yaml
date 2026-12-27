@@ -1,0 +1,90 @@
+name: Danish Government Scholarship at Aalborg University
+primaryProvider: uni-ror-04m5j1k67
+additionalProviders: [denmark-government]
+levels: [S2]
+destinations: [denmark]
+destinationsComplete: true
+eligibleUniversities: [uni-ror-04m5j1k67]
+eligibleUniversitiesComplete: true
+website: &award https://www.en.aau.dk/education/apply/master/finance-and-fees
+description: Aalborg automatically considers non-EU master’s applicants for competitive September scholarships, based on academic qualifications and strategic considerations. National rules require non-EU/EEA/Swiss citizenship, full-degree study and a study residence permit; certain residence rights and Danish state support exclude applicants. The admission page lists 15 January at 23:59 CET for fee-paying September applicants without an intake year. Scholarship decisions can follow the tuition payment deadline; later awards trigger a tuition refund. Admission requirements apply separately.
+funding: Tuition waiver and DKK 11,225 monthly for four semesters at the 2026 entrant rate. Tax may apply and the stipend may not cover every budget. Payment can start late, retroactively, after Danish registration, banking and tax requirements. The non-refundable application fee is EUR 150 (DKK 1,150) unless exempt. Later rates are unknown.
+applicationMethod: automatic-consideration
+verification:
+  status: confirmed
+  sourceUrls:
+    - *award
+    - &national https://studyindenmark.dk/study-options/scholarships
+    - &admission https://www.en.aau.dk/education/apply/master
+    - &course https://www.en.aau.dk/education/master/computer-science-it
+    - &budget https://studyindenmark.dk/live-in-denmark/bank-budget
+  officialSourceUrls: [*award, *national, *admission, *course, *budget]
+  lastCheckedAt: 2026-11-24
+  lastVerifiedAt: 2026-11-24
+studyOptions:
+  - id: masters-computer-science
+    degreeLevel: S2
+    destinationCountry: denmark
+    sourceUrl: *award
+    subject: Computer Science
+    teachingLanguage: English
+    pastTerms:
+      year: 2026
+      assumption: The saved 2026 entrant terms provide the latest supported rate, not a new application opportunity.
+      gap: Confirm the intended intake, rate and award offer. No later Round is established.
+      sources: &terms [{ url: *award, checkedAt: 2026-11-24 }]
+    findings:
+      degreeLevel: &study { confidence: confirmed, result: pass, sources: *terms }
+      destinationCountry: *study
+      subject: &scope
+        confidence: confirmed
+        result: pass
+        sources: [{ url: *award, checkedAt: 2026-11-24 }, { url: *course, checkedAt: 2026-11-24 }]
+      teachingLanguage: *scope
+      nationality:
+        confidence: confirmed
+        result: pass
+        countries: [indonesia]
+        sources: &eligibility [{ url: *award, checkedAt: 2026-11-24 }, { url: *national, checkedAt: 2026-11-24 }]
+      residence:
+        confidence: confirmed
+        result: pass
+        rule: The study residence permit concerns future full-degree study. Certain residence categories and eligibility for Danish state support exclude applicants.
+        sources: *eligibility
+      noPriorTies:
+        confidence: confirmed
+        result: pass
+        rule: The non-EU/EEA/Swiss route does not require prior foreign citizenship, residence or a foreign degree. The study permit concerns the funded course.
+        sources: *eligibility
+      attendance:
+        confidence: assumed
+        result: pass
+        steps: [{ name: Online admission with automatic scholarship consideration, presence: remote }]
+        assumption: The admission portal and automatic consideration support application from Indonesia without required travel.
+        gap: Confirm programme-specific steps. Later residence-permit appointments are separate.
+        sources: [{ url: *award, checkedAt: 2026-11-24 }, { url: *admission, checkedAt: 2026-11-24 }]
+      noDeparture:
+        confidence: assumed
+        result: pass
+        terms: checked-silence
+        assumption: The reviewed Aalborg and national scholarship terms state no return or departure requirement.
+        gap: Check the signed award terms. This does not establish immigration or work permission.
+        sources: *eligibility
+      fullFunding:
+        confidence: assumed
+        result: pass
+        assumption: At the saved 2026 rate, 24 monthly payments cover a low-cost shared-housing budget for 24 months and the application fee before unknown tax.
+        gap: Confirm net payments, deposits, extra fees, housing availability and the intended intake. Upfront tuition and delayed stipend payments can require cash before reimbursement.
+        assessment:
+          place: Aalborg, using the national Danish student budget
+          period: Two years at the 2026 entrant rate and November 2026 cost estimates
+          currency: DKK
+          stipend: 269400
+          tuition: 0
+          tuitionWaiver: 0
+          mandatoryFees: 1150
+          taxes: 0
+          housing: 72000
+          livingExcludingHousing: 130800
+          limits: DKK 11,225 times 24 months versus DKK 3,000 rent and DKK 5,450 other costs monthly, plus DKK 1,150 application fee. Tuition is net of the full waiver. Rent appears once. The DKK 65,450 margin is before unknown tax, deposits and extra fees; zero tax here is not a tax exemption. National low-end estimates are not a local guarantee. Higher budgets can exceed the stipend. Funding ends after four semesters even if study continues.
+        sources: [{ url: *award, checkedAt: 2026-11-24 }, { url: *budget, checkedAt: 2026-11-24 }]
