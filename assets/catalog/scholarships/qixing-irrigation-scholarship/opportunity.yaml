@@ -1,0 +1,79 @@
+name: Qixing Irrigation Scholarship
+primaryProvider: qixing-irrigation
+levels: [S1, S2, S3]
+destinations: [taiwan]
+website: &rules https://www.chiseng.org.tw/unit.php?ID=42&page=1
+description: The foundation awards enrolled students in irrigation-related fields. Graduate applicants need an average of at least 80 with no subject below 70, a short statement on irrigation and a professor recommendation. Domestic students have priority, not an explicit exclusive right. The 2026 deadline was 30 June. Indonesian access and later terms remain unchecked.
+funding: Master's students receive TWD 30,000 once per degree stage. The stand-alone NYCU Civil Engineering comparison falls TWD 74,250 short of a low-end one-semester budget before extra fees. This does not establish a shortfall at every institution or for every recipient.
+applicationMethod: separate-application
+verification:
+  status: confirmed
+  sourceUrls: &sources
+    - *rules
+    - &call https://www.chiseng.org.tw/news.php?ID=693
+    - &nycu https://ce.nycu.edu.tw/en/posts/941
+    - &tuition https://aa.nycu.edu.tw/aa/ch/app/data/doc?detailNo=1508649597608660992&module=nycu0038&type=s
+    - &costs https://www.nycu.edu.tw/oia/en/app/artwebsite/view?id=793&module=artwebsite&serno=956748ed-280d-465c-a69e-c9ce53c2561e
+  officialSourceUrls: *sources
+  lastCheckedAt: 2026-12-08
+studyOptions:
+  - id: nycu-irrigation-masters-budget
+    degreeLevel: S2
+    destinationCountry: taiwan
+    roundId: award-2026
+    sourceUrl: *rules
+    pastTerms:
+      year: 2026
+      assumption: The saved 2026 call and foundation rules support this historical master's award.
+      gap: Later terms and deadlines remain unknown. This is not an open call.
+      sources: [{ url: *call, checkedAt: 2026-12-08 }]
+    findings:
+      degreeLevel:
+        result: pass
+        confidence: confirmed
+        sources: &terms [{ url: *rules, checkedAt: 2026-12-08 }]
+      nationality:
+        confidence: unknown
+        gap: The rules prioritize domestic students but do not establish Indonesian access. Priority alone is not an exclusion.
+        sources: *terms
+      noPriorTies:
+        confidence: unknown
+        gap: Applicants must already be enrolled in an irrigation-related field. Check whether Indonesian students can qualify without a prior foreign tie.
+        sources: *terms
+      attendance:
+        confidence: unknown
+        gap: Applications go by registered post to the foundation in Taipei. Check all steps and whether an enrolled student can apply while in Indonesia.
+        sources: *terms
+      residence:
+        confidence: unknown
+        gap: Current enrolment is required; residence rules were not screened.
+        sources: *terms
+      subject:
+        confidence: unknown
+        gap: Irrigation-related study is required. No English-taught technology course was verified.
+        sources: *terms
+      teachingLanguage:
+        confidence: unknown
+        gap: The saved screening stopped at funding; teaching language remains unchecked.
+      noDeparture:
+        confidence: unknown
+        gap: The saved screening stopped at funding; departure terms remain unchecked.
+      fullFunding:
+        result: fail
+        confidence: confirmed
+        sources:
+          - { url: *rules, checkedAt: 2026-12-08 }
+          - { url: *tuition, checkedAt: 2026-12-08 }
+          - { url: *costs, checkedAt: 2026-12-07 }
+        assessment:
+          place: NYCU Civil Engineering, Taiwan
+          period: One semester at 2026 rates, using the entire once-per-degree award
+          currency: TWD
+          stipend: 30000
+          tuition: 41250
+          tuitionWaiver: 0
+          housing: 8000
+          livingExcludingHousing: 55000
+          taxes: 0
+          mandatoryFees: 0
+          limits: Uses the low-end Chiaotung dorm cost and half the TWD 110,000 annual living estimate. Housing appears once; a dorm place is not guaranteed. The full gross award still falls TWD 74,250 short before insurance, other fees or taxes. Tax treatment is unknown, not zero by evidence. Other institutions, separate funding and later terms remain unchecked. No named Degree Program or English-taught technology eligibility is established.
