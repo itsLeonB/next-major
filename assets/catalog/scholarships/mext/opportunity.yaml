@@ -11,7 +11,8 @@ verification:
   status: unconfirmed
   sourceUrls:
     - https://www.studyinjapan.go.jp/en/planning/scholarships/mext-scholarships/
-  officialSourceUrls: []
+    - &embassy https://www.id.emb-japan.go.jp/itpr_id/sch_rs.html
+  officialSourceUrls: [*embassy]
   lastCheckedAt: 2026-12-03
   lastVerifiedAt: 2026-12-03
 levels:
@@ -22,3 +23,54 @@ logo: mext.png
 funding: Tuition, living allowance, and travel according to the award category
 eligibleUniversitiesComplete: false
 applicationMethod: nomination
+studyOptions:
+  - id: indonesia-research-masters-2027
+    degreeLevel: S2
+    destinationCountry: japan
+    roundId: research-students-2027
+    routeId: indonesia-embassy
+    sourceUrl: *embassy
+    findings:
+      degreeLevel: &embassyFinding
+        result: pass
+        confidence: confirmed
+        sources: [{ url: *embassy, checkedAt: 2026-08-29 }]
+      destinationCountry: *embassyFinding
+      nationality:
+        countries: [indonesia]
+        result: pass
+        confidence: confirmed
+        sources: [{ url: *embassy, checkedAt: 2026-08-29 }]
+      residence:
+        result: pass
+        confidence: confirmed
+        rule: The Indonesia embassy Research Students route requires no prior legal residence in Japan. Its Indonesian examinations and Jakarta interview remain physical attendance requirements.
+        sources: [{ url: *embassy, checkedAt: 2026-08-29 }]
+      attendance:
+        result: pass
+        confidence: confirmed
+        steps:
+          - { name: Written Japanese and English examinations in designated Indonesian cities, presence: [indonesia] }
+          - { name: Interview at the Japanese Embassy in Jakarta, presence: [indonesia] }
+        sources: [{ url: *embassy, checkedAt: 2026-08-29 }]
+      noPriorTies:
+        result: pass
+        confidence: confirmed
+        rule: The Indonesian embassy route requires no prior citizenship, residence or degree outside Indonesia.
+        sources: [{ url: *embassy, checkedAt: 2026-08-29 }]
+      fullFunding:
+        confidence: unknown
+        gap: Full tuition and JPY 144,000 monthly for master's study are stated, but no same-place living and housing budget was saved. Housing depends on availability. Do not infer Full Funding from the benefit label.
+        sources: [{ url: *embassy, checkedAt: 2026-08-29 }]
+      noDeparture:
+        confidence: unknown
+        gap: The saved overview and Indonesian call do not establish the applicable post-study obligations. Return airfare alone proves no departure duty; check the signed Research Students terms.
+        sources: [{ url: *embassy, checkedAt: 2026-08-29 }]
+      teachingLanguage:
+        confidence: unknown
+        gap: The open-field Research Students call does not establish English teaching for a particular master's course.
+        sources: [{ url: *embassy, checkedAt: 2026-08-29 }]
+      subject:
+        confidence: unknown
+        gap: The applicant must pursue their previous field or a related field. No named technology course is linked by this embassy call.
+        sources: [{ url: *embassy, checkedAt: 2026-08-29 }]

@@ -1,0 +1,179 @@
+name: MOFA Taiwan Scholarship
+primaryProvider: taiwan-mofa
+destinations: [taiwan]
+destinationsComplete: true
+description: >-
+  Taiwan's Ministry of Foreign Affairs funds degree study except in-service programmes.
+  Apply separately to a university and to the mission responsible for the home country;
+  mission nomination and MOFA selection determine the award. The rules mainly cover
+  diplomatic allies and permit special consideration for other countries. Indonesian
+  access and a local application route remain unconfirmed, not rejected.
+  Applicants need an excellent academic record, good character and no criminal record.
+  Prior Taiwan study at the same level, overseas compatriot status, concurrent exchange
+  status and a prior scholarship revocation can exclude applicants. English proof and
+  university admission rules apply separately. Master's support lasts at most two years.
+website: https://en.mofa.gov.tw/cp.aspx?n=1325
+verification:
+  status: unconfirmed
+  sourceUrls:
+    - https://en.mofa.gov.tw/cp.aspx?n=1325
+    - &rules https://law.mofa.gov.tw/EngLawContent.aspx?id=54&lan=E
+    - &agreement https://drive.google.com/file/d/1pG75ZEhHMnSuqH2PDJZXCfmE_x37m6z-/view?usp=sharing
+    - &fees https://www.aca.ntu.edu.tw/WebUPD/acaEN/SecretariatService/%E5%AD%B8%E7%94%9F%E7%B9%B3%E8%B2%BB%E6%A8%99%E6%BA%96%E4%B8%80%E8%A6%BD%E8%A1%A8-Eng(OK)_02%E7%A2%A9%E5%8D%9A%E7%8F%AD.pdf
+    - &living https://isss.ntu.edu.tw/finances/cost-of-living/
+    - &nccu https://imba.nccu.edu.tw/en/Admissions/Tuition&Fees
+    - &gmba https://gmba.ntu.edu.tw/en/facts_figures/program_details
+    - &reference https://drive.google.com/file/d/1N0adFppX-GM1W5_nDkvoTffT8vACiqG0/view?usp=sharing
+  officialSourceUrls: [*rules, *fees, *living, *nccu, *gmba]
+  lastCheckedAt: 2026-12-03
+levels: [S1, S2, S3]
+funding: >-
+  NT$33,000 monthly for degree study plus economy flights to and from Taiwan.
+  Recipients pay tuition, housing and other expenses from the stipend; universities
+  may reduce fees. There is no general tuition or housing waiver. Initial medical
+  and accident insurance can come from the stipend. Concurrent Taiwan government
+  or institutional awards can disqualify recipients. A low-cost NTU dorm estimate
+  supports only conditional affordability, not Full Funding at every course or year.
+eligibleUniversitiesComplete: false
+applicationMethod: nomination
+sharedFindings:
+  degreeLevel: &degree
+    result: pass
+    confidence: confirmed
+    sources: [{ url: *rules, checkedAt: 2026-12-03 }]
+  destinationCountry: *degree
+  nationality:
+    confidence: unknown
+    gap: The 11 July 2023 guidelines allow special consideration outside diplomatic allies, but no Indonesian MOFA call, quota or acceptance procedure was confirmed. Discretion alone does not establish Indonesian eligibility. MOE and TaiwanICDF routes are separate awards.
+    sources: [{ url: *rules, checkedAt: 2026-12-03 }]
+  attendance:
+    confidence: unknown
+    gap: Missions set local submission and interview rules. The home-country mission rule does not confirm the steps or application location for an Indonesian MOFA route.
+    sources: [{ url: *rules, checkedAt: 2026-12-03 }]
+  noPriorTies:
+    confidence: unknown
+    gap: Confirm an Indonesian special-consideration route without another country's qualifying ties before using this award as a match.
+    sources: [{ url: *rules, checkedAt: 2026-12-03 }]
+  degreeProgramId:
+    confidence: unknown
+    gap: The April 2026 English-course reference is not an exclusive MOFA roster. Confirm the regular non-in-service course and individual MOFA acceptance; reviewAwards tokens alone do not establish a funded link.
+    sources:
+      - { url: *reference, checkedAt: 2026-12-03 }
+      - { url: *rules, checkedAt: 2026-12-03 }
+  noDeparture:
+    result: pass
+    confidence: assumed
+    terms: checked-silence
+    assumption: The reviewed guidelines and blank agreement state no post-study departure duty. Return airfare and farewell speeches do not create a binding return rule.
+    gap: Signed or mission-specific terms may differ. This assumption grants no immigration or work rights.
+    sources:
+      - { url: *rules, checkedAt: 2026-12-03 }
+      - { url: *agreement, checkedAt: 2026-12-03 }
+studyOptions:
+  - id: ntu-low-cost-dorm-masters
+    degreeLevel: S2
+    destinationCountry: taiwan
+    sourceUrl: *fees
+    findings:
+      teachingLanguage: &language
+        confidence: unknown
+        gap: The NTU Engineering/EECS fee and budget example does not establish English teaching for a particular eligible course. Do not combine this budget with the MBA fees or a different university.
+        sources: [{ url: *fees, checkedAt: 2026-12-03 }]
+      fullFunding:
+        result: pass
+        confidence: assumed
+        assumption: Four monthly stipends at NT$33,000 cover the selected low-cost dorm estimate and the published NTU MOFA Engineering/EECS fee for the same four-month semester comparison. Rent appears once.
+        gap: Dorm availability, summer costs, taxes, initial insurance, deposits, extra course fees and start-up cash remain uncertain. This is not year-round coverage or proof of a funded English course.
+        sources: &ntuBudget
+          - { url: *rules, checkedAt: 2026-12-03 }
+          - { url: *fees, checkedAt: 2026-12-03 }
+          - { url: *living, checkedAt: 2026-12-03 }
+        assessment:
+          place: National Taiwan University, Taipei · low-cost on-campus dorm scenario
+          period: Four-month semester estimate using 2026/27 tuition and the cost page checked 3 December 2026
+          currency: TWD
+          stipend: 132000
+          tuitionWaiver: 0
+          taxes: 0
+          tuition: 30360
+          mandatoryFees: 4956
+          housing: 7900
+          livingExcludingHousing: 53000
+          limits: >-
+            NT$96,216 includes NT$48,000 ordinary living, NT$5,000 books,
+            NT$4,956 NHI, tuition and rent. The tuition is already the MOFA/local rate;
+            do not halve it again. Zero taxes means no deduction assumed, not verified tax exemption.
+            The undated cost page's high dorm case costs NT$157,596, above the same
+            NT$132,000 stipend. Its wider range and housing availability limit this estimate.
+  - id: ntu-low-off-campus-masters
+    degreeLevel: S2
+    destinationCountry: taiwan
+    sourceUrl: *living
+    findings:
+      teachingLanguage: *language
+      fullFunding:
+        result: fail
+        confidence: confirmed
+        sources: *ntuBudget
+        assessment:
+          place: National Taiwan University, Taipei · published low off-campus scenario
+          period: Four-month semester estimate using 2026/27 tuition and the cost page checked 3 December 2026
+          currency: TWD
+          stipend: 132000
+          tuitionWaiver: 0
+          taxes: 0
+          tuition: 30360
+          mandatoryFees: 4956
+          housing: 48000
+          livingExcludingHousing: 53000
+          limits: >-
+            NT$136,316 exceeds the four-month stipend by NT$4,316 before taxes or
+            omitted costs. This failure applies only to this published cost scenario,
+            not all MOFA recipients. No second rent or unrelated award is added.
+  - id: nccu-standard-mba-budget
+    degreeLevel: S2
+    destinationCountry: taiwan
+    sourceUrl: *nccu
+    findings:
+      fullFunding:
+        result: fail
+        confidence: confirmed
+        sources:
+          - { url: *rules, checkedAt: 2026-12-03 }
+          - { url: *nccu, checkedAt: 2026-12-03 }
+        assessment:
+          place: National Chengchi University IMBA, Taipei · standard-fee scenario
+          period: 24 months using the October 2026 fee estimate
+          currency: TWD
+          stipend: 792000
+          tuitionWaiver: 0
+          taxes: 0
+          tuition: 369600
+          mandatoryFees: 76500
+          housing: 360000
+          livingExcludingHousing: 400000
+          limits: >-
+            The listed items total NT$1,206,100, but the source prints NT$1,216,100.
+            Keep both claims unresolved; either exceeds 24 stipends by at least
+            NT$414,100. Fees include NT$60,000 miscellaneous and NT$16,500 insurance;
+            non-housing living includes NT$360,000 living and NT$40,000 supplies.
+            This is a failed standard-fee estimate, not individual MOFA eligibility
+            or proof that a reduced-fee recipient cannot afford study. Net fees,
+            actual spending, taxes and payments through all 24 months need confirmation.
+  - id: ntu-standard-gmba-budget
+    degreeLevel: S2
+    destinationCountry: taiwan
+    sourceUrl: *gmba
+    findings:
+      fullFunding:
+        confidence: unknown
+        gap: >-
+          The standard GMBA estimate has NT$550,000 tuition plus NT$25,000/month
+          combined housing and meals. Over 24 months NT$1,150,000 exceeds
+          NT$792,000 stipend by NT$358,000 before other costs. A MOFA-specific
+          reduced fee, housing/living split, net stipend and extra fees remain unknown.
+          Keep the standard-budget shortfall as scoped evidence, not an individual
+          MOFA funding rejection or a zero-rent assessment.
+        sources:
+          - { url: *rules, checkedAt: 2026-12-03 }
+          - { url: *gmba, checkedAt: 2026-12-03 }
