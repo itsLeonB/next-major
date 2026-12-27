@@ -1,0 +1,9 @@
+name: 2027/28 application period
+officialExistenceSources: &sources
+  - https://stipendiumhungaricum.hu/news/stipendium-hungaricum-scholarship-applications-opening-soon/
+verification:
+  status: confirmed
+  sourceUrls: *sources
+  officialSourceUrls: *sources
+  lastCheckedAt: 2026-11-27
+eligibility: The provider’s 26 November 2026 announcement confirms the 2027/28 application period will open soon. The saved announcement gives no opening date, deadline, sending-partner rules or student eligibility terms. Do not infer an open application or carry earlier call terms forward.

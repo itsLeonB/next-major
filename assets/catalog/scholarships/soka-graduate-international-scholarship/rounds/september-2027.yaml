@@ -1,0 +1,13 @@
+name: September 2027 Science and Engineering scholarship selection
+studyIntake: 2027-09
+officialExistenceSources: &sources
+  - https://www.soka.ac.jp/en/grad-eng/eng_scholarship/
+  - https://www.soka.ac.jp/grad-eng/scholarship/
+verification:
+  status: confirmed
+  sourceUrls: *sources
+  officialSourceUrls: *sources
+  lastCheckedAt: 2026-12-17
+eligibility: The saved notice states that one doctoral scholarship place remains. The master’s quota is filled, so no master’s scholarship selection will take place for September 2027. Applicants need international admission eligibility and the designated international entrance examination. No opening date or deadline was established.
+funding: JPY 500,000 annually for doctoral study within the standard term, up to three years. Payment follows enrollment in two installments each year and cannot pay enrollment-procedure fees.
+selectionProcess: Request scholarship consideration and submit the required scholarship documents with the eligible entrance examination application. Selection uses the highest entrance examination scores within the available quota.
