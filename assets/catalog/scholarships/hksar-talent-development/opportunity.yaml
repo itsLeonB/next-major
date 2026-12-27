@@ -1,0 +1,74 @@
+name: HKSAR Talent Development Scholarship
+primaryProvider: hksar-scholarship-fund
+levels: [S1, S2]
+eligibleUniversities: [uni-university-hong-kong]
+destinations: [hongkong]
+website: &fund https://www.edb.gov.hk/en/edu-system/postsecondary/local-higher-edu/publicly-funded-programmes/scholarship.html
+description: Local and non-local students in full-time publicly funded programmes at sub-degree level or above can qualify for achievements outside their studies, including innovation, science and technology. Current HKU students apply through HKU.
+funding: HKD 10,000 per award. HKU requires new achievements for another grant.
+applicationMethod: unknown
+verification:
+  status: unconfirmed
+  sourceUrls:
+    - *fund
+    - &hku https://scholar.aas.hku.hk/?action=showonesscheme&ss_id=396
+    - &fees https://gradsch.hku.hk/prospective_students/fees_scholarships_and_financial_support/fees
+    - &budget https://www.cedars.hku.hk/nonlocal/publication/glimpse2627.pdf
+  officialSourceUrls: [*fund, *hku, *fees, *budget]
+  lastCheckedAt: 2026-12-17
+sharedFindings:
+  noDeparture:
+    confidence: unknown
+    gap: The screening did not check post-study departure rules.
+    sources: &terms [{ url: *fund, checkedAt: 2026-12-17 }]
+studyOptions:
+  - id: undergraduate
+    degreeLevel: S1
+    destinationCountry: hongkong
+    sourceUrl: *fund
+    findings:
+      degreeLevel:
+        confidence: confirmed
+        result: pass
+        sources: *terms
+      destinationCountry:
+        confidence: confirmed
+        result: pass
+        sources: *terms
+      fullFunding:
+        confidence: unknown
+        gap: Check each institution’s costs. The research budget below applies only to HKU.
+        sources: *terms
+  - id: hku-research-cost-check
+    degreeLevel: S2
+    destinationCountry: hongkong
+    studyMode: research
+    sourceUrl: *hku
+    findings:
+      degreeLevel:
+        confidence: unknown
+        gap: HKU lists current full-time publicly funded undergraduate and postgraduate students but does not confirm a specific research master’s route.
+        sources: &listing [{ url: *hku, checkedAt: 2026-12-17 }]
+      destinationCountry:
+        confidence: confirmed
+        result: pass
+        sources: *listing
+      fullFunding:
+        result: fail
+        confidence: confirmed
+        assessment:
+          place: University of Hong Kong, Hong Kong
+          period: 2026/27 academic year (12 months)
+          currency: HKD
+          stipend: 10000
+          tuitionWaiver: 0
+          tuition: 47000
+          mandatoryFees: 0
+          taxes: 0
+          housing: 27000
+          livingExcludingHousing: 73200
+          limits: The one-off grant falls HKD 37,000 short of non-local research postgraduate tuition alone. The local waiver does not apply here. The estimate uses the lowest university rent and HKD 6,100 monthly for other costs (HKU guide, pages 7–8). Rooms and repeat grants are not guaranteed. The comparison excludes unknown fees and taxes.
+        sources:
+          - { url: *hku, checkedAt: 2026-12-17 }
+          - { url: *fees, checkedAt: 2026-12-17 }
+          - { url: *budget, checkedAt: 2026-12-17 }
