@@ -1,0 +1,20 @@
+name: Session 1, 2027
+studyIntake: 2027-01
+officialExistenceSources: &sources [https://www.mq.edu.au/research/phd-and-research-degrees/how-to-apply/scholarship-opportunities/scholarship-search/road-to-research-scholarship]
+verification: &check
+  status: unconfirmed
+  sourceUrls: *sources
+  officialSourceUrls: *sources
+  lastCheckedAt: 2026-11-14
+eligibility: >-
+  Meet Master of Research admission and English requirements and plan to live in Sydney. No deferral to Session 2.
+  Macquarie excludes current Macquarie graduate research students, holders of research degrees at the same or higher level and recipients of equivalent or major funding for this study.
+selectionProcess: Macquarie ranks applicants by weighted average mark, or by GPA for pre-2020 graduates and qualifications from other universities.
+routes:
+  - id: online
+    name: Online application from Australia
+    requirements: >-
+      Apply while in Australia. International students need a valid student visa or another visa that permits full-time study through June 2028.
+      Check restrictions on visas that require offshore renewal. Supervisor confirmation is mandatory for FMHHS and desirable elsewhere.
+    deadline: { date: 2026-10-31, time: '23:00', timeZone: Australia/Sydney }
+    verification: *check
