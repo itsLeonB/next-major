@@ -1,0 +1,22 @@
+name: KDI School Spring 2027 nomination
+studyIntake: 2027-02
+officialExistenceSources:
+  - &notice https://kdischool.ac.kr/board.es?act=view&bid=0039&list_no=20269&mid=a60501040000&nPage=1&tag=
+verification:
+  status: confirmed
+  sourceUrls: [*notice]
+  officialSourceUrls: [*notice]
+  lastCheckedAt: 2026-11-17
+  lastVerifiedAt: 2026-11-17
+eligibility: New KDI School students for Spring 2027 from foundation-designated countries. TOPIK level 2 or higher is preferred. The notice says 27 countries; confirm its attached list against the foundation's tentative 26-country FAQ. About two or three scholars selected. This is not a general POSTECH call.
+funding: Full tuition for four master's semesters; KRW 1,400,000 monthly for 11 months, February–December 2027; KRW 1,000,000 one-time settlement payment and health insurance premiums during support. Payment starts after opening a Korean bank account. Costs and support after December remain to check.
+selectionProcess: School nomination, foundation interview and final selection. The internal application deadline and interview location are unknown.
+milestones:
+  - name: School nominations
+    period: { start: 2026-11, end: 2026-12 }
+  - name: Foundation interviews
+    date: 2026-12
+  - name: Selection announcement
+    date: 2027-01
+  - name: Certificate ceremony, tentative
+    date: 2027-03

@@ -2,12 +2,31 @@ name: SI Global Professionals 2027
 officialExistenceSources:
   - https://si.se/en/apply/scholarships/swedish-institute-scholarships-for-global-professionals/
 verification:
-  status: confirmed
-  sourceUrls:
-    - https://si.se/en/apply/scholarships/swedish-institute-scholarships-for-global-professionals/
-  officialSourceUrls:
-    - https://si.se/en/apply/scholarships/swedish-institute-scholarships-for-global-professionals/
+  status: conflicting
+  sourceUrls: &official
+    - &call https://si.se/en/apply/scholarships/swedish-institute-scholarships-for-global-professionals/
+    - &faq https://si.se/en/apply/faq-scholarships-on-masters-level/
+    - &kau https://www.kau.se/en/si-scholarship-global-professionals
+    - https://jibs.se/en/education/how-to-apply/scholarships-and-funding/swedish-institute-scholarships-for-global-professionals-sisgp
+    - https://si.se/app/uploads/2026/11/tillganglighetsanpassad-eligible-master-programmes-sgp-2027_2028-3.pdf
+  officialSourceUrls: *official
   lastCheckedAt: 2026-12-03
+  conflicts:
+    - field: applicationWindow.opens
+      previousValue: 2027-02-08
+      claims:
+        - { sourceUrl: *call, value: 2027-02-08 }
+        - { sourceUrl: *kau, value: 2027-02-09 }
+    - field: applicationWindow.closes
+      previousValue: { date: 2027-02-24, time: '14:59', timeZone: CET }
+      claims:
+        - { sourceUrl: *call, value: { date: 2027-02-24, time: '14:59', timeZone: CET } }
+        - { sourceUrl: *kau, value: 2027-02-25 }
+studyIntake: 2027-08
+eligibility: The 2027/28 roster confirms 120-credit Jönköping Cybersecurity HJ-MU107, Digital Business and AI Management HJ-MU114, Software Engineering for AI HJ-MU110 and Karlstad Information Systems KAU-80969. It is not an admission or funding guarantee. Apply through University Admissions by 15 January 2027, pay its application fee on time and receive admission or conditional admission on 1 April; reserves and late admission do not qualify. Indonesian applicants need 3,000 work hours from at most three employers and leadership evidence; internships do not count. SI's call says before February 2027 and its FAQ before 8 February; keep this unresolved cutoff out of any eligibility inference. The shorter Karlstad exit is not verified for funding.
+funding: Full tuition and SEK 12,000 monthly for the awarded programme and period only. Eligible Indonesian scholars outside Sweden receive SEK 15,000 once for travel; no travel grant if already living in Sweden. Insurance, the university application fee and family support are excluded. No extensions or programme changes.
+documents: [Current SI templates, CV, Proof of work experience, Proof of leadership, Two reference letters including at least one for work]
+selectionProcess: Apply to an eligible master's through University Admissions, then to SI online. Jönköping direct admission does not qualify. SI's call and FAQ and Jönköping state 8–24 February 2027, closing at 14:59 CET; Karlstad states 9–25 February. Retain the existing SI dates, prefer the funder's same-call terms, and confirm the discrepancy before applying. The saved call rendering omits full application instructions, so the document list may be incomplete.
 milestones:
   - name: SI — master’s application before scholarship
     period:
