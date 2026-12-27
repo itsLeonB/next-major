@@ -1,0 +1,37 @@
+name: EdUHK MEd Entrance Scholarship for Outstanding Non-local Students
+primaryProvider: uni-ror-000t0f062
+eligibleUniversities: [uni-ror-000t0f062]
+eligibleFields: [Education]
+levels: [S2]
+destinations: [hongkong]
+website: &call https://gs.eduhk.hk/prospective/med/
+applicationMethod: separate-application
+description: EdUHK invites eligible non-local applicants to apply for its one-year full-time Master of Education scholarship. Applicants must meet admission requirements and have an undergraduate GPA of at least 3.4/4.33 or equivalent.
+funding: For 2027/28, full tuition for 24 credits and HKD 40,000 toward living costs. The award excludes additional fees.
+verification:
+  status: unconfirmed
+  sourceUrls:
+    - *call
+    - &details https://gs.eduhk.hk/prospective/med/tuition-fee-scholarships/
+  officialSourceUrls: [*call]
+  lastCheckedAt: 2026-11-27
+studyOptions:
+  - id: masters-2027
+    roundId: "2027"
+    degreeLevel: S2
+    destinationCountry: hongkong
+    sourceUrl: *call
+    findings:
+      degreeLevel: &study
+        confidence: confirmed
+        result: pass
+        sources: &terms [{ url: *call, checkedAt: 2026-11-27 }]
+      destinationCountry: *study
+      teachingLanguage:
+        confidence: unknown
+        gap: EdUHK lists English and Chinese. Check whether the chosen focus allows all coursework in English.
+        sources: *terms
+      fullFunding:
+        confidence: unknown
+        gap: No comparable housing and living budget. The partial allowance label alone does not prove a shortfall. The separate details page still refers to 2026/27.
+        sources: [{ url: *call, checkedAt: 2026-11-27 }, { url: *details, checkedAt: 2026-11-27 }]

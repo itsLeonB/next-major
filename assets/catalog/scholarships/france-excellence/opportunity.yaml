@@ -1,0 +1,87 @@
+name: France Excellence IFI
+primaryProvider: institut-francais-indonesia
+levels: [S2]
+destinations: [france]
+website: &call https://www.indonesie.campusfrance.org/fr/campagne-d-inscription-ouverte-pour-les-bourses-france-excellence-2025
+applicationMethod: separate-application
+description: The French Embassy and IFI offered the 2025 general S2 award to Indonesian citizens for M1 or M2 study in France. All fields qualified. This is not Eiffel or the separate Master 2 award.
+funding: EUR 860 monthly, priority access to university housing, return travel, student visa fees, social coverage and CVEC. The award excluded training fees. The stipend fell EUR 213.06 short of the 2025 monthly Limoges estimate including rent.
+verification:
+  status: unconfirmed
+  sourceUrls:
+    - *call
+    - &budget https://unef.fr/wp-content/uploads/2025/08/Classement-des-villes-universitaires-2025.pdf
+  officialSourceUrls: [*call]
+  lastCheckedAt: 2026-11-26
+studyOptions:
+  - id: masters-2025
+    roundId: "2025"
+    degreeLevel: S2
+    destinationCountry: france
+    sourceUrl: *call
+    subject: Technology
+    teachingLanguage: English
+    pastTerms:
+      year: 2025
+      assumption: The latest available general S2 call covers 2025/26.
+      gap: Check a later call for current eligibility and payments.
+      sources: &terms [{ url: *call, checkedAt: 2026-11-26 }]
+    findings:
+      degreeLevel: &study { confidence: confirmed, result: pass, sources: *terms }
+      destinationCountry: *study
+      subject: *study
+      teachingLanguage:
+        confidence: assumed
+        result: pass
+        assumption: S2 accepts all fields and English language evidence, supporting English-taught technology study.
+        gap: Confirm the course language and institution before applying.
+        sources: *terms
+      nationality: { confidence: confirmed, result: pass, countries: [indonesia], sources: *terms }
+      residence:
+        confidence: assumed
+        result: pass
+        rule: The call lists Indonesian citizenship without a residence condition.
+        assumption: The published eligibility list appears to require no specific residence.
+        gap: Confirm residence rules with IFI.
+        sources: *terms
+      noPriorTies:
+        confidence: assumed
+        result: pass
+        rule: Applicants need French admission but no listed prior foreign degree or residence.
+        assumption: A student with an Indonesian degree can obtain admission before moving.
+        gap: Check the chosen institution’s entry requirements.
+        sources: *terms
+      attendance:
+        confidence: assumed
+        result: pass
+        steps:
+          - { name: Online submission, presence: remote }
+          - { name: Interview, presence: [indonesia] }
+        assumption: IFI runs the online call in Indonesia and lists no foreign travel for selection.
+        gap: The interview location and format remain unknown.
+        sources: *terms
+      noDeparture:
+        confidence: assumed
+        result: pass
+        terms: checked-silence
+        assumption: The call pays for a return flight but states no duty to leave France.
+        gap: Check the signed award terms. This does not establish permission to work.
+        sources: *terms
+      fullFunding:
+        confidence: confirmed
+        result: fail
+        sources:
+          - { url: *call, checkedAt: 2026-11-26 }
+          - { url: *budget, checkedAt: 2026-11-26 }
+        assessment:
+          place: Limoges, France
+          period: One month in 2025
+          currency: EUR
+          stipend: 860
+          housing: 385
+          livingExcludingHousing: 688.06
+          tuition: 0
+          tuitionWaiver: 0
+          mandatoryFees: 0
+          taxes: 0
+          limits: UNEF estimates EUR 1,073.06 including rent before social aid. Even with no tuition, extra fees or taxes the stipend falls short. Zero values test that best case, not a confirmed exemption. Actual rent, aid, fees, taxes and paid months may vary.

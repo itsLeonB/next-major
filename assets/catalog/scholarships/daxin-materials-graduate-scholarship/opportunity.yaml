@@ -1,0 +1,46 @@
+name: Daxin Materials Graduate Scholarship
+primaryProvider: daxin-materials
+levels: [S2, S3]
+destinations: [taiwan]
+website: &call https://www.daxinmat.com/recruitment/students/scholarship
+applicationMethod: separate-application
+description: In 2026, full-time students in chemistry, chemical engineering, materials and related fields in Taiwan needed Republic of China nationality. Graduate students overseas needed a degree from a listed Taiwanese department. Neither path works without prior foreign ties.
+funding: One payment of TWD 150,000 for a master’s or TWD 300,000 for a doctorate in 2026.
+verification:
+  status: unconfirmed
+  sourceUrls:
+    - *call
+    - &rules https://ce.nycu.edu.tw/storage/civil_all/2026/0529/2026-1780035551BjV0r.pdf
+  officialSourceUrls: [*call, *rules]
+  lastCheckedAt: 2026-12-08
+studyOptions:
+  - id: masters-2026
+    roundId: "2026"
+    degreeLevel: S2
+    destinationCountry: taiwan
+    sourceUrl: *call
+    pastTerms: &past
+      year: 2026
+      assumption: The last published rules cover 2026.
+      gap: Daxin expects another call but has not confirmed its terms.
+      sources: &terms [{ url: *call, checkedAt: 2026-12-08 }, { url: *rules, checkedAt: 2026-12-08 }]
+    findings: &facts
+      degreeLevel: &study { confidence: confirmed, result: pass, sources: *terms }
+      destinationCountry: *study
+      nationality: { confidence: confirmed, result: fail, countries: [taiwan], sources: *terms }
+      noPriorTies:
+        confidence: confirmed
+        result: fail
+        rule: The Taiwan path requires Republic of China nationality. The overseas degree requirement is separate.
+        sources: *terms
+      fullFunding:
+        confidence: unknown
+        gap: No tuition and living budget for the year of support.
+        sources: *terms
+  - id: doctoral-2026
+    roundId: "2026"
+    degreeLevel: S3
+    destinationCountry: taiwan
+    sourceUrl: *call
+    pastTerms: *past
+    findings: *facts

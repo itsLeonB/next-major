@@ -1,0 +1,59 @@
+name: CityUHK MSc Business and Data Analytics – QAB Outstanding Student Award
+primaryProvider: &city uni-city-university-hong-kong-cityuhk
+eligibleUniversities: [*city]
+levels: [S2]
+destinations: [hongkong]
+website: &award https://www.cb.cityu.edu.hk/dao/mscbda_qab/award/
+description: CityUHK selects students in the Quantitative Analysis for Business stream by academic performance at programme completion. The curriculum includes data mining and AI. An English admission test does not confirm the teaching language.
+funding: The award amount and payment date are unknown. Do not count on it for entry costs. The college lists HKD 360,000 tuition. The programme page gives HKD 8,900 per credit and a 2023/24 estimate of HKD 267,000 for 30 credits, HKD 60,000 rent and HKD 36,400 meals. Check which fees apply to your intake.
+applicationMethod: unknown
+verification:
+  status: unconfirmed
+  sourceUrls: &sources
+    - *award
+    - &course https://www.cb.cityu.edu.hk/dao/mscbda_qab/programme/structure/
+    - &language https://www.cb.cityu.edu.hk/dao/mscbda_qab/programme/requirements/
+    - &fees https://www.cb.cityu.edu.hk/dao/mscbda_qab/programme/fee/
+    - &college https://www.cb.cityu.edu.hk/masters/admissions/tuition-fees-scholarship
+  officialSourceUrls: *sources
+  lastCheckedAt: 2026-12-10
+studyOptions:
+  - id: qab
+    degreeLevel: S2
+    destinationCountry: hongkong
+    studyMode: coursework
+    subject: Technology
+    sourceUrl: *award
+    findings:
+      degreeLevel: &study
+        confidence: confirmed
+        result: pass
+        sources:
+          - &terms { url: *award, checkedAt: 2026-12-10 }
+          - { url: *course, checkedAt: 2026-12-10 }
+      destinationCountry: *study
+      studyMode: *study
+      subject: *study
+      teachingLanguage:
+        confidence: unknown
+        gap: The English proficiency rule concerns admission only.
+        sources: [{ url: *language, checkedAt: 2026-12-10 }]
+      fullFunding:
+        confidence: unknown
+        gap: Selection at completion does not establish when or how much CityUHK pays. The housing and meal estimates cover 2023/24 only.
+        sources:
+          - *terms
+          - { url: *fees, checkedAt: 2026-12-10 }
+          - { url: *college, checkedAt: 2026-12-10 }
+      nationality:
+        confidence: unknown
+        gap: Programme admission rules do not establish Indonesian access to this award.
+        sources: [*terms]
+      attendance:
+        confidence: unknown
+        gap: The award page gives no application steps or location rules.
+        sources: [*terms]
+      noDeparture:
+        confidence: unknown
+        gap: The selection page does not give binding post-study terms.
+        sources: [*terms]
