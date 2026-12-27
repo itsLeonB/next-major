@@ -2,20 +2,106 @@ name: Erasmus Mundus Joint Masters
 primaryProvider: erasmus-plus
 destinations:
   - international
+  - finland
+  - sweden
+  - italy
+  - spain
 destinationsComplete: false
-description: Joint master’s study across universities and countries, with
-  scholarships for selected applicants. There is no universal deadline; each
-  programme manages its process and scholarships.
+description: Joint master’s study across universities and countries, with competitive scholarships. The catalogue includes programmes without current scholarships; its 215 saved entries are not a verified funding roster. Apply to each consortium. The EDISS example below covers only its EMJM award for the Turku–Västerås route, not separate EDISS or tuition-only awards. EDISS requires a relevant bachelor’s degree, accepted English tests and prior-award and concurrent-funding checks. Second-year placement is competitive. Its 2026 agreement restricts salaried work during study, not after graduation.
 website: https://erasmus-plus.ec.europa.eu/opportunities/individuals/students/erasmus-mundus-joint-masters
 verification:
   status: unconfirmed
-  sourceUrls:
+  sourceUrls: &sources
     - https://erasmus-plus.ec.europa.eu/opportunities/individuals/students/erasmus-mundus-joint-masters
-  officialSourceUrls: []
+    - https://www.eacea.ec.europa.eu/scholarships/erasmus-mundus-catalogue_en
+    - https://erasmus-plus.ec.europa.eu/opportunities/organisations/cooperation-among-organisations-and-institutions/erasmus-mundus-joint-masters
+    - https://www.master-ediss.eu/scholarship/
+    - https://www.master-ediss.eu/cost-of-living/
+    - https://www.master-ediss.eu/application-process/
+    - https://www.master-ediss.eu/wp-content/uploads/2026/03/2026-EDISS-EMJM-Programme-EMJM-Scholarship-Student-agreement-2.pdf
+  officialSourceUrls: *sources
   lastCheckedAt: 2026-12-03
 levels:
   - S2
 logo: provider-erasmus-mundus
-funding: Participation costs and contributions to living, travel and visa costs
+funding: Participation costs and contributions to living, travel and visa costs. EU guidance states EUR 1,400 monthly for up to 24 months; availability and terms depend on the consortium and grant. The 2027–29 EDISS EMJM offer waives EUR 9,000 annual participation costs and includes insurance and EUR 1,400 monthly. No scheme-wide housing guarantee.
 eligibleUniversitiesComplete: false
-applicationMethod: unknown
+applicationMethod: separate-application
+studyOptions:
+  - id: ediss-turku-vasteras
+    roundId: ediss-2027-29
+    degreeLevel: S2
+    destinationCountry: finland
+    subject: Software Engineering
+    teachingLanguage: English
+    sourceUrl: &ediss https://www.master-ediss.eu/scholarship/
+    findings:
+      degreeLevel: &study
+        confidence: confirmed
+        result: pass
+        sources: &terms [{ url: *ediss, checkedAt: 2026-11-26 }]
+      destinationCountry:
+        confidence: confirmed
+        result: pass
+        sources: &agreement
+          - { url: &contract https://www.master-ediss.eu/wp-content/uploads/2026/03/2026-EDISS-EMJM-Programme-EMJM-Scholarship-Student-agreement-2.pdf, checkedAt: 2026-11-26 }
+      subject:
+        confidence: confirmed
+        result: pass
+        sources: *agreement
+      teachingLanguage:
+        confidence: confirmed
+        result: pass
+        sources: *agreement
+      nationality:
+        confidence: confirmed
+        result: pass
+        sources: *terms
+        countries: [indonesia]
+      noPriorTies:
+        confidence: confirmed
+        result: pass
+        sources: *terms
+        rule: All nationalities can apply without prior foreign ties; previous EMJM scholarships and concurrent EU funding restrict awards.
+      residence:
+        confidence: confirmed
+        result: pass
+        rule: EDISS removed the residence certificate requirement from 2025; the application requires no prior foreign residence.
+        sources: [{ url: https://www.master-ediss.eu/admission-requirements/, checkedAt: 2026-11-26 }]
+      attendance:
+        confidence: assumed
+        result: pass
+        steps: [{ name: Studyinfo submission and uploaded documents, presence: remote }]
+        assumption: Online submission and institutional delivery of Indonesian transcripts allow application from Indonesia.
+        gap: The Studyinfo form was unreadable; check hidden form requirements and accepted in-person English tests.
+        sources:
+          - { url: https://www.master-ediss.eu/application-process/, checkedAt: 2026-11-26 }
+          - { url: https://www.master-ediss.eu/country-specific-requirements/, checkedAt: 2026-11-26 }
+      noDeparture:
+        confidence: assumed
+        result: pass
+        terms: checked-silence
+        assumption: The latest located 2026 EMJM agreement and reviewed programme and funder rules state no post-study departure requirement.
+        gap: The 2027 agreement is unavailable. The earlier model does not establish individual terms or immigration and work permission.
+        sources: *agreement
+      fullFunding:
+        confidence: assumed
+        result: pass
+        assumption: EUR 1,400 monthly exceeds the Turku estimate of EUR 675–1,040 including rent and the Västerås example of EUR 817. This applies only to the assessed Finland–Sweden route.
+        gap: Placement and housing are not guaranteed. Check taxes, deposits, travel, permits, local fees and first-payment timing. The earlier agreement requires arrival and a SEPA account before payment.
+        sources:
+          - { url: *ediss, checkedAt: 2026-11-26 }
+          - { url: https://www.master-ediss.eu/cost-of-living/, checkedAt: 2026-11-26 }
+          - { url: *contract, checkedAt: 2026-11-26 }
+        assessment:
+          place: Turku, with Västerås as the assessed second-year route
+          period: Twelve months of the 2027–29 EMJM award at saved living-cost estimates
+          currency: EUR
+          stipend: 16800
+          tuition: 9000
+          tuitionWaiver: 9000
+          housing: 6000
+          livingExcludingHousing: 6480
+          mandatoryFees: 139.70
+          taxes: 0
+          limits: Uses Turku’s upper EUR 1,040 monthly total, subtracting its EUR 500 rent once. Adds EUR 69 student union and two EUR 35.35 health fees at 2026–27 rates. Assumes no tax; insurance is included. Västerås’s EUR 817 estimate includes EUR 385 rent. Other placements and upfront costs remain unchecked.
