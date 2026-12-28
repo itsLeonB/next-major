@@ -1,3 +1,4 @@
+import { setMotionCookie } from './fixtures/motion';
 import { expect, type Page, type Download, type Request } from '@playwright/test';
 import { test, signInStudent, waitForLatestSession, currentSessionId, signOutStudent } from './fixtures/clerk-mock/fixtures';
 import { readServerFnError } from './fixtures/server-fn-response';
@@ -80,7 +81,8 @@ test.describe('private downloads: mock Clerk sessions and isolated D1', () => {
   });
   for (const [motion,reducedMotion] of [['off','no-preference'],['on','reduce']] as const) test(`template dialog respects app/OS motion and keeps download feedback: ${motion}-${reducedMotion}`,async ({ page, studentA }) => {
     await page.emulateMedia({ reducedMotion }); await login(page,studentA); await prepare(page);
-    await page.goto('/plans?lang=en&motion=' + motion); await page.getByRole('button',{ name: 'Open essay outline',exact: true }).click();
+    await setMotionCookie(page, motion);
+    await page.goto('/plans?lang=en'); await page.getByRole('button',{ name: 'Open essay outline',exact: true }).click();
     const dialog = page.getByRole('dialog');
     expect(await dialog.evaluate(element => getComputedStyle(element).animationName)).toBe('none');
     const file = await download(page,() => dialog.getByRole('button',{ name: 'Download outline',exact: true }).click());

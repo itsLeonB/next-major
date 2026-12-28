@@ -1,7 +1,7 @@
+import { setMotion, useMotion } from '../../lib/motion';
 import { useEffect, useRef, useState, type ReactNode, type FormEvent } from 'react';
 import { Link, useNavigate } from '@tanstack/react-router';
 import { useQuery, useQueryClient } from '@tanstack/react-query';
-import { Route } from '../../routes/__root';
 import { Button, buttonVariants } from '../../components/ui/button';
 import { Input } from '../../components/ui/input';
 import { Field, FieldGroup, FieldSet, FieldLegend } from '../../components/ui/field';
@@ -43,23 +43,21 @@ export function SavedPreferences() {
 }
 function ApplyPreferences({ sessionId }: { sessionId: string }) {
   const query = useQuery(goalsQuery(sessionId));
-  const navigate = useNavigate();
   const applied = useRef<number | null>(null);
   useEffect(() => {
     if (!query.data?.preferences.version || applied.current === query.data.preferences.version) return;
     const preferences = query.data.preferences;
     applied.current = preferences.version;
-    void navigate({ to: '.', search: previous => ({ ...previous, motion: preferences.reducedMotion ? 'off' : 'on' }), replace: true, resetScroll: false });
-  }, [query.data, navigate]);
+    setMotion(preferences.reducedMotion ? 'off' : 'on');
+  }, [query.data]);
   return null;
 }
 export function AccountMenu() {
-  const search = Route.useSearch();
   const { sessionId } = useStudent();
   return <div className="flex flex-col gap-4">
     {sessionId && <AccountIdentity sessionId={sessionId}/>}
-    <DialogClose render={<Link to="/profile" search={search}/>}>{'My account'}</DialogClose>
-    <DialogClose render={<Link to="/settings" search={search}/>}>{'Settings'}</DialogClose>
+    <DialogClose render={<Link to="/profile"/>}>{'My account'}</DialogClose>
+    <DialogClose render={<Link to="/settings"/>}>{'Settings'}</DialogClose>
     {sessionId ? <SignOutButton/> : <PublicPreferences/>}
   </div>;
 }
@@ -68,10 +66,9 @@ function AccountIdentity({ sessionId }: { sessionId: string }) {
   return <><strong className="text-[18px] wrap-anywhere">{query.data?.profile.name || 'Your study profile'}</strong><ProgressDialog sessionId={sessionId}/></>;
 }
 function PublicPreferences() {
-  const search = Route.useSearch();
-  const navigate = useNavigate();
+  const motion = useMotion();
   return <>
-    <Button variant="outline" aria-pressed={search.motion === 'off'} onClick={() => void navigate({ to: '.', search: previous => ({ ...previous, motion: search.motion === 'off' ? 'on' : 'off' }), resetScroll: false })}>{'Reduce motion'}</Button>
+    <Button variant="outline" aria-pressed={motion === 'off'} onClick={() => setMotion(motion === 'off' ? 'on' : 'off')}>{'Reduce motion'}</Button>
   </>;
 }
 function GoalsLoad({ sessionId, children }: { sessionId: string; children: (data: Awaited<ReturnType<typeof getGoals>>) => ReactNode }) {
@@ -81,17 +78,14 @@ function GoalsLoad({ sessionId, children }: { sessionId: string; children: (data
   return <p role="status">{'Loading your Planner…'}</p>;
 }
 export function ProfilePage() {
-  const search = Route.useSearch();
   const { sessionId, ready } = useStudent();
   return <>
-    <GoalsHeader title={'My account'} description={'Make this space yours and set your study goals.'}><Link to="/settings" search={search} className={buttonVariants({ variant: 'outline' })}>{'Settings'}</Link></GoalsHeader>
+    <GoalsHeader title={'My account'} description={'Make this space yours and set your study goals.'}><Link to="/settings" className={buttonVariants({ variant: 'outline' })}>{'Settings'}</Link></GoalsHeader>
     {!ready ? <p role="status">{'Loading account…'}</p> : sessionId ? <GoalsLoad sessionId={sessionId}>{data => <ProfileForm key={sessionId} initial={data.profile}/>}</GoalsLoad> : <section className={panel}><h2 className="mb-3 text-xl font-bold">{'Sign in to save your study goals.'}</h2><StorageCopy/><div className="mt-5"><LoginDialog trigger={<Button/>}>{'Sign in'}</LoginDialog></div></section>}
     <Footer guideClassName="px-4 py-[10px]"/>
   </>;
 }
 function ProfileForm({ initial }: { initial: Profile }) {
-  const search = Route.useSearch();
-
   const { sessionId, account, refresh } = usePlanAccount();
   const client = useQueryClient();
   const [draft, setDraft] = useState(initial);
@@ -147,20 +141,19 @@ function ProfileForm({ initial }: { initial: Profile }) {
         {feedback && <RewardFeedback key={feedback.key} gained={feedback.gained} message={'Profile saved on the server. Opportunity preferences updated.'}/>}
       </FieldGroup></form>
     </section>
-    <section className={cn(panel, 'p-6')}><h2 className="mb-3 text-xl font-bold">{'Account access'}</h2><StorageCopy/><div className="mt-5"><SignOutButton/></div><Link to="/settings" search={search} className="mt-6 inline-block py-2 text-primary underline underline-offset-3">{'Open settings'}</Link></section>
+    <section className={cn(panel, 'p-6')}><h2 className="mb-3 text-xl font-bold">{'Account access'}</h2><StorageCopy/><div className="mt-5"><SignOutButton/></div><Link to="/settings" className="mt-6 inline-block py-2 text-primary underline underline-offset-3">{'Open settings'}</Link></section>
   </div>;
 }
 export function SettingsPage() {
-  const search = Route.useSearch();
   const { sessionId } = useStudent();
-  return <><GoalsHeader title={'Settings'} description={'Adjust your display preferences and keep your plans in your account.'}><Link to="/profile" search={search} className={buttonVariants({ variant: 'outline' })}>{'My account'}</Link></GoalsHeader>
+  return <><GoalsHeader title={'Settings'} description={'Adjust your display preferences and keep your plans in your account.'}><Link to="/profile" className={buttonVariants({ variant: 'outline' })}>{'My account'}</Link></GoalsHeader>
     <div className="mx-auto grid max-w-[1120px] grid-cols-[minmax(260px,.85fr)_minmax(0,1.2fr)] items-start gap-6 [@media(width<=960px)]:grid-cols-1 [@media(width<=960px)]:gap-5 [@media(width<=700px)]:gap-[18px]">
       <section className={cn(panel, 'p-[23px]')}><h2 className="mb-3 text-xl font-bold">{'Preferences'}</h2>{sessionId ? <GoalsLoad sessionId={sessionId}>{data => <PreferencesForm key={sessionId} initial={data.preferences}/>}</GoalsLoad> : <><PublicPreferences/><p className="mt-3 text-[12px] text-muted-foreground">{'Public preferences apply to this page. Sign in to save them in your account.'}</p></>}</section>
       <section className={cn(panel, 'p-[23px]')}><h2 className="mb-3 text-xl font-bold">{'Data & storage'}</h2><StorageCopy/><div className="mt-5 flex flex-wrap items-center gap-4 border-t border-border pt-4"><div className="min-w-40 flex-1"><h3 className="font-bold">{'Targets in your calendar'}</h3><p className="mt-1 text-[13px] leading-[1.8] text-muted-foreground">{'Download personal targets as an .ics file, then import it into your preferred calendar app. Reminders are managed by that calendar app.'}</p></div>{sessionId ? <PersonalCalendarDownload key={sessionId} filename={'NextMajor_Personal_Calendar.ics'}>{'Download .ics'}</PersonalCalendarDownload> : <LoginDialog trigger={<Button variant="outline"/>}>{'Download .ics'}</LoginDialog>}</div><h3 className="mt-5 font-bold">{'About opportunity information'}</h3><p className="mt-2 text-[13px] leading-[1.8] text-muted-foreground">{'Official sources and review dates appear on each opportunity. Check the latest requirements and announcements before applying. Logos belong to their institutions; NextMajor does not imply a partnership.'}</p></section>
     </div><Footer guideClassName="px-4 py-[10px]"/></>;
 }
 function PreferencesForm({ initial }: { initial: Preferences }) {
-  const { motion } = Route.useSearch();
+  const motion = useMotion();
   const { sessionId, account, refresh } = usePlanAccount();
   const client = useQueryClient();
   const [draft, setDraft] = useState(() => initial.version ? initial : { ...initial, reducedMotion: motion === 'off' });

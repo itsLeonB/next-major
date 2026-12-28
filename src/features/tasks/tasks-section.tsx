@@ -1,8 +1,8 @@
+import { useMotion } from '../../lib/motion';
 import { Badge } from '../../components/ui/badge';
 import { Empty } from '../../components/ui/empty';
 import { useId, useLayoutEffect, useRef, useState } from 'react';
 import { useQuery, useQueryClient } from '@tanstack/react-query';
-import { Route } from '../../routes/__root';
 import { animateListMove } from '../../lib/list-motion';
 import { Button } from '../../components/ui/button';
 import { Input } from '../../components/ui/input';
@@ -21,7 +21,7 @@ import { addTask, saveTask, setTaskCompleted, deleteTask } from './tasks.functio
 import { cn } from '../../lib/utils';
 
 export function TasksSection({ sessionId, planId }: { sessionId: string; planId?: string }) {
-  const { motion } = Route.useSearch();
+  const motion = useMotion();
   const query = useQuery(tasksQuery(sessionId));
   const plans = useQuery(plansQuery(sessionId));
   const { account } = usePlanAccount();

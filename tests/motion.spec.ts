@@ -33,7 +33,7 @@ test('filter selection and returning cards keep their existing motion', async ({
 for (const preference of ['device', 'app'] as const) {
   test('reduced motion works through the ' + preference + ' preference', async ({ page }) => {
     await page.emulateMedia({ reducedMotion: preference === 'device' ? 'reduce' : 'no-preference' });
-    await page.goto('/explore?lang=en&motion=on');
+    await page.goto('/explore?lang=en');
     await catalogReady(page);
     if (preference === 'app') {
       await page.getByRole('button', { name: 'Account menu', exact: true }).click();
@@ -90,4 +90,22 @@ test('keyboard dismissal restores focus to the detail trigger', async ({ page })
   await page.keyboard.press('Escape');
   await expect(page.getByRole('dialog')).not.toBeVisible();
   await expect(button).toBeFocused();
+});
+
+test('Reduce motion stays after a reload and never enters the URL', async ({ page }) => {
+  await page.goto('/explore');
+  await catalogReady(page);
+  await page.getByRole('button', { name: 'Account menu', exact: true }).click();
+  await page.getByRole('button', { name: 'Reduce motion', exact: true }).click();
+  await expect(page.locator('body')).toHaveAttribute('data-motion', 'off');
+  await page.reload();
+  await expect(page.locator('body')).toHaveAttribute('data-motion', 'off');
+  expect(await (await page.request.get('/explore')).text()).toContain('data-motion="off"');
+  expect(page.url()).not.toContain('motion');
+});
+
+test('a motion value in a link does not change the setting', async ({ page }) => {
+  await page.goto('/explore?motion=off');
+  await catalogReady(page);
+  await expect(page.locator('body')).toHaveAttribute('data-motion', 'on');
 });

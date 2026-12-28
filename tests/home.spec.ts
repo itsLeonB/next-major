@@ -1,10 +1,12 @@
+import { setMotionCookie } from './fixtures/motion';
 import { expect } from '@playwright/test';
 import { test } from './fixtures/public/fixtures';
 
 test('public Home has all destinations without a Catalog server request', async ({ page }) => {
   const calls: string[] = [];
   await page.route('**/_serverFn/**', route => { calls.push(route.request().url()); return route.abort(); });
-  await page.goto('/settings?motion=off');
+  await setMotionCookie(page, 'off');
+  await page.goto('/settings');
   await page.getByRole('link', { name: 'My journey', exact: true }).click();
   await expect(page.getByRole('region', { name: 'Journey passport', exact: true })).toBeVisible();
   await expect(page.getByRole('status').filter({ hasText: 'Loading more destinations…' })).toHaveCount(0);
@@ -61,7 +63,8 @@ for (const lang of ['en']) for (const width of [390,1440]) {
 }
 for (const source of ['device','app']) test('Home greeting and gallery keep keyboard/status feedback with ' + source + ' reduced motion', async ({ page }) => {
   await page.emulateMedia({ reducedMotion: source === 'device' ? 'reduce' : 'no-preference' });
-  await page.goto('/?lang=en&motion=' + (source === 'app' ? 'off' : 'on'));
+  await setMotionCookie(page, source === 'app' ? 'off' : 'on');
+  await page.goto('/?lang=en');
   const greet = page.getByRole('button', { name: 'Say hello to Majo', exact: true });
   await greet.focus(); await page.keyboard.press('Space');
   await expect(greet).toBeFocused();
@@ -81,7 +84,7 @@ for (const source of ['device','app']) test('Home greeting and gallery keep keyb
 });
 for (const lang of ['en']) test('generated mascot poses replay their CSS response and keep focus: ' + lang, async ({ page }) => {
   await page.emulateMedia({ reducedMotion: 'no-preference' });
-  await page.goto('/?lang=' + lang + '&motion=on');
+  await page.goto('/?lang=' + lang);
   await page.getByRole('button', { name: 'View achievements', exact: true }).click();
   await page.getByRole('button', { name: 'Meet Majo’s expressions', exact: true }).click();
   const pose = page.getByRole('button', { name: 'Celebrate', exact: true });
@@ -98,7 +101,7 @@ for (const lang of ['en']) test('generated mascot poses replay their CSS respons
 });
 test('Home greeting retains legacy CSS timing without moving keyboard focus', async ({ page }) => {
   await page.emulateMedia({ reducedMotion: 'no-preference' });
-  await page.goto('/?lang=en&motion=on');
+  await page.goto('/?lang=en');
   const greet = page.getByRole('button', { name: 'Say hello to Majo', exact: true });
   await expect(greet.locator('.home-mascot')).toHaveCSS('animation-duration', '3.2s');
   await greet.focus(); await page.keyboard.press('Space');

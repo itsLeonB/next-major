@@ -1,3 +1,4 @@
+import { setMotionCookie } from './fixtures/motion';
 import { expect } from '@playwright/test';
 import { test } from './fixtures/public/fixtures';
 
@@ -85,7 +86,8 @@ for (const lang of ['en']) test(`repeated Majo taps replace the visible-message 
 
 for (const lang of ['en']) for (const reduced of ['none','app','device']) test(`main route-entry reveal follows route-only and motion guards: ${lang}-${reduced}`, async ({ page }) => {
   await page.emulateMedia({ reducedMotion: reduced === 'device' ? 'reduce' : 'no-preference' });
-  await page.goto(`/?lang=${lang}&motion=${reduced === 'app' ? 'off' : 'on'}`);
+  await setMotionCookie(page, reduced === 'app' ? 'off' : 'on');
+  await page.goto(`/?lang=${lang}`);
   const main = page.getByRole('main');
   if (reduced === 'none') {
     const observed = page.waitForFunction(() => {

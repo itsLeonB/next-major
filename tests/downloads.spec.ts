@@ -1,3 +1,4 @@
+import { setMotionCookie } from './fixtures/motion';
 import { expect, type Download } from '@playwright/test';
 import { test } from './fixtures/public/fixtures';
 import { readFile } from 'node:fs/promises';
@@ -89,7 +90,8 @@ for (const lang of ['en'] as const) for (const width of [390,1440]) test(`public
 });
 for (const [motion,reducedMotion] of [['on','no-preference'],['off','no-preference'],['on','reduce']] as const) test(`download feedback keeps legacy reveal/timer and app/OS motion: ${motion}-${reducedMotion}`,async ({ page }) => {
   await page.emulateMedia({ reducedMotion }); await page.clock.install({ time: new Date('2026-07-01T05:00:00Z') });
-  await page.goto(`/calendar?lang=en&year=2026&month=7&motion=${motion}`);
+  await setMotionCookie(page, motion);
+  await page.goto(`/calendar?lang=en&year=2026&month=7`);
   const pending = page.waitForEvent('download'); await page.getByRole('button',{ name: 'Download this month’s dates (.ics)',exact: true }).click();
   expect(await bytes(await pending)).toContain('BEGIN:VCALENDAR');
   const status = page.getByRole('status').filter({ hasText: 'The calendar file is ready to import into your calendar app.' });

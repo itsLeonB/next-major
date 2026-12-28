@@ -1,3 +1,4 @@
+import { setMotionCookie } from './fixtures/motion';
 import type { Page, Request } from '@playwright/test';
 import { expect } from '@playwright/test';
 import { watchListMove } from './fixtures/list-motion';
@@ -362,7 +363,8 @@ test.describe('tasks: mock Clerk and isolated local D1', () => {
     await page.emulateMedia({ reducedMotion: mode === 'device-off' ? 'reduce' : 'no-preference' });
     await login(page, studentA!);
     await add(page, 'Undated task'); await add(page, 'Dated task', { date: '2028-01-01' });
-    await page.goto('/plans?lang=en&motion=' + (mode === 'app-off' ? 'off' : 'on'));
+    await setMotionCookie(page, mode === 'app-off' ? 'off' : 'on');
+    await page.goto('/plans?lang=en');
     const tasks = section(page);
     await tasks.getByRole('button', { name: 'All', exact: true }).click();
     const checkbox = tasks.getByRole('checkbox', { name: 'Complete task: Dated task', exact: true });

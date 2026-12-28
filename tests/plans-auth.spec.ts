@@ -1,3 +1,4 @@
+import { setMotionCookie } from './fixtures/motion';
 import { expect, type Page, type Request } from '@playwright/test';
 import { test, signInStudent, currentSessionId, signOutStudent } from './fixtures/clerk-mock/fixtures';
 import { decodeServerFnRequest, encodeServerFnRequest } from './fixtures/server-fn-request';
@@ -243,7 +244,7 @@ test.describe('Plans features with mock Clerk sessions and local D1', () => {
         await page.getByRole('checkbox', { name: 'Compare ' + 'Australia Awards Scholarships — Indonesia', exact: true }).check();
         await page.getByRole('button', { name: 'Compare (2)', exact: true }).click();
         await page.getByRole('button', { name: 'Save choices & continue', exact: true }).click();
-        await expect(page).toHaveURL(/\/plans\?/);
+        await expect(page).toHaveURL(/\/plans$/);
         await expect(page.getByRole('article')).toHaveCount(2);
         if (width === 390) await expect(page.getByRole('link', { name: 'Plans', exact: true }).getByText('2', { exact: true })).toBeVisible();
         await expect(page.getByRole('button', { name: /20 XP/ })).toBeVisible();
@@ -522,7 +523,8 @@ test.describe('Plans features with mock Clerk sessions and local D1', () => {
     await expect(pieces).toHaveCount(18);
     expect(await pieces.first().evaluate(el => ({ duration: getComputedStyle(el).animationDuration, easing: getComputedStyle(el).animationTimingFunction, name: getComputedStyle(el).animationName }))).toEqual({ duration: '1s', easing: 'ease-out', name: 'plan-confetti' });
     const path = new URL(page.url()).pathname;
-    await page.goto(path + '?lang=en&motion=off');
+    await setMotionCookie(page, 'off');
+    await page.goto(path + '?lang=en');
     await page.getByRole('checkbox', { name: 'CV or activity record ready', exact: true }).click();
     await expect(page.getByRole('status').filter({ hasText: '+10 XP' })).toBeVisible();
     expect(await page.locator('.plan-confetti').evaluateAll(elements => elements.every(el => getComputedStyle(el).display === 'none'))).toBe(true);

@@ -1,3 +1,4 @@
+import { useMotion } from '../../lib/motion';
 import { BackToTop } from '../../components/back-to-top';
 import { Empty } from '../../components/ui/empty';
 import { useEffect, useLayoutEffect, useRef, useState } from 'react';
@@ -47,7 +48,8 @@ export function CatalogPage() {
   const { sessionId } = useStudent();
   const goals = useQuery({ ...goalsQuery(sessionId ?? ''), enabled: Boolean(sessionId) });
   const search = Route.useSearch();
-  const { motion, q, country, degree, type, sort, page, likely, detail } = search;
+  const motion = useMotion();
+  const { q, country, degree, type, sort, page, likely, detail } = search;
   const study = studySearch.parse(search);
   const filters = { q, country, degree, type, sort, page, likely, ...study };
   const studyKeys = Object.keys(studyFilters) as (keyof typeof studyFilters)[];

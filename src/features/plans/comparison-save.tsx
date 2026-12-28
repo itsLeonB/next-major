@@ -2,7 +2,6 @@ import { useMutation } from '@tanstack/react-query';
 import { useNavigate } from '@tanstack/react-router';
 import { Button } from '../../components/ui/button';
 import { LoginDialog } from '../auth/login-dialog';
-import { Route } from '../../routes/__root';
 import type { CatalogTarget } from './preparation';
 import { createComparedPlans } from './plans.functions';
 import { usePlanAccount, usePendingFocus } from './use-plan-account';
@@ -11,7 +10,6 @@ declare module '@tanstack/react-router' {
   interface HistoryState { planSave?: { sessionId: string; gained: number; count: number } }
 }
 export function ComparisonSave({ targets }: { targets: CatalogTarget[] }) {
-  const search = Route.useSearch();
   const { sessionId, ready, account, refresh } = usePlanAccount();
   const navigate = useNavigate();
   const mutation = useMutation({
@@ -22,7 +20,7 @@ export function ComparisonSave({ targets }: { targets: CatalogTarget[] }) {
     },
     onSuccess: async (result, initiatingSessionId) => {
       await refresh(initiatingSessionId);
-      if (account.current === initiatingSessionId) await navigate({ to: '/plans', search, state: { planSave: { sessionId: initiatingSessionId, gained: result.gained, count: result.plans.length } } });
+      if (account.current === initiatingSessionId) await navigate({ to: '/plans', state: { planSave: { sessionId: initiatingSessionId, gained: result.gained, count: result.plans.length } } });
     },
   });
   const focus = usePendingFocus(mutation.isPending);

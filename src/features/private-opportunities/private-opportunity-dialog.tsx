@@ -11,7 +11,6 @@ import { CatalogModal } from '../catalog/catalog-dialogs';
 import { degreeText } from '../catalog/catalog-display';
 import { usePlanAccount, usePendingFocus } from '../plans/use-plan-account';
 import type { Plan } from '../plans/plan-preparation';
-import { Route } from '../../routes/__root';
 import { createPrivateInput, editPrivateInput, countryChoices } from './private-opportunity';
 import { addPrivateOpportunity, updatePrivateOpportunity } from './private-opportunities.functions';
 
@@ -34,8 +33,6 @@ export function PrivateOpportunityDialog({ plan, children, textTrigger = false, 
 const fieldClass = 'block gap-0 mb-[18px] min-w-0 [&>label]:mb-[7px] [&>label]:block [&>label]:text-[14px] [&>label]:font-[650] [&>small]:mt-[6px] [&>small]:block [&>small]:text-[13px] [&>small]:leading-[1.55] [&>small]:text-muted-foreground';
 const controlClass = 'min-h-[46px] w-full min-w-0 rounded-xl border border-[#a09184] bg-white px-3 py-[11px] text-[16px] leading-[1.55] hover:border-[#807064]';
 function PrivateForm({ sessionId, plan, finalFocus, close }: { sessionId: string; plan?: Plan; finalFocus: React.RefObject<HTMLButtonElement | null>; close: () => void }) {
-  const search = Route.useSearch();
-
   const navigate = useNavigate();
   const { account, refresh } = usePlanAccount();
   const id = useId();
@@ -66,7 +63,7 @@ function PrivateForm({ sessionId, plan, finalFocus, close }: { sessionId: string
       if (account.current !== sessionId) return;
       if (result.status === 'conflict') { setConflict(result.plan); setError('Saved information, notes or target changed. Your draft is still here. Review the saved version before replacing it.'); requestAnimationFrame(() => errorRef.current?.focus()); return; }
       close();
-      if (!plan) void navigate({ to: '/plans/$planId', params: { planId: result.plan.id }, search, state: previous => ({ ...previous, privateOpportunitySaved: sessionId }) });
+      if (!plan) void navigate({ to: '/plans/$planId', params: { planId: result.plan.id }, state: previous => ({ ...previous, privateOpportunitySaved: sessionId }) });
     },
     onError: () => {
       if (account.current !== sessionId) return;
