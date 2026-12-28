@@ -122,3 +122,52 @@ test('Calendar and event links use the landed private Opportunity Plan contract,
   expect(await selectEvents(db,'private-other')).toEqual([]);
   expect(await lookup(plan.opportunityId)).toBeUndefined();
 });
+
+test('event ID reads keep ownership and list reads unchanged', async () => {
+  const owner = 'event-scoped-owner', other = 'event-scoped-other';
+  const id = crypto.randomUUID(), second = crypto.randomUUID();
+  await createEventRecord(db, owner, id, fields);
+  await createEventRecord(db, owner, second, fields);
+  const all = await selectEvents(db, owner);
+  expect(all).toHaveLength(2);
+  expect(await selectEvents(db, owner, id)).toEqual(all.filter(event => event.id === id));
+  expect(await selectEvents(db, owner, second)).toEqual(all.filter(event => event.id === second));
+  expect(await selectEvents(db, other, id)).toEqual([]);
+  expect(await selectEvents(db, owner, crypto.randomUUID())).toEqual([]);
+  expect(await selectEvents(db, owner, '')).toEqual([]);
+  expect(await selectEvents(db, owner)).toEqual(all);
+});
+
+test('event create/edit rereads use owner and ID SQL predicates, including unavailable and conflict results', async () => {
+  const owner = 'event-write-scope', other = 'event-write-other';
+  const id = crypto.randomUUID(), missing = crypto.randomUUID();
+  await createEventRecord(db, owner, crypto.randomUUID(), fields);
+  await createEventRecord(db, other, crypto.randomUUID(), fields);
+  const queries: string[] = [];
+  const binding = new Proxy(db, {
+    get(target, key) {
+      if (key === 'prepare') return (query: string) => { queries.push(query); return target.prepare(query); };
+      return Reflect.get(target, key);
+    },
+  });
+  const operations = [
+    { run: () => createEventRecord(binding, owner, id, fields), expected: { status: 'saved', event: { id, ...fields, version: 0 } } },
+    { run: () => createEventRecord(binding, owner, id, fields), expected: { status: 'saved', event: { id, ...fields, version: 0 } } },
+    { run: () => createEventRecord(binding, owner, id, { ...fields, title: 'Conflicting retry' }), expected: { status: 'conflict' } },
+    { run: () => editEventRecord(binding, owner, id, { ...fields, title: 'Scoped edit' }, 0), expected: { status: 'saved', event: { id, title: 'Scoped edit', version: 1 } } },
+    { run: () => editEventRecord(binding, owner, id, fields, 0), expected: { status: 'conflict' } },
+    { run: () => createEventRecord(binding, other, id, fields), expected: { status: 'unavailable' } },
+    { run: () => editEventRecord(binding, other, id, fields, 0), expected: { status: 'unavailable' } },
+    { run: () => editEventRecord(binding, owner, missing, fields, 0), expected: { status: 'unavailable' } },
+    { run: () => editEventRecord(binding, owner, '', fields, 0), expected: { status: 'unavailable' } },
+  ];
+  for (const { run, expected } of operations) {
+    queries.length = 0;
+    const result = await run();
+    if (expected.status === 'saved') expect(result).toMatchObject(expected);
+    else expect(result).toEqual(expected);
+    const reads = queries.filter(query => /^select /i.test(query));
+    expect(reads).toHaveLength(1);
+    expect(reads[0]).toContain('where ("personal_events"."student_id" = ? and "personal_events"."id" = ?)');
+  }
+});
