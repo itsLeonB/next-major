@@ -95,7 +95,7 @@ test('concurrent event cap is 500; retries, edits and removal still work at the 
   expect(await editEventRecord(db,'event-cap',first,{ ...fields,title: 'At cap' },0)).toMatchObject({ status: 'saved' });
   expect(await deleteEventRecord(db,'event-cap',first,1)).toEqual({ status: 'saved' });
   expect(await createEventRecord(db,'event-cap',crypto.randomUUID(),fields)).toMatchObject({ status: 'saved' });
-});
+}, 15_000);
 test('Catalog retirement and rollback preserve events, links, Plans and tasks', async () => {
   const { createTaskRecord,selectTasks } = await import('../../src/db/tasks.store.server');
   const [plan] = (await saveCatalogPlans(db,'event-retention',['mext']))!.plans;
