@@ -72,7 +72,7 @@ test('static update and retirement retain the original snapshot, linked work and
     expect(summary).toContain('Keep 日本語 notes');
     expect(summary).not.toContain('Private notes');
     expect(await privateRows()).toEqual(privateBefore);
-    expect(last).toEqual({ ...current!, source: plan.source, unavailable: true });
+    expect(last).toEqual({ ...current!, source: plan.source, rounds: [], unavailable: true });
     expect(personalDates([last!], [], [])).toMatchObject([{ start: '2027-03-14', plan: { source: { name: 'Japanese Government (MEXT) Scholarship' }, country: { en: 'Japan' } } }]);
     expect(await readProgress(db, 'retirement-owner')).toEqual(progress);
     expect(await selectPlans(db, 'other-owner', plan.id)).toEqual([]);
