@@ -12,7 +12,6 @@ Before editing files for a substantial task:
 
 ## Compute budget
 
-- Use at most two active subagents per task unless the user sets another limit. Queue the rest.
 - Run one heavy local check at a time across the parent and its workers, including separate worktrees. Builds, typechecks, integration suites and browser suites share this limit.
 - State in each worker brief who may run heavy checks. Other workers can edit or do read-only review while they wait.
 - Use focused checks during edits. Keep every required final check; a timeout under shared load needs an isolated rerun, not a pass.
