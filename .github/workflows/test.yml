@@ -50,4 +50,17 @@ jobs:
       # Skips the browser download on a cache hit; system packages still install.
       - if: matrix.browser
         run: node node_modules/@playwright/test/cli.js install --with-deps chromium
+      # The app uses the system font; screenshots and layout sizes expect Noto Sans.
+      - if: matrix.browser
+        run: |
+          sudo apt-get install --yes --no-install-recommends fonts-noto-core
+          sudo tee /etc/fonts/local.conf >/dev/null <<'XML'
+          <?xml version="1.0"?>
+          <!DOCTYPE fontconfig SYSTEM "fonts.dtd">
+          <fontconfig>
+            <alias binding="strong"><family>system-ui</family><prefer><family>Noto Sans</family></prefer></alias>
+            <alias binding="strong"><family>sans-serif</family><prefer><family>Noto Sans</family></prefer></alias>
+          </fontconfig>
+          XML
+          fc-match system-ui
       - run: bun run ${{ matrix.name }}
