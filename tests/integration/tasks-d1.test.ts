@@ -149,7 +149,7 @@ test('task create/edit rereads use owner and ID SQL predicates, including unavai
     { run: () => editTaskRecord(binding, other, id, fields, 0), expected: { status: 'unavailable' } },
     { run: () => editTaskRecord(binding, owner, missing, fields, 0), expected: { status: 'unavailable' } },
     { run: () => editTaskRecord(binding, owner, '', fields, 0), expected: { status: 'unavailable' } },
-  ];
+  ] as const;
   for (const { run, expected } of operations) {
     queries.length = 0;
     const result = await run();
