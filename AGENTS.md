@@ -10,6 +10,12 @@ Before editing files for a substantial task:
 - Multiple matches: prefer the most specific local skill for the package or concern you are changing; load additional skills only when the task spans multiple packages or concerns.
 <!-- intent-skills:end -->
 
+## Compute budget
+
+- Run one heavy local check at a time across the parent and its workers, including separate worktrees. Builds, typechecks, integration suites and browser suites share this limit.
+- State in each worker brief who may run heavy checks. Other workers can edit or do read-only review while they wait.
+- Use focused checks during edits. Keep every required final check; a timeout under shared load needs an isolated rerun, not a pass.
+
 ## Agent skills
 
 ### Issue tracker
