@@ -1,4 +1,5 @@
 import { migrateD1 } from './fixtures/migrate-d1';
+import { disposeD1 } from './fixtures/dispose-d1';
 import { test, expect, beforeAll, afterAll } from 'bun:test';
 import { mkdir, mkdtemp } from 'node:fs/promises';
 import { join } from 'node:path';
@@ -8,15 +9,16 @@ import { readProgress } from '../../src/db/plans.store.server';
 
 let proxy: Awaited<ReturnType<typeof getPlatformProxy<Env>>>;
 let db: D1Database;
+let directory: string | undefined;
 beforeAll(async () => {
   await mkdir('/tmp/next-major-spec-1', { recursive: true });
-  const path = await mkdtemp('/tmp/next-major-spec-1/issue-6-d1-');
+  const path = directory = await mkdtemp('/tmp/next-major-spec-1/issue-6-d1-');
   const migrated = migrateD1(path);
   expect(migrated.exitCode).toBe(0);
   proxy = await getPlatformProxy<Env>({ persist: { path: join(path, 'v3') } });
   db = proxy.env.DB;
 }, 60_000);
-afterAll(async () => { await proxy?.dispose(); });
+afterAll(() => disposeD1(proxy, directory));
 const profile = { name: 'Maya 日本語', degree: 'S2' as const, field: 'Teknologi & data', countries: ['japan' as const], version: 0 };
 test('owner goals and display preferences persist independently and award completion atomically once', async () => {
   expect(await readGoals(db, 'a')).toMatchObject({ profile: { name: '', version: 0 }, preferences: { reducedMotion: false } });

@@ -1,4 +1,5 @@
 import { migrateD1 } from './fixtures/migrate-d1';
+import { disposeD1 } from './fixtures/dispose-d1';
 import { test, expect, beforeAll, afterAll } from 'bun:test';
 import { mkdtemp } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
@@ -10,14 +11,15 @@ import { saveCatalogPlans, selectPlans, lookup } from './fixtures/static-plans';
 import { privateDetails, privateSource } from '../../src/features/private-opportunities/private-opportunity';
 let proxy: Awaited<ReturnType<typeof getPlatformProxy<Env>>>;
 let db: D1Database;
+let directory: string | undefined;
 const details = privateDetails.parse({ name: 'My community scholarship', type: 'scholarship', provider: '', country: 'japan', levels: [], url: '', summary: 'Personal <b>text</b>' });
 const input = { opportunityId: 'manual-test', details, targetDate: '2027-01-01', notes: 'Keep my work' };
 beforeAll(async () => {
-  const path = await mkdtemp(join(tmpdir(), 'nextmajor-private-opportunities-'));
+  const path = directory = await mkdtemp(join(tmpdir(), 'nextmajor-private-opportunities-'));
   expect(migrateD1(path).exitCode).toBe(0);
   proxy = await getPlatformProxy<Env>({ persist: { path: join(path, 'v3') } }); db = proxy.env.DB;
 }, 60_000);
-afterAll(async () => { await proxy?.dispose(); });
+afterAll(() => disposeD1(proxy, directory));
 
 test('private creation atomically opens one shared Plan on repeated and concurrent requests', async () => {
   const created = await Promise.all([1,2,3].map(() => createPrivate(db, 'a', input)));

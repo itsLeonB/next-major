@@ -1,4 +1,5 @@
 import { migrateD1 } from './fixtures/migrate-d1';
+import { disposeD1 } from './fixtures/dispose-d1';
 import { test, expect, beforeAll, afterAll } from 'bun:test';
 import { mkdir, mkdtemp, readdir, readFile, writeFile, cp } from 'node:fs/promises';
 import { join } from 'node:path';
@@ -8,9 +9,10 @@ import { readProgress } from '../../src/db/plans.store.server';
 import { saveCatalogPlans, selectPlans, lookup } from './fixtures/static-plans';
 let proxy: Awaited<ReturnType<typeof getPlatformProxy<Env>>>;
 let db: D1Database;
+let directory: string | undefined;
 beforeAll(async () => {
   await mkdir('/tmp/next-major-spec-1', { recursive: true });
-  const path = await mkdtemp('/tmp/next-major-spec-1/issue-11-d1-');
+  const path = directory = await mkdtemp('/tmp/next-major-spec-1/issue-11-d1-');
   const baseline = join(path,'baseline'); await mkdir(baseline);
   for (const file of (await readdir('drizzle')).filter(file => file.endsWith('.sql'))) {
     if (file < '0008') await cp('drizzle/' + file,join(baseline,file));
@@ -28,7 +30,7 @@ beforeAll(async () => {
   expect((await db.prepare('PRAGMA foreign_key_check').all()).results).toEqual([]);
   expect(await selectEvents(db,'populated-event-migration')).toEqual([]);
 }, 60_000);
-afterAll(async () => { await proxy?.dispose(); });
+afterAll(() => disposeD1(proxy, directory));
 const fields = { title: 'Education fair', date: '2028-02-29', endDate: '2028-03-01', allDay: false, time: '23:00', endTime: '01:30', planId: null, location: 'Hall & online', notes: '日本語 <b>literal</b>\nBring a CV.', url: 'https://example.org/fair' };
 test('event create and repeat reload one owner record, with no Plan or XP changes', async () => {
   const [plan] = (await saveCatalogPlans(db, 'event-crud', ['mext']))!.plans;

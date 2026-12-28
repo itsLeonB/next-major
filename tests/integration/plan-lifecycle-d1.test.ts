@@ -1,4 +1,5 @@
 import { migrateD1 } from './fixtures/migrate-d1';
+import { disposeD1 } from './fixtures/dispose-d1';
 import { test, expect, beforeAll, afterAll } from 'bun:test';
 import { mkdir, mkdtemp, cp, readFile, writeFile } from 'node:fs/promises';
 import { join } from 'node:path';
@@ -11,9 +12,10 @@ import { seedPreRetirementCatalog } from './fixtures/pre-retirement-catalog';
 
 let proxy: Awaited<ReturnType<typeof getPlatformProxy<Env>>>;
 let db: D1Database;
+let directory: string | undefined;
 beforeAll(async () => {
   await mkdir('/tmp/next-major-spec-1', { recursive: true });
-  const path = await mkdtemp('/tmp/next-major-spec-1/issue-7-d1-');
+  const path = directory = await mkdtemp('/tmp/next-major-spec-1/issue-7-d1-');
   const baseline = join(path, 'baseline');
   await mkdir(baseline);
   for (const file of ['0000_catalog-opportunity.sql', '0001_loud_mongu.sql', '0002_awesome_slipstream.sql', '0003_tiny_butterfly.sql']) await cp('drizzle/' + file, join(baseline, file));
@@ -31,7 +33,7 @@ beforeAll(async () => {
   expect((await selectPlans(db, 'migration'))[0]).toMatchObject({ targetDate: '', submittedAt: '', state: 'saved', archived: false });
   expect(migrate().exitCode).toBe(0);
 }, 60_000);
-afterAll(async () => { await proxy?.dispose(); });
+afterAll(() => disposeD1(proxy, directory));
 
 test('a target commits with one legacy target award, including concurrent duplicates, clearing and repeating', async () => {
   const [plan] = (await saveCatalogPlans(db, 'target', ['mext']))!.plans;
