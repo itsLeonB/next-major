@@ -1,0 +1,49 @@
+name: Malaysian Technical Cooperation Programme (MTCP) Scholarship
+primaryProvider: malaysia-foreign-affairs
+levels: [S2]
+destinations: [malaysia]
+website: &portal https://mtcp.kln.gov.my/scholarship
+description: Malaysia’s Ministry of Foreign Affairs accepts online applications from MTCP recipient countries for master’s study in Malaysia. The portal lists coursework, mixed mode and research. The 2026 call required a full university offer.
+funding: Tuition, a monthly allowance and return economy travel. The portal lists 24–36 months. Check the award letter for the exact period and allowance.
+applicationMethod: separate-application
+verification:
+  status: unconfirmed
+  sourceUrls:
+    - *portal
+    - &rules https://mtcp.kln.gov.my/storage/scholarship/admin/1777383818_APPLICATION%20GUIDELINES%20FOR%20MTCP%20SCHOLARSHIP%202026.pdf
+    - &countries https://mtcp.kln.gov.my/storage/scholarship/admin/1737024376_LIST%20OF%20COUNTRIES%20ELIGIBLE%20TO%20APPLY%20FOR%20THE%20MTCP%20SCHOLARSHIP.pdf
+  officialSourceUrls: [*portal, *rules, *countries]
+  lastCheckedAt: 2026-11-12
+studyOptions:
+  - id: masters-2026
+    roundId: '2026'
+    degreeLevel: S2
+    destinationCountry: malaysia
+    sourceUrl: *rules
+    findings:
+      degreeLevel: &study
+        confidence: confirmed
+        result: pass
+        sources: &terms [{ url: *rules, checkedAt: 2026-11-12 }]
+      destinationCountry: *study
+      nationality:
+        confidence: confirmed
+        result: pass
+        countries: [indonesia]
+        sources: [{ url: *countries, checkedAt: 2026-11-12 }]
+      noPriorTies:
+        confidence: unknown
+        gap: Indonesia appears on the country list. Check the chosen university’s admission requirements for other ties.
+        sources: *terms
+      attendance:
+        confidence: unknown
+        gap: The scholarship application is online. Check whether admission requires an in-person step.
+        sources: *terms
+      noDeparture:
+        confidence: unknown
+        gap: A return ticket does not prove that graduates must leave Malaysia. Check the signed terms for a binding return rule.
+        sources: *terms
+      fullFunding:
+        confidence: unknown
+        gap: The guidelines give no monthly amount or separate housing benefit. Check the allowance, local rent, living costs, fees and taxes for the same period.
+        sources: *terms

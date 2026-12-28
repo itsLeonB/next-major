@@ -1,0 +1,13 @@
+name: Global Master in Management
+universities: [uni-peking-university]
+level: S2
+subjects: [Management, Finance]
+teachingLanguages: [English]
+studyLocations: [china]
+verification:
+  status: confirmed
+  sourceUrls: &sources
+    - https://isd.pku.edu.cn/en/detail.php?id=871
+  officialSourceUrls: *sources
+  lastCheckedAt: 2026-11-30
+  lastVerifiedAt: 2026-11-30

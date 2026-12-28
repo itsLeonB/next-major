@@ -1,0 +1,38 @@
+name: 2027–28 Chevening Scholarships
+officialExistenceSources:
+  - &indonesia https://www.chevening.org/scholarship/indonesia/
+  - &timeline https://www.chevening.org/scholarships/application-timeline/
+verification:
+  status: confirmed
+  sourceUrls: &sources
+    - *indonesia
+    - *timeline
+    - &eligibility https://www.chevening.org/resource-hub/guidance/eligibility/
+    - &courses https://www.chevening.org/resource-hub/guidance/courses/
+    - &terms https://www.chevening.org/wp-content/uploads/2026/08/Terms-Conditions-Scholarships_-August-2026-1.pdf
+  officialSourceUrls: *sources
+  lastCheckedAt: 2026-11-14
+  lastVerifiedAt: 2026-11-14
+applicationWindow:
+  opens: 2026-08
+  closes: 2026-10
+eligibility: Standard Indonesia scholarship route for eligible Indonesian citizens. Applicants for ODA-country awards must reside in an ODA-eligible country, not the UK. At least 2,800 hours of work after undergraduate study, a qualifying degree completed at least two years before the deadline, three eligible course choices and one unconditional offer are required. British citizenship, specified employment/family links and prior UK government funding can disqualify applicants. Scholars must return home for at least two years; the terms prohibit switching visa category on completion.
+funding: Full and part awards differ. Full awards normally cover eligible tuition, travel and a stipend for accommodation and living costs for the course duration, up to 12 months. The exact stipend and Greenwich tuition contribution remain unknown. MBA tuition support is capped at GBP 22,000. Deposits, dependants and all extra costs are not guaranteed covered.
+selectionProcess: Online application, eligibility review, independent reading committees and embassy or high commission interviews. The saved Indonesia page says this call is closed; no later opening is confirmed.
+milestones:
+  - name: Interviews
+    period: { start: 2027-03, end: 2027-04 }
+  - name: Unconditional offer submission
+    date: { date: 2027-07-08, time: '17:00', timeZone: Europe/London }
+  - name: Studies begin
+    period: { start: 2027-09, end: 2027-10 }
+routes:
+  - id: indonesia
+    name: Standard Indonesia scholarship application
+    requirements: Apply online through the Indonesia country page. University applications are separate. Interviews and a home-country pre-departure briefing apply; do not assume a remote route from every country. The general timeline gives only opening and closing months; no exact Indonesian application deadline is established here.
+    verification:
+      status: confirmed
+      sourceUrls: *sources
+      officialSourceUrls: *sources
+      lastCheckedAt: 2026-11-14
+      lastVerifiedAt: 2026-11-14

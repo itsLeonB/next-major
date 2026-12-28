@@ -1,0 +1,22 @@
+name: Banach NAWA 2026/27
+officialExistenceSources: &call
+  - https://nawa.gov.pl/images/Banach/2026/Banach-2026---Call-for-applications-EN.pdf
+verification:
+  status: confirmed
+  sourceUrls: *call
+  officialSourceUrls: *call
+  lastCheckedAt: 2026-11-27
+  lastVerifiedAt: 2026-11-27
+studyIntake: 2026-10
+applicationWindow:
+  closes: { date: 2026-05-08, time: '15:00', timeZone: Europe/Warsaw }
+eligibility: Eligible-country citizenship including Indonesia; no Polish citizenship or application for it. A first-cycle degree from a programme country earned no earlier than 2024, or final-semester status with graduation by 15 July 2026. No prior second-cycle or uniform master's degree, subject to the call's exception for countries without a common two-cycle system; no prior NAWA Director's second-cycle scholarship. At least B2 English for English study or B2 Polish for direct Polish study; B1 Polish for the preparatory course. Full-time second-cycle study at a listed institution from October 2026; separate university admission rules apply. No age or work-experience requirement appears in the reviewed call.
+funding: Public-university tuition exemption, PLN 2,500 monthly during standard study for up to 12 months per academic year, and one PLN 2,500 travel payment with the first stipend. Private institutions set fees. Tax treatment and housing access are unknown.
+documents:
+  - First-cycle degree or final-semester evidence and grade records
+  - Accepted language evidence under the call attachments
+  - Passport page
+  - One-to-three-minute self-presentation video
+  - Required university admission or contact evidence; the Polish preparatory route has an exception
+  - Optional recommendation from a Polish diplomatic mission
+selectionProcess: Submit one online application through the NAWA system and apply separately to the university. The call may close before the stated deadline when a country-group cap is reached. For ordinary numerical grade scales, grade points equal the average divided by the scale maximum, multiplied by 70. Selection needs at least 50 of 70 grade points, 20 of 30 self-presentation points and 70 points overall. Future calls are not confirmed.

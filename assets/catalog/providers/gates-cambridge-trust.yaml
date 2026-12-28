@@ -1,0 +1,15 @@
+name: Gates Cambridge Trust
+website: https://www.gatescambridge.org/programme/the-scholarship/
+country: uk
+description: Provides Gates Cambridge scholarships for postgraduate study at the University of Cambridge. The Trust is separate from the University.
+verification:
+  status: confirmed
+  sourceUrls:
+    - https://www.gatescambridge.org/programme/the-scholarship/
+    - https://www.gatescambridge.org/apply/eligibility/
+  officialSourceUrls:
+    - https://www.gatescambridge.org/programme/the-scholarship/
+    - https://www.gatescambridge.org/apply/eligibility/
+  lastCheckedAt: 2026-11-14
+  lastVerifiedAt: 2026-11-14
+  lastCheckOutcome: verified

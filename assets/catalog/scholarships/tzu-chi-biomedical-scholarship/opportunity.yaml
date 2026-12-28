@@ -1,0 +1,94 @@
+name: Tzu Chi Biomedical Science All-English Credit Program Scholarship
+primaryProvider: uni-tzu-chi
+destinations: [taiwan]
+destinationsComplete: true
+description: International graduate students in eligible departments must take the Biomedical Science All-English Credit Program. This is not TCU's general international-student scholarship. Selection and dormitory places are not guaranteed. Current English-taught technology master's coverage remains unconfirmed.
+website: &site https://tcueng.tcu.edu.tw/?page_id=2206
+verification:
+  status: confirmed
+  sourceUrls: &urls
+    - *site
+    - &rules https://oga.tcu.edu.tw/wp-content/uploads/2026/04/Tzu-Chi-University-Biomedical-Science-All-English-Credit-Program-ScholarshipFellowship-Regulations.pdf
+    - &costs https://tcueng.tcu.edu.tw/?page_id=2074
+    - &language https://oga.tcu.edu.tw/wp-content/uploads/2026/04/115Language-of-Instruction-and-Language-Proficiency-Requirements.pdf
+    - &older https://oia.tcu.edu.tw/department-of-biomedical-sciences-and-engineering-masters-degree/
+    - &apply https://oia.tcu.edu.tw/scholarshipspre-admission/
+  officialSourceUrls: *urls
+  lastCheckedAt: 2026-11-30
+  lastVerifiedAt: 2026-11-30
+levels: [S2, S3]
+funding: The undated TCU table and regulations amended 14 November 2025 support a full tuition and dormitory waiver plus NT$10,000 monthly for a master's student for one year. A tuition waiver alone can last two years. Current individual selection, tax treatment, vacation housing and other extra costs remain unconfirmed. The saved budget does not establish adequate living-cost coverage; it does not prove a shortfall for every recipient.
+eligibleUniversities: [uni-tzu-chi]
+eligibleUniversitiesComplete: true
+eligibleFields: [Eligible departments participating in the Biomedical Science All-English Credit Program]
+applicationMethod: separate-application
+studyOptions:
+  - id: biomedical-credit-masters
+    degreeLevel: S2
+    destinationCountry: taiwan
+    sourceUrl: *rules
+    pastTerms:
+      year: 2025
+      assumption: The 2025-amended regulations and undated combined package are the latest saved applicable funding terms.
+      gap: Confirm the next individual offer and support after the first year; no new scholarship Round is established.
+      sources: &award
+        - { url: *rules, checkedAt: 2026-11-30 }
+        - { url: *site, checkedAt: 2026-11-30 }
+    findings:
+      degreeLevel: &confirmed { result: pass, confidence: confirmed, sources: *award }
+      destinationCountry: *confirmed
+      subject:
+        confidence: unknown
+        gap: The older biomedical engineering page includes software and bioinformatics. No current eligible English-taught technology degree is established. A credit course alone does not establish degree coverage.
+        sources: [{ url: *older, checkedAt: 2026-11-30 }, { url: *language, checkedAt: 2026-11-30 }]
+      teachingLanguage:
+        confidence: unknown
+        gap: The older engineering master's page says English, but the 2026–27 admission table lists that master's as Chinese. The newer intake-specific table controls; another eligible English technology master's remains unconfirmed.
+        sources: [{ url: *older, checkedAt: 2026-11-30 }, { url: *language, checkedAt: 2026-11-30 }]
+      nationality:
+        countries: [indonesia]
+        result: pass
+        confidence: assumed
+        assumption: The regulations include international students without a country list; assume Indonesian applicants can use that route, subject to admission rules.
+        gap: Confirm nationality and status restrictions for the relevant department and intake.
+        sources: *award
+      noPriorTies:
+        rule: The international-student route is separate from the overseas Chinese route.
+        result: pass
+        confidence: assumed
+        assumption: The regulations state no required prior third-country tie for the international-student route.
+        gap: Confirm the applicant's admission status and department-specific terms.
+        sources: *award
+      attendance:
+        steps: [{ name: Online form and Zoom interview, presence: remote }]
+        result: pass
+        confidence: assumed
+        assumption: TCU describes online submission and a Zoom interview with no Taiwan-presence rule found for this award.
+        gap: Confirm department-specific application steps. Enrollment in Taiwan for payment follows application.
+        sources: [{ url: *apply, checkedAt: 2026-11-30 }]
+      noDeparture:
+        terms: checked-silence
+        result: pass
+        confidence: assumed
+        assumption: The full 2025-amended scholarship rules state no post-study departure or return requirement.
+        gap: Check individual signed terms. This does not establish work or residence permission.
+        sources: *award
+      fullFunding:
+        result: fail
+        confidence: confirmed
+        sources:
+          - { url: *rules, checkedAt: 2026-11-30 }
+          - { url: *site, checkedAt: 2026-11-30 }
+          - { url: *costs, checkedAt: 2026-11-30 }
+        assessment:
+          place: Hualien, Taiwan
+          period: One funded month in the first year under the 2025-amended rules and costs checked in 2026
+          currency: TWD
+          stipend: 10000
+          tuition: 0
+          tuitionWaiver: 0
+          housing: 0
+          livingExcludingHousing: 10000
+          mandatoryFees: 750
+          taxes: 0
+          limits: Funding-policy rejection, not a proven deficit for every recipient. Net tuition and dormitory cost are zero only for the selected full package. Use TCU's upper NT$10,000 monthly living estimate; its inclusion of separately listed expenses is unclear. The conditional NT$750 monthly allowance is NT$3,000 annual network charges, NT$5,000 books and NT$1,000 ARC divided by 12, only if not already included. Do not add rent again. Insurance, tax, air conditioning, vacation housing and individual costs remain unknown; zero tax is a comparison assumption, not verified tax exemption. The stipend alone leaves no margin at the upper estimate.

@@ -1,0 +1,85 @@
+name: Honjo Foreign Students’ Scholarship
+primaryProvider: honjo-foundation
+levels: [S2, S3]
+destinations: [japan]
+destinationsComplete: true
+website: &overview https://www.hisf.or.jp/en/scholarship/foreigner/
+description: Honjo welcomes all research fields and all nationalities except Japanese. Apply directly for graduate study in Japan. Applicants must speak Japanese for the interview. Scholars may work abroad for a few years before returning to work in their home country.
+funding: The 2027 monthly stipend depends on the minimum degree period. Honjo does not pay tuition or initial travel separately.
+applicationMethod: separate-application
+verification:
+  status: confirmed
+  sourceUrls: &urls
+    - *overview
+    - &guide https://www.hisf.or.jp/wp/wp-content/uploads/2026/06/2027_bosyuyoukou_foreigner_E.pdf
+    - &faq https://www.hisf.or.jp/en/scholarship/foreigner/faq-en/
+    - &listing https://www.studyinjapan.go.jp/en/search-for-scholarships/detail.php?lang=en&mid=4-00714493
+  officialSourceUrls: *urls
+  lastCheckedAt: 2026-12-17
+sharedFindings:
+  degreeLevel: &confirmed
+    result: pass
+    confidence: confirmed
+    sources: &terms
+      - { url: *guide, checkedAt: 2026-12-17 }
+      - { url: *overview, checkedAt: 2026-12-17 }
+  destinationCountry: *confirmed
+  nationality:
+    result: pass
+    confidence: confirmed
+    countries: [indonesia]
+    sources: *terms
+  residence:
+    result: pass
+    confidence: confirmed
+    rule: Applicants with admission to a Japanese graduate school may apply from abroad. Japanese citizens cannot apply.
+    sources: *terms
+  noPriorTies:
+    result: pass
+    confidence: confirmed
+    rule: New entrants can apply without previous residence or study in Japan. Secure admission before applying from abroad.
+    sources: *terms
+  attendance:
+    result: pass
+    confidence: confirmed
+    steps:
+      - { name: Online submission, presence: remote }
+      - { name: Japanese interview by video if unable to attend in Tokyo, presence: remote }
+    sources:
+      - { url: *guide, checkedAt: 2026-12-17 }
+      - { url: *faq, checkedAt: 2026-12-17 }
+  noDeparture:
+    result: fail
+    confidence: confirmed
+    terms: deferred
+    sources:
+      - { url: *listing, checkedAt: 2026-12-17 }
+      - { url: *faq, checkedAt: 2026-12-17 }
+      - { url: *guide, checkedAt: 2026-12-17 }
+  teachingLanguage:
+    confidence: unknown
+    gap: Honjo welcomes all research fields, including technology. The interview language does not establish the teaching language of a course.
+    sources: *terms
+  fullFunding:
+    confidence: unknown
+    gap: Compare the applicable stipend with tuition, fees, rent and living costs for the same campus and period. The rate table includes one year but eligibility requires more than 12 months remaining.
+    sources:
+      - { url: *guide, checkedAt: 2026-12-17 }
+      - { url: *faq, checkedAt: 2026-12-17 }
+studyOptions:
+  - id: masters-2027
+    degreeLevel: S2
+    destinationCountry: japan
+    roundId: graduate-2027
+    sourceUrl: *guide
+    pastTerms: &closed
+      year: 2026
+      assumption: The application rules for 2027 entry may help assess a later call. Applications closed in October 2026.
+      gap: Check the next call for changes to eligibility and payment terms.
+      sources: *terms
+  - id: doctoral-2027
+    degreeLevel: S3
+    destinationCountry: japan
+    roundId: graduate-2027
+    sourceUrl: *guide
+    pastTerms: *closed

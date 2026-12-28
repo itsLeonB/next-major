@@ -1,0 +1,13 @@
+name: UK government
+website: https://www.gov.uk/guidance/sparck-masters-scholarship
+country: uk
+description: Funds the Spärck AI Scholarship for selected master's courses at UK universities. Participating universities manage their own application processes.
+verification:
+  status: confirmed
+  sourceUrls:
+    - https://www.gov.uk/guidance/sparck-masters-scholarship
+  officialSourceUrls:
+    - https://www.gov.uk/guidance/sparck-masters-scholarship
+  lastCheckedAt: '2026-11-27'
+  lastVerifiedAt: '2026-11-27'
+  lastCheckOutcome: verified

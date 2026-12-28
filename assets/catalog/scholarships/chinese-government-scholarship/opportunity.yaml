@@ -12,7 +12,11 @@ verification:
   sourceUrls:
     - https://id.china-embassy.gov.cn/eng/sgdt/202411/t20241106_11522167.htm
     - https://www.campuschina.org/
-  officialSourceUrls: []
+    - &csu https://intl.csu.edu.cn/info/1143/4045.htm
+    - &pku https://www.isd.pku.edu.cn/en/detail.php?id=819
+    - &embassy https://id.china-embassy.gov.cn/eng/whjy/lxxx/202610/t20261027_12047772.htm
+  officialSourceUrls: [*csu, *pku, *embassy]
+  lastVerifiedAt: 2026-11-29
   lastCheckedAt: 2026-12-03
 levels:
   - S1
@@ -20,5 +24,143 @@ levels:
   - S3
 logo: provider-csc
 funding: Full or partial funding depending on scholarship route
+eligibleUniversities: [uni-ror-00f1zfq44, uni-peking-university]
 eligibleUniversitiesComplete: false
 applicationMethod: unknown
+studyOptions:
+  - id: csu-silk-road-masters
+    roundId: csu-silk-road-2027
+    routeId: type-b
+    degreeLevel: S2
+    destinationCountry: china
+    subject: Computer Science
+    teachingLanguage: English
+    sourceUrl: *csu
+    findings:
+      degreeLevel: &silk
+        result: pass
+        confidence: confirmed
+        sources: &notice
+          - { url: *csu, checkedAt: 2026-11-23 }
+      destinationCountry: *silk
+      subject:
+        result: pass
+        confidence: assumed
+        assumption: CSU lists Computer Science and Technology for a call covering master’s and doctoral study.
+        gap: Confirm a master’s place in this field. The notice groups both levels.
+        sources: *notice
+      teachingLanguage:
+        result: pass
+        confidence: assumed
+        assumption: CSU lists English alongside Chinese for Computer Science and Technology.
+        gap: Check that the English option applies at master’s level and whether the department requires Chinese.
+        sources: *notice
+      nationality:
+        countries: [pakistan, bangladesh, nigeria, yemen, ethiopia, afghanistan, indonesia, turkmenistan, tanzania, russia]
+        result: pass
+        confidence: confirmed
+        sources: *notice
+      residence:
+        result: pass
+        confidence: assumed
+        rule: CSU lists target countries but no residence condition.
+        assumption: The online route appears to depend on nationality rather than current residence.
+        gap: Check with CSU if applying outside the country of citizenship.
+        sources: *notice
+      attendance:
+        result: pass
+        confidence: assumed
+        steps:
+          - { name: Supervisor acceptance, presence: remote }
+          - { name: CSU and CSC submissions and fee payment, presence: remote }
+        assumption: Both systems and the payment platform work online. CSU specifies no in-person supervisor meeting.
+        gap: Confirm remote acceptance and payment access with CSU.
+        sources: *notice
+      noPriorTies:
+        result: pass
+        confidence: confirmed
+        rule: The target list includes Indonesia. Applicants can qualify with language tests instead of prior study abroad.
+        sources: *notice
+      fullFunding:
+        confidence: unknown
+        gap: CSU covers tuition, campus housing and medical insurance. The notice gives no allowance amount or duration to compare with Changsha living costs. Check the CNY 500 fee and any language preparation year separately.
+        sources: *notice
+      noDeparture:
+        confidence: assumed
+        result: pass
+        terms: checked-silence
+        assumption: The CSU Silk Road notice sets no duty to leave after graduation.
+        gap: Check the signed CSC terms for this route. The notice does not establish work rights.
+        sources: *notice
+  - id: pku-type-b-masters
+    roundId: pku-graduate-2026
+    routeId: type-b
+    degreeLevel: S2
+    destinationCountry: china
+    sourceUrl: *pku
+    pastTerms:
+      year: 2026
+      assumption: The 2026 PKU scholarship call is the latest dated application process found for this route.
+      gap: The 2027 prospectus is not a new scholarship deadline.
+      sources: &pkuTerms
+        - { url: *pku, checkedAt: 2026-11-29 }
+        - { url: https://isd.pku.edu.cn/en/detail.php?id=731, checkedAt: 2026-11-29 }
+    findings:
+      degreeLevel: &graduate
+        result: pass
+        confidence: confirmed
+        sources: *pkuTerms
+      destinationCountry: *graduate
+      nationality:
+        countries: [indonesia]
+        result: pass
+        confidence: confirmed
+        sources: *pkuTerms
+      noPriorTies:
+        rule: The 2026 international admission terms allow non-Chinese citizens without prior ties to a third country.
+        result: pass
+        confidence: confirmed
+        sources: *pkuTerms
+      attendance:
+        confidence: unknown
+        gap: Both scholarship applications use online systems. Confirm interview location and overseas degree authentication before assuming remote access.
+        sources: *pkuTerms
+      fullFunding:
+        confidence: unknown
+        gap: PKU offers full or partial tuition, housing, insurance and a living stipend. The waiver size and current stipend are unknown. The 2027 English computer science guide also lists Type B but does not guarantee full coverage.
+        sources:
+          - { url: *pku, checkedAt: 2026-11-29 }
+          - { url: https://isd.pku.edu.cn/en/detail.php?id=839, checkedAt: 2026-11-29 }
+          - { url: https://isd.pku.edu.cn/en/detail.php?id=857, checkedAt: 2026-11-29 }
+      noDeparture:
+        confidence: unknown
+        gap: The CSC manual requires departure from China within a prescribed period, not necessarily return home. It gives no period in this clause. Confirm whether it governs PKU Type B and whether a change of status affects this duty.
+        sources:
+          - { url: https://cwc.sisu.edu.cn/__local/2/D5/08/2822E65D0D2093F49A609C3D531_E6A9FE2E_96826.pdf, checkedAt: 2026-11-29 }
+          - { url: *pku, checkedAt: 2026-11-29 }
+  - id: indonesia-embassy-masters
+    roundId: indonesia-2027
+    routeId: type-a
+    degreeLevel: S2
+    destinationCountry: china
+    sourceUrl: *embassy
+    findings:
+      degreeLevel: &bilateral
+        result: pass
+        confidence: confirmed
+        sources: &call
+          - { url: *embassy, checkedAt: 2026-11-23 }
+      destinationCountry: *bilateral
+      nationality:
+        countries: [indonesia]
+        result: pass
+        confidence: confirmed
+        sources: *call
+      attendance:
+        confidence: unknown
+        gap: The embassy accepts online applications. Check the host university’s pre-admission steps separately.
+        sources: *call
+      fullFunding:
+        confidence: unknown
+        gap: The embassy calls this a full scholarship but excludes international travel. Verify the host, allowance and local costs before relying on coverage.
+        sources: *call

@@ -33,7 +33,8 @@ for (const project of ['public', 'features']) test(project + ' config never load
   expect(result.exitCode, new TextDecoder().decode(result.stderr)).toBe(0);
 });
 test('isolated runner accepts only bounded test filters and a single port', () => {
-  expect(parseArgs(['--port', '4409', 'tests/login-focus-policy.spec.ts', '--grep', 'touch', '--project=public'])).toEqual({ port: 4409, playwright: ['tests/login-focus-policy.spec.ts', '--grep', 'touch', '--project=public'] });
+  expect(parseArgs(['--port', '4409', 'tests/login-focus-policy.spec.ts', '--grep', 'touch', '--project=public'])).toEqual({ port: 4409, files: ['tests/login-focus-policy.spec.ts'], playwright: ['tests/login-focus-policy.spec.ts', '--grep', 'touch', '--project=public'] });
+  expect(parseArgs(['--grep', 'home.spec.ts', 'tests/scholarship-transfer.spec.ts:8']).files).toEqual(['tests/scholarship-transfer.spec.ts']);
   expect(parseArgs(['--update-snapshots', 'tests/calendar.spec.ts']).playwright).toEqual(['--update-snapshots', 'tests/calendar.spec.ts']);
   for (const arg of ['--suite', '--red', '--update-snapshots=all', '--retries=1', '--timeout=60000', '--workers=8', '--config=other.ts', '--repeat-each=2']) expect(() => parseArgs([arg])).toThrow();
   for (const port of ['0', '65535', '4409.5', 'invalid']) expect(() => parseArgs(['--port', port])).toThrow();

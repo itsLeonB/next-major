@@ -1,0 +1,13 @@
+name: Hong Kong Research Grants Council
+website: https://cerg1.ugc.edu.hk/hkpfs/index.html
+country: hongkong
+description: Established the Hong Kong PhD Fellowship Scheme for new full-time PhD students at eight Hong Kong universities. The Council is not a host University.
+verification:
+  status: confirmed
+  sourceUrls:
+    - https://cerg1.ugc.edu.hk/hkpfs/index.html
+  officialSourceUrls:
+    - https://cerg1.ugc.edu.hk/hkpfs/index.html
+  lastCheckedAt: 2026-12-10
+  lastVerifiedAt: 2026-12-10
+  lastCheckOutcome: verified

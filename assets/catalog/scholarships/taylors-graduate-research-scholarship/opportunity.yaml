@@ -1,0 +1,72 @@
+name: Taylor’s Graduate Research Scholarship
+primaryProvider: uni-ror-0498pcx51
+levels: [S2, S3]
+destinations: [malaysia]
+destinationsComplete: true
+eligibleUniversities: [uni-ror-0498pcx51]
+eligibleUniversitiesComplete: true
+website: &terms https://university.taylors.edu.my/content/dam/taylorsrevamp/university/study/scholarships-and-financial-aid/postgraduate-studies/files/brochures/taylors-scholarships-bursaries-PG-brochure-2027-v17112026.pdf
+description: For 2027 full-time research degrees, submit a research proposal or statement and attend an interview if shortlisted. A master’s requires a recognised bachelor’s degree with CGPA 3.00, one accepted research output before graduation and two hours of professional development each week. PhD students need two outputs and four hours each week. Graduates must give Taylor’s Education Group first choice of employment for two years unless the faculty waives this right. This does not establish a departure rule.
+funding: Full tuition and RM2,000 monthly for up to 24 months for a master’s, or RM3,000 monthly for up to 36 months for a PhD. Research support needs approval and cannot fund living costs. The caps are RM5,000 and RM10,000 respectively.
+applicationMethod: unknown
+verification:
+  status: confirmed
+  sourceUrls:
+    - *terms
+    - &costs https://university.taylors.edu.my/en/student-life/news/2026/living-the-dream-cost-guide-for-indian-students-at-taylors.html
+    - &fees https://university.taylors.edu.my/content/dam/taylorsrevamp/university/study/scholarships-and-financial-aid/fees-schedule/postgraduate-general/taylors-fees-schedule-pg-master-research-usd.pdf
+    - &admission https://university.taylors.edu.my/en/study/how-to-apply/postgraduate-admission.html
+  officialSourceUrls: [*terms, *costs, *fees, *admission]
+  lastCheckedAt: 2026-12-16
+studyOptions:
+  - id: research-masters-2027
+    degreeLevel: S2
+    destinationCountry: malaysia
+    studyMode: research
+    sourceUrl: *terms
+    findings:
+      degreeLevel: &study
+        confidence: confirmed
+        result: pass
+        sources: &rules [{ url: *terms, checkedAt: 2026-12-15 }]
+      destinationCountry: *study
+      studyMode: *study
+      noDeparture:
+        confidence: unknown
+        gap: Check the award letter for departure terms and the faculty waiver.
+        sources: *rules
+      fullFunding:
+        confidence: confirmed
+        result: fail
+        sources:
+          - { url: *terms, checkedAt: 2026-12-15 }
+          - { url: *fees, checkedAt: 2026-12-15 }
+          - { url: *costs, checkedAt: 2026-12-16 }
+          - { url: *admission, checkedAt: 2026-12-16 }
+        assessment:
+          place: Subang Jaya, Malaysia
+          period: 2027 international master’s, illustrative 24 months
+          currency: MYR
+          stipend: 48000
+          tuition: 38100
+          tuitionWaiver: 38100
+          mandatoryFees: 5400
+          taxes: 168
+          housing: 16800
+          livingExcludingHousing: 26400
+          limits: >-
+            The RM768 shortfall assumes 24 gross payments and the January 2026 low estimate of RM1,800 monthly, including RM700 rent.
+            February and April schedules list RM2,800 enrolment plus 6% tax and RM2,600 visa fees. The admissions page’s RM2,625 overlaps these charges.
+            The award excludes these fees and the RM3,000 deposit, which may be refundable and is outside this budget.
+            Lower costs or different award letter terms could change the result. Payment timing and stipend tax remain unknown.
+  - id: phd-2027
+    degreeLevel: S3
+    destinationCountry: malaysia
+    sourceUrl: *terms
+    findings:
+      degreeLevel: *study
+      destinationCountry: *study
+      fullFunding:
+        confidence: unknown
+        gap: No PhD cost comparison for this award.
+        sources: *rules

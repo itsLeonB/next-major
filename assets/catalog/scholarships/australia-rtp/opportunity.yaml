@@ -1,0 +1,114 @@
+name: Research Training Program (RTP)
+primaryProvider: australian-government
+levels: [S2, S3]
+destinations: [australia]
+destinationsComplete: true
+eligibleUniversities: [uni-university-new-south-wales-unsw-sydney]
+eligibleUniversitiesComplete: false
+website: &award https://www.education.gov.au/research-block-grants/research-training-program
+description: Apply directly to a participating institution for an accredited research master’s or doctorate. Coursework master’s degrees do not qualify. Institutions set deadlines and select recipients. The grant list does not guarantee international places.
+funding: Institutions can offer a tuition offset, stipend or allowances separately or together. The 2027 full-time stipend range is AUD 35,550–55,537. Research master’s support lasts up to two years full-time or four part-time.
+applicationMethod: unknown
+verification:
+  status: confirmed
+  sourceUrls: &sources
+    - *award
+    - https://www.education.gov.au/research-block-grants/higher-education-providers-eligible-research-block-grants
+    - &faq https://www.education.gov.au/research-block-grants/research-training-program/research-training-program-frequently-asked-questions-students
+    - &unsw https://www.unsw.edu.au/research/hdr/scholarships
+  officialSourceUrls: *sources
+  lastCheckedAt: 2026-11-08
+  lastVerifiedAt: 2026-11-08
+studyOptions:
+  - id: unsw-international-research
+    roundId: unsw-international-2027
+    routeId: unsw
+    degreeLevel: S2
+    destinationCountry: australia
+    studyMode: research
+    subject: Computer Science
+    teachingLanguage: English
+    sourceUrl: *unsw
+    findings:
+      degreeLevel: &research
+        result: pass
+        confidence: confirmed
+        sources: &rules
+          - { url: *faq, checkedAt: 2026-11-08 }
+          - { url: *unsw, checkedAt: 2026-11-08 }
+      destinationCountry: *research
+      studyMode: *research
+      subject:
+        result: pass
+        confidence: assumed
+        assumption: UNSW lists a Computer Science and Engineering MPhil. Its research policy covers MPhil study and links international tuition offsets to RTP stipends.
+        gap: Only the handbook title was available. Confirm COMPFR eligibility for 2027.
+        sources: &field
+          - { url: https://www.handbook.unsw.edu.au/research/specialisations/2026/COMPFR, checkedAt: 2026-11-14 }
+          - { url: &policy https://www.unsw.edu.au/governance/policy/policy-hub/hdrpolicy, checkedAt: 2026-11-14 }
+      teachingLanguage:
+        result: pass
+        confidence: assumed
+        assumption: English is the usual teaching language in Australia.
+        gap: Confirm the language of instruction with UNSW for this MPhil.
+        sources: *field
+      nationality:
+        countries: [indonesia]
+        result: pass
+        confidence: assumed
+        assumption: The scheme accepts overseas students and UNSW lists no Indonesian exclusion.
+        gap: Confirm international status with UNSW.
+        sources: *rules
+      residence:
+        rule: No local residence condition found.
+        result: pass
+        confidence: assumed
+        assumption: UNSW invites international applications without specifying residence.
+        gap: Check offshore application rules with UNSW.
+        sources: *rules
+      noPriorTies:
+        rule: International research applicants can compete.
+        result: pass
+        confidence: assumed
+        assumption: The international terms list no need for prior ties outside Indonesia.
+        gap: Check school and project conditions.
+        sources: *rules
+      attendance:
+        result: pass
+        confidence: assumed
+        steps:
+          - { name: Supervisor interview, presence: remote }
+          - { name: Application portal, presence: remote }
+        assumption: UNSW accepts online applications from international students and specifies no interview location.
+        gap: Ask the supervisor to confirm a remote interview before applying.
+        sources:
+          - { url: https://www.unsw.edu.au/research/hdr/application, checkedAt: 2026-11-08 }
+      noDeparture:
+        terms: checked-silence
+        result: pass
+        confidence: assumed
+        assumption: The Commonwealth rules end support at completion. Neither those rules nor UNSW policy requires departure in the sections checked.
+        gap: Check the individual offer and project terms. This does not establish work rights.
+        sources:
+          - { url: https://www.legislation.gov.au/F2025L01474/asmade/2025-12-02/text/original/epub/OEBPS/document_1/document_1.html, checkedAt: 2026-11-16 }
+          - { url: *policy, checkedAt: 2026-11-16 }
+      fullFunding:
+        result: pass
+        confidence: assumed
+        assumption: With tuition covered, the 2027 stipend exceeds the low end of UNSW’s Sydney share house estimate (AUD 590 per week including AUD 290 rent).
+        gap: At AUD 780 per week, costs reach AUD 40,560 before fees. Confirm rent, taxes, service fees and the tuition offset.
+        sources:
+          - { url: *unsw, checkedAt: 2026-11-08 }
+          - { url: https://www.unsw.edu.au/study/how-to-apply/fees, checkedAt: 2026-11-14 }
+        assessment:
+          place: UNSW Sydney
+          period: 52 weeks at the 2027 stipend rate using estimates checked in November 2026
+          currency: AUD
+          stipend: 39991
+          tuition: 0
+          tuitionWaiver: 0
+          housing: 15080
+          livingExcludingHousing: 15600
+          taxes: 0
+          mandatoryFees: 0
+          limits: Net tuition after the scholarship, not the advertised fee. Assumes no deductions or extra fees. The guide quotes a 2025 service fee cap of AUD 365, not a 2027 charge. Excludes moving costs and application expenses.

@@ -1,0 +1,38 @@
+name: Estimated Award
+primaryProvider: example-college
+levels: [S2]
+destinations: [uk]
+website: https://college.example/estimated-award
+description: Graduate support in London.
+funding: Study stipend
+applicationMethod: separate-application
+verification: { status: unconfirmed, sourceUrls: [https://college.example/estimated-award] }
+sharedFindings:
+  nationality: { countries: [indonesia], result: pass, confidence: confirmed, sources: &rules [{ url: https://college.example/estimated-award, checkedAt: 2025-05-01 }] }
+  residence: { rule: No legal residence required., result: pass, confidence: confirmed, sources: *rules }
+  attendance: { steps: [{ name: Application, presence: remote }], result: pass, confidence: confirmed, sources: *rules }
+  degreeLevel: { result: pass, confidence: confirmed, sources: [{ url: https://college.example/levels, checkedAt: 2025-02-10 }] }
+  fullFunding:
+    result: pass
+    confidence: assumed
+    assumption: Shared housing is available.
+    gap: Room allocation is pending.
+    sources:
+      - { url: https://college.example/estimated-award, checkedAt: 2025-05-01 }
+      - { url: https://budget.example/london, checkedAt: 2025-05-02 }
+    assessment:
+      place: London
+      period: September 2025 to August 2026
+      currency: GBP
+      stipend: 16000
+      tuitionWaiver: 0
+      taxes: 500
+      tuition: 0
+      mandatoryFees: 500
+      housing: 9000
+      livingExcludingHousing: 6000
+      limits: Travel and dependants excluded.
+studyOptions:
+  - id: estimated
+    degreeLevel: S2
+    destinationCountry: uk

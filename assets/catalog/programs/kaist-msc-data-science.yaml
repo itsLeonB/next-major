@@ -1,0 +1,14 @@
+name: Master of Science in Data Science
+universities: [uni-kaist]
+level: S2
+subjects: [Data Science]
+teachingLanguages: [English]
+studyLocations: [korea]
+verification:
+  status: confirmed
+  sourceUrls: &sources
+    - https://ise.kaist.ac.kr/gsds-masters
+    - https://www.studyinkorea.go.kr/cmm/fms/FileDown.do?atchFileId=FILE_000000000532934&fileSn=4
+  officialSourceUrls: *sources
+  lastCheckedAt: 2026-11-16
+  lastVerifiedAt: 2026-11-16

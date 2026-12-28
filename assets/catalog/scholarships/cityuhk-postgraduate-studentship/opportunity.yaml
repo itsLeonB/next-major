@@ -1,0 +1,115 @@
+name: CityUHK Postgraduate Studentship
+primaryProvider: uni-city-university-hong-kong-cityuhk
+levels: [S2]
+destinations: [hongkong]
+destinationsComplete: true
+eligibleUniversities: [uni-city-university-hong-kong-cityuhk]
+eligibleUniversitiesComplete: true
+website: &department https://www.cb.cityu.edu.hk/ef/programmes/economics/phd/
+description: CityUHK considers eligible new full-time research students in government-funded places on merit during admission. Self-financing places do not qualify. MPhil applicants need relevant first- or second-class honours or equivalent. Computing and Engineering generally require IELTS 6.5 or TOEFL iBT 79 when proof is required. Departments can set higher thresholds.
+funding: The 2025/26 basic rate was HKD 19,100 per month, up from HKD 18,700 in 2024/25. This is not a tuition waiver. Annual renewal depends on progress, coursework and assigned duties, normally up to ten hours a week on average. Paid employment requires approval.
+applicationMethod: automatic-consideration
+verification:
+  status: confirmed
+  sourceUrls:
+    - *department
+    - &handbook https://www.timeshighereducation.com/cms-academic/sites/default/files/institution_downloads/2025-06/CityUHK%20Admissions%20Handbook%20%28Research%20Degree%20Programmes%29.pdf
+  officialSourceUrls: [*department]
+  lastCheckedAt: 2026-12-09
+  lastVerifiedAt: 2026-12-09
+studyOptions:
+  - id: government-funded-mphil
+    degreeLevel: S2
+    destinationCountry: hongkong
+    studyMode: research
+    subject: Computer Science
+    teachingLanguage: English
+    sourceUrl: *handbook
+    pastTerms:
+      year: 2025
+      assumption: The 2025 entry handbook and 2025/26 basic rate are the latest terms found together for this MPhil estimate.
+      gap: Check the new intake, deadline and rate. CityUHK reviews rates each September.
+      sources: &terms
+        - { url: *handbook, checkedAt: 2026-12-09 }
+        - { url: *department, checkedAt: 2026-12-09 }
+    findings:
+      degreeLevel: &mphil
+        result: pass
+        confidence: confirmed
+        sources: *terms
+      destinationCountry: *mphil
+      studyMode: *mphil
+      subject:
+        result: pass
+        confidence: assumed
+        assumption: CityUHK offers computer science research and lists no subject exclusion for the studentship.
+        gap: Verify a government-funded MPhil place in the department.
+        sources:
+          - { url: *handbook, checkedAt: 2026-12-09 }
+          - { url: https://www.cityu.edu.hk/pg/research-degree-programmes/research-areas, checkedAt: 2026-12-09 }
+      teachingLanguage:
+        result: pass
+        confidence: assumed
+        assumption: The English proficiency rules and interview assessment support study in English.
+        gap: Confirm the language of teaching and supervision with the department.
+        sources: *terms
+      nationality:
+        countries: [indonesia]
+        result: pass
+        confidence: assumed
+        assumption: The handbook ties selection to merit and a government-funded place, with no nationality exclusion found.
+        gap: Check Indonesian access to the department’s quota.
+        sources: *terms
+      residence:
+        rule: No prior residence condition found.
+        result: pass
+        confidence: assumed
+        assumption: CityUHK accepts online applications and lists no residence test for the studentship.
+        gap: Check whether the funded place has local eligibility rules.
+        sources: *terms
+      noPriorTies:
+        rule: A relevant honours degree or equivalent is required.
+        result: pass
+        confidence: assumed
+        assumption: The handbook does not require study abroad or other prior foreign ties.
+        gap: Confirm qualification equivalence with the department.
+        sources: *terms
+      attendance:
+        result: pass
+        confidence: assumed
+        steps:
+          - { name: Admission application, presence: remote }
+          - { name: Shortlist interview, presence: remote }
+        assumption: Applications use an online system and the interview rule names no mandatory location.
+        gap: Confirm remote interview access. CityUHK does not specify the format.
+        sources: *terms
+      noDeparture:
+        terms: checked-silence
+        result: pass
+        confidence: assumed
+        assumption: The handbook describes academic duties but sets no requirement to leave after study in the terms checked.
+        gap: Check the award letter. Immigration and work rules are separate.
+        sources: *terms
+      fullFunding:
+        result: pass
+        confidence: assumed
+        assumption: Twelve monthly payments at the historical gross rate exceed estimated tuition and living costs with shared housing at HKD 5,500–9,000 per month.
+        gap: Confirm rent and net pay. At HKD 15,000 monthly rent in the MBA guide, costs exceed the stipend by HKD 55,392. That guide does not specify room type.
+        sources:
+          - { url: *department, checkedAt: 2026-12-09 }
+          - { url: https://www.ds.cityu.edu.hk/programmes/postgraduate-programmes/phd-programme-data-science, checkedAt: 2026-12-09 }
+          - { url: https://youhousehk.com/schools/en/cityu, checkedAt: 2026-12-09 }
+          - { url: https://mba.cb.cityu.edu.hk/admissions/information-for-non-local-applicants, checkedAt: 2026-12-09 }
+          - { url: https://www.cityu.edu.hk/sro/StudentHousing/mos/RPG_new_faq_2026.pdf, checkedAt: 2026-12-09 }
+        assessment:
+          place: CityUHK, Hong Kong
+          period: 12 months using the 2025/26 stipend and 2026/27 cost estimates
+          currency: HKD
+          stipend: 229200
+          tuition: 46992
+          tuitionWaiver: 0
+          housing: 108000
+          livingExcludingHousing: 57600
+          taxes: 0
+          mandatoryFees: 0
+          limits: Uses the upper shared-room estimate and HKD 4,800 monthly from the College of Business exchange fact sheet as a proxy. No guaranteed hall place. Excludes taxes, deposits, utilities and extra fees. Renewal for year two is conditional.

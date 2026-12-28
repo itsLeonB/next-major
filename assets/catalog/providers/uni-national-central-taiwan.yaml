@@ -1,0 +1,16 @@
+name: National Central University
+website: https://www.ncu.edu.tw/
+country: taiwan
+description: University in Taiwan whose School of Management offers graduate study, including an International MBA.
+verification:
+  status: confirmed
+  sourceUrls:
+    - https://www.ncu.edu.tw/
+    - https://imba.mgt.ncu.edu.tw/en/about
+  officialSourceUrls:
+    - https://www.ncu.edu.tw/
+    - https://imba.mgt.ncu.edu.tw/en/about
+  lastCheckedAt: '2026-12-03'
+  lastVerifiedAt: '2026-12-03'
+  lastCheckOutcome: verified
+university: {}

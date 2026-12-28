@@ -1,0 +1,52 @@
+name: Nanyang Global Citizen Scholarship
+primaryProvider: ntu-university
+levels: [S2]
+destinations: [singapore]
+destinationsComplete: true
+eligibleUniversities: [ntu-university]
+eligibleUniversitiesComplete: true
+eligibleFields: [Nanyang MBA]
+website: &award https://www.ntu.edu.sg/business/admissions/graduate-studies/nanyang-mba/admissions/scholarships
+description: NTU requires more than one year of work or residence in each of at least two countries. Select the scholarship in the online Nanyang MBA application and complete the scholarship essay.
+funding: NTU does not state the amount or benefits for this award.
+applicationMethod: unknown
+verification:
+  status: unconfirmed
+  sourceUrls: &sources [*award]
+  officialSourceUrls: *sources
+  lastCheckedAt: 2026-11-27
+studyOptions:
+  - id: nanyang-mba
+    degreeLevel: S2
+    destinationCountry: singapore
+    subject: Business
+    sourceUrl: *award
+    findings:
+      degreeLevel: &study
+        confidence: confirmed
+        result: pass
+        sources: &terms [{ url: *award, checkedAt: 2026-11-27 }]
+      destinationCountry: *study
+      subject: *study
+      nationality:
+        confidence: confirmed
+        result: pass
+        countries: []
+        sources: *terms
+      noPriorTies:
+        confidence: confirmed
+        result: fail
+        rule: Applicants must have lived or worked in at least two countries for more than one year each. At least one must be outside Indonesia.
+        sources: *terms
+      attendance:
+        confidence: unknown
+        gap: The form and essay are online. Check whether any other selection step requires travel.
+        sources: *terms
+      fullFunding:
+        confidence: unknown
+        gap: Check the award amount and duration against tuition, housing and other living costs in Singapore for the same period.
+        sources: *terms
+      noDeparture:
+        confidence: unknown
+        gap: Check whether the scholarship terms require leaving Singapore after study.
+        sources: *terms

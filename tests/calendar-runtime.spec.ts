@@ -1,7 +1,6 @@
 import { expect } from '@playwright/test';
 import { decodeServerFnRequest, encodeServerFnRequest } from './fixtures/server-fn-request';
 import { test } from './fixtures/public/fixtures';
-import calendar from '../docs/research/catalog-archive/calendar_events.json' with { type: 'json' };
 import { retryAfterRestore } from './fixtures/public-recovery';
 
 
@@ -30,7 +29,7 @@ test('Calendar reads the versioned public schedule through a validated GET serve
   expect(rejected).toContain('unrecognized_keys'); expect(rejected).toContain('language'); expect(rejected).not.toContain(marker);
   await page.getByLabel('Year', { exact: true }).selectOption('2026');
   await page.getByLabel('Month', { exact: true }).selectOption('7');
-  await expect(page.getByRole('article', { name: calendar[0]!.title.en, exact: true })).toContainText(marker);
+  await expect(page.getByRole('article', { name: 'LPDP — second-round applications', exact: true })).toContainText(marker);
 });
 
 test('Opportunity entry resolves a no-record name from the static Catalog', async ({ page }) => {
@@ -96,7 +95,7 @@ for (const timezoneId of ['Pacific/Kiritimati','America/Los_Angeles']) {
       const picker = page.getByLabel('Choose a date', { exact: true });
       await picker.fill('2026-07-31');
       await expect(picker).toHaveValue('2026-07-31');
-      await expect(page.getByRole('article', { name: calendar[0]!.title.en, exact: true })).toContainText('30 Jun 2026 – 31 Jul 2026');
+      await expect(page.getByRole('article', { name: 'LPDP — second-round applications', exact: true })).toContainText('30 Jun 2026 – 31 Jul 2026');
       await page.getByRole('button', { name: 'Show full month', exact: true }).click();
       await page.getByRole('button', { name: 'This month', exact: true }).click();
       await expect(page.getByLabel('Month', { exact: true })).toHaveValue(timezoneId === 'Pacific/Kiritimati' ? '7' : '6');

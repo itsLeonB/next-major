@@ -1,0 +1,16 @@
+name: France Excellence IFI 2025
+officialExistenceSources:
+  - https://www.indonesie.campusfrance.org/fr/campagne-d-inscription-ouverte-pour-les-bourses-france-excellence-2025
+verification:
+  status: confirmed
+  sourceUrls: &sources
+    - https://www.indonesie.campusfrance.org/fr/campagne-d-inscription-ouverte-pour-les-bourses-france-excellence-2025
+  officialSourceUrls: *sources
+  lastCheckedAt: 2026-11-26
+  lastVerifiedAt: 2026-11-26
+applicationWindow: { opens: 2025-04-01, closes: 2025-05-05 }
+eligibility: Indonesian citizens aged 30 or younger with a bachelor’s degree, strong academic results and admission to a French public or private institution under MESRI for 2025/26. No other scholarship.
+selectionProcess: Apply online to IFI with proof of language skills. Document review and interviews started from 26 May.
+milestones:
+  - { name: Admission letter deadline, date: 2025-05-19 }
+  - { name: Scheduled results, date: 2025-06-06 }

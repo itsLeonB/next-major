@@ -1,0 +1,13 @@
+name: Ministry of Foreign Affairs of Romania
+website: https://scholarships.studyinromania.gov.ro
+country: romania
+description: Romanian government ministry offering scholarships to non-EU citizens with the Ministry of Education and Research under Government Decision no. 288/1993. Uses the official Study in Romania scholarship portal; not a host University.
+verification:
+  status: confirmed
+  sourceUrls:
+    - https://scholarships.studyinromania.gov.ro/scholarship-about
+    - https://studyinromania.gov.ro/scholarships
+  officialSourceUrls:
+    - https://scholarships.studyinromania.gov.ro/scholarship-about
+    - https://studyinromania.gov.ro/scholarships
+  lastCheckedAt: 2026-11-12

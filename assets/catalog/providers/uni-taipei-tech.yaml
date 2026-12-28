@@ -1,0 +1,17 @@
+name: National Taipei University of Technology
+website: https://oia.ntut.edu.tw/p/412-1032-13793.php?Lang=en
+country: taiwan
+description: Hosts graduate study and selects recipients of its International Graduate Student Scholarship through admission and renewal review.
+university: {}
+verification:
+  status: confirmed
+  sourceUrls:
+    - https://oia.ntut.edu.tw/var/file/32/1032/img/Guidelines_for_NTUT_International_Graduate_Student_Scholarship_Post2025R.pdf
+    - https://oia.ntut.edu.tw/p/412-1032-13793.php?Lang=en
+    - https://oia.ntut.edu.tw/p/412-1032-13820.php?Lang=en
+  officialSourceUrls:
+    - https://oia.ntut.edu.tw/var/file/32/1032/img/Guidelines_for_NTUT_International_Graduate_Student_Scholarship_Post2025R.pdf
+    - https://oia.ntut.edu.tw/p/412-1032-13793.php?Lang=en
+    - https://oia.ntut.edu.tw/p/412-1032-13820.php?Lang=en
+  lastCheckedAt: 2026-11-23
+  lastVerifiedAt: 2026-11-23

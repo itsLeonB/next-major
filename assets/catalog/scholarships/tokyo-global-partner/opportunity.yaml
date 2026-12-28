@@ -1,0 +1,105 @@
+name: Tokyo Global Partner Scholarship Program
+primaryProvider: tokyo-metropolitan-government
+additionalProviders: [uni-tokyo-metropolitan]
+destinations: [japan]
+destinationsComplete: true
+description: Tokyo Metropolitan University runs this graduate scholarship subject to Tokyo budget approval. Apply through the graduate school. Systems Design lists Computer Science but the supervisor and laboratory determine whether study in English is possible.
+website: &site https://www.ic.tmu.ac.jp/tokyogp/en/index.html
+verification:
+  status: confirmed
+  sourceUrls: &urls
+    - *site
+    - &general https://www.ic.tmu.ac.jp/tokyogp/en/file/application_guidelines.pdf?260715=
+    - &school https://www.sd.tmu.ac.jp/assets/files/download/nyushi/2027-4gp/01-2_Tokyo_Global_Partner_Scholarship_Program_en_2027_4.pdf
+  officialSourceUrls: *urls
+  lastCheckedAt: 2026-12-08
+  lastVerifiedAt: 2026-12-08
+levels: [S2, S3]
+funding: Examination, admission and tuition fees waived. JPY 150,000 monthly for up to two consecutive years for a master's or three for a doctorate. Conditional economy flights exclude local transfers. Students pay rent and meals.
+eligibleUniversities: [uni-tokyo-metropolitan]
+eligibleUniversitiesComplete: true
+applicationMethod: separate-application
+eligibleFields:
+  - "TMU field list, not intake-specific — Humanities: Sociology; Social Anthropology; Social Welfare; Psychology; Clinical Psychology; Pedagogy; Language Sciences; Japanese Language Education; Philosophy (Philosophy, Classical Studies); History; Studies of Culture and Representation; Intercultural Studies of Japanese and Asia (Japanese, Chinese); Intercultural Studies of European and American (English, German, French)"
+  - "TMU field list, not intake-specific — Law and Politics: Law; Politics; Law School"
+  - "TMU field list, not intake-specific — Management: Business Administration; Economics; Finance"
+  - "TMU field list, not intake-specific — Science: Mathematical Sciences; Physics; Chemistry; Biological Sciences"
+  - "TMU field list, not intake-specific — Urban Environmental Sciences: Geography; Civil and Environmental Engineering; Architecture and Building Engineering; Applied Chemistry for Environment; Tourism Science; Urban Science and Policy"
+  - "TMU field list, not intake-specific — Systems Design: Computer Science; Electrical Engineering and Computer Science; Mechanical Systems Engineering; Aeronautics and Astronautics; Industrial Art"
+  - "TMU field list, not intake-specific — Human Health Sciences: Nursing Sciences; Physical Therapy; Occupational Therapy; Radiological Sciences; Frontier Health Sciences; Health Promotion Sciences"
+studyOptions:
+  - id: systems-design-masters
+    degreeLevel: S2
+    destinationCountry: japan
+    roundId: april-2027
+    routeId: systems-design
+    sourceUrl: *school
+    pastTerms: &selection
+      year: 2026
+      assumption: The 2026 selection for April 2027 entry provides the latest checked Systems Design terms.
+      gap: Check the next intake and Tokyo budget approval.
+      sources: &rules
+        - { url: *school, checkedAt: 2026-12-08 }
+        - { url: *general, checkedAt: 2026-12-08 }
+    findings: &terms
+      degreeLevel: &confirmed { result: pass, confidence: confirmed, sources: *rules }
+      destinationCountry: *confirmed
+      subject:
+        confidence: unknown
+        gap: TMU lists Computer Science in Systems Design but does not confirm individual fields by degree and intake.
+        sources: [{ url: *site, checkedAt: 2026-12-08 }]
+      teachingLanguage:
+        confidence: unknown
+        gap: Confirm a funded laboratory that offers the full degree in English.
+        sources: [{ url: https://www.tmu.ac.jp/english/education/english-taught_degree_programs.html, checkedAt: 2026-12-08 }]
+      nationality: { countries: [indonesia], result: pass, confidence: confirmed, sources: *rules }
+      residence:
+        confidence: unknown
+        rule: An Indonesian institution can qualify. Japanese citizenship and permanent residence exclude applicants. Student status applies during study.
+        sources: *rules
+        gap: The search does not establish the applicant's legal residence or residence history. Application location and Indonesian citizenship do not prove this condition.
+      attendance:
+        confidence: unknown
+        gap: The school sets the oral exam venue. Email and postal submission do not confirm remote examination or attendance from Indonesia.
+        sources: *rules
+      noPriorTies:
+        result: pass
+        confidence: confirmed
+        rule: Affiliation with a qualifying institution in Indonesia or graduation there less than a year before applying can suffice without prior ties abroad.
+        sources: *rules
+      noDeparture:
+        terms: checked-silence
+        result: pass
+        confidence: assumed
+        assumption: The rules allow career plans in Japan and state no duty to leave. Return airfare alone does not require departure.
+        gap: Check the signed terms and separate work and residence rules.
+        sources: *rules
+      fullFunding:
+        result: pass
+        confidence: assumed
+        assumption: With fees waived, the monthly stipend exceeds JASSO's Tokyo example of JPY 130,000 including rent by JPY 20,000.
+        gap: Confirm actual rent, deductions, other required costs and budget approval. Housing referrals do not guarantee a room.
+        sources:
+          - { url: *general, checkedAt: 2026-12-08 }
+          - { url: https://www.studyinjapan.go.jp/en/assets/pdf/basic_guide_2026_english.pdf, checkedAt: 2026-11-27 }
+          - { url: https://www.studyinjapan.go.jp/en/life/cost-of-living/, checkedAt: 2026-11-27 }
+        assessment:
+          place: Tokyo, Japan
+          period: One funded month at 2026–27 living costs
+          currency: JPY
+          stipend: 150000
+          tuition: 0
+          tuitionWaiver: 0
+          housing: 57000
+          livingExcludingHousing: 73000
+          taxes: 0
+          mandatoryFees: 0
+          limits: Net tuition after exemption. Allocate JASSO's Tokyo rent estimate within the total, not on top of it. Assume no taxes or extra fees. Higher rent can remove the margin.
+  - id: systems-design-doctorate
+    degreeLevel: S3
+    destinationCountry: japan
+    roundId: april-2027
+    routeId: systems-design
+    sourceUrl: *school
+    pastTerms: *selection
+    findings: *terms

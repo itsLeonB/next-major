@@ -42,7 +42,7 @@ test('a Student refines an Oxford Plan, chooses a Round and saves funding separa
   await dialog.getByRole('button', { name: 'Restore', exact: true }).click();
   await expect(notes).toHaveValue('Private Oxford notes');
   await expect(round).toHaveValue('2024');
-  await page.goto('/explore?q=Clarendon');
+  await page.goto('/explore?q=Clarendon&likely=true');
   await page.getByRole('button', { name: 'Save Clarendon Scholarships', exact: true }).click();
   await expect(page.getByRole('button', { name: 'Open plan Clarendon Scholarships' })).toBeVisible();
   await page.goto('/plans');

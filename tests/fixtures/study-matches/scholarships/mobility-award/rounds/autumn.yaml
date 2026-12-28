@@ -1,0 +1,19 @@
+name: Autumn intake
+officialExistenceSources: [https://college.example/autumn]
+verification: { status: unconfirmed, sourceUrls: [https://college.example/autumn] }
+routes:
+  - id: campus
+    name: campus route
+    verification: { status: unconfirmed, sourceUrls: [https://college.example/campus] }
+  - id: partner
+    name: partner route
+    verification: { status: unconfirmed, sourceUrls: [https://college.example/partner] }
+  - id: regional
+    name: regional route
+    verification: { status: unconfirmed, sourceUrls: [https://college.example/regional] }
+  - id: exchange
+    name: exchange route
+    verification: { status: unconfirmed, sourceUrls: [https://college.example/exchange] }
+  - id: local
+    name: local route
+    verification: { status: unconfirmed, sourceUrls: [https://college.example/local] }

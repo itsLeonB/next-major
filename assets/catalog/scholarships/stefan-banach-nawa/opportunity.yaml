@@ -1,0 +1,107 @@
+name: Stefan Banach NAWA Scholarship
+primaryProvider: nawa
+levels: [S2]
+destinations: [poland]
+destinationsComplete: true
+website: &call-page https://nawa.gov.pl/en/students/foreign-students/the-banach-scholarship-programme/call-for-proposals
+description: NAWA and Poland's Ministry of Foreign Affairs support full-time second-cycle study in English or Polish at institutions with a NAWA framework agreement. The 2026 call required direct-entry study from October 2026. Wrocław University of Science and Technology's Applied Computer Science specialisation starts in February 2027, so its course link is held for this call, not treated as funded. The institution list has 113 numbered entries and 112 distinct names, not a list of approved courses. Separate university admission is required. Later calls are unknown.
+funding: The 2026 call exempts tuition at eligible public universities and pays PLN 2,500 monthly for standard study, up to 12 months per academic year, plus one PLN 2,500 travel payment. Private universities set their own fees. A Polish preparatory course may add an academic year. Housing is not a separate benefit; affordability depends on location, taxes and room access.
+applicationMethod: separate-application
+eligibleFields: [Technology]
+eligibleUniversities: [uni-wroclaw-science-technology, uni-ror-039bjqg32]
+eligibleUniversitiesComplete: false
+verification:
+  status: unconfirmed
+  sourceUrls:
+    - *call-page
+    - &call https://nawa.gov.pl/images/Banach/2026/Banach-2026---Call-for-applications-EN.pdf
+    - &faq https://nawa.gov.pl/en/students/foreign-students/the-banach-scholarship-programme/information-for-applicants
+    - &institutions https://nawa.gov.pl/images/Banach/2026/Banach-NAWA---Att.-2.-List-of-universities-2026.pdf
+    - &regulations https://nawa.gov.pl/images/Banach/2025/Att.-1.-NAWA_Regulations-for-natural-persons-2025-ENG.pdf
+    - &wroclaw https://international.uni.wroc.pl/en/admission-full-degree-studies/useful-information-full-degree-students
+    - &warsaw https://welcome.uw.edu.pl/before-you-arrive/living-costs/
+    - &prospectus https://rekrutacja.pwr.edu.pl/wp-content/uploads/2026/04/prospectus_2026_27.pdf
+  officialSourceUrls: [*call-page, *call, *faq, *institutions, *regulations, *wroclaw, *warsaw, *prospectus]
+  lastCheckedAt: 2026-11-27
+sharedFindings:
+  degreeLevel: &study
+    result: pass
+    confidence: confirmed
+    sources: &terms [{ url: *call, checkedAt: 2026-11-27 }, { url: *faq, checkedAt: 2026-11-27 }]
+  destinationCountry: *study
+  subject: *study
+  teachingLanguage: *study
+  nationality:
+    countries: [albania, angola, argentina, armenia, azerbaijan, belarus, bosniaherzegovina, brazil, georgia, india, indonesia, iraq, iran, jordan, kazakhstan, kenya, kosovo, lebanon, mexico, moldova, mongolia, montenegro, nigeria, northmacedonia, palestinianterritories, papuanewguinea, peru, philippines, rwanda, senegal, serbia, tanzania, tunisia, ukraine, uzbekistan, vietnam]
+    result: pass
+    confidence: confirmed
+    sources: *terms
+  residence:
+    rule: The call requires no prior residence abroad; an Indonesian first-cycle degree is allowed.
+    result: pass
+    confidence: confirmed
+    sources: *terms
+  noPriorTies:
+    rule: Indonesian citizens may qualify with a first-cycle degree from Indonesia; no prior foreign tie is required. Polish citizenship and an application for it are excluded.
+    result: pass
+    confidence: confirmed
+    sources: *terms
+  attendance:
+    steps: [{ name: NAWA online application and separate university admission, presence: [indonesia] }]
+    result: pass
+    confidence: assumed
+    assumption: The online application and university contact or admission requirements state no overseas application step, so application from Indonesia is assumed possible.
+    gap: Confirm course-specific admission steps, interviews and document arrangements.
+    sources: *terms
+  noDeparture:
+    terms: checked-silence
+    result: pass
+    confidence: assumed
+    assumption: The call, FAQ and linked 2025 regulations with model agreement state no requirement to return home or leave after study.
+    gap: Check the signed agreement and any university conditions. This finding does not grant residence or work permission.
+    sources: [{ url: *call, checkedAt: 2026-11-27 }, { url: *faq, checkedAt: 2026-11-27 }, { url: *regulations, checkedAt: 2026-11-27 }]
+studyOptions:
+  - id: wroclaw-public-fields-2026
+    roundId: '2026'
+    degreeLevel: S2
+    destinationCountry: poland
+    subject: Technology
+    teachingLanguage: English
+    sourceUrl: *call
+    pastTerms: &past
+      year: 2026
+      assumption: The 2026/27 call is the latest saved evidence for these study terms.
+      gap: Confirm a new call, covered institution and suitable October-entry course. No recurrence or named course approval follows.
+      sources: *terms
+    findings:
+      fullFunding:
+        result: pass
+        confidence: assumed
+        assumption: A public-university tuition exemption and PLN 2,500 monthly may cover the University of Wrocław low-budget estimate of PLN 2,085 including rent, plus PLN 55.80 insurance.
+        gap: Dorm access, potentially old food and insurance figures, taxes and actual course fees remain unknown. This is a city budget proxy, not evidence that Wrocław Tech's February course qualifies.
+        sources: [{ url: *call, checkedAt: 2026-11-27 }, { url: *wroclaw, checkedAt: 2026-11-27 }]
+        assessment:
+          place: Wrocław public-university study, using University of Wrocław costs
+          period: One funded month at the latest saved 2026 rates
+          currency: PLN
+          stipend: 2500
+          tuition: 0
+          tuitionWaiver: 0
+          housing: 870
+          livingExcludingHousing: 1270.8
+          taxes: 0
+          mandatoryFees: 0
+          limits: Public-university tuition exemption gives zero net tuition. Split the PLN 2,085 combined upper low-budget estimate into PLN 870 shared-dorm rent and PLN 1,215 other costs, then add PLN 55.80 insurance once. The source adds a semester transport ticket as if monthly; food and insurance may be dated. Assumes no tax or extra fees and an available dorm. Travel grant is not recurring income. Standard study and at most 12 paid months per year do not guarantee extensions.
+  - id: warsaw-public-fields-2026
+    roundId: '2026'
+    degreeLevel: S2
+    destinationCountry: poland
+    subject: Technology
+    teachingLanguage: English
+    sourceUrl: *call
+    pastTerms: *past
+    findings:
+      fullFunding:
+        confidence: unknown
+        gap: The University of Warsaw estimates PLN 3,000–5,000 monthly including rent, above the PLN 2,500 stipend by PLN 500–2,500. This is a scoped shortfall against an estimate, not proof that all feasible basic budgets fail. Confirm dorm access, necessary costs, taxes and course fees; Wrocław's cheaper estimate cannot establish Warsaw funding.
+        sources: [{ url: *call, checkedAt: 2026-11-27 }, { url: *warsaw, checkedAt: 2026-11-27 }]

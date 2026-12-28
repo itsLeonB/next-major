@@ -1,13 +1,12 @@
 import { expect } from '@playwright/test';
-import { test } from './fixtures/public/fixtures';
-import { listings } from './fixtures/public/catalog';
-const universities = listings.filter(p => p.catalogSummary?.kind === 'university');
-const scholarships = listings.filter(p => p.catalogSummary?.kind === 'scholarship');
+import { catalogReady, test } from './fixtures/public/fixtures';
+import { admissions, scholarships, universities } from './fixtures/public/catalog';
 
 for (const lang of ['en']) {
   for (const pending of [false, true]) {
     test('type selection keeps keyboard focus and announces the result: ' + lang + (pending ? ' while server requests stall' : ''), async ({ page }) => {
       await page.goto('/explore?lang=' + lang);
+      await catalogReady(page);
       let release = () => {};
       const gate = new Promise<void>(resolve => { release = resolve; });
       if (pending) await page.route('**/_serverFn/**', async route => { await gate; await route.continue(); });
@@ -26,8 +25,8 @@ for (const lang of ['en']) {
         const admission = page.getByRole('button', { name: 'Admission', exact: true });
         await expect(admission).toBeFocused();
         await page.keyboard.press('Space');
-        await expect(page.getByRole('article')).toHaveCount(1);
-        await expect(page.getByRole('status')).toHaveText('1 opportunity');
+        await expect(page.getByRole('article')).toHaveCount(Math.min(12, admissions.length));
+        await expect(page.getByRole('status')).toHaveText(`${admissions.length} opportunities`);
         await expect(admission).toBeFocused();
         await page.keyboard.press('ArrowLeft');
         await expect(page.getByRole('button', { name: 'Scholarship', exact: true })).toBeFocused();
@@ -41,6 +40,7 @@ for (const lang of ['en']) {
 
 test('a local filter does not take focus back from another control', async ({ page }) => {
   await page.goto('/explore?lang=en');
+  await catalogReady(page);
   let release = () => {};
   const gate = new Promise<void>(resolve => { release = resolve; });
   await page.route('**/_serverFn/**', async route => { await gate; await route.continue(); });

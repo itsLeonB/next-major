@@ -1,0 +1,15 @@
+name: Hong Kong Government
+website: https://www.ugc.edu.hk/eng/ugc/activity/ftss.html
+country: hongkong
+description: Introduced the Hong Kong Future Talents Scholarship Scheme for Advanced Studies. Universities assess applications from eligible local students under the scheme's terms.
+verification:
+  status: confirmed
+  sourceUrls:
+    - https://www.ugc.edu.hk/eng/ugc/activity/ftss.html
+    - https://www.ugc.edu.hk/eng/ugc/activity/ftss/faq.html
+  officialSourceUrls:
+    - https://www.ugc.edu.hk/eng/ugc/activity/ftss.html
+    - https://www.ugc.edu.hk/eng/ugc/activity/ftss/faq.html
+  lastCheckedAt: 2026-12-11
+  lastVerifiedAt: 2026-12-11
+  lastCheckOutcome: verified

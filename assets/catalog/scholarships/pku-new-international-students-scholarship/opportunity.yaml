@@ -1,0 +1,83 @@
+name: Peking University Scholarship for New International Students
+primaryProvider: uni-peking-university
+levels: [S2, S3]
+destinations: [china]
+destinationsComplete: true
+eligibleUniversities: [uni-peking-university]
+eligibleUniversitiesComplete: true
+website: &award https://isd.pku.edu.cn/en/detail.php?id=839
+description: The 2027 graduate prospectus lists this university award separately from Chinese and Beijing government funding. The School of Computer Science names it for admitted students in Changping, including an English track. The 2019 and 2022 exclusions for English-taught programmes applied to earlier calls. The 2027 scholarship deadline is unknown.
+funding: Full or partial tuition, monthly living expenses and medical insurance. The 2019 master’s stipend of CNY 2,500 included housing. It fell CNY 1,800–4,700 short of the 2018/19 Beijing exchange estimate of CNY 3,300–4,200 rent plus CNY 1,000–3,000 other costs per month. This is not a current Changping budget.
+applicationMethod: separate-application
+verification:
+  status: confirmed
+  sourceUrls: &official
+    - *award
+    - &cs https://isd.pku.edu.cn/en/detail.php?id=861
+    - &call https://isd.pku.edu.cn/en/detail.php?id=819
+    - &prior https://isdplus.pku.edu.cn/info/1521/5677.htm
+    - &older https://www.isd.pku.edu.cn/cn/news/detail.php?id=143
+    - &cost https://www.sc-politiche.unifi.it/upload/sub/mobilita-internazionale/Fact%20Sheet%20e%20Info%20Atenei%20Partner/Fact%20Sheet%20PKU%202018-2019_1.pdf
+    - &interview https://cs.pku.edu.cn/info/1175/1889.htm
+    - &rules https://www.isd.pku.edu.cn/en/detail.php?id=525
+  officialSourceUrls: *official
+  lastCheckedAt: 2026-11-29
+  lastVerifiedAt: 2026-11-29
+studyOptions:
+  - id: changping-english-masters
+    roundId: graduate-2027
+    degreeLevel: S2
+    destinationCountry: china
+    subject: Computer Science
+    teachingLanguage: English
+    sourceUrl: *cs
+    findings:
+      degreeLevel: &study
+        result: pass
+        confidence: confirmed
+        sources: &current
+          - { url: *cs, checkedAt: 2026-11-29 }
+          - { url: *award, checkedAt: 2026-11-29 }
+      destinationCountry: *study
+      subject: *study
+      teachingLanguage: *study
+      nationality:
+        countries: [indonesia]
+        result: pass
+        confidence: confirmed
+        sources: *current
+      noPriorTies: &ties
+        result: pass
+        confidence: confirmed
+        rule: Non-Chinese citizens need a valid passport and a recognised degree. China requires authentication of foreign degrees, not a degree or residence in a third country.
+        sources: *current
+      residence: *ties
+      attendance:
+        result: pass
+        confidence: assumed
+        steps:
+          - { name: Online application and mailed documents, presence: remote }
+          - { name: March 2027 interview, presence: remote }
+        assumption: The 2026 award used online applications. The school interviewed online in 2023 and accepts pre-admission documents by mail in 2027.
+        gap: Check the 2027 scholarship process and interview location before relying on remote access.
+        sources:
+          - { url: *call, checkedAt: 2026-11-29 }
+          - { url: *cs, checkedAt: 2026-11-29 }
+          - { url: *interview, checkedAt: 2026-11-29 }
+      noDeparture:
+        terms: checked-silence
+        result: pass
+        confidence: assumed
+        assumption: The university rules, 2026 call and 2027 prospectus state no requirement to leave China after study.
+        gap: Check the award agreement. This does not establish work rights.
+        sources:
+          - { url: *rules, checkedAt: 2026-11-29 }
+          - { url: *call, checkedAt: 2026-11-29 }
+          - { url: *award, checkedAt: 2026-11-29 }
+      fullFunding:
+        confidence: unknown
+        gap: English-track tuition is CNY 150,000 over three years. Check the waiver, current stipend, paid months, deductions and Changping costs. The historical Beijing estimate does not establish coverage or a shortfall here.
+        sources:
+          - { url: *cs, checkedAt: 2026-11-29 }
+          - { url: *prior, checkedAt: 2026-11-29 }
+          - { url: *cost, checkedAt: 2026-11-29 }

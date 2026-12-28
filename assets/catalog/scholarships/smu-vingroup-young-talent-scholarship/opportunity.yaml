@@ -1,0 +1,85 @@
+name: SMU Vingroup Young Talent Scholarship
+primaryProvider: uni-singapore-management
+levels: [S2, S3]
+destinations: [singapore]
+destinationsComplete: true
+eligibleUniversities: [uni-singapore-management]
+eligibleUniversitiesComplete: true
+eligibleFields: [Computing and Information Systems]
+website: &flyer https://masters.smu.edu.sg/sites/masters.smu.edu.sg/files/uploads/flyer-vingroup_young_talent_scholarship-scis.pdf
+description: SMU's School of Computing and Information Systems lists Vingroup funding for full-time admitted or enrolled students of Vietnamese origin with good academic results and a desire to contribute to Vietnam. Its undated flyer expects master's recipients to return to Vietnam within one year and serve an eligible university, research institute or donor company for the years of support received. Doctoral recipients have a two-year return period. The computing admissions page omits the return term; that omission does not override the flyer. Covered master's degrees are Master of IT in Business, Master of Science in Computing and Master of Philosophy in Information Systems. The flyer also names PhD in Information Systems, PhD in Computer Science and Doctor of Engineering. No current call or deadline is confirmed.
+funding: The undated flyer lists full tuition, registration and miscellaneous fees; SGD 1,500 monthly for 12 months a year for at most two years for master's recipients; SGD 3,750 monthly for at most four years for PhD and EngD; SGD 1,500 once for settling and SGD 500 airfare. Computing admissions calls living support partial. Housing and a same-period living budget remain unassessed; full financial support wording does not establish Full Funding.
+applicationMethod: unknown
+verification:
+  status: unconfirmed
+  sourceUrls: &urls
+    - *flyer
+    - &admission https://computing.smu.edu.sg/mscomputing/admissions-fees-scholarships
+  officialSourceUrls: *urls
+  lastCheckedAt: 2026-11-27
+sharedFindings:
+  degreeLevel: &confirmed
+    result: pass
+    confidence: confirmed
+    sources: &evidence [{ url: *flyer, checkedAt: 2026-11-27 }]
+  destinationCountry: *confirmed
+  subject: *confirmed
+  teachingLanguage:
+    confidence: unknown
+    gap: The saved screening did not verify instruction language for the covered degrees. English degree names alone are not a language finding.
+    sources: *evidence
+  nationality:
+    confidence: unknown
+    gap: Vietnamese origin is explicit, but the flyer does not define citizenship or establish other nationality routes.
+    sources: *evidence
+  noPriorTies:
+    result: fail
+    confidence: confirmed
+    rule: The SCIS flyer requires Vietnamese origin. Indonesian citizenship alone without that foreign qualifying tie does not qualify for this scoped offer. Other routes remain unverified.
+    sources: *evidence
+  attendance:
+    confidence: unknown
+    gap: Admission, application and interview location requirements were not screened after the return failure.
+    sources: *evidence
+  noDeparture:
+    terms: deferred
+    result: fail
+    confidence: confirmed
+    sources: *evidence
+  fullFunding:
+    confidence: unknown
+    gap: The flyer states full financial support and lists fees and SGD 1,500 monthly for master's students, while computing admissions describes living support as partial. No same-period housing and living budget was checked. Keep both descriptions; neither an adequacy finding nor an award-wide shortfall follows without the budget. Do not add a separate award or count rent twice. Check current amounts, taxes, payment duration and which housing costs the stipend must pay.
+    sources:
+      - { url: *flyer, checkedAt: 2026-11-27 }
+      - { url: *admission, checkedAt: 2026-11-27 }
+studyOptions:
+  - id: master-it-business
+    degreeLevel: S2
+    destinationCountry: singapore
+    subject: Technology
+    sourceUrl: *flyer
+  - id: master-science-computing
+    degreeLevel: S2
+    destinationCountry: singapore
+    subject: Technology
+    sourceUrl: *flyer
+  - id: master-philosophy-information-systems
+    degreeLevel: S2
+    destinationCountry: singapore
+    subject: Technology
+    sourceUrl: *flyer
+  - id: phd-information-systems
+    degreeLevel: S3
+    destinationCountry: singapore
+    subject: Technology
+    sourceUrl: *flyer
+  - id: phd-computer-science
+    degreeLevel: S3
+    destinationCountry: singapore
+    subject: Technology
+    sourceUrl: *flyer
+  - id: doctor-engineering
+    degreeLevel: S3
+    destinationCountry: singapore
+    subject: Technology
+    sourceUrl: *flyer

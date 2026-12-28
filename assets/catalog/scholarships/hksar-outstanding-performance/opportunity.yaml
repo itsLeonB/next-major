@@ -1,0 +1,38 @@
+name: HKSAR Scholarships for Outstanding Performance
+primaryProvider: hksar-scholarship-fund
+levels: [S1]
+destinations: [hongkong]
+website: &fund https://www.edb.gov.hk/en/edu-system/postsecondary/local-higher-edu/publicly-funded-programmes/scholarship.html
+description: Local and non-local students in full-time publicly funded degree programmes or above can qualify. The fund does not confirm individual master’s routes.
+funding: HKD 80,000 per year for non-local students. The 2024/25 report describes renewal for the normal course duration subject to satisfactory academic performance.
+applicationMethod: unknown
+verification:
+  status: unconfirmed
+  sourceUrls:
+    - *fund
+    - &report https://www.edb.gov.hk/attachment/en/edu-system/postsecondary/local-higher-edu/publicly-funded-programmes/HKSARG%20Scholarship%20Fund/Budget%20and%20Annual%20Reports/Annual%20report%20on%20scholarship%20distribution%20(2024-25).pdf
+  officialSourceUrls: [*fund, *report]
+  lastCheckedAt: 2026-12-17
+sharedFindings:
+  noDeparture:
+    confidence: unknown
+    gap: The screening did not check post-study departure rules.
+    sources: &terms [{ url: *fund, checkedAt: 2026-12-17 }]
+studyOptions:
+  - id: undergraduate
+    degreeLevel: S1
+    destinationCountry: hongkong
+    sourceUrl: *fund
+    findings:
+      degreeLevel:
+        confidence: confirmed
+        result: pass
+        sources: *terms
+      destinationCountry:
+        confidence: confirmed
+        result: pass
+        sources: *terms
+      fullFunding:
+        confidence: unknown
+        gap: Check current renewal terms and course costs. General tuition estimates do not establish a shortfall for every programme.
+        sources: *terms

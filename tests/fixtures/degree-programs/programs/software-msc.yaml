@@ -1,0 +1,10 @@
+name: MSc Software Engineering
+universities: [example-college]
+level: S2
+subjects: [Software Engineering]
+teachingLanguages: [English]
+studyLocations: [uk]
+verification:
+  status: confirmed
+  sourceUrls: [https://college.example/software-msc]
+  officialSourceUrls: [https://college.example/software-msc]

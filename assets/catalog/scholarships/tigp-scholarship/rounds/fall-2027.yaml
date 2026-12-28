@@ -1,0 +1,13 @@
+name: Fall 2027 PhD admission
+officialExistenceSources: [&notice https://tigp.sinica.edu.tw/posts/192139]
+applicationWindow:
+  opens: { date: 2026-11-01, timeZone: Asia/Taipei }
+  closes: { date: 2027-02-01, timeZone: Asia/Taipei }
+eligibility: Admission to one of TIGP’s 14 PhD programs; this is not a master’s funding route.
+selectionProcess: Apply through the TIGP online admission system. No application fee; late applications are not accepted.
+funding: NT$40,000 tax-free monthly for admitted TIGP students in the first year; good performance can support one further year. Later support depends on individual thesis advisors.
+verification:
+  status: confirmed
+  sourceUrls: &sources [*notice, https://tigp.sinica.edu.tw/posts/164618]
+  officialSourceUrls: *sources
+  lastCheckedAt: 2026-12-08

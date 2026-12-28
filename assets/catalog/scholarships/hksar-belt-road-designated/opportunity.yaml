@@ -1,0 +1,48 @@
+name: 'Belt and Road Scholarship: Designated Countries'
+primaryProvider: hksar-scholarship-fund
+levels: [S1]
+destinations: [hongkong]
+destinationsComplete: true
+website: &award https://www.edb.gov.hk/en/edu-system/postsecondary/local-higher-edu/publicly-funded-programmes/scholarship.html
+description: >-
+  Indonesia is a designated country.
+  Only first-year non-local students in full-time publicly funded undergraduate programmes in Hong Kong qualify. This category does not cover master’s study.
+funding: The 2024/25 fund report lists full tuition. The fund does not confirm housing or living support in the cited terms.
+applicationMethod: unknown
+verification:
+  status: unconfirmed
+  sourceUrls: &sources
+    - *award
+    - &report https://www.edb.gov.hk/attachment/en/edu-system/postsecondary/local-higher-edu/publicly-funded-programmes/HKSARG%20Scholarship%20Fund/Budget%20and%20Annual%20Reports/Annual%20report%20on%20scholarship%20distribution%20(2024-25).pdf
+  officialSourceUrls: *sources
+  lastCheckedAt: 2026-12-17
+studyOptions:
+  - id: first-year-undergraduate
+    degreeLevel: S1
+    destinationCountry: hongkong
+    sourceUrl: *award
+    findings:
+      degreeLevel: &study
+        confidence: confirmed
+        result: pass
+        sources: &terms [{ url: *award, checkedAt: 2026-12-17 }]
+      destinationCountry: *study
+      nationality:
+        confidence: confirmed
+        result: pass
+        countries: [indonesia]
+        sources: *terms
+      attendance:
+        confidence: unknown
+        gap: Check the university’s selection steps and whether applicants must attend in Hong Kong.
+        sources: *terms
+      fullFunding:
+        confidence: unknown
+        gap: Full tuition does not establish support for rent and other living costs. Check the university budget, fees and award duration for the same intake.
+        sources:
+          - { url: *award, checkedAt: 2026-12-17 }
+          - { url: *report, checkedAt: 2026-12-17 }
+      noDeparture:
+        confidence: unknown
+        gap: Check whether the award requires departure from Hong Kong after study.
+        sources: *terms

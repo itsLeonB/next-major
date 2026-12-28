@@ -1,0 +1,13 @@
+name: Sample Data Award
+primaryProvider: example-college
+levels: [S2]
+destinations: [uk]
+website: https://college.example/data-award
+description: Support for postgraduate study.
+funding: Tuition
+applicationMethod: separate-application
+degreePrograms: [data-msc]
+verification:
+  status: confirmed
+  sourceUrls: [https://college.example/data-award]
+  officialSourceUrls: [https://college.example/data-award]

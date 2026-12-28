@@ -1,0 +1,42 @@
+name: Taiwan MOE Elite Scholarship Program for Africa
+primaryProvider: taiwan-ministry-education
+levels: [S2, S3]
+destinations: [taiwan]
+website: &rules https://econ.ndhu.edu.tw/var/file/61/1061/img/5052/588284847.pdf
+description: The 2027 rules require current employment at a university in Africa as a lecturer or researcher. Researchers need at least three years of university research and research results or specialist publications. Apply through a participating Taiwanese university. Doctoral study has priority.
+funding: In 2027 the Ministry pays the host TWD 25,000 per student each month for up to two years for a master’s or three for a doctorate, with a three-year total limit. The host covers shortfalls. Eligible expenses include tuition, fees, insurance, housing and living costs. This is not a guaranteed cash stipend.
+applicationMethod: unknown
+verification:
+  status: unconfirmed
+  sourceUrls:
+    - *rules
+    - &nthu https://www.oga.nthu.edu.tw/TabContentView/49
+  officialSourceUrls: [*rules, *nthu]
+  lastCheckedAt: 2026-12-03
+studyOptions:
+  - id: africa-masters-2027
+    degreeLevel: S2
+    destinationCountry: taiwan
+    sourceUrl: *rules
+    findings: &africa
+      degreeLevel: &study
+        confidence: confirmed
+        result: pass
+        sources: &terms [{ url: *rules, checkedAt: 2026-12-03 }]
+      destinationCountry: *study
+      noPriorTies:
+        confidence: confirmed
+        result: fail
+        rule: Section 3.2 requires a current university post in Africa, even for an Indonesian citizen.
+        sources: *terms
+      fullFunding:
+        confidence: unknown
+        gap: Check the host’s 2027 payments, fees and local budget. NTHU lists full tuition and credit fees plus TWD 25,000 monthly under the 2026 Africa rules, not confirmed for 2027.
+        sources:
+          - { url: *rules, checkedAt: 2026-12-03 }
+          - { url: *nthu, checkedAt: 2026-12-03 }
+  - id: africa-doctorate-2027
+    degreeLevel: S3
+    destinationCountry: taiwan
+    sourceUrl: *rules
+    findings: *africa

@@ -1,0 +1,74 @@
+name: VLIRUOS ICP Connect Scholarships
+primaryProvider: vlir-uos
+levels: [S1, S2]
+destinations: [belgium]
+destinationsComplete: true
+website: &award https://www.vliruos.be/get-funded/study-scholarships
+description: ICP Connect funds selected English-taught courses at Flemish institutions. Apply through the course institution. For KU Leuven Food Technology in 2027–28, candidates must hold an eligible nationality and reside in an eligible country; Indonesia qualifies for both. The maximum age is 35 on 1 January of the starting year. Course entry rules apply. Other institutions and advanced master's courses can have different terms.
+funding: EUR 1,400 monthly includes tuition, insurance and living costs, with possible institutional deductions; travel support is also listed. The Food Technology page describes a tuition waiver but does not confirm cash after deductions. Leuven estimates EUR 1,050–1,400 monthly including housing and insurance. The saved screening rejected the full-budget assumption, not every recipient's budget. Full Funding remains unknown until net payments, fees, tax and course-specific costs are known.
+applicationMethod: unknown
+verification:
+  status: confirmed
+  sourceUrls: &sources
+    - *award
+    - &framework https://www.vliruos.be/sites/default/files/2026-01/Framework%20for%20scholarships%20in%20Belgium%20%28update%20December%202025%29.pdf
+    - &leuven https://www.kuleuven.be/scholarships/year/2027-2028/icp-connect-scholarship
+    - &food https://www.iupfood.be/application/scholarships
+    - &budget https://www.kuleuven.be/residenties/english/life-at-ku-leuven/money-matters/cost-of-living-in-belgium
+    - &rooms https://www.kuleuven.be/english/life-at-ku-leuven/money-matters/housing/students/residences/student-services-residence-halls/rooms
+  officialSourceUrls: *sources
+  lastCheckedAt: 2026-11-27
+studyOptions:
+  - id: leuven-food-technology-2027
+    degreeLevel: S2
+    destinationCountry: belgium
+    roundId: academic-2027-2028
+    routeId: leuven-food-technology
+    sourceUrl: *leuven
+    subject: Technology
+    teachingLanguage: English
+    findings:
+      degreeLevel: &study
+        confidence: confirmed
+        result: pass
+        sources: &terms [{ url: *leuven, checkedAt: 2026-11-27 }, { url: *award, checkedAt: 2026-11-27 }]
+      destinationCountry: *study
+      teachingLanguage: *study
+      subject:
+        confidence: assumed
+        result: pass
+        assumption: The eligible Food Technology master's supports technology-related study. This does not establish Computer Science or Data Science coverage.
+        gap: Confirm the course content for a specific subject; no Degree Program record was assigned in this batch.
+        sources: *terms
+      nationality:
+        confidence: confirmed
+        result: pass
+        countries: [indonesia]
+        sources: *terms
+      residence:
+        confidence: unknown
+        gap: Candidates must reside in an eligible country at application; Indonesia qualifies. Physical application location alone does not establish legal residence. Check the applicant's actual residence against the full country list.
+        sources: *terms
+      noPriorTies:
+        confidence: confirmed
+        result: pass
+        rule: Indonesian citizenship and residence in Indonesia meet the nationality and residence rules without a prior foreign tie. Course entry and age restrictions still apply.
+        sources: *terms
+      attendance:
+        confidence: assumed
+        result: pass
+        steps: [{ name: Submit the course application online, presence: remote }]
+        assumption: The saved institutional instructions describe online submission and show no required overseas attendance at application.
+        gap: Confirm any further course selection steps and interview arrangements. Residence eligibility is a separate rule.
+        sources: *terms
+      noDeparture:
+        confidence: assumed
+        result: pass
+        terms: checked-silence
+        assumption: The checked degree-scholarship terms discuss home-region impact and a return ticket without an explicit physical-return obligation. The framework's immediate-return rule applies to short non-degree awards, not this degree option.
+        gap: Check the signed degree-scholarship terms. This does not grant immigration or work rights.
+        sources: [{ url: *framework, checkedAt: 2026-11-27 }, { url: *leuven, checkedAt: 2026-11-27 }]
+      fullFunding:
+        confidence: unknown
+        gap: The saved funding-policy rejection does not prove a shortfall for every scholar. EUR 1,400 all-in monthly reaches the top of Leuven's EUR 1,050–1,400 living estimate before any tuition deduction. The Food Technology tuition-waiver statement does not confirm net cash. Housing and insurance are already in that estimate; do not add the EUR 525 or 553 rooms again. Room availability, net allowance, tuition treatment, fees, taxes and matching-period costs remain unconfirmed. Do not extend this Leuven comparison to every institution.
+        sources: [{ url: *framework, checkedAt: 2026-11-27 }, { url: *leuven, checkedAt: 2026-11-27 }, { url: *food, checkedAt: 2026-11-27 }, { url: *budget, checkedAt: 2026-11-27 }, { url: *rooms, checkedAt: 2026-11-27 }]

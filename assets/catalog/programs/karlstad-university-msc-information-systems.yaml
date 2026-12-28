@@ -1,0 +1,13 @@
+name: MSc Information Systems
+universities: [uni-karlstad]
+level: S2
+subjects: [Information Systems]
+teachingLanguages: [English]
+studyLocations: [sweden]
+verification:
+  status: confirmed
+  sourceUrls: &sources
+    - https://www.kau.se/en/education/programmes-and-courses/programmes/SAINF
+  officialSourceUrls: *sources
+  lastCheckedAt: 2026-11-26
+  lastVerifiedAt: 2026-11-26

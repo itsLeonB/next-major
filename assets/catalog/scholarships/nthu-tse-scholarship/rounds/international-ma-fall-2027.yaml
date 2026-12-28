@@ -1,0 +1,70 @@
+name: International MA · Fall 2027 admission and automatic TSE scholarship consideration
+officialExistenceSources:
+  - &rules https://www.tse.nthu.edu.tw/_attachment?id=152
+  - &prospectus https://www.tse.nthu.edu.tw/_attachment?id=150
+  - &aid https://www.tse.nthu.edu.tw/page/aid
+verification:
+  status: unconfirmed
+  sourceUrls: [*rules, *prospectus, *aid]
+  officialSourceUrls: [*rules, *prospectus, *aid]
+  lastCheckedAt: 2026-12-07
+applicationWindow:
+  opens: { date: 2026-09-07, timeZone: Asia/Taipei }
+  closes: { date: 2027-04-25, timeZone: Asia/Taipei }
+studyIntake: 2027-09
+eligibility: >-
+  International MA applicants need a bachelor's degree or expected-graduation
+  letter and sufficient social-sciences preparation, not necessarily a social-sciences
+  major. Ordinary foreign-national applicants must never have held ROC citizenship
+  and must not have Overseas Chinese student status or prior Overseas Chinese
+  study/placement. Dual/former ROC and other special-status routes have separate rules.
+  IELTS 6.5, usually each element 6.0; TOEFL iBT 5.0 (CEFR C1), usually each element
+  5.0; Cambridge C1 Advanced/C2 Proficiency 180, no component below 170. These are
+  the source's published scales, not converted scores. Accepted English exemptions
+  include a prior degree taught and assessed only in English, with an official letter.
+  No numerical GPA, age or work minimum appears in the reviewed MA rules;
+  scholarship selection remains competitive. Financial proof must satisfy at least
+  USD4,000; bank, sponsor or scholarship proof can apply. A prospective TSE award
+  letter's timing against this requirement remains unknown.
+funding: >-
+  Automatic consideration for a full or half TSE award, not a guaranteed award.
+  The 2027 prospectus repeats full MA tuition waiver and up to NT$18,000/month;
+  half awards waive tuition only. Annual renewal applies. Current payment months,
+  renewal thresholds, net pay and funded maximum duration remain unconfirmed.
+  The website's minimum two-year residence and the guidelines' 1–4-year study
+  permission do not establish funding for the entire permitted duration.
+documents:
+  - Diploma or expected-graduation letter and full transcript with rank/grading scale
+  - Two English recommendations, including at least one faculty referee
+  - English statement of purpose, one to three pages
+  - Passport/nationality proof and signed declaration
+  - English test proof or accepted exemption documents
+  - Recent English financial proof; sponsor declaration where applicable
+selectionProcess: >-
+  Online admission review and video interview if required. All applicants receive
+  automatic scholarship consideration based on academic performance. Award notification
+  comes with the admission letter or a separate award letter. No separate scholarship
+  application or application fee. Scholarship acceptance and individual award terms
+  remain separate from admission. No later annual call is inferred.
+routes:
+  - id: international-online
+    name: International MA online application
+    requirements: >-
+      Apply through https://tse-apply.vm.nthu.edu.tw/index.php. Upload documents
+      and arrange referee submissions online. Interviews use video if required.
+      After admission, authenticate foreign credentials in the degree country;
+      on-site registration and health checks take place in Taiwan. The final
+      deadline and all listed decision stages use Taiwan time.
+    verification:
+      status: unconfirmed
+      sourceUrls: [*rules, *aid]
+      officialSourceUrls: [*rules, *aid]
+      lastCheckedAt: 2026-12-07
+    opens: { date: 2026-09-07, timeZone: Asia/Taipei }
+    deadline: { date: 2027-04-25, timeZone: Asia/Taipei }
+    milestones:
+      - { name: First complete-application cutoff, date: { date: 2026-11-22, timeZone: Asia/Taipei } }
+      - { name: First admission result, date: { date: 2026-12-23, timeZone: Asia/Taipei } }
+      - { name: Second complete-application cutoff, date: { date: 2027-02-21, timeZone: Asia/Taipei } }
+      - { name: Second admission result, date: { date: 2027-04-15, timeZone: Asia/Taipei } }
+      - { name: Final admission result, date: { date: 2027-05-27, timeZone: Asia/Taipei } }

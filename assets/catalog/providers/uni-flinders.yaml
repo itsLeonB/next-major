@@ -1,0 +1,13 @@
+name: Flinders University
+website: https://www.flinders.edu.au/
+country: australia
+description: Funds and administers the Flinders International Postgraduate Research Scholarship for research degree study at Flinders.
+university: {}
+verification:
+  status: confirmed
+  sourceUrls:
+    - https://www.flinders.edu.au/content/dam/documents/scholarships/fiprs-conditions-award-2027.pdf
+  officialSourceUrls:
+    - https://www.flinders.edu.au/content/dam/documents/scholarships/fiprs-conditions-award-2027.pdf
+  lastCheckedAt: 2026-11-27
+  lastVerifiedAt: 2026-11-27

@@ -1,0 +1,15 @@
+name: PKU graduate scholarship 2026
+officialExistenceSources: &terms
+  - https://isd.pku.edu.cn/en/detail.php?id=819
+verification:
+  status: confirmed
+  sourceUrls: *terms
+  officialSourceUrls: *terms
+  lastCheckedAt: 2026-11-29
+  lastVerifiedAt: 2026-11-29
+applicationWindow:
+  closes: { date: 2026-03-09, time: '09:00', timeZone: Asia/Shanghai }
+eligibility: Apply for full-time self-funded international graduate admission. PKU excludes joint training and recipients of other scholarship funding.
+funding: Full or partial tuition, living stipend and medical insurance for two to three years at master’s level or four years at doctoral level.
+documents: [Official transcripts, Supporting documents]
+selectionProcess: Apply online once for consideration across award categories. PKU selects one award on merit.

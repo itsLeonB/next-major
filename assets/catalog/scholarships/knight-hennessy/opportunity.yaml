@@ -9,18 +9,104 @@ description: Funding and leadership development for Stanford graduate students.
 website: https://knight-hennessy.stanford.edu/admission
 verification:
   status: unconfirmed
-  sourceUrls:
+  sourceUrls: &sources
     - https://knight-hennessy.stanford.edu/admission
-    - https://knight-hennessy.stanford.edu/admission/before-you-apply/eligibility
-    - https://knight-hennessy.stanford.edu/program-overview/funding
-  officialSourceUrls: []
+    - &eligibility https://knight-hennessy.stanford.edu/admission/before-you-apply/eligibility
+    - &funding https://knight-hennessy.stanford.edu/program-overview/funding
+    - &overview https://knight-hennessy.stanford.edu/about-knight-hennessy-scholars/overview-knight-hennessy-scholars
+    - &faq https://knight-hennessy.stanford.edu/admission/faqs-frequently-asked-questions
+    - &process https://knight-hennessy.stanford.edu/admission/after-you-apply/evaluation-processes
+  officialSourceUrls: *sources
   lastCheckedAt: 2026-12-03
 levels:
   - S2
   - S3
 logo: provider-knight-hennessy
-funding: Funding for up to three years of graduate study
+funding: >-
+  Funding for up to three years of graduate study includes tuition and associated fees, one stipend for room, board and other living and academic expenses, annual economy travel and a one-time relocation stipend.
+  Listed master's degrees receive up to six academic quarters and PhDs up to twelve quarters including summers. Later departmental support is separate.
+  The funding table lists MLS, but the 2027 eligibility rules exclude it.
 eligibleUniversities:
   - uni-stanford-university
 eligibleUniversitiesComplete: false
 applicationMethod: separate-application
+studyOptions:
+  - id: masters-2027
+    roundId: cohort-2027
+    degreeLevel: S2
+    destinationCountry: usa
+    teachingLanguage: English
+    subject: Technology
+    sourceUrl: *eligibility
+    pastTerms: &past
+      year: 2026
+      assumption: The closed 2026 application window for 2027 entry has the latest detailed terms.
+      gap: Check the 2028 rules before using these conditions for a new application.
+      sources: &rules [{ url: *eligibility, checkedAt: 2026-11-10 }]
+    findings: &facts
+      degreeLevel: &degree { result: pass, confidence: confirmed, sources: *rules }
+      destinationCountry: *degree
+      subject:
+        result: pass
+        confidence: assumed
+        assumption: Stanford sets no field restriction and lists full-time MS and PhD study. This supports technology study outside the exclusions.
+        gap: Confirm the specific full-time program and its admission rules.
+        sources: *rules
+      teachingLanguage:
+        result: pass
+        confidence: assumed
+        assumption: English is the usual teaching language at a US university.
+        gap: Verify the teaching language with the department.
+        sources: *rules
+      nationality:
+        countries: []
+        result: pass
+        confidence: confirmed
+        sources: [{ url: *overview, checkedAt: 2026-11-10 }]
+      noPriorTies:
+        result: pass
+        confidence: confirmed
+        rule: Concurrent applicants can qualify with an equivalent first degree from abroad and need no previous Stanford affiliation.
+        sources: *rules
+      attendance:
+        result: pass
+        confidence: assumed
+        steps:
+          - { name: Application and finalist interview, presence: remote }
+          - { name: Immersion Weekend, presence: [usa] }
+        assumption: Stanford requires attendance and offers visa letters, indicating travel to the US for finalists outside the country.
+        gap: Check the venue and exceptions for unforeseen circumstances or immediate family obligations.
+        sources:
+          - { url: *process, checkedAt: 2026-11-10 }
+          - { url: *faq, checkedAt: 2026-11-10 }
+      residence:
+        confidence: unknown
+        rule: Stanford cannot process applications from people in Iran or ordinarily resident there, even if abroad.
+        sources:
+          - { url: *eligibility, checkedAt: 2026-11-10 }
+          - { url: *faq, checkedAt: 2026-11-10 }
+        gap: The search does not establish the applicant's legal residence or residence history. Application location and Indonesian citizenship do not prove this condition.
+      fullFunding:
+        confidence: unknown
+        gap: The stipend includes rent. Check its after-tax amount against housing and other Stanford costs over the funded quarters. Stanford does not reimburse stipend tax.
+        sources:
+          - { url: *funding, checkedAt: 2026-11-10 }
+          - { url: *faq, checkedAt: 2026-11-10 }
+      noDeparture:
+        confidence: assumed
+        result: pass
+        terms: checked-silence
+        assumption: The eligibility and funding terms give no instruction to leave after study. Annual travel support is not a return obligation.
+        gap: Check the signed award agreement. This does not establish permission to work.
+        sources:
+          - { url: *eligibility, checkedAt: 2026-11-10 }
+          - { url: *funding, checkedAt: 2026-11-10 }
+  - id: phd-2027
+    roundId: cohort-2027
+    degreeLevel: S3
+    destinationCountry: usa
+    teachingLanguage: English
+    subject: Technology
+    sourceUrl: *eligibility
+    pastTerms: *past
+    findings: *facts

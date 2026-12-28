@@ -1,0 +1,89 @@
+name: CityUHK MScOSCM Merit Awards
+primaryProvider: uni-city-university-hong-kong-cityuhk
+levels: [S2]
+destinations: [hongkong]
+eligibleUniversities: [uni-city-university-hong-kong-cityuhk]
+eligibleFields: [Operations and Supply Chain Management]
+website: &list https://www.cb.cityu.edu.hk/dao/students-alumni/scholarships-awards/list-of-scholarships
+description: The Department of Decision Analytics and Operations lists Merit Awards for MSc Operations and Supply Chain Management students. The 2024 results distinguish these awards from the Outstanding Student Prizes. Check AIMS for selection rules.
+funding: The department does not state the amount, payment period or costs covered by the Merit Awards.
+applicationMethod: unknown
+verification:
+  status: unconfirmed
+  sourceUrls: &sources
+    - *list
+    - &results https://www.cb.cityu.edu.hk/dao/students-alumni/scholarships-awards/scholarship-winners
+    - https://scholars.cityu.edu.hk/en/prizes/mscoscm-merit-awards/
+    - &handbook https://www.cb.cityu.edu.hk/dao/-/media/project/cityuhk/academic/cb-dao/files/mscoscm_handbook_aug2026
+    - &college https://www.uc3m.es/secretaria-virtual/media/secretaria-virtual/doc/archivo/doc_une_cityu-college-of-business---/cityuhk-cb-promotional-ppt_june-2024.pdf
+    - &admission https://www.cb.cityu.edu.hk/dao/mscoscm/requirement/
+  officialSourceUrls: *sources
+  lastCheckedAt: 2026-12-11
+studyOptions:
+  - id: mscoscm
+    degreeLevel: S2
+    destinationCountry: hongkong
+    subject: Technology
+    studyMode: coursework
+    teachingLanguage: English
+    sourceUrl: *list
+    findings:
+      degreeLevel: &study
+        confidence: confirmed
+        result: pass
+        sources:
+          - { url: *results, checkedAt: 2026-12-11 }
+          - { url: *handbook, checkedAt: 2026-12-11 }
+      destinationCountry: *study
+      studyMode: *study
+      subject: *study
+      teachingLanguage:
+        confidence: assumed
+        result: pass
+        assumption: The 2024 College of Business presentation lists MScOSCM and English as the teaching language. The 2026 handbook covers programming and analytics.
+        gap: Confirm the teaching language for this intake.
+        sources:
+          - { url: *college, checkedAt: 2026-12-11 }
+          - { url: *handbook, checkedAt: 2026-12-11 }
+      nationality:
+        confidence: assumed
+        result: pass
+        countries: [indonesia]
+        assumption: The course welcomes applicants worldwide. The department lists no nationality exclusion, so we assume Indonesians qualify.
+        gap: Check the separate nationality rules for the Merit Awards.
+        sources: &access
+          - { url: *admission, checkedAt: 2026-12-11 }
+          - { url: *list, checkedAt: 2026-12-11 }
+      residence:
+        confidence: assumed
+        result: pass
+        rule: No prior residence requirement found.
+        assumption: MScOSCM welcomes applicants worldwide and the award listing adds no residence test.
+        gap: Check whether the award restricts residence separately from course admission.
+        sources: *access
+      noPriorTies:
+        confidence: assumed
+        result: pass
+        rule: No qualifying tie outside Indonesia found before study.
+        assumption: We assume the award follows worldwide course access because the listing adds no foreign tie requirement.
+        gap: Confirm award rules on prior citizenship, residence and degrees. Enrolment during study is separate.
+        sources: *access
+      attendance:
+        confidence: assumed
+        result: pass
+        steps: [{ name: Award consideration, presence: remote }]
+        assumption: The department directs students to AIMS and lists no in-person step. We assume students can participate from abroad.
+        gap: Check for interviews or other required attendance. This does not establish access before enrolment.
+        sources: &rules
+          - { url: *list, checkedAt: 2026-12-11 }
+      noDeparture:
+        confidence: assumed
+        result: pass
+        terms: checked-silence
+        assumption: The published information lists no obligation to leave Hong Kong. We assume none applies.
+        gap: Check the award agreement. This does not establish immigration or work rights.
+        sources: *rules
+      fullFunding:
+        confidence: unknown
+        gap: No amount or payment schedule supports a comparison with tuition, housing and living costs.
+        sources: *rules

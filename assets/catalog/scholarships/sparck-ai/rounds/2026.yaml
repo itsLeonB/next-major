@@ -1,0 +1,34 @@
+name: 2026 entry · university-managed applications
+officialExistenceSources: &existence
+  - https://www.ncl.ac.uk/mediav8/postgraduate/files/funding/central/Sp%C3%A4rck-AI-Scholarship-Regulations-2026-27.pdf
+  - https://www.southampton.ac.uk/study/fees-funding/scholarships/sparck-ai-scholarship
+verification:
+  status: confirmed
+  sourceUrls: *existence
+  officialSourceUrls: *existence
+  lastCheckedAt: 2026-11-27
+  lastVerifiedAt: 2026-11-27
+studyIntake: 2026-09
+eligibility: Selected AI-related master's courses only. University and course admission rules apply. The government prohibits concurrent UK government scholarships, studentships, awards or bursaries. No future intake is confirmed.
+funding: Full tuition and a living allowance. Southampton announced GBP 20,780 annually. Newcastle's January rules give GBP 20,780 subject to alignment with the 2026/27 UKRI minimum; normal registration and satisfactory progress apply.
+routes:
+  - id: southampton
+    name: Southampton
+    deadline: { date: 2026-04-15, time: '23:59', timeZone: Europe/London }
+    requirements: Obtain an offer for an eligible course, then submit the online scholarship application. No external sponsorship covering all tuition or other UK government funding. Shortlisted applicants face an interview of unspecified mode and location. Selection considers qualifications, statement and essay, reference and interview. Decisions were due by the end of June. Recipients had to attend the Manchester launch on 9–10 September 2026 after selection; this is not an application-location requirement.
+    verification:
+      status: confirmed
+      sourceUrls: &southampton [https://www.southampton.ac.uk/study/fees-funding/scholarships/sparck-ai-scholarship]
+      officialSourceUrls: *southampton
+      lastCheckedAt: 2026-11-27
+      lastVerifiedAt: 2026-11-27
+  - id: newcastle
+    name: Newcastle
+    deadline: 2026-04-17
+    requirements: Be domiciled in an eligible country including Indonesia, hold an offer for an eligible full-time taught postgraduate course and demonstrate AI knowledge, skills and motivation. No other Newcastle award covering full tuition. Ten awards were available, subject to change. Merit and contextual factors apply; recipients must maintain registration, progress and attendance and follow university and DSIT terms. No deferral to a later year.
+    verification:
+      status: confirmed
+      sourceUrls: &newcastle [https://www.ncl.ac.uk/mediav8/postgraduate/files/funding/central/Sp%C3%A4rck-AI-Scholarship-Regulations-2026-27.pdf]
+      officialSourceUrls: *newcastle
+      lastCheckedAt: 2026-11-27
+      lastVerifiedAt: 2026-11-27

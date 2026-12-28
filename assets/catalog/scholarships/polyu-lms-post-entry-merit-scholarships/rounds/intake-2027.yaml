@@ -1,0 +1,10 @@
+name: Global Supply Chain Management MSc post-entry award 2027/28
+officialExistenceSources: &terms
+  - https://www.polyu.edu.hk/en/lms/study/tpg/gscm/admissions/
+verification:
+  status: confirmed
+  sourceUrls: *terms
+  officialSourceUrls: *terms
+  lastCheckedAt: 2026-12-15
+  lastVerifiedAt: 2026-12-15
+eligibility: Year One students qualify on outstanding first-year academic performance.

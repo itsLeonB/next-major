@@ -1,0 +1,22 @@
+name: 2027 entry for Indonesian applicants at Southampton
+officialExistenceSources: &sources
+  - https://www.southampton.ac.uk/study/fees-funding/scholarships/great-scholarships-indonesia
+verification: &verified
+  status: confirmed
+  sourceUrls: *sources
+  officialSourceUrls: *sources
+  lastCheckedAt: 2026-11-27
+  lastVerifiedAt: 2026-11-27
+eligibility: >-
+  Hold an Indonesian passport and permanent residence in Indonesia. Hold a conditional or unconditional offer for a one-year full-time taught master’s on campus in Arts and Humanities, Medicine or Southampton Education School.
+  Meet the English requirement by the scholarship deadline.
+funding: GBP 10,000 tuition reduction.
+routes:
+  - id: southampton
+    name: University of Southampton
+    requirements: Apply for admission and complete the scholarship form. Be willing to represent UK higher education and explain how your degree will help social and economic development.
+    deadline: { date: 2027-04-30, time: '17:00', timeZone: Europe/London }
+    milestones:
+      - name: Meet all course offer conditions
+        date: { date: 2027-06-30 }
+    verification: *verified

@@ -1,0 +1,13 @@
+name: University of Essex
+website: https://www.essex.ac.uk/
+country: uk
+description: Hosts master's study and administers the Essex Women in STEM scholarship funded by the British Council.
+university: {}
+verification:
+  status: confirmed
+  sourceUrls:
+    - https://www.essex.ac.uk/-/media/documents/directories/fees-and-funding/pg-terms/women-in-stem-scholarships-tcs-2026-27-final.pdf
+  officialSourceUrls:
+    - https://www.essex.ac.uk/-/media/documents/directories/fees-and-funding/pg-terms/women-in-stem-scholarships-tcs-2026-27-final.pdf
+  lastCheckedAt: 2026-11-27
+  lastVerifiedAt: 2026-11-27

@@ -56,10 +56,15 @@ test('two scholarships show their shared Provider and distinguish primary from a
   const index = await (await request.get('/assets/catalog/v1/discovery.json')).json();
   for (const name of ['Chevening Scholarship', 'Commonwealth Master’s Scholarships']) {
     const card = page.getByRole('article', { name, exact: true });
-    await expect(card).toBeVisible();
-    await expect(card).toContainText('Foreign, Commonwealth & Development Office');
-    await card.getByRole('button', { name: 'View details', exact: true }).click();
+    if (name === 'Chevening Scholarship') {
+      await expect(card).toContainText('Foreign, Commonwealth & Development Office');
+      await card.getByRole('button', { name: 'View details', exact: true }).click();
+    } else {
+      await expect(card).toHaveCount(0);
+      await page.goto('/explore?detail=commonwealth-masters');
+    }
     const dialog = page.getByRole('dialog');
+    await expect(dialog.getByRole('heading', { name, exact: true })).toBeVisible();
     const shared = dialog.getByRole('listitem').filter({ has: page.getByRole('heading', { name: 'Foreign, Commonwealth & Development Office', exact: true }) });
     await expect(shared.getByRole('link', { name: 'Provider website', exact: true })).toHaveAttribute('href', 'https://www.gov.uk/government/organisations/foreign-commonwealth-development-office');
     await expect(shared).toContainText(name === 'Chevening Scholarship' ? 'Primary Provider' : 'Additional Provider');

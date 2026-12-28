@@ -1,0 +1,13 @@
+name: Master’s in Computer Science and Technology (Shenzhen)
+universities: [uni-peking-university]
+level: S2
+subjects: [Computer Science]
+teachingLanguages: [Chinese, English]
+studyLocations: [china]
+verification:
+  status: confirmed
+  sourceUrls: &sources
+    - https://www.ece.pku.edu.cn/en/info/1226/1491.htm
+  officialSourceUrls: *sources
+  lastCheckedAt: 2026-11-30
+  lastVerifiedAt: 2026-11-30

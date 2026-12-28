@@ -1,0 +1,13 @@
+name: Government of Ireland
+website: https://www.ireland.ie/
+country: ireland
+description: Funds the Ireland Fellows Programme under the Department of Foreign Affairs and Trade. Relevant Irish embassies manage the programme, with implementation in Ireland supported by the Irish Council for International Students.
+verification:
+  status: confirmed
+  sourceUrls:
+    - https://api.ireland.ie/en/ireland-fellows-programme/ireland-fellows-programme-overview/
+  officialSourceUrls:
+    - https://api.ireland.ie/en/ireland-fellows-programme/ireland-fellows-programme-overview/
+  lastCheckedAt: '2026-11-13'
+  lastVerifiedAt: '2026-11-13'
+  lastCheckOutcome: verified

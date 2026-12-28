@@ -1,0 +1,13 @@
+name: Academia Sinica
+website: https://www.sinica.edu.tw/ch
+country: taiwan
+description: Research institution in Taiwan that runs the Taiwan International Graduate Program with partner universities. Not a University record.
+verification:
+  status: confirmed
+  sourceUrls:
+    - https://tigp.sinica.edu.tw/posts/192139
+    - https://tigp.sinica.edu.tw/posts/164618
+  officialSourceUrls:
+    - https://tigp.sinica.edu.tw/posts/192139
+    - https://tigp.sinica.edu.tw/posts/164618
+  lastCheckedAt: 2026-12-08

@@ -10,7 +10,9 @@ verification:
   status: unconfirmed
   sourceUrls:
     - https://www.studyinkorea.go.kr/en/plan/scholarship.do
-  officialSourceUrls: []
+    - &notice https://www.studyinkorea.go.kr/ko/plan/gksNoticeRead.do?bbsId=BBSMSTR_000000000461&nttId=4420
+    - &archive https://www.studyinkorea.go.kr/cmm/fms/FileDown.do?atchFileId=FILE_000000000532934&fileSn=4
+  officialSourceUrls: [*notice, *archive]
   lastCheckedAt: 2026-12-03
   lastVerifiedAt: 2026-12-03
 levels:
@@ -21,3 +23,87 @@ logo: gks.svg
 funding: Tuition, living support, language training, and travel
 eligibleUniversitiesComplete: false
 applicationMethod: unknown
+degreePrograms: [kaist-msc-data-science]
+studyOptions:
+  - id: kaist-data-science-2026
+    roundId: graduate-2026
+    routeId: indonesia-embassy
+    degreeProgramId: kaist-msc-data-science
+    degreeLevel: S2
+    destinationCountry: korea
+    subject: Data Science
+    teachingLanguage: English
+    studyMode: research
+    sourceUrl: *archive
+    pastTerms:
+      year: 2026
+      assumption: The 2026 graduate call is the latest evidence for this course and route.
+      gap: Check a new call for KAIST participation and the Indonesian quota.
+      sources: &rules
+        - { url: *notice, checkedAt: 2026-11-16 }
+    findings:
+      degreeProgramId: &course
+        result: pass
+        confidence: confirmed
+        sources:
+          - { url: *archive, checkedAt: 2026-11-16 }
+          - { url: *notice, checkedAt: 2026-11-16 }
+      degreeLevel: *course
+      destinationCountry: *course
+      teachingLanguage: *course
+      subject: *course
+      studyMode:
+        result: pass
+        confidence: confirmed
+        sources:
+          - { url: https://ise.kaist.ac.kr/gsds-masters, checkedAt: 2026-11-16 }
+      nationality: { countries: [indonesia], result: pass, confidence: confirmed, sources: *rules }
+      residence:
+        result: pass
+        confidence: confirmed
+        rule: The graduate FAQ allows residence abroad. Apply through the embassy for your citizenship and check interview arrangements if abroad.
+        sources: *rules
+      attendance:
+        result: pass
+        confidence: assumed
+        steps:
+          - { name: Initial application, presence: remote }
+          - { name: Interview if required, presence: [indonesia] }
+        assumption: Online submission and local embassy selection suggest applicants can complete the steps in Indonesia.
+        gap: The embassy has not confirmed the interview location in these guidelines. Check any university interview too.
+        sources: *rules
+      noPriorTies:
+        result: pass
+        confidence: confirmed
+        rule: The general Indonesian quota requires no prior foreign ties. Neither applicants nor their parents may hold Korean citizenship.
+        sources: *rules
+      noDeparture:
+        terms: checked-silence
+        result: pass
+        confidence: assumed
+        assumption: The rules address graduates who stay and withhold return airfare. No clear duty to leave appears in the Korean terms.
+        gap: Check the signed terms. Article 17 in English refers to departure reporting more broadly than the Korean text.
+        sources:
+          - { url: *notice, checkedAt: 2026-11-16 }
+          - { url: https://www.konkuk.ac.kr/bbs/ciss/1485/1207770/download.do, checkedAt: 2026-11-16 }
+      fullFunding:
+        result: pass
+        confidence: assumed
+        assumption: KAIST states full tuition for GKS. Half the annual degree allowance exceeds its six-month campus budget for one student.
+        gap: Confirm tuition above the NIIED cap, dorm availability, taxes and extra fees. The KAIST tuition statement names no cohort.
+        sources:
+          - { url: *notice, checkedAt: 2026-11-16 }
+          - { url: https://admission.kaist.ac.kr/intl-graduate/FinancialSupport/Scholarship/GKS, checkedAt: 2026-11-16 }
+          - { url: https://mo.kaist.ac.kr/wp-content/uploads/2026/02/GT-TEP-Essentials-of-Application-Guide-International-Graduate-2026-Fall.pdf, checkedAt: 2026-11-16 }
+        assessment:
+          place: KAIST, Daejeon
+          period: Six months of degree study at 2026 rates
+          currency: KRW
+          stipend: 8280000
+          tuition: 9559000
+          tuitionWaiver: 9559000
+          housing: 700000
+          livingExcludingHousing: 4650000
+          taxes: 0
+          mandatoryFees: 0
+          limits: Assumes a language-year exemption, one semester of tuition, no deductions or extra fees and on-campus housing. Living costs include health insurance. Costs during separate language training are unknown.

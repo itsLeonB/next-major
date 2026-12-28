@@ -1,0 +1,10 @@
+name: MSc Computing
+universities: [world-college]
+level: S2
+subjects: [Computer Science]
+teachingLanguages: [English, French]
+studyLocations: [kenya, france]
+verification:
+  status: confirmed
+  sourceUrls: [https://study.example/computing]
+  officialSourceUrls: [https://study.example/computing]

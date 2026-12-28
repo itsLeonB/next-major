@@ -1,0 +1,344 @@
+name: DGIST IIVS Graduate Research Assistantship
+primaryProvider: uni-dgist
+levels:
+  - S2
+  - S3
+destinations:
+  - korea
+destinationsComplete: true
+eligibleUniversities:
+  - uni-dgist
+eligibleUniversitiesComplete: true
+eligibleFields:
+  - Deep learning
+  - Image processing and analysis
+  - Digital optics
+  - Computer vision
+  - Cryptosystems
+website: https://iivs.dgist.ac.kr/wordpress/index.php/announcements/
+description: The Intelligent Imaging and Vision Systems laboratory advertises a competitive spring 2027 assistantship in Robotics and Mechatronics Engineering and Artificial Intelligence, not general DGIST funding. Preliminary email materials were due 31 October 2026; a separate DGIST admission application is required. The notice requires the qualifying degree by 1 March 2027, while the graduate guide requires it by February 2027 for spring admission. International applicants need TOEFL over 80 or IELTS over 6.0; test type and band floors are unstated. Department admission requirements apply separately. Later laboratory offers and each department/degree combination remain unconfirmed.
+funding: Tuition for the study period and at least KRW 1,500,000 monthly for master’s students; at least KRW 2,000,000 for doctoral students. Integrated students receive at least KRW 1,500,000 in year one and KRW 2,000,000 thereafter. Extra allowances depend on research performance. Housing must come from the stipend; tax, deductions, extra dormitory charges, room availability and maximum paid duration remain unknown.
+applicationMethod: separate-application
+verification:
+  status: confirmed
+  sourceUrls:
+    - https://iivs.dgist.ac.kr/wordpress/index.php/announcements/
+    - https://www.kecla.org/uploads/board/attach1/20260714134907.pdf
+    - https://www.dgist.ac.kr/iadm/
+    - https://www.studyinkorea.go.kr/en/life/livingExpense.do
+    - https://www.dgist.ac.kr/iadm/sub02_01_02.do
+    - https://law.dgist.ac.kr/jsp/lkms3/jsp/_regulation/regulationView2.jsp?Obookid=10000354
+  officialSourceUrls:
+    - https://iivs.dgist.ac.kr/wordpress/index.php/announcements/
+    - https://www.kecla.org/uploads/board/attach1/20260714134907.pdf
+    - https://www.dgist.ac.kr/iadm/
+    - https://www.studyinkorea.go.kr/en/life/livingExpense.do
+    - https://www.dgist.ac.kr/iadm/sub02_01_02.do
+    - https://law.dgist.ac.kr/jsp/lkms3/jsp/_regulation/regulationView2.jsp?Obookid=10000354
+  lastCheckedAt: 2026-12-03
+  lastVerifiedAt: 2026-12-03
+sharedFindings:
+  degreeLevel:
+    confidence: confirmed
+    result: pass
+    sources:
+      - url: https://iivs.dgist.ac.kr/wordpress/index.php/announcements/
+        checkedAt: 2026-12-03
+  destinationCountry:
+    confidence: confirmed
+    result: pass
+    sources:
+      - url: https://iivs.dgist.ac.kr/wordpress/index.php/announcements/
+        checkedAt: 2026-12-03
+  studyMode:
+    confidence: confirmed
+    result: pass
+    sources:
+      - url: https://iivs.dgist.ac.kr/wordpress/index.php/announcements/
+        checkedAt: 2026-12-03
+  subject:
+    confidence: confirmed
+    result: pass
+    sources:
+      - url: https://iivs.dgist.ac.kr/wordpress/index.php/announcements/
+        checkedAt: 2026-12-03
+  teachingLanguage:
+    confidence: confirmed
+    result: pass
+    sources:
+      - url: https://iivs.dgist.ac.kr/wordpress/index.php/announcements/
+        checkedAt: 2026-12-03
+      - url: https://www.kecla.org/uploads/board/attach1/20260714134907.pdf
+        checkedAt: 2026-11-25
+  nationality:
+    confidence: assumed
+    result: pass
+    countries:
+      - indonesia
+    assumption: The laboratory invites international applicants without a nationality list. The graduate guide's reviewed eligibility rules state no Indonesian exclusion.
+    gap: Confirm the individual assistantship and department conditions; do not apply undergraduate nationality rules to this graduate offer.
+    sources:
+      - url: https://iivs.dgist.ac.kr/wordpress/index.php/announcements/
+        checkedAt: 2026-12-03
+      - url: https://www.kecla.org/uploads/board/attach1/20260714134907.pdf
+        checkedAt: 2026-11-25
+  residence:
+    confidence: assumed
+    result: pass
+    rule: No prior Korean residence appears required for the international laboratory route.
+    assumption: The laboratory accepts preliminary applications by email and the robotics department permits online interviews for applicants outside Korea on early request.
+    gap: Confirm individual admission conditions and later residence-permit steps.
+    sources:
+      - url: https://iivs.dgist.ac.kr/wordpress/index.php/announcements/
+        checkedAt: 2026-12-03
+      - url: https://www.kecla.org/uploads/board/attach1/20260714134907.pdf
+        checkedAt: 2026-11-25
+  noPriorTies:
+    confidence: assumed
+    result: pass
+    rule: Apply as an Indonesian citizen without prior foreign citizenship, residence or degree.
+    assumption: The reviewed international laboratory and graduate eligibility rules state no prior foreign-tie requirement.
+    gap: Confirm the individual assistantship agreement and department rules.
+    sources:
+      - url: https://iivs.dgist.ac.kr/wordpress/index.php/announcements/
+        checkedAt: 2026-12-03
+      - url: https://www.kecla.org/uploads/board/attach1/20260714134907.pdf
+        checkedAt: 2026-11-25
+  noDeparture:
+    confidence: assumed
+    result: pass
+    terms: checked-silence
+    assumption: The reviewed IIVS notice and applicable graduate guide state no post-study return or departure requirement.
+    gap: Check the individual assistantship agreement and any separate sponsor terms. This does not establish immigration or work permission.
+    sources:
+      - url: https://iivs.dgist.ac.kr/wordpress/index.php/announcements/
+        checkedAt: 2026-12-03
+      - url: https://www.kecla.org/uploads/board/attach1/20260714134907.pdf
+        checkedAt: 2026-11-25
+studyOptions:
+  - id: masters-robotics
+    degreeLevel: S2
+    destinationCountry: korea
+    studyMode: research
+    subject: Technology
+    teachingLanguage: English
+    sourceUrl: https://iivs.dgist.ac.kr/wordpress/index.php/announcements/
+    roundId: spring-2027
+    routeId: robotics
+    findings:
+      degreeProgramId:
+        confidence: unknown
+        gap: The notice names departments, not an exhaustive eligible Degree Program list. Confirm the department and degree combination before treating a named course as funded.
+        sources:
+          - url: https://iivs.dgist.ac.kr/wordpress/index.php/announcements/
+            checkedAt: 2026-12-03
+          - url: https://www.kecla.org/uploads/board/attach1/20260714134907.pdf
+            checkedAt: 2026-11-25
+      attendance:
+        confidence: assumed
+        result: pass
+        steps:
+          - name: Preliminary laboratory application by email
+            presence: remote
+          - name: DGIST graduate admission application
+            presence: remote
+          - name: Robotics interview arranged online on early request
+            presence: remote
+        assumption: The guide permits an online robotics interview for applicants outside Korea on early request, supporting application from Indonesia if arranged in advance.
+        gap: Obtain agreement before the interview. This does not establish the AI route's interview format.
+        sources:
+          - url: https://iivs.dgist.ac.kr/wordpress/index.php/announcements/
+            checkedAt: 2026-12-03
+          - url: https://www.kecla.org/uploads/board/attach1/20260714134907.pdf
+            checkedAt: 2026-11-25
+      fullFunding:
+        confidence: assumed
+        result: pass
+        assumption: Tuition plus at least KRW 1,500,000 monthly can cover housing and ordinary costs using the upper end of the saved national component estimates.
+        gap: Confirm local costs, deductions, tax, paid duration and dormitory charges and availability. The national proxy is not a complete Daegu budget.
+        assessment:
+          place: DGIST, Daegu, using national Korean cost estimates
+          period: One funded month of the spring 2027 offer, using November 2026 estimates
+          currency: KRW
+          stipend: 1500000
+          tuition: 0
+          tuitionWaiver: 0
+          mandatoryFees: 0
+          taxes: 0
+          housing: 700000
+          livingExcludingHousing: 600000
+          limits: Tuition is net of the stated coverage. The national total estimate is KRW 750,000–1,000,000 including housing, but component ranges sum to KRW 850,000–1,300,000. Use the higher KRW 1,300,000 total, allocating KRW 700,000 to housing once. The KRW 200,000 margin excludes unknown deductions, taxes and extra fees; zero is not an exemption. DGIST's undated double-room rate of KRW 170,000, single KRW 220,000 and married apartment KRW 290,000 may change; extra charges and capacity apply. The housing page was available through text rendering in the saved research. Funding for the study period has no separate maximum stated; do not infer extra paid months or future rates.
+        sources:
+          - url: https://iivs.dgist.ac.kr/wordpress/index.php/announcements/
+            checkedAt: 2026-12-03
+          - url: https://www.studyinkorea.go.kr/en/life/livingExpense.do
+            checkedAt: 2026-11-25
+          - url: https://www.dgist.ac.kr/iadm/sub02_01_02.do
+            checkedAt: 2026-11-25
+          - url: https://law.dgist.ac.kr/jsp/lkms3/jsp/_regulation/regulationView2.jsp?Obookid=10000354
+            checkedAt: 2026-11-25
+  - id: masters-ai
+    degreeLevel: S2
+    destinationCountry: korea
+    studyMode: research
+    subject: Technology
+    teachingLanguage: English
+    sourceUrl: https://iivs.dgist.ac.kr/wordpress/index.php/announcements/
+    roundId: spring-2027
+    routeId: artificial-intelligence
+    findings:
+      degreeProgramId:
+        confidence: unknown
+        gap: The notice names departments, not an exhaustive eligible Degree Program list. Confirm the department and degree combination before treating a named course as funded.
+        sources:
+          - url: https://iivs.dgist.ac.kr/wordpress/index.php/announcements/
+            checkedAt: 2026-12-03
+          - url: https://www.kecla.org/uploads/board/attach1/20260714134907.pdf
+            checkedAt: 2026-11-25
+      attendance:
+        confidence: unknown
+        gap: Email and online applications are supported, but the AI department's interview format is unknown. The robotics remote-interview provision does not apply automatically.
+        sources:
+          - url: https://iivs.dgist.ac.kr/wordpress/index.php/announcements/
+            checkedAt: 2026-12-03
+          - url: https://www.kecla.org/uploads/board/attach1/20260714134907.pdf
+            checkedAt: 2026-11-25
+      fullFunding:
+        confidence: assumed
+        result: pass
+        assumption: Tuition plus at least KRW 1,500,000 monthly can cover housing and ordinary costs using the upper end of the saved national component estimates.
+        gap: Confirm local costs, deductions, tax, paid duration and dormitory charges and availability. The national proxy is not a complete Daegu budget.
+        assessment:
+          place: DGIST, Daegu, using national Korean cost estimates
+          period: One funded month of the spring 2027 offer, using November 2026 estimates
+          currency: KRW
+          stipend: 1500000
+          tuition: 0
+          tuitionWaiver: 0
+          mandatoryFees: 0
+          taxes: 0
+          housing: 700000
+          livingExcludingHousing: 600000
+          limits: Tuition is net of the stated coverage. The national total estimate is KRW 750,000–1,000,000 including housing, but component ranges sum to KRW 850,000–1,300,000. Use the higher KRW 1,300,000 total, allocating KRW 700,000 to housing once. The KRW 200,000 margin excludes unknown deductions, taxes and extra fees; zero is not an exemption. DGIST's undated double-room rate of KRW 170,000, single KRW 220,000 and married apartment KRW 290,000 may change; extra charges and capacity apply. The housing page was available through text rendering in the saved research. Funding for the study period has no separate maximum stated; do not infer extra paid months or future rates.
+        sources:
+          - url: https://iivs.dgist.ac.kr/wordpress/index.php/announcements/
+            checkedAt: 2026-12-03
+          - url: https://www.studyinkorea.go.kr/en/life/livingExpense.do
+            checkedAt: 2026-11-25
+          - url: https://www.dgist.ac.kr/iadm/sub02_01_02.do
+            checkedAt: 2026-11-25
+          - url: https://law.dgist.ac.kr/jsp/lkms3/jsp/_regulation/regulationView2.jsp?Obookid=10000354
+            checkedAt: 2026-11-25
+  - id: doctoral-robotics
+    degreeLevel: S3
+    destinationCountry: korea
+    studyMode: research
+    subject: Technology
+    teachingLanguage: English
+    sourceUrl: https://iivs.dgist.ac.kr/wordpress/index.php/announcements/
+    roundId: spring-2027
+    routeId: robotics
+    findings:
+      degreeProgramId:
+        confidence: unknown
+        gap: The notice names departments, not an exhaustive eligible Degree Program list. Confirm the department and degree combination before treating a named course as funded.
+        sources:
+          - url: https://iivs.dgist.ac.kr/wordpress/index.php/announcements/
+            checkedAt: 2026-12-03
+          - url: https://www.kecla.org/uploads/board/attach1/20260714134907.pdf
+            checkedAt: 2026-11-25
+      attendance:
+        confidence: assumed
+        result: pass
+        steps:
+          - name: Preliminary laboratory application by email
+            presence: remote
+          - name: DGIST graduate admission application
+            presence: remote
+          - name: Robotics interview arranged online on early request
+            presence: remote
+        assumption: The guide permits an online robotics interview for applicants outside Korea on early request, supporting application from Indonesia if arranged in advance.
+        gap: Obtain agreement before the interview. This does not establish the AI route's interview format.
+        sources:
+          - url: https://iivs.dgist.ac.kr/wordpress/index.php/announcements/
+            checkedAt: 2026-12-03
+          - url: https://www.kecla.org/uploads/board/attach1/20260714134907.pdf
+            checkedAt: 2026-11-25
+      fullFunding:
+        confidence: assumed
+        result: pass
+        assumption: Tuition plus at least KRW 2,000,000 monthly can cover housing and ordinary costs using the upper end of the saved national component estimates.
+        gap: Confirm local costs, deductions, tax, paid duration and dormitory charges and availability. The national proxy is not a complete Daegu budget.
+        assessment:
+          place: DGIST, Daegu, using national Korean cost estimates
+          period: One funded month of the spring 2027 doctoral offer, using November 2026 estimates
+          currency: KRW
+          stipend: 2000000
+          tuition: 0
+          tuitionWaiver: 0
+          mandatoryFees: 0
+          taxes: 0
+          housing: 700000
+          livingExcludingHousing: 600000
+          limits: Tuition is net of coverage; housing appears once in the conservative KRW 1,300,000 national component total, not added to the lower inclusive national estimate. The KRW 700,000 margin excludes unknown deductions, taxes and fees; zero is not an exemption. Local dormitory rates are lower but do not guarantee a room or include every charge. Paid duration and future prices remain unknown.
+        sources:
+          - url: https://iivs.dgist.ac.kr/wordpress/index.php/announcements/
+            checkedAt: 2026-12-03
+          - url: https://www.studyinkorea.go.kr/en/life/livingExpense.do
+            checkedAt: 2026-11-25
+          - url: https://www.dgist.ac.kr/iadm/sub02_01_02.do
+            checkedAt: 2026-11-25
+          - url: https://law.dgist.ac.kr/jsp/lkms3/jsp/_regulation/regulationView2.jsp?Obookid=10000354
+            checkedAt: 2026-11-25
+  - id: doctoral-ai
+    degreeLevel: S3
+    destinationCountry: korea
+    studyMode: research
+    subject: Technology
+    teachingLanguage: English
+    sourceUrl: https://iivs.dgist.ac.kr/wordpress/index.php/announcements/
+    roundId: spring-2027
+    routeId: artificial-intelligence
+    findings:
+      degreeProgramId:
+        confidence: unknown
+        gap: The notice names departments, not an exhaustive eligible Degree Program list. Confirm the department and degree combination before treating a named course as funded.
+        sources:
+          - url: https://iivs.dgist.ac.kr/wordpress/index.php/announcements/
+            checkedAt: 2026-12-03
+          - url: https://www.kecla.org/uploads/board/attach1/20260714134907.pdf
+            checkedAt: 2026-11-25
+      attendance:
+        confidence: unknown
+        gap: Email and online applications are supported, but the AI department's interview format is unknown. The robotics remote-interview provision does not apply automatically.
+        sources:
+          - url: https://iivs.dgist.ac.kr/wordpress/index.php/announcements/
+            checkedAt: 2026-12-03
+          - url: https://www.kecla.org/uploads/board/attach1/20260714134907.pdf
+            checkedAt: 2026-11-25
+      fullFunding:
+        confidence: assumed
+        result: pass
+        assumption: Tuition plus at least KRW 2,000,000 monthly can cover housing and ordinary costs using the upper end of the saved national component estimates.
+        gap: Confirm local costs, deductions, tax, paid duration and dormitory charges and availability. The national proxy is not a complete Daegu budget.
+        assessment:
+          place: DGIST, Daegu, using national Korean cost estimates
+          period: One funded month of the spring 2027 doctoral offer, using November 2026 estimates
+          currency: KRW
+          stipend: 2000000
+          tuition: 0
+          tuitionWaiver: 0
+          mandatoryFees: 0
+          taxes: 0
+          housing: 700000
+          livingExcludingHousing: 600000
+          limits: Tuition is net of coverage; housing appears once in the conservative KRW 1,300,000 national component total, not added to the lower inclusive national estimate. The KRW 700,000 margin excludes unknown deductions, taxes and fees; zero is not an exemption. Local dormitory rates are lower but do not guarantee a room or include every charge. Paid duration and future prices remain unknown.
+        sources:
+          - url: https://iivs.dgist.ac.kr/wordpress/index.php/announcements/
+            checkedAt: 2026-12-03
+          - url: https://www.studyinkorea.go.kr/en/life/livingExpense.do
+            checkedAt: 2026-11-25
+          - url: https://www.dgist.ac.kr/iadm/sub02_01_02.do
+            checkedAt: 2026-11-25
+          - url: https://law.dgist.ac.kr/jsp/lkms3/jsp/_regulation/regulationView2.jsp?Obookid=10000354
+            checkedAt: 2026-11-25

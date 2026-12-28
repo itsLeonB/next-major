@@ -1,0 +1,75 @@
+name: Danish Government Scholarship at IT University of Copenhagen
+primaryProvider: uni-itu-copenhagen
+additionalProviders: [denmark-government]
+levels: [S2]
+destinations: [denmark]
+destinationsComplete: true
+eligibleUniversities: [uni-itu-copenhagen]
+eligibleUniversitiesComplete: true
+website: &award https://en.itu.dk/Programmes/MSc-Programmes/Applying-to-an-MSc-programme/Non-EU-EOES
+description: ITU automatically considers admitted full-degree MSc applicants from outside the EU and EEA. Apply online for admission only. The published deadline is 1 March at 23:59 CET without a confirmed year. Recipients must study full time and pass.
+funding: Free tuition and partial living support. ITU does not state the individual amount or payment duration.
+applicationMethod: automatic-consideration
+verification:
+  status: confirmed
+  sourceUrls:
+    - *award
+    - &admission https://en.itu.dk/Programmes/MSc-Programmes/Applying-to-an-MSc-programme
+    - &state https://studyindenmark.dk/study-options/scholarships
+    - &course https://en.itu.dk/Programmes/MSc-Programmes/Data-Science
+    - &annual https://en.itu.dk/-/media/EN/AboutITU/Organisation-facts-and-figures/Facts-and-Figures/Annual-Reports/IT-Universitetets-Arsrapport-2025-UK-pdf.pdf
+    - &budget https://studyindenmark.dk/live-in-denmark/bank-budget
+  officialSourceUrls: [*award, *admission, *state, *course, *annual, *budget]
+  lastCheckedAt: 2026-12-08
+  lastVerifiedAt: 2026-12-08
+studyOptions:
+  - id: masters
+    degreeLevel: S2
+    destinationCountry: denmark
+    sourceUrl: *award
+    subject: Data Science
+    teachingLanguage: English
+    findings:
+      degreeLevel: &study
+        confidence: confirmed
+        result: pass
+        sources: &terms [{ url: *award, checkedAt: 2026-12-08 }]
+      destinationCountry: *study
+      nationality: { confidence: confirmed, result: pass, countries: [indonesia], sources: *terms }
+      subject: &scope
+        confidence: confirmed
+        result: pass
+        sources: [{ url: *admission, checkedAt: 2026-12-08 }, { url: *course, checkedAt: 2026-12-08 }]
+      teachingLanguage: *scope
+      residence:
+        confidence: assumed
+        result: pass
+        rule: No prior Danish residence appears necessary.
+        assumption: The university accepts applications from outside the EU and EEA.
+        gap: Check individual fee and permit status before applying.
+        sources: *terms
+      noPriorTies:
+        confidence: assumed
+        result: pass
+        rule: Apply as an Indonesian citizen without another citizenship, residence or prior foreign degree.
+        assumption: ITU selects non-EU/EEA students without stating a prior foreign tie. Danish residency or student aid rights can instead affect eligibility.
+        gap: Check course-specific entry requirements.
+        sources: *terms
+      attendance:
+        confidence: assumed
+        result: pass
+        steps: [{ name: Online admission application, presence: remote }]
+        assumption: ITU requires digital submission and sends decisions online. Permit formalities follow selection.
+        gap: Confirm any course-specific steps and later permit appointments separately.
+        sources: [{ url: *award, checkedAt: 2026-12-08 }, { url: *admission, checkedAt: 2026-12-08 }]
+      noDeparture:
+        confidence: assumed
+        result: pass
+        terms: checked-silence
+        assumption: ITU requires full-time study and passing grades. Neither ITU nor the national terms state a departure rule.
+        gap: Check the signed offer. This does not establish permission to stay or work.
+        sources: [{ url: *award, checkedAt: 2026-12-08 }, { url: *state, checkedAt: 2026-12-08 }]
+      fullFunding:
+        confidence: unknown
+        gap: ITU reported DKK 1,093,000 for 13 recipients in 2025. An equal split over 12 months would give DKK 7,006 monthly against a rough national DKK 8,450–13,700 budget including rent. The report does not establish the award mix, months, tax or individual payments. Check actual Copenhagen costs.
+        sources: [{ url: *award, checkedAt: 2026-12-08 }, { url: *annual, checkedAt: 2026-12-08 }, { url: *budget, checkedAt: 2026-12-08 }]

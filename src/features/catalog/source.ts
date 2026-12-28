@@ -1,4 +1,5 @@
 import { z } from 'zod';
+import { isCountry } from './eligibility';
 
 export const httpsURL = z.url().refine(value => {
   if (!URL.canParse(value)) return false;
@@ -47,9 +48,21 @@ export type PublicOpportunity = {
   catalogSummary?: import('./yaml-source').CatalogSummary;
 };
 export const catalogInput = z.strictObject({});
-export const catalogSearch = z.object({
+export const studySearch = z.object({
+  applyFrom: sourceID.refine(isCountry).catch('indonesia').default('indonesia'),
+  noPriorTies: z.boolean().catch(false).default(false),
+  noDeparture: z.boolean().catch(false).default(false),
+  fullFunding: z.boolean().catch(false).default(false),
+  moreCountries: z.array(sourceID).max(260).catch([]).default([]),
+  studyMode: z.enum(['coursework', 'research', '']).catch('').default(''),
+  subject: z.string().max(100).catch('').default(''),
+  teachingLanguage: z.string().max(100).catch('').default(''),
+  degreeProgramId: sourceID.or(z.literal('')).catch('').default(''),
+});
+export const catalogSearch = studySearch.extend({
   q: z.string().max(250).catch('').default(''), country: sourceID.or(z.literal('')).catch('').default(''),
   degree: degree.or(z.literal('')).catch('').default(''), type: z.enum(['all', 'scholarship', 'admission', 'university']).catch('all').default('all'),
+  likely: z.boolean().catch(false).default(false),
   detail: sourceID.optional().catch(undefined),
   sort: z.enum(['recommended', 'name', 'qs', 'the']).catch('recommended').default('recommended'),
   page: z.coerce.number().int().min(1).max(100_000).catch(1).default(1),

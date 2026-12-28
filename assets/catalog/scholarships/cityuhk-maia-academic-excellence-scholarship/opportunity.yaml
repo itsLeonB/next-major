@@ -1,0 +1,59 @@
+name: CityUHK MAIA Academic Excellence Scholarship
+primaryProvider: uni-city-university-hong-kong-cityuhk
+levels: [S2]
+destinations: [hongkong]
+destinationsComplete: true
+eligibleUniversities: [uni-city-university-hong-kong-cityuhk]
+eligibleUniversitiesComplete: true
+eligibleFields: [International Accounting]
+website: &source https://www.cb.cityu.edu.hk/ac/doc/programmes/postgrad/MAIA%20-%20Academic%20Excellence%20Scholarships%202021-22.pdf
+description: Under the 2021/22 rules, the Department of Accountancy could nominate MA in International Accounting students with a cumulative GPA of at least 3.55 at graduation by the end of June. CityUHK expected employed graduates to donate at least HKD 200 annually. The 2027 entry page describes automatic consideration on admission, subject to funding and annual approval, not guaranteed selection.
+funding: The 2021/22 rules allowed up to three awards of HKD 9,000 each. This amount falls below both the 2020/21 tuition of about HKD 231,000 and the 2027 entry fee of HKD 348,000. Neither fee confirms a same-year shortfall.
+applicationMethod: automatic-consideration
+verification:
+  status: confirmed
+  sourceUrls: &official
+    - *source
+    - &programme https://www.cb.cityu.edu.hk/en/masters/our-programmes/department-of-accountancy/ma-international-accounting
+    - &guide https://www.cb.cityu.edu.hk/postgrad/doc/CB-Postgrad-Chinese-Info-2020.pdf
+    - &list https://www.cityu.edu.hk/sds/-/media/project/cityuhk/admin-department/sds/files/slr/scholarship/scholarship_internship_list_2026.pdf?rev=bc24d0e5d3f945f0a8f539ee222c0a9f
+  officialSourceUrls: *official
+  lastCheckedAt: 2026-12-11
+  lastVerifiedAt: 2026-12-11
+studyOptions:
+  - id: maia
+    degreeLevel: S2
+    destinationCountry: hongkong
+    subject: Accounting
+    sourceUrl: *source
+    pastTerms:
+      year: 2021
+      assumption: The 2021/22 regulations give the latest detailed award terms found. The 2026/27 nomination list and 2027 entry page still name the award.
+      gap: Confirm the current amount, selection criteria and nomination schedule. The department reviews continuation each year.
+      sources:
+        - { url: *source, checkedAt: 2026-12-11 }
+        - { url: *list, checkedAt: 2026-12-11 }
+        - { url: *programme, checkedAt: 2026-12-11 }
+    findings:
+      degreeLevel: &study
+        result: pass
+        confidence: confirmed
+        sources: &terms
+          - { url: *source, checkedAt: 2026-12-11 }
+      destinationCountry: *study
+      subject: *study
+      nationality:
+        confidence: unknown
+        gap: The historical regulations do not specify nationality. Check Indonesian eligibility under current rules.
+        sources: *terms
+      noDeparture:
+        confidence: unknown
+        gap: The historical donation request is not a return requirement. Check the current award agreement.
+        sources: *terms
+      fullFunding:
+        confidence: unknown
+        gap: The historical HKD 9,000 award fell short in both tuition comparisons, before rent and living costs. No matching 2021/22 fee or current award amount confirms the gap.
+        sources:
+          - { url: *source, checkedAt: 2026-12-11 }
+          - { url: *guide, checkedAt: 2026-12-11 }
+          - { url: *programme, checkedAt: 2026-12-11 }

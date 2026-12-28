@@ -1,5 +1,5 @@
 import { expect, test, catalogReady } from './fixtures/public/fixtures';
-import { listings as programs } from './fixtures/public/catalog';
+import { mext as source } from './fixtures/public/catalog';
 
 for (const width of [390, 1440]) test(`legacy language inputs cannot change the English Catalog and Calendar: ${width}`, async ({ page }) => {
   await page.setViewportSize({ width, height: 900 });
@@ -8,9 +8,8 @@ for (const width of [390, 1440]) test(`legacy language inputs cannot change the 
   await catalogReady(page);
   await expect(page.locator('html')).toHaveAttribute('lang', 'en');
   await expect(page.getByRole('navigation', { name: 'Main navigation', exact: true })).toBeVisible();
-  const source = programs.find(program => program.id === 'mext')!;
   const card = page.getByRole('article', { name: source.name, exact: true });
-  await expect(card).toContainText(source.cardSummary);
+  await expect(card).toContainText(source.summary);
   await card.getByRole('button', { name: 'View details', exact: true }).click();
   await expect(page.getByRole('dialog')).toContainText(source.summary);
   await expect(page.getByRole('link', { name: 'Official website', exact: true })).toHaveAttribute('href', source.url);

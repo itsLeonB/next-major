@@ -1,0 +1,13 @@
+name: Taipei Qixing Irrigation Research and Development Foundation
+website: https://www.chiseng.org.tw/unit.php?ID=42&page=1
+country: taiwan
+description: 財團法人台北市七星農田水利研究發展基金會, a foundation in Taipei, Taiwan, that awards scholarships to enrolled students in fields related to irrigation. The foundation's review committee selects recipients; it is not a host University.
+verification:
+  status: confirmed
+  sourceUrls:
+    - https://www.chiseng.org.tw/unit.php?ID=42&page=1
+    - https://www.chiseng.org.tw/news.php?ID=693
+  officialSourceUrls:
+    - https://www.chiseng.org.tw/unit.php?ID=42&page=1
+    - https://www.chiseng.org.tw/news.php?ID=693
+  lastCheckedAt: 2026-12-08

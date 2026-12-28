@@ -1,0 +1,15 @@
+name: CECI Engineering Consultants, Inc., Taiwan
+website: https://www.ceci.com.tw/
+country: taiwan
+description: Taiwan engineering consultancy that funds scholarships. Its signed 3 September 2026 letter invites universities to recommend master's students for the company scholarship; it is not a University.
+verification:
+  status: confirmed
+  sourceUrls:
+    - https://www.geo.ntnu.edu.tw/wp-content/uploads/2026/09/台灣世曦115年度獎學金.pdf
+    - https://www.ad.ntust.edu.tw/wp-content/uploads/2026/09/台灣世曦公司獎學金辦法.pdf
+  officialSourceUrls:
+    - https://www.geo.ntnu.edu.tw/wp-content/uploads/2026/09/台灣世曦115年度獎學金.pdf
+    - https://www.ad.ntust.edu.tw/wp-content/uploads/2026/09/台灣世曦公司獎學金辦法.pdf
+  lastCheckedAt: 2026-12-08
+  lastVerifiedAt: 2026-12-08
+  lastCheckOutcome: verified

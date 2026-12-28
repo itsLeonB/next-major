@@ -1,0 +1,19 @@
+name: Management and Marketing entry scholarship 2027/28
+officialExistenceSources: &terms
+  - https://www.polyu.edu.hk/mm/study/tpg/ba/
+  - https://www.polyu.edu.hk/mm/study/tpg/hrm/
+  - https://www.polyu.edu.hk/mm/study/tpg/iml/
+  - https://www.polyu.edu.hk/mm/study/tpg/mm/
+verification:
+  status: confirmed
+  sourceUrls: *terms
+  officialSourceUrls: *terms
+  lastCheckedAt: 2026-12-07
+  lastVerifiedAt: 2026-12-07
+studyIntake: 2027-09
+milestones:
+  - name: Scholarship invitations
+    date: 2027-05
+eligibility: Outstanding academic and non-academic performance.
+selectionProcess: Submit a separate scholarship application after the department invites you.
+funding: Possible full tuition waiver and up to HKD 50,000 in living support for non-local applicants.

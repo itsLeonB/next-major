@@ -1,0 +1,13 @@
+name: National Ilan University
+website: https://engineering.niu.edu.tw/p/412-1019-6543.php?Lang=en
+country: taiwan
+description: Hosts degree study in Taiwan and administers financial aid for international students.
+university: {}
+verification:
+  status: confirmed
+  sourceUrls:
+    - https://engineering.niu.edu.tw/p/412-1019-6543.php?Lang=en
+  officialSourceUrls:
+    - https://engineering.niu.edu.tw/p/412-1019-6543.php?Lang=en
+  lastCheckedAt: 2026-11-30
+  lastVerifiedAt: 2026-11-30

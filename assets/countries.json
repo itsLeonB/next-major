@@ -1,5 +1,6 @@
 {
   "japan": {
+    "region": "Asia",
     "name": "Jepang",
     "en": "Japan",
     "english": "Japan",
@@ -9,6 +10,7 @@
     "altEn": "Mount Fuji, cherry blossoms, and a lake in Japan"
   },
   "australia": {
+    "region": "Oceania",
     "name": "Australia",
     "en": "Australia",
     "english": "Australia",
@@ -18,6 +20,7 @@
     "altEn": "Sydney Opera House and Harbour Bridge"
   },
   "uk": {
+    "region": "Europe",
     "name": "Britania Raya",
     "en": "United Kingdom",
     "english": "United Kingdom",
@@ -27,6 +30,7 @@
     "altEn": "Westminster, Elizabeth Tower, and London Eye"
   },
   "germany": {
+    "region": "Europe",
     "name": "Jerman",
     "en": "Germany",
     "english": "Germany",
@@ -36,6 +40,7 @@
     "altEn": "Brandenburg Gate and Berlin TV Tower"
   },
   "korea": {
+    "region": "Asia",
     "name": "Korea Selatan",
     "en": "South Korea",
     "english": "South Korea",
@@ -45,6 +50,7 @@
     "altEn": "Gyeongbokgung Palace and mountains"
   },
   "singapore": {
+    "region": "Asia",
     "name": "Singapura",
     "en": "Singapore",
     "english": "Singapore",
@@ -54,6 +60,7 @@
     "altEn": "Marina Bay Sands, Supertrees, and Merlion"
   },
   "indonesia": {
+    "region": "Asia",
     "name": "Indonesia",
     "en": "Indonesia",
     "english": "Indonesia",
@@ -63,6 +70,7 @@
     "altEn": "Borobudur, the National Monument, and an Indonesian mountain"
   },
   "usa": {
+    "region": "North America",
     "name": "Amerika Serikat",
     "en": "United States",
     "english": "United States",
@@ -72,6 +80,7 @@
     "altEn": "The Statue of Liberty and Manhattan across New York Harbor."
   },
   "canada": {
+    "region": "North America",
     "name": "Kanada",
     "en": "Canada",
     "english": "Canada",
@@ -81,6 +90,7 @@
     "altEn": "A turquoise lake and canoe in the Canadian Rockies."
   },
   "china": {
+    "region": "Asia",
     "name": "Tiongkok",
     "en": "China",
     "english": "China",
@@ -90,6 +100,7 @@
     "altEn": "The Great Wall winding through green mountain ridges."
   },
   "hongkong": {
+    "region": "Asia",
     "name": "Hong Kong SAR",
     "en": "Hong Kong SAR",
     "english": "Hong Kong SAR",
@@ -99,6 +110,7 @@
     "altEn": "Victoria Harbour and a traditional junk boat beneath the skyline."
   },
   "switzerland": {
+    "region": "Europe",
     "name": "Swiss",
     "en": "Switzerland",
     "english": "Switzerland",
@@ -108,6 +120,7 @@
     "altEn": "The Matterhorn above an alpine lake and a Swiss chalet."
   },
   "france": {
+    "region": "Europe",
     "name": "Prancis",
     "en": "France",
     "english": "France",
@@ -117,6 +130,7 @@
     "altEn": "The Eiffel Tower above the River Seine in Paris."
   },
   "netherlands": {
+    "region": "Europe",
     "name": "Belanda",
     "en": "Netherlands",
     "english": "Netherlands",
@@ -126,6 +140,7 @@
     "altEn": "A windmill, canal houses, and tulips in the Netherlands."
   },
   "sweden": {
+    "region": "Europe",
     "name": "Swedia",
     "en": "Sweden",
     "english": "Sweden",
@@ -135,6 +150,7 @@
     "altEn": "Stockholm old-town waterfront and Riddarholmen Church spire."
   },
   "belgium": {
+    "region": "Europe",
     "name": "Belgia",
     "en": "Belgium",
     "english": "Belgium",
@@ -144,6 +160,7 @@
     "altEn": "Brussels Grand Place with the Gothic Town Hall tower."
   },
   "denmark": {
+    "region": "Europe",
     "name": "Denmark",
     "en": "Denmark",
     "english": "Denmark",
@@ -153,6 +170,7 @@
     "altEn": "Colorful Nyhavn waterfront houses and sailboats in Copenhagen."
   },
   "finland": {
+    "region": "Europe",
     "name": "Finlandia",
     "en": "Finland",
     "english": "Finland",
@@ -162,6 +180,7 @@
     "altEn": "An illustration of a worldwide study journey"
   },
   "norway": {
+    "region": "Europe",
     "name": "Norwegia",
     "en": "Norway",
     "english": "Norway",
@@ -171,6 +190,7 @@
     "altEn": "An illustration of a worldwide study journey"
   },
   "ireland": {
+    "region": "Europe",
     "name": "Irlandia",
     "en": "Ireland",
     "english": "Ireland",
@@ -180,6 +200,7 @@
     "altEn": "The Cliffs of Moher above the Atlantic Ocean."
   },
   "newzealand": {
+    "region": "Oceania",
     "name": "Selandia Baru",
     "en": "New Zealand",
     "english": "New Zealand",
@@ -189,6 +210,7 @@
     "altEn": "Mitre Peak and a waterfall above Milford Sound."
   },
   "malaysia": {
+    "region": "Asia",
     "name": "Malaysia",
     "en": "Malaysia",
     "english": "Malaysia",
@@ -198,6 +220,7 @@
     "altEn": "The Petronas Twin Towers above a tropical park in Kuala Lumpur."
   },
   "taiwan": {
+    "region": "Asia",
     "name": "Taiwan",
     "en": "Taiwan",
     "english": "Taiwan",
@@ -207,6 +230,7 @@
     "altEn": "Taipei 101 rising beyond a quiet park and pavilion."
   },
   "brazil": {
+    "region": "South America",
     "name": "Brasil",
     "en": "Brazil",
     "english": "Brazil",
@@ -216,6 +240,7 @@
     "altEn": "An illustration of a worldwide study journey"
   },
   "argentina": {
+    "region": "South America",
     "name": "Argentina",
     "en": "Argentina",
     "english": "Argentina",
@@ -225,6 +250,7 @@
     "altEn": "The Obelisk and colorful architecture in Buenos Aires."
   },
   "chile": {
+    "region": "South America",
     "name": "Cile",
     "en": "Chile",
     "english": "Chile",
@@ -234,6 +260,7 @@
     "altEn": "An illustration of a worldwide study journey"
   },
   "india": {
+    "region": "Asia",
     "name": "India",
     "en": "India",
     "english": "India",
@@ -243,6 +270,7 @@
     "altEn": "An illustration of a worldwide study journey"
   },
   "russia": {
+    "region": "Europe",
     "name": "Rusia",
     "en": "Russia",
     "english": "Russia",
@@ -252,6 +280,7 @@
     "altEn": "An illustration of a worldwide study journey"
   },
   "italy": {
+    "region": "Europe",
     "name": "Italia",
     "en": "Italy",
     "english": "Italy",
@@ -261,6 +290,7 @@
     "altEn": "The Colosseum framed by cypress trees in Rome."
   },
   "spain": {
+    "region": "Europe",
     "name": "Spanyol",
     "en": "Spain",
     "english": "Spain",
@@ -270,6 +300,7 @@
     "altEn": "An illustration of a worldwide study journey"
   },
   "saudiarabia": {
+    "region": "Asia",
     "name": "Arab Saudi",
     "en": "Saudi Arabia",
     "english": "Saudi Arabia",
@@ -279,6 +310,7 @@
     "altEn": "The carved sandstone tomb of Qasr al-Farid at Hegra."
   },
   "southafrica": {
+    "region": "Africa",
     "name": "Afrika Selatan",
     "en": "South Africa",
     "english": "South Africa",
@@ -288,6 +320,7 @@
     "altEn": "An illustration of a worldwide study journey"
   },
   "hungary": {
+    "region": "Europe",
     "name": "Hungaria",
     "en": "Hungary",
     "english": "Hungary",
@@ -297,6 +330,7 @@
     "altEn": "The Hungarian Parliament Building beside the Danube in Budapest."
   },
   "turkey": {
+    "region": "Asia",
     "name": "Turki",
     "en": "Türkiye",
     "english": "Türkiye",
@@ -315,6 +349,7 @@
     "altEn": "An illustration of a worldwide study journey"
   },
   "austria": {
+    "region": "Europe",
     "name": "Austria",
     "en": "Austria",
     "english": "Austria",
@@ -324,6 +359,7 @@
     "altEn": "An illustration of a worldwide study journey"
   },
   "mexico": {
+    "region": "North America",
     "name": "Meksiko",
     "en": "Mexico",
     "english": "Mexico",
@@ -333,6 +369,7 @@
     "altEn": "An illustration of a worldwide study journey"
   },
   "kazakhstan": {
+    "region": "Asia",
     "name": "Kazakhstan",
     "en": "Kazakhstan",
     "english": "Kazakhstan",
@@ -342,6 +379,7 @@
     "altEn": "An illustration of a worldwide study journey"
   },
   "uae": {
+    "region": "Asia",
     "name": "Uni Emirat Arab",
     "en": "United Arab Emirates",
     "english": "United Arab Emirates",
@@ -351,6 +389,7 @@
     "altEn": "An illustration of a worldwide study journey"
   },
   "qatar": {
+    "region": "Asia",
     "name": "Qatar",
     "en": "Qatar",
     "english": "Qatar",
@@ -360,6 +399,7 @@
     "altEn": "An illustration of a worldwide study journey"
   },
   "thailand": {
+    "region": "Asia",
     "name": "Thailand",
     "en": "Thailand",
     "english": "Thailand",
@@ -369,6 +409,7 @@
     "altEn": "An illustration of a worldwide study journey"
   },
   "philippines": {
+    "region": "Asia",
     "name": "Filipina",
     "en": "Philippines",
     "english": "Philippines",
@@ -378,6 +419,7 @@
     "altEn": "An illustration of a worldwide study journey"
   },
   "bahrain": {
+    "region": "Asia",
     "name": "Bahrain",
     "en": "Bahrain",
     "english": "Bahrain",
@@ -387,6 +429,7 @@
     "altEn": "An illustration of a worldwide study journey"
   },
   "colombia": {
+    "region": "South America",
     "name": "Kolombia",
     "en": "Colombia",
     "english": "Colombia",
@@ -396,6 +439,7 @@
     "altEn": "An illustration of a worldwide study journey"
   },
   "czechia": {
+    "region": "Europe",
     "name": "Ceko",
     "en": "Czechia",
     "english": "Czechia",
@@ -405,6 +449,7 @@
     "altEn": "An illustration of a worldwide study journey"
   },
   "israel": {
+    "region": "Asia",
     "name": "Israel",
     "en": "Israel",
     "english": "Israel",
@@ -414,6 +459,7 @@
     "altEn": "An illustration of a worldwide study journey"
   },
   "lebanon": {
+    "region": "Asia",
     "name": "Lebanon",
     "en": "Lebanon",
     "english": "Lebanon",
@@ -423,6 +469,7 @@
     "altEn": "An illustration of a worldwide study journey"
   },
   "luxembourg": {
+    "region": "Europe",
     "name": "Luksemburg",
     "en": "Luxembourg",
     "english": "Luxembourg",
@@ -432,6 +479,7 @@
     "altEn": "An illustration of a worldwide study journey"
   },
   "macao": {
+    "region": "Asia",
     "name": "Makau",
     "en": "Macao",
     "english": "Macao",
@@ -441,6 +489,7 @@
     "altEn": "An illustration of a worldwide study journey"
   },
   "poland": {
+    "region": "Europe",
     "name": "Polandia",
     "en": "Poland",
     "english": "Poland",
@@ -450,6 +499,7 @@
     "altEn": "An illustration of a worldwide study journey"
   },
   "portugal": {
+    "region": "Europe",
     "name": "Portugal",
     "en": "Portugal",
     "english": "Portugal",
@@ -457,5 +507,205 @@
     "taglineEn": "Find a place for your next chapter",
     "alt": "Ilustrasi perjalanan studi dunia",
     "altEn": "An illustration of a worldwide study journey"
-  }
+  },
+  "algeria": {"en":"Algeria","name":"Aljazair","region":"Africa"},
+  "angola": {"en":"Angola","name":"Angola","region":"Africa"},
+  "benin": {"en":"Benin","name":"Benin","region":"Africa"},
+  "botswana": {"en":"Botswana","name":"Botswana","region":"Africa"},
+  "burkinafaso": {"en":"Burkina Faso","name":"Burkina Faso","region":"Africa"},
+  "burundi": {"en":"Burundi","name":"Burundi","region":"Africa"},
+  "capeverde": {"en":"Cape Verde","name":"Tanjung Verde","region":"Africa"},
+  "cameroon": {"en":"Cameroon","name":"Kamerun","region":"Africa"},
+  "centralafricanrepublic": {"en":"Central African Republic","name":"Republik Afrika Tengah","region":"Africa"},
+  "chad": {"en":"Chad","name":"Chad","region":"Africa"},
+  "comoros": {"en":"Comoros","name":"Komoro","region":"Africa"},
+  "congobrazzaville": {"en":"Congo - Brazzaville","name":"Kongo - Brazzaville","region":"Africa"},
+  "congokinshasa": {"en":"Congo - Kinshasa","name":"Kongo - Kinshasa","region":"Africa"},
+  "cotedivoire": {"en":"Côte d’Ivoire","name":"Côte d’Ivoire","region":"Africa"},
+  "djibouti": {"en":"Djibouti","name":"Jibuti","region":"Africa"},
+  "egypt": {"en":"Egypt","name":"Mesir","region":"Africa"},
+  "equatorialguinea": {"en":"Equatorial Guinea","name":"Guinea Ekuatorial","region":"Africa"},
+  "eritrea": {"en":"Eritrea","name":"Eritrea","region":"Africa"},
+  "eswatini": {"en":"Eswatini","name":"eSwatini","region":"Africa"},
+  "ethiopia": {"en":"Ethiopia","name":"Etiopia","region":"Africa"},
+  "gabon": {"en":"Gabon","name":"Gabon","region":"Africa"},
+  "gambia": {"en":"Gambia","name":"Gambia","region":"Africa"},
+  "ghana": {"en":"Ghana","name":"Ghana","region":"Africa"},
+  "guinea": {"en":"Guinea","name":"Guinea","region":"Africa"},
+  "guineabissau": {"en":"Guinea-Bissau","name":"Guinea-Bissau","region":"Africa"},
+  "kenya": {"en":"Kenya","name":"Kenya","region":"Africa"},
+  "lesotho": {"en":"Lesotho","name":"Lesotho","region":"Africa"},
+  "liberia": {"en":"Liberia","name":"Liberia","region":"Africa"},
+  "libya": {"en":"Libya","name":"Libya","region":"Africa"},
+  "madagascar": {"en":"Madagascar","name":"Madagaskar","region":"Africa"},
+  "malawi": {"en":"Malawi","name":"Malawi","region":"Africa"},
+  "mali": {"en":"Mali","name":"Mali","region":"Africa"},
+  "mauritania": {"en":"Mauritania","name":"Mauritania","region":"Africa"},
+  "mauritius": {"en":"Mauritius","name":"Mauritius","region":"Africa"},
+  "morocco": {"en":"Morocco","name":"Maroko","region":"Africa"},
+  "mozambique": {"en":"Mozambique","name":"Mozambik","region":"Africa"},
+  "namibia": {"en":"Namibia","name":"Namibia","region":"Africa"},
+  "niger": {"en":"Niger","name":"Niger","region":"Africa"},
+  "nigeria": {"en":"Nigeria","name":"Nigeria","region":"Africa"},
+  "reunion": {"en":"Réunion","name":"Réunion","region":"Africa"},
+  "rwanda": {"en":"Rwanda","name":"Rwanda","region":"Africa"},
+  "sthelena": {"en":"St. Helena","name":"Saint Helena","region":"Africa"},
+  "saotomeprincipe": {"en":"São Tomé & Príncipe","name":"Sao Tome dan Principe","region":"Africa"},
+  "senegal": {"en":"Senegal","name":"Senegal","region":"Africa"},
+  "seychelles": {"en":"Seychelles","name":"Seychelles","region":"Africa"},
+  "sierraleone": {"en":"Sierra Leone","name":"Sierra Leone","region":"Africa"},
+  "somalia": {"en":"Somalia","name":"Somalia","region":"Africa"},
+  "southsudan": {"en":"South Sudan","name":"Sudan Selatan","region":"Africa"},
+  "sudan": {"en":"Sudan","name":"Sudan","region":"Africa"},
+  "tanzania": {"en":"Tanzania","name":"Tanzania","region":"Africa"},
+  "togo": {"en":"Togo","name":"Togo","region":"Africa"},
+  "tunisia": {"en":"Tunisia","name":"Tunisia","region":"Africa"},
+  "uganda": {"en":"Uganda","name":"Uganda","region":"Africa"},
+  "westernsahara": {"en":"Western Sahara","name":"Sahara Barat","region":"Africa"},
+  "zambia": {"en":"Zambia","name":"Zambia","region":"Africa"},
+  "zimbabwe": {"en":"Zimbabwe","name":"Zimbabwe","region":"Africa"},
+  "mayotte": {"en":"Mayotte","name":"Mayotte","region":"Africa"},
+  "britishindianoceanterritory": {"en":"British Indian Ocean Territory","name":"Wilayah Inggris di Samudra Hindia","region":"Africa"},
+  "frenchsouthernterritories": {"en":"French Southern Territories","name":"Wilayah Selatan Prancis","region":"Africa"},
+  "afghanistan": {"en":"Afghanistan","name":"Afganistan","region":"Asia"},
+  "armenia": {"en":"Armenia","name":"Armenia","region":"Asia"},
+  "azerbaijan": {"en":"Azerbaijan","name":"Azerbaijan","region":"Asia"},
+  "bangladesh": {"en":"Bangladesh","name":"Bangladesh","region":"Asia"},
+  "bhutan": {"en":"Bhutan","name":"Bhutan","region":"Asia"},
+  "brunei": {"en":"Brunei","name":"Brunei","region":"Asia"},
+  "cambodia": {"en":"Cambodia","name":"Kamboja","region":"Asia"},
+  "cyprus": {"en":"Cyprus","name":"Siprus","region":"Asia"},
+  "georgia": {"en":"Georgia","name":"Georgia","region":"Asia"},
+  "iran": {"en":"Iran","name":"Iran","region":"Asia"},
+  "iraq": {"en":"Iraq","name":"Irak","region":"Asia"},
+  "jordan": {"en":"Jordan","name":"Yordania","region":"Asia"},
+  "kuwait": {"en":"Kuwait","name":"Kuwait","region":"Asia"},
+  "kyrgyzstan": {"en":"Kyrgyzstan","name":"Kirgizstan","region":"Asia"},
+  "laos": {"en":"Laos","name":"Laos","region":"Asia"},
+  "maldives": {"en":"Maldives","name":"Maladewa","region":"Asia"},
+  "mongolia": {"en":"Mongolia","name":"Mongolia","region":"Asia"},
+  "myanmarburma": {"en":"Myanmar (Burma)","name":"Myanmar (Burma)","region":"Asia"},
+  "nepal": {"en":"Nepal","name":"Nepal","region":"Asia"},
+  "northkorea": {"en":"North Korea","name":"Korea Utara","region":"Asia"},
+  "oman": {"en":"Oman","name":"Oman","region":"Asia"},
+  "pakistan": {"en":"Pakistan","name":"Pakistan","region":"Asia"},
+  "palestinianterritories": {"en":"Palestinian Territories","name":"Wilayah Palestina","region":"Asia"},
+  "srilanka": {"en":"Sri Lanka","name":"Sri Lanka","region":"Asia"},
+  "syria": {"en":"Syria","name":"Suriah","region":"Asia"},
+  "tajikistan": {"en":"Tajikistan","name":"Tajikistan","region":"Asia"},
+  "timorleste": {"en":"Timor-Leste","name":"Timor Leste","region":"Asia"},
+  "turkmenistan": {"en":"Turkmenistan","name":"Turkmenistan","region":"Asia"},
+  "uzbekistan": {"en":"Uzbekistan","name":"Uzbekistan","region":"Asia"},
+  "vietnam": {"en":"Vietnam","name":"Vietnam","region":"Asia"},
+  "yemen": {"en":"Yemen","name":"Yaman","region":"Asia"},
+  "albania": {"en":"Albania","name":"Albania","region":"Europe"},
+  "andorra": {"en":"Andorra","name":"Andorra","region":"Europe"},
+  "belarus": {"en":"Belarus","name":"Belarus","region":"Europe"},
+  "bosniaherzegovina": {"en":"Bosnia & Herzegovina","name":"Bosnia dan Herzegovina","region":"Europe"},
+  "bulgaria": {"en":"Bulgaria","name":"Bulgaria","region":"Europe"},
+  "croatia": {"en":"Croatia","name":"Kroasia","region":"Europe"},
+  "estonia": {"en":"Estonia","name":"Estonia","region":"Europe"},
+  "faroeislands": {"en":"Faroe Islands","name":"Kepulauan Faroe","region":"Europe"},
+  "gibraltar": {"en":"Gibraltar","name":"Gibraltar","region":"Europe"},
+  "greece": {"en":"Greece","name":"Yunani","region":"Europe"},
+  "guernsey": {"en":"Guernsey","name":"Guernsey","region":"Europe"},
+  "vaticancity": {"en":"Vatican City","name":"Vatikan","region":"Europe"},
+  "iceland": {"en":"Iceland","name":"Islandia","region":"Europe"},
+  "isleofman": {"en":"Isle of Man","name":"Pulau Man","region":"Europe"},
+  "jersey": {"en":"Jersey","name":"Jersey","region":"Europe"},
+  "latvia": {"en":"Latvia","name":"Latvia","region":"Europe"},
+  "liechtenstein": {"en":"Liechtenstein","name":"Liechtenstein","region":"Europe"},
+  "lithuania": {"en":"Lithuania","name":"Lituania","region":"Europe"},
+  "malta": {"en":"Malta","name":"Malta","region":"Europe"},
+  "moldova": {"en":"Moldova","name":"Moldova","region":"Europe"},
+  "monaco": {"en":"Monaco","name":"Monako","region":"Europe"},
+  "montenegro": {"en":"Montenegro","name":"Montenegro","region":"Europe"},
+  "northmacedonia": {"en":"North Macedonia","name":"Makedonia Utara","region":"Europe"},
+  "romania": {"en":"Romania","name":"Rumania","region":"Europe"},
+  "sanmarino": {"en":"San Marino","name":"San Marino","region":"Europe"},
+  "serbia": {"en":"Serbia","name":"Serbia","region":"Europe"},
+  "slovakia": {"en":"Slovakia","name":"Slovakia","region":"Europe"},
+  "slovenia": {"en":"Slovenia","name":"Slovenia","region":"Europe"},
+  "svalbardjanmayen": {"en":"Svalbard & Jan Mayen","name":"Kepulauan Svalbard dan Jan Mayen","region":"Europe"},
+  "ukraine": {"en":"Ukraine","name":"Ukraina","region":"Europe"},
+  "alandislands": {"en":"Åland Islands","name":"Kepulauan Aland","region":"Europe"},
+  "kosovo": {"en":"Kosovo","name":"Kosovo","region":"Europe"},
+  "americansamoa": {"en":"American Samoa","name":"Samoa Amerika","region":"Oceania"},
+  "christmasisland": {"en":"Christmas Island","name":"Pulau Natal","region":"Oceania"},
+  "cocoskeelingislands": {"en":"Cocos (Keeling) Islands","name":"Kepulauan Cocos (Keeling)","region":"Oceania"},
+  "cookislands": {"en":"Cook Islands","name":"Kepulauan Cook","region":"Oceania"},
+  "fiji": {"en":"Fiji","name":"Fiji","region":"Oceania"},
+  "frenchpolynesia": {"en":"French Polynesia","name":"Polinesia Prancis","region":"Oceania"},
+  "guam": {"en":"Guam","name":"Guam","region":"Oceania"},
+  "kiribati": {"en":"Kiribati","name":"Kiribati","region":"Oceania"},
+  "marshallislands": {"en":"Marshall Islands","name":"Kepulauan Marshall","region":"Oceania"},
+  "micronesia": {"en":"Micronesia","name":"Mikronesia","region":"Oceania"},
+  "nauru": {"en":"Nauru","name":"Nauru","region":"Oceania"},
+  "newcaledonia": {"en":"New Caledonia","name":"Kaledonia Baru","region":"Oceania"},
+  "niue": {"en":"Niue","name":"Niue","region":"Oceania"},
+  "norfolkisland": {"en":"Norfolk Island","name":"Kepulauan Norfolk","region":"Oceania"},
+  "northernmarianaislands": {"en":"Northern Mariana Islands","name":"Kepulauan Mariana Utara","region":"Oceania"},
+  "palau": {"en":"Palau","name":"Palau","region":"Oceania"},
+  "papuanewguinea": {"en":"Papua New Guinea","name":"Papua Nugini","region":"Oceania"},
+  "pitcairnislands": {"en":"Pitcairn Islands","name":"Kepulauan Pitcairn","region":"Oceania"},
+  "samoa": {"en":"Samoa","name":"Samoa","region":"Oceania"},
+  "solomonislands": {"en":"Solomon Islands","name":"Kepulauan Solomon","region":"Oceania"},
+  "tokelau": {"en":"Tokelau","name":"Tokelau","region":"Oceania"},
+  "tonga": {"en":"Tonga","name":"Tonga","region":"Oceania"},
+  "tuvalu": {"en":"Tuvalu","name":"Tuvalu","region":"Oceania"},
+  "usoutlyingislands": {"en":"U.S. Outlying Islands","name":"Kepulauan Terluar AS","region":"Oceania"},
+  "vanuatu": {"en":"Vanuatu","name":"Vanuatu","region":"Oceania"},
+  "wallisfutuna": {"en":"Wallis & Futuna","name":"Kepulauan Wallis dan Futuna","region":"Oceania"},
+  "anguilla": {"en":"Anguilla","name":"Anguilla","region":"North America"},
+  "antiguabarbuda": {"en":"Antigua & Barbuda","name":"Antigua dan Barbuda","region":"North America"},
+  "aruba": {"en":"Aruba","name":"Aruba","region":"North America"},
+  "bahamas": {"en":"Bahamas","name":"Bahama","region":"North America"},
+  "barbados": {"en":"Barbados","name":"Barbados","region":"North America"},
+  "belize": {"en":"Belize","name":"Belize","region":"North America"},
+  "bermuda": {"en":"Bermuda","name":"Bermuda","region":"North America"},
+  "caribbeannetherlands": {"en":"Caribbean Netherlands","name":"Belanda Karibia","region":"North America"},
+  "britishvirginislands": {"en":"British Virgin Islands","name":"Kepulauan Virgin Britania Raya","region":"North America"},
+  "caymanislands": {"en":"Cayman Islands","name":"Kepulauan Cayman","region":"North America"},
+  "costarica": {"en":"Costa Rica","name":"Kosta Rika","region":"North America"},
+  "cuba": {"en":"Cuba","name":"Kuba","region":"North America"},
+  "curacao": {"en":"Curaçao","name":"Curaçao","region":"North America"},
+  "dominica": {"en":"Dominica","name":"Dominika","region":"North America"},
+  "dominicanrepublic": {"en":"Dominican Republic","name":"Republik Dominika","region":"North America"},
+  "elsalvador": {"en":"El Salvador","name":"El Salvador","region":"North America"},
+  "greenland": {"en":"Greenland","name":"Greenland","region":"North America"},
+  "grenada": {"en":"Grenada","name":"Grenada","region":"North America"},
+  "guadeloupe": {"en":"Guadeloupe","name":"Guadeloupe","region":"North America"},
+  "guatemala": {"en":"Guatemala","name":"Guatemala","region":"North America"},
+  "haiti": {"en":"Haiti","name":"Haiti","region":"North America"},
+  "honduras": {"en":"Honduras","name":"Honduras","region":"North America"},
+  "jamaica": {"en":"Jamaica","name":"Jamaika","region":"North America"},
+  "martinique": {"en":"Martinique","name":"Martinik","region":"North America"},
+  "montserrat": {"en":"Montserrat","name":"Montserrat","region":"North America"},
+  "nicaragua": {"en":"Nicaragua","name":"Nikaragua","region":"North America"},
+  "panama": {"en":"Panama","name":"Panama","region":"North America"},
+  "puertorico": {"en":"Puerto Rico","name":"Puerto Riko","region":"North America"},
+  "stbarthelemy": {"en":"St. Barthélemy","name":"Saint Barthélemy","region":"North America"},
+  "stkittsnevis": {"en":"St. Kitts & Nevis","name":"Saint Kitts dan Nevis","region":"North America"},
+  "stlucia": {"en":"St. Lucia","name":"Saint Lucia","region":"North America"},
+  "stmartin": {"en":"St. Martin","name":"Saint Martin","region":"North America"},
+  "stpierremiquelon": {"en":"St. Pierre & Miquelon","name":"Saint Pierre dan Miquelon","region":"North America"},
+  "stvincentgrenadines": {"en":"St. Vincent & Grenadines","name":"Saint Vincent dan Grenadine","region":"North America"},
+  "sintmaarten": {"en":"Sint Maarten","name":"Sint Maarten","region":"North America"},
+  "trinidadtobago": {"en":"Trinidad & Tobago","name":"Trinidad dan Tobago","region":"North America"},
+  "turkscaicosislands": {"en":"Turks & Caicos Islands","name":"Kepulauan Turks dan Caicos","region":"North America"},
+  "usvirginislands": {"en":"U.S. Virgin Islands","name":"Kepulauan Virgin Amerika Serikat","region":"North America"},
+  "bolivia": {"en":"Bolivia","name":"Bolivia","region":"South America"},
+  "ecuador": {"en":"Ecuador","name":"Ekuador","region":"South America"},
+  "falklandislands": {"en":"Falkland Islands","name":"Kepulauan Falkland","region":"South America"},
+  "frenchguiana": {"en":"French Guiana","name":"Guyana Prancis","region":"South America"},
+  "guyana": {"en":"Guyana","name":"Guyana","region":"South America"},
+  "paraguay": {"en":"Paraguay","name":"Paraguay","region":"South America"},
+  "peru": {"en":"Peru","name":"Peru","region":"South America"},
+  "suriname": {"en":"Suriname","name":"Suriname","region":"South America"},
+  "uruguay": {"en":"Uruguay","name":"Uruguay","region":"South America"},
+  "venezuela": {"en":"Venezuela","name":"Venezuela","region":"South America"},
+  "antarctica": {"en":"Antarctica","name":"Antarktika","region":"Antarctica"},
+  "bouvetisland": {"en":"Bouvet Island","name":"Pulau Bouvet","region":"Antarctica"},
+  "southgeorgiasouthsandwichislands": {"en":"South Georgia & South Sandwich Islands","name":"Georgia Selatan & Kep. Sandwich Selatan","region":"Antarctica"},
+  "heardmcdonaldislands": {"en":"Heard & McDonald Islands","name":"Pulau Heard dan Kepulauan McDonald","region":"Antarctica"}
 }

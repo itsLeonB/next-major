@@ -1,0 +1,59 @@
+name: NTUT International Graduate Student Scholarship
+primaryProvider: uni-taipei-tech
+eligibleUniversities: [uni-taipei-tech]
+levels: [S2]
+destinations: [taiwan]
+website: &rules https://oia.ntut.edu.tw/var/file/32/1032/img/Guidelines_for_NTUT_International_Graduate_Student_Scholarship_Post2025R.pdf
+applicationMethod: separate-application
+description: International graduate applicants apply with admission. The post-2025 rules provide a first-year master's stipend and a tuition and credit-fee subsidy at standard rates. Recipients pay any balance and excluded fees. Second-year tuition renewal needs a prior-year average of at least 80; no second-year master's stipend is stated. Other Taiwan government or NTUT aid is restricted, with listed research-stipend, work-study and special-agreement exceptions. Full-time paid employees in Taiwan cannot apply.
+funding: TWD 72,000 in year one (TWD 6,000 monthly for 12 months), plus the standard-rate tuition and credit-fee subsidy. Dormitory, books, insurance, internet, agency and thesis-guidance fees are excluded. NTUT's TWD 18,000–28,000 monthly living estimate exceeds the stipend; this is an example shortfall, not every student's costs.
+verification:
+  status: unconfirmed
+  sourceUrls:
+    - *rules
+    - &cost https://oia.ntut.edu.tw/p/412-1032-13820.php?Lang=en
+    - &meals https://oia.ntut.edu.tw/var/file/32/1032/img/FactSheet%5BTaipeiTech%5D_2025Spring.pdf
+  officialSourceUrls: [*rules, *cost, *meals]
+  lastCheckedAt: 2026-11-23
+studyOptions:
+  - id: masters-first-year
+    degreeLevel: S2
+    destinationCountry: taiwan
+    sourceUrl: *rules
+    findings:
+      degreeLevel: &study
+        confidence: confirmed
+        result: pass
+        sources: &terms [{ url: *rules, checkedAt: 2026-11-23 }]
+      destinationCountry: *study
+      fullFunding:
+        confidence: confirmed
+        result: fail
+        assessment:
+          place: Taipei, Taiwan
+          period: 12 months of the first-year master's stipend under the post-2025 rules
+          currency: TWD
+          stipend: 72000
+          tuition: 0
+          tuitionWaiver: 0
+          mandatoryFees: 0
+          taxes: 0
+          housing: 108000
+          livingExcludingHousing: 86400
+          limits: This conservative example uses the undated accommodation page's private-room starting rent of TWD 9,000 monthly and the spring 2025 fact sheet's TWD 80 per meal, three meals daily for 30 days monthly. It leaves a TWD 122,400 annual shortfall before other costs. It does not add NTUT's separate TWD 18,000–28,000 total living estimate or assume exchange-only dormitory access. Tuition and its subsidy are not monetised; zero residual tuition assumes the subsidy covers standard tuition. Zero fees and taxes mean omitted costs, not confirmed exemptions. Housing availability, later prices, fees, taxes and actual study length remain unknown. This is not a universal minimum or an award-wide failure for every recipient.
+        sources:
+          - { url: *rules, checkedAt: 2026-11-23 }
+          - { url: *cost, checkedAt: 2026-11-23 }
+          - { url: *meals, checkedAt: 2026-11-13 }
+      nationality:
+        confidence: unknown
+        gap: International applicants are covered, but complete Indonesian eligibility was not screened.
+        sources: *terms
+      noPriorTies:
+        confidence: unknown
+        gap: Check all admission and scholarship requirements for an Indonesian applicant.
+        sources: *terms
+      noDeparture:
+        confidence: unknown
+        gap: Departure terms were not screened before the funding stop. Do not infer permission to stay or work.
+        sources: *terms

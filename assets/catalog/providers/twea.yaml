@@ -1,0 +1,15 @@
+name: Taiwan Water Environment Reclamation Association
+website: https://www.twea.org.tw/hot_cg91183.html
+country: taiwan
+description: Taiwan association whose research grant committee supports students working on water reclamation and sewerage research.
+verification:
+  status: confirmed
+  sourceUrls:
+    - https://ce.nycu.edu.tw/en/posts/949
+    - https://ce.nycu.edu.tw/storage/civil_all/2026/06/16/115-1781583305JwISO.pdf
+  officialSourceUrls:
+    - https://ce.nycu.edu.tw/en/posts/949
+    - https://ce.nycu.edu.tw/storage/civil_all/2026/06/16/115-1781583305JwISO.pdf
+  lastCheckedAt: '2026-12-08'
+  lastVerifiedAt: '2026-12-08'
+  lastCheckOutcome: verified

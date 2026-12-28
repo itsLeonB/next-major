@@ -1,0 +1,80 @@
+name: "Taylor’s Postgraduate Research Programme Bursary"
+primaryProvider: uni-ror-0498pcx51
+levels: [S2, S3]
+destinations: [malaysia]
+destinationsComplete: true
+eligibleUniversities: [uni-ror-0498pcx51]
+eligibleUniversitiesComplete: true
+website: &award https://university.taylors.edu.my/content/dam/taylorsrevamp/university/study/scholarships-and-financial-aid/postgraduate-studies/files/brochures/taylors-scholarships-bursaries-PG-brochure-2027-v17112026.pdf
+description: >-
+  For 2027 intakes at Taylor’s University in Malaysia. Self-funding students must meet the entry requirements for conventional postgraduate research. The Malaysian-only rule has exceptions for Alumni and TEG Student Bursary applicants, not a general international route.
+  Submit the bursary form at enrolment. Obtain approval and settle first-semester fees before study. Taylor’s allocates limited places in application order.
+applicationMethod: separate-application
+funding: >-
+  Up to RM5,000 off tuition for conventional research study.
+  The waiver pays no cash and excludes housing, other fees and repeats. Only one award applies. Non-Malaysians pay 6% service tax on taxable charges after deductions.
+verification:
+  status: unconfirmed
+  sourceUrls: &sources
+    - *award
+    - &cost https://university.taylors.edu.my/en/student-life/news/2026/living-the-dream-cost-guide-for-indian-students-at-taylors.html
+  officialSourceUrls: *sources
+  lastCheckedAt: 2026-12-15
+sharedFindings:
+  degreeLevel: &study
+    confidence: confirmed
+    result: pass
+    sources: &evidence
+      - { url: *award, checkedAt: 2026-12-15 }
+  destinationCountry: *study
+  studyMode: *study
+  nationality:
+    confidence: confirmed
+    result: fail
+    countries: [malaysia]
+    sources: *evidence
+  noPriorTies:
+    confidence: confirmed
+    result: fail
+    rule: Clause 9 requires Malaysian citizenship. The exceptions name the Alumni and TEG Student bursaries, not this research bursary.
+    sources: *evidence
+  attendance:
+    confidence: unknown
+    gap: Check whether applicants can complete enrolment and submit the form from Indonesia.
+    sources: *evidence
+  noDeparture:
+    confidence: unknown
+    gap: Check the complete award conditions for any requirement to leave Malaysia after study.
+    sources: *evidence
+studyOptions:
+  - id: conventional-masters
+    degreeLevel: S2
+    destinationCountry: malaysia
+    studyMode: research
+    sourceUrl: *award
+    findings:
+      fullFunding:
+        confidence: confirmed
+        result: fail
+        sources:
+          - { url: *award, checkedAt: 2026-12-15 }
+          - { url: *cost, checkedAt: 2026-12-15 }
+        assessment:
+          place: Taylor’s University, Subang Jaya, Malaysia
+          period: One month near campus, January 2026 estimate
+          currency: MYR
+          stipend: 0
+          tuition: 0
+          tuitionWaiver: 0
+          mandatoryFees: 0
+          taxes: 0
+          housing: 700
+          livingExcludingHousing: 850
+          limits: >-
+            The 2027 tuition-only waiver excludes housing and pays no cash. Zero tuition, waiver, fee and tax entries omit these items from the living-cost test.
+            The January 2026 guide for Indian students estimates RM700 rent and RM850 for food, utilities and transport at the low end. Actual 2027 costs remain unknown.
+  - id: conventional-phd
+    degreeLevel: S3
+    destinationCountry: malaysia
+    studyMode: research
+    sourceUrl: *award

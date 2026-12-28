@@ -1,10 +1,14 @@
 import { queryOptions } from '@tanstack/react-query';
 import { comparisonInput, detailInput } from './source';
-import { catalogVersion, fetchStaticOpportunity } from './static-catalog';
+import { catalogVersion, fetchStaticOpportunity, fetchStaticProgram } from './static-catalog';
 
 export const opportunityQuery = (id: string) => queryOptions({
   queryKey: ['catalog', catalogVersion, 'detail', id],
   queryFn: ({ signal }) => fetchStaticOpportunity(detailInput.parse({ id }).id, signal), retry: false,
+});
+export const programQuery = (id: string) => queryOptions({
+  queryKey: ['catalog', catalogVersion, 'program', id],
+  queryFn: ({ signal }) => fetchStaticProgram(detailInput.parse({ id }).id, signal), retry: false,
 });
 export const comparisonQuery = (ids: string[]) => queryOptions({
   queryKey: ['catalog', catalogVersion, 'comparison', ids],

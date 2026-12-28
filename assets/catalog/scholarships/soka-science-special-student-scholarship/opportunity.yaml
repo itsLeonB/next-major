@@ -1,0 +1,63 @@
+name: Soka Science and Engineering Special Student Scholarship
+primaryProvider: uni-soka
+eligibleUniversities: [uni-soka]
+eligibleUniversitiesComplete: true
+destinations: [japan]
+destinationsComplete: true
+levels: [S2]
+website: &award https://www.soka.ac.jp/grad-eng/scholarship/
+description: This Science and Engineering master’s award selects top candidates in each major who pass the spring internal selection examination. It is separate from the international-student scholarship. The saved terms do not name an award year. Indonesian eligibility, English-taught technology scope, application attendance and departure terms remain unchecked.
+funding: JPY 300,000 in the first master’s year and JPY 100,000 in the second. Each amount is below the 2027 annual Science and Engineering tuition and practical fees of JPY 900,000, before admission, housing and ordinary living costs. This assessment covers the stand-alone award, not combined funding.
+applicationMethod: automatic-consideration
+verification:
+  status: unconfirmed
+  sourceUrls: &official
+    - *award
+    - &fees https://www.soka.ac.jp/campuslife/fees/
+  officialSourceUrls: *official
+  lastCheckedAt: 2026-12-17
+studyOptions:
+  - id: science-engineering-masters
+    degreeLevel: S2
+    destinationCountry: japan
+    sourceUrl: *award
+    findings:
+      degreeLevel: &study
+        confidence: confirmed
+        result: pass
+        sources: &terms [{ url: *award, checkedAt: 2026-12-17 }]
+      destinationCountry: *study
+      nationality:
+        confidence: unknown
+        gap: Eligibility for Indonesian citizens in the spring internal selection examination was not checked.
+        sources: *terms
+      attendance:
+        confidence: unknown
+        gap: The award requires passing the spring internal selection examination. Its location and remote access were not checked.
+        sources: *terms
+      noPriorTies:
+        confidence: unknown
+        gap: The internal examination’s entry conditions were not checked. Do not infer that applicants need a prior Soka degree or that they can qualify without one.
+        sources: *terms
+      noDeparture:
+        confidence: unknown
+        gap: Applicable departure and signed award terms were not checked. This record establishes no right to stay or work.
+        sources: *terms
+      fullFunding:
+        confidence: confirmed
+        result: fail
+        assessment:
+          place: Soka University, Japan, Science and Engineering master’s
+          period: First master’s year using 2027-entry fees and the undated award amount
+          currency: JPY
+          stipend: 300000
+          tuition: 790000
+          tuitionWaiver: 0
+          mandatoryFees: 110000
+          housing: 0
+          livingExcludingHousing: 0
+          taxes: 0
+          limits: The first-year award is JPY 600,000 below annual tuition and practical fees; the second-year JPY 100,000 award is JPY 800,000 below the same annual fees. The source names no award year, so the 2027 comparison is a screening inference, not every historical recipient’s budget. Zero housing, living and tax entries omit unknown costs, not free provision. The separate JPY 200,000 admission fee, halved for qualifying Soka graduates, is not included. No other scholarship or combined funding is assessed.
+        sources:
+          - { url: *award, checkedAt: 2026-12-17 }
+          - { url: *fees, checkedAt: 2026-12-17 }

@@ -1,0 +1,36 @@
+name: 2026 CECI Engineering Consultants Scholarship
+officialExistenceSources: &official
+  - https://www.ad.ntust.edu.tw/3784-2/
+  - https://www.ce.nkust.edu.tw/scholarship_info.php?id=608
+verification:
+  status: confirmed
+  sourceUrls: &sources
+    - https://www.ad.ntust.edu.tw/3784-2/
+    - https://www.ce.nkust.edu.tw/scholarship_info.php?id=608
+    - https://www.ad.ntust.edu.tw/wp-content/uploads/2026/09/台灣世曦公司獎學金辦法.pdf
+    - https://www.geo.ntnu.edu.tw/wp-content/uploads/2026/09/台灣世曦115年度獎學金.pdf
+  officialSourceUrls: *sources
+  lastCheckedAt: 2026-12-08
+  lastVerifiedAt: 2026-12-08
+applicationWindow:
+  opens: { date: 2026-09-15 }
+  closes: { date: 2026-10-15 }
+eligibility: >-
+  Regular master's students in company-related departments, with preference for designated institutions and departments.
+  First-year applicants need an undergraduate average of at least 75; second-year applicants need at least 80 for the previous academic year.
+  Conduct grade A or at least 80 and TOEIC or equivalent English evidence are required; the revised rules do not state a numerical English threshold.
+  No other scholarship with a service duty. Indonesian identity-document substitutes remain unchecked.
+documents:
+  - Application, résumé and autobiography
+  - Original enrolment certificate, undergraduate and previous-year transcripts, and conduct record
+  - English proficiency evidence, academic work or competition records and professor recommendation
+  - Identity-card and student-card copies under the attached form, with Indonesian alternatives unresolved
+selectionProcess: >-
+  Send registered paper mail and scanned documents by email; the deadline uses the postmark.
+  Shortlisted applicants must prepare five to ten presentation slides and attend an interview at the company in Taipei.
+  Successful applicants must return the signed contract and payment documents by the notified deadline.
+funding: >-
+  General range TWD 50,000–100,000 per semester for up to four semesters, with academic review before renewal.
+  NTNU Geography's September 2026 company letter specifies TWD 80,000 per semester for its call, not all departments.
+  Join CECI within two months of graduation or military service. Each payment requires six months of service, up to two years, in the assigned department.
+  Failure to join, complete service or meet other contract conditions can trigger repayment; incomplete service has proportional repayment terms and stated exceptions.

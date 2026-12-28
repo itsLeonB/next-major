@@ -1,0 +1,112 @@
+name: CTCI Group Elite Scholarship
+primaryProvider: ctci-group
+levels: [S2]
+destinations: [taiwan]
+website: &rules https://ce.nycu.edu.tw/storage/civil_all/2026/09-12/2026-1792637184SUHkt.pdf
+description: Enrolled master’s students in departments related to CTCI Group’s business apply by email. Shortlisted applicants must interview at the Group. Recipients must complete an internship and join the Group after graduation. Failure to serve can trigger full repayment.
+funding: The 2026 minimum of TWD 60,000 per semester before tax and insurance falls below the NYCU Civil Engineering estimate. CTCI does not state a maximum. Continued payments require review each semester, up to four semesters.
+applicationMethod: separate-application
+verification:
+  status: confirmed
+  sourceUrls: &official
+    - *rules
+    - &notice https://ce.nycu.edu.tw/en/posts/1026
+    - &office https://www.ctci.com/www/ctci2022/page.aspx?C=0563&L=EN
+    - &engineering https://www.ee.ncku.edu.tw/announcement_content.php?ann_id=4484
+    - &guide https://oia.nycu.edu.tw/oia/en/app/data/doc?detailNo=1359774765820153856&module=nycu0012&type=s
+    - &tuition https://aa.nycu.edu.tw/aa/ch/app/data/doc?detailNo=1508649597608660992&module=nycu0038&type=s
+    - &costs https://www.nycu.edu.tw/oia/en/app/artwebsite/view?id=793&module=artwebsite&serno=956748ed-280d-465c-a69e-c9ce53c2561e
+  officialSourceUrls: *official
+  lastCheckedAt: 2026-12-06
+  lastVerifiedAt: 2026-12-06
+sharedFindings:
+  degreeLevel: &study
+    confidence: confirmed
+    result: pass
+    sources: &terms [{ url: *rules, checkedAt: 2026-12-06 }]
+  destinationCountry:
+    confidence: confirmed
+    result: pass
+    sources: &campuses
+      - { url: *rules, checkedAt: 2026-12-06 }
+      - { url: *notice, checkedAt: 2026-12-06 }
+      - { url: *engineering, checkedAt: 2026-12-06 }
+  nationality:
+    confidence: assumed
+    result: pass
+    countries: [indonesia]
+    assumption: The eligibility rules list academic, language, conduct and employment conditions without limiting citizenship.
+    gap: Confirm that CTCI accepts Indonesian applicants for the service agreement.
+    sources: *terms
+  residence: &ties
+    confidence: assumed
+    result: pass
+    rule: Applicants need current master’s enrolment or proof of entry, not a stated prior foreign degree or residence.
+    assumption: CTCI accepts incoming students and lists no separate citizenship or residence condition.
+    gap: Confirm any additional ties required by the contract.
+    sources: *terms
+  noPriorTies: *ties
+  attendance:
+    confidence: assumed
+    result: pass
+    steps:
+      - { name: Email submission, presence: remote }
+      - { name: Interview at CTCI if shortlisted, presence: [indonesia] }
+    assumption: CTCI has a Jakarta office and does not specify an interview country. This assumes applicants can interview there.
+    gap: Confirm the venue with CTCI. Neither Jakarta nor a remote interview is guaranteed.
+    sources:
+      - { url: *rules, checkedAt: 2026-12-06 }
+      - { url: *office, checkedAt: 2026-12-06 }
+  noDeparture:
+    confidence: assumed
+    result: pass
+    terms: checked-silence
+    assumption: The service rules require employment with CTCI but do not direct graduates to leave Taiwan or return home.
+    gap: Confirm the work location and signed conditions. The scholarship does not establish work rights.
+    sources: *terms
+studyOptions:
+  - id: nycu-civil-engineering-2026
+    roundId: '2026'
+    degreeLevel: S2
+    destinationCountry: taiwan
+    subject: Civil Engineering
+    sourceUrl: *notice
+    pastTerms: &past
+      year: 2026
+      assumption: The November 2026 deadline and terms apply only to the saved call.
+      gap: Confirm the terms of any later call.
+      sources: *terms
+    findings:
+      subject: { confidence: confirmed, result: pass, sources: *campuses }
+      fullFunding:
+        confidence: unknown
+        gap: >-
+          At NYCU Chiaotung, one semester costs an estimated TWD 116,750. Add 2026 Civil Engineering tuition of 41,250 to a shared room at 8,000,
+          living costs of 55,000, health insurance of 5,000, facilities of 1,500 and books of 6,000.
+          Halve annual living and insurance estimates from the 2025 guide and assume living costs exclude rent. A room is not guaranteed.
+          The gross minimum falls 56,750 short even before deductions. Actual payments, deductions and any overlap in living costs remain unknown.
+        sources:
+          - { url: *rules, checkedAt: 2026-12-06 }
+          - { url: *tuition, checkedAt: 2026-12-06 }
+          - { url: *costs, checkedAt: 2026-12-06 }
+          - { url: *guide, checkedAt: 2026-12-06 }
+  - id: business-related-technology-2026
+    roundId: '2026'
+    degreeLevel: S2
+    destinationCountry: taiwan
+    subject: Technology
+    teachingLanguage: English
+    sourceUrl: *rules
+    pastTerms: *past
+    findings:
+      subject: &field
+        confidence: assumed
+        result: pass
+        assumption: CTCI requires a field related to its business. Engineering departments advertise the award and the rules do not restrict teaching language. This suggests English-taught technology study can qualify within that scope.
+        gap: Confirm the department and teaching language. A language test does not prove English instruction or approval of a specific course.
+        sources: *campuses
+      teachingLanguage: *field
+      fullFunding:
+        confidence: unknown
+        gap: Check the net payment and costs at the chosen department. The NYCU Civil Engineering budget does not apply to every field.
+        sources: *terms

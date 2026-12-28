@@ -5,20 +5,61 @@ destinations:
 destinationsComplete: false
 description: Study in Hungary through programmes available to your sending
   country. Accommodation support and stipends may not cover all living costs.
-  The 2027/28 round was not yet open when reviewed.
+  The saved 26 November 2026 announcement says the 2027/28 application period
+  will open soon; it establishes no opening date or deadline. The funder says
+  students need their own funds. That warning does not prove a shortfall for
+  every recipient. Other screening criteria remain unchecked.
 website: https://stipendiumhungaricum.hu/
 verification:
   status: unconfirmed
   sourceUrls:
     - https://stipendiumhungaricum.hu/
     - https://stipendiumhungaricum.hu/about/
-  officialSourceUrls: []
+    - https://stipendiumhungaricum.hu/news/stipendium-hungaricum-scholarship-applications-opening-soon/
+  officialSourceUrls:
+    - https://stipendiumhungaricum.hu/about/
+    - https://stipendiumhungaricum.hu/news/stipendium-hungaricum-scholarship-applications-opening-soon/
   lastCheckedAt: 2026-12-03
 levels:
   - S1
   - S2
   - S3
 logo: provider-stipendium-hungaricum
-funding: Tuition waiver, stipend and accommodation contribution
+funding: Tuition waiver, stipend and accommodation contribution. For master’s
+  study the saved provisions list HUF 43,700 monthly and a dormitory place
+  subject to capacity or HUF 40,000 monthly towards housing, plus medical
+  insurance. These are contributions, not guaranteed Full Funding. The saved
+  provisions do not establish the complete 2027/28 package.
 eligibleUniversitiesComplete: false
 applicationMethod: unknown
+studyOptions:
+  - id: masters-provisions
+    degreeLevel: S2
+    destinationCountry: hungary
+    sourceUrl: https://stipendiumhungaricum.hu/about/
+    findings:
+      degreeLevel:
+        confidence: confirmed
+        result: pass
+        sources: &provisions
+          - { url: https://stipendiumhungaricum.hu/about/, checkedAt: 2026-11-27 }
+      destinationCountry:
+        confidence: confirmed
+        result: pass
+        sources: *provisions
+      fullFunding:
+        confidence: unknown
+        gap: The funder calls support a contribution and says students need their own funds. The saved screen failed its funding policy, but it supplies no comparable tuition, rent, living-cost, fee and tax budget. Do not treat the policy rejection as proof of a shortfall for every recipient. Compare the HUF 43,700 stipend with costs excluding covered dorm rent, or include rent once with the HUF 40,000 housing contribution. Check capacity, duration and the intended call’s terms.
+        sources: *provisions
+      nationality:
+        confidence: unknown
+        gap: The latest screen did not check Indonesian access. An earlier 2026/27 call cannot establish the 2027/28 sending-partner route or course eligibility.
+        sources: *provisions
+      attendance:
+        confidence: unknown
+        gap: Sending-partner and host selection steps for the intended call were not checked. Do not infer remote access from missing rules.
+        sources: *provisions
+      noDeparture:
+        confidence: unknown
+        gap: Applicable departure and signed scholarship terms were not checked after the funding screen. No permission to stay or work follows.
+        sources: *provisions

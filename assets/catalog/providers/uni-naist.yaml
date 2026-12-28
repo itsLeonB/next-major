@@ -1,0 +1,15 @@
+name: Nara Institute of Science and Technology
+website: https://www.naist.jp/en/
+country: japan
+description: Graduate university in Ikoma, Japan, that hosts master's and doctoral study and administers the NAIST International Scholar Program.
+verification:
+  status: confirmed
+  sourceUrls:
+    - https://www.naist.jp/en/international_students/current_students/privatelyfinanced/naist_international_scholar_program.html
+  officialSourceUrls:
+    - https://www.naist.jp/en/international_students/current_students/privatelyfinanced/naist_international_scholar_program.html
+  lastCheckedAt: '2026-11-17'
+  lastVerifiedAt: '2026-11-17'
+  lastCheckOutcome: verified
+university:
+  city: Ikoma

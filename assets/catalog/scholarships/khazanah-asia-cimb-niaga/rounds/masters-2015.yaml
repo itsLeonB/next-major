@@ -1,0 +1,14 @@
+name: 2015 CIMB Niaga master's intake
+officialExistenceSources: &qa [https://ditmawa.ugm.ac.id/new/wp-content/uploads/sites/1212/2014/12/QA-Khazanah-Asia-Scholarship-ID-2015.pdf]
+verification:
+  status: confirmed
+  sourceUrls: *qa
+  officialSourceUrls: *qa
+  lastCheckedAt: 2026-12-16
+  lastVerifiedAt: 2026-12-16
+applicationWindow:
+  opens: 2014-11-28
+  closes: { date: 2014-12-10, time: '17:30' }
+eligibility: Indonesian citizens aged 35 or younger needed a bachelor's GPA of at least 3.50/4.00, spoken and written English, leadership, extracurricular or community activity and good health.
+documents: [CV, Application form after initial screening]
+selectionProcess: CIMB Niaga screened forms. Online tests, a task assessment and a joint interview with Yayasan Khazanah followed.

@@ -1,0 +1,10 @@
+name: Retired Award
+primaryProvider: example-college
+levels: [S2]
+destinations: [singapore]
+website: https://college.example/award
+description: Support for graduate research.
+funding: Tuition
+applicationMethod: separate-application
+verification: { status: unconfirmed, sourceUrls: [https://college.example/award] }
+discontinued: true

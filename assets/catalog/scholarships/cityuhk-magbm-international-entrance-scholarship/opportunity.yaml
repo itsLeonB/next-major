@@ -1,0 +1,54 @@
+name: CityUHK MAGBM International Entrance Scholarship
+primaryProvider: uni-city-university-hong-kong-cityuhk
+levels: [S2]
+destinations: [hongkong]
+destinationsComplete: true
+eligibleUniversities: [uni-city-university-hong-kong-cityuhk]
+eligibleUniversitiesComplete: true
+eligibleFields: [Global Business Management]
+website: &source https://www.cb.cityu.edu.hk/home/doc/programmes/masters/CityUHK_CB_Masters-Programme-Brochure.pdf
+description: The Department of Management advertises this award for international postgraduate students in the MA in Global Business Management. Admission requires a recognised bachelor’s degree with at least second-class honours or equivalent. The brochure does not specify how to apply for the award.
+funding: The 2027/28 brochure lists up to HKD 200,000 against HKD 399,000 tuition, both subject to approval. Even the maximum leaves HKD 199,000 unpaid before housing and living costs.
+applicationMethod: unknown
+verification:
+  status: unconfirmed
+  sourceUrls: [*source]
+  officialSourceUrls: [*source]
+  lastCheckedAt: 2026-12-09
+studyOptions:
+  - id: magbm
+    degreeLevel: S2
+    destinationCountry: hongkong
+    subject: Management
+    sourceUrl: *source
+    findings:
+      degreeLevel: &study
+        result: pass
+        confidence: confirmed
+        sources: &terms
+          - { url: *source, checkedAt: 2026-12-09 }
+      destinationCountry: *study
+      subject: *study
+      nationality:
+        confidence: unknown
+        gap: The brochure names international students but does not confirm Indonesian access.
+        sources: *terms
+      noDeparture:
+        confidence: unknown
+        gap: Check the award conditions for a requirement to leave Hong Kong.
+      fullFunding:
+        result: fail
+        confidence: confirmed
+        sources: *terms
+        assessment:
+          place: CityUHK, Hong Kong
+          period: MAGBM programme, 2027/28 brochure, page 19
+          currency: HKD
+          stipend: 200000
+          tuition: 399000
+          tuitionWaiver: 0
+          housing: 0
+          livingExcludingHousing: 0
+          taxes: 0
+          mandatoryFees: 0
+          limits: Count the entire proposed maximum as available for tuition, not a guaranteed cash payment. Tuition alone exceeds it by HKD 199,000. Zeros exclude unverified housing, living costs, taxes and fees. No other award or credit transfer included.

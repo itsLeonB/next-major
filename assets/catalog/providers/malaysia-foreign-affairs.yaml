@@ -1,0 +1,13 @@
+name: Ministry of Foreign Affairs Malaysia
+website: https://www.kln.gov.my/
+country: malaysia
+description: Malaysia’s Ministry of Foreign Affairs administers the Malaysian Technical Cooperation Programme Scholarship for postgraduate study in Malaysia. Separate from the Ministry of Higher Education; not a University.
+verification:
+  status: confirmed
+  sourceUrls:
+    - https://mtcp.kln.gov.my/scholarship
+    - https://mtcp.kln.gov.my/storage/scholarship/admin/1777383818_APPLICATION%20GUIDELINES%20FOR%20MTCP%20SCHOLARSHIP%202026.pdf
+  officialSourceUrls:
+    - https://mtcp.kln.gov.my/scholarship
+    - https://mtcp.kln.gov.my/storage/scholarship/admin/1777383818_APPLICATION%20GUIDELINES%20FOR%20MTCP%20SCHOLARSHIP%202026.pdf
+  lastCheckedAt: 2026-11-12

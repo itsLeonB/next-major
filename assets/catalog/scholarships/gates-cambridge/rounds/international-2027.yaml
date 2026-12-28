@@ -1,0 +1,27 @@
+name: Gates Cambridge 2027–28 — all other eligible applicants
+officialExistenceSources:
+  - &timeline https://www.gatescambridge.org/apply/timeline/
+verification:
+  status: confirmed
+  sourceUrls: &sources
+    - *timeline
+    - https://www.gatescambridge.org/apply/eligibility/
+    - https://www.gatescambridge.org/apply/how-to-apply/
+    - https://www.cst.cam.ac.uk/admissions/acs
+  officialSourceUrls: *sources
+  lastCheckedAt: 2026-11-14
+applicationWindow:
+  opens: 2026-09-11
+milestones:
+  - name: Course funding deadline — includes Advanced Computer Science
+    date: { date: 2026-12-08, time: '23:59', timeZone: Europe/London }
+  - name: Course funding deadline — January group only
+    date: { date: 2027-01-06, time: '23:59', timeZone: Europe/London }
+eligibility: >-
+  Non-UK citizens other than US citizens resident in the US may apply for an eligible full-time one-year postgraduate course,
+  full-time MLitt or full-time or part-time PhD. Current Cambridge students can apply for a new degree only.
+  Exclusions include MASt, MBA, MFin and PGCE.
+selectionProcess: Check the course directory. Submit all documents including references by the course funding deadline, not whichever date is later.
+documents:
+  - Cambridge postgraduate application with the Gates Cambridge funding section
+  - Gates Cambridge reference in addition to admission references

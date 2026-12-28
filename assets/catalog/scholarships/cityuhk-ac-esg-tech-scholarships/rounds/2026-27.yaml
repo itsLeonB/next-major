@@ -1,0 +1,14 @@
+name: 2026/27 e-nomination
+officialExistenceSources: &list
+  - https://www.cityu.edu.hk/sds/-/media/project/cityuhk/admin-department/sds/files/slr/scholarship/scholarship_internship_list_2026.pdf?rev=bc24d0e5d3f945f0a8f539ee222c0a9f
+verification:
+  status: confirmed
+  sourceUrls: *list
+  officialSourceUrls: *list
+  lastCheckedAt: 2026-12-11
+  lastVerifiedAt: 2026-12-11
+eligibility: Bachelor’s students only.
+selectionProcess: Academic units nominate students through AIMS.
+milestones:
+  - name: E-nomination by academic units
+    period: { start: 2027-05, end: 2027-06 }

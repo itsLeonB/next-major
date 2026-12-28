@@ -1,0 +1,21 @@
+name: Spring 2027 GSFS
+studyIntake: '2027'
+applicationWindow:
+  closes: { date: 2026-07-09, time: '17:00', timeZone: Asia/Seoul }
+officialExistenceSources: &sources
+  - https://oldoga.snu.ac.kr/sites/default/files/2026-07/1-2.%20Graduate%20Scholarship%20for%20Foreign%20Students%20(GSFS)%20Guide_Spring%202027.pdf
+verification:
+  status: confirmed
+  sourceUrls: *sources
+  officialSourceUrls: *sources
+  lastCheckedAt: 2026-11-12
+eligibility: Admission to a listed participating college or school for Spring 2027. Applicants and both parents must not hold Korean nationality; all education through the qualifying degree must be outside Korea, apart from short exchanges. A Korean degree, including a dual degree, excludes eligibility.
+funding: Full admission and tuition fee waiver for up to four semesters, subject to GPA 3.0/4.3. Minimum KRW 500,000 monthly for one year for master’s or two years for doctoral study, with college-specific amount and duration. KRW 90,000 application fee is not waived.
+selectionProcess: Submit the GSFS application with online admission. Each college or school selects recipients. Only final recipients receive the scholarship result by email.
+milestones:
+  - name: Admission result after 17:00 KST
+    date: 2026-11-20
+  - name: Scholarship result expected in early December
+    date: 2026-12
+  - name: Registration
+    period: { start: 2026-12, end: 2027-01 }

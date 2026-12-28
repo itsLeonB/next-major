@@ -1,0 +1,84 @@
+name: SNU Graduate Scholarship for Foreign Students
+primaryProvider: uni-seoul-national-university
+eligibleUniversities: [uni-seoul-national-university]
+eligibleUniversitiesComplete: true
+destinations: [korea]
+destinationsComplete: true
+levels: [S2, S3]
+website: &guide https://oldoga.snu.ac.kr/sites/default/files/2026-07/1-2.%20Graduate%20Scholarship%20for%20Foreign%20Students%20(GSFS)%20Guide_Spring%202027.pdf
+description: Apply for SNU admission and GSFS together online. For Spring 2027, applicants and both parents must not hold Korean nationality. All formal education through the qualifying degree must take place outside Korea; short exchanges are allowed but Korean degrees, including dual degrees, are not. Only listed participating colleges and schools qualify. Admission and college selection are required. Other intakes remain unconfirmed.
+funding: Full admission and tuition fee waiver for up to four semesters, subject to a GPA of at least 3.0/4.3 each semester. The minimum stipend is KRW 500,000 monthly for one year for master’s and two years for doctoral applicants; the amount and duration vary by college. The KRW 90,000 application fee is not waived. The minimum-stipend assessment does not prove a shortfall for every recipient.
+applicationMethod: separate-application
+verification:
+  status: unconfirmed
+  sourceUrls:
+    - *guide
+    - &dorm https://snudorm.snu.ac.kr/생활관-정보/학생생활관/입주안내/관리비/
+    - &food https://oga.snu.ac.kr/sites/default/files/2025-08/1.%20Fact%20Sheet_Spring%202026%20Guide%20for%20SNU%20Student%20Exchange%20Visiting%20Program.pdf
+    - &housing https://en.snu.ac.kr/academics/students/housing
+  officialSourceUrls: [*guide, *dorm, *housing]
+  lastCheckedAt: 2026-11-23
+studyOptions:
+  - id: spring-2027-masters
+    degreeLevel: S2
+    destinationCountry: korea
+    roundId: spring-2027
+    sourceUrl: *guide
+    findings:
+      degreeLevel: &study
+        confidence: confirmed
+        result: pass
+        sources: &terms [{ url: *guide, checkedAt: 2026-11-12 }]
+      destinationCountry: *study
+      nationality:
+        confidence: assumed
+        result: pass
+        countries: [indonesia]
+        assumption: The non-Korean nationality rule includes Indonesian applicants if neither they nor either parent holds Korean nationality.
+        gap: Confirm the applicant’s and both parents’ citizenship and the college’s requirements.
+        sources: *terms
+      noPriorTies:
+        confidence: confirmed
+        result: pass
+        rule: The qualifying degree and all earlier formal education must be outside Korea. Education entirely in Indonesia can satisfy this rule without prior foreign ties.
+        sources: *terms
+      attendance:
+        confidence: unknown
+        gap: Online admission and scholarship submission are stated. College-specific interviews and any later required attendance were not checked.
+        sources: *terms
+      noDeparture:
+        confidence: unknown
+        gap: Applicable departure and signed award terms were not checked after the funding screen. No permission to stay or work follows.
+        sources: *terms
+      fullFunding:
+        confidence: confirmed
+        result: fail
+        assessment:
+          place: SNU Gwanak campus, Seoul
+          period: One month at the minimum stipend, with the one-time application fee included
+          currency: KRW
+          stipend: 500000
+          tuition: 0
+          tuitionWaiver: 0
+          mandatoryFees: 90000
+          housing: 253700
+          livingExcludingHousing: 400000
+          taxes: 0
+          limits: Tuition values represent no net tuition after the full waiver, not a sourced gross price. Dorm rent plus food totals KRW 653,700 monthly, KRW 153,700 above the minimum before the application fee and other costs. The undated dorm tariff was checked on 23 November 2026. The Spring 2026 exchange food estimate came from a search index; the PDF returned 404. It is not a graduate-specific minimum or a same-period 2027 budget. A dorm place is not guaranteed; a refundable one-month deposit needs extra upfront cash. Unknown taxes, insurance, transport and other costs are not zero despite the zero placeholders. Higher college stipends and cheaper actual budgets remain possible. Stipend duration may not cover all four tuition-funded semesters.
+        sources:
+          - { url: *guide, checkedAt: 2026-11-12 }
+          - { url: *dorm, checkedAt: 2026-11-23 }
+          - { url: *food, checkedAt: 2026-11-23 }
+          - { url: *housing, checkedAt: 2026-11-23 }
+  - id: spring-2027-doctorate
+    degreeLevel: S3
+    destinationCountry: korea
+    roundId: spring-2027
+    sourceUrl: *guide
+    findings:
+      degreeLevel: *study
+      destinationCountry: *study
+      fullFunding:
+        confidence: unknown
+        gap: The minimum is KRW 500,000 monthly for two years, with college variation. No doctoral duration and full cost comparison was completed.
+        sources: *terms

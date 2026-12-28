@@ -1,0 +1,15 @@
+name: 2026 Innovation and Creativity Scholarship
+officialExistenceSources: &call
+  - https://www.ctci.org.tw/media/11080/application-information-for-2026-ctci-foundation-science-and-technology-scholarship.pdf
+verification:
+  status: confirmed
+  sourceUrls: *call
+  officialSourceUrls: *call
+  lastCheckedAt: 2026-12-08
+  lastVerifiedAt: 2026-12-08
+applicationWindow:
+  opens: { date: 2026-07-01 }
+  closes: { date: 2026-09-10 }
+eligibility: Applicants must already study at a college or university that the Ministry of Education recognizes. Undergraduates qualify from year three. Master’s students can also apply.
+selectionProcess: Apply directly as an individual or team. The Foundation’s panel reviews applications.
+funding: 7 to 15 teams or individuals receive TWD 150,000 each.

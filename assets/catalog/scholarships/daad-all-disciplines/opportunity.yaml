@@ -1,0 +1,38 @@
+name: Study Scholarships – Master Studies for All Academic Disciplines
+primaryProvider: daad
+levels: [S2]
+destinations: [germany]
+website: &call https://www2.daad.de/deutschland/stipendium/datenbank/en/21148-scholarship-database/?origin=5&status=3&detail=50026200
+description: DAAD supports master’s study at state or state-recognised universities in Germany. Apply separately to DAAD and the university. Indonesian access remains disputed.
+funding: For study starting in 2027, EUR 992 monthly and EUR 460 annually for study expenses. DAAD does not pay tuition.
+applicationMethod: separate-application
+verification:
+  status: unconfirmed
+  sourceUrls:
+    - *call
+    - &isic https://www.isic.co.id/beasiswa/daad-study-scholarships-all-academic-fields-2027
+    - &jadi https://jadibeasiswa.id/beasiswa-daad/
+  officialSourceUrls: [*call]
+  lastCheckedAt: 2026-12-15
+studyOptions:
+  - id: full-masters-2027
+    degreeLevel: S2
+    destinationCountry: germany
+    sourceUrl: *call
+    findings:
+      degreeLevel: &study
+        confidence: confirmed
+        result: pass
+        sources: &terms [{ url: *call, checkedAt: 2026-12-15 }]
+      destinationCountry: *study
+      nationality:
+        confidence: conflicting
+        gap: ISIC includes Indonesia, but JadiBeasiswa reports that DAAD omits Indonesia from the eligible countries. The general call does not settle access for Indonesians.
+        sources:
+          - { url: *isic, checkedAt: 2026-12-15 }
+          - { url: *jadi, checkedAt: 2026-12-15 }
+          - { url: *call, checkedAt: 2026-12-15 }
+      fullFunding:
+        confidence: unknown
+        gap: Check tuition and local costs for the chosen course. A low-cost room is not guaranteed.
+        sources: *terms

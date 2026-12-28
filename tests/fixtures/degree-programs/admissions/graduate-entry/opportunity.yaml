@@ -1,0 +1,11 @@
+name: Sample graduate admissions
+primaryProvider: example-college
+levels: [S2]
+destinations: [uk]
+website: https://college.example/graduate-entry
+description: Submit a graduate application online.
+degreePrograms: [data-msc, software-msc]
+verification:
+  status: confirmed
+  sourceUrls: [https://college.example/graduate-entry]
+  officialSourceUrls: [https://college.example/graduate-entry]

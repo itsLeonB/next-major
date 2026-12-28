@@ -1,0 +1,16 @@
+name: 2026 foundation call
+officialExistenceSources: &sources
+  - https://www.chiseng.org.tw/news.php?ID=693
+verification:
+  status: confirmed
+  sourceUrls:
+    - https://www.chiseng.org.tw/news.php?ID=693
+    - https://www.chiseng.org.tw/unit.php?ID=42&page=1
+    - https://ce.nycu.edu.tw/en/posts/941
+  officialSourceUrls: *sources
+  lastCheckedAt: 2026-12-08
+applicationWindow:
+  closes: 2026-06-30
+eligibility: Enrolled students in irrigation-related fields; undergraduate, master's and doctoral stages. Domestic students have priority. Indonesian access remains unconfirmed.
+funding: TWD 30,000 for a master's recipient, once per degree stage.
+selectionProcess: Submit the foundation's form by registered post to its Taipei address. The foundation's committee selects recipients using academic results, field and research relevance, and a professor recommendation. The 23 April announcement confirms this call, not a future opening.

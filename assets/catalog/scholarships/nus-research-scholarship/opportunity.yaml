@@ -1,0 +1,84 @@
+name: NUS Research Scholarship
+primaryProvider: uni-national-university-singapore-nus
+levels: [S2, S3]
+destinations: [singapore]
+destinationsComplete: true
+eligibleUniversities: [uni-national-university-singapore-nus]
+eligibleUniversitiesComplete: true
+eligibleFields: [Full-time graduate research programmes; coursework master’s excluded]
+website: &award https://nusgs.nus.edu.sg/scholarships/nus-research-scholarship/
+description: National University of Singapore funds full-time research master’s and PhD candidates through graduate admission, separately from its ASEAN coursework scholarship. Applicants need at least Second Class Honours (Upper Division), Honours (Distinction) or equivalent and indicate interest in GradApp; no separate scholarship form applies. The saved award page describes TOEFL, IELTS and GRE as optional supporting evidence, not a waiver of faculty admission rules. International recipients have Graduate Assistantship Programme duties. The award begins with one year and can renew subject to progress and faculty approval, up to two years for a research master’s or four for a PhD. Faculty deadlines vary; no central scholarship Round or complete funded-course roster was saved.
+funding: From January 2026, research master’s stipends are SGD 3,800 monthly for Singapore citizens, SGD 3,000 for permanent residents and SGD 2,900 for international students. PhD rates are SGD 3,800, SGD 3,400 and SGD 3,000, rising by SGD 500 after the qualifying examination; CPF contributions apply to citizens only. The saved main page states full tuition coverage, while the terms dated 30 October 2025 call it a tuition fee subsidy and permit miscellaneous fee deductions. A subsidy is not an explicit denial of full cover; keep both statements and confirm the actual balance. No NUS-specific housing budget was recovered. NTU’s cost example cannot establish Full Funding at NUS.
+applicationMethod: automatic-consideration
+verification:
+  status: confirmed
+  sourceUrls: &official
+    - *award
+    - &rules https://nusgs.nus.edu.sg/wp-content/uploads/2026/07/NUS-Research-Scholarship-Terms-Conditions.pdf
+    - &cost https://nusgs.nus.edu.sg/cost-of-living/
+    - &directory https://www.comp.nus.edu.sg/graduate/
+  officialSourceUrls: [*award, *rules, *directory]
+  lastCheckedAt: 2026-11-16
+  lastVerifiedAt: 2026-11-16
+sharedFindings:
+  degreeLevel: &scope
+    confidence: confirmed
+    result: pass
+    sources: &terms
+      - { url: *award, checkedAt: 2026-11-12 }
+  destinationCountry: *scope
+  studyMode: *scope
+  nationality:
+    confidence: confirmed
+    result: pass
+    countries: [indonesia]
+    sources: *terms
+  noPriorTies: &ties
+    confidence: confirmed
+    result: pass
+    rule: All international students may apply with the stated academic qualification. No prior foreign citizenship, residence or degree is required by the award. Residence in Singapore during funded study is not a prior tie; faculty admission rules still apply.
+    sources:
+      - { url: *award, checkedAt: 2026-11-12 }
+      - { url: *rules, checkedAt: 2026-11-13 }
+  residence: *ties
+  attendance:
+    confidence: assumed
+    result: pass
+    steps:
+      - { name: GradApp admission application and faculty assessment, presence: remote }
+    assumption: Scholarship interest is part of graduate admission, and the saved award rules state no required application presence outside Indonesia. Singapore residence applies during the scholarship.
+    gap: Confirm interview mode, location and any faculty-specific steps. The saved terms do not guarantee remote selection.
+    sources:
+      - { url: *award, checkedAt: 2026-11-12 }
+      - { url: *rules, checkedAt: 2026-11-13 }
+  noDeparture:
+    confidence: assumed
+    result: pass
+    terms: checked-silence
+    assumption: The checked terms restrict employment during the scholarship and discuss possible employment after graduation without a return requirement.
+    gap: Check any separate tuition or employer agreement. NUS guarantees neither a job nor immigration or work permission.
+    sources:
+      - { url: *rules, checkedAt: 2026-11-16 }
+  subject:
+    confidence: unknown
+    gap: The broad research award and Computing graduate directory do not confirm an eligible English-taught technology research master’s. Do not substitute the taught Master of Computing.
+    sources:
+      - { url: *award, checkedAt: 2026-11-12 }
+      - { url: *directory, checkedAt: 2026-11-13 }
+  teachingLanguage:
+    confidence: unknown
+    gap: Optional English tests do not establish teaching language for a funded research course. Confirm course, language and award coverage together.
+    sources: *terms
+  fullFunding:
+    confidence: unknown
+    gap: The main page states full tuition cover; the terms say subsidy and permit miscellaneous fee deductions. Confirm net tuition, net stipend, paid months and NUS-specific housing and living costs. The cost page was blocked in the saved check. NTU’s Singapore budget is only a proxy, not proof of NUS coverage or a universal shortfall.
+    sources:
+      - { url: *award, checkedAt: 2026-11-12 }
+      - { url: *rules, checkedAt: 2026-11-13 }
+      - { url: *cost, checkedAt: 2026-11-13 }
+studyOptions:
+  - id: international-research-masters
+    degreeLevel: S2
+    destinationCountry: singapore
+    studyMode: research
+    sourceUrl: *award

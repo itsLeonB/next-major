@@ -1,0 +1,39 @@
+name: Spring 2027 laboratory assistantship
+studyIntake: 2027-03
+milestones:
+  - name: Laboratory preliminary application deadline
+    date: 2026-10-31
+eligibility: The laboratory notice requires a bachelor’s degree or equivalent for master’s or integrated study and a master’s degree for doctoral study by 1 March 2027. The graduate guide requires the qualifying degree by February 2027 for spring admission. International applicants need TOEFL over 80 or IELTS over 6.0; department and admission requirements apply separately.
+funding: Tuition for the study period, at least KRW 1,500,000 monthly for master’s students and at least KRW 2,000,000 for doctoral students. Integrated study starts at KRW 1,500,000 in year one and KRW 2,000,000 thereafter. Extra allowances depend on research performance; deductions and maximum duration are unknown.
+documents: [Study plan with research topics, Academic transcripts, CV, Official TOEFL or IELTS score]
+selectionProcess: Email preliminary materials to the advisor named in the IIVS notice, then apply separately through DGIST graduate admissions. The robotics department can arrange an online interview for applicants outside Korea on early request. AI interview format is unknown. The laboratory deadline is not the graduate admission deadline; no admission cycle or later offer is inferred.
+routes:
+  - id: robotics
+    name: IIVS laboratory and Robotics and Mechatronics Engineering admission
+    deadline: 2026-10-31
+    requirements: Preliminary laboratory email and separate DGIST admission application. Request an online interview early if outside Korea. Confirm the degree and department combination with the laboratory.
+    verification:
+      status: confirmed
+      sourceUrls: &sources
+        - &award https://iivs.dgist.ac.kr/wordpress/index.php/announcements/
+        - &guide https://www.kecla.org/uploads/board/attach1/20260714134907.pdf
+      officialSourceUrls: *sources
+      lastCheckedAt: 2026-12-03
+      lastVerifiedAt: 2026-12-03
+  - id: artificial-intelligence
+    name: IIVS laboratory and Artificial Intelligence admission
+    deadline: 2026-10-31
+    requirements: Preliminary laboratory email and separate DGIST admission application. Confirm the degree combination and interview format; the robotics remote-interview rule does not establish AI arrangements.
+    verification:
+      status: confirmed
+      sourceUrls: *sources
+      officialSourceUrls: *sources
+      lastCheckedAt: 2026-12-03
+      lastVerifiedAt: 2026-12-03
+officialExistenceSources: [*award]
+verification:
+  status: confirmed
+  sourceUrls: *sources
+  officialSourceUrls: *sources
+  lastCheckedAt: 2026-12-03
+  lastVerifiedAt: 2026-12-03

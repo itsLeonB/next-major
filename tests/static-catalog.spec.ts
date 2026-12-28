@@ -48,7 +48,8 @@ test('discovery, details and comparison share the built release without Catalog 
   await catalogReady(page);
   const card = page.getByRole('article', { name: 'Chevening Scholarship', exact: true });
   await expect(card).toHaveCount(1);
-  await expect(page.getByRole('status')).toHaveText('1 opportunity');
+  await expect(page.getByRole('status')).toHaveText('2 opportunities');
+  await expect(page.getByRole('article', { name: 'University of Greenwich', exact: true })).toBeVisible();
   await expect(page.getByRole('region', { name: 'Loading opportunities' })).toHaveCount(0);
   await expect(page.getByRole('alert')).toHaveCount(0);
   await expect(card).toContainText('Foreign, Commonwealth & Development Office');

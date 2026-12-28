@@ -1,0 +1,13 @@
+name: Gwangju Institute of Science and Technology
+website: https://www.gist.ac.kr/iadm/html/sub04/0401.html
+country: korea
+description: Hosts graduate study in South Korea and provides tuition support and conditional allowances for international graduate students.
+university: {}
+verification:
+  status: confirmed
+  sourceUrls:
+    - https://www.gist.ac.kr/iadm/html/sub04/0401.html
+  officialSourceUrls:
+    - https://www.gist.ac.kr/iadm/html/sub04/0401.html
+  lastCheckedAt: 2026-11-28
+  lastVerifiedAt: 2026-11-28

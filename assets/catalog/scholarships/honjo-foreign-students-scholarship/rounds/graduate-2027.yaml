@@ -1,0 +1,25 @@
+name: Graduate scholarships for 2027 entry
+officialExistenceSources: &sources
+  - https://www.hisf.or.jp/wp/wp-content/uploads/2026/06/2027_bosyuyoukou_foreigner_E.pdf
+  - https://www.hisf.or.jp/en/scholarship/foreigner/
+verification:
+  status: confirmed
+  sourceUrls: *sources
+  officialSourceUrls: *sources
+  lastCheckedAt: 2026-12-17
+applicationWindow:
+  opens: { date: 2026-09-01, time: '11:00' }
+  closes: { date: 2026-10-31 }
+eligibility: Non-Japanese students enrolled in April 2027 or entering in autumn 2027 need more than 12 months remaining. Start a master’s by age 30 or a PhD by 35. Professional school applicants need a research plan. Honjo’s overview requires acceptance for applications from abroad. The general guidelines allow pending admission. Commit to serving your home country and joining foundation events and the alumni network.
+funding: Honjo lists JPY 230,000 monthly for one or two years, JPY 210,000 for three and JPY 180,000 for four or five. It fixes the payment period at the start. Honjo limits other scholarships to listed exceptions and employment to study-related or international exchange part-time jobs. Conference travel grants follow separate rules.
+documents:
+  - Photo and two-minute research video
+  - Undergraduate transcript
+  - Research plan in Japanese
+  - Supervisor recommendation
+  - Admission or enrolment proof. The guidelines allow later proof if you supply an expected date.
+selectionProcess: Apply online. Honjo screens documents and interviews shortlisted candidates in Japanese in Tokyo or by video.
+milestones:
+  - { name: Document screening results by, date: { date: 2027-01-31 } }
+  - { name: Planned interview, date: { date: 2027-02-08 } }
+  - { name: Final results, date: { date: 2027-03-31 } }

@@ -1,0 +1,43 @@
+name: Ireland Fellows Programme
+primaryProvider: ireland-government
+levels: [S2]
+destinations: [ireland]
+destinationsComplete: true
+website: &overview https://api.ireland.ie/en/ireland-fellows-programme/ireland-fellows-programme-overview/
+description: Ireland supports early to mid-career professionals with leadership potential. The 2027/28 country lists show no route based on Indonesian ties alone. This is separate from the Government of Ireland International Education Scholarship.
+funding: The fellowship covers programme fees, flights, accommodation and living costs for eligible master’s courses lasting 10 to 16 months. The overview gives no amounts.
+applicationMethod: separate-application
+verification:
+  status: unconfirmed
+  sourceUrls: &urls
+    - *overview
+    - &apply https://api.ireland.ie/en/ireland-fellows-programme/applying-for-the-ireland-fellows-programme/
+    - &strands https://www.ireland.ie/en/ireland-fellows-programme/applying-for-the-ireland-fellows-programme/
+  officialSourceUrls: *urls
+  lastCheckedAt: 2026-11-16
+sharedFindings:
+  degreeLevel: &study
+    result: pass
+    confidence: confirmed
+    sources: &terms [{ url: *overview, checkedAt: 2026-11-16 }]
+  destinationCountry: *study
+  nationality:
+    confidence: unknown
+    gap: The Asia strand lists Vietnam, Laos and Cambodia. The saved SIDS Asia list names Maldives and Timor-Leste. Indonesia does not appear, but this does not rule out applicants with other ties. Check the detailed strand rules.
+    sources: &lists
+      - { url: *apply, checkedAt: 2026-11-16 }
+      - { url: *strands, checkedAt: 2026-11-16 }
+  noPriorTies:
+    confidence: unknown
+    gap: No Indonesia-only route appears in the 2027/28 screening. The detailed country lists lack independent verification.
+    sources: *lists
+  fullFunding:
+    confidence: unknown
+    gap: The provider describes full support but gives no allowance or local budget to compare. Check costs and paid months for the chosen course.
+    sources: *terms
+studyOptions:
+  - id: masters-2027-28
+    degreeLevel: S2
+    destinationCountry: ireland
+    roundId: fellows-2027-28
+    sourceUrl: *overview

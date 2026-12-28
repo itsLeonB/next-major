@@ -1,0 +1,14 @@
+name: International MBA
+universities: [uni-national-chengchi]
+level: S2
+subjects: [Business Administration]
+teachingLanguages: [English]
+studyLocations: [taiwan]
+verification:
+  status: confirmed
+  sourceUrls: &sources
+    - https://imba.nccu.edu.tw/en/Admissions/FAQ
+    - https://imba.nccu.edu.tw/en/Academics/ProgramDesign
+  officialSourceUrls: *sources
+  lastCheckedAt: 2026-12-03
+  lastVerifiedAt: 2026-12-03

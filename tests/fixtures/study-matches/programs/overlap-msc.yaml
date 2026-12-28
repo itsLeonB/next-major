@@ -1,0 +1,10 @@
+name: MSc Computing Across Campuses
+universities: [example-college]
+level: S2
+subjects: [Software Engineering, Data Science]
+teachingLanguages: [English, Japanese]
+studyLocations: [uk, singapore]
+verification:
+  status: confirmed
+  sourceUrls: [https://college.example/overlap-msc]
+  officialSourceUrls: [https://college.example/overlap-msc]

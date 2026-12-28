@@ -1,0 +1,71 @@
+name: Chow Yei Ching School of Graduate Studies Entrance Scholarships
+primaryProvider: uni-city-university-hong-kong-cityuhk
+levels: [S2, S3]
+destinations: [hongkong]
+destinationsComplete: true
+eligibleUniversities: [uni-city-university-hong-kong-cityuhk]
+eligibleUniversitiesComplete: true
+website: &award https://www.ds.cityu.edu.hk/programmes/postgraduate-programmes/phd-programme-data-science
+description: CityUHK offers this award to outstanding international students entering government-funded MPhil or PhD research places. The Data Science department describes the university award but does not accept MPhil applications.
+funding: CityUHK offsets first-year tuition and on-campus hostel charges only, worth about HKD 95,496. This is not a cash stipend.
+applicationMethod: unknown
+verification:
+  status: confirmed
+  sourceUrls: &sources
+    - *award
+    - &budget https://www.cb.cityu.edu.hk/exchange/documents/CityU%20Fact%20Sheet%202026-27%20PG.pdf
+  officialSourceUrls: *sources
+  lastCheckedAt: 2026-12-09
+  lastVerifiedAt: 2026-12-09
+sharedFindings:
+  nationality:
+    confidence: unknown
+    gap: CityUHK specifies international entrants. Check whether Indonesian students qualify for a government-funded place.
+    sources: &terms [{ url: *award, checkedAt: 2026-12-09 }]
+  attendance:
+    confidence: unknown
+    gap: Check the award application steps and whether students can complete them from Indonesia.
+    sources: *terms
+  noDeparture:
+    confidence: unknown
+    gap: Check the scholarship agreement for any duty to leave after study.
+    sources: *terms
+studyOptions:
+  - id: government-funded-mphil
+    degreeLevel: S2
+    studyMode: research
+    destinationCountry: hongkong
+    sourceUrl: *award
+    findings:
+      degreeLevel: &scope
+        result: pass
+        confidence: confirmed
+        sources: [{ url: *award, checkedAt: 2026-12-09 }]
+      destinationCountry: *scope
+      studyMode: *scope
+      fullFunding: &shortfall
+        result: fail
+        confidence: confirmed
+        sources:
+          - { url: *award, checkedAt: 2026-12-09 }
+          - { url: *budget, checkedAt: 2026-12-09 }
+        assessment:
+          place: CityUHK, Hong Kong
+          period: First 12 months at 2026/27 rates
+          currency: HKD
+          tuition: 46992
+          tuitionWaiver: 46992
+          stipend: 0
+          housing: 0
+          livingExcludingHousing: 57600
+          taxes: 0
+          mandatoryFees: 0
+          limits: The award pays UGC-funded tuition and the campus hostel bill, leaving no rent to pay. CityUHK estimates HKD 4,800 a month for living and academic costs excluding rent for postgraduate exchange students. Research costs can differ. Even without extra fees or taxes, this award alone leaves those costs unpaid. It offers no second-year support. This estimate excludes any separate studentship.
+  - id: government-funded-phd
+    degreeLevel: S3
+    destinationCountry: hongkong
+    sourceUrl: *award
+    findings:
+      degreeLevel: *scope
+      destinationCountry: *scope
+      fullFunding: *shortfall

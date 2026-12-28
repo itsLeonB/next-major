@@ -7,7 +7,7 @@ const checkbox = (page: Page) => tasks(page).getByRole('checkbox', { name: 'Comp
 async function add(page: Page, linked = false) {
   await tasks(page).getByRole('button', { name: 'Add task', exact: true }).click();
   await page.getByRole('textbox', { name: 'Task title' }).fill('Focus task');
-  if (linked) await page.getByRole('combobox', { name: 'Link to a plan · optional', exact: true }).selectOption({ label: 'MEXT Scholarship' });
+  if (linked) await page.getByRole('combobox', { name: 'Link to a plan · optional', exact: true }).selectOption({ label: 'Japanese Government (MEXT) Scholarship' });
   const refreshed = page.waitForResponse(async response => response.request().method() === 'GET' && response.url().includes('/_serverFn/') && response.ok() && (await response.text()).includes('Focus task'));
   await page.getByRole('button', { name: 'Save task', exact: true }).click();
   await expect(page.getByRole('dialog')).toHaveCount(0);
@@ -110,8 +110,8 @@ test('a removed checkbox does not take focus from the user', async ({ page, stud
 });
 
 test('linked task removed by another tab uses Add task when there is no filter', async ({ page, context, studentA }) => {
-  await signInStudent(page, studentA, 'en', '/explore?lang=en');
-  await page.getByRole('button', { name: 'Save MEXT Scholarship', exact: true }).click();
+  await signInStudent(page, studentA, 'en', '/explore?lang=en&q=MEXT');
+  await page.getByRole('button', { name: 'Save Japanese Government (MEXT) Scholarship', exact: true }).click();
   await expect(page.getByRole('status').filter({ hasText: 'Saved.' })).toBeVisible();
   await page.goto('/plans?lang=en');
   const readURL = await add(page, true);

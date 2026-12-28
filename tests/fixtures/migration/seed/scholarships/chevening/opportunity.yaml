@@ -1,0 +1,21 @@
+name: Chevening Scholarship
+primaryProvider: fcdo
+destinations:
+  - uk
+description: UK government scholarships for a fully funded one-year master's degree in the UK, focused on leadership and impact.
+website: https://www.chevening.org/scholarship/indonesia/
+levels:
+  - S2
+funding: Full funding
+applicationMethod: separate-application
+logo: chevening.png
+verification:
+  status: confirmed
+  sourceUrls:
+    - https://www.chevening.org/scholarships/
+    - https://www.chevening.org/scholarship/indonesia/
+  officialSourceUrls:
+    - https://www.chevening.org/scholarships/
+    - https://www.chevening.org/scholarship/indonesia/
+  lastCheckedAt: '2026-12-24'
+  lastVerifiedAt: '2026-12-24'

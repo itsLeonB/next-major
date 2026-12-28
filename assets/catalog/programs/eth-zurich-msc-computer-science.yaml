@@ -1,0 +1,14 @@
+name: Master of Science in Computer Science
+universities: [uni-eth-zurich]
+level: S2
+subjects: [Computer Science]
+teachingLanguages: [English]
+studyLocations: [switzerland]
+verification:
+  status: confirmed
+  sourceUrls: &sources
+    - https://ethz.ch/en/studies/master/degree-programmes/engineering-sciences/computer-science.html
+    - https://ethz.ch/en/studies/master/application/international-bachelor/prerequisites.html
+  officialSourceUrls: *sources
+  lastCheckedAt: 2026-11-10
+  lastVerifiedAt: 2026-11-10

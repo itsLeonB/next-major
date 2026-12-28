@@ -1,0 +1,12 @@
+name: Ministry of Commerce of the People's Republic of China
+website: https://www.mofcom.gov.cn/
+country: china
+description: China's Ministry of Commerce sponsors MOFCOM Scholarship-CSC; the China Scholarship Council administers the scholarship.
+verification:
+  status: confirmed
+  sourceUrls:
+    - https://sl.china-embassy.gov.cn/eng/xwdt/202604/P020260403009201102513.pdf
+  officialSourceUrls:
+    - https://sl.china-embassy.gov.cn/eng/xwdt/202604/P020260403009201102513.pdf
+  lastCheckedAt: '2026-11-29'
+  lastVerifiedAt: '2026-11-29'

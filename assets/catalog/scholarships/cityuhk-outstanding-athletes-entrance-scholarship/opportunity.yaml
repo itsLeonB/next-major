@@ -1,0 +1,77 @@
+name: CityUHK Outstanding Athletes Entrance Scholarship for Non-Local Students
+primaryProvider: uni-city-university-hong-kong-cityuhk
+levels: [S1, S2]
+destinations: [hongkong]
+destinationsComplete: true
+eligibleUniversities: [uni-city-university-hong-kong-cityuhk]
+eligibleUniversitiesComplete: true
+website: &award https://www.cityu.edu.hk/sds/physical-education-wellness-and-sports/student-athletes-admission/outstanding-athletes-entrance
+description: Non-local athletes with outstanding results in one of 18 listed sports apply online for admission and the scholarship separately. Check the deadline for your programme. Recipients cannot receive the Diversity Grant.
+funding: CityUHK lists up to HKD 300,000 a year. For a one-year master’s, this covers full or partial tuition only. Students pay for housing. Even the maximum falls HKD 300 short of 2027 non-local MSc Digital Commerce and Computing tuition. This comparison does not confirm course eligibility or the 2027 award amount. Undergraduates can receive full tuition for up to four years and residence support, subject to satisfactory sports performance and a cumulative GPA of at least 2.5.
+applicationMethod: separate-application
+verification:
+  status: confirmed
+  sourceUrls: &sources
+    - *award
+    - &course https://www.cb.cityu.edu.hk/en/masters/our-programmes/department-of-information-systems/msc-digital-commerce-and-computing
+    - &budget https://mba.cb.cityu.edu.hk/admissions/information-for-non-local-applicants
+    - &fees https://www.cityu.edu.hk/admo/fees-and-scholarships
+  officialSourceUrls: *sources
+  lastCheckedAt: 2026-12-10
+  lastVerifiedAt: 2026-12-10
+studyOptions:
+  - id: non-local-masters-digital-commerce-budget
+    roundId: non-local-2027
+    degreeLevel: S2
+    destinationCountry: hongkong
+    sourceUrl: *award
+    findings:
+      degreeLevel: &study
+        result: pass
+        confidence: confirmed
+        sources: [&terms { url: *award, checkedAt: 2026-12-10 }]
+      destinationCountry: *study
+      nationality:
+        confidence: unknown
+        gap: Non-local status alone does not confirm Indonesian eligibility. Check the complete master’s terms.
+        sources: [*terms]
+      attendance:
+        confidence: unknown
+        gap: Both applications are online. Check whether selection requires travel.
+        sources: [*terms]
+      noDeparture:
+        confidence: unknown
+        gap: Check the full master’s award conditions for any requirement to leave after study.
+        sources: [*terms]
+      fullFunding:
+        result: fail
+        confidence: confirmed
+        sources:
+          - *terms
+          - { url: *course, checkedAt: 2026-12-10 }
+          - { url: *budget, checkedAt: 2026-12-10 }
+          - { url: *fees, checkedAt: 2026-12-10 }
+        assessment:
+          place: CityUHK, Hong Kong
+          period: One year using 2027 MSc Digital Commerce and Computing tuition and the ceiling shown in December 2026
+          currency: HKD
+          stipend: 0
+          tuitionWaiver: 300000
+          tuition: 300300
+          housing: 120000
+          livingExcludingHousing: 50000
+          mandatoryFees: 0
+          taxes: 0
+          limits: This comparison applies only to this MSc. The MBA guide estimates monthly rent of HKD 10,000–15,000 and annual living costs of HKD 50,000–60,000. This uses the low estimates, not the admissions estimate of HKD 50,000–60,000 rent for two semesters. No guaranteed room. Taxes and extra fees unknown. Confirm the eligible courses and 2027 ceiling.
+  - id: non-local-undergraduate
+    roundId: non-local-2027
+    degreeLevel: S1
+    destinationCountry: hongkong
+    sourceUrl: *award
+    findings:
+      degreeLevel: *study
+      destinationCountry: *study
+      fullFunding:
+        confidence: unknown
+        gap: Check the eligible UGC programme, residence terms and living costs before relying on full coverage.
+        sources: [*terms]

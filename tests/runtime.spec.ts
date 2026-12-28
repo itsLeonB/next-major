@@ -14,7 +14,12 @@ test('SSR and hydrated discovery work without Catalog tables or server requests'
     await catalogReady(page);
   });
   await page.getByRole('searchbox').fill('Chevening');
-  await expect(page.getByRole('article')).toHaveAccessibleName('Chevening Scholarship');
+  await expect(page.getByRole('article')).toHaveCount(2);
+  await expect(page.getByRole('article', { name: 'Chevening Scholarship', exact: true })).toBeVisible();
+  const greenwich = page.getByRole('article', { name: 'University of Greenwich', exact: true });
+  await greenwich.getByRole('button', { name: 'View details', exact: true }).click();
+  await expect(page.getByRole('dialog')).toContainText('Chevening partner university');
+  await page.keyboard.press('Escape');
   await page.getByRole('link', { name: 'My journey', exact: true }).click();
   await expect(page.getByRole('link', { name: 'Explore first', exact: true })).toBeVisible();
   await expect(page.getByRole('alert')).toHaveCount(0);

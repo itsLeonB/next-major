@@ -1,0 +1,14 @@
+name: University of Greenwich
+website: https://www.gre.ac.uk/
+country: uk
+description: Offers postgraduate study in the United Kingdom and is a Chevening partner university.
+university: {}
+verification:
+  status: confirmed
+  sourceUrls:
+    - https://www.gre.ac.uk/
+    - https://www.chevening.org/partners/university-of-greenwich/
+  officialSourceUrls:
+    - https://www.gre.ac.uk/
+  lastCheckedAt: 2026-11-14
+  lastVerifiedAt: 2026-11-14

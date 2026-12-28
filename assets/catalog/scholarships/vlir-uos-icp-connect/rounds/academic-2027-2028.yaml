@@ -1,0 +1,16 @@
+name: ICP Connect 2027–28
+funding: Award terms vary by institution. EUR 1,400 monthly is an all-in allowance with possible deductions, not a confirmed net living stipend.
+officialExistenceSources:
+  - &award https://www.vliruos.be/get-funded/study-scholarships
+  - &leuven https://www.kuleuven.be/scholarships/year/2027-2028/icp-connect-scholarship
+verification: &verification
+  status: confirmed
+  sourceUrls: &sources [*award, *leuven]
+  officialSourceUrls: *sources
+  lastCheckedAt: 2026-11-27
+routes:
+  - id: leuven-food-technology
+    name: KU Leuven Food Technology
+    deadline: { date: '2027-02-01', time: '23:59' }
+    requirements: Complete the Food Technology admission application and scholarship documents. Complete applicants receive automatic scholarship consideration. The application fee is waived with the specified proof. Two recommendation letters and the scholarship form are required. English test results must arrive by 1 March 2027. Candidates must meet course entry rules, eligible nationality and residence rules, and the age limit of 35 on 1 January 2027. This deadline does not apply to every ICP Connect institution.
+    verification: *verification

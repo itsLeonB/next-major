@@ -1,0 +1,78 @@
+name: "Taylor’s Research Excellence Scholarship: Scheme B"
+primaryProvider: uni-ror-0498pcx51
+levels: [S2, S3]
+destinations: [malaysia]
+destinationsComplete: true
+eligibleUniversities: [uni-ror-0498pcx51]
+eligibleUniversitiesComplete: true
+website: &award https://university.taylors.edu.my/en/study/scholarships-and-financial-aid/postgraduate-scholarships.html
+description: >-
+  For 2026 intakes at Taylor’s University in Malaysia. Scheme B covered full-time research master’s study across Taylor’s study areas. Applicants needed a bachelor’s CGPA of at least 3.00, a research admission application, financial aid form, proposal and interview. The PhD terms require separate review.
+applicationMethod: separate-application
+funding: >-
+  The 2026 research master’s award waived full tuition and paid RM1,500 monthly, both for up to 24 months. First-year international charge waivers did not cover all fees. Later terms remain unknown.
+verification:
+  status: unconfirmed
+  sourceUrls: &sources
+    - *award
+    - &old https://university.taylors.edu.my/content/dam/taylorsrevamp/university/study/scholarships-and-financial-aid/postgraduate-studies/files/brochures/taylors-scholarship-and-bursaries-PG-brochure-2026-v22072026.pdf
+    - &terms https://university.taylors.edu.my/content/dam/taylorsrevamp/university/study/scholarships-and-financial-aid/postgraduate-studies/files/taylors-scholarships-terms-conditions-of-the-listed-research-scholarships.pdf
+    - &cost https://university.taylors.edu.my/en/student-life/news/2026/living-the-dream-cost-guide-for-indian-students-at-taylors.html
+  officialSourceUrls: *sources
+  lastCheckedAt: 2026-12-15
+sharedFindings:
+  degreeLevel: &study
+    confidence: confirmed
+    result: pass
+    sources: &evidence
+      - { url: *award, checkedAt: 2026-12-15 }
+      - { url: *old, checkedAt: 2026-12-15 }
+  destinationCountry: *study
+  studyMode: *study
+  nationality:
+    confidence: unknown
+    gap: Taylor’s accepted local and international applications. The screening did not verify Indonesian access on this route.
+    sources: *evidence
+  attendance:
+    confidence: unknown
+    gap: Check interview location and whether applicants can complete all steps from Indonesia.
+    sources: *evidence
+  noDeparture:
+    confidence: unknown
+    gap: Taylor’s or its education group has first choice of employment for two years unless waived. This does not require departure. Check the full award conditions.
+    sources:
+      - { url: *terms, checkedAt: 2026-12-15 }
+studyOptions:
+  - id: scheme-b-masters
+    degreeLevel: S2
+    destinationCountry: malaysia
+    studyMode: research
+    sourceUrl: *award
+    pastTerms:
+      year: 2026
+      assumption: The July 2026 brochure and scholarship page give the last verified Scheme B amounts.
+      gap: No later Scheme B intake or revised terms were confirmed.
+      sources: *evidence
+    findings:
+      fullFunding:
+        confidence: confirmed
+        result: fail
+        sources:
+          - { url: *award, checkedAt: 2026-12-15 }
+          - { url: *old, checkedAt: 2026-12-15 }
+          - { url: *cost, checkedAt: 2026-12-15 }
+        assessment:
+          place: Taylor’s University, Subang Jaya, Malaysia
+          period: One month near campus, January 2026 estimate
+          currency: MYR
+          stipend: 1500
+          tuition: 0
+          tuitionWaiver: 0
+          mandatoryFees: 0
+          taxes: 0
+          housing: 700
+          livingExcludingHousing: 850
+          limits: >-
+            The 2026 guide for Indian students estimates RM1,800–4,000 including rent. The stipend falls RM300 below the low estimate.
+            Even RM700 rent plus RM600 food, RM150 utilities and RM100 transport exceeds it. Actual costs vary. This does not prove a shortfall for everyone.
+            The comparison omits fully waived tuition, uncovered fees and unknown taxes. Net stipend and costs after 24 months remain unknown.

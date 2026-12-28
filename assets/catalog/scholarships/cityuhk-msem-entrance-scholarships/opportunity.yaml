@@ -1,0 +1,52 @@
+name: CityUHK MSEM Entrance Scholarships
+primaryProvider: uni-city-university-hong-kong-cityuhk
+levels: [S2]
+destinations: [hongkong]
+destinationsComplete: true
+eligibleUniversities: [uni-city-university-hong-kong-cityuhk]
+eligibleUniversitiesComplete: true
+website: &rules https://www.cityu.edu.hk/seem/pdf/MSEM-Entrance_Scholarships_2017.pdf
+description: Under the 2017/18 rules, the Department of Systems Engineering and Engineering Management could nominate up to two students admitted to the MSc in Engineering Management. Selection considered prior grades, work experience and dissertation plans. The department could withhold both awards.
+funding: Up to HKD 25,000 in two equal instalments after tuition payment and completion of each semester for full-time students or each year for part-time students. Students unable to continue in Semester B of the same academic year had to repay the award in full.
+applicationMethod: nomination
+verification:
+  status: unconfirmed
+  sourceUrls:
+    - *rules
+    - &guide https://liuxue.xdf.cn/wuhan/yzlh_xjslh_sqzn/1163831.shtml
+  officialSourceUrls: [*rules]
+  lastCheckedAt: 2026-12-10
+studyOptions:
+  - id: full-time-2017
+    degreeLevel: S2
+    destinationCountry: hongkong
+    sourceUrl: *rules
+    pastTerms:
+      year: 2017
+      assumption: The 2017/18 regulations describe the historical MSEM award only.
+      gap: CityUHK could decide each year whether to offer it. No later offer confirmed.
+      sources: &terms [{ url: *rules, checkedAt: 2026-12-10 }]
+    findings:
+      degreeLevel: &study
+        confidence: confirmed
+        result: pass
+        sources: *terms
+      destinationCountry: *study
+      fullFunding:
+        confidence: confirmed
+        result: fail
+        sources:
+          - { url: *rules, checkedAt: 2026-12-10 }
+          - { url: *guide, checkedAt: 2026-12-10 }
+        assessment:
+          place: CityUHK, Hong Kong
+          period: 2017/18, one year full-time, tuition only
+          currency: HKD
+          stipend: 25000
+          tuitionWaiver: 0
+          tuition: 126000
+          housing: 0
+          livingExcludingHousing: 0
+          mandatoryFees: 0
+          taxes: 0
+          limits: The 2017 guides disagree. At the maximum award, the XDF estimate leaves HKD 101,000 unpaid. Aoji reports HKD 63,000 tuition, still HKD 38,000 short. Neither confirms the official cohort fee. Zeros exclude unknown housing, living expenses, extra fees and taxes, not free services.

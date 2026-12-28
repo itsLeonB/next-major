@@ -1,0 +1,3 @@
+name: spring intake
+officialExistenceSources: [https://college.example/spring]
+verification: { status: unconfirmed, sourceUrls: [https://college.example/spring] }

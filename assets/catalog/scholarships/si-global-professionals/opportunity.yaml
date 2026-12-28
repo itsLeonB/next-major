@@ -3,19 +3,148 @@ primaryProvider: swedish-institute
 destinations:
   - sweden
 destinationsComplete: false
-description: Swedish master’s study for professionals from eligible countries,
-  including Indonesia. The University Admissions application fee, insurance and
-  family support are excluded.
+description: Swedish master’s study for professionals from eligible countries, including Indonesia. Apply through University Admissions to an eligible English-taught programme, then separately to SI; Jönköping direct admission cannot receive SI funding. Indonesian applicants need 3,000 documented work hours from at most three employers and leadership experience; internships do not count. The call says work hours must precede February 2027 while the FAQ says before 8 February; confirm the cutoff. Tuition-fee liability, payment of the university application fee and admission or conditional admission on 1 April 2027 are required; reserves and late admissions do not qualify. Current Swedish university students or degree holders, prior SI recipients and applicants with at least two cumulative years in Sweden before August 2027 are excluded. Swedish or EU/EEA citizenship, specified work/family residence permits and some dual citizenships also exclude applicants, with the call's stated Ukrainian and Moldovan exceptions. The University Admissions application fee, insurance and family support are excluded.
 website: https://si.se/en/apply/scholarships/swedish-institute-scholarships-for-global-professionals/
 verification:
-  status: unconfirmed
-  sourceUrls:
-    - https://si.se/en/apply/scholarships/swedish-institute-scholarships-for-global-professionals/
-  officialSourceUrls: []
+  status: confirmed
+  sourceUrls: &official
+    - &call https://si.se/en/apply/scholarships/swedish-institute-scholarships-for-global-professionals/
+    - &faq https://si.se/en/apply/faq-scholarships-on-masters-level/
+    - &roster https://si.se/app/uploads/2026/11/tillganglighetsanpassad-eligible-master-programmes-sgp-2027_2028-3.pdf
+    - &ju https://jibs.se/en/education/how-to-apply/scholarships-and-funding/swedish-institute-scholarships-for-global-professionals-sisgp
+    - &kau https://www.kau.se/en/si-scholarship-global-professionals
+    - &budget https://www.kau.se/en/student/menu/new-student/living-sweden/living-costs
+    - &information https://www.kau.se/en/education/programmes-and-courses/programmes/SAINF
+    - &cyber https://ju.se/en/education/our-programmes/masters-programmes/cybersecurity-master-tacvj?id=f5e5e01d-bb0c-11f0-953d-cdfbd18d49f3
+    - &software https://ju.se/en/education/our-programmes/masters-programmes/software-engineering-for-ai-master-tasef?id=6fecaf37-bb08-11f0-953d-cdfbd18d49f3
+    - &business https://ju.se/en/education/our-programmes/masters-programmes/master-in-digital-business-and-ai-management--jamid?id=a585918e-c6c0-11f0-a255-650837bd40cf
+  officialSourceUrls: *official
   lastCheckedAt: 2026-12-03
+  lastVerifiedAt: 2026-11-26
 levels:
   - S2
 logo: provider-si-global-professionals
-funding: Tuition, living allowance and eligible travel grant
+funding: Tuition, living allowance and eligible travel grant. The 2027/28 call pays full tuition each semester and SEK 12,000 monthly throughout the awarded programme and period, with no programme changes or extensions. A one-time SEK 15,000 travel grant applies to eligible Indonesian scholars not already in Sweden; six listed nationalities receive SEK 10,000 instead. There is no separate housing payment. Insurance, the University Admissions application fee and family support are not included.
 eligibleUniversitiesComplete: false
 applicationMethod: separate-application
+eligibleUniversities: [uni-jonkoping, uni-karlstad]
+degreePrograms:
+  - jonkoping-university-msc-cybersecurity
+  - jonkoping-university-msc-digital-business-and-ai-management
+  - jonkoping-university-msc-software-engineering-for-ai
+  - karlstad-university-msc-information-systems
+sharedFindings:
+  degreeLevel: { result: pass, confidence: confirmed, sources: [{ url: *call, checkedAt: 2026-11-26 }] }
+  destinationCountry: { result: pass, confidence: confirmed, sources: [{ url: *call, checkedAt: 2026-11-26 }] }
+  teachingLanguage: { result: pass, confidence: confirmed, sources: [{ url: *call, checkedAt: 2026-11-26 }, { url: *roster, checkedAt: 2026-11-26 }] }
+  nationality:
+    countries: [armenia, azerbaijan, bangladesh, belarus, bolivia, brazil, colombia, ecuador, egypt, ethiopia, georgia, guatemala, indonesia, iraq, jordan, kenya, liberia, malaysia, mexico, moldova, morocco, nigeria, peru, philippines, rwanda, senegal, southafrica, tanzania, thailand, uganda, ukraine, uzbekistan, vietnam, zambia]
+    result: pass
+    confidence: confirmed
+    sources: [{ url: *call, checkedAt: 2026-11-26 }]
+  residence:
+    confidence: unknown
+    rule: Applicants need not reside in their citizenship country when applying. The call's exclusions for Swedish residence, permits, university study and specified citizenships still apply.
+    sources: [{ url: *call, checkedAt: 2026-11-26 }]
+    gap: The search does not establish the applicant's legal residence or residence history. Application location and Indonesian citizenship do not prove this condition.
+  attendance:
+    result: pass
+    confidence: assumed
+    steps: [{ name: University Admissions application, presence: remote }, { name: Separate SI scholarship application, presence: remote }]
+    assumption: The online application route and accessible rules state no foreign physical-presence requirement, so application from Indonesia is assumed possible.
+    gap: The saved call rendering omits application instructions. Confirm the complete required steps and current SI templates; residence freedom alone does not establish remote attendance.
+    sources: [{ url: *call, checkedAt: 2026-11-26 }, { url: *faq, checkedAt: 2026-11-26 }, { url: *ju, checkedAt: 2026-11-26 }]
+  noPriorTies:
+    result: pass
+    confidence: confirmed
+    rule: The Indonesian route requires no foreign citizenship, residence or degree. Prior Swedish study, awards, residence and specified permits or citizenships can instead exclude applicants; the call's exceptions remain separate.
+    sources: [{ url: *call, checkedAt: 2026-11-26 }]
+  noDeparture:
+    terms: checked-silence
+    result: pass
+    confidence: assumed
+    assumption: The accessible call and FAQ ask for contributions to home-country development but state no binding physical return or departure duty.
+    gap: The call rendering omits full application instructions. Check the signed scholarship terms; no immigration or work right follows from this finding.
+    sources: [{ url: *call, checkedAt: 2026-11-26 }, { url: *faq, checkedAt: 2026-11-26 }]
+studyOptions:
+  - id: hj-mu107-2027
+    roundId: '2027'
+    degreeProgramId: jonkoping-university-msc-cybersecurity
+    degreeLevel: S2
+    destinationCountry: sweden
+    subject: Cybersecurity
+    teachingLanguage: English
+    studyMode: coursework
+    sourceUrl: *roster
+    findings:
+      degreeProgramId: &course
+        result: pass
+        confidence: confirmed
+        sources: [{ url: *roster, checkedAt: 2026-11-26 }, { url: *ju, checkedAt: 2026-11-26 }]
+      subject: { result: pass, confidence: confirmed, sources: [{ url: *cyber, checkedAt: 2026-11-26 }] }
+      studyMode: { result: pass, confidence: confirmed, sources: [{ url: *cyber, checkedAt: 2026-11-26 }] }
+      fullFunding: &juFunding
+        confidence: unknown
+        gap: Full tuition and SEK 12,000 monthly are supported, but no matching Jönköping housing and ordinary-living budget establishes Full Funding for these courses. Karlstad's budget does not prove Jönköping costs. Insurance, application fees, taxes and the paid study period need checks; no award combinations are assessed.
+        sources: [{ url: *call, checkedAt: 2026-11-26 }, { url: *ju, checkedAt: 2026-11-26 }]
+  - id: hj-mu114-2027
+    roundId: '2027'
+    degreeProgramId: jonkoping-university-msc-digital-business-and-ai-management
+    degreeLevel: S2
+    destinationCountry: sweden
+    teachingLanguage: English
+    studyMode: coursework
+    sourceUrl: *roster
+    findings:
+      degreeProgramId: *course
+      subject:
+        confidence: unknown
+        gap: This is a Business Administration degree in Digital Business and AI Management, not a verified Technology subject. Its exact subject has no Study Option filter token; do not relabel it Computer Science or Technology.
+        sources: [{ url: *business, checkedAt: 2026-11-26 }]
+      studyMode: { result: pass, confidence: confirmed, sources: [{ url: *business, checkedAt: 2026-11-26 }] }
+      fullFunding: *juFunding
+  - id: hj-mu110-2027
+    roundId: '2027'
+    degreeProgramId: jonkoping-university-msc-software-engineering-for-ai
+    degreeLevel: S2
+    destinationCountry: sweden
+    subject: Software Engineering
+    teachingLanguage: English
+    studyMode: coursework
+    sourceUrl: *roster
+    findings:
+      degreeProgramId: *course
+      subject: { result: pass, confidence: confirmed, sources: [{ url: *software, checkedAt: 2026-11-26 }] }
+      studyMode: { result: pass, confidence: confirmed, sources: [{ url: *software, checkedAt: 2026-11-26 }] }
+      fullFunding: *juFunding
+  - id: kau-80969-2027
+    roundId: '2027'
+    degreeProgramId: karlstad-university-msc-information-systems
+    degreeLevel: S2
+    destinationCountry: sweden
+    subject: Information Systems
+    teachingLanguage: English
+    studyMode: coursework
+    sourceUrl: *roster
+    findings:
+      degreeProgramId: { result: pass, confidence: confirmed, sources: [{ url: *roster, checkedAt: 2026-11-26 }, { url: *kau, checkedAt: 2026-11-26 }] }
+      subject: { result: pass, confidence: confirmed, sources: [{ url: *information, checkedAt: 2026-11-26 }] }
+      studyMode: { result: pass, confidence: confirmed, sources: [{ url: *information, checkedAt: 2026-11-26 }] }
+      fullFunding:
+        result: pass
+        confidence: assumed
+        assumption: For the 120-credit two-year Information Systems course, full tuition plus 24 monthly SEK 12,000 payments exceeds 24 months of Karlstad's closest saved student budget. Rent is included once, not added to the total again.
+        gap: The budget is a 2026 average, not a 2027–29 guarantee. Confirm paid months, housing availability, inflation, stipend taxes, insurance and required study fees. The application fee and family costs are not funded. Coverage of the shorter one-year exit is unconfirmed.
+        sources: [{ url: *call, checkedAt: 2026-11-26 }, { url: *budget, checkedAt: 2026-11-26 }, { url: *information, checkedAt: 2026-11-26 }]
+        assessment:
+          place: Karlstad University, Karlstad, Sweden
+          period: Two-year 120-credit course starting autumn 2027; 24-month estimate using 2026 costs
+          currency: SEK
+          stipend: 288000
+          tuition: 290000
+          tuitionWaiver: 290000
+          housing: 117600
+          livingExcludingHousing: 138144
+          taxes: 0
+          mandatoryFees: 0
+          limits: Assumes 24 paid months and no stipend deductions or extra required study fees. Housing is SEK 4,900 and other costs SEK 5,756 monthly; the SEK 10,656 total already includes rent. Insurance is not provided by SI and its net extra cost is unknown. Application fees are excluded, not assumed paid by the award. Do not extend this estimate to Jönköping, family members or the one-year exit.

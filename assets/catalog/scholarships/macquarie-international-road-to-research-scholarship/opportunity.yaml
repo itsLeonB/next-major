@@ -1,0 +1,87 @@
+name: Macquarie Road to Research Scholarship
+primaryProvider: uni-ror-01sf06y89
+eligibleUniversities: [uni-ror-01sf06y89]
+levels: [S2]
+destinations: [australia]
+eligibleFields:
+  - Arts and social sciences
+  - Business
+  - Education
+  - Engineering
+  - Information technologies
+  - Language and linguistics
+  - Law
+  - Media, communications and creative arts
+  - Medicine and health
+  - Psychological sciences
+  - Science
+  - Security, intelligence and criminology
+website: &award https://www.mq.edu.au/research/phd-and-research-degrees/how-to-apply/scholarship-opportunities/scholarship-search/road-to-research-scholarship
+description: >-
+  Macquarie required domestic and international applicants to be in Australia when applying online for the full-time Master of Research in Sydney, January 2027.
+  The saved page text covers R2R and iR2R. Direct access failed, so check the terms with Macquarie.
+funding: A tuition fee offset for up to one year and AUD 40,900 for one year of living costs at the 2027 rate.
+applicationMethod: separate-application
+verification:
+  status: unconfirmed
+  sourceUrls: [*award]
+  officialSourceUrls: [*award]
+  lastCheckedAt: 2026-11-14
+studyOptions:
+  - id: sydney-information-technologies
+    roundId: session-1-2027
+    routeId: online
+    degreeLevel: S2
+    destinationCountry: australia
+    studyMode: research
+    subject: Technology
+    teachingLanguage: English
+    sourceUrl: *award
+    pastTerms:
+      year: 2026
+      assumption: The October 2026 application deadline applied to the January 2027 intake only.
+      gap: Check for a new call and any changes to the onshore rule.
+      sources: &terms [{ url: *award, checkedAt: 2026-11-14 }]
+    findings:
+      degreeLevel: &study
+        confidence: confirmed
+        result: pass
+        sources: *terms
+      destinationCountry: *study
+      studyMode: *study
+      subject: *study
+      teachingLanguage:
+        confidence: assumed
+        result: pass
+        assumption: English is the usual teaching language in Australia and Macquarie requires English proficiency.
+        gap: Confirm the teaching language for the chosen research project.
+        sources: *terms
+      nationality:
+        confidence: assumed
+        result: pass
+        countries: []
+        assumption: Macquarie lists domestic and international students without a country restriction.
+        gap: Confirm Indonesian eligibility and the study visa conditions.
+        sources: *terms
+      attendance:
+        confidence: confirmed
+        result: pass
+        steps:
+          - { name: Physical location when submitting online, presence: [australia] }
+        sources: *terms
+      residence:
+        confidence: unknown
+        gap: Presence in Australia at application and plans to live in Sydney during study do not establish a prior residence rule.
+        sources: *terms
+      noPriorTies:
+        confidence: unknown
+        gap: Check visa eligibility at application. Macquarie excludes some visa holders who must leave Australia to reapply.
+        sources: *terms
+      fullFunding:
+        confidence: unknown
+        gap: Compare the one-year offset and AUD 40,900 stipend with 2027 tuition, fees, tax, rent and other living costs in Sydney. Separate housing support is not confirmed.
+        sources: *terms
+      noDeparture:
+        confidence: unknown
+        gap: Check the award conditions for any duty to leave Australia after study.
+        sources: *terms

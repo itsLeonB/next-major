@@ -1,7 +1,7 @@
 import { expect, test } from 'bun:test';
 import { cp, mkdtemp, mkdir, readFile, readdir, rename, rm, symlink, writeFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
-import { join, resolve } from 'node:path';
+import { join, parse as parsePath, resolve } from 'node:path';
 import { parse } from 'yaml';
 import { buildCatalog } from '../../scripts/build-catalog';
 import { roundSchedule } from '../../src/features/calendar/calendar-model';
@@ -55,20 +55,45 @@ async function review(cwd: string, base: string, head: string, output: string) {
   return { code, stdout, stderr };
 }
 
+async function expectSourceListings(source: string, entries: { id: string; card: { catalogSummary: { kind: string } } }[]) {
+  const expected: string[] = [];
+  for await (const file of new Bun.Glob('providers/*.{yaml,yml}').scan(source)) {
+    const record = parse(await readFile(join(source, file), 'utf8'));
+    if (Object.hasOwn(record, 'university')) expected.push('university:' + parsePath(file).name);
+  }
+  for (const kind of ['admission', 'scholarship']) {
+    for await (const file of new Bun.Glob(kind + 's/*/opportunity.{yaml,yml}').scan(source)) {
+      expected.push(kind + ':' + file.split('/')[1]);
+    }
+  }
+  expect(entries.map(({ id, card }) => card.catalogSummary.kind + ':' + id).sort()).toEqual(expected.sort());
+}
+
 test('the deployed Catalog covers each reconciled identity once and only contains matched public assets', () => fixture(async (_, output) => {
   expect((await build('assets/catalog', output)).code).toBe(0);
   const index = await Bun.file(join(output, 'v1/discovery.json')).json();
   const ids = new Set(index.entries.map((entry: { id: string }) => entry.id));
   expect(ids.size).toBe(index.entries.length);
+  await expectSourceListings('assets/catalog', index.entries);
   for (const report of ['universities', 'scholarships']) {
     const { mappings } = await Bun.file('docs/research/catalog-archive/reports/' + report + '.json').json();
     for (const { target } of mappings) expect(ids.has(target)).toBe(true);
   }
   expect(await readdir(output)).toEqual(['v1']);
   expect((await readdir(join(output, 'v1'))).sort()).toEqual([index.version, 'discovery.json'].sort());
-  expect(await readdir(join(output, 'v1', index.version))).toHaveLength(ids.size);
+  const programFiles = await Array.fromAsync(new Bun.Glob('programs/*.{yaml,yml}').scan('assets/catalog'));
+  const release = join(output, 'v1', index.version);
+  expect(await readdir(release)).toHaveLength(ids.size + (programFiles.length ? 1 : 0));
   const privateData = /"(studentId|initiatingSessionId|notes|targetDate|tasks|plans|awards|history|research|unexplainedLoss)":|pdf-csc-feb|manual-private/;
   expect(JSON.stringify(index)).not.toMatch(privateData);
+  if (programFiles.length) expect(await readdir(join(release, 'programs'))).toHaveLength(programFiles.length);
+  for (const file of programFiles) {
+    const id = parsePath(file).name;
+    expect(ids.has(id)).toBe(false);
+    const bytes = await readFile(join(release, 'programs', id + '.json'), 'utf8');
+    expect(bytes).not.toMatch(privateData);
+    expect(JSON.parse(bytes)).toMatchObject({ schemaVersion: index.schemaVersion, version: index.version, program: { id } });
+  }
   for (const { id, detailPath, card } of index.entries) {
     expect(card.catalog).toBeUndefined();
     expect(detailPath).toBe('/assets/catalog/v1/' + index.version + '/' + id + '.json');
@@ -76,6 +101,28 @@ test('the deployed Catalog covers each reconciled identity once and only contain
     expect(bytes).not.toMatch(privateData);
     expect(JSON.parse(bytes)).toMatchObject({ schemaVersion: index.schemaVersion, version: index.version, card: { id, name: card.name } });
   }
+}));
+
+test('the transfer scopes KAIST Data Science to GKS and retains failed and disputed screenings', () => fixture(async (_, output) => {
+  await buildCatalog('assets/catalog', output);
+  const { version } = await Bun.file(join(output, 'v1/discovery.json')).json();
+  const detail = (id: string) => Bun.file(join(output, 'v1', version, id + '.json')).json();
+  const { program } = await detail('programs/kaist-msc-data-science');
+  expect(program.universities).toMatchObject([{ id: 'uni-kaist' }]);
+  expect(program.scholarships).toMatchObject([{ id: 'gks' }]);
+  const kgps = (await detail('kaist-global-presidential-scholarship')).card;
+  expect(kgps.levels).toEqual(['S2']);
+  expect(kgps.catalog.eligibleFields).toEqual(['All departments except GDI-GTIP']);
+  expect(kgps.catalog.degreePrograms).toBeUndefined();
+  expect(kgps.catalogSummary.hasRounds).toBeUndefined();
+  expect((await detail('kaist-undergraduate')).card.levels).toEqual(['S1']);
+  expect((await detail('adb-jsp')).card.catalog.sharedFindings.noDeparture).toMatchObject({
+    confidence: 'confirmed', result: 'fail', terms: 'mandatory',
+    sources: [{ url: 'https://www.adb.org/work-with-us/careers/japan-scholarship-program/faq', checkedAt: '2026-11-16' }],
+  });
+  const daad = (await detail('daad-all-disciplines')).card;
+  expect(daad.catalog.studyOptions[0].findings.nationality.confidence).toBe('conflicting');
+  expect(daad.catalogSummary.studyOptions[0].confidence.nationality).toBeUndefined();
 }));
 
 test('a misplaced YAML record blocks replacement of both discovery and detail assets', () => fixture(async (source, output) => {
@@ -576,7 +623,17 @@ test('shows full-Catalog validation errors without credentials or replacing a us
   expect(JSON.parse(await readFile(join(reports, 'report.json'), 'utf8')).validation).toMatchObject({ base: { valid: false }, head: { valid: true } });
 }));
 
-const roundsFixture = 'tests/fixtures/catalog-rounds';
+async function addRoundFixtures(source: string) {
+  await cp('tests/fixtures/catalog-rounds', source, { recursive: true });
+  const { funding: _funding, applicationMethod: _method, ...admission } = opportunity;
+  await writeFile(join(source, 'admissions/oxford-graduate/opportunity.yaml'), JSON.stringify({
+    ...admission, name: 'Sample graduate admissions', primaryProvider: 'sample-university',
+  }));
+  await writeFile(join(source, 'scholarships/commonwealth-masters/opportunity.yaml'), JSON.stringify({
+    ...opportunity, name: 'Sample scholarship',
+  }));
+}
+
 async function publishRounds(source: string, output: string) {
   await buildCatalog(source, output);
   const published = await files(output);
@@ -586,13 +643,13 @@ async function publishRounds(source: string, output: string) {
 }
 
 test('keeps historical Round terms and scoped IDs when a later Round changes', () => fixture(async (source, output) => {
-  await cp('assets/catalog/scholarships/commonwealth-masters', join(source, 'scholarships/commonwealth-masters'), { recursive: true });
-  for (const file of ['csc.yaml', 'fcdo.yaml', 'oxford-university.yaml']) await cp(join('assets/catalog/providers', file), join(source, 'providers', file));
-  await cp('assets/catalog/admissions', join(source, 'admissions'), { recursive: true });
-  await cp(roundsFixture, source, { recursive: true });
+  await addRoundFixtures(source);
   const first = await publishRounds(source, output);
   expect(first.rounds('oxford-graduate')).toMatchObject([{ id: '2024', name: 'Sample 2024 admission', verification: { status: 'unconfirmed' } }]);
-  const [past, later, rolling] = first.rounds('commonwealth-masters');
+  const round = (catalog: typeof first, id: string) => catalog.rounds('commonwealth-masters').find((item: ApplicationRound) => item.id === id);
+  const past = round(first, '2024');
+  const later = round(first, '2025');
+  const rolling = round(first, '2030');
   expect(rolling).toMatchObject({ rolling: true, applicationWindow: { opens: { date: '2030-07-01', time: '09:00', timeZone: 'Asia/Tokyo' } },
     milestones: [{ name: 'Interviews', period: { start: '2030-07-02', end: '2030-07-05' } }, { name: 'Results', date: '2030-08' }] });
   expect(rolling.routes[0].milestones).toEqual([{ name: 'Orientation', date: '2031' }, { name: 'Final review', period: { start: '2030-09' } }, { name: 'Award ceremony' }]);
@@ -610,15 +667,12 @@ test('keeps historical Round terms and scoped IDs when a later Round changes', (
   await writeFile(path, (await readFile(path, 'utf8')) + 'eligibility: Graduates\nselectionProcess: Interview\n');
   const updated = await publishRounds(source, output);
   expect(updated.version).not.toBe(first.version);
-  expect(updated.rounds('commonwealth-masters')[0]).toEqual(past);
-  expect(updated.rounds('commonwealth-masters')[1].eligibility).toBe('Graduates');
+  expect(round(updated, '2024')).toEqual(past);
+  expect(round(updated, '2025').eligibility).toBe('Graduates');
 }));
 
 test('built Catalog Milestone UIDs survive reordering and date corrections across scoped exports', () => fixture(async (source, output) => {
-  await cp('assets/catalog/scholarships/commonwealth-masters', join(source, 'scholarships/commonwealth-masters'), { recursive: true });
-  await cp('assets/catalog/providers', join(source, 'providers'), { recursive: true });
-  await cp('assets/catalog/admissions', join(source, 'admissions'), { recursive: true });
-  await cp(roundsFixture, source, { recursive: true });
+  await addRoundFixtures(source);
   const path = join(source, 'scholarships/commonwealth-masters/rounds/2030.yaml');
   const record = parse(await readFile(path, 'utf8'));
   const longName = '面接 🌸 / _ ; '.repeat(100);

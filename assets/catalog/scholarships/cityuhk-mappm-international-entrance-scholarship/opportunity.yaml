@@ -1,0 +1,47 @@
+name: CityUHK MA Public Policy and Management International Entrance Scholarship
+primaryProvider: uni-city-university-hong-kong-cityuhk
+levels: [S2]
+destinations: [hongkong]
+destinationsComplete: true
+eligibleUniversities: [uni-city-university-hong-kong-cityuhk]
+eligibleUniversitiesComplete: true
+eligibleFields: [MA Public Policy and Management]
+website: &award https://www.linkedin.com/posts/cityu-pia_cityuhk-cityuhkpia-mappm-activity-7425019276262301697-FM21
+description: CityUHK advertised entrance funding for international applicants to the MA in Public Policy and Management. The 28 February 2026 deadline applied to programme admission. Check whether a separate scholarship application is necessary.
+funding: Up to HKD 100,000 in 2026. Two unofficial tuition estimates exceed this maximum by HKD 117,800–137,600 before rent and living costs. Official fees and award conditions remain unknown.
+applicationMethod: unknown
+verification:
+  status: unconfirmed
+  sourceUrls:
+    - *award
+    - &hti https://www.htiedu-uk.com/news-4142.html
+    - &jihe https://www.hksg.org/major_1971
+  officialSourceUrls: [*award]
+  lastCheckedAt: 2026-12-09
+studyOptions:
+  - id: international-mappm-2026
+    degreeLevel: S2
+    destinationCountry: hongkong
+    sourceUrl: *award
+    pastTerms:
+      year: 2026
+      assumption: The 2026 programme announcement is the latest evidence for international applicants.
+      gap: Check the next intake, award rules and available amount.
+      sources: &terms [{ url: *award, checkedAt: 2026-12-09 }]
+    findings:
+      degreeLevel: &study
+        result: pass
+        confidence: confirmed
+        sources: *terms
+      destinationCountry: *study
+      nationality:
+        confidence: unknown
+        gap: The announcement invites international applicants but does not confirm Indonesian eligibility.
+        sources: *terms
+      fullFunding:
+        confidence: conflicting
+        gap: HTI Education estimates annual tuition at HKD 237,600 and JiHe Education at HKD 217,800 for 2026. Neither confirms official fees. Check tuition, housing, living costs and the actual award before relying on the HKD 100,000 maximum.
+        sources:
+          - { url: *award, checkedAt: 2026-12-09 }
+          - { url: *hti, checkedAt: 2026-12-09 }
+          - { url: *jihe, checkedAt: 2026-12-09 }

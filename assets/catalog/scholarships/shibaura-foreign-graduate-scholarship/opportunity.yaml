@@ -1,0 +1,53 @@
+name: SIT Scholarship for Foreign Graduate Students
+primaryProvider: uni-shibaura
+levels: [S3]
+destinations: [japan]
+destinationsComplete: true
+eligibleUniversities: [uni-shibaura]
+eligibleUniversitiesComplete: true
+website: &award https://www.shibaura-it.ac.jp/assets/2_EN_2026_Fall_Foreign_Scholarship_application_guideline_Rev_20260421.pdf
+description: The revised 21 April 2026 guideline covers overseas applicants to Shibaura's doctoral program for fall 2026, not master's study. Applicants need outstanding academic records and a supervisor recommendation. Recipients must arrive in Japan at entry and retain College Student residence status. Later terms remain unknown. This restriction does not cover other Shibaura scholarships.
+funding: Full tuition waiver and JPY 142,000 monthly for one year, renewable after annual review for at most three years. Continuation requires a research paper under criteria supplied at acceptance. Funding adequacy, housing, required fees and taxes were not assessed. Other institutional scholarships are excluded except research or activity expense support.
+applicationMethod: separate-application
+verification:
+  status: confirmed
+  sourceUrls: &urls
+    - *award
+    - https://www.shibaura-it.ac.jp/en/study/graduate/guideline.html
+  officialSourceUrls: *urls
+  lastCheckedAt: 2026-11-28
+  lastVerifiedAt: 2026-11-28
+sharedFindings:
+  fullFunding:
+    confidence: unknown
+    gap: The doctoral award lists tuition and a stipend, but no same-period housing and living budget was assessed. Do not infer Full Funding from the benefit labels.
+    sources: &evidence [{ url: *award, checkedAt: 2026-11-28 }]
+  nationality:
+    confidence: unknown
+    gap: Overseas applicant wording does not establish all nationality conditions. Screening stopped at the master's exclusion.
+    sources: *evidence
+  attendance:
+    confidence: unknown
+    gap: Scholarship documents use a website or email. The separate doctoral entrance examination's location was not checked; arrival at entry is not an application-location rule.
+    sources: *evidence
+  noPriorTies:
+    confidence: unknown
+    gap: Qualifying ties were not screened after the master's exclusion.
+    sources: *evidence
+  noDeparture:
+    confidence: unknown
+    gap: The guideline refers to a pledge whose departure terms were not checked. Student residence status during funding does not establish post-study permission or a departure rule.
+    sources: *evidence
+studyOptions:
+  - id: doctoral-fall-2026
+    degreeLevel: S3
+    destinationCountry: japan
+    roundId: fall-2026
+    sourceUrl: *award
+    findings:
+      degreeLevel: { result: pass, confidence: confirmed, sources: *evidence }
+      destinationCountry: { result: pass, confidence: confirmed, sources: *evidence }
+      teachingLanguage:
+        confidence: unknown
+        gap: English-taught technology study was not screened after the master's exclusion.
+        sources: *evidence

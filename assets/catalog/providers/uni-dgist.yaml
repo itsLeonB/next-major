@@ -1,0 +1,19 @@
+name: Daegu Gyeongbuk Institute of Science and Technology
+website: https://www.dgist.ac.kr/iadm/
+country: korea
+description: University in Daegu, South Korea. Its Intelligent Imaging and Vision Systems Laboratory advertises graduate research assistantships alongside a separate DGIST admission process.
+university:
+  city: Daegu
+verification:
+  status: confirmed
+  sourceUrls:
+    - https://iivs.dgist.ac.kr/wordpress/index.php/announcements/
+    - https://www.kecla.org/uploads/board/attach1/20260714134907.pdf
+    - https://www.dgist.ac.kr/iadm/
+  officialSourceUrls:
+    - https://iivs.dgist.ac.kr/wordpress/index.php/announcements/
+    - https://www.kecla.org/uploads/board/attach1/20260714134907.pdf
+    - https://www.dgist.ac.kr/iadm/
+  lastCheckedAt: '2026-12-03'
+  lastVerifiedAt: '2026-12-03'
+  lastCheckOutcome: verified

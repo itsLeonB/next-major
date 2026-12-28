@@ -1,0 +1,43 @@
+name: HKSAR Reaching Out Award
+primaryProvider: hksar-scholarship-fund
+levels: [S1]
+destinations: [hongkong]
+website: &fund https://www.edb.gov.hk/en/edu-system/postsecondary/local-higher-edu/publicly-funded-programmes/scholarship.html
+description: The award supports current students in activities outside Hong Kong that their institution organises or endorses. The 2025 PolyU list includes undergraduates. It does not confirm master’s eligibility.
+funding: HKD 10,000 per award for activities such as internships, service or competitions.
+applicationMethod: unknown
+verification:
+  status: unconfirmed
+  sourceUrls:
+    - *fund
+    - &list https://www.polyu.edu.hk/sao/docdrive/srss/sch/List_of_post-entry_scholarships_posted_on_web_as_at_11_Feb_2026.pdf
+  officialSourceUrls: [*fund, *list]
+  lastCheckedAt: 2026-12-17
+sharedFindings:
+  noDeparture:
+    confidence: unknown
+    gap: The screening did not check post-study departure rules.
+    sources: &terms [{ url: *fund, checkedAt: 2026-12-17 }]
+studyOptions:
+  - id: undergraduate
+    degreeLevel: S1
+    destinationCountry: hongkong
+    sourceUrl: *fund
+    pastTerms:
+      year: 2025
+      assumption: The PolyU undergraduate listing may still apply because the fund still lists the award.
+      gap: Check the current eligible levels and activities with PolyU.
+      sources: &listTerms [{ url: *list, checkedAt: 2026-12-07 }]
+    findings:
+      degreeLevel:
+        confidence: confirmed
+        result: pass
+        sources: *listTerms
+      destinationCountry:
+        confidence: confirmed
+        result: pass
+        sources: *terms
+      fullFunding:
+        confidence: unknown
+        gap: Activity support does not establish degree funding. Check costs and institution rules.
+        sources: *terms

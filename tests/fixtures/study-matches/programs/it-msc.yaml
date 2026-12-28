@@ -1,0 +1,10 @@
+name: Master of Information Technology
+universities: [example-college]
+level: S2
+subjects: [Information Technology]
+teachingLanguages: [English]
+studyLocations: [uk]
+verification:
+  status: confirmed
+  sourceUrls: [https://college.example/it-msc]
+  officialSourceUrls: [https://college.example/it-msc]

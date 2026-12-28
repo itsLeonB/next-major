@@ -1,0 +1,56 @@
+name: NIU Engineering Technology and Management Financial Aid
+primaryProvider: uni-national-ilan
+levels: [S2]
+destinations: [taiwan]
+destinationsComplete: true
+eligibleUniversities: [uni-national-ilan]
+eligibleUniversitiesComplete: true
+eligibleFields: [Engineering Technology and Management]
+website: &programme https://engineering.niu.edu.tw/p/412-1019-6543.php?Lang=en
+description: National Ilan University starts this English-taught international master’s in September 2027. Admission requires an online application and a video interview. The College of Engineering selects Type A and full Type C recipients. New students receive aid for one academic year and must reapply each semester after that, up to four semesters.
+funding: Type A pays TWD 8,000 monthly and waives the TWD 9,500 semester dorm fee. Type C waives half of tuition and fees in year one for new students and up to the full amount for top applicants. The programme bars combining A and C or holding Taiwan government scholarships alongside NIU aid.
+applicationMethod: unknown
+verification:
+  status: unconfirmed
+  sourceUrls: &sources
+    - *programme
+    - &rules https://oia.niu.edu.tw/var/file/14/1014/img/RegulationsofNationalIlanUniversityFinancialAidAwardsforInternationalStudents.pdf
+    - &list https://isa.niu.edu.tw/var/file/73/1073/img/2026_Round1_Fall_Semester_Scholarship_List.pdf
+    - &guide https://isa.niu.edu.tw/var/file/73/1073/img/115-regulations-for-academic.pdf
+  officialSourceUrls: *sources
+  lastCheckedAt: 2026-11-30
+studyOptions:
+  - id: engineering-technology-and-management
+    degreeLevel: S2
+    destinationCountry: taiwan
+    subject: Technology
+    teachingLanguage: English
+    sourceUrl: *programme
+    findings:
+      degreeLevel: &study
+        confidence: confirmed
+        result: pass
+        sources: &terms [{ url: *programme, checkedAt: 2026-11-30 }]
+      destinationCountry: *study
+      subject: *study
+      teachingLanguage: *study
+      nationality:
+        confidence: unknown
+        gap: Check whether Indonesian applicants meet NIU’s international student rules.
+        sources: *terms
+      attendance:
+        confidence: unknown
+        gap: Check whether any step beyond the online application and video interview requires travel.
+        sources: *terms
+      fullFunding:
+        confidence: conflicting
+        gap: The programme bars combining Type A and Type C. NIU’s 2025 rules allow multiple aid types. The 2026–27 guide describes combined benefits and the 2026 list shows them without naming programmes. Confirm which rules apply in September 2027.
+        sources:
+          - { url: *programme, checkedAt: 2026-11-30 }
+          - { url: *rules, checkedAt: 2026-11-30 }
+          - { url: *list, checkedAt: 2026-11-30 }
+          - { url: *guide, checkedAt: 2026-11-30 }
+      noDeparture:
+        confidence: unknown
+        gap: A post-study work route does not settle whether aid recipients must leave Taiwan.
+        sources: *terms

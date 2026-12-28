@@ -5,13 +5,18 @@ destinations:
 destinationsComplete: false
 description: Scholarships at TaiwanICDF partner programmes with country- and
   degree-specific eligibility. Indonesian applicants must use the current
-  country/programme eligibility list.
+  country/programme eligibility list. In 2026, scholars had to agree to return home.
+  Continuous work or an internship in Taiwan could delay use of the return ticket.
+  The 2027 announcement confirms dates only. Check the 2027 agreement for a return requirement, the eligible countries and programs, and funding terms.
 website: https://www.icdf.org.tw/wSite/ct?ctNode=31562&mp=3&xItem=12505
 verification:
   status: unconfirmed
   sourceUrls:
     - https://www.icdf.org.tw/wSite/ct?ctNode=31562&mp=3&xItem=12505
-  officialSourceUrls: []
+    - &guide https://www.icdf.org.tw/wSite/DownloadFile?type=attach&file=f1784095623279.pdf&realname=2026+TaiwanICDF+Scholarship+Application+Guidebook.+v3.pdf
+    - &terms https://www.icdf.org.tw/wSite/DownloadFile?file=f1776155153140.pdf&realname=2026+Terms+of+the+Program+and+Program+Advisory.pdf&type=attach
+    - &announcement https://www.icdf.org.tw/wsite/ct?ctNode=31562&mp=2&xItem=12505
+  officialSourceUrls: [*guide, *terms, *announcement]
   lastCheckedAt: 2026-12-03
 levels:
   - S2
@@ -20,3 +25,48 @@ logo: provider-taiwan-icdf
 funding: Study, accommodation, allowance and travel support by programme
 eligibleUniversitiesComplete: false
 applicationMethod: separate-application
+studyOptions:
+  - id: indonesia-information-systems-2026
+    roundId: '2026'
+    degreeLevel: S2
+    destinationCountry: taiwan
+    subject: Information Systems
+    teachingLanguage: English
+    sourceUrl: *guide
+    pastTerms: &past
+      year: 2026
+      assumption: The 2026 guide is the latest detailed evidence available for this study option.
+      gap: The 2027 application dates do not confirm the same courses or conditions.
+      sources: &guideSources [{ url: *guide, checkedAt: 2026-11-12 }]
+    findings:
+      degreeLevel: &study { confidence: confirmed, result: pass, sources: *guideSources }
+      destinationCountry: *study
+      subject: *study
+      teachingLanguage: *study
+      nationality: &indonesia { confidence: confirmed, result: pass, countries: [indonesia], sources: *guideSources }
+      noDeparture: &return
+        confidence: confirmed
+        result: fail
+        terms: deferred
+        sources: [{ url: *terms, checkedAt: 2026-11-16 }]
+      fullFunding:
+        confidence: unknown
+        gap: At National Tsing Hua University, compare TWD 18,000 per month with living costs excluding covered dormitory rent. Check fees, taxes and partial months.
+        sources: *guideSources
+  - id: indonesia-doctorate-2026
+    roundId: '2026'
+    degreeLevel: S3
+    destinationCountry: taiwan
+    teachingLanguage: English
+    sourceUrl: *guide
+    pastTerms: *past
+    findings:
+      degreeLevel: *study
+      destinationCountry: *study
+      teachingLanguage: *study
+      nationality: *indonesia
+      noDeparture: *return
+      fullFunding:
+        confidence: unknown
+        gap: Compare TWD 20,000 per month with local costs excluding dormitory rent. Check fees, taxes and duration at the chosen host.
+        sources: *guideSources

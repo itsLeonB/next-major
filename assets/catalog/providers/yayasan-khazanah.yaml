@@ -1,0 +1,14 @@
+name: Yayasan Khazanah
+website: https://www.yayasankhazanah.com.my/
+country: malaysia
+description: Malaysian scholarship foundation established by Khazanah Nasional Berhad in 2006. Offers Khazanah Asia scholarships with partner companies, including historical CIMB Niaga and XL Axiata routes for Indonesians; not a University or the investment company itself.
+verification:
+  status: confirmed
+  sourceUrls:
+    - https://ditmawa.ugm.ac.id/new/wp-content/uploads/sites/1212/2014/12/QA-Khazanah-Asia-Scholarship-ID-2015.pdf
+    - https://www.yayasankhazanah.com.my/clients/asset_5D8023D9-86C9-4871-A576-2A8754316676/contentms/img/documents/publications/yk-link-bumper/yk-link-bumper-issue-2017.pdf
+    - https://jakartakita.com/2016/12/01/xl-tawarkan-beasiswa-s2-di-perguruan-tinggi-malaysia/
+  officialSourceUrls:
+    - https://ditmawa.ugm.ac.id/new/wp-content/uploads/sites/1212/2014/12/QA-Khazanah-Asia-Scholarship-ID-2015.pdf
+    - https://www.yayasankhazanah.com.my/clients/asset_5D8023D9-86C9-4871-A576-2A8754316676/contentms/img/documents/publications/yk-link-bumper/yk-link-bumper-issue-2017.pdf
+  lastCheckedAt: 2026-12-16

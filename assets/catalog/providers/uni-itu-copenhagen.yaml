@@ -1,0 +1,13 @@
+name: IT University of Copenhagen
+website: https://en.itu.dk/Programmes/MSc-Programmes/Applying-to-an-MSc-programme/Non-EU-EOES
+country: denmark
+description: Offers MSc study in Denmark and selects admitted students for state scholarships covering tuition and part of living expenses.
+university: {}
+verification:
+  status: confirmed
+  sourceUrls:
+    - https://en.itu.dk/Programmes/MSc-Programmes/Applying-to-an-MSc-programme/Non-EU-EOES
+  officialSourceUrls:
+    - https://en.itu.dk/Programmes/MSc-Programmes/Applying-to-an-MSc-programme/Non-EU-EOES
+  lastCheckedAt: 2026-12-08
+  lastVerifiedAt: 2026-12-08

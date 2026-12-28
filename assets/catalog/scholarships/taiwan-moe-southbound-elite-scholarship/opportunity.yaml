@@ -1,0 +1,53 @@
+name: Taiwan MOE New Southbound Elite Scholarship
+primaryProvider: taiwan-ministry-education
+eligibleUniversities: [uni-ror-00zdnkx70]
+levels: [S2, S3]
+destinations: [taiwan]
+website: &rules https://edu.law.moe.gov.tw/EngLawContent.aspx?id=20495
+description: Full-time teaching staff at lecturer rank or above at a recognised university or college in South or Southeast Asia can apply through a Taiwanese host. The Ministry gives priority to doctoral study. At National Tsing Hua University (NTHU), submit the scholarship application with the admission application.
+funding: The Ministry provides TWD 25,000 monthly per student. Hosts cover shortfalls. The subsidy lasts up to two years for a master’s or three for a doctorate, with a three-year total limit. NTHU lists a TWD 25,000 monthly stipend plus full tuition and credit fees.
+applicationMethod: separate-application
+verification:
+  status: unconfirmed
+  sourceUrls:
+    - *rules
+    - &nthu https://www.oga.nthu.edu.tw/TabContentView/49
+  officialSourceUrls: [*rules, *nthu]
+  lastCheckedAt: 2026-12-03
+studyOptions:
+  - id: southbound-masters
+    degreeLevel: S2
+    destinationCountry: taiwan
+    sourceUrl: *rules
+    findings: &southbound
+      degreeLevel: &study
+        confidence: confirmed
+        result: pass
+        sources: &terms [{ url: *rules, checkedAt: 2026-12-03 }]
+      destinationCountry: *study
+      nationality:
+        confidence: unknown
+        gap: The regional rule concerns employment, not citizenship. Check Indonesian access and host restrictions. The Ministry excludes Taiwanese nationals and overseas Chinese students.
+        sources: *terms
+      noPriorTies:
+        confidence: assumed
+        result: pass
+        rule: Applicants must teach full-time at an eligible institution in South or Southeast Asia.
+        assumption: An eligible teaching post in Indonesia meets the regional rule without a foreign tie.
+        gap: Check accreditation and any additional host requirements.
+        sources: *terms
+      noDeparture:
+        confidence: unknown
+        gap: Section 1 expects recipients to promote study in Taiwan after returning home. Check the signed terms before treating that expectation as a binding duty to leave.
+        sources: *terms
+      fullFunding:
+        confidence: unknown
+        gap: Check the host package and budget. At NTHU compare one monthly stipend with rent and other living costs, including any extra fees and taxes.
+        sources:
+          - { url: *rules, checkedAt: 2026-12-03 }
+          - { url: *nthu, checkedAt: 2026-12-03 }
+  - id: southbound-doctorate
+    degreeLevel: S3
+    destinationCountry: taiwan
+    sourceUrl: *rules
+    findings: *southbound

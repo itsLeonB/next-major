@@ -1,0 +1,113 @@
+name: Taylor’s Industry Nexus Scholarship
+primaryProvider: uni-ror-0498pcx51
+levels: [S2, S3]
+destinations: [malaysia]
+destinationsComplete: true
+eligibleUniversities: [uni-ror-0498pcx51]
+eligibleUniversitiesComplete: true
+website: &terms https://university.taylors.edu.my/content/dam/taylorsrevamp/university/study/scholarships-and-financial-aid/postgraduate-studies/files/brochures/taylors-scholarships-bursaries-PG-brochure-2027-v17112026.pdf
+description: For 2027 full-time research degrees, identify a joint industry project with a formal memorandum of understanding. Submit a research proposal or statement and attend an interview if shortlisted. A master’s requires a recognised bachelor’s degree with CGPA 3.00 and one accepted research output before graduation. A PhD requires two outputs.
+funding: Financial sponsorship from the industry partner supports full tuition and RM3,000 monthly for either degree. Non-financial support alone may mean only a partial waiver and partial stipend. International students pay the deposit, enrolment, visa fees and applicable service tax.
+applicationMethod: unknown
+verification:
+  status: confirmed
+  sourceUrls:
+    - *terms
+    - &costs https://university.taylors.edu.my/en/student-life/news/2026/living-the-dream-cost-guide-for-indian-students-at-taylors.html
+    - &fees https://university.taylors.edu.my/content/dam/taylorsrevamp/university/study/scholarships-and-financial-aid/fees-schedule/postgraduate-general/taylors-fees-schedule-pg-master-research-usd.pdf
+    - &admission https://university.taylors.edu.my/en/postgraduate-studies-at-taylors-university.html
+    - &course https://neogoals.com/en/universities/taylors-university/programs/master-research-in-computer-science
+  officialSourceUrls: [*terms, *costs, *fees, *admission]
+  lastCheckedAt: 2026-12-16
+studyOptions:
+  - id: research-masters-2027
+    degreeLevel: S2
+    destinationCountry: malaysia
+    studyMode: research
+    subject: Technology
+    teachingLanguage: English
+    sourceUrl: *terms
+    findings:
+      degreeLevel: &study
+        confidence: confirmed
+        result: pass
+        sources: &rules [{ url: *terms, checkedAt: 2026-12-15 }]
+      destinationCountry: *study
+      studyMode: *study
+      subject:
+        confidence: assumed
+        result: pass
+        assumption: The 2027 research fee schedule lists computer science and the brochure has no field restriction. We assume a technology project can qualify.
+        gap: Confirm a sponsored technology project under a formal industry agreement.
+        sources:
+          - { url: *terms, checkedAt: 2026-12-15 }
+          - { url: *fees, checkedAt: 2026-12-15 }
+      teachingLanguage:
+        confidence: assumed
+        result: pass
+        assumption: NeoGoals lists the research master’s in computer science in English for 2026. Taylor’s lists the field for 2027.
+        gap: Confirm English instruction for the sponsored project in 2027.
+        sources:
+          - { url: *course, checkedAt: 2026-12-15 }
+          - { url: *fees, checkedAt: 2026-12-15 }
+      nationality:
+        confidence: assumed
+        result: pass
+        countries: [indonesia]
+        assumption: Taylor’s specifies international fee coverage without a nationality restriction, so we assume Indonesians can apply.
+        gap: Check the industry partner’s citizenship rules.
+        sources: *rules
+      residence:
+        confidence: assumed
+        result: pass
+        rule: No residence condition found in the research terms.
+        assumption: We assume international applicants need no local residence because Taylor’s accepts online applications and states no such condition.
+        gap: Confirm the partner’s residence rules.
+        sources: &application
+          - { url: *terms, checkedAt: 2026-12-15 }
+          - { url: *admission, checkedAt: 2026-12-15 }
+      noPriorTies:
+        confidence: assumed
+        result: pass
+        rule: The university requires a recognised degree and a joint project, not a stated foreign qualification.
+        assumption: The published criteria list no prior ties abroad, so we assume an Indonesian degree can qualify.
+        gap: Check whether the project agreement adds prior ties.
+        sources: *rules
+      attendance:
+        confidence: assumed
+        result: pass
+        steps:
+          - { name: Research application, presence: remote }
+          - { name: Interview, presence: remote }
+        assumption: Admission starts online and Taylor’s specifies no interview location. We assume applicants can complete both steps from Indonesia.
+        gap: Confirm the scholarship process and interview format with Taylor’s and the partner.
+        sources: *application
+      noDeparture:
+        confidence: assumed
+        result: pass
+        terms: checked-silence
+        assumption: The 2027 research terms state no departure requirement. We assume graduates need not leave Malaysia. This grants no work or residence rights.
+        gap: Check the award letter and industry agreement for return obligations.
+        sources: *rules
+      fullFunding:
+        confidence: unknown
+        gap: >-
+          For a 2027 international master’s in Subang Jaya, 24 full payments would give RM72,000 gross.
+          The January 2026 estimate of RM1,800–4,000 monthly including rent gives RM43,200–96,000 over 24 months.
+          February entry adds RM8,568 upfront including RM168 enrolment tax and a potentially refundable RM3,000 deposit.
+          Confirm sponsorship, paid months, timing and stipend tax before relying on this budget.
+        sources:
+          - { url: *terms, checkedAt: 2026-12-15 }
+          - { url: *fees, checkedAt: 2026-12-15 }
+          - { url: *costs, checkedAt: 2026-12-15 }
+  - id: phd-2027
+    degreeLevel: S3
+    destinationCountry: malaysia
+    sourceUrl: *terms
+    findings:
+      degreeLevel: *study
+      destinationCountry: *study
+      fullFunding:
+        confidence: unknown
+        gap: No PhD cost comparison for this award.
+        sources: *rules
