@@ -71,11 +71,22 @@ function identity(path: string) {
 async function snapshot(revision: string, directory: string) {
   const records = new Map<string, Value>();
   const errors: string[] = [];
-  const tree = new TextDecoder('utf-8', { fatal: true }).decode(await gitBytes('ls-tree', '-r', '-z', revision, '--', catalog, ...supportPaths));
-  const entries = tree.split('\0').filter(Boolean).map(entry => {
-    const separator = entry.indexOf('\t');
-    return { path: entry.slice(separator + 1), blob: /^(?:100644|100755) blob ([a-f0-9]+)$/.exec(entry.slice(0, separator))?.[1] };
-  }).filter(({ path }) => !path.startsWith(`${catalog}/generated/`));
+  const tree = Buffer.from(await gitBytes('ls-tree', '-r', '-z', revision, '--', catalog, ...supportPaths));
+  const generated = Buffer.from(`${catalog}/generated/`);
+  const decoder = new TextDecoder('utf-8', { fatal: true });
+  const entries: { path: string; blob?: string }[] = [];
+  for (let start = 0; start < tree.length;) {
+    const end = tree.indexOf(0, start);
+    if (end < 0) throw new Error('Invalid git ls-tree response');
+    const raw = tree.subarray(start, end);
+    start = end + 1;
+    if (!raw.length) continue;
+    const separator = raw.indexOf(9);
+    if (separator < 0) throw new Error('Invalid git ls-tree response');
+    const path = raw.subarray(separator + 1);
+    if (path.subarray(0, generated.length).equals(generated)) continue;
+    entries.push({ path: decoder.decode(path), blob: /^(?:100644|100755) blob ([a-f0-9]+)$/.exec(raw.subarray(0, separator).toString('latin1'))?.[1] });
+  }
   const input = entries.filter(entry => entry.blob).map(entry => entry.blob + '\n').join('');
   const child = Bun.spawn(['git', 'cat-file', '--batch'], { stdin: new Blob([input]), stdout: 'pipe', stderr: 'pipe' });
   const stderr = new Response(child.stderr).text();

@@ -271,6 +271,17 @@ test('rejects invalid UTF-8 filenames before colliding paths can be written', ()
   expect(await Bun.file(join(output, 'report.json')).exists()).toBe(false);
 }));
 
+test('ignores generated files before decoding invalid UTF-8 filenames', () => reviewFixture(async (root, output, source) => {
+  await mkdir(join(source, 'generated'));
+  for (const byte of [0xfe, 0xff]) {
+    await writeFile(Buffer.concat([Buffer.from(source + '/generated/notes-'), Buffer.from([byte]), Buffer.from('.txt')]), 'ignored');
+  }
+  const base = await commit(root, 'Excluded generated paths');
+  expect(await review(root, base, base, output)).toMatchObject({ code: 0, stderr: '' });
+  const report = JSON.parse(await readFile(join(output, 'report.json'), 'utf8'));
+  expect(report.validation).toMatchObject({ base: { valid: true }, head: { valid: true } });
+}));
+
 test('writes each streamed blob before reading the rest and drains stderr concurrently', () => reviewFixture(async (root, output, source) => {
   await writeFile(join(source, '00-streamed.txt'), 'x'.repeat(256 * 1024));
   const base = await commit(root, 'Bounded streaming snapshot');
