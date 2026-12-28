@@ -1,3 +1,4 @@
+import { setMotionCookie } from './fixtures/motion';
 import { expect, type Page, type Request } from '@playwright/test';
 import { test, signInStudent, sql, waitForLatestSession, currentSessionId, signOutStudent } from './fixtures/clerk-mock/fixtures';
 import { decodeServerFnRequest, encodeServerFnRequest } from './fixtures/server-fn-request';
@@ -40,7 +41,7 @@ test.describe('Plan lifecycle features with mock Clerk sessions and local D1', (
       await page.getByRole('checkbox', { name: 'Compare Australia Awards Scholarships — Indonesia', exact: true }).check();
       await page.getByRole('button', { name: 'Compare (2)', exact: true }).click();
       await page.getByRole('button', { name: 'Save choices & continue', exact: true }).click();
-      await expect(page).toHaveURL(/\/plans\?/);
+      await expect(page).toHaveURL(/\/plans$/);
     }
     await expect(page.getByRole('article').filter({ hasText: 'Chevening Scholarship' })).toContainText('1/5');
     await expect(page.getByRole('button', { name: method === 'normal' ? /25 XP/ : /45 XP/ })).toBeVisible();
@@ -358,7 +359,7 @@ test.describe('Plan lifecycle features with mock Clerk sessions and local D1', (
       await expect(archive.locator('.catalog-modal-body')).toHaveScreenshot(['reference', 'lifecycle', `${width}-${lang}-archive-content.png`]);
       await archive.getByRole('button', { name: 'Archive plan', exact: true }).click();
       await expect(page.getByRole('dialog')).toHaveCount(0);
-      await expect(page).toHaveURL(/\/plans\?/);
+      await expect(page).toHaveURL(/\/plans(?:\?|$)/);
       const filters = page.getByRole('group', { name: 'Plan status' });
       await expect(filters.getByRole('button', { name: 'All', exact: true })).toBeFocused();
       await filters.getByRole('button', { name: 'Archive', exact: true }).click();
@@ -373,7 +374,8 @@ test.describe('Plan lifecycle features with mock Clerk sessions and local D1', (
       await expect(page.getByRole('button', { name: /75 XP/ })).toBeVisible();
       await expect(page.locator('.plan-confetti')).toHaveCount(0);
       expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
-      await page.goto('/plans?lang=' + lang + '&motion=off');
+      await setMotionCookie(page, 'off');
+      await page.goto('/plans?lang=' + lang + '');
       await filters.getByRole('button', { name: 'Submitted', exact: true }).click();
       expect(await page.locator('main').evaluate(element => element.getAnimations({ subtree: true }).filter(animation => animation.playState === 'running').length)).toBe(0);
     });
@@ -404,7 +406,8 @@ test.describe('Plan lifecycle features with mock Clerk sessions and local D1', (
       const style = getComputedStyle(element); return { duration: style.animationDuration, easing: style.animationTimingFunction };
     });
     expect(selection).toEqual({ duration: '0.18s', easing: 'cubic-bezier(0.2, 0.75, 0.25, 1)' });
-    await page.goto('/plans?lang=en&motion=off');
+    await setMotionCookie(page, 'off');
+    await page.goto('/plans?lang=en');
     await page.getByRole('link', { name: 'Open plan', exact: true }).click();
     await target.fill('2028-02-29');
     await expect(page.getByRole('status').filter({ hasText: 'Target updated' })).toBeVisible();

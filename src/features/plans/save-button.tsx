@@ -5,13 +5,11 @@ import { LoginDialog } from '../auth/login-dialog';
 import { usePlanAccount, usePendingFocus } from './use-plan-account';
 import { Button } from '../../components/ui/button';
 import { Icon } from '../../components/icon';
-import { Route } from '../../routes/__root';
 import { createPlan } from './plans.functions';
 import { isOpenPlan, plansQuery } from './plans.queries';
 import type { CatalogTarget } from './preparation';
 
 export function SavePlanButton({ opportunityId, kind, name, children }: CatalogTarget & { name: string; children?: ReactNode }) {
-  const search = Route.useSearch();
   const { sessionId, ready, account, refresh } = usePlanAccount();
   const navigate = useNavigate();
   const savedPlans = useQuery({ ...plansQuery(sessionId ?? ''), enabled: Boolean(sessionId && ready) });
@@ -33,9 +31,9 @@ export function SavePlanButton({ opportunityId, kind, name, children }: CatalogT
   const trigger = <Button {...appearance} disabled={!ready} aria-label={children ? undefined : 'Save ' + name} />;
   if (!sessionId) return <LoginDialog trigger={trigger}><Icon name="bookmark"/>{children}</LoginDialog>;
   return <div className="relative flex flex-col items-end">
-    <Button {...appearance} aria-label={children ? undefined : (saved ? 'Open plan ' : 'Save ') + name} disabled={mutation.isPending} onClick={event => { focus.current = event.currentTarget; if (saved) void navigate({ to: '/plans/$planId', params: { planId: saved.id }, search }); else mutation.mutate(sessionId); }}><Icon name={saved ? 'check' : 'bookmark'}/>{children && (saved ? 'Open plan' : children)}</Button>
+    <Button {...appearance} aria-label={children ? undefined : (saved ? 'Open plan ' : 'Save ') + name} disabled={mutation.isPending} onClick={event => { focus.current = event.currentTarget; if (saved) void navigate({ to: '/plans/$planId', params: { planId: saved.id } }); else mutation.mutate(sessionId); }}><Icon name={saved ? 'check' : 'bookmark'}/>{children && (saved ? 'Open plan' : children)}</Button>
     {mutation.isPending && <span role="status">{'Saving…'}</span>}
     {mutation.isError && <span role="alert" className="max-w-48 text-sm">{'Not saved. Check your connection and try again.'}</span>}
-    {mutation.isSuccess && mutation.variables === sessionId && <span role="status" className="text-sm">{'Saved. '}<Link to="/plans" search={search} className="underline">{'Open plans'}</Link></span>}
+    {mutation.isSuccess && mutation.variables === sessionId && <span role="status" className="text-sm">{'Saved. '}<Link to="/plans" className="underline">{'Open plans'}</Link></span>}
   </div>;
 }

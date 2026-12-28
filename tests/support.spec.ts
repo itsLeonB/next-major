@@ -1,3 +1,4 @@
+import { setMotionCookie } from './fixtures/motion';
 import { expect } from '@playwright/test';
 import { test } from './fixtures/public/fixtures';
 
@@ -73,7 +74,8 @@ for (const lang of ['en']) for (const width of [390,1440]) {
 }
 for (const lang of ['en']) for (const source of ['device','app','neither']) test('Support motion and feedback respect independent preferences: ' + lang + '-' + source, async ({ page }) => {
   await page.emulateMedia({ reducedMotion: source === 'device' ? 'reduce' : 'no-preference' });
-  await page.goto(`/support?lang=${lang}&motion=${source === 'app' ? 'off' : 'on'}`);
+  await setMotionCookie(page, source === 'app' ? 'off' : 'on');
+  await page.goto(`/support?lang=${lang}`);
   const choices = page.getByRole('group', { name: 'Suggested amounts', exact: true });
   const image = page.locator('.support-mascot');
   for (const [amount, meal] of [[25000,'coffee'],[15000,'noodles'],[50000,'rendang']] as const) {
@@ -103,7 +105,8 @@ for (const lang of ['en']) for (const source of ['device','app','neither']) test
 });
 for (const source of ['neither','app','device'] as const) test('Support amount presses retain source feedback and transition timing: ' + source, async ({ page }) => {
   await page.emulateMedia({ reducedMotion: source === 'device' ? 'reduce' : 'no-preference' });
-  await page.goto('/support?lang=en&motion=' + (source === 'app' ? 'off' : 'on'));
+  await setMotionCookie(page, source === 'app' ? 'off' : 'on');
+  await page.goto('/support?lang=en');
   const button = page.getByRole('group', { name: 'Suggested amounts', exact: true }).getByRole('button', { name: /25.000/ });
   await button.hover(); await page.mouse.down();
   const expected = presses[source];
@@ -117,9 +120,9 @@ for (const source of ['neither','app','device'] as const) test('Support amount p
 });
 for (const width of [390,1440]) test('public navigation keeps Support and applies motion without guest writes: ' + width, async ({ page }) => {
   await page.setViewportSize({ width, height: 900 });
-  await page.goto('/?lang=en&motion=on');
+  await page.goto('/?lang=en');
   await page.getByRole('link', { name: 'Support', exact: false }).filter({ visible: true }).click();
-  await expect(page).toHaveURL(/\/support\?/);
+  await expect(page).toHaveURL(/\/support$/);
   await expect(page.getByRole('link', { name: 'Support', exact: false }).filter({ visible: true })).toHaveAttribute('aria-current','page');
   await page.getByRole('button', { name: 'Account menu', exact: true }).click();
   await page.getByRole('button', { name: 'Reduce motion', exact: true }).click();

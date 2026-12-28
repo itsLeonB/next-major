@@ -5,7 +5,6 @@ import { ApplicationDates } from './application-dates';
 import { VerificationSources } from './verification-sources';
 import { useQuery } from '@tanstack/react-query';
 import { Link } from '@tanstack/react-router';
-import { Route as RootRoute } from '../../routes/__root';
 import { DialogContent, DialogHeader, DialogTitle, DialogDescription, DialogClose } from '../../components/ui/dialog';
 import { Button } from '../../components/ui/button';
 import { Badge } from '../../components/ui/badge';
@@ -44,7 +43,6 @@ function QueryFeedback({ error, retry }: { error: boolean; retry: () => void }) 
 export function OpportunityDetail({ id, match, finalFocus, onCalendar }: { id: string; match?: import('./study-match').StudyMatch;  finalFocus: RefObject<HTMLElement | null>; onCalendar?: () => void }) {
   const { sessionId } = useStudent();
   const goals = useQuery({ ...goalsQuery(sessionId ?? ''), enabled: Boolean(sessionId) });
-  const { motion } = RootRoute.useSearch();
   const query = useQuery(opportunityQuery(id));
   const p = query.isError ? undefined : query.data;
   const country = match ? countryNames([match.destinationCountry]) : p?.country;
@@ -91,7 +89,7 @@ export function OpportunityDetail({ id, match, finalFocus, onCalendar }: { id: s
           <VerificationSources value={provider.verification} label={provider.name}/>
         </li>)}</ul>
       </section>}
-      {p.type === 'scholarship' && <section className={sectionClass}><h3>{'View scholarship dates'}</h3><p>{p.catalog ? 'Check the Calendar for listed dates and your personal targets. A missing date does not mean applications are closed.' : 'Confirmed official dates, 2026 references, and your personal targets are available in the calendar.'}</p><Link to="/calendar" search={{ motion, opportunity: id }} onClick={onCalendar} className="mt-3 inline-flex min-h-11 items-center justify-center gap-2 rounded-[9px] border border-[#baaa9e] bg-[#fffdfa] px-4 py-[10px] text-[14px] font-semibold text-[#5d5149] no-underline shadow-control hover:bg-[#f4eee7]"><Icon name="calendar"/>{'Open scholarship calendar'}</Link></section>}
+      {p.type === 'scholarship' && <section className={sectionClass}><h3>{'View scholarship dates'}</h3><p>{p.catalog ? 'Check the Calendar for listed dates and your personal targets. A missing date does not mean applications are closed.' : 'Confirmed official dates, 2026 references, and your personal targets are available in the calendar.'}</p><Link to="/calendar" search={{ opportunity: id }} onClick={onCalendar} className="mt-3 inline-flex min-h-11 items-center justify-center gap-2 rounded-[9px] border border-[#baaa9e] bg-[#fffdfa] px-4 py-[10px] text-[14px] font-semibold text-[#5d5149] no-underline shadow-control hover:bg-[#f4eee7]"><Icon name="calendar"/>{'Open scholarship calendar'}</Link></section>}
       {p.note && <Alert role={undefined} className={cn(infoClass, 'mt-[18px] border-[#edd1b0] bg-[#fff3e4] text-[#795235]')}><Icon name="info"/><p>{p.note}</p></Alert>}
     </>}
   </CatalogModal>;
@@ -146,8 +144,7 @@ export function RoundDetails({ rounds, calendar = false }: { rounds?: Applicatio
 }
 
 function RelatedLinks({ records, onNavigate }: { records: { id: string; name: string }[]; onNavigate?: () => void }) {
-  const { motion } = RootRoute.useSearch();
-  return <ul>{records.map(record => <li key={record.id}><Link to="/explore" search={{ ...catalogSearch.parse({ detail: record.id }), motion }} onClick={onNavigate} className="inline-flex min-h-11 items-center text-primary underline underline-offset-4">{record.name}</Link></li>)}</ul>;
+  return <ul>{records.map(record => <li key={record.id}><Link to="/explore" search={catalogSearch.parse({ detail: record.id })} onClick={onNavigate} className="inline-flex min-h-11 items-center text-primary underline underline-offset-4">{record.name}</Link></li>)}</ul>;
 }
 export function ComparisonDetail({ ids, finalFocus }: { ids: string[];  finalFocus: RefObject<HTMLElement | null> }) {
   const { sessionId } = useStudent();

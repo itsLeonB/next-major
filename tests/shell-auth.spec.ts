@@ -1,3 +1,4 @@
+import { setMotionCookie } from './fixtures/motion';
 import { expect } from '@playwright/test';
 import { test, signInStudent } from './fixtures/clerk-mock/fixtures';
 
@@ -5,7 +6,8 @@ for (const lang of ['en'] as const) for (const width of [390,1440]) {
   test(`signed-in navigation, Guide and account-menu keyboard focus: ${width}-${lang}`, async ({ page,studentA }) => {
     await page.setViewportSize({ width,height: 900 });
     await page.emulateMedia({ reducedMotion: 'reduce' });
-    await signInStudent(page,studentA,lang,`/?lang=${lang}&motion=off`);
+    await setMotionCookie(page, 'off');
+    await signInStudent(page,studentA,lang,`/?lang=${lang}`);
     const account = page.getByRole('button',{ name: 'Account menu',exact: true });
     await expect(page.getByRole('link',{ name: 'My plans',exact: true })).toBeVisible();
     const guide = page.getByRole('button',{ name: 'Guide',exact: true }).filter({ visible: true });

@@ -1,3 +1,4 @@
+import { setMotionCookie } from './fixtures/motion';
 import type { Page, Request } from '@playwright/test';
 import { expect } from '@playwright/test';
 import { watchListMove } from './fixtures/list-motion';
@@ -112,7 +113,8 @@ test.describe('private Calendar: mock Clerk sessions and local D1', () => {
       await page.getByRole('region',{ name: /^My personal tasks\b/ }).getByRole('button',{ name: 'Add task',exact: true }).click();
       const dialog = page.getByRole('dialog'); await dialog.getByRole('textbox',{ name: 'Task title' }).fill('Education fair'); await dialog.getByLabel('Due date · optional',{ exact: true }).fill('2026-07-14'); await dialog.getByRole('combobox').selectOption({ label: 'Japanese Government (MEXT) Scholarship' }); await dialog.getByRole('button',{ name: 'Save task',exact: true }).click(); await expect(dialog).toHaveCount(0);
     } else { await page.goto('/calendar?lang=en&year=2026&month=7'); await add(page,'Education fair',{ linked: true }); }
-    await page.goto('/calendar?lang=en&motion=off&year=2026&month=7&day=2026-07-14&kind=personal&country=japan&saved=true&opportunity=mext&q=');
+    await setMotionCookie(page, 'off');
+    await page.goto('/calendar?lang=en&year=2026&month=7&day=2026-07-14&kind=personal&country=japan&saved=true&opportunity=mext&q=');
     const originalURL = page.url();
     await eventCard(page).getByRole('button',{ name: isTask ? 'Edit task' : 'Edit event',exact: true }).click();
     const dialog = page.getByRole('dialog');
@@ -452,7 +454,8 @@ test.describe('private Calendar: mock Clerk sessions and local D1', () => {
     await page.setViewportSize({ width: 1440, height: 1800 });
     await page.emulateMedia({ reducedMotion: mode === 'device-off' ? 'reduce' : 'no-preference' });
     await login(page,studentA!); await add(page); await add(page,'Study session',{ date: '2026-07-20',endDate: '',location: '',notes: '',url: '' });
-    await page.goto('/calendar?lang=en&year=2026&month=7&motion=' + (mode === 'app-off' ? 'off' : 'on'));
+    await setMotionCookie(page, mode === 'app-off' ? 'off' : 'on');
+    await page.goto('/calendar?lang=en&year=2026&month=7');
     const personalButton = page.getByRole('button',{ name: 'Personal',exact: true }); await personalButton.click(); await expect(personalButton).toBeFocused();
     await expect(eventCard(page,'Study session')).toHaveCount(1);
     const checkMove = await watchListMove(eventCard(page,'Study session'));

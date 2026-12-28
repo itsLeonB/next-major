@@ -1,3 +1,4 @@
+import { setMotionCookie } from './fixtures/motion';
 import type { Page, Request } from '@playwright/test';
 import { expect } from '@playwright/test';
 import { test, signInStudent, currentSessionId, signOutStudent as signOut } from './fixtures/clerk-mock/fixtures';
@@ -15,17 +16,20 @@ test.describe('mock Clerk study goals with local D1', () => {
     await expect(page.getByRole('link', { name: link, exact: true })).toBeVisible();
   }
   test('first mock Clerk login and reload ignore obsolete language choices and retain motion', async ({ page, studentA }) => {
-    await signInStudent(page, studentA, 'en', '/explore?lang=id&motion=off');
+    await setMotionCookie(page, 'off');
+    await signInStudent(page, studentA, 'en', '/explore?lang=id');
     await page.getByRole('link', { name: 'My plans', exact: true }).click();
     await expect(page.locator('html')).toHaveAttribute('lang', 'en');
     await expect(page.locator('body')).toHaveAttribute('data-motion', 'off');
     await page.reload();
     await expect(page.locator('html')).toHaveAttribute('lang', 'en');
-    await page.goto('/settings?lang=id&motion=off');
+    await setMotionCookie(page, 'off');
+    await page.goto('/settings?lang=id');
     await expect(page.getByRole('checkbox', { name: /^Reduce motion\b/ })).toBeChecked();
     await page.getByRole('button', { name: 'Save preferences', exact: true }).click();
     await expect(page.getByRole('status').filter({ hasText: 'Preferences saved on the server.' })).toBeVisible();
-    await page.goto('/settings?lang=id&motion=on');
+    await setMotionCookie(page, 'on');
+    await page.goto('/settings?lang=id');
     await expect(page.locator('html')).toHaveAttribute('lang', 'en');
     await expect(page.locator('body')).toHaveAttribute('data-motion', 'off');
   });
@@ -118,7 +122,8 @@ test.describe('mock Clerk study goals with local D1', () => {
   test('signed-in Home keeps the saved journey while public Catalog stalls, fails, and recovers', async ({ page, studentA }) => {
     await login(page, studentA); await fillProfile(page);
     await page.getByRole('button', { name: 'Save profile', exact: true }).click(); await confirmed(page);
-    await page.goto('/explore?motion=off');
+    await setMotionCookie(page, 'off');
+    await page.goto('/explore');
     await page.getByRole('button', { name: 'Save Chevening Scholarship', exact: true }).click();
     await expect(page.getByRole('status').filter({ hasText: 'Saved.' })).toBeVisible();
     let release!: () => void;
@@ -159,7 +164,8 @@ test.describe('mock Clerk study goals with local D1', () => {
   test('Home does not replace a failed private journey with public empty progress', async ({ page, studentA }) => {
     await login(page, studentA);
     await page.route('**/_serverFn/**', route => route.abort('failed'));
-    await page.goto('/?motion=off');
+    await setMotionCookie(page, 'off');
+    await page.goto('/');
     await expect(page.getByRole('alert').filter({ hasText: 'Could not load your journey.' })).toBeVisible();
     await expect(page.getByRole('region', { name: 'Journey passport', exact: true })).toHaveCount(0);
   });

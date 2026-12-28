@@ -1,7 +1,6 @@
 import { Badge } from '../../components/ui/badge';
 import type { MouseEvent } from 'react';
 import { Link } from '@tanstack/react-router';
-import { Route } from '../../routes/__root';
 import { Button, buttonVariants } from '../../components/ui/button';
 import { Icon } from '../../components/icon';
 import { cn } from '../../lib/utils';
@@ -9,13 +8,12 @@ import { formatDate, status } from './calendar-model';
 import type { PersonalDate } from './private-calendar';
 
 export function PersonalDateCard({ event, today, onEdit, onRemove, download }: { event: PersonalDate; today: string; onEdit: (element: HTMLElement) => void; onRemove: (element: HTMLElement) => void; download: React.ReactNode }) {
-  const search = Route.useSearch();
   const state = status(event,today), isEvent = event.subtype === 'event', isTask = event.subtype === 'task';
   const label = isEvent ? 'Personal event' : isTask ? 'Personal task' : 'Personal target';
   const stateLabel = state === 'past' ? 'Past event' : state === 'overdue' ? 'Past your due date' : state === 'today' ? 'Today' : 'Scheduled';
   const title = isEvent || isTask ? event.title : event.plan?.source.name || event.title;
   const date = event.start === event.end ? formatDate(event.start) : `${formatDate(event.start)} – ${formatDate(event.end)}`;
-  const planLink = (children: React.ReactNode, className: string) => event.plan ? <Link to="/plans/$planId" params={{ planId: event.plan.id }} search={search} className={className}>{children}</Link> : children;
+  const planLink = (children: React.ReactNode, className: string) => event.plan ? <Link to="/plans/$planId" params={{ planId: event.plan.id }} className={className}>{children}</Link> : children;
   const edit = (action: MouseEvent<HTMLButtonElement>) => onEdit(action.currentTarget);
   return <article aria-label={title} data-calendar-event={event.id} className="calendar-record motion-element min-w-0 rounded-[14px] border border-white/[.94] bg-card bg-[linear-gradient(135deg,rgba(255,255,255,.7),rgba(255,255,255,0)_72%)] p-[21px] [box-shadow:var(--shadow-card)] backdrop-blur-[10px] backdrop-saturate-[104%] [@media(width<=760px)]:backdrop-blur-[6px] [@media(width<=600px)]:p-[18px]">
     <div className="mb-[14px] flex min-w-0 flex-wrap items-center justify-between gap-[10px]"><span className="grid size-[42px] shrink-0 place-items-center rounded-[11px] bg-[#fff0e6] text-[#9b3515] [&>.icon]:size-[22px]" aria-hidden="true"><Icon name={isTask ? 'document' : isEvent ? 'calendar' : 'flag'}/></span><Badge className={cn('inline-flex max-w-full items-center gap-[5px] rounded-[5px] px-2 py-1 text-[14px] leading-[1.5] font-semibold',state === 'overdue' ? 'bg-[#fff0e6] text-[#9b3515]' : 'bg-[#f4eee7] text-[#5d5149]')}>{label} · {stateLabel}</Badge></div>

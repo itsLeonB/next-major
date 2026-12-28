@@ -1,11 +1,14 @@
+import { setMotionCookie } from './fixtures/motion';
 import { expect } from '@playwright/test';
 import { test, signInStudent } from './fixtures/clerk-mock/fixtures';
 
 test.use({ trace: 'off' });
 test.describe('mock Clerk Support preferences', () => {
   for (const lang of ['en'] as const) test(`failed motion save keeps choices and Support changes only after retry: ${lang}`, async ({ page, studentA }) => {
-    await signInStudent(page,studentA,lang,`/support?lang=${lang}&motion=on`);
-    await page.goto(`/settings?lang=${lang}&motion=on`);
+    await setMotionCookie(page, 'on');
+    await signInStudent(page,studentA,lang,`/support?lang=${lang}`);
+    await setMotionCookie(page, 'on');
+    await page.goto(`/settings?lang=${lang}`);
     const motion = page.getByRole('checkbox',{ name: /^Reduce motion\b/ });
     await motion.check();
     await page.route('**/_serverFn/**',route => route.request().method() === 'POST' && route.request().postData()?.includes('reducedMotion') ? route.abort('failed') : route.continue());
@@ -17,7 +20,8 @@ test.describe('mock Clerk Support preferences', () => {
     await page.unroute('**/_serverFn/**');
     await save.click();
     await expect(page.getByRole('status').filter({ hasText: 'Preferences saved on the server.' })).toBeVisible();
-    await page.goto(`/support?lang=${lang}&motion=on`);
+    await setMotionCookie(page, 'on');
+    await page.goto(`/support?lang=${lang}`);
     await expect(page.locator('body')).toHaveAttribute('data-motion','off');
     await page.reload();
     await expect(page.locator('body')).toHaveAttribute('data-motion','off');
@@ -30,7 +34,8 @@ test.describe('mock Clerk Support preferences', () => {
     await page.getByRole('checkbox', { name: /^Reduce motion\b/ }).check();
     await page.getByRole('button', { name: /Save preferences/ }).click();
     await expect(page.getByRole('status').filter({ hasText: 'Preferences saved on the server.' })).toBeVisible();
-    await page.goto('/support?lang=en&motion=on');
+    await setMotionCookie(page, 'on');
+    await page.goto('/support?lang=en');
     await expect(page.locator('body')).toHaveAttribute('data-motion','off');
     await page.reload();
     await expect(page.locator('body')).toHaveAttribute('data-motion','off');

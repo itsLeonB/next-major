@@ -1,3 +1,4 @@
+import { useMotion } from '../../lib/motion';
 import { Empty } from '../../components/ui/empty';
 import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { useQuery, useQueryErrorResetBoundary, useSuspenseQuery } from '@tanstack/react-query';
@@ -47,7 +48,8 @@ type CalendarData = Awaited<ReturnType<typeof import('./calendar.functions').get
 type PrivateData = { sessionId: string; plans: Awaited<ReturnType<typeof import('../plans/plans.functions').getPlans>>; tasks: import('../tasks/tasks.queries').Task[]; events: PersonalEvent[]; pending: boolean; error: boolean; retry: () => void };
 function CalendarView({ data, privateData }: { data: CalendarData; privateData?: PrivateData }) {
   const search = Route.useSearch(), navigate = Route.useNavigate();
-  const { motion, q, country, kind, saved, day: routeDay, opportunity } = search;
+  const motion = useMotion();
+  const { q, country, kind, saved, day: routeDay, opportunity } = search;
   const { account } = usePlanAccount();
   const personal = personalDates(privateData?.plans ?? [], privateData?.tasks ?? [], privateData?.events ?? []);
   const [editor, setEditor] = useState<{ id: string; event?: PersonalEvent; date: string } | null>(null);

@@ -1,3 +1,4 @@
+import { setMotionCookie } from './fixtures/motion';
 import { expect } from '@playwright/test';
 import { test } from './fixtures/public/fixtures';
 
@@ -6,7 +7,8 @@ for (const lang of ['en']) {
     test(`login and Plans responsive/focus/motion: ${lang}-${width}-${reduced}`, async ({ page }, info) => {
       await page.setViewportSize({ width, height: 900 });
       await page.emulateMedia({ reducedMotion: reduced === 'device' ? 'reduce' : 'no-preference' });
-      await page.goto(`/plans?lang=${lang}&motion=${reduced === 'app' ? 'off' : 'on'}`);
+      await setMotionCookie(page, reduced === 'app' ? 'off' : 'on');
+      await page.goto(`/plans?lang=${lang}`);
       const login = page.getByRole('button', { name: 'Sign in', exact: true });
       await login.focus(); await page.keyboard.press('Enter');
       const dialog = page.getByRole('dialog');

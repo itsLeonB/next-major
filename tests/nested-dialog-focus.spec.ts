@@ -1,3 +1,4 @@
+import { setMotionCookie } from './fixtures/motion';
 import { expect } from '@playwright/test';
 import { catalogReady, test } from './fixtures/public/fixtures';
 
@@ -30,7 +31,8 @@ for (const lang of ['en'] as const) {
       test(`nested login returns focus without closing its parent: ${lang}-${motion}-${opening}`, async ({ page }) => {
         await page.emulateMedia({ reducedMotion: motion === 'device' ? 'reduce' : 'no-preference' });
         await page.clock.install();
-        await page.goto(`/explore?lang=${lang}&motion=${motion === 'app' ? 'off' : 'on'}`);
+        await setMotionCookie(page, motion === 'app' ? 'off' : 'on');
+        await page.goto(`/explore?lang=${lang}`);
         await catalogReady(page);
         const detailTrigger = page.getByRole('article', { name: 'ADB–Japan Scholarship Program', exact: true }).getByRole('button', { name: 'View details', exact: true });
         await detailTrigger.click();

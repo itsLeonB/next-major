@@ -1,10 +1,10 @@
+import { useMotion } from '../lib/motion';
 import { useEffect, useState } from 'react';
-import { Route } from '../routes/__root';
 import { Icon } from './icon';
 import { Button } from './ui/button';
 
 export function BackToTop({ focusTarget, className }: { focusTarget?: React.RefObject<HTMLElement | null>; className: string }) {
-  const { motion } = Route.useSearch();
+  const motion = useMotion();
   const [scrolled, setScrolled] = useState(false);
   useEffect(() => {
     const update = () => setScrolled(window.scrollY >= 360);

@@ -1,3 +1,4 @@
+import { setMotionCookie } from './fixtures/motion';
 import { expect, type Locator, type Page } from '@playwright/test';
 import { catalogReady, test } from './fixtures/public/fixtures';
 
@@ -16,7 +17,8 @@ for (const lang of ['en'] as const) {
   for (const motion of ['on', 'app', 'device'] as const) {
     test(`nested login Close and outside dismissal leave the parent open: ${lang}-${motion}`, async ({ page }) => {
       await page.emulateMedia({ reducedMotion: motion === 'device' ? 'reduce' : 'no-preference' });
-      await page.goto(`/explore?lang=${lang}&motion=${motion === 'app' ? 'off' : 'on'}`);
+      await setMotionCookie(page, motion === 'app' ? 'off' : 'on');
+      await page.goto(`/explore?lang=${lang}`);
       await catalogReady(page);
       const opener = page.getByRole('article', { name: 'ADB–Japan Scholarship Program', exact: true }).getByRole('button', { name: 'View details', exact: true });
       await opener.click();
@@ -51,7 +53,8 @@ for (const lang of ['en'] as const) {
     test(`early comparison login respects another focus owner: ${lang}-${motion}`, async ({ page }) => {
       await page.emulateMedia({ reducedMotion: motion === 'device' ? 'reduce' : 'no-preference' });
       await page.clock.install();
-      await page.goto(`/explore?lang=${lang}&motion=${motion === 'app' ? 'off' : 'on'}`);
+      await setMotionCookie(page, motion === 'app' ? 'off' : 'on');
+      await page.goto(`/explore?lang=${lang}`);
       await catalogReady(page);
       await page.getByRole('article').nth(0).getByRole('checkbox').check();
       await page.getByRole('article').nth(1).getByRole('checkbox').check();
@@ -81,7 +84,8 @@ for (const lang of ['en'] as const) {
       test(`nested login isolates its parent before the first frame: ${lang}-${motion}-${direction}`, async ({ page }, info) => {
         await page.emulateMedia({ reducedMotion: motion === 'device' ? 'reduce' : 'no-preference' });
         await page.clock.install();
-        await page.goto(`/explore?lang=${lang}&motion=${motion === 'app' ? 'off' : 'on'}`);
+        await setMotionCookie(page, motion === 'app' ? 'off' : 'on');
+        await page.goto(`/explore?lang=${lang}`);
         await catalogReady(page);
         const opener = page.getByRole('article', { name: 'ADB–Japan Scholarship Program', exact: true }).getByRole('button', { name: 'View details', exact: true });
         await opener.click();
