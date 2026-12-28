@@ -1,12 +1,12 @@
 import { expect } from '@playwright/test';
-import { test } from './fixtures/public/fixtures';
+import { chooseDestination, test } from './fixtures/public/fixtures';
 
 test('only one compatible Route and Round can confirm a match despite an unrelated gap', async ({ page }) => {
   await page.goto('/explore?q=Scope&degree=S2&country=singapore');
   const award = page.getByRole('article', { name: 'Scope Award' });
   await expect(page.getByRole('status')).toHaveText('0 opportunities');
   await page.getByRole('button', { name: 'Filters', exact: true }).click();
-  await page.getByLabel('Destination', { exact: true }).selectOption('uk');
+  await chooseDestination(page, 'United Kingdom');
   await page.getByRole('button', { name: 'Apply filters' }).click();
   await expect(award).toContainText('Confirmed Match');
   await award.getByRole('button', { name: 'View details' }).click();

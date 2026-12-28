@@ -170,8 +170,9 @@ for (const viewport of viewports) {
         expect(bounds.x + bounds.width).toBeLessThanOrEqual(groupBox.x + groupBox.width - 4.9);
       }
       const status = await box(page.getByRole('status'));
-      if (compact) expect(status.y).toBeGreaterThanOrEqual(groupBox.y + groupBox.height + 12);
-      else expect(status.x).toBeGreaterThanOrEqual(groupBox.x + groupBox.width + 12);
+      // The count and Sort wrap below the type buttons when they do not fit beside them.
+      const below = status.y >= groupBox.y + groupBox.height + 12;
+      expect(below || (!compact && status.x >= groupBox.x + groupBox.width + 12)).toBe(true);
     });
   }
 }

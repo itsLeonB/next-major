@@ -71,6 +71,13 @@ Whether applications are upcoming, open, closed, or of unknown status.
 **Verification Status**:
 Whether official sources confirm a record’s facts, leave them unconfirmed, or disagree. This says nothing about how recently someone checked the record.
 
+**Apply From**:
+The country where a **Student** lives when they apply. It is separate from citizenship.
+_Avoid_: Residence country, home country
+
+**Prior Foreign Ties**:
+An earlier link to a country other than Indonesia that an **Opportunity** requires, such as citizenship, a degree, or residence there.
+
 ## Planning
 
 **Planner**:

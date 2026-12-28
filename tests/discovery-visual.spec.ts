@@ -1,5 +1,5 @@
 import { expect } from '@playwright/test';
-import { test } from './fixtures/public/fixtures';
+import { chooseDestination, test } from './fixtures/public/fixtures';
 import { listings, japanMasters } from './fixtures/public/catalog';
 
 for (const [size, viewport] of Object.entries({ desktop: { width: 1440, height: 900 }, mobile: { width: 390, height: 844 } })) {
@@ -28,10 +28,10 @@ for (const [size, viewport] of Object.entries({ desktop: { width: 1440, height: 
       await expect(page.getByRole('article', { name: 'Chevening Scholarship', exact: true })).toContainText('Study destinations: United Kingdom');
       await capture('initial');
       await page.getByRole('button', { name: 'Filters', exact: true }).click(); await capture('filters');
-      await page.getByLabel('Destination', { exact: true }).selectOption('japan');
+      await chooseDestination(page, 'Japan');
       await page.getByLabel('Degree level', { exact: true }).selectOption('S2');
-      await page.getByLabel('Sort results', { exact: true }).selectOption('qs');
       await page.getByRole('button', { name: 'Apply filters', exact: true }).click();
+      await page.getByLabel('Sort results', { exact: true }).selectOption('qs');
       await expect(page.getByRole('form')).not.toBeVisible();
       await expect(page.getByRole('status')).toHaveText(`${japanMasters.length} opportunities`); await capture('filtered');
       await page.getByRole('button', { name: 'Clear all', exact: true }).click();

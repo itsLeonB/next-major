@@ -43,3 +43,7 @@ export const test = base.extend<{ managedPublication: typeof publish; resetPriva
     finally { await publish('restore'); }
   },
 });
+export async function chooseDestination(page: Page, name: string) {
+  await page.getByRole('combobox', { name: 'Destination', exact: true }).fill(name);
+  await page.getByRole('option', { name, exact: true }).click();
+}

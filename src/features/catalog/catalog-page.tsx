@@ -23,7 +23,8 @@ import { Icon } from '../../components/icon';
 import { Footer } from '../../components/footer';
 import { Input } from '../../components/ui/input';
 import { ToastProvider, ToastPortal, ToastViewport, Toast, ToastTitle, useToastManager } from '../../components/ui/toast';
-import { Field, FieldGroup } from '../../components/ui/field';
+import { Field } from '../../components/ui/field';
+import { DestinationPicker, InfoTip } from './filter-controls';
 import { ToggleGroup, ToggleGroupItem } from '../../components/ui/toggle-group';
 import { LoginDialog } from '../auth/login-dialog';
 import { useStudent } from '../auth/auth-provider';
@@ -32,6 +33,7 @@ import { degreeName, emptyProfile, preferenceReasons } from '../goals/goals';
 import { PrivateOpportunityDialog } from '../private-opportunities/private-opportunity-dialog';
 
 const labelClass = 'mb-[7px] block text-[14px] font-[650]';
+const filterGrid = 'grid grid-cols-4 items-end gap-x-[14px] gap-y-4 [@media(width<=1100px)]:grid-cols-2 [@media(width<=540px)]:grid-cols-1';
 const selectClass = 'h-[48.8px] min-h-[46px] w-full min-w-0 max-w-full rounded-xl border border-[#a09184] bg-white px-3 py-[11px] text-[16px] leading-[1.55]';
 
 export function CatalogPage() {
@@ -47,8 +49,8 @@ export function CatalogPage() {
   const destinations = type === 'scholarship' ? Object.entries(countries).map(([id, c]) => ({ id, name: c.en })) : data.countries;
   const [query, setQuery] = useState(q);
   const [filtersOpen, setFiltersOpen] = useState(false);
-  const [choices, setChoices] = useState({ country, degree, sort, likely, ...study });
-  const countrySelect = useRef<HTMLSelectElement>(null);
+  const [choices, setChoices] = useState({ country, degree, likely, ...study });
+  const countryInput = useRef<HTMLInputElement>(null);
   const changeChoice = (key: keyof typeof choices, value: string) => setChoices(catalogSearch.parse({ ...choices, [key]: value }));
   const [detailID, setDetailID] = useState<string | null>(detail ?? null);
   const [destinationsOpen, setDestinationsOpen] = useState(false);
@@ -115,10 +117,13 @@ export function CatalogPage() {
     degree && { key: 'degree', label: degreeName(degree), remove: { degree: '' as const } },
     ...studyKeys.map(key => study[key] && { key, label: studyFilters[key].values.get(study[key]) ?? study[key], remove: { [key]: '' } }),
   ].filter(item => !!item);
-  const destinationOptions = filtersOpen && <>
-    <optgroup label="Regions">{[...regions].map(([id, label]) => <option key={id} value={id}>{label}</option>)}</optgroup>
-    <optgroup label="Countries and territories">{[...destinations].sort((a,b) => a.name.localeCompare(b.name, 'en-GB')).map(c => <option key={c.id} value={c.id}>{c.name}</option>)}</optgroup>
-  </>;
+  const regionList = [...regions].map(([id, name]) => ({ id, name }));
+  const requirements = [
+    { key: 'noPriorTies', show: true, label: 'Exclude required prior foreign ties', info: 'Hide opportunities that need an earlier link to another country, such as citizenship, a degree or residence there.' },
+    { key: 'noDeparture', show: type === 'scholarship', label: noDepartureLabel, info: 'Hide scholarships that make you leave the host country after you finish.' },
+    { key: 'fullFunding', show: true, label: 'Full Funding', info: 'Show only awards that cover tuition, housing and normal living costs without your own money.' },
+    { key: 'likely', show: true, label: 'Include Likely Matches', info: 'Also show options that match only if some stated assumptions hold. We label each assumption.' },
+  ] as const;
   const compare = (id: string) => {
     if (!comparing.includes(id) && comparing.length === 3) { setLimitMessage('Choose up to 3 opportunities to keep the comparison clear.'); return; }
     const next = comparing.includes(id) ? comparing.filter(value => value !== id) : [...comparing, id];
@@ -130,55 +135,49 @@ export function CatalogPage() {
     <section className="mb-[18px]" aria-label={'Search and filters'}>
       <div className="grid grid-cols-[minmax(0,1fr)_auto] items-end gap-2">
         <div><label htmlFor="search" className={labelClass}>{'Search opportunities'}</label><div className="flex h-12 min-w-0 items-center gap-[10px] rounded-xl border border-[#a09184] bg-card bg-[linear-gradient(110deg,#ffffffb3,#ffffff00)] px-3 shadow-control [&>svg]:text-muted-foreground focus-within:outline-3 focus-within:outline-ring focus-within:outline-offset-2"><Icon name="search"/><Input ref={searchInput} id="search" name="q" type="search" autoComplete="off" maxLength={250} value={query} onChange={event => { setQuery(event.target.value); void update({ q: event.target.value, page: 1 }); }} placeholder={'Scholarship, university, or destination'} /></div></div>
-        <Button ref={filterButton} variant="outline" aria-expanded={filtersOpen} aria-controls="catalogFilterForm" onClick={() => { rememberRows(); setChoices({ country, degree, sort, likely, ...study }); setFiltersOpen(!filtersOpen); }} className="h-12 py-[10px] [@media(width<=540px)]:gap-[6px] [@media(width<=540px)]:[&_svg]:size-[18px]"><Icon name="filter"/>{'Filters'}{applied.length > 0 && <span aria-hidden="true" className="rounded-[5px] bg-muted px-[6px] text-[12px] [@media(width<=360px)]:hidden">{applied.length}</span>}</Button>
+        <Button ref={filterButton} variant="outline" aria-expanded={filtersOpen} aria-controls="catalogFilterForm" onClick={() => { rememberRows(); setChoices({ country, degree, likely, ...study }); setFiltersOpen(!filtersOpen); }} className="h-12 py-[10px] [@media(width<=540px)]:gap-[6px] [@media(width<=540px)]:[&_svg]:size-[18px]"><Icon name="filter"/>{'Filters'}{applied.length > 0 && <span aria-hidden="true" className="rounded-[5px] bg-muted px-[6px] text-[12px] [@media(width<=360px)]:hidden">{applied.length}</span>}</Button>
       </div>
-      {filtersOpen && <form id="catalogFilterForm" key={[country, degree, sort].join('|')} aria-label={'Opportunity filters'} className="motion-element mt-[14px] grid grid-cols-3 items-end gap-[14px] rounded-2xl border border-white/[.94] bg-card bg-[linear-gradient(110deg,#ffffffb3,transparent)] p-4 shadow-control backdrop-blur-[12px] backdrop-saturate-[104%] motion-safe:animate-reveal [@media(width<=760px)]:grid-cols-1 [@media(width<=540px)]:gap-[13px] [@media(width<=540px)]:p-[14px]" onSubmit={event => {
+      {filtersOpen && <form id="catalogFilterForm" key={[country, degree].join('|')} aria-label={'Opportunity filters'} className="motion-element mt-[14px] flex flex-col gap-5 rounded-2xl border border-white/[.94] bg-card bg-[linear-gradient(110deg,#ffffffb3,transparent)] p-5 shadow-control backdrop-blur-[12px] backdrop-saturate-[104%] motion-safe:animate-reveal [@media(width<=540px)]:gap-4 [@media(width<=540px)]:p-[14px]" onSubmit={event => {
         event.preventDefault();
-        setFiltersOpen(false); void update({ country: choices.country, degree: choices.degree, sort: choices.sort, likely: choices.likely, ...studySearch.parse(choices), page: 1 }).then(() => { filterButton.current?.focus(); setAnnouncement('Filters applied.'); setToastMessage('Filters applied.'); setLimitMessage(''); });
-      }}><FieldGroup className="contents">
-        <Field className="block min-w-0"><label className={labelClass} htmlFor="countryFilter">Destination</label>
-          <select id="countryFilter" ref={countrySelect} name="country" value={choices.country} onChange={event => {
-            const country = event.target.value;
-            setChoices({ ...choices, country, moreCountries: country ? choices.moreCountries.filter(id => id !== country) : [] });
-          }} className={selectClass}><option value="">All destinations</option>{destinationOptions}</select>
-        </Field>
-        {type === 'scholarship' && choices.country && <Field className="block min-w-0">
-          <label className={labelClass} htmlFor="moreCountries">Add destination</label>
-          <select id="moreCountries" className={selectClass} value="" onChange={event => {
-            const id = event.target.value;
-            if (id && id !== choices.country && !choices.moreCountries.includes(id)) setChoices({ ...choices, moreCountries: [...choices.moreCountries, id] });
-          }}><option value="">Another country or region</option>{destinationOptions}</select>
-          {choices.moreCountries.map(id => <Button key={id} variant="ghost" type="button" onClick={() => setChoices({ ...choices, moreCountries: choices.moreCountries.filter(value => value !== id) })}>
-            {regions.get(id) ?? countryNames([id])}<Icon name="close"/>
-          </Button>)}
-        </Field>}
-        <Field className="block min-w-0"><label className={labelClass} htmlFor="degreeFilter">{'Degree level'}</label><select id="degreeFilter" name="degree" value={choices.degree} onChange={event => changeChoice('degree', event.target.value)} className={selectClass}><option value="">{'All degree levels'}</option>{['S1', 'S2', 'S3'].map(level => <option key={level} value={level}>{degreeName(level)}</option>)}</select></Field>
-        <Field className="block min-w-0"><label className={labelClass} htmlFor="sortFilter">{'Sort results'}</label><select id="sortFilter" name="sort" value={choices.sort} onChange={event => changeChoice('sort', event.target.value)} className={selectClass}><option value="recommended">{'Your preferences first'}</option><option value="qs">{'QS rank'}</option><option value="the">{'THE rank'}</option><option value="name">{'Name A–Z'}</option></select></Field>
-        <Field className="block min-w-0">
-          <label className={labelClass} htmlFor="applyFrom">Apply from</label>
-          <select id="applyFrom" className={selectClass} value={choices.applyFrom} onChange={event => setChoices({ ...choices, applyFrom: event.target.value })}>
-            {applicationCountries.map(([id, country]) => <option key={id} value={id}>{country.en}</option>)}
-          </select>
-          <p className="mt-1 text-sm">Citizenship: Indonesian</p>
-        </Field>
-        <label className="flex min-h-11 items-center gap-2 text-[14px]"><input type="checkbox" className="size-[18px] accent-primary" checked={choices.noPriorTies} onChange={event => setChoices({ ...choices, noPriorTies: event.target.checked })}/>Exclude required prior foreign ties</label>
-        {type === 'scholarship' && <label htmlFor="noDeparture" className="flex min-h-11 items-center gap-2 text-[14px]"><input id="noDeparture" type="checkbox" className="size-[18px] shrink-0 accent-primary" checked={choices.noDeparture} onChange={event => setChoices({ ...choices, noDeparture: event.target.checked })}/>{noDepartureLabel}</label>}
-        <label className="flex min-h-11 items-center gap-2 text-[14px]"><input type="checkbox" className="size-[18px] accent-primary" checked={choices.fullFunding} onChange={event => setChoices({ ...choices, fullFunding: event.target.checked })}/>Full Funding</label>
-        <label className="flex min-h-11 items-center gap-2 text-[14px]"><input type="checkbox" className="size-[18px] accent-primary" checked={choices.likely} onChange={event => setChoices({ ...choices, likely: event.target.checked })}/>Include Likely Matches</label>
-        {type === 'scholarship' && studyKeys.map(key => <Field key={key} className="block min-w-0">
-          <label className={labelClass} htmlFor={key}>{studyFilters[key].label}</label>
-          <select id={key} name={key} className={selectClass} value={choices[key]} onChange={event => changeChoice(key, event.target.value)}>
-            <option value="">Any</option>
-            {[...studyFilters[key].values].map(([value, label]) => <option key={value} value={value}>{label}</option>)}
-          </select>
-        </Field>)}
-        <div className="flex items-center justify-end gap-2 [@media(width<=1120px)]:col-span-full [@media(width<=540px)]:flex-wrap [@media(width<=540px)]:[&>button]:flex-[1_1_100px] [@media(width>540px)]:[&>button]:whitespace-nowrap"><Button type="button" variant="ghost" className="px-[10px] py-[10px]" onClick={() => { setChoices(catalogSearch.parse({})); countrySelect.current?.focus(); }}>{'Reset choices'}</Button><Button type="submit">{'Apply filters'}</Button></div>
-      </FieldGroup></form>}
+        setFiltersOpen(false); void update({ country: choices.country, degree: choices.degree, likely: choices.likely, ...studySearch.parse(choices), page: 1 }).then(() => { filterButton.current?.focus(); setAnnouncement('Filters applied.'); setToastMessage('Filters applied.'); setLimitMessage(''); });
+      }}>
+        <div className={filterGrid}>
+          <Field className="block min-w-0 col-span-2 [@media(width<=1100px)]:col-span-full"><label className={labelClass} htmlFor="countryFilter">Destination</label>
+            <DestinationPicker id="countryFilter" inputRef={countryInput} regions={regionList} countries={destinations} value={[choices.country, ...choices.moreCountries].filter(Boolean)} onChange={([country = '', ...moreCountries]) => setChoices({ ...choices, country, moreCountries })}/>
+          </Field>
+          <Field className="block min-w-0"><label className={labelClass} htmlFor="degreeFilter">{'Degree level'}</label><select id="degreeFilter" name="degree" value={choices.degree} onChange={event => changeChoice('degree', event.target.value)} className={selectClass}><option value="">{'All degree levels'}</option>{['S1', 'S2', 'S3'].map(level => <option key={level} value={level}>{degreeName(level)}</option>)}</select></Field>
+          <Field className="block min-w-0"><label className={labelClass} htmlFor="applyFrom">Apply from</label>
+            <select id="applyFrom" className={selectClass} value={choices.applyFrom} onChange={event => setChoices({ ...choices, applyFrom: event.target.value })}>
+              {applicationCountries.map(([id, country]) => <option key={id} value={id}>{country.en}</option>)}
+            </select>
+          </Field>
+          {type === 'scholarship' && studyKeys.map(key => <Field key={key} className="block min-w-0">
+            <label className={labelClass} htmlFor={key}>{studyFilters[key].label}</label>
+            <select id={key} name={key} className={selectClass} value={choices[key]} onChange={event => changeChoice(key, event.target.value)}>
+              <option value="">Any</option>
+              {[...studyFilters[key].values].map(([value, label]) => <option key={value} value={value}>{label}</option>)}
+            </select>
+          </Field>)}
+        </div>
+        <fieldset className="min-w-0 border-t border-[#e4d9ce] pt-4">
+          <legend className="float-left mb-2 w-full text-[14px] font-[650]">Requirements</legend>
+          <div className="clear-both grid grid-cols-[repeat(auto-fill,minmax(min(100%,320px),1fr))] gap-x-6 gap-y-1">
+            {requirements.filter(item => item.show).map(item => <div key={item.key} className="flex min-h-11 items-center gap-1">
+              <label className="flex min-h-11 cursor-pointer items-center gap-[10px] text-[15px]"><input type="checkbox" className="size-[18px] shrink-0 accent-primary" checked={choices[item.key]} onChange={event => setChoices({ ...choices, [item.key]: event.target.checked })}/>{item.label}</label>
+              <InfoTip label={item.label}>{item.info}</InfoTip>
+            </div>)}
+          </div>
+        </fieldset>
+        <div className="flex items-center justify-end gap-2 border-t border-[#e4d9ce] pt-4 [@media(width<=540px)]:[&>button]:flex-1"><Button type="button" variant="ghost" className="px-[10px] py-[10px]" onClick={() => { setChoices(catalogSearch.parse({})); countryInput.current?.focus(); }}>{'Reset choices'}</Button><Button type="submit">{'Apply filters'}</Button></div>
+      </form>}
       {applied.length > 0 && <div aria-label={'Applied filters'} className="mt-3 flex flex-wrap items-center gap-2">{applied.map(item => <button key={item.key} className="flex min-h-11 items-center justify-between gap-3 rounded-lg border border-[#cbbbad] bg-muted px-3 py-2 text-[14px] text-[#594638] hover:bg-[#e8ddd1] [&_.icon]:size-4" aria-label={'Remove filter ' + item.label} onClick={() => void update({ ...item.remove, page: 1 }).then(() => { filterButton.current?.focus(); setAnnouncement('Filters updated.'); })}>{item.label}<Icon name="close"/></button>)}<Button variant="ghost" onClick={() => void reset()} className="px-0 font-[650] text-[#9a3717]">{'Clear all'}</Button></div>}
     </section>
-    <div className="my-[18px] flex items-center justify-between gap-3 [@media(width<=540px)]:flex-col [@media(width<=540px)]:items-stretch [@media(width<=540px)]:gap-3">
-      <ToggleGroup className="flex-wrap" aria-label={'Opportunity type'} value={[type]} onValueChange={values => { const value = values[0]; if (value === 'all' || value === 'scholarship' || value === 'admission' || value === 'university') void update({ type: value, ...studySearch.parse({}), page: 1 }); }}><ToggleGroupItem value="all">{'All'}</ToggleGroupItem><ToggleGroupItem value="scholarship">{'Scholarship'}</ToggleGroupItem><ToggleGroupItem value="admission">{'Admission'}</ToggleGroupItem><ToggleGroupItem value="university">{'University'}</ToggleGroupItem></ToggleGroup>
-      <span role="status" className="text-[13px] text-muted-foreground">{countText}</span>
+    <div className="my-[18px] flex flex-wrap items-center justify-between gap-3 [@media(width<=540px)]:flex-col [@media(width<=540px)]:items-stretch [@media(width<=540px)]:gap-3">
+      <ToggleGroup className="flex-wrap [@media(width>540px)]:shrink-0" aria-label={'Opportunity type'} value={[type]} onValueChange={values => { const value = values[0]; if (value === 'all' || value === 'scholarship' || value === 'admission' || value === 'university') void update({ type: value, ...studySearch.parse({}), page: 1 }); }}><ToggleGroupItem value="all">{'All'}</ToggleGroupItem><ToggleGroupItem value="scholarship">{'Scholarship'}</ToggleGroupItem><ToggleGroupItem value="admission">{'Admission'}</ToggleGroupItem><ToggleGroupItem value="university">{'University'}</ToggleGroupItem></ToggleGroup>
+      <div className="flex items-center gap-2">
+        <span role="status" className="mr-auto whitespace-nowrap pr-2 text-[13px] text-muted-foreground">{countText}</span>
+        <label htmlFor="sortFilter" className="whitespace-nowrap text-[13px] text-muted-foreground [@media(width<=420px)]:sr-only">Sort results</label><select id="sortFilter" name="sort" value={sort} onChange={event => void update({ sort: catalogSearch.shape.sort.parse(event.target.value), page: 1 })} className="h-10 rounded-lg border border-[#a09184] bg-white px-2 text-[14px] text-foreground"><option value="recommended">{'Your preferences first'}</option><option value="qs">{'QS rank'}</option><option value="the">{'THE rank'}</option><option value="name">{'Name A–Z'}</option></select>
+      </div>
     </div>
     <section ref={grid} tabIndex={-1} className="catalog-grid grid grid-cols-3 gap-4 outline-none max-[1100px]:grid-cols-2 max-[760px]:grid-cols-1" aria-label={'Study opportunities'}>
       {data.items.length ? data.items.map(opportunity => <CatalogCard key={opportunity.id} opportunity={opportunity} match={data.matches.get(opportunity.id)} reasons={preferenceReasons(opportunity, goals.data?.profile ?? emptyProfile)} compared={comparing.includes(opportunity.id)} onCompare={() => compare(opportunity.id)} onDetail={event => { focusReturn.current = event.currentTarget; setDetailID(opportunity.id); }}/>) : <Empty className="col-span-full rounded-[14px] border border-dashed border-[#d2c3b6] bg-[#fcfaf7] px-6 py-8 text-center"><img src="/assets/discovery/majo-rest.svg" alt="" width="100" height="92" className="mx-auto mb-3 w-[100px]"/><h2 className="mb-[10px] text-[22px] leading-[1.25] font-bold tracking-[-.025em]">{'No opportunities match these filters.'}</h2><p className="mx-auto mb-[18px] max-w-[500px] text-muted-foreground">{'Try another destination or degree level. You can also search with a shorter program name.'}</p><Button variant="outline" onClick={() => void reset()}>{'Reset filters'}</Button></Empty>}

@@ -1,5 +1,5 @@
 import { expect } from '@playwright/test';
-import { test } from './fixtures/public/fixtures';
+import { chooseDestination, test } from './fixtures/public/fixtures';
 import { publish } from './fixtures/public/control';
 
 test.beforeAll(async () => { await publish('catalog'); });
@@ -56,18 +56,17 @@ test('the original search keeps real evidence, historical terms and application 
   const filters = page.getByRole('button', { name: 'Filters', exact: true });
   const apply = page.getByRole('button', { name: 'Apply filters' });
   await filters.click();
-  await expect(page.getByText('Citizenship: Indonesian', { exact: true })).toBeVisible();
   await expect(page.getByLabel('Apply from', { exact: true })).toHaveValue('indonesia');
   await expect(page.getByRole('checkbox', { name: 'Include Likely Matches' })).not.toBeChecked();
   await page.getByLabel('Degree level').selectOption('S2');
   await page.getByLabel('Subject or group').selectOption('Technology');
   await page.getByLabel('Teaching language').selectOption('English');
-  await page.getByLabel('Exclude required prior foreign ties').check();
+  await page.getByLabel('Exclude required prior foreign ties', { exact: true }).check();
   await page.getByRole('checkbox', { name: 'Full Funding', exact: true }).check();
   await page.getByLabel('No scholarship requirement to leave', { exact: true }).check();
-  await page.getByLabel('Destination', { exact: true }).selectOption('singapore');
-  for (const destination of ['japan', 'korea', 'china', 'taiwan', 'hongkong', 'uk', 'region-europe', 'malaysia', 'australia']) {
-    await page.getByLabel('Add destination').selectOption(destination);
+  await chooseDestination(page, 'Singapore');
+  for (const destination of ['Japan', 'South Korea', 'China', 'Taiwan', 'Hong Kong SAR', 'United Kingdom', 'Europe', 'Malaysia', 'Australia']) {
+    await chooseDestination(page, destination);
   }
   await apply.click();
   const search = page.url();
@@ -106,7 +105,6 @@ test('the original search keeps real evidence, historical terms and application 
   await page.keyboard.press('Escape');
   await filters.click();
   await page.getByLabel('Apply from', { exact: true }).selectOption('japan');
-  await expect(page.getByText('Citizenship: Indonesian', { exact: true })).toBeVisible();
   await apply.click();
   await expect(page).toHaveURL(/applyFrom=japan/);
   await expect(gks).toHaveCount(0);
