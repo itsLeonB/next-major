@@ -345,6 +345,14 @@ async function workflowFixture(root: string, source: string) {
   expect(workflow.permissions).toEqual({ contents: 'read', 'pull-requests': 'read' });
   const steps = workflow.jobs['validate-catalog-revisions'].steps;
   expect(steps[0].with).toEqual({ ref: '${{ github.sha }}', 'persist-credentials': false });
+  const discovery = steps.find((step: { id?: string }) => step.id === 'pulls');
+  const validation = steps.find((step: { name?: string }) => step.name === 'Validate current revision pairs');
+  const guarded = steps.slice(steps.indexOf(discovery) + 1, -1);
+  expect(guarded).toHaveLength(4);
+  for (const step of guarded) expect(step.if).toBe("steps.pulls.outputs.numbers != ''");
+  expect(guarded[1].with).toEqual({ path: '~/.bun/install/cache', key: "bun-${{ runner.os }}-${{ hashFiles('bun.lock') }}" });
+  expect(guarded[2].run).toBe('bun install --frozen-lockfile --ignore-scripts');
+  expect(validation.env.PR_NUMBERS).toBe('${{ steps.pulls.outputs.numbers }}');
   const upload = steps.at(-1);
   expect(upload.uses).toStartWith('actions/upload-artifact@');
   expect(upload.if).toBe('always()');
@@ -361,20 +369,26 @@ fi
 pr=$(printf '{"number":43,"state":"open","base":{"sha":"%s"},"head":{"sha":"%s"}}' "$(git rev-parse target)" "$(git rev-parse proposal)")
 case "$*" in
   'api repos/test/catalog/pulls/43') echo "$pr" ;;
-  'api repos/test/catalog/pulls --method GET --paginate -f state=open') echo "[$pr]" ;;
+  'api repos/test/catalog/pulls --method GET --paginate -f state=open')
+    [[ ! -f .git/fail-pulls ]] || exit 23
+    if [[ -f .git/no-pulls ]]; then echo '[]'; else echo "[$pr]"; fi ;;
   *) exit 1 ;;
 esac
 `, { mode: 0o755 });
   const schedule = async () => {
     await git(root, 'switch', 'default');
-    const run = steps.at(-2).run.replace('scripts/review-catalog.ts', resolve('scripts/review-catalog.ts'));
-    const child = Bun.spawn(['bash', '-eo', 'pipefail', '-c', run], {
-      cwd: root, env: {
-        PATH: hooks + ':' + process.env.PATH, HOME: process.env.HOME, RUNNER_TEMP: join(root, '.git'),
-        GITHUB_REPOSITORY: 'test/catalog', GITHUB_EVENT_NAME: 'schedule',
-      },
-    });
-    return child.exited;
+    const output = join(root, '.git/pull-outputs');
+    await writeFile(output, '');
+    const env = {
+      PATH: hooks + ':' + process.env.PATH, HOME: process.env.HOME, RUNNER_TEMP: join(root, '.git'),
+      GITHUB_REPOSITORY: 'test/catalog', GITHUB_EVENT_NAME: 'schedule', GITHUB_OUTPUT: output,
+    };
+    const listed = await Bun.spawn(['bash', '-eo', 'pipefail', '-c', discovery.run], { cwd: root, env }).exited;
+    if (listed) return listed;
+    const numbers = (await readFile(output, 'utf8')).trim().replace(/^numbers=/, '');
+    if (!numbers) return 0;
+    const run = validation.run.replace('scripts/review-catalog.ts', resolve('scripts/review-catalog.ts'));
+    return Bun.spawn(['bash', '-eo', 'pipefail', '-c', run], { cwd: root, env: { ...env, PR_NUMBERS: numbers } }).exited;
   };
   const path = join(source, 'scholarships/chevening/opportunity.yaml');
   const reports = join(root, '.git/catalog-reviews');
@@ -387,6 +401,16 @@ esac
   await git(root, 'switch', 'proposal');
   return { initial, path, reports, check, schedule };
 }
+
+test('Catalog workflow skips installs with no PRs and fails when discovery fails', () => reviewFixture(async (root, _output, source) => {
+  const { schedule, reports } = await workflowFixture(root, source);
+  await writeFile(join(root, '.git/no-pulls'), '');
+  expect(await schedule()).toBe(0);
+  expect(await Bun.file(join(root, '.git/pull-outputs')).text()).toBe('numbers=\n');
+  expect(await readdir(reports).catch(() => [])).toEqual([]);
+  await writeFile(join(root, '.git/fail-pulls'), '');
+  expect(await schedule()).not.toBe(0);
+}));
 
 test('Catalog workflow reviews changes on either branch without a manual rerun', () => reviewFixture(async (root, _output, source) => {
   const { initial, path, check, schedule } = await workflowFixture(root, source);
