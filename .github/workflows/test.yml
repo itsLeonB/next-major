@@ -21,13 +21,13 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - name: checks
-            run: bun run typecheck && bun run test:unit && bun run test:integration && bun run test:build
-          - name: e2e-public
-            run: bun run test:public
+          - name: typecheck
+          - name: test:unit
+          - name: test:integration
+          - name: test:build
+          - name: test:public
             browser: true
-          - name: e2e-features
-            run: bun run test:features
+          - name: test:features
             browser: true
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -37,7 +37,17 @@ jobs:
         with:
           node-version-file: .nvmrc
       - uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6 # v2.2.0
+      - uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: ~/.bun/install/cache
+          key: bun-${{ runner.os }}-${{ hashFiles('bun.lock') }}
       - run: bun install --frozen-lockfile
       - if: matrix.browser
+        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: ~/.cache/ms-playwright
+          key: playwright-${{ runner.os }}-${{ hashFiles('bun.lock') }}
+      # Skips the browser download on a cache hit; system packages still install.
+      - if: matrix.browser
         run: node node_modules/@playwright/test/cli.js install --with-deps chromium
-      - run: ${{ matrix.run }}
+      - run: bun run ${{ matrix.name }}
