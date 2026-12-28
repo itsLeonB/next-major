@@ -1,5 +1,5 @@
 import { expect, type Page } from '@playwright/test';
-import { catalogReady, test } from './fixtures/public/fixtures';
+import { catalogReady, chooseDestination, test } from './fixtures/public/fixtures';
 import { comparison, japanMasters, listings, usa } from './fixtures/public/catalog';
 
 async function expectPage(page: Page, names: string[]) {
@@ -39,13 +39,13 @@ for (const lang of ['en'] as const) {
       const filter = page.getByRole('button', { name: 'Filters', exact: true });
       await filter.click();
       await expect(filter).toHaveAttribute('aria-expanded', 'true');
-      await page.getByLabel('Destination', { exact: true }).selectOption('japan');
+      await chooseDestination(page, 'Japan');
       await page.getByLabel('Degree level', { exact: true }).selectOption('S2');
-      await page.getByLabel('Sort results', { exact: true }).selectOption('qs');
       await page.getByRole('button', { name: 'Apply filters', exact: true }).click();
       await expect(page.getByRole('status')).toHaveText(`${japanMasters.length} opportunities`);
       await expect(filter).toBeFocused();
       await expect(filter).toHaveAttribute('aria-expanded', 'false');
+      await page.getByLabel('Sort results', { exact: true }).selectOption('qs');
       await expectPage(page, japanMasters);
       await expect(page.locator('[aria-live=polite]').last()).toContainText('Filters applied.');
       await page.getByRole('button', { name: 'Remove filter ' + 'Japan', exact: true }).click();
@@ -54,10 +54,11 @@ for (const lang of ['en'] as const) {
       await expect(page.getByRole('status')).toContainText(String(listings.length));
       await expect(search).toBeFocused();
       await filter.click();
-      await page.getByLabel('Destination', { exact: true }).selectOption('uk');
+      await chooseDestination(page, 'United Kingdom');
       await page.getByRole('button', { name: 'Reset choices', exact: true }).click();
       await expect(page.getByLabel('Destination', { exact: true })).toHaveValue('');
       await expect(page.getByLabel('Destination', { exact: true })).toBeFocused();
+      await expect(page.getByRole('button', { name: 'Remove United Kingdom', exact: true })).toHaveCount(0);
     });
 
     test(`public comparisons retain selection across pages and enforce 2–3 choices: ${lang}-${viewport.width}`, async ({ page }) => {
@@ -106,9 +107,7 @@ for (const lang of ['en'] as const) {
       await expect(page.getByRole('status')).toHaveText('4 opportunities');
       await expect(page.getByRole('main')).toBeFocused();
       for (const sort of ['name','the','qs','recommended'] as const) {
-        await page.getByRole('button', { name: 'Filters', exact: true }).click();
         await page.getByLabel('Sort results', { exact: true }).selectOption(sort);
-        await page.getByRole('button', { name: 'Apply filters', exact: true }).click();
         await expectPage(page, usa[sort]);
       }
       await page.getByRole('article').first().getByRole('button', { name: /^Save / }).click();
@@ -174,4 +173,22 @@ test('route validation handles malformed inputs, unknown countries, page limits 
   await page.goto('/explore?lang=en&page=NaN&q=' + 'x'.repeat(251));
   await expect(page.getByRole('status')).toHaveText(`${listings.length} opportunities`);
   await expect(page.getByRole('searchbox')).toHaveValue('');
+});
+
+test('destination picker keeps unlisted picks, selects on Enter and follows chip removal', async ({ page }) => {
+  await page.goto('/explore?country=japan&moreCountries=' + encodeURIComponent(JSON.stringify(['iceland'])));
+  await catalogReady(page);
+  const filters = page.getByRole('button', { name: 'Filters', exact: true });
+  const input = page.getByRole('combobox', { name: 'Destination', exact: true });
+  await filters.click();
+  await expect(page.getByRole('button', { name: 'Remove Iceland', exact: true })).toBeVisible();
+  await input.fill('Singapore');
+  await input.press('Enter');
+  await expect(page.getByRole('button', { name: 'Remove Singapore', exact: true })).toBeVisible();
+  await page.getByRole('button', { name: 'Remove filter Japan', exact: true }).click();
+  await expect(page.getByRole('button', { name: 'Remove Japan', exact: true })).toHaveCount(0);
+  await page.getByRole('button', { name: 'Apply filters', exact: true }).click();
+  await expect(page.getByRole('button', { name: 'Remove filter Iceland', exact: true })).toBeVisible();
+  await expect(page.getByRole('button', { name: 'Remove filter Singapore', exact: true })).toBeVisible();
+  await expect(page.getByRole('button', { name: 'Remove filter Japan', exact: true })).toHaveCount(0);
 });

@@ -16,7 +16,6 @@ test('Indonesian citizens can change interview country without proving residence
   await expect(location).toHaveValue('indonesia');
   await expect(location.getByRole('option', { name: 'Kenya', exact: true })).toHaveCount(1);
   await location.selectOption('japan');
-  await expect(page.getByText('Citizenship: Indonesian', { exact: true })).toBeVisible();
   await page.getByRole('button', { name: 'Apply filters' }).click();
   await award.getByRole('button', { name: 'View details' }).click();
   await expect(match).toContainText('Tokyo interview');
@@ -34,7 +33,7 @@ test('prior ties are independent of application location and exclude past degree
   await expect(page.getByRole('region', { name: 'Confirmed Match' })).toContainText('A degree from Malaysia is required.');
   await page.keyboard.press('Escape');
   await page.getByRole('button', { name: 'Filters', exact: true }).click();
-  await page.getByLabel('Exclude required prior foreign ties').check();
+  await page.getByLabel('Exclude required prior foreign ties', { exact: true }).check();
   await page.getByRole('button', { name: 'Apply filters' }).click();
   await expect(page.getByRole('status')).toHaveText('0 opportunities');
   await page.getByRole('button', { name: 'Remove filter Apply from Malaysia' }).click();

@@ -1,5 +1,5 @@
 import { expect } from '@playwright/test';
-import { catalogReady, test } from './fixtures/public/fixtures';
+import { catalogReady, chooseDestination, test } from './fixtures/public/fixtures';
 
 test('one course must offer the selected language at the selected campus', async ({ page }) => {
   await page.goto('/explore?type=scholarship');
@@ -13,7 +13,7 @@ test('one course must offer the selected language at the selected campus', async
   await page.getByLabel('Subject or group').selectOption('Technology');
   await page.getByLabel('Teaching language').selectOption('English');
   await page.getByLabel('Degree program').selectOption({ label: 'MSc Computing' });
-  await page.getByLabel('Destination', { exact: true }).selectOption({ label: 'Africa' });
+  await chooseDestination(page, 'Africa');
   await apply.click();
   await expect(award).toContainText('MSc Computing');
   await expect(award).toContainText('Computer Science · English · Kenya');
@@ -22,7 +22,8 @@ test('one course must offer the selected language at the selected campus', async
   await catalogReady(page);
   await open.click();
   await page.getByLabel('Master’s study').selectOption('');
-  await page.getByLabel('Destination', { exact: true }).selectOption('france');
+  await page.getByRole('button', { name: 'Clear destinations' }).click();
+  await chooseDestination(page, 'France');
   await apply.click();
   await expect(page.getByRole('status')).toHaveText('0 opportunities');
   await open.click();
@@ -32,7 +33,8 @@ test('one course must offer the selected language at the selected campus', async
   await expect(award).toContainText('Computer Science · French · France');
   await expect(award).toContainText('SCHOLARSHIP · France');
   await open.click();
-  await page.getByLabel('Destination', { exact: true }).selectOption('canada');
+  await page.getByRole('button', { name: 'Clear destinations' }).click();
+  await chooseDestination(page, 'Canada');
   await apply.click();
   await expect(page.getByRole('status')).toHaveText('0 opportunities');
 });
@@ -44,8 +46,8 @@ test('a group rule covers a region search but not a named course or specific sub
   const open = page.getByRole('button', { name: 'Filters', exact: true });
   const apply = page.getByRole('button', { name: 'Apply filters' });
   await open.click();
-  await page.getByLabel('Destination', { exact: true }).selectOption('japan');
-  await page.getByLabel('Add destination').selectOption({ label: 'Europe' });
+  await chooseDestination(page, 'Japan');
+  await chooseDestination(page, 'Europe');
   await page.getByLabel('Subject or group').selectOption('Technology');
   await page.getByLabel('Teaching language').selectOption('English');
   await apply.click();
