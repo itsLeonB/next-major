@@ -1,6 +1,6 @@
 import { setMotion, useMotion } from '../../lib/motion';
 import { useEffect, useRef, useState, type ReactNode, type FormEvent } from 'react';
-import { Link, useNavigate } from '@tanstack/react-router';
+import { Link } from '@tanstack/react-router';
 import { useQuery, useQueryClient } from '@tanstack/react-query';
 import { Button, buttonVariants } from '../../components/ui/button';
 import { Input } from '../../components/ui/input';
