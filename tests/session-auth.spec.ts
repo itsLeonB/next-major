@@ -46,7 +46,7 @@ async function writeAndReadPlan(page: Page) {
   return { read: readResponse.request(), write: writeResponse.request(), note };
 }
 
-test('mock setup creates fresh sessions and keeps cross-tab changes live', async ({ page, browser, studentA, studentB }) => {
+test('mock setup creates fresh sessions and cross-tab changes survive a stale cookie view', async ({ page, browser, studentA, studentB }) => {
   await signInStudent(page, studentA, 'en', '/explore');
   const initial = await currentSessionId(page);
   const other = await browser.newContext();
@@ -57,6 +57,8 @@ test('mock setup creates fresh sessions and keeps cross-tab changes live', async
     const switcher = await page.context().newPage();
     await switcher.goto('/explore');
     await currentSessionId(switcher);
+    // A session notification can reach this tab before its document.cookie cache updates.
+    await page.evaluate(() => Object.defineProperty(document, 'cookie', { configurable: true, get: () => '' }));
     for (const student of [studentB, studentA]) {
       await signOut(switcher);
       await signInStudent(switcher, student);
