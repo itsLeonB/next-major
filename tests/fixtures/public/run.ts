@@ -5,7 +5,7 @@ import { tmpdir } from 'node:os';
 import type { Server } from 'node:http';
 import { createD1Control, type PublicationMode } from '../d1-control';
 import { seedCatalog } from './seed';
-import { parseArgs } from './arguments';
+import { needsFeaturePublication, parseArgs } from './arguments';
 import { Miniflare, Log, LogLevel, Response, convertV4MiniflareOptions } from 'miniflare';
 import { withBuildWorkspace } from '../../build/workspace';
 import { runLifecycle } from './lifecycle';
@@ -69,7 +69,7 @@ await withBuildWorkspace(async scratch => {
     };
     // Each Worker loads its own generated details. All releases use one private D1 binding.
     const workers: Awaited<ReturnType<typeof build>>[] = [];
-    if (features) {
+    if (features && needsFeaturePublication(options.files)) {
       const target = 'assets/catalog/scholarships/chevening';
       const file = join(scratch, target, 'opportunity.yaml');
       const original = await readFile(file, 'utf8');
@@ -79,7 +79,7 @@ await withBuildWorkspace(async scratch => {
       workers.push(await build('retire'));
       await rename(join(scratch, 'removed'), join(scratch, target));
       await writeFile(file, original);
-    } else {
+    } else if (!features) {
       // Only the transfer spec switches to the unmodified Catalog. Playwright accepts file suffixes.
       if (!options.files.length || options.files.some(file => 'scholarship-transfer.spec.ts'.endsWith(basename(file)))) {
         workers.push(await build('catalog'));
