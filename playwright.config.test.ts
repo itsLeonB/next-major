@@ -1,5 +1,6 @@
 import { expect, test } from 'bun:test';
-import { parseArgs } from './tests/fixtures/public/arguments';
+import { resolve } from 'node:path';
+import { needsFeaturePublication, parseArgs } from './tests/fixtures/public/arguments';
 
 const config = new URL('./playwright.config.ts', import.meta.url).href;
 for (const project of ['public', 'features']) test(project + ' config never loads keys, auth setup or default Wrangler state', () => {
@@ -38,6 +39,32 @@ test('isolated runner accepts only bounded test filters and a single port', () =
   expect(parseArgs(['--update-snapshots', 'tests/calendar.spec.ts']).playwright).toEqual(['--update-snapshots', 'tests/calendar.spec.ts']);
   for (const arg of ['--suite', '--red', '--update-snapshots=all', '--retries=1', '--timeout=60000', '--workers=8', '--config=other.ts', '--repeat-each=2']) expect(() => parseArgs([arg])).toThrow();
   for (const port of ['0', '65535', '4409.5', 'invalid']) expect(() => parseArgs(['--port', port])).toThrow();
+});
+test('feature publication builds follow Playwright file regexes without narrowing grep or line filters', () => {
+  for (const args of [
+    [],
+    ['--grep', 'unrelated'],
+    ['--project=features'],
+    ['tests/plan-lifecycle-auth.spec.ts'],
+    ['./tests/plan-lifecycle-auth.spec.ts:218'],
+    [resolve('tests/plan-lifecycle-auth.spec.ts')],
+    ['plan-lifecycle-auth.spec.ts'],
+    ['lifecycle-auth.spec.ts:218'],
+    ['auth.spec.ts'],
+    ['PLAN-LIFECYCLE-AUTH.spec.ts'],
+    ['tests.plan-lifecycle-auth.spec.ts'],
+    ['pl.n-lifecycle-auth.spec.ts'],
+    ['..spec.ts'],
+    ['tests/tasks-auth.spec.ts', 'plan-lifecycle-auth.spec.ts:1', '--grep', 'unrelated'],
+  ]) expect(needsFeaturePublication(parseArgs(args).files), JSON.stringify(args)).toBe(true);
+  for (const args of [
+    ['tests/tasks-auth.spec.ts'],
+    ['tasks-auth.spec.ts:10'],
+    ['tests/tasks-auth.spec.ts', 'tests/plans-auth.spec.ts'],
+    ['other/plan-lifecycle-auth.spec.ts'],
+    ['tests/tasks-auth.spec.ts', '--grep', 'plan-lifecycle-auth.spec.ts'],
+    ['--update-snapshots', 'tests/tasks-auth.spec.ts', '--project', 'features'],
+  ]) expect(needsFeaturePublication(parseArgs(args).files), JSON.stringify(args)).toBe(false);
 });
 test('harness bare imports have direct dependency declarations', async () => {
   const manifest = await Bun.file('package.json').json();

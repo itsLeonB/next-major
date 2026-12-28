@@ -1,4 +1,14 @@
 import assert from 'node:assert/strict';
+import { resolve } from 'node:path';
+
+export function needsFeaturePublication(files: string[]) {
+  const lifecycle = resolve('tests/plan-lifecycle-auth.spec.ts');
+  // Playwright file filters are case-insensitive regexes against absolute paths, not literal suffixes.
+  return !files.length || files.some(file => {
+    const filter = new RegExp(file, 'i');
+    return filter.test(lifecycle) || filter.test(lifecycle.replaceAll('\\', '/'));
+  });
+}
 
 export function parseArgs(args: string[], port = 4398) {
   const playwright: string[] = [];
