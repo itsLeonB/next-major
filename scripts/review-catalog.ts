@@ -1,6 +1,6 @@
 import { mkdir, mkdtemp, rm, writeFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
-import { dirname, join, resolve } from 'node:path';
+import { dirname, join, resolve, sep } from 'node:path';
 import { isDeepStrictEqual } from 'node:util';
 import { parse } from 'yaml';
 import { z } from 'zod';
@@ -69,29 +69,45 @@ async function snapshot(revision: string, directory: string) {
   const records = new Map<string, Value>();
   const errors: string[] = [];
   const tree = await git('ls-tree', '-r', '-z', revision, '--', catalog, ...supportPaths);
-  for (const entry of tree.split('\0').filter(Boolean)) {
+  const entries = tree.split('\0').filter(Boolean).map(entry => {
     const separator = entry.indexOf('\t');
-    const meta = entry.slice(0, separator);
-    const path = entry.slice(separator + 1);
-    if (path.startsWith(`${catalog}/generated/`)) continue;
-    if (!meta.startsWith('100644 ') && !meta.startsWith('100755 ')) {
+    return { path: entry.slice(separator + 1), blob: /^(?:100644|100755) blob ([a-f0-9]+)$/.exec(entry.slice(0, separator))?.[1] };
+  }).filter(({ path }) => !path.startsWith(`${catalog}/generated/`));
+  const input = entries.filter(entry => entry.blob).map(entry => entry.blob + '\n').join('');
+  const child = Bun.spawn(['git', 'cat-file', '--batch'], { stdin: new Blob([input]), stdout: 'pipe', stderr: 'pipe' });
+  const [stdout, stderr, code] = await Promise.all([new Response(child.stdout).arrayBuffer(), new Response(child.stderr).text(), child.exited]);
+  if (code) throw new Error(`git cat-file failed: ${stderr}`);
+  const bytes = Buffer.from(stdout);
+  let offset = 0;
+  for (const { path, blob } of entries) {
+    if (!blob) {
       errors.push(`${path}: expected a regular file`);
       continue;
     }
-    const raw = await git('show', `${revision}:${path}`);
+    const newline = bytes.indexOf(10, offset);
+    const header = bytes.subarray(offset, newline).toString('ascii').split(' ');
+    const size = Number(header[2]);
+    if (newline < 0 || header.length !== 3 || header[0] !== blob || header[1] !== 'blob' ||
+      !/^\d+$/.test(header[2]!) || !Number.isSafeInteger(size) || size < 0 || size >= bytes.length - newline - 1 || bytes[newline + 1 + size] !== 10) {
+      throw new Error(`Invalid git cat-file response for ${path}`);
+    }
+    const raw = bytes.subarray(newline + 1, newline + 1 + size);
+    offset = newline + 1 + size + 1;
     if (supportPaths.includes(path)) {
-      try { records.set(path, JSON.parse(raw)); }
+      try { records.set(path, JSON.parse(new TextDecoder().decode(raw))); }
       catch (error) { errors.push(`${path}: ${String(error)}`); }
       continue;
     }
-    const target = join(directory, path);
+    const target = resolve(directory, path);
+    if (!target.startsWith(resolve(directory) + sep)) throw new Error(`Unsafe Catalog path: ${path}`);
     await mkdir(dirname(target), { recursive: true });
     await writeFile(target, raw);
     if (/\.ya?ml$/.test(path)) {
-      try { records.set(path, parse(raw, { uniqueKeys: true }) as Value); }
+      try { records.set(path, parse(new TextDecoder().decode(raw), { uniqueKeys: true }) as Value); }
       catch (error) { errors.push(`${path}: ${String(error)}`); }
     }
   }
+  if (offset !== bytes.length) throw new Error('Unexpected trailing git cat-file output');
   try {
     const data = (path: string) => {
       const value = records.get(path);

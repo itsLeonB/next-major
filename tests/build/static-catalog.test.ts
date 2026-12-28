@@ -47,9 +47,9 @@ async function commit(cwd: string, message: string) {
   await git(cwd, '-c', 'user.name=Catalog Test', '-c', 'user.email=catalog@example.test', '-c', 'commit.gpgsign=false', 'commit', '-m', message);
   return git(cwd, 'rev-parse', 'HEAD');
 }
-async function review(cwd: string, base: string, head: string, output: string) {
+async function review(cwd: string, base: string, head: string, output: string, env: Record<string, string> = {}) {
   const child = Bun.spawn(['bun', '--no-env-file', resolve('scripts/review-catalog.ts'), base, head, output], {
-    cwd, env: { PATH: process.env.PATH, HOME: process.env.HOME, PR_TITLE: 'Spelling only', PR_BODY: 'No funding, identity, Route or Milestone changes. No additions or removals.' }, stdout: 'pipe', stderr: 'pipe',
+    cwd, env: { PATH: process.env.PATH, HOME: process.env.HOME, PR_TITLE: 'Spelling only', PR_BODY: 'No funding, identity, Route or Milestone changes. No additions or removals.', ...env }, stdout: 'pipe', stderr: 'pipe',
   });
   const [stdout, stderr, code] = await Promise.all([new Response(child.stdout).text(), new Response(child.stderr).text(), child.exited]);
   return { code, stdout, stderr };
@@ -167,6 +167,75 @@ test('reviews exact committed Catalog revisions, not misleading PR prose or the 
   expect(raw).toContain('Full funding');
   expect(raw).not.toContain('invalid uncommitted');
   expect(raw.trim()).toBe(await git(root, 'diff', '--binary', '--full-index', '--no-ext-diff', '--no-textconv', '--find-renames', '-l0', base, head, '--', 'assets/catalog', ':(exclude)assets/catalog/generated'));
+}));
+
+test('reads byte-framed blobs with constant Git child counts per snapshot', () => reviewFixture(async (root, output, source) => {
+  const bin = join(root, 'bin');
+  const log = join(root, 'git.log');
+  await mkdir(bin);
+  await writeFile(join(bin, 'git'), '#!/bin/sh\nprintf "%s\\n" "$*" >> "$GIT_LOG"\nexec "$REAL_GIT" "$@"\n', { mode: 0o755 });
+  const env = { PATH: bin + ':' + process.env.PATH, REAL_GIT: Bun.which('git')!, GIT_LOG: log };
+  await writeFile(join(root, 'assets/countries.json'), '\uFEFF' + JSON.stringify({ uk: { en: '英国' } }));
+  const base = await commit(root, 'Small snapshot');
+  expect(await review(root, base, base, output, env)).toMatchObject({ code: 0, stderr: '' });
+  const small = (await readFile(log, 'utf8')).trim().split('\n');
+  const emptyReport = {
+    schemaVersion: 1, base, head: base, rawDiff: 'raw.diff',
+    validation: { base: { valid: true, errors: [] }, head: { valid: true, errors: [] } },
+    additions: [], removals: [], identityChanges: [], conflicts: [], verificationOnly: [], modifications: [],
+  };
+  expect(await readFile(join(output, 'report.json'), 'utf8')).toBe(JSON.stringify(emptyReport, null, 2) + '\n');
+  expect(await readFile(join(output, 'raw.diff'), 'utf8')).toBe('');
+  expect(await readFile(join(output, 'report.md'), 'utf8')).toBe(
+    `# Catalog review\n\nBase: \`${base}\`\n\nHead: \`${base}\`\n\n[Raw diff](raw.diff) · [Full report](report.json)\n\n` +
+    'Validation: PASS\n\n## base validation\n\nPASS\n\n## head validation\n\nPASS\n\n' +
+    '## additions (0)\n\n## removals (0)\n\n## identityChanges (0)\n\n## conflicts (0)\n\n## verificationOnly (0)\n\n## modifications (0)\n\n');
+
+  // Non-record blobs precede the YAML records, including invalid UTF-8 and embedded framing-like bytes.
+  await writeFile(join(source, '00 binary\t日本\n.txt'), Buffer.from([0, 255, 10, 49, 32, 98, 108, 111, 98, 32, 48, 10]));
+  await writeFile(join(source, '01 empty.txt'), '');
+  for (let i = 0; i < 8; i++) await writeFile(join(source, `02 notes ${i}.txt`), 'さくら 🌸\nsecond line\n');
+  const name = 'さくら大学 🌸\nSecond line';
+  await writeFile(join(source, 'providers/fcdo.yaml'), JSON.stringify({ ...provider, name }, null, 2) + '\n');
+  const head = await commit(root, 'Larger snapshot with byte framing cases');
+  await writeFile(log, '');
+  expect(await review(root, base, head, output, env)).toMatchObject({ code: 0, stderr: '' });
+  const large = (await readFile(log, 'utf8')).trim().split('\n');
+  for (const commands of [small, large]) {
+    expect(commands).toHaveLength(8);
+    expect(commands.filter(command => command === 'cat-file --batch')).toHaveLength(2);
+    expect(commands.filter(command => command.startsWith('ls-tree '))).toHaveLength(2);
+    expect(commands.some(command => command.startsWith('show '))).toBe(false);
+  }
+  const report = JSON.parse(await readFile(join(output, 'report.json'), 'utf8'));
+  expect(report).toEqual({ ...emptyReport, head, modifications: [{
+    beforePath: 'assets/catalog/providers/fcdo.yaml', afterPath: 'assets/catalog/providers/fcdo.yaml',
+    before: provider, after: { ...provider, name }, fields: [{
+      path: '/name', before: { present: true, value: provider.name, evidence: provider.verification },
+      after: { present: true, value: name, evidence: provider.verification },
+    }],
+  }] });
+}));
+
+for (const [name, response, message] of [
+  ['nonzero exit', 'echo batch-failed >&2; exit 7', 'git cat-file failed: batch-failed'],
+  ['missing object', 'printf "%s missing\\n" "$FIRST_BLOB"', 'Invalid git cat-file response'],
+  ['wrong object ID', 'printf "0 blob 0\\n\\n"', 'Invalid git cat-file response'],
+  ['trailing bytes', '"$REAL_GIT" "$@"; printf extra', 'Unexpected trailing git cat-file output'],
+  ['truncated body', 'printf "%s blob 10\\nshort\\n" "$FIRST_BLOB"', 'Invalid git cat-file response'],
+  ['wrong delimiter', 'printf "%s blob 1\\nx!" "$FIRST_BLOB"', 'Invalid git cat-file response'],
+] as const) test(`rejects a batch read with ${name}`, () => reviewFixture(async (root, output) => {
+  const base = await commit(root, 'Valid snapshot');
+  const bin = join(root, 'bin');
+  await mkdir(bin);
+  await writeFile(join(bin, 'git'), `#!/bin/sh\nif [ "$1" = cat-file ]; then\n${response}\nexit 0\nfi\nexec "$REAL_GIT" "$@"\n`, { mode: 0o755 });
+  const result = await review(root, base, base, output, {
+    PATH: bin + ':' + process.env.PATH, REAL_GIT: Bun.which('git')!,
+    FIRST_BLOB: await git(root, 'rev-parse', `${base}:assets/catalog/providers/fcdo.yaml`),
+  });
+  expect(result.code).not.toBe(0);
+  expect(result.stderr).toContain(message);
+  expect(await Bun.file(join(output, 'report.json')).exists()).toBe(false);
 }));
 
 test('validates new logo registry entries and country support at each pinned revision', () => reviewFixture(async (root, output, source) => {
@@ -292,6 +361,19 @@ for (const file of ['countries.json', 'logos_embedded.json']) test(`fails only t
   expect(report.validation.head.valid).toBe(false);
   expect(report.validation.head.errors.length).toBeGreaterThan(0);
   expect(report.validation.head.errors.join('\n')).toContain('expected a regular file');
+}));
+
+test('fails only the pinned head with a symlink Catalog record', () => reviewFixture(async (root, output, source) => {
+  const base = await commit(root, 'Regular Catalog record');
+  const path = join(source, 'providers/fcdo.yaml');
+  await rm(path);
+  await symlink('/etc/passwd', path);
+  const head = await commit(root, 'Symlink Catalog record is not data');
+  expect((await review(root, base, head, output)).code).toBe(1);
+  const report = JSON.parse(await readFile(join(output, 'report.json'), 'utf8'));
+  expect(report.validation.base.valid).toBe(true);
+  expect(report.validation.head.valid).toBe(false);
+  expect(report.validation.head.errors.join('\n')).toContain('assets/catalog/providers/fcdo.yaml: expected a regular file');
 }));
 
 test('classifies non-record rename endpoints as additions or removals while keeping record identity changes', () => reviewFixture(async (root, output, source) => {
