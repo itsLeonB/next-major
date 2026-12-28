@@ -113,3 +113,52 @@ test('task limit rejects a new item but permits a duplicate retry, edit and remo
   expect(await deleteTaskRecord(db, 'limit', first, 1)).toEqual({ status: 'saved' });
   expect(await createTaskRecord(db, 'limit', crypto.randomUUID(), fields)).toMatchObject({ status: 'saved' });
 });
+
+test('task ID reads keep ownership and list reads unchanged', async () => {
+  const owner = 'task-scoped-owner', other = 'task-scoped-other';
+  const id = crypto.randomUUID(), second = crypto.randomUUID();
+  await createTaskRecord(db, owner, id, fields);
+  await createTaskRecord(db, owner, second, fields);
+  const all = await selectTasks(db, owner);
+  expect(all).toHaveLength(2);
+  expect(await selectTasks(db, owner, id)).toEqual(all.filter(task => task.id === id));
+  expect(await selectTasks(db, owner, second)).toEqual(all.filter(task => task.id === second));
+  expect(await selectTasks(db, other, id)).toEqual([]);
+  expect(await selectTasks(db, owner, crypto.randomUUID())).toEqual([]);
+  expect(await selectTasks(db, owner, '')).toEqual([]);
+  expect(await selectTasks(db, owner)).toEqual(all);
+});
+
+test('task create/edit rereads use owner and ID SQL predicates, including unavailable and conflict results', async () => {
+  const owner = 'task-write-scope', other = 'task-write-other';
+  const id = crypto.randomUUID(), missing = crypto.randomUUID();
+  await createTaskRecord(db, owner, crypto.randomUUID(), fields);
+  await createTaskRecord(db, other, crypto.randomUUID(), fields);
+  const queries: string[] = [];
+  const binding = new Proxy(db, {
+    get(target, key) {
+      if (key === 'prepare') return (query: string) => { queries.push(query); return target.prepare(query); };
+      return Reflect.get(target, key);
+    },
+  });
+  const operations = [
+    { run: () => createTaskRecord(binding, owner, id, fields), expected: { status: 'saved', task: { id, ...fields, version: 0 } } },
+    { run: () => createTaskRecord(binding, owner, id, fields), expected: { status: 'saved', task: { id, ...fields, version: 0 } } },
+    { run: () => createTaskRecord(binding, owner, id, { ...fields, title: 'Conflicting retry' }), expected: { status: 'conflict' } },
+    { run: () => editTaskRecord(binding, owner, id, { ...fields, title: 'Scoped edit' }, 0), expected: { status: 'saved', task: { id, title: 'Scoped edit', version: 1 } } },
+    { run: () => editTaskRecord(binding, owner, id, fields, 0), expected: { status: 'conflict' } },
+    { run: () => createTaskRecord(binding, other, id, fields), expected: { status: 'unavailable' } },
+    { run: () => editTaskRecord(binding, other, id, fields, 0), expected: { status: 'unavailable' } },
+    { run: () => editTaskRecord(binding, owner, missing, fields, 0), expected: { status: 'unavailable' } },
+    { run: () => editTaskRecord(binding, owner, '', fields, 0), expected: { status: 'unavailable' } },
+  ] as const;
+  for (const { run, expected } of operations) {
+    queries.length = 0;
+    const result = await run();
+    if (expected.status === 'saved') expect(result).toMatchObject(expected);
+    else expect(result).toEqual(expected);
+    const reads = queries.filter(query => /^select /i.test(query));
+    expect(reads).toHaveLength(1);
+    expect(reads[0]).toContain('where ("tasks"."student_id" = ? and "tasks"."id" = ?)');
+  }
+});
