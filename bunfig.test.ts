@@ -1,7 +1,8 @@
 import { expect, test } from 'bun:test';
 
 function discover(args: string[]) {
-  const result = Bun.spawnSync([...args, '--test-name-pattern', '^$', '--pass-with-no-tests']);
+  // GitHub Actions makes Bun prefix file names with ::group::, which breaks the checks below.
+  const result = Bun.spawnSync([...args, '--test-name-pattern', '^$', '--pass-with-no-tests'], { env: { ...process.env, GITHUB_ACTIONS: 'false' } });
   const output = result.stdout.toString() + result.stderr.toString();
   expect(result.exitCode, output).toBe(0);
   return output;
