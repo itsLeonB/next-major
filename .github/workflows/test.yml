@@ -9,7 +9,8 @@ permissions:
   contents: read
 
 concurrency:
-  group: test-${{ github.ref }}
+  # Each main commit gets its own group, so a newer push cannot drop a waiting run.
+  group: test-${{ github.event_name == 'pull_request' && github.ref || github.sha }}
   cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 jobs:
