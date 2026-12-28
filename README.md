@@ -15,8 +15,9 @@
 
 1. Use Node 24 and Bun 1.4.4. Run `bun install --frozen-lockfile`, `bun run db:setup` and `bun run dev`. Setup applies local Planner migrations. No Catalog seed or sync is needed.
 2. Run `bun run build` from the approved revision. It validates `assets/catalog` and builds the Worker and versioned JSON together. If it fails, keep the current release.
-3. Deploy the matching `.output/server` and `.output/client` as one Worker release. For an upgrade from D1 Catalog storage, first switch all traffic to the static app. Check private Plans before applying migration `0010` once. It removes both public tables. Do not run it while older Workers still serve requests.
-4. To roll back, select a previous static Worker release with its own assets and a compatible Planner schema. Never restore D1 for a Catalog change. After `0010`, do not select a release that reads Catalog tables.
+3. Run `bun run deploy`. It applies new D1 migrations, then deploys the build. In Cloudflare Workers Builds, set these two commands and give the build API token **D1 Edit** permission.
+4. Make each migration backwards compatible: the live Worker must still work after it runs. Remove a table or column only after no live Worker uses it.
+5. To roll back, select a previous static Worker release with its own assets and a compatible Planner schema. Never restore D1 for a Catalog change. After `0010`, do not select a release that reads Catalog tables.
 
 ## What local checks cannot prove
 
