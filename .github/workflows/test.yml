@@ -1,0 +1,67 @@
+name: Test
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  # Each main commit gets its own group, so a newer push cannot drop a waiting run.
+  group: test-${{ github.event_name == 'pull_request' && github.ref || github.sha }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  test:
+    name: ${{ matrix.name }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - name: typecheck
+          - name: test:unit
+          - name: test:integration
+          - name: test:build
+          - name: test:public
+            browser: true
+          - name: test:features
+            browser: true
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version-file: .nvmrc
+      - uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6 # v2.2.0
+      - uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: ~/.bun/install/cache
+          key: bun-${{ runner.os }}-${{ hashFiles('bun.lock') }}
+      - run: bun install --frozen-lockfile
+      - if: matrix.browser
+        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: ~/.cache/ms-playwright
+          key: playwright-${{ runner.os }}-${{ hashFiles('bun.lock') }}
+      # Skips the browser download on a cache hit; system packages still install.
+      - if: matrix.browser
+        run: node node_modules/@playwright/test/cli.js install --with-deps chromium
+      # The app uses the system font; screenshots and layout sizes expect Noto Sans.
+      - if: matrix.browser
+        run: |
+          sudo apt-get install --yes --no-install-recommends fonts-noto-core
+          sudo tee /etc/fonts/local.conf >/dev/null <<'XML'
+          <?xml version="1.0"?>
+          <!DOCTYPE fontconfig SYSTEM "fonts.dtd">
+          <fontconfig>
+            <alias binding="strong"><family>system-ui</family><prefer><family>Noto Sans</family></prefer></alias>
+            <alias binding="strong"><family>sans-serif</family><prefer><family>Noto Sans</family></prefer></alias>
+          </fontconfig>
+          XML
+          fc-match system-ui
+      - run: bun run ${{ matrix.name }}

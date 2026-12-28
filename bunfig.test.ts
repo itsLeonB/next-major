@@ -1,7 +1,8 @@
 import { expect, test } from 'bun:test';
 
 function discover(args: string[]) {
-  const result = Bun.spawnSync([...args, '--test-name-pattern', '^$', '--pass-with-no-tests']);
+  // GitHub Actions makes Bun prefix file names with ::group::, which breaks the checks below.
+  const result = Bun.spawnSync([...args, '--test-name-pattern', '^$', '--pass-with-no-tests'], { env: { ...process.env, GITHUB_ACTIONS: 'false' } });
   const output = result.stdout.toString() + result.stderr.toString();
   expect(result.exitCode, output).toBe(0);
   return output;
@@ -22,7 +23,7 @@ test('D1 and build commands discover only their own suites', () => {
     for (const file of files) expect(file).toStartWith(`tests/${directory}/`);
     expect(output).not.toContain('.spec.ts:');
   }
-});
+}, 15_000);
 
 test('Playwright splits every browser spec between public, features and real Clerk exactly once', async () => {
   const bunList = Bun.spawnSync(['bun', 'node_modules/@playwright/test/cli.js', 'test', '--config', 'playwright.auth-real.config.ts', '--list', '--reporter=list']);
