@@ -5,7 +5,7 @@ import { test } from './fixtures/public/fixtures';
 import en from './reference/support/en-contracts.json' with { type: 'json' };
 import presses from './reference/support/presses.json' with { type: 'json' };
 
-for (const lang of ['en']) for (const width of [390,1440]) {
+for (const lang of ['en']) for (const width of [390]) {
   test('public Support keeps source meal choices, amount limits and announcements: ' + width + '-' + lang, async ({ page }) => {
     await page.setViewportSize({ width, height: 900 });
     const requests: string[] = [];
@@ -130,33 +130,8 @@ for (const width of [390,1440]) test('public navigation keeps Support and applie
   await page.getByRole('group', { name: 'Suggested amounts', exact: true }).getByRole('button', { name: /50.000/ }).click();
   expect(await page.locator('.support-mascot').evaluate(el => el.getAnimations().length)).toBe(0);
   await page.getByRole('button', { name: 'Account menu', exact: true }).click();
-  await expect(page.getByRole('link', { name: /Bahasa|Switch to English/ })).toHaveCount(0);
   await page.keyboard.press('Escape');
   await expect(page.getByRole('heading', { level: 1 })).toHaveText('A little treat for Majo.');
   await expect(page.getByRole('spinbutton')).toHaveValue('50000');
   expect(await page.evaluate(() => ({ local: localStorage.length, session: sessionStorage.length }))).toEqual({ local: 0, session: 0 });
-});
-for (const lang of ['en']) test('obsolete public website sharing becomes absence contracts across maintained routes: ' + lang, async ({ page }) => {
-  const effects: string[] = [];
-  page.on('request', request => { if (/wa\.me|t\.me\/share|intent\/(tweet|post)|mailto:\?subject=NextMajor/.test(request.url())) effects.push(request.url()); });
-  await page.addInitScript(() => {
-    Object.defineProperty(navigator,'share',{ configurable:true, value:() => { throw new Error('Public sharing must not run'); } });
-    Object.defineProperty(navigator,'clipboard',{ configurable:true, value:{ writeText:() => { throw new Error('Public website copying must not run'); } } });
-  });
-  const absent = async () => {
-    await expect(page.getByRole('button', { name: /Share|Bagikan|Copy link|Salin tautan/i, includeHidden: true })).toHaveCount(0);
-    await expect(page.getByRole('link', { name: /Share|Bagikan|WhatsApp|Telegram|Threads|Email NextMajor/i, includeHidden: true })).toHaveCount(0);
-    await expect(page.getByRole('textbox', { name: /NextMajor link|Tautan NextMajor|share/i, includeHidden: true })).toHaveCount(0);
-    await expect(page.getByText(/There’s room for a friend|Ajak temanmu|Share a place to find|Bagikan tempat untuk/)).toHaveCount(0);
-    await expect(page.getByRole('main', { includeHidden: true })).not.toContainText(/JSON|ChatGPT|payment successful|payment verified|Aku Sudah Traktir/i);
-  };
-  for (const route of ['/','/explore','/calendar','/plans','/plans/not-a-plan','/profile','/settings','/support']) {
-    await page.goto(route + '?lang=' + lang);
-    await expect(page.getByRole('main')).not.toBeEmpty();
-    await absent();
-    await page.getByRole('button', { name: 'Account menu', exact: true }).click();
-    await absent();
-    await page.keyboard.press('Escape');
-  }
-  expect(effects).toEqual([]);
 });

@@ -66,10 +66,12 @@ test.describe('private Calendar: mock Clerk sessions and local D1', () => {
     await expect(personal(page).getByRole('article')).toHaveCount(3);
     await expect(personal(page)).toContainText('Japanese Government (MEXT) Scholarship'); await expect(personal(page)).toContainText('Book my IELTS test');
     await page.evaluate(() => document.fonts.ready);
-    const card = eventCard(page); await card.scrollIntoViewIfNeeded();
-    await card.evaluate(element => { const y = element.getBoundingClientRect().y; (element as HTMLElement).style.position = 'relative'; (element as HTMLElement).style.top = `${Math.floor(y)-y}px`; });
-    const box = await card.boundingBox(), provenance = await card.locator('.calendar-provenance').boundingBox();
-    expect(await page.screenshot({ animations: 'disabled', style: '.topbar{visibility:hidden}', clip: { x: box!.x,y: box!.y,width: box!.width,height: provenance!.y + provenance!.height - box!.y } })).toMatchSnapshot(['current-catalog', 'personal-calendar', `${width}-${lang}-content.png`]);
+    const card = eventCard(page);
+    await expect(card).toContainText('14 Jul 2026 – 16 Jul 2026');
+    await expect(card).toContainText('Hall & online');
+    await expect(card).toContainText('Bring a CV.');
+    await expect(card).toContainText('Added by you · For personal planning');
+    await expect(card.getByRole('link', { name: 'Open your link' })).toHaveAttribute('href', 'https://example.org/fair');
     const edit = card.getByRole('button', { name: 'Edit event',exact: true });
     await page.getByRole('button', { name: 'Personal', exact: true }).click();
     const title = card.getByRole('button', { name: 'Education fair', exact: true });

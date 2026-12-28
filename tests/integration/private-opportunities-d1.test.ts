@@ -16,7 +16,7 @@ const details = privateDetails.parse({ name: 'My community scholarship', type: '
 const input = { opportunityId: 'manual-test', details, targetDate: '2027-01-01', notes: 'Keep my work' };
 beforeAll(async () => {
   const path = directory = await mkdtemp(join(tmpdir(), 'nextmajor-private-opportunities-'));
-  expect(migrateD1(path).exitCode).toBe(0);
+  expect((await migrateD1(path)).exitCode).toBe(0);
   proxy = await getPlatformProxy<Env>({ persist: { path: join(path, 'v3') } }); db = proxy.env.DB;
 }, 60_000);
 afterAll(() => disposeD1(proxy, directory));

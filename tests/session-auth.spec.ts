@@ -1,5 +1,5 @@
 import { randomUUID } from 'node:crypto';
-import { test, signInStudent, signOutStudent as signOut } from './fixtures/clerk-mock/fixtures';
+import { test, signInStudent, currentSessionId, waitForLatestSession, signOutStudent as signOut } from './fixtures/clerk-mock/fixtures';
 import { expect, type APIResponse, type Page, type Request, type Response } from '@playwright/test';
 import { decodeServerFnRequest, encodeServerFnRequest } from './fixtures/server-fn-request';
 import { readServerFnError } from './fixtures/server-fn-response';
@@ -45,6 +45,25 @@ async function writeAndReadPlan(page: Page) {
   await page.getByRole('button', { name: 'Close dialog', exact: true }).click();
   return { read: readResponse.request(), write: writeResponse.request(), note };
 }
+
+test('mock setup creates fresh sessions and keeps cross-tab changes live', async ({ page, browser, studentA, studentB }) => {
+  await signInStudent(page, studentA, 'en', '/explore');
+  const initial = await currentSessionId(page);
+  const other = await browser.newContext();
+  try {
+    const independent = await other.newPage();
+    await signInStudent(independent, studentA, 'en', '/explore');
+    expect(await currentSessionId(independent)).not.toBe(initial);
+    const switcher = await page.context().newPage();
+    await switcher.goto('/explore');
+    await currentSessionId(switcher);
+    for (const student of [studentB, studentA]) {
+      await signOut(switcher);
+      await signInStudent(switcher, student);
+      await waitForLatestSession(page, switcher);
+    }
+  } finally { await other.close(); }
+});
 
 test('session expiry blocks a previously valid private write', async ({ page, context, studentA, accounts }) => {
   await signInStudent(page, studentA, 'en', '/explore?lang=en');

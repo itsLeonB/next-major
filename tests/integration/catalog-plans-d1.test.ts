@@ -17,7 +17,7 @@ const lookup = async (id: string) => catalog.get(id);
 let proxy: Awaited<ReturnType<typeof getPlatformProxy<Env>>>;
 let db: D1Database;
 beforeAll(async () => {
-  expect(migrateD1(path).exitCode).toBe(0);
+  expect((await migrateD1(path)).exitCode).toBe(0);
   proxy = await getPlatformProxy<Env>({ persist: { path: join(path, 'v3') } });
   db = proxy.env.DB;
   expect((await db.prepare("SELECT name FROM sqlite_master WHERE name LIKE 'catalog_%'").all()).results).toEqual([]);

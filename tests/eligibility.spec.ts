@@ -1,8 +1,9 @@
 import { expect } from '@playwright/test';
-import { test } from './fixtures/public/fixtures';
+import { test, catalogReady } from './fixtures/public/fixtures';
 
 test('Indonesian citizens can change interview country without proving residence or changing nationality', async ({ page }) => {
   await page.goto('/explore?type=scholarship&q=Bridge+Award');
+  await catalogReady(page);
   const award = page.getByRole('article', { name: 'Bridge Award' });
   const filters = page.getByRole('button', { name: 'Filters', exact: true });
   const location = page.getByLabel('Apply from', { exact: true });
@@ -27,6 +28,7 @@ test('Indonesian citizens can change interview country without proving residence
 
 test('prior ties are independent of application location and exclude past degrees, not future study', async ({ page }) => {
   await page.goto('/explore?type=scholarship&q=Bridge+Award&applyFrom=malaysia');
+  await catalogReady(page);
   const award = page.getByRole('article', { name: 'Bridge Award' });
   await expect(award).toContainText('Confirmed Match');
   await award.getByRole('button', { name: 'View details' }).click();
@@ -43,5 +45,6 @@ test('prior ties are independent of application location and exclude past degree
 
 test('unknown attendance and incompatible steps cannot support even a Likely Match', async ({ page }) => {
   await page.goto('/explore?type=scholarship&q=Bridge+Award&applyFrom=canada&likely=true');
+  await catalogReady(page);
   await expect(page.getByRole('status')).toHaveText('0 opportunities');
 });

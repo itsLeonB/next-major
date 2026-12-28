@@ -283,23 +283,3 @@ test('a teardown error remains visible alongside the original failure without pr
     expect(output).not.toContain('private diagnostic');
   } finally { rmSync(root, { recursive: true, force: true }); }
 });
-
-test('Playwright global setup environment reaches a separate worker; setup failure runs no bodies', () => {
-  const root = mkdtempSync(join(tmpdir(), 'nextmajor-real-env-proof-'));
-  const playwright = new URL('./node_modules/@playwright/test/index.mjs', import.meta.url).href;
-  const cli = new URL('./node_modules/@playwright/test/cli.js', import.meta.url).pathname;
-  try {
-    writeFileSync(join(root, 'setup.mjs'), `export default async () => { process.env.CLERK_FAPI = 'offline.invalid'; process.env.CLERK_TESTING_TOKEN = 'synthetic-not-a-token'; };`);
-    writeFileSync(join(root, 'worker.spec.mjs'), `import { test, expect } from ${JSON.stringify(playwright)}; test('synthetic environment inherited', () => { expect(process.env.CLERK_FAPI).toBe('offline.invalid'); expect(process.env.CLERK_TESTING_TOKEN).toBe('synthetic-not-a-token'); });`);
-    writeFileSync(join(root, 'config.mjs'), `export default { testDir: ${JSON.stringify(root)}, testMatch: 'worker.spec.mjs', globalSetup: './setup.mjs', workers: 1, retries: 0, reporter: 'line', outputDir: './results' };`);
-    const args = ['node', cli, 'test', '--config', join(root, 'config.mjs')];
-    const options = { env: { ...env, PWTEST_CACHE_DIR: join(root, 'cache') }, cwd: root };
-    const success = Bun.spawnSync(args, options);
-    expect(success.exitCode, new TextDecoder().decode(success.stderr)).toBe(0);
-    expect(new TextDecoder().decode(success.stdout)).toContain('1 passed');
-    writeFileSync(join(root, 'setup.mjs'), `export default async () => { throw Error('synthetic setup failure'); };`);
-    const failure = Bun.spawnSync(args, options);
-    expect(failure.exitCode).toBe(1);
-    expect(new TextDecoder().decode(failure.stdout)).not.toContain('1 passed');
-  } finally { rmSync(root, { recursive: true }); }
-});

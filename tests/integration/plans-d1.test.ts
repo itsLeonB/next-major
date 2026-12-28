@@ -7,11 +7,11 @@ import { getPlatformProxy } from 'wrangler';
 
 test('generated D1 migrations enforce one Plan across states, preserve owners, and apply again', async () => {
   const path = await mkdtemp(join(tmpdir(), 'nextmajor-plans-'));
-  const migrate = () => {
-    const result = migrateD1(path);
+  const migrate = async () => {
+    const result = await migrateD1(path);
     expect(result.exitCode).toBe(0);
   };
-  migrate();
+  await migrate();
   const proxy = await getPlatformProxy<Env>({ persist: { path: join(path, 'v3') } });
   const db = proxy.env.DB;
   const insert = (id: string, student: string) => db.prepare("INSERT INTO plans (id, student_id, opportunity_id, last_source, logo_path, created_at) VALUES (?, ?, 'mext', '{}', '/assets/mext.png', '2026-12-10T00:00:00Z')").bind(id, student).run();
@@ -23,7 +23,7 @@ test('generated D1 migrations enforce one Plan across states, preserve owners, a
     }
     await insert('second', 'student-b');
     await expect(db.prepare("UPDATE plans SET state = 'invalid' WHERE id = 'second'").run()).rejects.toThrow(/CHECK constraint failed/);
-    migrate();
+    await migrate();
     const rows = await db.prepare('SELECT id, student_id, state, archived FROM plans ORDER BY id').all();
     expect(rows.results).toEqual([
       { id: 'first', student_id: 'student-a', state: 'submitted', archived: 1 },

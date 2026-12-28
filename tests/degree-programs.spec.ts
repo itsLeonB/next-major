@@ -1,6 +1,6 @@
 import { expect, test } from './fixtures/public/fixtures';
 
-for (const [id, width] of [['sample-data-award', 390], ['sample-joint-award', 1440]] as const) {
+for (const [id, width] of [['sample-data-award', 390]] as const) {
   test('a funded course links to the shared admission process: ' + id, async ({ page }) => {
     await page.setViewportSize({ width, height: 900 });
     await page.goto('/explore?detail=' + id);

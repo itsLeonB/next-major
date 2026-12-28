@@ -19,8 +19,8 @@ test('retirement migration preserves populated pre-retirement rows, defaults and
   const config = JSON.parse(await readFile('wrangler.jsonc', 'utf8'));
   config.d1_databases[0].migrations_dir = baseline;
   const configPath = join(path, 'wrangler.json'); await writeFile(configPath, JSON.stringify(config));
-  const migrate = (args: string[] = []) => expect(migrateD1(path, args).exitCode).toBe(0);
-  migrate(['--config', configPath]);
+  const migrate = async (args: string[] = []) => expect((await migrateD1(path, args)).exitCode).toBe(0);
+  await migrate(['--config', configPath]);
   const proxy = await getPlatformProxy<Env>({ persist: { path: join(path, 'v3') } });
   const db = proxy.env.DB;
   try {
@@ -43,7 +43,7 @@ test('retirement migration preserves populated pre-retirement rows, defaults and
     const tables = ['plans', 'tasks', 'personal_events', 'awards', 'study_profiles', 'student_preferences'];
     const rows = () => Promise.all(tables.map(async table => (await db.prepare(`SELECT * FROM ${table} ORDER BY rowid`).all()).results));
     const before = await rows();
-    migrate(); migrate();
+    await migrate(); await migrate();
     expect(await rows()).toEqual(before);
     expect((await db.prepare("SELECT name FROM sqlite_master WHERE name LIKE 'catalog_%'").all()).results).toEqual([]);
     expect(await selectPlans(db, 'other')).toMatchObject([{ isPrivate: true, notes: 'Secret' }]);

@@ -68,8 +68,7 @@ export async function installBrowserGuards(context: BrowserContext, origin: stri
   context.once('close', () => { allowed.clear(); ownedOrigins.delete(context); });
   await context.routeWebSocket('**/*', socket => { denied(); socket.close({ code: 1008, reason: 'Fixture denies WebSocket egress' }); });
   // shortcut: native browser redirects can bypass routes; use a transport proxy if tests add redirecting app endpoints.
-  await context.route('**/*', route => {
-    if (allowed.has(new URL(route.request().url()).origin)) return route.continue();
+  await context.route(url => !allowed.has(url.origin), route => {
     denied(); return route.abort('blockedbyclient');
   });
   guardRouting(context, allowed, denied);

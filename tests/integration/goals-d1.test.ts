@@ -13,7 +13,7 @@ let directory: string | undefined;
 beforeAll(async () => {
   await mkdir('/tmp/next-major-spec-1', { recursive: true });
   const path = directory = await mkdtemp('/tmp/next-major-spec-1/issue-6-d1-');
-  const migrated = migrateD1(path);
+  const migrated = await migrateD1(path);
   expect(migrated.exitCode).toBe(0);
   proxy = await getPlatformProxy<Env>({ persist: { path: join(path, 'v3') } });
   db = proxy.env.DB;

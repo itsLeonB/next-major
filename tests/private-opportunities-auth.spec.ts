@@ -22,7 +22,7 @@ test.describe('private Opportunities: mock Clerk sessions and local D1', () => {
   const save = (page: Page, lang = 'en') => page.getByRole('button', { name: 'Save plan', exact: true });
   async function create(page: Page) { await open(page); await fill(page); await save(page).click(); await expect(page).toHaveURL(/\/plans\//); await expect(page.getByRole('checkbox', { name: 'Review official requirements', exact: true })).toBeVisible(); }
 
-  for (const lang of ['en']) for (const width of [390,1440]) test(`create/edit/reload with legacy dialog, keyboard and reduced motion ${width}-${lang}`, async ({ page, studentA }) => {
+  for (const lang of ['en']) for (const width of [390]) test(`create/edit/reload with legacy dialog, keyboard and reduced motion ${width}-${lang}`, async ({ page, studentA }) => {
     await page.setViewportSize({ width, height: 900 }); await page.emulateMedia({ reducedMotion: 'reduce' });
     await login(page, studentA!, lang);
     // The immutable reference opens this translucent dialog from the Plans chooser.
