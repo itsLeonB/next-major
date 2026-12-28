@@ -17,11 +17,14 @@ const catalog = 'assets/catalog';
 const supportPaths = ['assets/countries.json', 'assets/logos_embedded.json'];
 const paths = [catalog, `:(exclude)${catalog}/generated`, ...supportPaths];
 
-async function git(...args: string[]) {
+async function gitBytes(...args: string[]) {
   const child = Bun.spawn(['git', ...args], { stdout: 'pipe', stderr: 'pipe' });
-  const [stdout, stderr, code] = await Promise.all([new Response(child.stdout).text(), new Response(child.stderr).text(), child.exited]);
+  const [stdout, stderr, code] = await Promise.all([new Response(child.stdout).arrayBuffer(), new Response(child.stderr).text(), child.exited]);
   if (code) throw new Error(`git ${args[0]} failed: ${stderr}`);
   return stdout;
+}
+async function git(...args: string[]) {
+  return new TextDecoder().decode(await gitBytes(...args));
 }
 function object(value: Value | undefined): value is { [key: string]: Value } {
   return value !== null && typeof value === 'object' && !Array.isArray(value);
@@ -68,46 +71,77 @@ function identity(path: string) {
 async function snapshot(revision: string, directory: string) {
   const records = new Map<string, Value>();
   const errors: string[] = [];
-  const tree = await git('ls-tree', '-r', '-z', revision, '--', catalog, ...supportPaths);
+  const tree = new TextDecoder('utf-8', { fatal: true }).decode(await gitBytes('ls-tree', '-r', '-z', revision, '--', catalog, ...supportPaths));
   const entries = tree.split('\0').filter(Boolean).map(entry => {
     const separator = entry.indexOf('\t');
     return { path: entry.slice(separator + 1), blob: /^(?:100644|100755) blob ([a-f0-9]+)$/.exec(entry.slice(0, separator))?.[1] };
   }).filter(({ path }) => !path.startsWith(`${catalog}/generated/`));
   const input = entries.filter(entry => entry.blob).map(entry => entry.blob + '\n').join('');
   const child = Bun.spawn(['git', 'cat-file', '--batch'], { stdin: new Blob([input]), stdout: 'pipe', stderr: 'pipe' });
-  const [stdout, stderr, code] = await Promise.all([new Response(child.stdout).arrayBuffer(), new Response(child.stderr).text(), child.exited]);
-  if (code) throw new Error(`git cat-file failed: ${stderr}`);
-  const bytes = Buffer.from(stdout);
+  const stderr = new Response(child.stderr).text();
+  const reader = child.stdout.getReader();
+  let chunk: Uint8Array = new Uint8Array(0);
   let offset = 0;
-  for (const { path, blob } of entries) {
-    if (!blob) {
-      errors.push(`${path}: expected a regular file`);
-      continue;
+  async function available(): Promise<boolean> {
+    if (offset < chunk.length) return true;
+    const next = await reader.read();
+    chunk = next.value ?? new Uint8Array(0);
+    offset = 0;
+    if (next.done) {
+      const code = await child.exited;
+      if (code) throw new Error(`git cat-file failed: ${await stderr}`);
+      return false;
     }
-    const newline = bytes.indexOf(10, offset);
-    const header = bytes.subarray(offset, newline).toString('ascii').split(' ');
-    const size = Number(header[2]);
-    if (newline < 0 || header.length !== 3 || header[0] !== blob || header[1] !== 'blob' ||
-      !/^\d+$/.test(header[2]!) || !Number.isSafeInteger(size) || size < 0 || size >= bytes.length - newline - 1 || bytes[newline + 1 + size] !== 10) {
-      throw new Error(`Invalid git cat-file response for ${path}`);
-    }
-    const raw = bytes.subarray(newline + 1, newline + 1 + size);
-    offset = newline + 1 + size + 1;
-    if (supportPaths.includes(path)) {
-      try { records.set(path, JSON.parse(new TextDecoder().decode(raw))); }
-      catch (error) { errors.push(`${path}: ${String(error)}`); }
-      continue;
-    }
-    const target = resolve(directory, path);
-    if (!target.startsWith(resolve(directory) + sep)) throw new Error(`Unsafe Catalog path: ${path}`);
-    await mkdir(dirname(target), { recursive: true });
-    await writeFile(target, raw);
-    if (/\.ya?ml$/.test(path)) {
-      try { records.set(path, parse(new TextDecoder().decode(raw), { uniqueKeys: true }) as Value); }
-      catch (error) { errors.push(`${path}: ${String(error)}`); }
-    }
+    return chunk.length > 0 || available();
   }
-  if (offset !== bytes.length) throw new Error('Unexpected trailing git cat-file output');
+  async function byte() {
+    return await available() ? chunk[offset++]! : null;
+  }
+  try {
+    for (const { path, blob } of entries) {
+      if (!blob) {
+        errors.push(`${path}: expected a regular file`);
+        continue;
+      }
+      const invalid = () => new Error(`Invalid git cat-file response for ${path}`);
+      const headerBytes: number[] = [];
+      for (let value; (value = await byte()) !== 10;) {
+        if (value === null || value > 127 || headerBytes.length >= 128) throw invalid();
+        headerBytes.push(value);
+      }
+      const header = String.fromCharCode(...headerBytes).split(' ');
+      const size = Number(header[2]);
+      if (header.length !== 3 || header[0] !== blob || header[1] !== 'blob' ||
+        !/^\d+$/.test(header[2]!) || !Number.isSafeInteger(size) || size < 0) throw invalid();
+      const raw = Buffer.allocUnsafe(size);
+      for (let written = 0; written < size;) {
+        if (!await available()) throw invalid();
+        const length = Math.min(size - written, chunk.length - offset);
+        raw.set(chunk.subarray(offset, offset + length), written);
+        offset += length;
+        written += length;
+      }
+      if (await byte() !== 10) throw invalid();
+      if (supportPaths.includes(path)) {
+        try { records.set(path, JSON.parse(new TextDecoder().decode(raw))); }
+        catch (error) { errors.push(`${path}: ${String(error)}`); }
+        continue;
+      }
+      const target = resolve(directory, path);
+      if (!target.startsWith(resolve(directory) + sep)) throw new Error(`Unsafe Catalog path: ${path}`);
+      await mkdir(dirname(target), { recursive: true });
+      await writeFile(target, raw);
+      if (/\.ya?ml$/.test(path)) {
+        try { records.set(path, parse(new TextDecoder().decode(raw), { uniqueKeys: true }) as Value); }
+        catch (error) { errors.push(`${path}: ${String(error)}`); }
+      }
+    }
+    if (await byte() !== null) throw new Error('Unexpected trailing git cat-file output');
+  } finally {
+    if (child.exitCode === null) child.kill('SIGKILL');
+    try { await reader.cancel(); }
+    finally { await Promise.all([child.exited, stderr]); }
+  }
   try {
     const data = (path: string) => {
       const value = records.get(path);

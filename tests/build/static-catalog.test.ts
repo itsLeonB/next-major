@@ -221,6 +221,7 @@ for (const [name, response, message] of [
   ['nonzero exit', 'echo batch-failed >&2; exit 7', 'git cat-file failed: batch-failed'],
   ['missing object', 'printf "%s missing\\n" "$FIRST_BLOB"', 'Invalid git cat-file response'],
   ['wrong object ID', 'printf "0 blob 0\\n\\n"', 'Invalid git cat-file response'],
+  ['high-bit header', 'read first; printf "%s \\342\\354\\357\\342 %s\\n" "$FIRST_BLOB" "$FIRST_SIZE"; "$REAL_GIT" cat-file blob "$FIRST_BLOB"; printf "\\n"; "$REAL_GIT" "$@"', 'Invalid git cat-file response'],
   ['trailing bytes', '"$REAL_GIT" "$@"; printf extra', 'Unexpected trailing git cat-file output'],
   ['truncated body', 'printf "%s blob 10\\nshort\\n" "$FIRST_BLOB"', 'Invalid git cat-file response'],
   ['wrong delimiter', 'printf "%s blob 1\\nx!" "$FIRST_BLOB"', 'Invalid git cat-file response'],
@@ -232,11 +233,81 @@ for (const [name, response, message] of [
   const result = await review(root, base, base, output, {
     PATH: bin + ':' + process.env.PATH, REAL_GIT: Bun.which('git')!,
     FIRST_BLOB: await git(root, 'rev-parse', `${base}:assets/catalog/providers/fcdo.yaml`),
+    FIRST_SIZE: String(Buffer.byteLength(JSON.stringify(provider))),
   });
   expect(result.code).not.toBe(0);
   expect(result.stderr).toContain(message);
   expect(await Bun.file(join(output, 'report.json')).exists()).toBe(false);
 }));
+
+test('stops and reaps a still-writing batch child after a framing error', () => reviewFixture(async (root, output) => {
+  const base = await commit(root, 'Valid snapshot');
+  const bin = join(root, 'bin');
+  const pidFile = join(root, 'batch.pid');
+  await mkdir(bin);
+  const producer = join(bin, 'producer.ts');
+  await writeFile(producer, `
+await Bun.write(${JSON.stringify(pidFile)}, String(process.pid));
+await Bun.stdout.write('invalid header\\n');
+setTimeout(() => process.exit(7), 2000);
+for (;;) await Bun.stdout.write(new Uint8Array(65536));
+`);
+  await writeFile(join(bin, 'git'), `#!/bin/sh\nif [ "$1" = cat-file ]; then exec "${process.execPath}" "${producer}"; fi\nexec "$REAL_GIT" "$@"\n`, { mode: 0o755 });
+  const result = await review(root, base, base, output, { PATH: bin + ':' + process.env.PATH, REAL_GIT: Bun.which('git')! });
+  expect(result.code).not.toBe(0);
+  expect(result.stderr).toContain('Invalid git cat-file response');
+  const pid = Number(await readFile(pidFile, 'utf8'));
+  expect(() => process.kill(pid, 0)).toThrow();
+}));
+
+test('rejects invalid UTF-8 filenames before colliding paths can be written', () => reviewFixture(async (root, output, source) => {
+  for (const byte of [0xfe, 0xff]) {
+    await writeFile(Buffer.concat([Buffer.from(source + '/notes-'), Buffer.from([byte]), Buffer.from('.txt')]), 'notes');
+  }
+  const base = await commit(root, 'Distinct non-UTF-8 paths');
+  const result = await review(root, base, base, output);
+  expect(result.code).not.toBe(0);
+  expect(result.stderr).toContain('encoded data');
+  expect(await Bun.file(join(output, 'report.json')).exists()).toBe(false);
+}));
+
+test('writes each streamed blob before reading the rest and drains stderr concurrently', () => reviewFixture(async (root, output, source) => {
+  await writeFile(join(source, '00-streamed.txt'), 'x'.repeat(256 * 1024));
+  const base = await commit(root, 'Bounded streaming snapshot');
+  const bin = join(root, 'bin');
+  const scratch = join(root, 'scratch');
+  await mkdir(bin);
+  await mkdir(scratch);
+  const proxy = join(bin, 'batch.ts');
+  await writeFile(proxy, `
+const input = await Bun.stdin.text();
+const [first, ...rest] = input.trimEnd().split('\\n');
+await Bun.stderr.write('e'.repeat(256 * 1024));
+const blob = Bun.spawn([process.env.REAL_GIT!, 'cat-file', 'blob', first!], { stdout: 'pipe' });
+const raw = await new Response(blob.stdout).arrayBuffer();
+await blob.exited;
+await Bun.stdout.write(first + ' blob ' + raw.byteLength + '\\n');
+await Bun.stdout.write(raw);
+await Bun.stdout.write('\\n');
+let written = false;
+for (let i = 0; i < 200; i++) {
+  for await (const path of new Bun.Glob('nextmajor-review-*/*/assets/catalog/00-streamed.txt').scan(process.env.TMPDIR!)) {
+    if (Bun.file(process.env.TMPDIR + '/' + path).size === raw.byteLength) written = true;
+  }
+  if (written) break;
+  await Bun.sleep(10);
+}
+if (!written) throw new Error('reader buffered the snapshot instead of writing the first blob');
+const child = Bun.spawn([process.env.REAL_GIT!, 'cat-file', '--batch'], {
+  stdin: new Blob([rest.join('\\n') + '\\n']), stdout: 'inherit', stderr: 'inherit',
+});
+process.exitCode = await child.exited;
+`);
+  await writeFile(join(bin, 'git'), `#!/bin/sh\nif [ "$1" = cat-file ]; then exec "${process.execPath}" "${proxy}"; fi\nexec "$REAL_GIT" "$@"\n`, { mode: 0o755 });
+  expect(await review(root, base, base, output, {
+    PATH: bin + ':' + process.env.PATH, REAL_GIT: Bun.which('git')!, TMPDIR: scratch,
+  })).toMatchObject({ code: 0, stderr: '' });
+}), 10000);
 
 test('validates new logo registry entries and country support at each pinned revision', () => reviewFixture(async (root, output, source) => {
   const base = await commit(root, 'Base support');
