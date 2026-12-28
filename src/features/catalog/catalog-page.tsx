@@ -36,6 +36,13 @@ const labelClass = 'mb-[7px] block text-[14px] font-[650]';
 const filterGrid = 'grid grid-cols-4 items-end gap-x-[14px] gap-y-4 [@media(width<=1100px)]:grid-cols-2 [@media(width<=540px)]:grid-cols-1';
 const selectClass = 'h-[48.8px] min-h-[46px] w-full min-w-0 max-w-full rounded-xl border border-[#a09184] bg-white px-3 py-[11px] text-[16px] leading-[1.55]';
 
+// Removing an applied chip also clears it from an open draft, keeping other pending edits.
+function removeFromDraft<T extends { country: string; moreCountries: string[] }>(draft: T, item: { key: string; remove: object }): T {
+  if (!item.key.startsWith('country-')) return { ...draft, ...item.remove };
+  const [country = '', ...moreCountries] = [draft.country, ...draft.moreCountries].filter(id => id && id !== item.key.slice(8));
+  return { ...draft, country, moreCountries };
+}
+
 export function CatalogPage() {
   const { sessionId } = useStudent();
   const goals = useQuery({ ...goalsQuery(sessionId ?? ''), enabled: Boolean(sessionId) });
@@ -170,7 +177,7 @@ export function CatalogPage() {
         </fieldset>
         <div className="flex items-center justify-end gap-2 border-t border-[#e4d9ce] pt-4 [@media(width<=540px)]:[&>button]:flex-1"><Button type="button" variant="ghost" className="px-[10px] py-[10px]" onClick={() => { setChoices(catalogSearch.parse({})); countryInput.current?.focus(); }}>{'Reset choices'}</Button><Button type="submit">{'Apply filters'}</Button></div>
       </form>}
-      {applied.length > 0 && <div aria-label={'Applied filters'} className="mt-3 flex flex-wrap items-center gap-2">{applied.map(item => <button key={item.key} className="flex min-h-11 items-center justify-between gap-3 rounded-lg border border-[#cbbbad] bg-muted px-3 py-2 text-[14px] text-[#594638] hover:bg-[#e8ddd1] [&_.icon]:size-4" aria-label={'Remove filter ' + item.label} onClick={() => void update({ ...item.remove, page: 1 }).then(() => { filterButton.current?.focus(); setAnnouncement('Filters updated.'); })}>{item.label}<Icon name="close"/></button>)}<Button variant="ghost" onClick={() => void reset()} className="px-0 font-[650] text-[#9a3717]">{'Clear all'}</Button></div>}
+      {applied.length > 0 && <div aria-label={'Applied filters'} className="mt-3 flex flex-wrap items-center gap-2">{applied.map(item => <button key={item.key} className="flex min-h-11 items-center justify-between gap-3 rounded-lg border border-[#cbbbad] bg-muted px-3 py-2 text-[14px] text-[#594638] hover:bg-[#e8ddd1] [&_.icon]:size-4" aria-label={'Remove filter ' + item.label} onClick={() => { setChoices(draft => removeFromDraft(draft, item)); void update({ ...item.remove, page: 1 }).then(() => { filterButton.current?.focus(); setAnnouncement('Filters updated.'); }); }}>{item.label}<Icon name="close"/></button>)}<Button variant="ghost" onClick={() => void reset()} className="px-0 font-[650] text-[#9a3717]">{'Clear all'}</Button></div>}
     </section>
     <div className="my-[18px] flex flex-wrap items-center justify-between gap-3 [@media(width<=540px)]:flex-col [@media(width<=540px)]:items-stretch [@media(width<=540px)]:gap-3">
       <ToggleGroup className="flex-wrap [@media(width>540px)]:shrink-0" aria-label={'Opportunity type'} value={[type]} onValueChange={values => { const value = values[0]; if (value === 'all' || value === 'scholarship' || value === 'admission' || value === 'university') void update({ type: value, ...studySearch.parse({}), page: 1 }); }}><ToggleGroupItem value="all">{'All'}</ToggleGroupItem><ToggleGroupItem value="scholarship">{'Scholarship'}</ToggleGroupItem><ToggleGroupItem value="admission">{'Admission'}</ToggleGroupItem><ToggleGroupItem value="university">{'University'}</ToggleGroupItem></ToggleGroup>

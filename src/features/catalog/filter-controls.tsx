@@ -2,6 +2,7 @@ import { useMemo, type ReactNode, type Ref } from 'react';
 import { Combobox } from '@base-ui/react/combobox';
 import { Popover } from '@base-ui/react/popover';
 import { Icon } from '../../components/icon';
+import { countryNames } from './country-names';
 
 type Place = { id: string; name: string };
 type PlaceGroup = { value: string; items: Place[] };
@@ -14,8 +15,9 @@ export function DestinationPicker({ id, regions, countries, value, onChange, inp
     { value: 'Countries and territories', items: [...countries].sort((a, b) => a.name.localeCompare(b.name, 'en-GB')) },
   ], [regions, countries]);
   const byID = useMemo(() => new Map(groups.flatMap(group => group.items.map(place => [place.id, place] as const))), [groups]);
-  const selected = value.flatMap(id => byID.get(id) ?? []);
-  return <Combobox.Root multiple items={groups} value={selected} onValueChange={places => onChange(places.map(place => place.id))}
+  // Keep selections outside the current option list, such as a country with no active Opportunities.
+  const selected = value.map(id => byID.get(id) ?? { id, name: countryNames([id]) });
+  return <Combobox.Root multiple autoHighlight items={groups} value={selected} onValueChange={places => onChange(places.map(place => place.id))}
     itemToStringLabel={(place: Place) => place.name} isItemEqualToValue={(a: Place, b: Place) => a.id === b.id}>
     <Combobox.InputGroup className="relative flex min-h-[48.8px] w-full min-w-0 cursor-text items-center rounded-xl border border-[#a09184] bg-white py-[6px] pr-[72px] pl-2 focus-within:outline-3 focus-within:outline-offset-2 focus-within:outline-ring">
       <Combobox.Chips className="flex w-full min-w-0 flex-wrap items-center gap-[6px]" aria-label={selected.length ? 'Selected destinations' : undefined}>

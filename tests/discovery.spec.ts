@@ -174,3 +174,21 @@ test('route validation handles malformed inputs, unknown countries, page limits 
   await expect(page.getByRole('status')).toHaveText(`${listings.length} opportunities`);
   await expect(page.getByRole('searchbox')).toHaveValue('');
 });
+
+test('destination picker keeps unlisted picks, selects on Enter and follows chip removal', async ({ page }) => {
+  await page.goto('/explore?country=japan&moreCountries=' + encodeURIComponent(JSON.stringify(['iceland'])));
+  await catalogReady(page);
+  const filters = page.getByRole('button', { name: 'Filters', exact: true });
+  const input = page.getByRole('combobox', { name: 'Destination', exact: true });
+  await filters.click();
+  await expect(page.getByRole('button', { name: 'Remove Iceland', exact: true })).toBeVisible();
+  await input.fill('Singapore');
+  await input.press('Enter');
+  await expect(page.getByRole('button', { name: 'Remove Singapore', exact: true })).toBeVisible();
+  await page.getByRole('button', { name: 'Remove filter Japan', exact: true }).click();
+  await expect(page.getByRole('button', { name: 'Remove Japan', exact: true })).toHaveCount(0);
+  await page.getByRole('button', { name: 'Apply filters', exact: true }).click();
+  await expect(page.getByRole('button', { name: 'Remove filter Iceland', exact: true })).toBeVisible();
+  await expect(page.getByRole('button', { name: 'Remove filter Singapore', exact: true })).toBeVisible();
+  await expect(page.getByRole('button', { name: 'Remove filter Japan', exact: true })).toHaveCount(0);
+});
