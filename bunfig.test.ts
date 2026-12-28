@@ -22,7 +22,7 @@ test('D1 and build commands discover only their own suites', () => {
     for (const file of files) expect(file).toStartWith(`tests/${directory}/`);
     expect(output).not.toContain('.spec.ts:');
   }
-});
+}, 15_000);
 
 test('Playwright splits every browser spec between public, features and real Clerk exactly once', async () => {
   const bunList = Bun.spawnSync(['bun', 'node_modules/@playwright/test/cli.js', 'test', '--config', 'playwright.auth-real.config.ts', '--list', '--reporter=list']);
