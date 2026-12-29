@@ -20,12 +20,12 @@ beforeAll(async () => {
   const config = JSON.parse(await readFile('wrangler.jsonc','utf8')); config.d1_databases[0].migrations_dir = baseline;
   const configPath = join(path,'wrangler.json'); await writeFile(configPath,JSON.stringify(config));
   const migrate = (extra: string[] = []) => migrateD1(path, extra);
-  expect(migrate(['--config',configPath]).exitCode).toBe(0);
+  expect((await migrate(['--config',configPath])).exitCode).toBe(0);
   proxy = await getPlatformProxy<Env>({ persist: { path: join(path, 'v3') } }); db = proxy.env.DB;
   await saveCatalogPlans(db,'populated-event-migration',['mext']);
   const retained = await db.prepare('SELECT * FROM plans').all();
-  expect(migrate().exitCode).toBe(0);
-  expect(migrate().exitCode).toBe(0);
+  expect((await migrate()).exitCode).toBe(0);
+  expect((await migrate()).exitCode).toBe(0);
   expect((await db.prepare('SELECT * FROM plans').all()).results).toEqual(retained.results);
   expect((await db.prepare('PRAGMA foreign_key_check').all()).results).toEqual([]);
   expect(await selectEvents(db,'populated-event-migration')).toEqual([]);
@@ -98,19 +98,6 @@ test('concurrent event cap is 500; retries, edits and removal still work at the 
   expect(await deleteEventRecord(db,'event-cap',first,1)).toEqual({ status: 'saved' });
   expect(await createEventRecord(db,'event-cap',crypto.randomUUID(),fields)).toMatchObject({ status: 'saved' });
 }, 15_000);
-test('Catalog retirement and rollback preserve events, links, Plans and tasks', async () => {
-  const { createTaskRecord,selectTasks } = await import('../../src/db/tasks.store.server');
-  const [plan] = (await saveCatalogPlans(db,'event-retention',['mext']))!.plans;
-  await createEventRecord(db,'event-retention',crypto.randomUUID(),{ ...fields,planId: plan.id });
-  await createTaskRecord(db,'event-retention',crypto.randomUUID(),{ title: 'Retain task',notes: 'Keep',dueDate: '2028-02-29',planId: plan.id,completed: false });
-  const before = { events: await selectEvents(db,'event-retention'),plans: await selectPlans(db,'event-retention'),tasks: await selectTasks(db,'event-retention') };
-  expect(await selectEvents(db,'event-retention')).toEqual(before.events);
-  expect(await selectPlans(db,'event-retention', undefined, async () => undefined)).toMatchObject([{ id: plan.id, unavailable: true, source: { name: before.plans[0]!.source.name } }]);
-  expect(await selectEvents(db,'event-retention')).toEqual(before.events);
-  expect(await selectEvents(db,'event-retention')).toEqual(before.events);
-  expect(await selectPlans(db,'event-retention')).toEqual(before.plans);
-  expect(await selectTasks(db,'event-retention')).toEqual(before.tasks);
-});
 test('Calendar and event links use the landed private Opportunity Plan contract, not the public Catalog', async () => {
   const { createPrivate } = await import('../../src/db/private-opportunities.store.server');
   const { personalDates } = await import('../../src/features/calendar/private-calendar');

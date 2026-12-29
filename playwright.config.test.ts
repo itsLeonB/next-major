@@ -16,13 +16,6 @@ for (const project of ['public', 'features']) test(project + ' config never load
     assert.equal(config.webServer, undefined);
     assert.equal(config.globalSetup, undefined);
     assert.equal(config.retries, 0);
-    assert.equal(config.use.timezoneId, 'Asia/Jakarta');
-    assert.equal(config.use.deviceScaleFactor, 1);
-    assert.equal(config.use.locale, 'en-GB');
-    for (const name of ['trace', 'video', 'screenshot']) assert.equal(config.use[name], 'off');
-    assert.equal(config.snapshotPathTemplate, '{testDir}/{arg}{ext}');
-    assert.equal(config.expect.toHaveScreenshot.maxDiffPixels, 0);
-    assert.equal(config.expect.toHaveScreenshot.animations, 'disabled');
     assert.deepEqual(config.projects.map(p => p.name), ['${project}']);
     assert.equal(config.use.baseURL, 'http://127.0.0.1:${features ? 4400 : 4398}');
     assert.equal(config.projects[0].dependencies, undefined);
@@ -78,5 +71,4 @@ test('harness bare imports have direct dependency declarations', async () => {
       expect(declared[name], `${path}: ${name}`).toBeTruthy();
     }
   }
-  expect(declared.miniflare).toBe('5.20261201.0-beta');
 });

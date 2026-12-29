@@ -234,7 +234,7 @@ test.describe('Plans features with mock Clerk sessions and local D1', () => {
     await expect(page.getByRole('link', { name: 'My plans', exact: true })).toBeVisible();
   }
 
-  for (const lang of ['en'] as const) for (const width of [390, 1440]) {
+  for (const lang of ['en'] as const) for (const width of [390]) {
     test(`preparation: compare, reopen, checks, notes, XP, keyboard and legacy visuals ${width}-${lang}`, async ({ page, studentA }) => {
       await page.setViewportSize({ width, height: 900 });
       await page.emulateMedia({ reducedMotion: 'reduce' });

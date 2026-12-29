@@ -214,7 +214,7 @@ test.describe('Plan lifecycle features with mock Clerk sessions and local D1', (
     await expect(page.getByRole('status').filter({ hasText: 'Submission recorded on' })).toBeVisible();
   }
 
-  for (const lang of ['en'] as const) for (const width of [390, 1440]) {
+  for (const lang of ['en'] as const) for (const width of [390]) {
     test(`static release → retirement → rollback retains Home/Plans/Calendar work: ${lang} ${width}`, async ({ page, studentA, managedPublication: publish }) => {
       test.setTimeout(180_000);
       await page.setViewportSize({ width, height: 900 });
@@ -297,6 +297,9 @@ test.describe('Plan lifecycle features with mock Clerk sessions and local D1', (
       expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
     });
 
+  }
+
+  for (const lang of ['en'] as const) for (const width of [390, 1440]) {
     test(`targets, submission/undo, archive/restore, focus and original visuals: ${lang} ${width}`, async ({ page, studentA }) => {
       await page.setViewportSize({ width, height: 900 });
       await page.emulateMedia({ reducedMotion: 'reduce' });

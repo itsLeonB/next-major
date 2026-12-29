@@ -271,6 +271,7 @@ test('rejects invalid UTF-8 filenames before colliding paths can be written', ()
   expect(await Bun.file(join(output, 'report.json')).exists()).toBe(false);
 }));
 
+// Good test: regression lock for the generated-path UTF-8 failure fixed in 1420a56.
 test('ignores generated files before decoding invalid UTF-8 filenames', () => reviewFixture(async (root, output, source) => {
   await mkdir(join(source, 'generated'));
   for (const byte of [0xfe, 0xff]) {

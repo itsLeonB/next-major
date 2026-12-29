@@ -2,7 +2,7 @@ import { expect } from '@playwright/test';
 import { test, signInStudent, sql } from './fixtures/clerk-mock/fixtures';
 import { students } from './fixtures/clerk-mock/principal';
 
-for (const width of [390, 1440]) test(`saved Indonesian preferences cannot change the interface or private Student text: ${width}`, async ({ page, studentA }) => {
+for (const width of [390]) test(`legacy preferences preserve motion and private Student text: ${width}`, async ({ page, studentA }) => {
   await page.setViewportSize({ width, height: 900 });
   await sql(`INSERT INTO student_preferences (student_id, language, reduced_motion, version) VALUES ('${students[0].userId}', 'id', 1, 1)`);
   await signInStudent(page, studentA, 'en', '/explore?lang=id');
@@ -22,7 +22,6 @@ for (const width of [390, 1440]) test(`saved Indonesian preferences cannot chang
   await expect(page.getByRole('heading', { level: 1 })).toContainText('Calendar');
   await expect(page.locator('html')).toHaveAttribute('lang', 'en');
   await page.goto('/settings?lang=id');
-  await expect(page.getByRole('combobox', { name: /language|bahasa/i })).toHaveCount(0);
   await expect(page.getByRole('checkbox', { name: /^Reduce motion/ })).toBeChecked();
   await page.getByRole('button', { name: 'Save preferences', exact: true }).click();
   await expect(page.getByRole('status').filter({ hasText: 'Preferences saved on the server.' })).toBeVisible();

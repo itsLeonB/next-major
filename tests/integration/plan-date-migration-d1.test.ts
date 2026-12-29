@@ -22,7 +22,7 @@ test('populated pre-date D1 Plans retain personal data and render unknown submis
     const configPath = join(path, 'wrangler.json');
     await writeFile(configPath, JSON.stringify(config));
     const migrate = (extra: string[] = []) => migrateD1(path, extra);
-    expect(migrate(['--config', configPath]).exitCode).toBe(0);
+    expect((await migrate(['--config', configPath])).exitCode).toBe(0);
     proxy = await getPlatformProxy<Env>({ persist: { path: join(path, 'v3') } });
     const db = proxy.env.DB;
     await seedPreRetirementCatalog(db);
@@ -42,12 +42,12 @@ test('populated pre-date D1 Plans retain personal data and render unknown submis
     const before = await rows();
     const earned = await awards();
     expect(before).toHaveLength(4);
-    expect(migrate().exitCode).toBe(0);
+    expect((await migrate()).exitCode).toBe(0);
     const after = await rows();
     expect(after.map(({ target_date, submitted_at, private_version, ...row }) => row)).toEqual(before);
     expect(after.every(row => row.target_date === '' && row.submitted_at === '' && row.private_version === 0)).toBe(true);
     expect(await awards()).toEqual(earned);
-    expect(migrate().exitCode).toBe(0);
+    expect((await migrate()).exitCode).toBe(0);
     expect(await rows()).toEqual(after);
     for (const { owner, state, archived } of fixtures) {
       const [plan] = await selectPlans(db, owner);
@@ -56,7 +56,6 @@ test('populated pre-date D1 Plans retain personal data and render unknown submis
       expect(await readProgress(db, owner)).toMatchObject({ xp: 50, submissionRecorded: state === 'submitted' && !archived });
       if (state === 'submitted') {
         // PlanCard and SubmissionBanner both use this production display boundary.
-        expect(displayPlanDate(plan.submittedAt)).toBe("Not set");
         expect(displayPlanDate(plan.submittedAt)).toBe('Not set');
       }
     }

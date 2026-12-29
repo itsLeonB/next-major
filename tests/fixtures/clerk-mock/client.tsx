@@ -12,9 +12,12 @@ export function ClerkProvider({ children }: { children: ReactNode }) {
   const [identity, setIdentity] = useState(current);
   useEffect(() => {
     const channel = new BroadcastChannel('nextmajor-fixture');
-    channel.onmessage = () => setIdentity(current());
+    channel.onmessage = event => setIdentity(event.data);
+    return () => channel.close();
+  }, []);
+  useEffect(() => {
     window.__nextmajorFixture = { sessionId: identity.sessionId };
-    return () => { delete window.__nextmajorFixture; channel.close(); };
+    return () => { delete window.__nextmajorFixture; };
   }, [identity]);
   async function signOut() {
     document.cookie = cookieName + '=; Path=/; SameSite=Strict; Max-Age=0';
@@ -48,7 +51,7 @@ export function useSignIn() {
 }
 function notify() {
   const channel = new BroadcastChannel('nextmajor-fixture');
-  channel.postMessage('identity-changed');
+  channel.postMessage(current());
   channel.close();
 }
 export function useSignUp() { return { signUp: undefined }; }

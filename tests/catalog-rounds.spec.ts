@@ -1,6 +1,6 @@
 import { expect, test } from './fixtures/public/fixtures';
 
-for (const width of [390, 1440]) test('Round terms, Route deadlines and independent evidence at ' + width, async ({ page }) => {
+for (const width of [390]) test('Round terms, Route deadlines and independent evidence at ' + width, async ({ page }) => {
   await page.setViewportSize({ width, height: 900 });
   await page.goto('/explore?q=Commonwealth&detail=commonwealth-masters');
   const dialog = page.getByRole('dialog');

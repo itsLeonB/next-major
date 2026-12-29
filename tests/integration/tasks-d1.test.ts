@@ -23,14 +23,14 @@ beforeAll(async () => {
   const configPath = join(path, 'wrangler.json');
   await writeFile(configPath, JSON.stringify(config));
   const migrate = (extra: string[] = []) => migrateD1(path, extra);
-  expect(migrate(['--config', configPath]).exitCode).toBe(0);
+  expect((await migrate(['--config', configPath])).exitCode).toBe(0);
   proxy = await getPlatformProxy<Env>({ persist: { path: join(path, 'v3') } });
   db = proxy.env.DB;
   await seedPreRetirementCatalog(db);
   await db.prepare('INSERT INTO plans (id, student_id, opportunity_id, last_source, logo_path, created_at) SELECT ?, ?, id, source, logo_path, ? FROM catalog_opportunities WHERE id=?').bind(crypto.randomUUID(), 'migration-owner', '2026-07-01', 'mext').run();
-  expect(migrate().exitCode).toBe(0);
+  expect((await migrate()).exitCode).toBe(0);
   expect(await selectPlans(db, 'migration-owner')).toHaveLength(1);
-  expect(migrate().exitCode).toBe(0);
+  expect((await migrate()).exitCode).toBe(0);
   expect(await selectTasks(db, 'migration-owner')).toEqual([]);
 }, 60_000);
 afterAll(() => disposeD1(proxy, directory));

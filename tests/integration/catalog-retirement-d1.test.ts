@@ -18,8 +18,8 @@ import { planSummary } from '../../src/features/plans/plan-download';
 
 test('static update and retirement retain the original snapshot, linked work and personal dates', async () => {
   const path = await mkdtemp(join(tmpdir(), 'nextmajor-retirement-'));
-  const migrate = () => expect(migrateD1(path).exitCode).toBe(0);
-  migrate();
+  const migrate = async () => expect((await migrateD1(path)).exitCode).toBe(0);
+  await migrate();
   const proxy = await getPlatformProxy<Env>({ persist: { path: join(path, 'v3') } });
   const db = proxy.env.DB;
   try {
