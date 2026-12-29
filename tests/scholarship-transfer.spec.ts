@@ -85,10 +85,94 @@ test('disputed Indonesian access excludes DAAD even with Likely Matches enabled'
   await expect(detail).toContainText('Indonesian citizenship: conflicting');
   await expect(detail).toContainText('ISIC includes Indonesia');
   await expect(
-    detail.getByRole('link', { name: 'jadibeasiswa.id · checked 2026-12-15' }),
+    detail.getByRole('link', { name: 'jadibeasiswa.id · checked 2026-12-29' }),
   ).toHaveAttribute('href', 'https://jadibeasiswa.id/beasiswa-daad/');
   await page.keyboard.press('Escape');
   await expect(page.getByRole('status')).toHaveText('0 opportunities');
+});
+
+for (const width of [1440, 390]) {
+  test(`DAAD STEM exposes its historical residence and budget assumptions before Save: ${width}`, async ({
+    page,
+  }) => {
+    await page.setViewportSize({ width, height: 900 });
+    const original =
+      '/explore?type=scholarship&q=STEM&degree=S2&country=region-europe' +
+      '&applyFrom=indonesia&noPriorTies=true&fullFunding=true';
+    const award = page.getByRole('article', {
+      name: 'Study Scholarships for STEM Disciplines',
+      exact: true,
+    });
+    await page.goto(original);
+    await expect(award).toHaveCount(0);
+    for (const filters of ['', '&subject=Technology&teachingLanguage=English&noDeparture=true']) {
+      await page.goto(original + '&likely=true' + filters);
+      await expect(award).toContainText('Likely Match · 2026 terms');
+      await expect(award).toContainText(
+        'resident in Germany for longer than 15 months at the application deadline',
+      );
+      await expect(award).toContainText('Initial cash');
+      await expect(award).toContainText('six-month example does not establish all 24 months');
+    }
+    await award.getByRole('button', { name: 'View details', exact: true }).click();
+    const detail = page.getByRole('dialog');
+    await expect(detail).toContainText('Residence rules: assumed');
+    await expect(detail).toContainText('STEM master’s 2027–28');
+    await expect(detail).toContainText('No new application or extension is confirmed');
+    await expect(
+      detail.getByRole('link', { name: 'www.stw-saarland.de · checked 2026-12-29' }).first(),
+    ).toHaveAttribute('href', 'https://www.stw-saarland.de/en/living/guckelsberg-dormitory/');
+    await expect(
+      detail.getByRole('button', { name: 'Save & start a plan', exact: true }),
+    ).toBeVisible();
+    await page.keyboard.press('Escape');
+    await award.getByRole('checkbox').check();
+    await page.getByRole('searchbox').fill('Clarendon');
+    await page
+      .getByRole('article', { name: 'Clarendon Scholarships', exact: true })
+      .getByRole('checkbox')
+      .check();
+    await page.getByRole('button', { name: 'Compare (2)', exact: true }).click();
+    const comparison = page.getByRole('dialog');
+    const conditions = comparison.getByRole('row').filter({
+      has: page.getByRole('rowheader', { name: 'Match and assumptions', exact: true }),
+    });
+    await expect(conditions).toContainText(
+      'resident in Germany for longer than 15 months at the application deadline',
+    );
+    await expect(conditions).toContainText('Initial cash');
+    await expect(
+      comparison.getByRole('button', { name: 'Save choices & continue', exact: true }),
+    ).toBeVisible();
+    expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(
+      true,
+    );
+  });
+}
+
+test('MOFA stays pending Indonesian access despite an affordable NTU dorm scenario', async ({
+  page,
+}) => {
+  const original =
+    '/explore?type=scholarship&q=MOFA&degree=S2&country=taiwan' +
+    '&applyFrom=indonesia&noPriorTies=true&fullFunding=true&likely=true';
+  for (const filters of ['', '&subject=Technology&teachingLanguage=English&noDeparture=true']) {
+    await page.goto(original + filters);
+    await expect(
+      page.getByRole('article', { name: 'MOFA Taiwan Scholarship', exact: true }),
+    ).toHaveCount(0);
+  }
+  await page.goto(original + '&detail=mofa-taiwan-scholarship');
+  const detail = page.getByRole('dialog');
+  await expect(detail).toContainText('Indonesian citizenship: unknown');
+  await expect(detail).toContainText(
+    'no applicable Indonesian MOFA special-consideration procedure',
+  );
+  await expect(detail).toContainText('NT$4,316');
+  await expect(detail).toContainText('not year-round coverage or proof of a funded English course');
+  await expect(
+    detail.getByRole('link', { name: 'law.mofa.gov.tw · checked 2026-12-29' }).first(),
+  ).toHaveAttribute('href', 'https://law.mofa.gov.tw/EngLawContent.aspx?id=54&lan=E');
 });
 
 test('the original search keeps real evidence, historical terms and application location distinct', async ({

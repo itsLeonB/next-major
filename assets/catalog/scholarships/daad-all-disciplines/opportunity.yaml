@@ -12,8 +12,9 @@ verification:
     - *call
     - &isic https://www.isic.co.id/beasiswa/daad-study-scholarships-all-academic-fields-2027
     - &jadi https://jadibeasiswa.id/beasiswa-daad/
-  officialSourceUrls: [*call]
-  lastCheckedAt: 2026-12-15
+    - &general https://www2.daad.de/deutschland/stipendium/datenbank/en/21148-scholarship-database.pdf?detail=50026200&origin=16&page=1
+  officialSourceUrls: [*call, *general]
+  lastCheckedAt: 2026-12-29
 studyOptions:
   - id: full-masters-2027
     degreeLevel: S2
@@ -27,12 +28,50 @@ studyOptions:
       destinationCountry: *study
       nationality:
         confidence: conflicting
-        gap: ISIC includes Indonesia, but JadiBeasiswa reports that DAAD omits Indonesia from the eligible countries. The general call does not settle access for Indonesians.
+        gap: ISIC includes Indonesia, but JadiBeasiswa reports that DAAD omits Indonesia from the eligible countries. Rechecks on 29 December 2026 did not resolve this conflict. Live DAAD pages showed an outage notice; indexed general terms and another country's contact details do not establish Indonesian access.
         sources:
-          - { url: *isic, checkedAt: 2026-12-15 }
-          - { url: *jadi, checkedAt: 2026-12-15 }
+          - url: *isic
+            checkedAt: 2026-12-29
+            excerpt: Ya. Indonesia termasuk negara Emerging Country yang eligible untuk Master Studies for All Academic Fields.
+          - url: *jadi
+            checkedAt: 2026-12-29
+            excerpt: Perlu dicatat, program “Master Studies for All Academic Disciplines” tidak memuat Indonesia dalam daftar negara di basis data DAAD.
           - { url: *call, checkedAt: 2026-12-15 }
+      residence:
+        result: pass
+        confidence: assumed
+        rule: Your application cannot be considered, if you have been resident in Germany for longer than 15 months at the application deadline.
+        assumption: You have not been resident in Germany for longer than 15 months at the application deadline. This does not resolve Indonesian access.
+        gap: Indexed general award terms, not an Indonesian route. Personal history and treatment of interrupted residence remain unchecked; citizenship and Apply From do not establish them.
+        sources:
+          - url: *general
+            checkedAt: 2026-12-29
+            excerpt: Your application cannot be considered, if you have been resident in Germany for longer than 15 months at the application deadline.
+      noPriorTies:
+        result: pass
+        confidence: assumed
+        rule: The full-degree route requires a first degree, not a degree earned abroad.
+        assumption: An Indonesian first degree can meet the general full-degree requirement without prior foreign ties.
+        gap: These indexed general terms do not establish Indonesian access or country-specific recognition. The nationality conflict still blocks matching.
+        sources:
+          - url: *general
+            checkedAt: 2026-12-29
+            excerpt: You can apply if you have completed your first degree (e.g. Bachelor’s or Diplom) at the latest by the time the funding period begins.
+      attendance:
+        confidence: unknown
+        gap: Indexed general terms support online submission, not every selection stage. Indonesian access, interview location and applicable university steps remain unconfirmed. Live DAAD pages showed a portal outage on 29 December 2026.
+        sources:
+          - url: *general
+            checkedAt: 2026-12-29
+            excerpt: The application procedure occurs online through the DAAD portal.
+      noDeparture:
+        result: pass
+        confidence: assumed
+        terms: checked-silence
+        assumption: The indexed general award terms state no binding post-study departure duty.
+        gap: No applicable Indonesian route or signed agreement was obtained. This is not an immigration or work-rights finding; it cannot resolve the nationality conflict.
+        sources: [{ url: *general, checkedAt: 2026-12-29 }]
       fullFunding:
         confidence: unknown
-        gap: Check tuition and local costs for the chosen course. A low-cost room is not guaranteed.
+        gap: Check tuition and local costs for an applicable Indonesian option. DAAD does not pay tuition; the STEM award's budget is not an assessment for this award. A low-cost room is not guaranteed.
         sources: *terms

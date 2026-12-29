@@ -4,7 +4,7 @@ levels: [S2]
 destinations: [germany]
 destinationsComplete: true
 website: &call https://www2.daad.de/deutschland/stipendium/datenbank/en/21148-scholarship-database?detail=57742130
-description: DAAD supports tuition-free, full-time master’s study on campus at state or state-recognised German universities. Apply through the DAAD portal and separately to the university. Check the Indonesian deadline with DAAD.
+description: DAAD supports tuition-free, full-time master’s study on campus at state or state-recognised German universities. Apply through the DAAD portal and separately to the university. Terms recorded in December 2026 support a conditional low-cost Saarbrücken example, not an open application. On 29 December 2026 the DAAD sites reported a portal outage; no new deadline was confirmed.
 eligibleFields: [Mathematics, Computer Science, Natural Sciences, Engineering]
 funding: For study starting in 2027, EUR 992 monthly, EUR 460 annually for study expenses and insurance payments. DAAD does not pay tuition.
 applicationMethod: separate-application
@@ -14,7 +14,7 @@ verification:
     - *call
     - &indonesia https://www.daad-indonesia.org/en/find-funding/daad-scholarships-for-indonesia/
   officialSourceUrls: *sources
-  lastCheckedAt: 2026-12-15
+  lastCheckedAt: 2026-12-29
 studyOptions:
   - id: computer-science
     roundId: stem-2027-28
@@ -23,14 +23,32 @@ studyOptions:
     subject: Computer Science
     teachingLanguage: English
     sourceUrl: *call
+    pastTerms:
+      year: 2026
+      assumption: The call recorded in December 2026 for winter 2027/28 remains applicable. Only indexed award terms were accessible on 29 December; live DAAD pages showed an outage notice.
+      gap: Recheck current terms, portal availability and the Indonesian deadline. No new application or extension is confirmed.
+      sources:
+        - { url: *call, checkedAt: 2026-12-15 }
     findings:
       degreeLevel: &study
         confidence: confirmed
         result: pass
         sources: &terms [{ url: *call, checkedAt: 2026-12-15 }]
       destinationCountry: *study
-      subject: *study
-      teachingLanguage: *study
+      subject:
+        confidence: confirmed
+        result: pass
+        sources:
+          - url: &course https://www.uni-saarland.de/en/study/programmes/master/informatics.html
+            checkedAt: 2026-12-29
+            excerpt: Computer Science (M.Sc.)
+      teachingLanguage:
+        confidence: confirmed
+        result: pass
+        sources:
+          - url: *course
+            checkedAt: 2026-12-29
+            excerpt: English
       nationality:
         countries: [indonesia]
         result: pass
@@ -39,10 +57,15 @@ studyOptions:
           - { url: *indonesia, checkedAt: 2026-12-15 }
           - { url: *call, checkedAt: 2026-12-15 }
       residence:
-        confidence: unknown
-        rule: Applicants need not live in Germany. DAAD excludes applicants who have lived there for more than 15 months at the deadline.
-        sources: *terms
-        gap: The search does not establish the applicant's legal residence or residence history. Application location and Indonesian citizenship do not prove this condition.
+        confidence: assumed
+        result: pass
+        rule: Your application cannot be considered, if you have been resident in Germany for longer than 15 months at the application deadline.
+        assumption: You have not been resident in Germany for longer than 15 months at the application deadline. Apply From and Indonesian citizenship do not establish your residence history.
+        sources:
+          - url: *call
+            checkedAt: 2026-12-29
+            excerpt: Your application cannot be considered, if you have been resident in Germany for longer than 15 months at the application deadline.
+        gap: Wording rechecked through the search index, not live award terms. DAAD does not define interrupted residence or aggregation here. Check your history against the exact rule.
       noPriorTies:
         result: pass
         confidence: assumed
@@ -56,9 +79,13 @@ studyOptions:
         steps:
           - { name: DAAD portal and separate university application, presence: remote }
           - { name: Selection interview, presence: remote }
-        assumption: Online submission and a virtual interview could allow application from Indonesia or abroad.
-        gap: DAAD may require an on-site interview. Check the location and any university attendance requirements.
-        sources: *terms
+        assumption: DAAD offers this applicant its virtual interview alternative. The DAAD portal and Saarland course application allow online submission from Indonesia.
+        gap: DAAD may instead require an on-site interview; its location is unconfirmed. The portal was unavailable on 29 December 2026. Saarland requires GRE/GATE for degrees outside the stated European regions, accepts home editions and checks enrollment documents after admission.
+        sources:
+          - { url: *call, checkedAt: 2026-12-15 }
+          - url: https://saarland-informatics-campus.de/en/studium-studies/master-english/application-guide/
+            checkedAt: 2026-12-29
+            excerpt: Applications for our postgraduate programmes have to be submitted online in the application system of the computer science department!
       noDeparture:
         terms: checked-silence
         result: pass
@@ -69,30 +96,27 @@ studyOptions:
       fullFunding:
         result: pass
         confidence: assumed
-        assumption: At EUR 252 monthly rent in Saarbrücken, the stipend exceeds estimated monthly costs of EUR 935.72. The semester ticket replaces all local transport costs.
-        gap: Rooms cost EUR 252–337 and can take one to two semesters. Check advance rent, deposit, interim housing and taxes. Higher rent can remove the margin.
+        assumption: At EUR 252 monthly rent in Saarbrücken, six EUR 992 stipends exceed estimated costs of EUR 5614.30. Assume the summer 2027 semester fee is comparable to the funded winter semester and its ticket replaces the full transport estimate.
+        gap: Rooms cost EUR 252–337 and can take one to two semesters. Booking requires EUR 595–1000 deposit and advance rent, not extra recurring rent. Initial cash, interim housing, taxes, test fees and later prices remain unchecked. This six-month example does not establish all 24 months of coverage.
         sources:
           - { url: *call, checkedAt: 2026-12-15 }
-          - {
-              url: https://www.uni-saarland.de/en/study/programmes/master/informatics.html,
-              checkedAt: 2026-12-15,
-            }
+          - url: *course
+            checkedAt: 2026-12-29
+            excerpt: Not applicable
           - {
               url: https://www.uni-saarland.de/en/global/welcome-center/preparing/financing/cost-of-living.html,
-              checkedAt: 2026-12-15,
+              checkedAt: 2026-12-29,
+              excerpt: 'The figures below are an updated calculation (2024) based on the 22nd Social Survey (2021) of the Studentenwerk.',
             }
-          - {
-              url: https://www.stw-saarland.de/en/living/guckelsberg-dormitory/,
-              checkedAt: 2026-12-15,
-            }
-          - {
-              url: https://www.uni-saarland.de/en/study/organisation/fees/semester-fee.html,
-              checkedAt: 2026-12-15,
-            }
-          - {
-              url: https://www.uni-saarland.de/en/global/welcome-center/accommodation/dormitories-studierendenwerk.html,
-              checkedAt: 2026-12-15,
-            }
+          - url: https://www.stw-saarland.de/en/living/guckelsberg-dormitory/
+            checkedAt: 2026-12-29
+            excerpt: 252 – 337 €
+          - url: https://www.uni-saarland.de/en/study/organisation/fees/semester-fee.html
+            checkedAt: 2026-12-29
+            excerpt: The semester fee also covers the cost of the nationwide student travel ticket.
+          - url: https://www.uni-saarland.de/en/global/welcome-center/accommodation/dormitories-studierendenwerk.html
+            checkedAt: 2026-12-29
+            excerpt: Depending on the dormitory, this advance payment is between 595€ and 1000€.
         assessment:
           place: Saarbrücken
           period: Six months at the summer 2027 semester fee, not a confirmed intake
@@ -104,4 +128,4 @@ studyOptions:
           livingExcludingHousing: 3690
           mandatoryFees: 412.30
           taxes: 0
-          limits: Uses Saarland’s 2024 monthly budget of EUR 1114 less EUR 410 rent and EUR 89 transport. Keeps health costs. Assumes no tax and excludes extra allowances. This example does not confirm course coverage or later prices.
+          limits: Uses Saarland’s 2024 monthly budget of EUR 1114 less EUR 410 rent and EUR 89 transport. Keeps health costs. Zero taxes means no liability assumed, not a verified exemption. Excludes extra allowances and assumes six full payments. No room guarantee, initial-cash guarantee or full-course cost verification. Do not add advance rent twice.

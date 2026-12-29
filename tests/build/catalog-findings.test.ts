@@ -3,10 +3,139 @@ import { mkdtemp, rm } from 'node:fs/promises';
 import { join } from 'node:path';
 import { tmpdir } from 'node:os';
 import { buildCatalog } from '../../scripts/build-catalog';
+import { catalogSearch } from '../../src/features/catalog/source';
+import { studyMatch } from '../../src/features/catalog/study-match';
 
 const output = await mkdtemp(join(tmpdir(), 'catalog-findings-'));
 beforeAll(() => buildCatalog('assets/catalog', output));
 afterAll(() => rm(output, { recursive: true, force: true }));
+
+const originalSearch = catalogSearch.parse({
+  type: 'scholarship',
+  degree: 'S2',
+  country: 'singapore',
+  moreCountries: [
+    'japan',
+    'korea',
+    'china',
+    'taiwan',
+    'hongkong',
+    'uk',
+    'region-europe',
+    'malaysia',
+    'australia',
+  ],
+  applyFrom: 'indonesia',
+  noPriorTies: true,
+  fullFunding: true,
+  likely: true,
+});
+const strictSearch = {
+  ...originalSearch,
+  subject: 'Technology',
+  teachingLanguage: 'English',
+  noDeparture: true,
+};
+
+test('MOFA remains pending Indonesian access without losing its scoped funding outcomes', async () => {
+  const { entries, version } = await Bun.file(join(output, 'v1/discovery.json')).json();
+  const { card } = await Bun.file(
+    join(output, 'v1', version, 'mofa-taiwan-scholarship.json'),
+  ).json();
+  const shared = card.catalog.sharedFindings;
+  for (const key of ['nationality', 'attendance', 'noPriorTies']) {
+    expect(shared[key].confidence).toBe('unknown');
+    expect(shared[key].sources[0].checkedAt).toBe('2026-12-29');
+    expect(shared[key].sources[0].excerpt.length).toBeGreaterThan(0);
+  }
+  expect(shared.nationality.gap).toContain('Indonesian MOFA special-consideration');
+  expect(shared.noDeparture).toMatchObject({ confidence: 'assumed', terms: 'checked-silence' });
+  expect(shared.noDeparture.sources).toContainEqual({
+    url: 'https://drive.google.com/file/d/1pG75ZEhHMnSuqH2PDJZXCfmE_x37m6z-/view?usp=sharing',
+    checkedAt: '2026-12-03',
+  });
+  const options = card.catalog.studyOptions;
+  expect(
+    options.find((o: { id: string }) => o.id === 'ntu-low-cost-dorm-masters').findings.fullFunding,
+  ).toMatchObject({ confidence: 'assumed', result: 'pass', assessment: { housing: 7900 } });
+  expect(
+    options.find((o: { id: string }) => o.id === 'ntu-low-off-campus-masters').findings.fullFunding,
+  ).toMatchObject({ confidence: 'confirmed', result: 'fail', assessment: { housing: 48000 } });
+  expect(
+    options.find((o: { id: string }) => o.id === 'nccu-standard-mba-budget').findings.fullFunding
+      .sources[0].checkedAt,
+  ).toBe('2026-12-03');
+  const summaries = entries.find((e: { id: string }) => e.id === card.id).card.catalogSummary
+    .studyOptions;
+  for (const filters of [originalSearch, strictSearch]) {
+    expect(studyMatch(summaries, filters)).toBeUndefined();
+  }
+});
+
+test('DAAD STEM publishes only a dated conditional low-cost match with the exact residence rule', async () => {
+  const { entries, version } = await Bun.file(join(output, 'v1/discovery.json')).json();
+  const { card } = await Bun.file(join(output, 'v1', version, 'daad-stem-scholarship.json')).json();
+  const option = card.catalog.studyOptions[0];
+  expect(option.id).toBe('computer-science');
+  expect(option.roundId).toBe('stem-2027-28');
+  expect(option.pastTerms.year).toBe(2026);
+  expect(option.findings.residence).toMatchObject({
+    confidence: 'assumed',
+    result: 'pass',
+    rule: 'Your application cannot be considered, if you have been resident in Germany for longer than 15 months at the application deadline.',
+  });
+  expect(option.findings.teachingLanguage.sources[0]).toMatchObject({
+    url: 'https://www.uni-saarland.de/en/study/programmes/master/informatics.html',
+    checkedAt: '2026-12-29',
+  });
+  expect(option.findings.fullFunding.assessment).toMatchObject({
+    stipend: 5952,
+    housing: 1512,
+    livingExcludingHousing: 3690,
+    mandatoryFees: 412.3,
+  });
+  expect(option.findings.fullFunding.sources[0].checkedAt).toBe('2026-12-15');
+  expect(option.findings.fullFunding.gap).toContain('Initial cash');
+  expect(card.catalog.rounds[0].verification.lastVerifiedAt).toBe('2026-12-15');
+  const summaries = entries.find((e: { id: string }) => e.id === card.id).card.catalogSummary
+    .studyOptions;
+  for (const filters of [originalSearch, strictSearch]) {
+    const match = studyMatch(summaries, filters)!;
+    expect(match.label).toBe('Likely Match');
+    expect(match.pastYear).toBe(2026);
+    expect(match.findings?.residence).toEqual(option.findings.residence);
+    expect(match.findings?.fullFunding).toEqual(option.findings.fullFunding);
+    expect(studyMatch(summaries, { ...filters, likely: false })).toBeUndefined();
+  }
+  expect(
+    studyMatch(summaries, { ...strictSearch, degreeProgramId: 'ntu-global-mba' }),
+  ).toBeUndefined();
+  expect(studyMatch(summaries, { ...strictSearch, subject: 'Management' })).toBeUndefined();
+});
+
+test('DAAD All Disciplines retains the access conflict independently of residence and departure', async () => {
+  const { entries, version } = await Bun.file(join(output, 'v1/discovery.json')).json();
+  const { card } = await Bun.file(join(output, 'v1', version, 'daad-all-disciplines.json')).json();
+  const findings = card.catalog.studyOptions[0].findings;
+  expect(findings.nationality.confidence).toBe('conflicting');
+  expect(
+    findings.nationality.sources
+      .slice(0, 2)
+      .every(
+        (s: { checkedAt: string; excerpt: string }) =>
+          s.checkedAt === '2026-12-29' && s.excerpt.length > 0,
+      ),
+  ).toBe(true);
+  expect(findings.residence).toMatchObject({ confidence: 'assumed', result: 'pass' });
+  expect(findings.attendance.confidence).toBe('unknown');
+  expect(findings.fullFunding.confidence).toBe('unknown');
+  expect(findings.noDeparture).toMatchObject({ confidence: 'assumed', terms: 'checked-silence' });
+  const summaries = entries.find((e: { id: string }) => e.id === card.id).card.catalogSummary
+    .studyOptions;
+  for (const filters of [originalSearch, strictSearch]) {
+    expect(studyMatch(summaries, filters)).toBeUndefined();
+  }
+});
 
 test('publishes standard subjects and their own evidence on supported named courses', async () => {
   const { entries, version } = await Bun.file(join(output, 'v1/discovery.json')).json();
@@ -57,7 +186,6 @@ test('residence restrictions never publish a pass from citizenship or applicatio
     'australia-awards',
     'ares-international-training-scholarship',
     'daad-epos',
-    'daad-stem-scholarship',
     'danish-government-aalborg-university',
     'danish-government-copenhagen',
     'si-global-professionals',
