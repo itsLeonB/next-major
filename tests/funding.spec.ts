@@ -1,6 +1,11 @@
 import { expect } from '@playwright/test';
 import { test } from './fixtures/public/fixtures';
 
+const conditionalCitations = [
+  { date: '2026-10-05', url: 'https://study.example/conditional-residence' },
+  { date: '2026-10-06', url: 'https://study.example/conditional-funding' },
+];
+
 for (const width of [1440, 390]) {
   test(`conditional residence and Provider-label funding stay visible before Save: ${width}`, async ({ page }) => {
     await page.setViewportSize({ width, height: 900 });
@@ -16,17 +21,23 @@ for (const width of [1440, 390]) {
       await expect(card).toContainText('Likely Match');
       await expect(card.getByText('You have not lived in Germany for more than 15 months.', { exact: false })).toBeVisible();
       await expect(card).toContainText('Your residence history is not checked.');
-      await expect(card.getByRole('link', { name: /checked 2026-10-04/ }).first()).toHaveAttribute('href', 'https://study.example/conditional-terms');
+    }
+    for (const { date, url } of conditionalCitations) {
+      await expect(label.getByRole('link', { name: new RegExp('checked ' + date) })).toHaveAttribute('href', url);
     }
     await expect(label.getByText(/Funding coverage is assumed.*costs remain unchecked/)).toBeVisible();
     await expect(label).toContainText('A full scholarship for eligible master’s study.');
     await expect(budget).not.toContainText('costs remain unchecked');
+    await expect(budget.getByRole('link', { name: /checked 2026-10-04/ })).toHaveAttribute('href', 'https://study.example/conditional-terms');
     await label.getByRole('button', { name: 'View details', exact: true }).click();
     const detail = page.getByRole('dialog');
     await expect(detail).toContainText('You have not lived in Germany for more than 15 months.');
     await expect(detail).toContainText('Funding coverage is assumed; costs remain unchecked.');
     await expect(detail).toContainText('Technology master’s study in Germany');
     await expect(detail).toContainText('Tuition, housing, ordinary living costs and full course duration.');
+    for (const { date, url } of conditionalCitations) {
+      await expect(detail.getByRole('link', { name: new RegExp('checked ' + date) })).toHaveAttribute('href', url);
+    }
     await expect(detail.getByRole('button', { name: 'Save & start a plan', exact: true })).toBeVisible();
     await page.keyboard.press('Escape');
     await label.getByRole('checkbox').check();
@@ -38,7 +49,10 @@ for (const width of [1440, 390]) {
     const conditions = comparison.getByRole('row').filter({ has: page.getByRole('rowheader', { name: 'Match and assumptions', exact: true }) });
     await expect(conditions).toContainText('You have not lived in Germany for more than 15 months.');
     await expect(conditions).toContainText('Funding coverage is assumed; costs remain unchecked.');
-    await expect(conditions.getByRole('link', { name: /checked 2026-10-04/ }).first()).toHaveAttribute('href', 'https://study.example/conditional-terms');
+    const labelConditions = conditions.getByRole('cell').filter({ hasText: 'Funding coverage is assumed; costs remain unchecked.' });
+    for (const { date, url } of conditionalCitations) {
+      await expect(labelConditions.getByRole('link', { name: new RegExp('checked ' + date) })).toHaveAttribute('href', url);
+    }
     await expect(comparison.getByRole('button', { name: 'Save choices & continue', exact: true })).toBeVisible();
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
   });

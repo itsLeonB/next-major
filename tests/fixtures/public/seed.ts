@@ -87,13 +87,14 @@ export async function seedCatalog(scratch: string, features: boolean) {
           findings: {
             nationality: { ...pass, countries: ['indonesia'] },
             attendance: { ...pass, steps: [{ name: 'Application', presence: 'remote' }] },
-            residence: { confidence: 'assumed', result: 'pass', sources,
+            residence: { confidence: 'assumed', result: 'pass', sources: id === 'conditional-label'
+              ? [{ url: 'https://study.example/conditional-residence', checkedAt: '2026-10-05' }] : sources,
               rule: 'Applicants must not have lived in Germany for more than 15 months.',
               assumption: 'You have not lived in Germany for more than 15 months.', gap: 'Your residence history is not checked.' },
             degreeLevel: pass, destinationCountry: pass, subject: pass, teachingLanguage: pass,
             noDeparture: { ...pass, terms: 'explicit' },
             fullFunding: id === 'conditional-label' ? {
-              confidence: 'assumed', result: 'pass', sources,
+              confidence: 'assumed', result: 'pass', sources: [{ url: 'https://study.example/conditional-funding', checkedAt: '2026-10-06' }],
               assumption: 'The Provider’s full scholarship label covers tuition, housing and ordinary living costs.',
               gap: 'Cost amounts and support for the full course duration are not checked.',
               assessment: { basis: 'qualitative', method: 'provider-label', claim: 'A full scholarship for eligible master’s study.',
