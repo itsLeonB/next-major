@@ -121,5 +121,6 @@ test('past terms keep their dated assumption without creating a Round or deadlin
   expect(card.catalog.rounds).toBeUndefined();
   expect(card.catalogSummary.hasRounds).toBeUndefined();
   expect(card.catalogSummary.studyOptions[1].pastTerms).toEqual(card.catalog.studyOptions[1].pastTerms);
-  expect(card.catalogSummary.studyOptions[1].findings).toEqual({ ...card.catalog.sharedFindings, ...card.catalog.studyOptions[1].findings });
+  expect(card.catalogSummary.studyOptions[1].findings).toEqual({});
+  expect(card.catalog.sharedFindings.residence).toMatchObject({ confidence: 'confirmed', sources: [{ url: 'https://college.example/rules', checkedAt: '2025-06-12' }] });
 }));

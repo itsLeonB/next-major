@@ -98,9 +98,17 @@ test('qualitative assumptions retain known budgets and cannot replace funding fa
       ...assumed, assessment: { ...assumed.assessment, knownBudget: original.sharedFindings.fullFunding.assessment },
     } };
     await Bun.write(path, stringify(record));
+    await expect(buildCatalog(source, output)).rejects.toThrow();
+    expect(await file.text()).toBe(published);
+    record.studyOptions[0].findings.fullFunding.sources = original.sharedFindings.fullFunding.sources;
+    await Bun.write(path, stringify(record));
     await buildCatalog(source, output);
     const { entries } = await file.json();
-    expect(entries.find((entry: { id: string }) => entry.id === 'budget-award').card.catalogSummary.studyOptions[0].findings.fullFunding.assessment.knownBudget).toMatchObject({ stipend: 16000, housing: 9000, livingExcludingHousing: 6000 });
+    const retained = entries.find((entry: { id: string }) => entry.id === 'budget-award').card.catalogSummary.studyOptions[0].findings.fullFunding;
+    expect(retained.assessment.knownBudget).toMatchObject({ stipend: 16000, housing: 9000, livingExcludingHousing: 6000 });
+    expect(retained.sources).toContainEqual({ url: 'https://budget.example/london', checkedAt: '2025-05-02' });
+    const retainedDetail = await Bun.file(join(output, 'v1', (await file.json()).version, 'budget-award.json')).json();
+    expect(retainedDetail.card.catalog.studyOptions[0].findings.fullFunding.sources).toEqual(retained.sources);
     record.studyOptions[0].findings.fullFunding = {
       confidence: 'confirmed', result: 'fail', sources: assumed.sources,
       assessment: { ...assumed.assessment, method: 'inference', claim: 'Tuition only. Housing and living costs are excluded.' },
