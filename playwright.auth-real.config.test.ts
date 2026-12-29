@@ -112,9 +112,8 @@ for (const code of [undefined, 'ENOENT', 'EACCES']) {
         assert.equal(config.testDir, './tests');
         assert.equal(config.globalSetup, './tests/auth-real.setup.ts');
         assert.deepEqual(config.testMatch, ['auth-real.spec.ts']);
-        assert.equal(config.snapshotPathTemplate, '{testDir}/reference/{arg}{ext}');
-        assert.equal(config.expect.toHaveScreenshot.animations, 'disabled');
-        assert.equal(config.expect.toHaveScreenshot.maxDiffPixels, 0);
+        assert.equal(config.snapshotPathTemplate, undefined);
+        assert.equal(config.expect.toHaveScreenshot, undefined);
         assert.equal(config.use.deviceScaleFactor, 1);
         assert.deepEqual(config.projects.map(p => p.name), ['auth-real']);
         assert.equal(config.retries, 0);

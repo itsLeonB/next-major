@@ -19,10 +19,6 @@ export function parseArgs(args: string[], port = 4398) {
   for (let i = 0; i < args.length; i++) {
     const arg = args[i]!;
     if (arg === '--') continue;
-    if (arg === '--update-snapshots') {
-      playwright.push(arg);
-      continue;
-    }
     if (arg === '--port') {
       port = Number(args[++i]);
       assert(Number.isInteger(port) && port >= 1024 && port < 65535);

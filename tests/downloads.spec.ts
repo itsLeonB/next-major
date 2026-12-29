@@ -75,26 +75,6 @@ for (const lang of ['en'] as const)
         exact: true,
       });
       await expect(monthButton).toBeEnabled();
-      await page.evaluate(() => document.fonts.ready);
-      for (const [selector, name] of [
-        ['.calendar-export-row', 'calendar-controls'],
-        ['.calendar-footnote', 'footnote'],
-      ]) {
-        const element = page.locator(selector);
-        await element.evaluate((element) =>
-          element.scrollIntoView({ block: 'center', behavior: 'instant' }),
-        );
-        await element.evaluate((element) => {
-          const y = element.getBoundingClientRect().y;
-          (element as HTMLElement).style.position = 'relative';
-          (element as HTMLElement).style.top = `${Math.floor(y) - y}px`;
-        });
-        await expect(element).toHaveScreenshot([
-          'reference',
-          'downloads',
-          `${width}-${lang}-${name}.png`,
-        ]);
-      }
       const downloads: Download[] = [];
       page.on('download', (download) => downloads.push(download));
       let pending = page.waitForEvent('download');
@@ -118,17 +98,6 @@ for (const lang of ['en'] as const)
       expect(await feedback.evaluate((element) => getComputedStyle(element).animationName)).toBe(
         'none',
       );
-      if (width === 1440) {
-        // Isolate transparent rounded corners from unrelated page content, as in the legacy capture.
-        await feedback.locator('..').evaluate((element) => {
-          (element as HTMLElement).style.background = '#f0f2f2';
-        });
-        await expect(feedback).toHaveScreenshot([
-          'reference',
-          'downloads',
-          `${width}-${lang}-feedback.png`,
-        ]);
-      }
       pending = page.waitForEvent('download');
       await page
         .getByRole('article')

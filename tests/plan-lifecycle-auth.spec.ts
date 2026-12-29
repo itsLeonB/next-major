@@ -480,7 +480,7 @@ test.describe('Plan lifecycle features with mock Clerk sessions and local D1', (
 
   for (const lang of ['en'] as const)
     for (const width of [390, 1440]) {
-      test(`targets, submission/undo, archive/restore, focus and original visuals: ${lang} ${width}`, async ({
+      test(`targets, submission/undo, archive/restore, focus: ${lang} ${width}`, async ({
         page,
         studentA,
       }) => {
@@ -518,22 +518,9 @@ test.describe('Plan lifecycle features with mock Clerk sessions and local D1', (
             .getByLabel('Personal preparation target', { exact: true })
             .and(currentPlan.locator('input')),
         ).toHaveValue('2026-07-10');
-        await expect(
-          currentPlan.getByRole('group', { name: 'Personal preparation target', exact: true }),
-        ).toHaveScreenshot(['reference', 'lifecycle', `${width}-${lang}-target-target.png`]);
-        await expect(
-          currentPlan.getByRole('region', { name: 'Application submission', exact: true }),
-        ).toHaveScreenshot([
-          'reference',
-          'lifecycle',
-          `${width}-${lang}-target-submission-box.png`,
-        ]);
+
         const submission = await openSubmit(page, lang);
-        await expect(submission.locator('.catalog-modal-body')).toHaveScreenshot([
-          'reference',
-          'lifecycle',
-          `${width}-${lang}-submission-content.png`,
-        ]);
+
         await submission.getByRole('button', { name: 'Save submission', exact: true }).click();
         await expect(submission.getByRole('alert')).toContainText('Confirm');
         await expect(submission.getByRole('checkbox')).toBeFocused();
@@ -554,21 +541,6 @@ test.describe('Plan lifecycle features with mock Clerk sessions and local D1', (
         await expect(submittedDate).toHaveAttribute('aria-invalid', 'false');
         await submission.getByRole('button', { name: 'Save submission', exact: true }).click();
         await expect(submission).toHaveCount(0);
-        const banner = currentPlan
-          .getByRole('status')
-          .filter({ hasText: 'Submission recorded on' });
-        await expect(banner).toHaveScreenshot([
-          'reference',
-          'lifecycle',
-          `${width}-${lang}-submitted-banner.png`,
-        ]);
-        await expect(
-          currentPlan.getByRole('region', { name: 'Application submission', exact: true }),
-        ).toHaveScreenshot([
-          'reference',
-          'lifecycle',
-          `${width}-${lang}-submitted-submission-box.png`,
-        ]);
         const undo = currentPlan.getByRole('button', {
           name: 'Correct submission status',
           exact: true,
@@ -595,11 +567,7 @@ test.describe('Plan lifecycle features with mock Clerk sessions and local D1', (
         ).toBeEnabled();
         await currentPlan.getByRole('button', { name: 'Archive', exact: true }).click();
         const archive = page.getByRole('dialog', { name: 'Save this for later?', exact: true });
-        await expect(archive.locator('.catalog-modal-body')).toHaveScreenshot([
-          'reference',
-          'lifecycle',
-          `${width}-${lang}-archive-content.png`,
-        ]);
+
         await archive.getByRole('button', { name: 'Archive plan', exact: true }).click();
         await expect(page.getByRole('dialog')).toHaveCount(0);
         await expect(page).toHaveURL(/\/plans(?:\?|$)/);

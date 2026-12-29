@@ -7,7 +7,7 @@ for (const lang of ['en']) {
     for (const reduced of ['device', 'app'] as const) {
       test(`login and Plans responsive/focus/motion: ${lang}-${width}-${reduced}`, async ({
         page,
-      }, info) => {
+      }) => {
         await page.setViewportSize({ width, height: 900 });
         await page.emulateMedia({
           reducedMotion: reduced === 'device' ? 'reduce' : 'no-preference',
@@ -28,11 +28,6 @@ for (const lang of ['en']) {
         expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(
           true,
         );
-        await login.click();
-        await page.screenshot({
-          path: info.outputPath(`login-${lang}-${width}-${reduced}.png`),
-          fullPage: true,
-        });
       });
     }
   test(

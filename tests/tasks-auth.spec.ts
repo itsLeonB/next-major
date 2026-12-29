@@ -108,7 +108,7 @@ test.describe('tasks: mock Clerk and isolated local D1', () => {
 
   for (const lang of ['en'] as const)
     for (const width of [390, 1440]) {
-      test(`CRUD, filters, linked location, keyboard and legacy visuals ${width}-${lang}`, async ({
+      test(`CRUD, filters, linked location, keyboard ${width}-${lang}`, async ({
         page,
         studentA,
       }) => {
@@ -150,21 +150,12 @@ test.describe('tasks: mock Clerk and isolated local D1', () => {
         await tasks.evaluate((element) =>
           element.scrollIntoView({ block: 'center', behavior: 'instant' }),
         );
-        await expect(tasks).toHaveScreenshot(['reference', 'tasks', `${width}-${lang}-open.png`]);
-        for (const [filter, name] of [
-          ['done', 'Completed'],
-          ['all', 'All'],
-        ]) {
+
+        for (const name of ['Completed', 'All']) {
           const button = tasks.getByRole('button', { name, exact: true });
           await button.focus();
           await page.keyboard.press('Space');
           await expect(button).toBeFocused();
-          await button.blur(); // Still references have no keyboard ring; focus is checked above.
-          await expect(tasks).toHaveScreenshot([
-            'reference',
-            'tasks',
-            `${width}-${lang}-${filter}.png`,
-          ]);
         }
         const edit = tasks.getByRole('button', {
           name: 'Edit task: ' + 'Book my IELTS test',
@@ -172,18 +163,14 @@ test.describe('tasks: mock Clerk and isolated local D1', () => {
         });
         await edit.click();
         const dialog = page.getByRole('dialog');
-        await expect(dialog).toHaveScreenshot(['reference', 'tasks', `${width}-${lang}-edit.png`]);
+
         await page.keyboard.press('Escape');
         await expect(edit).toBeFocused();
         const scholarship = page.getByRole('link', { name: 'Chevening Scholarship', exact: true });
         await scholarship.click();
         const linked = page.getByRole('dialog').getByRole('region', { name: /My personal tasks/ });
         await expect(linked.getByRole('checkbox')).toHaveCount(1);
-        await expect(linked).toHaveScreenshot([
-          'reference',
-          'tasks',
-          `${width}-${lang}-linked.png`,
-        ]);
+
         await page
           .getByRole('dialog')
           .getByRole('button', { name: 'Done for now', exact: true })

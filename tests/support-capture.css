@@ -1,5 +1,0 @@
-/* Region captures exclude fixed shell overlays, not Support content or sharing. */
-.sidebar,
-.topbar {
-  visibility: hidden !important;
-}

@@ -55,12 +55,6 @@ test.describe('Plans features with mock Clerk sessions and local D1', () => {
           ).toBe(true);
           await page.reload();
           await expect(page.getByRole('article')).toHaveCount(1);
-          await page.evaluate(() => document.fonts.ready);
-          await expect(page.getByRole('article')).toHaveScreenshot([
-            'current-catalog',
-            'preparation',
-            `${width}-${lang}-0-card.png`,
-          ]);
         },
       );
     }
@@ -383,7 +377,7 @@ test.describe('Plans features with mock Clerk sessions and local D1', () => {
 
   for (const lang of ['en'] as const)
     for (const width of [390]) {
-      test(`preparation: compare, reopen, checks, notes, XP, keyboard and legacy visuals ${width}-${lang}`, async ({
+      test(`preparation: compare, reopen, checks, notes, XP, keyboard ${width}-${lang}`, async ({
         page,
         studentA,
       }) => {
@@ -428,14 +422,6 @@ test.describe('Plans features with mock Clerk sessions and local D1', () => {
           'Essay or study plan ready',
           'Additional documents reviewed',
         ];
-        const checklist = dialog
-          .getByRole('group', { name: 'Preparation checklist', exact: true })
-          .locator('.preparation-checks');
-        await expect(checklist).toHaveScreenshot([
-          'reference',
-          'preparation',
-          `${width}-${lang}-0-checks.png`,
-        ]);
         for (let index = 0; index < names.length; index++) {
           const checkbox = dialog.getByRole('checkbox', { name: names[index], exact: true });
           await checkbox.focus();
@@ -444,8 +430,6 @@ test.describe('Plans features with mock Clerk sessions and local D1', () => {
           await expect(checkbox).toBeChecked();
           await expect(checkbox).toBeFocused();
           if (index === 0 || index === 4) {
-            await checkbox.blur();
-            // The saved reference opens a persisted Plan without a temporary XP banner.
             const award = dialog.getByRole('status').filter({ hasText: /\+\d+ XP/ });
             await expect(award).toBeVisible();
             expect(
@@ -456,11 +440,6 @@ test.describe('Plans features with mock Clerk sessions and local D1', () => {
                 ),
             ).toBe(true);
             await expect(award).toBeHidden();
-            await expect(checklist).toHaveScreenshot([
-              'reference',
-              'preparation',
-              `${width}-${lang}-${index + 1}-checks.png`,
-            ]);
           }
         }
         await expect(

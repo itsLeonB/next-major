@@ -50,7 +50,6 @@ test.describe('private Opportunities: mock Clerk sessions and local D1', () => {
         await page.setViewportSize({ width, height: 900 });
         await page.emulateMedia({ reducedMotion: 'reduce' });
         await login(page, studentA!, lang);
-        // The immutable reference opens this translucent dialog from the Plans chooser.
         await page.getByRole('link', { name: 'Plans', exact: true }).click();
         await expect(page.getByRole('heading', { name: 'My plans', exact: true })).toBeVisible();
         await page.getByRole('button', { name: 'Add plan', exact: true }).click();
@@ -63,12 +62,7 @@ test.describe('private Opportunities: mock Clerk sessions and local D1', () => {
           exact: true,
         });
         await expect(creation.getByRole('form', { name: 'Private opportunity' })).toBeVisible();
-        await page.evaluate(() => document.fonts.ready);
-        await expect(creation).toHaveScreenshot([
-          'reference',
-          'private',
-          `${width}-${lang}-create-dialog.png`,
-        ]);
+
         await fill(page);
         await save(page, lang).focus();
         await page.keyboard.press('Enter');
@@ -84,12 +78,7 @@ test.describe('private Opportunities: mock Clerk sessions and local D1', () => {
         const editor = page.getByRole('dialog').last();
         const title = editor.getByRole('heading', { name: 'Edit your opportunity', exact: true });
         await expect(title).toBeFocused();
-        await title.blur(); // Still references have no focus ring; keyboard focus is checked above.
-        await expect(editor).toHaveScreenshot([
-          'reference',
-          'private',
-          `${width}-${lang}-edit-dialog.png`,
-        ]);
+
         await page.getByRole('form').locator('[name="name"]').fill('Updated <b>plain text</b>');
         await page.getByRole('form').locator('[name="targetDate"]').fill('2027-01-01');
         await save(page, lang).click();

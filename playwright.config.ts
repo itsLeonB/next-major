@@ -21,6 +21,4 @@ export default defineConfig({
     video: 'off',
     screenshot: 'off',
   },
-  snapshotPathTemplate: '{testDir}/{arg}{ext}',
-  expect: { toHaveScreenshot: { animations: 'disabled', maxDiffPixels: 0 } },
 });

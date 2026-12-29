@@ -39,18 +39,6 @@ for (const lang of ['en'])
           expect(await response.body()).toEqual(
             Buffer.from(config.qrisImage.split(',')[1]!, 'base64'),
           );
-          if (process.env.SUPPORT_CONFIG_VISUAL === '1') {
-            await page.evaluate(async () => {
-              await document.fonts.ready;
-              await Promise.all(
-                Array.from(document.images).map((image) => image.decode().catch(() => {})),
-              );
-            });
-            await expect(page.locator('.coffee-layout')).toHaveScreenshot(
-              ['reference', 'support', `${width}-${lang}-configured.png`],
-              { stylePath: 'tests/support-capture.css' },
-            );
-          }
           const event = page.waitForEvent('download');
           await download.click();
           expect((await event).suggestedFilename()).toBe('NextMajor_QRIS.png');

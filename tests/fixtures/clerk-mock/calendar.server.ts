@@ -3,7 +3,7 @@ import { readCalendar as readPublishedCalendar } from '../../../src/db/calendar.
 
 export async function readCalendar() {
   const calendar = await readPublishedCalendar();
-  // Keep the download fixture out of other journeys, including the legacy visual checks.
+  // Keep the download fixture out of other journeys.
   if (!getCookie('calendar_download')) {
     calendar.schedules = calendar.schedules.filter((item) => item.id !== 'oxford-graduate');
   }

@@ -56,8 +56,7 @@ for (const lang of ['en'] as const) {
         const close = login.getByRole('button', { name: 'Close', exact: true });
         await expect(login).toBeVisible();
         if (opening === 'interrupted') {
-          // Paint the opened child before its queued focus frame, as on a busy main thread.
-          await page.screenshot();
+          await expect(login).toHaveAttribute('data-starting-style', '');
         } else {
           await expect(close).toBeFocused();
           await login.evaluate(async (element) => {
@@ -73,7 +72,12 @@ for (const lang of ['en'] as const) {
         await page.keyboard.press('Shift+Tab');
         const back = page.getByRole('button', { name: 'Back', exact: true });
         await expect(back).toBeFocused();
-        await page.screenshot();
+        await page.evaluate(
+          () =>
+            new Promise<void>((resolve) =>
+              requestAnimationFrame(() => requestAnimationFrame(() => resolve())),
+            ),
+        );
         await expect(back).toBeFocused();
         await page.keyboard.press('Escape');
         await expect(detailTrigger).toBeFocused();

@@ -61,7 +61,7 @@ test.describe('touch login policy', () => {
       await page.clock.pauseAt(await page.evaluate(() => Date.now() + 1_000));
       const save = page.getByRole('button', { name: 'Save & start a plan', exact: true });
       await save.tap();
-      await page.screenshot();
+
       await expect(login).toBeFocused();
       await page.keyboard.press('Escape');
       await page.clock.resume();

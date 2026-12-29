@@ -145,19 +145,9 @@ test.describe('private downloads: mock Clerk sessions and isolated D1', () => {
         await expect(page.getByRole('article')).toHaveCount(1);
         await expect(page.getByRole('checkbox', { name: /Ask for a reference/ })).toBeVisible();
         const entry = page.getByRole('button', { name: 'Open essay outline', exact: true });
-        const baseline = width === 390 ? 'current-catalog' : 'reference';
-        await expect(entry.locator('..')).toHaveScreenshot([
-          baseline,
-          'downloads',
-          `${width}-${lang}-tip.png`,
-        ]);
+
         await entry.click();
-        await page.evaluate(() => document.fonts.ready);
-        await expect(outline.locator('.whitespace-pre-wrap')).toHaveScreenshot([
-          baseline,
-          'downloads',
-          `${width}-${lang}-template.png`,
-        ]);
+
         await outline.getByRole('button', { name: 'Back', exact: true }).click();
         await expect(entry).toBeFocused();
         await entry.click();

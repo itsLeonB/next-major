@@ -63,19 +63,6 @@ for (const [size, viewport] of Object.entries({
             }, keys);
             expect.soft(actual, `${state}: ${name}`).toEqual(expected[name]);
           }
-          await page.evaluate(async () => {
-            window.scrollTo({ top: 0, behavior: 'instant' });
-            (document.activeElement as HTMLElement | null)?.blur();
-            await document.fonts.ready;
-            await Promise.all(
-              Array.from(document.images).map((image) => image.decode().catch(() => {})),
-            );
-          });
-          await page.screenshot({
-            path: `/tmp/next-major-spec-1/issue-10-maintained/${size}-${lang}-${state}.png`,
-            fullPage: true,
-            animations: 'disabled',
-          });
         };
         await compare('initial');
         await page.clock.setSystemTime(new Date('2026-12-03T05:00:00Z'));

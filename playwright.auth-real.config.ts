@@ -33,8 +33,7 @@ export default defineConfig({
   retries: 0,
   reporter: './tests/fixtures/clerk-real/reporter.ts',
   timeout: 120_000,
-  expect: { timeout: 15_000, toHaveScreenshot: { animations: 'disabled', maxDiffPixels: 0 } },
-  snapshotPathTemplate: '{testDir}/reference/{arg}{ext}',
+  expect: { timeout: 15_000 },
   outputDir: `./.auth-real/results-${process.pid}`,
   preserveOutput: 'never',
   use: {

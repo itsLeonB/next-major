@@ -91,14 +91,19 @@ for (const lang of ['en'] as const) {
       await page.clock.pauseAt(await page.evaluate(() => Date.now() + 1_000));
       await page.getByRole('button', { name: 'Save choices & continue', exact: true }).click();
       const child = page.getByRole('dialog', { name: 'Sign in with an email code', exact: true });
-      await page.screenshot();
+
       await expect(child.getByRole('button', { name: 'Close', exact: true })).toBeFocused();
       await page.keyboard.press('Escape');
       await table.click({ position: { x: 4, y: 4 } });
       await expect(table).toBeFocused();
       await page.clock.resume();
       await expect(child).toHaveCount(0);
-      await page.screenshot();
+      await page.evaluate(
+        () =>
+          new Promise<void>((resolve) =>
+            requestAnimationFrame(() => requestAnimationFrame(() => resolve())),
+          ),
+      );
       await expect(table).toBeFocused();
       await page.keyboard.press('Escape');
       await expect(compare).toBeFocused();
@@ -129,7 +134,7 @@ for (const lang of ['en'] as const) {
         await save.click();
         const child = page.getByRole('dialog', { name: 'Sign in with an email code', exact: true });
         const close = child.getByRole('button', { name: 'Close', exact: true });
-        await page.screenshot();
+
         await expect(child).toHaveAttribute('data-starting-style', '');
         const before = {
           parent: await accessibilityNode(page, parent),
@@ -173,7 +178,12 @@ for (const lang of ['en'] as const) {
         await page.keyboard.press('Shift+Tab');
         const back = page.getByRole('button', { name: 'Back', exact: true });
         await expect(back).toBeFocused();
-        await page.screenshot();
+        await page.evaluate(
+          () =>
+            new Promise<void>((resolve) =>
+              requestAnimationFrame(() => requestAnimationFrame(() => resolve())),
+            ),
+        );
         await expect(back).toBeFocused();
         await page.keyboard.press('Escape');
         await expect(opener).toBeFocused();

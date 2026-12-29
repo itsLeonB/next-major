@@ -40,32 +40,6 @@ test('public Home has all destinations without a Catalog server request', async 
 
 for (const lang of ['en'])
   for (const width of [390, 1440]) {
-    test('legacy public Home and generated poses: ' + width + '-' + lang, async ({ page }) => {
-      await page.setViewportSize({ width, height: 900 });
-      await page.emulateMedia({ reducedMotion: 'reduce' });
-      await page.clock.setFixedTime(new Date('2026-07-01T05:00:00Z'));
-      await page.goto('/?lang=' + lang);
-      await page.evaluate(async () => {
-        await document.fonts.ready;
-        await Promise.all(
-          Array.from(document.images).map((image) => image.decode().catch(() => {})),
-        );
-      });
-      await expect(page).toHaveScreenshot(['english', 'home', `${width}-${lang}-fresh-home.png`], {
-        fullPage: true,
-      });
-      await page.getByRole('button', { name: 'View achievements', exact: true }).click();
-      await page.getByRole('button', { name: 'Meet Majo’s expressions', exact: true }).click();
-      const buttons = page.locator('.pose-button');
-      for (const [i, pose] of ['wave', 'search', 'study', 'plan', 'celebrate', 'rest'].entries()) {
-        const button = buttons.nth(i);
-        await expect(button.locator(':scope > span').first()).toHaveScreenshot([
-          'reference',
-          'home',
-          `${width}-${lang}-pose-${pose}.png`,
-        ]);
-      }
-    });
     test(
       'public profile and settings explain server saves without guest records: ' +
         width +

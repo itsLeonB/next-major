@@ -23,6 +23,9 @@ for (const project of ['public', 'features'])
     assert.equal(config.retries, 0);
     assert.deepEqual(config.projects.map(p => p.name), ['${project}']);
     assert.equal(config.use.baseURL, 'http://127.0.0.1:${features ? 4400 : 4398}');
+    assert.equal(config.use.screenshot, 'off');
+    assert.equal(config.snapshotPathTemplate, undefined);
+    assert.equal(config.expect?.toHaveScreenshot, undefined);
     assert.equal(config.projects[0].dependencies, undefined);
     if (${features}) {
       assert.deepEqual(config.testMatch, ['**/*-auth.spec.ts', '**/task-focus.spec.ts']);
@@ -50,13 +53,10 @@ test('isolated runner accepts only bounded test filters and a single port', () =
   expect(
     parseArgs(['--grep', 'home.spec.ts', 'tests/scholarship-transfer.spec.ts:8']).files,
   ).toEqual(['tests/scholarship-transfer.spec.ts']);
-  expect(parseArgs(['--update-snapshots', 'tests/calendar.spec.ts']).playwright).toEqual([
-    '--update-snapshots',
-    'tests/calendar.spec.ts',
-  ]);
   for (const arg of [
     '--suite',
     '--red',
+    '--update-snapshots',
     '--update-snapshots=all',
     '--retries=1',
     '--timeout=60000',
@@ -92,7 +92,7 @@ test('feature publication builds follow Playwright file regexes without narrowin
     ['tests/tasks-auth.spec.ts', 'tests/plans-auth.spec.ts'],
     ['other/plan-lifecycle-auth.spec.ts'],
     ['tests/tasks-auth.spec.ts', '--grep', 'plan-lifecycle-auth.spec.ts'],
-    ['--update-snapshots', 'tests/tasks-auth.spec.ts', '--project', 'features'],
+    ['tests/tasks-auth.spec.ts', '--project', 'features'],
   ])
     expect(needsFeaturePublication(parseArgs(args).files), JSON.stringify(args)).toBe(false);
 });
