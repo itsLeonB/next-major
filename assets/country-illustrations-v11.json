@@ -3,10 +3,7 @@
   "created_on": "2026-12-04",
   "generator": "Built-in image_gen.imagegen",
   "style": "Original NextMajor flat geometric destination scenes",
-  "reference_assets": [
-    "assets/countries/indonesia.svg",
-    "assets/countries/singapore.svg"
-  ],
+  "reference_assets": ["assets/countries/indonesia.svg", "assets/countries/singapore.svg"],
   "preserved_originals": [
     "australia",
     "germany",
@@ -31,10 +28,7 @@
       "generation": {
         "tool": "built-in image_gen",
         "prompt": "Use case: illustration-story. Create one NEW country destination illustration for a NextMajor study-planning card. The two attached images are STYLE REFERENCES ONLY: match their simple flat geometric illustration language very closely. Primary subject: ARGENTINA, a recognizable stylized Mount Fitz Roy in Patagonia. A few broad pointed granite peaks made of large polygons, simple cream snowcaps, a quiet teal glacial lake, smooth sage-green foothills. Only a handful of large triangular trees on one edge. No detailed mountain crevices. Exactly one coherent wide scenic landscape, 3:2 aspect ratio, 1536x1024 composition. Match the references' large rectangles, polygons, arcs and circles, simple silhouettes, flat color areas, limited muted sage/teal/cream/clay palette, small orange sun and simple cream clouds. The landmark occupies the middle or lower half, with breathing room. Architecture should be simplified to its essential shape, with only a few large windows or lines. Use no painterly texture, no grain/noise, no brushwork, no sketch, no photographic detail, no realistic light/shadow, no 3D, no gradients, no busy foliage, no complex water reflection, no text, lettering, label, logo, border, flag, or watermark. Every shape is clean, economical and readable at 320px width. Preserve the handcrafted geometric simplicity of the Indonesia and Singapore reference illustrations; do NOT turn this into a vintage travel poster painting.",
-        "styleReferences": [
-          "assets/countries/indonesia.svg",
-          "assets/countries/singapore.svg"
-        ],
+        "styleReferences": ["assets/countries/indonesia.svg", "assets/countries/singapore.svg"],
         "referenceRasterization": "Sharp rendered existing SVG artwork; no creative edits.",
         "originalWidth": 1536,
         "originalHeight": 1024,
@@ -130,10 +124,7 @@
       "generation": {
         "tool": "built-in image_gen",
         "prompt": "Use case: illustration-story. Create one NEW country destination illustration for a NextMajor study-planning card. The two attached images are STYLE REFERENCES ONLY: match their simple flat geometric illustration language very closely. Primary subject: HONG KONG, Victoria Harbour. A simple row of geometric tower silhouettes in front of broad smooth sage Victoria Peak slopes, a traditional Chinese junk boat with three terracotta battened sails on quiet muted teal water. Skyline uses only about twelve plain rectangular blocks, one recognizable angular Bank of China tower, no intricate windows. Exactly one coherent wide scenic landscape, 3:2 aspect ratio, 1536x1024 composition. Match the references' large rectangles, polygons, arcs and circles, simple silhouettes, flat color areas, limited muted sage/teal/cream/clay palette, small orange sun and simple cream clouds. The landmark occupies the middle or lower half, with breathing room. Architecture should be simplified to its essential shape, with only a few large windows or lines. Use no painterly texture, no grain/noise, no brushwork, no sketch, no photographic detail, no realistic light/shadow, no 3D, no gradients, no busy foliage, no complex water reflection, no text, lettering, label, logo, border, flag, or watermark. Every shape is clean, economical and readable at 320px width. Preserve the handcrafted geometric simplicity of the Indonesia and Singapore reference illustrations; do NOT turn this into a vintage travel poster painting.",
-        "styleReferences": [
-          "assets/countries/indonesia.svg",
-          "assets/countries/singapore.svg"
-        ],
+        "styleReferences": ["assets/countries/indonesia.svg", "assets/countries/singapore.svg"],
         "referenceRasterization": "Sharp rendered existing SVG artwork; no creative edits.",
         "originalWidth": 1536,
         "originalHeight": 1024,
@@ -154,10 +145,7 @@
       "generation": {
         "tool": "built-in image_gen",
         "prompt": "Use case: illustration-story. Create one NEW country destination illustration for a NextMajor study-planning card. The two attached images are STYLE REFERENCES ONLY: match their simple flat geometric illustration language very closely. Primary subject: HUNGARY, Budapest. The recognizable Hungarian Parliament Building with a terracotta central dome and symmetrical pointed spires, represented as very simple flat geometric cream architecture beside quiet teal Danube water. Broad sage hills behind. One tiny cream river boat. No fine facade ornament or detailed window grids. Exactly one coherent wide scenic landscape, 3:2 aspect ratio, 1536x1024 composition. Match the references' large rectangles, polygons, arcs and circles, simple silhouettes, flat color areas, limited muted sage/teal/cream/clay palette, small orange sun and simple cream clouds. The landmark occupies the middle or lower half, with breathing room. Architecture should be simplified to its essential shape, with only a few large windows or lines. Use no painterly texture, no grain/noise, no brushwork, no sketch, no photographic detail, no realistic light/shadow, no 3D, no gradients, no busy foliage, no complex water reflection, no text, lettering, label, logo, border, flag, or watermark. Every shape is clean, economical and readable at 320px width. Preserve the handcrafted geometric simplicity of the Indonesia and Singapore reference illustrations; do NOT turn this into a vintage travel poster painting.",
-        "styleReferences": [
-          "assets/countries/indonesia.svg",
-          "assets/countries/singapore.svg"
-        ],
+        "styleReferences": ["assets/countries/indonesia.svg", "assets/countries/singapore.svg"],
         "referenceRasterization": "Sharp rendered existing SVG artwork; no creative edits.",
         "originalWidth": 1536,
         "originalHeight": 1024,
@@ -178,10 +166,7 @@
       "generation": {
         "tool": "built-in image_gen",
         "prompt": "Use case: illustration-story. Create one NEW country destination illustration for a NextMajor study-planning card. The two attached images are STYLE REFERENCES ONLY: match their simple flat geometric illustration language very closely. Primary subject: IRELAND, the Cliffs of Moher, recognizable tall flat-faced coastal cliffs topped by smooth green grass and a small simple distant stone lookout tower, beside calm muted teal Atlantic sea. Exactly one coherent wide scenic landscape, 3:2 aspect ratio, 1536x1024 composition. Match the references' large rectangles, polygons, arcs and circles, simple silhouettes, flat color areas, limited muted sage/teal/cream/clay palette, small orange sun and simple cream clouds. Main cliff silhouette occupies lower half. At most a few broad cliff strata lines, two calm horizontal water strokes, no detailed rocks. Use no painterly texture, no grain/noise, no brushwork, no sketch, no photographic detail, no realistic light/shadow, no 3D, no gradients, no busy foliage, no complex water reflection, no text, lettering, label, logo, border, flag, or watermark. Every shape is clean, economical and readable at 320px width. Preserve the handcrafted geometric simplicity of the Indonesia and Singapore reference illustrations; do NOT turn this into a vintage travel poster painting.",
-        "styleReferences": [
-          "assets/countries/indonesia.svg",
-          "assets/countries/singapore.svg"
-        ],
+        "styleReferences": ["assets/countries/indonesia.svg", "assets/countries/singapore.svg"],
         "referenceRasterization": "Sharp rendered existing SVG artwork; no creative edits.",
         "originalWidth": 1536,
         "originalHeight": 1024,
@@ -217,10 +202,7 @@
       "generation": {
         "tool": "built-in image_gen",
         "prompt": "Use case: illustration-story. Create one NEW country destination illustration for a NextMajor study-planning card. The two attached images are STYLE REFERENCES ONLY: match their simple flat geometric illustration language very closely. Primary subject: MALAYSIA, Kuala Lumpur. Recognizable Petronas Twin Towers as two simple tiered geometric teal towers connected by the skybridge, above smooth sage tropical park hills. A few simple dark green palm silhouettes. Small plain geometric background buildings, no intricate glasswork. Exactly one coherent wide scenic landscape, 3:2 aspect ratio, 1536x1024 composition. Match the references' large rectangles, polygons, arcs and circles, simple silhouettes, flat color areas, limited muted sage/teal/cream/clay palette, small orange sun and simple cream clouds. The landmark occupies the middle or lower half, with breathing room. Architecture should be simplified to its essential shape, with only a few large windows or lines. Use no painterly texture, no grain/noise, no brushwork, no sketch, no photographic detail, no realistic light/shadow, no 3D, no gradients, no busy foliage, no complex water reflection, no text, lettering, label, logo, border, flag, or watermark. Every shape is clean, economical and readable at 320px width. Preserve the handcrafted geometric simplicity of the Indonesia and Singapore reference illustrations; do NOT turn this into a vintage travel poster painting.",
-        "styleReferences": [
-          "assets/countries/indonesia.svg",
-          "assets/countries/singapore.svg"
-        ],
+        "styleReferences": ["assets/countries/indonesia.svg", "assets/countries/singapore.svg"],
         "referenceRasterization": "Sharp rendered existing SVG artwork; no creative edits.",
         "originalWidth": 1536,
         "originalHeight": 1024,
@@ -256,10 +238,7 @@
       "generation": {
         "tool": "built-in image_gen",
         "prompt": "Use case: illustration-story. Create one NEW country destination illustration for a NextMajor study-planning card. The two attached images are STYLE REFERENCES ONLY: match their simple flat geometric illustration language very closely. Primary subject: NEW ZEALAND, Milford Sound. Recognizable steep triangular Mitre Peak as broad green and dark-teal polygons, still teal fjord water, a single narrow cream waterfall on a flat cliff face, and a tiny cream sightseeing boat. Smooth green foreground shore, no fern detail, no realistic mountain crevices. Exactly one coherent wide scenic landscape, 3:2 aspect ratio, 1536x1024 composition. Match the references' large rectangles, polygons, arcs and circles, simple silhouettes, flat color areas, limited muted sage/teal/cream/clay palette, small orange sun and simple cream clouds. The landmark occupies the middle or lower half, with breathing room. Architecture should be simplified to its essential shape, with only a few large windows or lines. Use no painterly texture, no grain/noise, no brushwork, no sketch, no photographic detail, no realistic light/shadow, no 3D, no gradients, no busy foliage, no complex water reflection, no text, lettering, label, logo, border, flag, or watermark. Every shape is clean, economical and readable at 320px width. Preserve the handcrafted geometric simplicity of the Indonesia and Singapore reference illustrations; do NOT turn this into a vintage travel poster painting.",
-        "styleReferences": [
-          "assets/countries/indonesia.svg",
-          "assets/countries/singapore.svg"
-        ],
+        "styleReferences": ["assets/countries/indonesia.svg", "assets/countries/singapore.svg"],
         "referenceRasterization": "Sharp rendered existing SVG artwork; no creative edits.",
         "originalWidth": 1536,
         "originalHeight": 1024,
@@ -280,10 +259,7 @@
       "generation": {
         "tool": "built-in image_gen",
         "prompt": "Use case: illustration-story. Create one NEW country destination illustration for a NextMajor study-planning card. The two attached images are STYLE REFERENCES ONLY: match their simple flat geometric illustration language very closely. Primary subject: SAUDI ARABIA, Hegra near AlUla. Recognizable isolated Qasr al-Farid sandstone tomb as one broad ochre polygon monolith with a simple stepped crown, flat triangular pediment, rectangular carved doorway and just four plain column lines. Broad warm sand dunes, a few simplified date palms at edges, mute sage sky. No realistic stone texture. Exactly one coherent wide scenic landscape, 3:2 aspect ratio, 1536x1024 composition. Match the references' large rectangles, polygons, arcs and circles, simple silhouettes, flat color areas, limited muted sage/teal/cream/clay palette, small orange sun and simple cream clouds. The landmark occupies the middle or lower half, with breathing room. Architecture should be simplified to its essential shape, with only a few large windows or lines. Use no painterly texture, no grain/noise, no brushwork, no sketch, no photographic detail, no realistic light/shadow, no 3D, no gradients, no busy foliage, no complex water reflection, no text, lettering, label, logo, border, flag, or watermark. Every shape is clean, economical and readable at 320px width. Preserve the handcrafted geometric simplicity of the Indonesia and Singapore reference illustrations; do NOT turn this into a vintage travel poster painting.",
-        "styleReferences": [
-          "assets/countries/indonesia.svg",
-          "assets/countries/singapore.svg"
-        ],
+        "styleReferences": ["assets/countries/indonesia.svg", "assets/countries/singapore.svg"],
         "referenceRasterization": "Sharp rendered existing SVG artwork; no creative edits.",
         "originalWidth": 1536,
         "originalHeight": 1024,
@@ -334,10 +310,7 @@
       "generation": {
         "tool": "built-in image_gen",
         "prompt": "Use case: illustration-story. Create one NEW country destination illustration for a NextMajor study-planning card. The two attached images are STYLE REFERENCES ONLY: match their simple flat geometric illustration language very closely. Primary subject: TAIWAN, Taipei. Recognizable Taipei 101 tower as one simple stacked tiered teal silhouette, with smooth sage hills behind and a small traditional curved-roof pavilion in a quiet park in the foreground. Broad shapes, only a few window lines, no detailed foliage or dense skyline. Exactly one coherent wide scenic landscape, 3:2 aspect ratio, 1536x1024 composition. Match the references' large rectangles, polygons, arcs and circles, simple silhouettes, flat color areas, limited muted sage/teal/cream/clay palette, small orange sun and simple cream clouds. The landmark occupies the middle or lower half, with breathing room. Architecture should be simplified to its essential shape, with only a few large windows or lines. Use no painterly texture, no grain/noise, no brushwork, no sketch, no photographic detail, no realistic light/shadow, no 3D, no gradients, no busy foliage, no complex water reflection, no text, lettering, label, logo, border, flag, or watermark. Every shape is clean, economical and readable at 320px width. Preserve the handcrafted geometric simplicity of the Indonesia and Singapore reference illustrations; do NOT turn this into a vintage travel poster painting.",
-        "styleReferences": [
-          "assets/countries/indonesia.svg",
-          "assets/countries/singapore.svg"
-        ],
+        "styleReferences": ["assets/countries/indonesia.svg", "assets/countries/singapore.svg"],
         "referenceRasterization": "Sharp rendered existing SVG artwork; no creative edits.",
         "originalWidth": 1536,
         "originalHeight": 1024,
@@ -358,10 +331,7 @@
       "generation": {
         "tool": "built-in image_gen",
         "prompt": "Use case: illustration-story. Create one NEW country destination illustration for a NextMajor study-planning card. The two attached images are STYLE REFERENCES ONLY: match their simple flat geometric illustration language very closely. Primary subject: TÜRKIYE, Istanbul. Recognizable Hagia Sophia broad dome, half domes and four slender simple minarets on the shore of the Bosphorus, represented as flat cream and terracotta geometric shapes. Quiet muted teal water and one small cream ferry. A pair of simple cypress silhouettes, no detailed ornament or window grids. Exactly one coherent wide scenic landscape, 3:2 aspect ratio, 1536x1024 composition. Match the references' large rectangles, polygons, arcs and circles, simple silhouettes, flat color areas, limited muted sage/teal/cream/clay palette, small orange sun and simple cream clouds. The landmark occupies the middle or lower half, with breathing room. Architecture should be simplified to its essential shape, with only a few large windows or lines. Use no painterly texture, no grain/noise, no brushwork, no sketch, no photographic detail, no realistic light/shadow, no 3D, no gradients, no busy foliage, no complex water reflection, no text, lettering, label, logo, border, flag, or watermark. Every shape is clean, economical and readable at 320px width. Preserve the handcrafted geometric simplicity of the Indonesia and Singapore reference illustrations; do NOT turn this into a vintage travel poster painting.",
-        "styleReferences": [
-          "assets/countries/indonesia.svg",
-          "assets/countries/singapore.svg"
-        ],
+        "styleReferences": ["assets/countries/indonesia.svg", "assets/countries/singapore.svg"],
         "referenceRasterization": "Sharp rendered existing SVG artwork; no creative edits.",
         "originalWidth": 1536,
         "originalHeight": 1024,

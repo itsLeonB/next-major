@@ -7,15 +7,19 @@ test('build workspaces are distinct and remove generated inputs after success or
   const originalTree = await readFile('src/routeTree.gen.ts', 'utf8');
   const roots: string[] = [];
   const failure = new Error('deliberate build assertion failure');
-  const results = await Promise.allSettled([false, true].map(fail => withBuildWorkspace(async root => {
-    roots.push(root);
-    expect(await readFile(join(root, 'src/routeTree.gen.ts'), 'utf8')).toBe(originalTree);
-    await writeFile(join(root, 'src/routes/import-protection-check.tsx'), 'temporary route');
-    await writeFile(join(root, 'src/routeTree.gen.ts'), 'temporary generated tree');
-    await mkdir(join(root, '.output'));
-    await writeFile(join(root, '.output/probe'), 'temporary output');
-    if (fail) throw failure;
-  })));
+  const results = await Promise.allSettled(
+    [false, true].map((fail) =>
+      withBuildWorkspace(async (root) => {
+        roots.push(root);
+        expect(await readFile(join(root, 'src/routeTree.gen.ts'), 'utf8')).toBe(originalTree);
+        await writeFile(join(root, 'src/routes/import-protection-check.tsx'), 'temporary route');
+        await writeFile(join(root, 'src/routeTree.gen.ts'), 'temporary generated tree');
+        await mkdir(join(root, '.output'));
+        await writeFile(join(root, '.output/probe'), 'temporary output');
+        if (fail) throw failure;
+      }),
+    ),
+  );
   expect(results[0]!.status).toBe('fulfilled');
   expect(results[1]).toMatchObject({ status: 'rejected', reason: failure });
   expect(new Set(roots).size).toBe(2);
@@ -25,11 +29,16 @@ test('build workspaces are distinct and remove generated inputs after success or
 });
 
 test('a synchronous runner exit removes only its own build workspace', async () => {
-  const result = Bun.spawnSync(['bun', '--no-env-file', '--eval', `
+  const result = Bun.spawnSync([
+    'bun',
+    '--no-env-file',
+    '--eval',
+    `
     import { writeSync } from 'node:fs';
     import { withBuildWorkspace } from './tests/build/workspace';
     await withBuildWorkspace(async root => { writeSync(1, root); process.exit(143); });
-  `]);
+  `,
+  ]);
   expect(result.exitCode).toBe(143);
   const root = result.stdout.toString();
   expect(root).toContain('/nextmajor-import-build-');

@@ -80,7 +80,11 @@ studyOptions:
       studyMode:
         confidence: confirmed
         result: pass
-        sources: &courseTerms [{ url: *course, checkedAt: 2026-11-14 }, { url: *cricos, checkedAt: 2026-11-14 }]
+        sources:
+          &courseTerms [
+            { url: *course, checkedAt: 2026-11-14 },
+            { url: *cricos, checkedAt: 2026-11-14 },
+          ]
       teachingLanguage:
         confidence: confirmed
         result: pass
@@ -93,7 +97,11 @@ studyOptions:
       residence: &residence
         confidence: unknown
         rule: The standard Indonesia route requires Indonesian citizenship and residence and application from Indonesia. Separate DFAT exceptions need their own checks.
-        sources: &location [{ url: *requirements, checkedAt: 2026-11-14 }, { url: *handbook, checkedAt: 2026-11-07 }]
+        sources:
+          &location [
+            { url: *requirements, checkedAt: 2026-11-14 },
+            { url: *handbook, checkedAt: 2026-11-07 },
+          ]
         gap: The search does not establish the applicant's legal residence or residence history. Application location and Indonesian citizenship do not prove this condition.
       noPriorTies: &ties
         confidence: confirmed

@@ -23,12 +23,12 @@ university:
   city: Cambridge
   rankings:
     - system: qs
-      rank: "5"
+      rank: '5'
       rankNumber: 5
       year: 2027
       source: https://www.topuniversities.com/universities/harvard-university
     - system: the
-      rank: "6"
+      rank: '6'
       rankNumber: 6
       year: 2027
       source: https://www.timeshighereducation.com/world-university-rankings/harvard-university

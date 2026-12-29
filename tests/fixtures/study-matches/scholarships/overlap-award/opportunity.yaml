@@ -9,10 +9,33 @@ funding: Tuition
 applicationMethod: separate-application
 verification: { status: unconfirmed, sourceUrls: [https://college.example/overlap] }
 sharedFindings:
-  nationality: { countries: [indonesia], result: pass, confidence: confirmed, sources: [{ url: https://college.example/rules, checkedAt: 2025-06-12 }] }
-  residence: { rule: No legal residence required., result: pass, confidence: confirmed, sources: [{ url: https://college.example/rules, checkedAt: 2025-06-12 }] }
-  attendance: { steps: [{ name: Application, presence: remote }], result: pass, confidence: confirmed, sources: [{ url: https://college.example/rules, checkedAt: 2025-06-12 }] }
-  degreeLevel: &pass { result: pass, confidence: confirmed, sources: [{ url: https://college.example/rules, checkedAt: 2025-06-12 }] }
+  nationality:
+    {
+      countries: [indonesia],
+      result: pass,
+      confidence: confirmed,
+      sources: [{ url: https://college.example/rules, checkedAt: 2025-06-12 }],
+    }
+  residence:
+    {
+      rule: No legal residence required.,
+      result: pass,
+      confidence: confirmed,
+      sources: [{ url: https://college.example/rules, checkedAt: 2025-06-12 }],
+    }
+  attendance:
+    {
+      steps: [{ name: Application, presence: remote }],
+      result: pass,
+      confidence: confirmed,
+      sources: [{ url: https://college.example/rules, checkedAt: 2025-06-12 }],
+    }
+  degreeLevel:
+    &pass {
+      result: pass,
+      confidence: confirmed,
+      sources: [{ url: https://college.example/rules, checkedAt: 2025-06-12 }],
+    }
 studyOptions:
   - id: historical-it
     degreeProgramId: it-msc
@@ -32,7 +55,13 @@ studyOptions:
     degreeLevel: S2
     destinationCountry: uk
     findings: &failed
-      nationality: { countries: [indonesia], result: fail, confidence: confirmed, sources: [{ url: https://college.example/current, checkedAt: 2025-06-12 }] }
+      nationality:
+        {
+          countries: [indonesia],
+          result: fail,
+          confidence: confirmed,
+          sources: [{ url: https://college.example/current, checkedAt: 2025-06-12 }],
+        }
   - id: historical-data
     degreeProgramId: data-msc
     degreeLevel: S2

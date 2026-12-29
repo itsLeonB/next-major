@@ -7,7 +7,16 @@ export async function withRuntime(run: (root: string) => Promise<void>) {
   const root = await mkdtemp(join(tmpdir(), 'nextmajor-real-'));
   try {
     // Wrangler uses cwd-relative state. Never copy local config secrets.
-    for (const file of ['assets', 'src', 'drizzle', 'scripts', 'package.json', 'tsconfig.json', 'vite.config.ts', 'wrangler.jsonc']) {
+    for (const file of [
+      'assets',
+      'src',
+      'drizzle',
+      'scripts',
+      'package.json',
+      'tsconfig.json',
+      'vite.config.ts',
+      'wrangler.jsonc',
+    ]) {
       await cp(file, join(root, file), { recursive: true });
     }
     await symlink(resolve('node_modules'), join(root, 'node_modules'));
@@ -21,26 +30,62 @@ if (import.meta.main) {
   const keys = developmentKeys();
   if (!keys) throw Error(credentialError);
   process.umask(0o077);
-  await withRuntime(async cwd => {
+  await withRuntime(async (cwd) => {
     const env = { PATH: process.env.PATH!, HOME: cwd, WRANGLER_SEND_METRICS: 'false', CI: '1' };
     const vite = ['node', 'node_modules/vite/bin/vite.js'];
     let stopped = false;
     async function command(args: string[], extra: Record<string, string> = {}) {
       if (stopped) return;
-      const child = Bun.spawn(args, { cwd, env: { ...env, ...extra }, stdout: 'ignore', stderr: 'ignore' });
-      const stop = () => { stopped = true; child.kill(); };
+      const child = Bun.spawn(args, {
+        cwd,
+        env: { ...env, ...extra },
+        stdout: 'ignore',
+        stderr: 'ignore',
+      });
+      const stop = () => {
+        stopped = true;
+        child.kill();
+      };
       process.on('SIGTERM', stop);
       process.on('SIGINT', stop);
       const code = await child.exited;
       process.off('SIGTERM', stop);
       process.off('SIGINT', stop);
-      if (code !== 0 && !stopped) throw Error('Real-auth command failed: ' + args.slice(0, 3).join(' '));
+      if (code !== 0 && !stopped)
+        throw Error('Real-auth command failed: ' + args.slice(0, 3).join(' '));
     }
     await command(['bun', '--no-env-file', 'scripts/prepare-assets.ts']);
-    await command(['node', 'node_modules/wrangler/bin/wrangler.js', 'd1', 'migrations', 'apply', 'DB', '--local', '--persist-to', '.wrangler/state']);
-    await command([...vite, 'build', '--configLoader', 'native'], { VITE_CLERK_PUBLISHABLE_KEY: keys.publishableKey });
-    await command([...vite, 'preview', '--configLoader', 'native', '--host', '127.0.0.1', '--port', '4399', '--strictPort'], {
-      CLOUDFLARE_INCLUDE_PROCESS_ENV: 'true', CLERK_SECRET_KEY: keys.secretKey, VITE_CLERK_PUBLISHABLE_KEY: keys.publishableKey,
+    await command([
+      'node',
+      'node_modules/wrangler/bin/wrangler.js',
+      'd1',
+      'migrations',
+      'apply',
+      'DB',
+      '--local',
+      '--persist-to',
+      '.wrangler/state',
+    ]);
+    await command([...vite, 'build', '--configLoader', 'native'], {
+      VITE_CLERK_PUBLISHABLE_KEY: keys.publishableKey,
     });
+    await command(
+      [
+        ...vite,
+        'preview',
+        '--configLoader',
+        'native',
+        '--host',
+        '127.0.0.1',
+        '--port',
+        '4399',
+        '--strictPort',
+      ],
+      {
+        CLOUDFLARE_INCLUDE_PROCESS_ENV: 'true',
+        CLERK_SECRET_KEY: keys.secretKey,
+        VITE_CLERK_PUBLISHABLE_KEY: keys.publishableKey,
+      },
+    );
   });
 }

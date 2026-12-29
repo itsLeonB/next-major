@@ -65,4 +65,9 @@ studyOptions:
       fullFunding:
         confidence: unknown
         gap: No verified English-tech master's stipend, combined waiver package or paid months. The TWD 22,000 departmental ceiling is not an award-wide guarantee. The Fall 2027 guide estimates annual tuition of TWD 68,190–115,890, shared dormitory of TWD 16,000–41,000, living costs excluding housing of TWD 110,000–150,000, books of TWD 12,000–22,000, facilities of TWD 3,000 and insurance of TWD 10,000. These total TWD 219,190–341,890, or TWD 151,000–226,000 after a full tuition waiver. Dormitory availability, future fees, taxes and award duration remain unconfirmed. No award-wide shortfall or Full Funding pass follows.
-        sources: [{ url: *rules, checkedAt: 2026-12-03 }, { url: *listing, checkedAt: 2026-12-03 }, { url: *guide, checkedAt: 2026-12-03 }]
+        sources:
+          [
+            { url: *rules, checkedAt: 2026-12-03 },
+            { url: *listing, checkedAt: 2026-12-03 },
+            { url: *guide, checkedAt: 2026-12-03 },
+          ]

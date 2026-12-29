@@ -21,7 +21,7 @@ university:
   city: Jeddah
   rankings:
     - system: qs
-      rank: "200"
+      rank: '200'
       rankNumber: 200
       year: 2027
       source: https://www.topuniversities.com/world-university-rankings

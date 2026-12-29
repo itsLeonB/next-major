@@ -1,6 +1,7 @@
 name: September 2027 entry
 studyIntake: 2027-09
-officialExistenceSources: &terms [https://ruc.dk/en/step-5-tuition-fees-tuition-fee-waivers-and-scholarships]
+officialExistenceSources:
+  &terms [https://ruc.dk/en/step-5-tuition-fees-tuition-fee-waivers-and-scholarships]
 verification:
   status: confirmed
   sourceUrls: *terms

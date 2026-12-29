@@ -23,12 +23,12 @@ university:
   city: Cambridge
   rankings:
     - system: qs
-      rank: "1"
+      rank: '1'
       rankNumber: 1
       year: 2027
       source: https://www.topuniversities.com/universities/massachusetts-institute-technology-mit
     - system: the
-      rank: "2"
+      rank: '2'
       rankNumber: 2
       year: 2027
       source: https://www.timeshighereducation.com/world-university-rankings/massachusetts-institute-technology

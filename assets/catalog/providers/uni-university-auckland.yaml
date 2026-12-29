@@ -23,7 +23,7 @@ university:
   city: Auckland
   rankings:
     - system: qs
-      rank: "67"
+      rank: '67'
       rankNumber: 67
       year: 2027
       source: https://www.topuniversities.com/universities/university-auckland

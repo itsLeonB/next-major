@@ -22,7 +22,7 @@ university:
   city: Calgary
   rankings:
     - system: qs
-      rank: "249"
+      rank: '249'
       rankNumber: 249
       year: 2027
       source: https://www.topuniversities.com/world-university-rankings

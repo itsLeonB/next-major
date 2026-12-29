@@ -4,7 +4,14 @@ additionalProviders: [british-council]
 eligibleUniversities: [uni-university-manchester]
 levels: [S2]
 destinations: [uk]
-eligibleFields: [Biomaterials, Chemical Engineering, Earth and Environmental Sciences, Electrical and Electronic Engineering, Mechanical Engineering]
+eligibleFields:
+  [
+    Biomaterials,
+    Chemical Engineering,
+    Earth and Environmental Sciences,
+    Electrical and Electronic Engineering,
+    Mechanical Engineering,
+  ]
 website: &award https://www.manchester.ac.uk/study/masters/fees-and-funding/masters-student-funding/database/display/?id=00000508
 description: >-
   Manchester and the British Council offered five scholarships for full-time taught master’s study in September 2026. Manchester invited eligible offer holders by email.

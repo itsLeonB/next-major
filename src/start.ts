@@ -12,7 +12,9 @@ const privateResponses = createMiddleware().server(async ({ next }) => {
 export const startInstance = createStart(() => ({
   requestMiddleware: [
     privateResponses,
-    createCsrfMiddleware({ filter: ctx => ctx.handlerType === 'serverFn' }),
-    ...(import.meta.env.VITE_CLERK_PUBLISHABLE_KEY ? [clerkMiddleware(({ url }) => ({ authorizedParties: [url.origin] }))] : []),
+    createCsrfMiddleware({ filter: (ctx) => ctx.handlerType === 'serverFn' }),
+    ...(import.meta.env.VITE_CLERK_PUBLISHABLE_KEY
+      ? [clerkMiddleware(({ url }) => ({ authorizedParties: [url.origin] }))]
+      : []),
   ],
 }));

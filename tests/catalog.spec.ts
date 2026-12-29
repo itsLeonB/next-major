@@ -8,9 +8,15 @@ for (const language of ['en'] as const) {
     await expect(page.getByRole('heading', { name: source.name, exact: true })).toBeVisible();
     await expect(page.getByText(source.summary, { exact: true })).toBeVisible();
     await expect(page.getByRole('img', { name: source.name, exact: true })).toBeVisible();
-    await page.getByRole('article', { name: source.name, exact: true }).getByRole('button', { name: 'View details', exact: true }).click();
+    await page
+      .getByRole('article', { name: source.name, exact: true })
+      .getByRole('button', { name: 'View details', exact: true })
+      .click();
     const dialog = page.getByRole('dialog');
     await expect(dialog.getByText(source.summary, { exact: true })).toBeVisible();
-    await expect(dialog.getByRole('link', { name: 'Official website' })).toHaveAttribute('href', source.url);
+    await expect(dialog.getByRole('link', { name: 'Official website' })).toHaveAttribute(
+      'href',
+      source.url,
+    );
   });
 }

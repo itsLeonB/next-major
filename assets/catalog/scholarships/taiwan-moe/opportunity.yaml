@@ -25,7 +25,8 @@ verification:
     - &discount https://drive.google.com/file/d/12kLusGYFkzDTU0GqqhIZwLonMdutyVhU/view?usp=sharing
     - &agreement https://drive.google.com/file/d/1HDIXwigu4IvNapmcqvkFmNssT3pUfX7n/view?usp=drive_link
     - &budget https://www.overseas.edu.tw/en/school/national-central-university/
-  officialSourceUrls: [*portal, *directions, *jakarta, *january, *april, *discount, *agreement, *budget]
+  officialSourceUrls:
+    [*portal, *directions, *jakarta, *january, *april, *discount, *agreement, *budget]
   lastCheckedAt: 2026-12-03
 levels:
   - S1
@@ -50,7 +51,11 @@ studyOptions:
       year: 2026
       assumption: The saved Jakarta 2026 call and January reference support this English technology field at National Central University.
       gap: Confirm a new call, university admission and the current course name, language and funding terms. No recurrence is inferred.
-      sources: &terms [{ url: *jakarta, checkedAt: 2026-11-16 }, { url: *directions, checkedAt: 2026-11-16 }]
+      sources:
+        &terms [
+          { url: *jakarta, checkedAt: 2026-11-16 },
+          { url: *directions, checkedAt: 2026-11-16 },
+        ]
     findings:
       degreeLevel: &study
         result: pass
@@ -60,7 +65,8 @@ studyOptions:
       subject: &field
         result: pass
         confidence: confirmed
-        sources: [{ url: *january, checkedAt: 2026-11-16 }, { url: *jakarta, checkedAt: 2026-11-16 }]
+        sources:
+          [{ url: *january, checkedAt: 2026-11-16 }, { url: *jakarta, checkedAt: 2026-11-16 }]
       teachingLanguage: *field
       nationality:
         countries: [indonesia]
@@ -78,7 +84,12 @@ studyOptions:
         confidence: confirmed
         sources: *terms
       attendance:
-        steps: [{ name: Online scholarship registration, presence: remote }, { name: Mail scholarship documents to TETO Jakarta, presence: remote }, { name: Interview if requested, presence: [indonesia] }]
+        steps:
+          [
+            { name: Online scholarship registration, presence: remote },
+            { name: Mail scholarship documents to TETO Jakarta, presence: remote },
+            { name: Interview if requested, presence: [indonesia] },
+          ]
         result: pass
         confidence: assumed
         assumption: Online registration and mailed documents permit submission from Indonesia. The directions allow in-person or video interviews, so a local or remote interview is assumed possible.
@@ -90,13 +101,23 @@ studyOptions:
         confidence: assumed
         assumption: The call, directions and blank award agreement state no express duty to return or leave after study. Alumni contact after returning home is not a departure obligation.
         gap: Check recipient-specific terms. Work and residence permission remain separate; changing from study residence status during the award causes revocation.
-        sources: [{ url: *jakarta, checkedAt: 2026-11-16 }, { url: *directions, checkedAt: 2026-11-16 }, { url: *agreement, checkedAt: 2026-11-16 }]
+        sources:
+          [
+            { url: *jakarta, checkedAt: 2026-11-16 },
+            { url: *directions, checkedAt: 2026-11-16 },
+            { url: *agreement, checkedAt: 2026-11-16 },
+          ]
       fullFunding:
         result: pass
         confidence: assumed
         assumption: NCU's permitted discount covers approved fees above the MOE cap. Twelve NTD 20,000 stipends exceed the annual upper living and housing estimate of NTD 207,750.
         gap: The cost listing is undergraduate-oriented and undated. Graduate costs, housing access, actual payment months, excluded fees and taxes remain unknown. This applies only to NCU with the discount, not every Taiwan university.
-        sources: [{ url: *jakarta, checkedAt: 2026-11-16 }, { url: *discount, checkedAt: 2026-11-16 }, { url: *budget, checkedAt: 2026-11-16 }]
+        sources:
+          [
+            { url: *jakarta, checkedAt: 2026-11-16 },
+            { url: *discount, checkedAt: 2026-11-16 },
+            { url: *budget, checkedAt: 2026-11-16 },
+          ]
         assessment:
           place: National Central University, Taiwan
           period: Twelve months using the 2026/27 fee discount and latest saved annual cost estimate

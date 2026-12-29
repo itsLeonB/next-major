@@ -23,12 +23,12 @@ university:
   city: Melbourne
   rankings:
     - system: qs
-      rank: "31"
+      rank: '31'
       rankNumber: 31
       year: 2027
       source: https://www.topuniversities.com/universities/monash-university
     - system: the
-      rank: "61"
+      rank: '61'
       rankNumber: 61
       year: 2027
       source: https://www.timeshighereducation.com/world-university-rankings/monash-university

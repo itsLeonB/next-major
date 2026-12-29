@@ -22,7 +22,7 @@ university:
   city: Karlsruhe
   rankings:
     - system: qs
-      rank: "110"
+      rank: '110'
       rankNumber: 110
       year: 2027
       source: https://www.topuniversities.com/world-university-rankings

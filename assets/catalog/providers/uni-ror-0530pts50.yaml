@@ -22,7 +22,7 @@ university:
   city: Guangzhou
   rankings:
     - system: the
-      rank: "265"
+      rank: '265'
       rankNumber: 265
       year: 2027
       source: https://www.timeshighereducation.com/world-university-rankings/south-china-university-technology

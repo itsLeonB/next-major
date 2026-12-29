@@ -22,7 +22,7 @@ university:
   city: Petaling Jaya
   rankings:
     - system: the
-      rank: "283"
+      rank: '283'
       rankNumber: 283
       year: 2027
       source: https://www.timeshighereducation.com/world-university-rankings/sunway-university

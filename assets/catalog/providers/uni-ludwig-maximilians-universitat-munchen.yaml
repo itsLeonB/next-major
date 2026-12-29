@@ -23,12 +23,12 @@ university:
   city: Munich
   rankings:
     - system: qs
-      rank: "61"
+      rank: '61'
       rankNumber: 61
       year: 2027
       source: https://www.topuniversities.com/universities/ludwig-maximilians-universitat-munchen
     - system: the
-      rank: "41"
+      rank: '41'
       rankNumber: 41
       year: 2027
       source: https://www.timeshighereducation.com/world-university-rankings/lmu-munich

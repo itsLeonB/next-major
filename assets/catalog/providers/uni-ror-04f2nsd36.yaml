@@ -22,7 +22,7 @@ university:
   city: Lancaster
   rankings:
     - system: qs
-      rank: "164"
+      rank: '164'
       rankNumber: 164
       year: 2027
       source: https://www.topuniversities.com/world-university-rankings

@@ -42,13 +42,34 @@ studyOptions:
         confidence: confirmed
         result: pass
         sources:
-          - { url: https://ethz.ch/students/en/studies/financial/scholarships/excellencescholarship.html, checkedAt: 2026-11-10 }
-          - { url: https://ethz.ch/en/studies/master/degree-programmes/engineering-sciences/computer-science.html, checkedAt: 2026-11-10 }
-          - { url: https://ethz.ch/en/studies/master/degree-programmes/engineering-sciences/cyber-security.html, checkedAt: 2026-11-10 }
-          - { url: https://ethz.ch/en/studies/master/degree-programmes/engineering-sciences/data-science.html, checkedAt: 2026-11-10 }
-          - { url: https://ethz.ch/en/studies/master/degree-programmes/management-and-social-sciences/management-technology-and-economics.html, checkedAt: 2026-11-10 }
-          - { url: https://ethz.ch/en/studies/master/degree-programmes/engineering-sciences/robotics-systems-and-control.html, checkedAt: 2026-11-10 }
-          - { url: https://ethz.ch/en/studies/master/degree-programmes/management-and-social-sciences/science-technology-and-policy.html, checkedAt: 2026-11-10 }
+          - {
+              url: https://ethz.ch/students/en/studies/financial/scholarships/excellencescholarship.html,
+              checkedAt: 2026-11-10,
+            }
+          - {
+              url: https://ethz.ch/en/studies/master/degree-programmes/engineering-sciences/computer-science.html,
+              checkedAt: 2026-11-10,
+            }
+          - {
+              url: https://ethz.ch/en/studies/master/degree-programmes/engineering-sciences/cyber-security.html,
+              checkedAt: 2026-11-10,
+            }
+          - {
+              url: https://ethz.ch/en/studies/master/degree-programmes/engineering-sciences/data-science.html,
+              checkedAt: 2026-11-10,
+            }
+          - {
+              url: https://ethz.ch/en/studies/master/degree-programmes/management-and-social-sciences/management-technology-and-economics.html,
+              checkedAt: 2026-11-10,
+            }
+          - {
+              url: https://ethz.ch/en/studies/master/degree-programmes/engineering-sciences/robotics-systems-and-control.html,
+              checkedAt: 2026-11-10,
+            }
+          - {
+              url: https://ethz.ch/en/studies/master/degree-programmes/management-and-social-sciences/science-technology-and-policy.html,
+              checkedAt: 2026-11-10,
+            }
       degreeLevel: *course
       destinationCountry: *course
       teachingLanguage: *course

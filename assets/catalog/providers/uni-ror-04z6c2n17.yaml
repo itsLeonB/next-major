@@ -21,7 +21,7 @@ university:
   city: Johannesburg
   rankings:
     - system: qs
-      rank: "292"
+      rank: '292'
       rankNumber: 292
       year: 2027
       source: https://www.topuniversities.com/world-university-rankings

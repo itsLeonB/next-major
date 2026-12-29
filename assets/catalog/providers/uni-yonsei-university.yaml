@@ -23,12 +23,12 @@ university:
   city: Seoul
   rankings:
     - system: qs
-      rank: "42"
+      rank: '42'
       rankNumber: 42
       year: 2027
       source: https://www.topuniversities.com/universities/yonsei-university
     - system: the
-      rank: "80"
+      rank: '80'
       rankNumber: 80
       year: 2027
       source: https://www.timeshighereducation.com/world-university-rankings/yonsei-university-seoul-campus

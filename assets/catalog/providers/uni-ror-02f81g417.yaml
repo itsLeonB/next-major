@@ -22,12 +22,12 @@ university:
   city: Riyadh
   rankings:
     - system: qs
-      rank: "107"
+      rank: '107'
       rankNumber: 107
       year: 2027
       source: https://www.topuniversities.com/world-university-rankings
     - system: the
-      rank: "216"
+      rank: '216'
       rankNumber: 216
       year: 2027
       source: https://www.timeshighereducation.com/world-university-rankings/king-saud-university

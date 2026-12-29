@@ -31,7 +31,8 @@ studyOptions:
       degreeLevel: &study
         confidence: confirmed
         result: pass
-        sources: &terms [{ url: *leuven, checkedAt: 2026-11-27 }, { url: *award, checkedAt: 2026-11-27 }]
+        sources:
+          &terms [{ url: *leuven, checkedAt: 2026-11-27 }, { url: *award, checkedAt: 2026-11-27 }]
       destinationCountry: *study
       teachingLanguage: *study
       subject:
@@ -67,8 +68,16 @@ studyOptions:
         terms: checked-silence
         assumption: The checked degree-scholarship terms discuss home-region impact and a return ticket without an explicit physical-return obligation. The framework's immediate-return rule applies to short non-degree awards, not this degree option.
         gap: Check the signed degree-scholarship terms. This does not grant immigration or work rights.
-        sources: [{ url: *framework, checkedAt: 2026-11-27 }, { url: *leuven, checkedAt: 2026-11-27 }]
+        sources:
+          [{ url: *framework, checkedAt: 2026-11-27 }, { url: *leuven, checkedAt: 2026-11-27 }]
       fullFunding:
         confidence: unknown
         gap: The saved funding-policy rejection does not prove a shortfall for every scholar. EUR 1,400 all-in monthly reaches the top of Leuven's EUR 1,050–1,400 living estimate before any tuition deduction. The Food Technology tuition-waiver statement does not confirm net cash. Housing and insurance are already in that estimate; do not add the EUR 525 or 553 rooms again. Room availability, net allowance, tuition treatment, fees, taxes and matching-period costs remain unconfirmed. Do not extend this Leuven comparison to every institution.
-        sources: [{ url: *framework, checkedAt: 2026-11-27 }, { url: *leuven, checkedAt: 2026-11-27 }, { url: *food, checkedAt: 2026-11-27 }, { url: *budget, checkedAt: 2026-11-27 }, { url: *rooms, checkedAt: 2026-11-27 }]
+        sources:
+          [
+            { url: *framework, checkedAt: 2026-11-27 },
+            { url: *leuven, checkedAt: 2026-11-27 },
+            { url: *food, checkedAt: 2026-11-27 },
+            { url: *budget, checkedAt: 2026-11-27 },
+            { url: *rooms, checkedAt: 2026-11-27 },
+          ]

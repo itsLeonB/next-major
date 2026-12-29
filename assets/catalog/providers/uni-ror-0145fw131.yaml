@@ -22,7 +22,7 @@ university:
   city: Hong Kong
   rankings:
     - system: qs
-      rank: "216"
+      rank: '216'
       rankNumber: 216
       year: 2027
       source: https://www.topuniversities.com/world-university-rankings

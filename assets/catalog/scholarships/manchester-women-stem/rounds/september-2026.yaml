@@ -1,6 +1,9 @@
 name: September 2026 entry
 studyIntake: 2026-09
-officialExistenceSources: &sources [https://www.manchester.ac.uk/study/masters/fees-and-funding/masters-student-funding/database/display/?id=00000508]
+officialExistenceSources:
+  &sources [
+    https://www.manchester.ac.uk/study/masters/fees-and-funding/masters-student-funding/database/display/?id=00000508,
+  ]
 verification: &check
   status: confirmed
   sourceUrls: *sources

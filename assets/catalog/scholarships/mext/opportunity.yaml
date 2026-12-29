@@ -50,7 +50,10 @@ studyOptions:
         result: pass
         confidence: confirmed
         steps:
-          - { name: Written Japanese and English examinations in designated Indonesian cities, presence: [indonesia] }
+          - {
+              name: Written Japanese and English examinations in designated Indonesian cities,
+              presence: [indonesia],
+            }
           - { name: Interview at the Japanese Embassy in Jakarta, presence: [indonesia] }
         sources: [{ url: *embassy, checkedAt: 2026-08-29 }]
       noPriorTies:

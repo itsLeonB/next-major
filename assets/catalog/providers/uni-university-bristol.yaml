@@ -23,12 +23,12 @@ university:
   city: Bristol
   rankings:
     - system: qs
-      rank: "57"
+      rank: '57'
       rankNumber: 57
       year: 2027
       source: https://www.topuniversities.com/universities/university-bristol
     - system: the
-      rank: "82"
+      rank: '82'
       rankNumber: 82
       year: 2027
       source: https://www.timeshighereducation.com/world-university-rankings/university-bristol

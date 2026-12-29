@@ -1,7 +1,9 @@
 import { expect } from '@playwright/test';
 import { chooseDestination, test } from './fixtures/public/fixtures';
 
-test('only one compatible Route and Round can confirm a match despite an unrelated gap', async ({ page }) => {
+test('only one compatible Route and Round can confirm a match despite an unrelated gap', async ({
+  page,
+}) => {
   await page.goto('/explore?q=Scope&degree=S2&country=singapore');
   const award = page.getByRole('article', { name: 'Scope Award' });
   await expect(page.getByRole('status')).toHaveText('0 opportunities');
@@ -14,10 +16,15 @@ test('only one compatible Route and Round can confirm a match despite an unrelat
   await expect(match).toContainText('autumn intake');
   await expect(match).toContainText('Campus application');
   await expect(match).not.toContainText('Partner nomination');
-  await expect(match.getByRole('link', { name: /2025-02-10/ })).toHaveAttribute('href', 'https://college.example/levels');
+  await expect(match.getByRole('link', { name: /2025-02-10/ })).toHaveAttribute(
+    'href',
+    'https://college.example/levels',
+  );
 });
 
-test('Likely Matches require opt-in and a supported assumption on an active condition', async ({ page }) => {
+test('Likely Matches require opt-in and a supported assumption on an active condition', async ({
+  page,
+}) => {
   await page.goto('/explore?q=Scope&degree=S3&country=singapore');
   await expect(page.getByRole('status')).toHaveText('0 opportunities');
   await page.getByRole('button', { name: 'Filters', exact: true }).click();
@@ -29,7 +36,10 @@ test('Likely Matches require opt-in and a supported assumption on an active cond
   const match = page.getByRole('region', { name: 'Likely Match' });
   await expect(match).toContainText('Assumption: The partner list includes the Singapore campus.');
   await expect(match).toContainText('Still to check: The award does not name the campus.');
-  await expect(match.getByRole('link', { name: /2025-04-02/ })).toHaveAttribute('href', 'https://college.example/partners');
+  await expect(match.getByRole('link', { name: /2025-04-02/ })).toHaveAttribute(
+    'href',
+    'https://college.example/partners',
+  );
   await page.keyboard.press('Escape');
   await page.getByRole('button', { name: 'Remove filter Include Likely Matches' }).click();
   await expect(page.getByRole('status')).toHaveText('0 opportunities');
@@ -39,7 +49,9 @@ test('Likely Matches require opt-in and a supported assumption on an active cond
   await expect(award).toContainText('Confirmed Match');
 });
 
-test('language evidence must belong to the same option as the degree and destination', async ({ page }) => {
+test('language evidence must belong to the same option as the degree and destination', async ({
+  page,
+}) => {
   const search = '/explore?q=Scope&country=region-asia&teachingLanguage=English';
   await page.goto(search + '&degree=S2&likely=true');
   await expect(page.getByRole('status')).toHaveText('0 opportunities');
@@ -54,10 +66,15 @@ test('language evidence must belong to the same option as the degree and destina
   const match = page.getByRole('region', { name: 'Likely Match' });
   await expect(match).toContainText('Teaching language: assumed');
   await expect(match).toContainText('The doctoral handbook lists English.');
-  await expect(match.getByRole('link', { name: /2025-04-03/ })).toHaveAttribute('href', 'https://college.example/handbook');
+  await expect(match.getByRole('link', { name: /2025-04-03/ })).toHaveAttribute(
+    'href',
+    'https://college.example/handbook',
+  );
 });
 
-test('only the latest past terms support a Likely Match, never an open Round or discontinued award', async ({ page }) => {
+test('only the latest past terms support a Likely Match, never an open Round or discontinued award', async ({
+  page,
+}) => {
   await page.goto('/explore?q=Archive&degree=S2');
   await expect(page.getByRole('status')).toHaveText('0 opportunities');
   await page.goto('/explore?q=Archive&degree=S2&likely=true');
@@ -76,20 +93,36 @@ test('only the latest past terms support a Likely Match, never an open Round or 
 for (const [scope, name, query] of [
   ['doctoral', 'Archive Award', 'degree=S3&country=singapore'],
   ['named course', 'Scope Award', 'degreeProgramId=data-msc&country=uk'],
-  ['named Information Technology course', 'Scope Award', 'degreeProgramId=it-msc&subject=Technology&country=uk'],
-  ['specific Information Technology subject', 'Scope Award', 'degreeProgramId=it-msc&subject=Information%20Technology&country=uk'],
+  [
+    'named Information Technology course',
+    'Scope Award',
+    'degreeProgramId=it-msc&subject=Technology&country=uk',
+  ],
+  [
+    'specific Information Technology subject',
+    'Scope Award',
+    'degreeProgramId=it-msc&subject=Information%20Technology&country=uk',
+  ],
   ['field and language', 'Scope Award', 'subject=Technology&teachingLanguage=English&country=uk'],
 ] as const) {
-  test('independent historical terms survive newer unrelated scopes: ' + scope, async ({ page }) => {
-    await page.goto('/explore?q=' + encodeURIComponent(name) + '&likely=true&' + query);
-    const award = page.getByRole('article', { name, exact: true });
-    await expect(award).toContainText('Likely Match · 2021 terms');
-    await award.getByRole('button', { name: 'View details' }).click();
-    await expect(page.getByRole('region', { name: 'Likely Match' })).toContainText('These remain the latest terms for this scope.');
-  });
+  test(
+    'independent historical terms survive newer unrelated scopes: ' + scope,
+    async ({ page }) => {
+      await page.goto('/explore?q=' + encodeURIComponent(name) + '&likely=true&' + query);
+      const award = page.getByRole('article', { name, exact: true });
+      await expect(award).toContainText('Likely Match · 2021 terms');
+      await award.getByRole('button', { name: 'View details' }).click();
+      await expect(page.getByRole('region', { name: 'Likely Match' })).toContainText(
+        'These remain the latest terms for this scope.',
+      );
+    },
+  );
 }
 
-for (const [language, terms] of [['', 'Campus application'], ['&teachingLanguage=Japanese', 'spring intake']] as const) {
+for (const [language, terms] of [
+  ['', 'Campus application'],
+  ['&teachingLanguage=Japanese', 'spring intake'],
+] as const) {
   test('independent Round and Route terms survive newer failures: ' + terms, async ({ page }) => {
     await page.goto('/explore?q=Scope&country=uk&degree=S1&likely=true' + language);
     const award = page.getByRole('article', { name: 'Scope Award', exact: true });
@@ -99,8 +132,11 @@ for (const [language, terms] of [['', 'Campus application'], ['&teachingLanguage
   });
 }
 
-test('residence rules stay unknown even when the applicant applies from the required country', async ({ page }) => {
-  const search = '/explore?q=Scope&country=singapore&degree=S1&teachingLanguage=Japanese&applyFrom=indonesia&likely=true';
+test('residence rules stay unknown even when the applicant applies from the required country', async ({
+  page,
+}) => {
+  const search =
+    '/explore?q=Scope&country=singapore&degree=S1&teachingLanguage=Japanese&applyFrom=indonesia&likely=true';
   await page.goto(search);
   await expect(page.getByRole('status')).toHaveText('0 opportunities');
   await page.goto(search + '&detail=scope-award');
@@ -122,24 +158,37 @@ test('newer failed terms block older generous terms only for the same scope', as
   await expect(page.getByRole('status')).toHaveText('0 opportunities');
 });
 
-for (const [course, missing] of [['it-msc', 'subject'], ['data-msc', 'optional descriptors']] as const) {
+for (const [course, missing] of [
+  ['it-msc', 'subject'],
+  ['data-msc', 'optional descriptors'],
+] as const) {
   for (const subject of ['', '&subject=Technology']) {
-    test(`current course failure blocks historical terms with missing ${missing}${subject}`, async ({ page }) => {
+    test(`current course failure blocks historical terms with missing ${missing}${subject}`, async ({
+      page,
+    }) => {
       await page.goto('/explore?q=Overlap&likely=true&degreeProgramId=' + course + subject);
       await expect(page.getByRole('status')).toHaveText('0 opportunities');
     });
   }
 }
 
-test('explicit field, mode, language and location differences preserve independent terms for the same course', async ({ page }) => {
-  await page.goto('/explore?q=Overlap&likely=true&degreeProgramId=overlap-msc&subject=Technology&studyMode=coursework&teachingLanguage=English&country=uk');
+test('explicit field, mode, language and location differences preserve independent terms for the same course', async ({
+  page,
+}) => {
+  await page.goto(
+    '/explore?q=Overlap&likely=true&degreeProgramId=overlap-msc&subject=Technology&studyMode=coursework&teachingLanguage=English&country=uk',
+  );
   const award = page.getByRole('article', { name: 'Overlap Award', exact: true });
   await expect(award).toContainText('Likely Match · 2021 terms');
   await award.getByRole('button', { name: 'View details' }).click();
-  await expect(page.getByRole('region', { name: 'Likely Match' })).toContainText('These remain the latest terms for this course.');
+  await expect(page.getByRole('region', { name: 'Likely Match' })).toContainText(
+    'These remain the latest terms for this course.',
+  );
 });
 
-test('a past exception cannot replace current terms, and a missing finding cannot pass', async ({ page }) => {
+test('a past exception cannot replace current terms, and a missing finding cannot pass', async ({
+  page,
+}) => {
   await page.goto('/explore?q=Scope&degree=S3&country=uk&likely=true');
   await expect(page.getByRole('status')).toHaveText('0 opportunities');
 });

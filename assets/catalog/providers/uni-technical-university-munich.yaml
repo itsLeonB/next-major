@@ -24,12 +24,12 @@ university:
   city: Munich
   rankings:
     - system: qs
-      rank: "25"
+      rank: '25'
       rankNumber: 25
       year: 2027
       source: https://www.topuniversities.com/universities/technical-university-munich
     - system: the
-      rank: "25"
+      rank: '25'
       rankNumber: 25
       year: 2027
       source: https://www.timeshighereducation.com/world-university-rankings/technical-university-munich

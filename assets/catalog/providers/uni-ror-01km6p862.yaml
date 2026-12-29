@@ -22,7 +22,7 @@ university:
   city: Al Ain
   rankings:
     - system: qs
-      rank: "217"
+      rank: '217'
       rankNumber: 217
       year: 2027
       source: https://www.topuniversities.com/world-university-rankings

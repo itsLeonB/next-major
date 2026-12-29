@@ -1,6 +1,9 @@
 name: Session 1, 2027
 studyIntake: 2027-01
-officialExistenceSources: &sources [https://www.mq.edu.au/research/phd-and-research-degrees/how-to-apply/scholarship-opportunities/scholarship-search/road-to-research-scholarship]
+officialExistenceSources:
+  &sources [
+    https://www.mq.edu.au/research/phd-and-research-degrees/how-to-apply/scholarship-opportunities/scholarship-search/road-to-research-scholarship,
+  ]
 verification: &check
   status: unconfirmed
   sourceUrls: *sources

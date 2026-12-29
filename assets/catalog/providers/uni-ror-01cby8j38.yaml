@@ -21,7 +21,7 @@ university:
   city: Madrid
   rankings:
     - system: qs
-      rank: "226"
+      rank: '226'
       rankNumber: 226
       year: 2027
       source: https://www.topuniversities.com/world-university-rankings

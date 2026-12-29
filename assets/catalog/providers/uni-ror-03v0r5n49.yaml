@@ -21,7 +21,7 @@ university:
   city: Chennai
   rankings:
     - system: qs
-      rank: "170"
+      rank: '170'
       rankNumber: 170
       year: 2027
       source: https://www.topuniversities.com/world-university-rankings

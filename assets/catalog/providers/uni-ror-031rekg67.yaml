@@ -22,12 +22,12 @@ university:
   city: Melbourne
   rankings:
     - system: qs
-      rank: "291"
+      rank: '291'
       rankNumber: 291
       year: 2027
       source: https://www.topuniversities.com/world-university-rankings
     - system: the
-      rank: "294"
+      rank: '294'
       rankNumber: 294
       year: 2027
       source: https://www.timeshighereducation.com/world-university-rankings/swinburne-university-technology

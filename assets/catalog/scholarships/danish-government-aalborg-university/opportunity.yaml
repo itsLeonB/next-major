@@ -45,7 +45,11 @@ studyOptions:
         confidence: confirmed
         result: pass
         countries: [indonesia]
-        sources: &eligibility [{ url: *award, checkedAt: 2026-11-24 }, { url: *national, checkedAt: 2026-11-24 }]
+        sources:
+          &eligibility [
+            { url: *award, checkedAt: 2026-11-24 },
+            { url: *national, checkedAt: 2026-11-24 },
+          ]
       residence:
         confidence: unknown
         rule: The study residence permit concerns future full-degree study. Certain residence categories and eligibility for Danish state support exclude applicants.
@@ -59,10 +63,12 @@ studyOptions:
       attendance:
         confidence: assumed
         result: pass
-        steps: [{ name: Online admission with automatic scholarship consideration, presence: remote }]
+        steps:
+          [{ name: Online admission with automatic scholarship consideration, presence: remote }]
         assumption: The admission portal and automatic consideration support application from Indonesia without required travel.
         gap: Confirm programme-specific steps. Later residence-permit appointments are separate.
-        sources: [{ url: *award, checkedAt: 2026-11-24 }, { url: *admission, checkedAt: 2026-11-24 }]
+        sources:
+          [{ url: *award, checkedAt: 2026-11-24 }, { url: *admission, checkedAt: 2026-11-24 }]
       noDeparture:
         confidence: assumed
         result: pass

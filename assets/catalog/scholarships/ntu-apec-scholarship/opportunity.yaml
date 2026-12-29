@@ -6,7 +6,29 @@ destinationsComplete: true
 eligibleUniversities: [ntu-university]
 eligibleUniversitiesComplete: true
 eligibleFields: [Full-time Nanyang Master of Business Administration]
-eligibleNationalities: &nationalities [australia, brunei, canada, chile, china, hongkong, indonesia, japan, korea, malaysia, mexico, newzealand, papuanewguinea, peru, philippines, russia, taiwan, thailand, usa, vietnam]
+eligibleNationalities:
+  &nationalities [
+    australia,
+    brunei,
+    canada,
+    chile,
+    china,
+    hongkong,
+    indonesia,
+    japan,
+    korea,
+    malaysia,
+    mexico,
+    newzealand,
+    papuanewguinea,
+    peru,
+    philippines,
+    russia,
+    taiwan,
+    thailand,
+    usa,
+    vietnam,
+  ]
 website: &award https://www.ntu.edu.sg/business/admissions/graduate-studies/nanyang-mba/admissions/scholarships
 description: >-
   NTU lists this distinct APEC award for the full-time Nanyang MBA. It accepts nationals of the listed APEC economies, including Indonesia, but excludes Singaporeans and Singapore Permanent Residents.

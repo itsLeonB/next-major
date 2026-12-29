@@ -23,12 +23,12 @@ university:
   city: Singapore
   rankings:
     - system: qs
-      rank: "10"
+      rank: '10'
       rankNumber: 10
       year: 2027
       source: https://www.topuniversities.com/universities/national-university-singapore-nus
     - system: the
-      rank: "15"
+      rank: '15'
       rankNumber: 15
       year: 2027
       source: https://www.timeshighereducation.com/world-university-rankings/national-university-singapore

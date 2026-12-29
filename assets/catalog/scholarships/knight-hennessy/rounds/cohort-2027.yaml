@@ -1,5 +1,8 @@
 name: 2027 cohort
-officialExistenceSources: [&dates https://knight-hennessy.stanford.edu/admission/preparing-your-applications/application-deadlines]
+officialExistenceSources:
+  [
+    &dates https://knight-hennessy.stanford.edu/admission/preparing-your-applications/application-deadlines,
+  ]
 verification:
   status: confirmed
   sourceUrls: &sources
@@ -19,7 +22,16 @@ eligibility: >-
   Start an eligible full-time Stanford degree with the award. Apply separately by the earlier of the program's KHS deadline and 1 December 2026. MBA applicants must use Round 1.
   Students with deferred admission and first-year Stanford PhD students starting KHS in year two need no new degree application.
   Current graduate students can apply for a new full-time degree. Stanford excludes coterminal degrees, the Honors Cooperative Program, MLA, JSD, MLS and a same-discipline MA or MS added to a current Stanford PhD.
-documents: [Online form, Resume, Transcripts, Program-required test scores, Two recommendations, Short answers, Essay]
+documents:
+  [
+    Online form,
+    Resume,
+    Transcripts,
+    Program-required test scores,
+    Two recommendations,
+    Short answers,
+    Essay,
+  ]
 selectionProcess: Stanford invites selected applicants to submit a video in January. Finalists interview online in mid-February and must attend Immersion Weekend unless unforeseen circumstances or immediate family obligations prevent attendance.
 milestones:
   - { name: Finalists notified, date: 2027-01-27 }

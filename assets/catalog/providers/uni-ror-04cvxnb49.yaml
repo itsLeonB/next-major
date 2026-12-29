@@ -22,7 +22,7 @@ university:
   city: Frankfurt am Main
   rankings:
     - system: the
-      rank: "193"
+      rank: '193'
       rankNumber: 193
       year: 2027
       source: https://www.timeshighereducation.com/world-university-rankings/goethe-university-frankfurt

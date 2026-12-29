@@ -37,13 +37,12 @@ This example describes a split, a merge, a rewritten ID and a reviewed retiremen
       "reason": "Duplicate offers after source review."
     },
     {
-      "sources": ["listings:old-id"], "targets": ["new-id"],
+      "sources": ["listings:old-id"],
+      "targets": ["new-id"],
       "reason": "Use a readable identity."
     }
   ],
-  "exceptions": [
-    { "source": "listings:retired", "reason": "Reviewed retirement." }
-  ]
+  "exceptions": [{ "source": "listings:retired", "reason": "Reviewed retirement." }]
 }
 ```
 
@@ -62,10 +61,10 @@ Use `--assets /path/to/legacy-assets` to inspect a separate dataset. All ten exp
 
 ## Read the exit code
 
-| Code | Meaning |
-| --- | --- |
-| `0` | Inventory succeeded; supplied ledger accounts for every record |
-| `1` | Invalid command, input file or ledger shape; inspect standard error |
-| `2` | Duplicate IDs, missing references, invalid decisions or unexplained loss; inspect the JSON report |
+| Code | Meaning                                                                                           |
+| ---- | ------------------------------------------------------------------------------------------------- |
+| `0`  | Inventory succeeded; supplied ledger accounts for every record                                    |
+| `1`  | Invalid command, input file or ledger shape; inspect standard error                               |
+| `2`  | Duplicate IDs, missing references, invalid decisions or unexplained loss; inspect the JSON report |
 
 Without `--ledger`, exit `0` means inventory only, not completed migration. Ambiguous relationships remain review warnings and do not change the exit code. A reason records a review decision, not fresh verification.

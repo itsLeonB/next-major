@@ -5,7 +5,10 @@ destinations: [taiwan]
 destinationsComplete: true
 eligibleUniversities: [uni-ror-00zdnkx70]
 eligibleUniversitiesComplete: true
-eligibleFields: [Graduate study except Taipei School of Economics and Political Science and College of Semiconductor Research]
+eligibleFields:
+  [
+    Graduate study except Taipei School of Economics and Political Science and College of Semiconductor Research,
+  ]
 website: &listing https://www.oga.nthu.edu.tw/TabContentView/49
 description: >-
   NTHU supports overseas compatriot and Hong Kong or Macao master's and doctoral students.

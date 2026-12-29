@@ -21,7 +21,7 @@ university:
   city: Christchurch
   rankings:
     - system: qs
-      rank: "257"
+      rank: '257'
       rankNumber: 257
       year: 2027
       source: https://www.topuniversities.com/world-university-rankings

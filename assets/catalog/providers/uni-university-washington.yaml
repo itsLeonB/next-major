@@ -28,7 +28,7 @@ university:
       year: 2027
       source: https://www.topuniversities.com/universities/university-washington
     - system: the
-      rank: "26"
+      rank: '26'
       rankNumber: 26
       year: 2027
       source: https://www.timeshighereducation.com/world-university-rankings/university-washington

@@ -5,12 +5,8 @@
       "website": "https://provider.example/",
       "verification": {
         "status": "confirmed",
-        "sourceUrls": [
-          "https://provider.example/"
-        ],
-        "officialSourceUrls": [
-          "https://provider.example/"
-        ],
+        "sourceUrls": ["https://provider.example/"],
+        "officialSourceUrls": ["https://provider.example/"],
         "lastCheckedAt": "2026-01-01",
         "lastVerifiedAt": "2026-01-01"
       }
@@ -20,12 +16,8 @@
       "website": "https://provider.example/",
       "verification": {
         "status": "confirmed",
-        "sourceUrls": [
-          "https://provider.example/"
-        ],
-        "officialSourceUrls": [
-          "https://provider.example/"
-        ],
+        "sourceUrls": ["https://provider.example/"],
+        "officialSourceUrls": ["https://provider.example/"],
         "lastCheckedAt": "2026-01-01",
         "lastVerifiedAt": "2026-01-01"
       }
@@ -33,44 +25,30 @@
     "scholarships/example-award/opportunity.yaml": {
       "name": "Example Award",
       "primaryProvider": "agency",
-      "destinations": [
-        "japan"
-      ],
+      "destinations": ["japan"],
       "description": "Study funding in Japan.",
       "website": "https://provider.example/award",
-      "levels": [
-        "S2"
-      ],
+      "levels": ["S2"],
       "funding": "Full funding",
       "applicationMethod": "separate-application",
       "verification": {
         "status": "confirmed",
-        "sourceUrls": [
-          "https://provider.example/award"
-        ],
-        "officialSourceUrls": [
-          "https://provider.example/award"
-        ],
+        "sourceUrls": ["https://provider.example/award"],
+        "officialSourceUrls": ["https://provider.example/award"],
         "lastCheckedAt": "2026-01-01",
         "lastVerifiedAt": "2026-01-01"
       }
     },
     "scholarships/example-award/rounds/2026.yaml": {
       "name": "Confirmed 2026 Round",
-      "officialExistenceSources": [
-        "https://provider.example/ja/round"
-      ],
+      "officialExistenceSources": ["https://provider.example/ja/round"],
       "applicationWindow": {
         "closes": "2026-03-01"
       },
       "verification": {
         "status": "confirmed",
-        "sourceUrls": [
-          "https://provider.example/ja/round"
-        ],
-        "officialSourceUrls": [
-          "https://provider.example/ja/round"
-        ],
+        "sourceUrls": ["https://provider.example/ja/round"],
+        "officialSourceUrls": ["https://provider.example/ja/round"],
         "lastCheckedAt": "2026-01-01",
         "lastVerifiedAt": "2026-01-01"
       }
@@ -82,12 +60,8 @@
       "website": "https://provider.example/",
       "verification": {
         "status": "confirmed",
-        "sourceUrls": [
-          "https://provider.example/"
-        ],
-        "officialSourceUrls": [
-          "https://provider.example/"
-        ],
+        "sourceUrls": ["https://provider.example/"],
+        "officialSourceUrls": ["https://provider.example/"],
         "lastCheckedAt": "2026-02-02",
         "lastVerifiedAt": "2026-02-02",
         "lastCheckOutcome": "verified"
@@ -98,12 +72,8 @@
       "website": "https://provider.example/",
       "verification": {
         "status": "confirmed",
-        "sourceUrls": [
-          "https://provider.example/"
-        ],
-        "officialSourceUrls": [
-          "https://provider.example/"
-        ],
+        "sourceUrls": ["https://provider.example/"],
+        "officialSourceUrls": ["https://provider.example/"],
         "lastCheckedAt": "2026-02-02",
         "lastVerifiedAt": "2026-01-01",
         "lastCheckOutcome": "failed"
@@ -117,12 +87,8 @@
       "university": {},
       "verification": {
         "status": "confirmed",
-        "sourceUrls": [
-          "https://sakura.example.jp/大学"
-        ],
-        "officialSourceUrls": [
-          "https://sakura.example.jp/大学"
-        ],
+        "sourceUrls": ["https://sakura.example.jp/大学"],
+        "officialSourceUrls": ["https://sakura.example.jp/大学"],
         "lastCheckedAt": "2026-02-02",
         "lastVerifiedAt": "2026-02-02",
         "lastCheckOutcome": "verified"
@@ -131,24 +97,16 @@
     "scholarships/example-award/opportunity.yaml": {
       "name": "Example Award",
       "primaryProvider": "agency",
-      "destinations": [
-        "japan"
-      ],
+      "destinations": ["japan"],
       "description": "Study funding in Japan.",
       "website": "https://provider.example/award",
-      "levels": [
-        "S2"
-      ],
+      "levels": ["S2"],
       "funding": "Tuition only",
       "applicationMethod": "separate-application",
       "verification": {
         "status": "confirmed",
-        "sourceUrls": [
-          "https://provider.example/award"
-        ],
-        "officialSourceUrls": [
-          "https://provider.example/award"
-        ],
+        "sourceUrls": ["https://provider.example/award"],
+        "officialSourceUrls": ["https://provider.example/award"],
         "lastCheckedAt": "2026-02-02",
         "lastVerifiedAt": "2026-02-02",
         "lastCheckOutcome": "verified"
@@ -156,18 +114,13 @@
     },
     "scholarships/example-award/rounds/2026.yaml": {
       "name": "Confirmed 2026 Round",
-      "officialExistenceSources": [
-        "https://provider.example/ja/round"
-      ],
+      "officialExistenceSources": ["https://provider.example/ja/round"],
       "applicationWindow": {
         "closes": "2026-03-01"
       },
       "verification": {
         "status": "conflicting",
-        "sourceUrls": [
-          "https://provider.example/ja/round",
-          "https://provider.example/en/round"
-        ],
+        "sourceUrls": ["https://provider.example/ja/round", "https://provider.example/en/round"],
         "officialSourceUrls": [
           "https://provider.example/ja/round",
           "https://provider.example/en/round"
@@ -196,21 +149,15 @@
     "scholarships/lead/opportunity.yaml": {
       "name": "Reported Award",
       "primaryProvider": "agency",
-      "destinations": [
-        "japan"
-      ],
+      "destinations": ["japan"],
       "description": "A reported funding opportunity; official confirmation is pending.",
       "website": "https://provider.example/award",
-      "levels": [
-        "S2"
-      ],
+      "levels": ["S2"],
       "funding": "Full funding",
       "applicationMethod": "separate-application",
       "verification": {
         "status": "unconfirmed",
-        "sourceUrls": [
-          "https://news.example/award"
-        ],
+        "sourceUrls": ["https://news.example/award"],
         "officialSourceUrls": [],
         "lastCheckedAt": "2026-02-02",
         "lastCheckOutcome": "unchanged"

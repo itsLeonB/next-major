@@ -39,7 +39,8 @@ studyOptions:
       subject: &scope
         confidence: confirmed
         result: pass
-        sources: [{ url: *admission, checkedAt: 2026-12-08 }, { url: *course, checkedAt: 2026-12-08 }]
+        sources:
+          [{ url: *admission, checkedAt: 2026-12-08 }, { url: *course, checkedAt: 2026-12-08 }]
       teachingLanguage: *scope
       residence:
         confidence: assumed
@@ -61,7 +62,8 @@ studyOptions:
         steps: [{ name: Online admission application, presence: remote }]
         assumption: ITU requires digital submission and sends decisions online. Permit formalities follow selection.
         gap: Confirm any course-specific steps and later permit appointments separately.
-        sources: [{ url: *award, checkedAt: 2026-12-08 }, { url: *admission, checkedAt: 2026-12-08 }]
+        sources:
+          [{ url: *award, checkedAt: 2026-12-08 }, { url: *admission, checkedAt: 2026-12-08 }]
       noDeparture:
         confidence: assumed
         result: pass
@@ -72,4 +74,9 @@ studyOptions:
       fullFunding:
         confidence: unknown
         gap: ITU reported DKK 1,093,000 for 13 recipients in 2025. An equal split over 12 months would give DKK 7,006 monthly against a rough national DKK 8,450–13,700 budget including rent. The report does not establish the award mix, months, tax or individual payments. Check actual Copenhagen costs.
-        sources: [{ url: *award, checkedAt: 2026-12-08 }, { url: *annual, checkedAt: 2026-12-08 }, { url: *budget, checkedAt: 2026-12-08 }]
+        sources:
+          [
+            { url: *award, checkedAt: 2026-12-08 },
+            { url: *annual, checkedAt: 2026-12-08 },
+            { url: *budget, checkedAt: 2026-12-08 },
+          ]

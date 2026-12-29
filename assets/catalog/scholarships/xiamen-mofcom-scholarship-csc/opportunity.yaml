@@ -20,8 +20,8 @@ eligibleUniversities: [uni-ror-00mcjh785]
 eligibleUniversitiesComplete: false
 applicationMethod: nomination
 eligibleFields:
-  - "2026 pre-selection only — PhD: Accounting; Applied Mathematics; Biochemistry and Molecule Biology; Biology Chemistry; Cell Biology; Chemical Engineering; Computing Mathematics; Condensed Matter Physics; Ecology; Econometrics; Electronic Science and Technology; English Language & Literature; Environment Engineering (Engineering); Environmental Management; Environmental Science (Engineering); Finance (Degree of Management); Foreign Linguistics & Applied Linguistics; Fundamental Mathematics; Genetics; Halobiology; Hydrobiology; Intellectual Property Law; International Law; Law of The Sea; Marine Affairs; Marine Biotechnology; Marine Physics; Mechatronic Engineering; Ocean Chemistry; Ocean Geology; Physical Chemistry; Physics Oceanography; Probability Theory and Mathematical Statistics; Statistics (Natural Science); Studies of Higher Education; Technical Economics and Management; Western Economics; Zoology"
-  - "2026 pre-selection only — Master: Accounting; Analytical Chemistry; Biology; Biology Chemistry; Chemical Biology (Natural Science); Chemical Engineering; Civil Law; Econometrics; Environmental Management; Finance; Finance (Degree of Management); Fiscal Law and Tax Law; Inorganic Chemistry; International Law; International Relations; Macromolecule Chemistry and Physics; Marine Affairs; Organic Chemistry; Physical Chemistry; Statistics; Urban and Regional Planning"
+  - '2026 pre-selection only — PhD: Accounting; Applied Mathematics; Biochemistry and Molecule Biology; Biology Chemistry; Cell Biology; Chemical Engineering; Computing Mathematics; Condensed Matter Physics; Ecology; Econometrics; Electronic Science and Technology; English Language & Literature; Environment Engineering (Engineering); Environmental Management; Environmental Science (Engineering); Finance (Degree of Management); Foreign Linguistics & Applied Linguistics; Fundamental Mathematics; Genetics; Halobiology; Hydrobiology; Intellectual Property Law; International Law; Law of The Sea; Marine Affairs; Marine Biotechnology; Marine Physics; Mechatronic Engineering; Ocean Chemistry; Ocean Geology; Physical Chemistry; Physics Oceanography; Probability Theory and Mathematical Statistics; Statistics (Natural Science); Studies of Higher Education; Technical Economics and Management; Western Economics; Zoology'
+  - '2026 pre-selection only — Master: Accounting; Analytical Chemistry; Biology; Biology Chemistry; Chemical Biology (Natural Science); Chemical Engineering; Civil Law; Econometrics; Environmental Management; Finance; Finance (Degree of Management); Fiscal Law and Tax Law; Inorganic Chemistry; International Law; International Relations; Macromolecule Chemistry and Physics; Marine Affairs; Organic Chemistry; Physical Chemistry; Statistics; Urban and Regional Planning'
 studyOptions:
   - id: xiamen-masters
     degreeLevel: S2
@@ -47,7 +47,10 @@ studyOptions:
         gap: The pre-selection list includes Chemical Engineering at both levels. It does not verify a computing course. The general university directory cannot establish scholarship coverage.
         sources:
           - { url: *list, checkedAt: 2026-11-29 }
-          - { url: https://admissions.xmu.edu.cn/Programs/English_Medium_Master_s.htm, checkedAt: 2026-11-29 }
+          - {
+              url: https://admissions.xmu.edu.cn/Programs/English_Medium_Master_s.htm,
+              checkedAt: 2026-11-29,
+            }
       nationality:
         countries: [indonesia]
         result: pass
@@ -56,7 +59,10 @@ studyOptions:
         gap: Neither INSA nor the embassy copy of the general guide confirms Indonesian nomination for Xiamen under CSC Type A.
         sources:
           - { url: *guide, checkedAt: 2026-11-29 }
-          - { url: https://r.jina.ai/http://www.dppinsa.com/content/detail/indonesian_national_shipowners-_association_kembali_buka_kesempatan_beasiswa_mofcom_2026, checkedAt: 2026-11-29 }
+          - {
+              url: https://r.jina.ai/http://www.dppinsa.com/content/detail/indonesian_national_shipowners-_association_kembali_buka_kesempatan_beasiswa_mofcom_2026,
+              checkedAt: 2026-11-29,
+            }
       residence:
         result: pass
         confidence: assumed

@@ -22,7 +22,7 @@ university:
   city: Trondheim
   rankings:
     - system: qs
-      rank: "264"
+      rank: '264'
       rankNumber: 264
       year: 2027
       source: https://www.topuniversities.com/world-university-rankings

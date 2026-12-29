@@ -1,5 +1,8 @@
 name: 2015 CIMB Niaga master's intake
-officialExistenceSources: &qa [https://ditmawa.ugm.ac.id/new/wp-content/uploads/sites/1212/2014/12/QA-Khazanah-Asia-Scholarship-ID-2015.pdf]
+officialExistenceSources:
+  &qa [
+    https://ditmawa.ugm.ac.id/new/wp-content/uploads/sites/1212/2014/12/QA-Khazanah-Asia-Scholarship-ID-2015.pdf,
+  ]
 verification:
   status: confirmed
   sourceUrls: *qa

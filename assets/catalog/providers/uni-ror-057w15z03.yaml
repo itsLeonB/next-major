@@ -22,12 +22,12 @@ university:
   city: Rotterdam
   rankings:
     - system: qs
-      rank: "148"
+      rank: '148'
       rankNumber: 148
       year: 2027
       source: https://www.topuniversities.com/world-university-rankings
     - system: the
-      rank: "109"
+      rank: '109'
       rankNumber: 109
       year: 2027
       source: https://www.timeshighereducation.com/world-university-rankings/erasmus-university-rotterdam

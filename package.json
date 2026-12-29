@@ -6,6 +6,12 @@
     "node": ">=24 <25"
   },
   "scripts": {
+    "prepare": "husky",
+    "lint": "oxlint --deny-warnings .",
+    "lint:fix": "oxlint --fix --deny-warnings .",
+    "lint:staged": "lint-staged --concurrent false",
+    "format": "oxfmt .",
+    "format:check": "oxfmt --check .",
     "assets": "bun scripts/prepare-assets.ts",
     "catalog:reconcile": "bun scripts/reconcile-catalog.ts",
     "catalog:review": "bun scripts/review-catalog.ts",
@@ -27,8 +33,14 @@
     "test:public": "env -i PATH=\"$PATH\" HOME=/tmp TMPDIR=\"${TMPDIR:-/tmp}\" PLAYWRIGHT_BROWSERS_PATH=\"${PLAYWRIGHT_BROWSERS_PATH:-$HOME/.cache/ms-playwright}\" bun --no-env-file tests/fixtures/public/run.ts",
     "test:auth-real": "node node_modules/@playwright/test/cli.js test --config playwright.auth-real.config.ts"
   },
+  "lint-staged": {
+    "*.{js,jsx,mjs,cjs,ts,tsx,mts,cts}": "oxlint --fix --deny-warnings --no-error-on-unmatched-pattern",
+    "*": "oxfmt --no-error-on-unmatched-pattern"
+  },
   "intent": {
-    "skills": ["@tanstack/*"]
+    "skills": [
+      "@tanstack/*"
+    ]
   },
   "devDependencies": {
     "@clerk/backend": "3.37.0",
@@ -42,7 +54,11 @@
     "@types/react-dom": "^19.3.0",
     "@vitejs/plugin-react": "^6.3.1",
     "drizzle-kit": "^0.31.11",
+    "husky": "9.1.7",
+    "lint-staged": "17.7.1",
     "miniflare": "5.20261201.0-beta",
+    "oxfmt": "0.85.0",
+    "oxlint": "1.100.0",
     "seroval": "1.9.1",
     "shadcn": "^4.24.1",
     "tailwindcss": "^4.3.5",

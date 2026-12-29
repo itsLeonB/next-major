@@ -21,7 +21,7 @@ university:
   city: Seri Kembangan
   rankings:
     - system: qs
-      rank: "138"
+      rank: '138'
       rankNumber: 138
       year: 2027
       source: https://www.topuniversities.com/world-university-rankings

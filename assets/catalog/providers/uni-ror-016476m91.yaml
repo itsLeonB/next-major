@@ -22,12 +22,12 @@ university:
   city: Aberdeen
   rankings:
     - system: qs
-      rank: "288"
+      rank: '288'
       rankNumber: 288
       year: 2027
       source: https://www.topuniversities.com/world-university-rankings
     - system: the
-      rank: "233"
+      rank: '233'
       rankNumber: 233
       year: 2027
       source: https://www.timeshighereducation.com/world-university-rankings/university-aberdeen

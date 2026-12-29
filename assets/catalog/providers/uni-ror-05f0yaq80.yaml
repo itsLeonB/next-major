@@ -22,7 +22,7 @@ university:
   city: Stockholm
   rankings:
     - system: qs
-      rank: "167"
+      rank: '167'
       rankNumber: 167
       year: 2027
       source: https://www.topuniversities.com/world-university-rankings

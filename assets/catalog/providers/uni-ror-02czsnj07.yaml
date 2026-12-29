@@ -22,12 +22,12 @@ university:
   city: Burwood
   rankings:
     - system: qs
-      rank: "227"
+      rank: '227'
       rankNumber: 227
       year: 2027
       source: https://www.topuniversities.com/world-university-rankings
     - system: the
-      rank: "218"
+      rank: '218'
       rankNumber: 218
       year: 2027
       source: https://www.timeshighereducation.com/world-university-rankings/deakin-university

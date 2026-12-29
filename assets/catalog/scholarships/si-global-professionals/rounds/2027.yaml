@@ -25,7 +25,14 @@ verification:
 studyIntake: 2027-08
 eligibility: The 2027/28 roster confirms 120-credit Jönköping Cybersecurity HJ-MU107, Digital Business and AI Management HJ-MU114, Software Engineering for AI HJ-MU110 and Karlstad Information Systems KAU-80969. It is not an admission or funding guarantee. Apply through University Admissions by 15 January 2027, pay its application fee on time and receive admission or conditional admission on 1 April; reserves and late admission do not qualify. Indonesian applicants need 3,000 work hours from at most three employers and leadership evidence; internships do not count. SI's call says before February 2027 and its FAQ before 8 February; keep this unresolved cutoff out of any eligibility inference. The shorter Karlstad exit is not verified for funding.
 funding: Full tuition and SEK 12,000 monthly for the awarded programme and period only. Eligible Indonesian scholars outside Sweden receive SEK 15,000 once for travel; no travel grant if already living in Sweden. Insurance, the university application fee and family support are excluded. No extensions or programme changes.
-documents: [Current SI templates, CV, Proof of work experience, Proof of leadership, Two reference letters including at least one for work]
+documents:
+  [
+    Current SI templates,
+    CV,
+    Proof of work experience,
+    Proof of leadership,
+    Two reference letters including at least one for work,
+  ]
 selectionProcess: Apply to an eligible master's through University Admissions, then to SI online. Jönköping direct admission does not qualify. SI's call and FAQ and Jönköping state 8–24 February 2027, closing at 14:59 CET; Karlstad states 9–25 February. Retain the existing SI dates, prefer the funder's same-call terms, and confirm the discrepancy before applying. The saved call rendering omits full application instructions, so the document list may be incomplete.
 milestones:
   - name: SI — master’s application before scholarship

@@ -1,5 +1,6 @@
 name: 2027/28 Commonwealth Shared Scholarships
-officialExistenceSources: &call [https://cscuk.fcdo.gov.uk/scholarships/commonwealth-shared-scholarships-applications/]
+officialExistenceSources:
+  &call [https://cscuk.fcdo.gov.uk/scholarships/commonwealth-shared-scholarships-applications/]
 verification:
   status: confirmed
   sourceUrls: *call

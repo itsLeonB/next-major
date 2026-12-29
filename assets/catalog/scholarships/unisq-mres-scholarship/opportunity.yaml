@@ -25,7 +25,11 @@ levels: [S2]
 funding: The 2027 English page states “Stipend & Tuition Fees of AUD $39,000 per annum” for international students, for at most two full-time-equivalent years minus prior study. UniSQ's linked Chinese-language site describes combined scholarship and tuition support up to AUD 39,000 annually, not a confirmed separate full waiver plus AUD 39,000 living stipend. The exact allocation and international tuition remain unknown. No recipient-wide shortfall is established. Industry top-ups and other awards are not included in this assessment.
 eligibleUniversities: [uni-southern-queensland]
 eligibleUniversitiesComplete: true
-eligibleFields: [Research aligned with UniSQ flagship areas, including computer science and robotics-related research]
+eligibleFields:
+  [
+    Research aligned with UniSQ flagship areas,
+    including computer science and robotics-related research,
+  ]
 applicationMethod: separate-application
 studyOptions:
   - id: international-mres-2027
@@ -89,6 +93,12 @@ studyOptions:
           - { url: *site, checkedAt: 2026-11-27 }
           - { url: *chinese, checkedAt: 2026-11-27 }
           - { url: *international, checkedAt: 2026-11-27 }
-          - { url: https://www.unisq.edu.au/about-unisq/accommodation/fees-and-scholarships, checkedAt: 2026-11-27 }
-          - { url: https://study.uq.edu.au/university-life/living-in-queensland/cost-living?studentType=international, checkedAt: 2026-11-27 }
+          - {
+              url: https://www.unisq.edu.au/about-unisq/accommodation/fees-and-scholarships,
+              checkedAt: 2026-11-27,
+            }
+          - {
+              url: https://study.uq.edu.au/university-life/living-in-queensland/cost-living?studentType=international,
+              checkedAt: 2026-11-27,
+            }
           - { url: *degree, checkedAt: 2026-11-27 }

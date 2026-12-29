@@ -22,7 +22,16 @@ logo: provider-eiffel
 funding: >-
   From January 2026, €1,200 a month for a master’s or €2,000 for a doctorate, plus travel, insurance and housing search help.
   Eiffel does not pay tuition or course fees. A tuition exemption applies to national degrees at qualifying public institutions.
-eligibleFields: [Biology and Health, Ecological Transition, Mathematics and Digital Technology, Engineering Sciences, "French History, Language and Civilization", Law and Political Science, Economics and Management]
+eligibleFields:
+  [
+    Biology and Health,
+    Ecological Transition,
+    Mathematics and Digital Technology,
+    Engineering Sciences,
+    'French History, Language and Civilization',
+    Law and Political Science,
+    Economics and Management,
+  ]
 eligibleUniversitiesComplete: false
 applicationMethod: nomination
 studyOptions:
@@ -95,8 +104,14 @@ studyOptions:
         gap: Low-cost rooms are scarce. Check actual rent, deductions, course fees, deposits and costs before arrival.
         sources:
           - *terms
-          - { url: https://www.campusfrance.org/system/files/medias/documents/2026-08/Cout_vie_etudiante_en.pdf, checkedAt: 2026-12-17 }
-          - { url: https://www.campusfrance.org/en/guide-scholarship-holder-your-accommodation, checkedAt: 2026-12-17 }
+          - {
+              url: https://www.campusfrance.org/system/files/medias/documents/2026-08/Cout_vie_etudiante_en.pdf,
+              checkedAt: 2026-12-17,
+            }
+          - {
+              url: https://www.campusfrance.org/en/guide-scholarship-holder-your-accommodation,
+              checkedAt: 2026-12-17,
+            }
         assessment:
           place: France outside Paris
           period: One month at 2026 rates, annual charges spread over 12 months

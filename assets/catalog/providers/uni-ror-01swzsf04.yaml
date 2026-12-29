@@ -22,7 +22,7 @@ university:
   city: Geneva
   rankings:
     - system: qs
-      rank: "168"
+      rank: '168'
       rankNumber: 168
       year: 2027
       source: https://www.topuniversities.com/world-university-rankings

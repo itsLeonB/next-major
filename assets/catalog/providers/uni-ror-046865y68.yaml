@@ -22,7 +22,7 @@ university:
   city: Seoul
   rankings:
     - system: qs
-      rank: "155"
+      rank: '155'
       rankNumber: 155
       year: 2027
       source: https://www.topuniversities.com/world-university-rankings

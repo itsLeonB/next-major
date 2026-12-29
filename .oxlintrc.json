@@ -1,0 +1,23 @@
+{
+  "$schema": "./node_modules/oxlint/configuration_schema.json",
+  "plugins": ["typescript", "unicorn", "oxc", "react", "jsx-a11y"],
+  "categories": {
+    "correctness": "error"
+  },
+  "overrides": [
+    {
+      "files": ["tests/fixtures/**/*.ts"],
+      "rules": {
+        "no-empty-pattern": ["error", { "allowObjectPatternsAsParameters": true }]
+      }
+    }
+  ],
+  "ignorePatterns": [
+    ".agents/skills/**",
+    "src/routeTree.gen.ts",
+    "worker-configuration.d.ts",
+    "drizzle/meta/**",
+    "tests/reference/**",
+    "docs/research/catalog-archive/**"
+  ]
+}

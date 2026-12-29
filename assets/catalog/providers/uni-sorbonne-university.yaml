@@ -22,7 +22,7 @@ university:
   city: Paris
   rankings:
     - system: qs
-      rank: "73"
+      rank: '73'
       rankNumber: 73
       year: 2027
       source: https://www.topuniversities.com/universities/sorbonne-university

@@ -5,9 +5,7 @@
   "visual_direction": "Regenerated from the user's original six country illustrations: pale cream, peach and sage skies; apricot sun; muted sage/teal landscapes; sandy ochre architecture; broad flat geometric forms.",
   "source_commit": "cd45fa9a4c5e6fd3b49255330f87fdbb5f8263a0",
   "generator": "image_gen.imagegen",
-  "reference_paths": [
-    "/workspace/scratch/1ea1a69eeddf/upload/image(8).webp"
-  ],
+  "reference_paths": ["/workspace/scratch/1ea1a69eeddf/upload/image(8).webp"],
   "assets": [
     {
       "id": "argentina",

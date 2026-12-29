@@ -22,7 +22,7 @@ university:
   city: Cologne
   rankings:
     - system: qs
-      rank: "269"
+      rank: '269'
       rankNumber: 269
       year: 2027
       source: https://www.topuniversities.com/world-university-rankings

@@ -21,7 +21,7 @@ university:
   city: Cork
   rankings:
     - system: qs
-      rank: "220"
+      rank: '220'
       rankNumber: 220
       year: 2027
       source: https://www.topuniversities.com/world-university-rankings

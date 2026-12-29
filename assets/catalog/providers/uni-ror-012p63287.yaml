@@ -22,12 +22,12 @@ university:
   city: Groningen
   rankings:
     - system: qs
-      rank: "157"
+      rank: '157'
       rankNumber: 157
       year: 2027
       source: https://www.topuniversities.com/world-university-rankings
     - system: the
-      rank: "87"
+      rank: '87'
       rankNumber: 87
       year: 2027
       source: https://www.timeshighereducation.com/world-university-rankings/university-groningen

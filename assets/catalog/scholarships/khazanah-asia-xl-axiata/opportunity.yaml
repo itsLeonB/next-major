@@ -3,8 +3,22 @@ primaryProvider: yayasan-khazanah
 levels: [S2]
 destinations: [malaysia]
 eligibleNationalities: [indonesia]
-eligibleUniversities: [uni-universiti-malaya-um, uni-ror-00bw8d226, uni-ror-02e91jd64, uni-ror-02rgb2k63, uni-ror-026w31v75]
-eligibleFields: [Business Administration, Management, Marketing, Data Communications and Networking, Telecommunications Engineering]
+eligibleUniversities:
+  [
+    uni-universiti-malaya-um,
+    uni-ror-00bw8d226,
+    uni-ror-02e91jd64,
+    uni-ror-02rgb2k63,
+    uni-ror-026w31v75,
+  ]
+eligibleFields:
+  [
+    Business Administration,
+    Management,
+    Marketing,
+    Data Communications and Networking,
+    Telecommunications Engineering,
+  ]
 website: &report https://jakartakita.com/2016/12/01/xl-tawarkan-beasiswa-s2-di-perguruan-tinggi-malaysia/
 description: >-
   For 2017, Indonesian applicants emailed a CV to XL by 11 December 2016. The report lists a maximum age of 27, a bachelor's GPA of at least 3.50, English proficiency, leadership, extracurricular or social activity and good health.
@@ -34,7 +48,8 @@ studyOptions:
     findings:
       degreeLevel: &pass { result: pass, confidence: confirmed, sources: *sources }
       destinationCountry: *pass
-      nationality: { countries: [indonesia], result: pass, confidence: confirmed, sources: *sources }
+      nationality:
+        { countries: [indonesia], result: pass, confidence: confirmed, sources: *sources }
       noPriorTies:
         confidence: confirmed
         result: pass

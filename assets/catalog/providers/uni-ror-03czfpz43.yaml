@@ -22,12 +22,12 @@ university:
   city: Atlanta
   rankings:
     - system: qs
-      rank: "183"
+      rank: '183'
       rankNumber: 183
       year: 2027
       source: https://www.topuniversities.com/world-university-rankings
     - system: the
-      rank: "108"
+      rank: '108'
       rankNumber: 108
       year: 2027
       source: https://www.timeshighereducation.com/world-university-rankings/emory-university

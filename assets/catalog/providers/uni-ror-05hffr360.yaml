@@ -22,7 +22,7 @@ university:
   city: Abu Dhabi
   rankings:
     - system: qs
-      rank: "147"
+      rank: '147'
       rankNumber: 147
       year: 2027
       source: https://www.topuniversities.com/world-university-rankings

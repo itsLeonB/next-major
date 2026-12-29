@@ -21,7 +21,8 @@ verification:
     - &wroclaw https://international.uni.wroc.pl/en/admission-full-degree-studies/useful-information-full-degree-students
     - &warsaw https://welcome.uw.edu.pl/before-you-arrive/living-costs/
     - &prospectus https://rekrutacja.pwr.edu.pl/wp-content/uploads/2026/04/prospectus_2026_27.pdf
-  officialSourceUrls: [*call-page, *call, *faq, *institutions, *regulations, *wroclaw, *warsaw, *prospectus]
+  officialSourceUrls:
+    [*call-page, *call, *faq, *institutions, *regulations, *wroclaw, *warsaw, *prospectus]
   lastCheckedAt: 2026-11-27
 sharedFindings:
   degreeLevel: &study
@@ -32,7 +33,45 @@ sharedFindings:
   subject: *study
   teachingLanguage: *study
   nationality:
-    countries: [albania, angola, argentina, armenia, azerbaijan, belarus, bosniaherzegovina, brazil, georgia, india, indonesia, iraq, iran, jordan, kazakhstan, kenya, kosovo, lebanon, mexico, moldova, mongolia, montenegro, nigeria, northmacedonia, palestinianterritories, papuanewguinea, peru, philippines, rwanda, senegal, serbia, tanzania, tunisia, ukraine, uzbekistan, vietnam]
+    countries:
+      [
+        albania,
+        angola,
+        argentina,
+        armenia,
+        azerbaijan,
+        belarus,
+        bosniaherzegovina,
+        brazil,
+        georgia,
+        india,
+        indonesia,
+        iraq,
+        iran,
+        jordan,
+        kazakhstan,
+        kenya,
+        kosovo,
+        lebanon,
+        mexico,
+        moldova,
+        mongolia,
+        montenegro,
+        nigeria,
+        northmacedonia,
+        palestinianterritories,
+        papuanewguinea,
+        peru,
+        philippines,
+        rwanda,
+        senegal,
+        serbia,
+        tanzania,
+        tunisia,
+        ukraine,
+        uzbekistan,
+        vietnam,
+      ]
     result: pass
     confidence: confirmed
     sources: *terms
@@ -47,7 +86,8 @@ sharedFindings:
     confidence: confirmed
     sources: *terms
   attendance:
-    steps: [{ name: NAWA online application and separate university admission, presence: [indonesia] }]
+    steps:
+      [{ name: NAWA online application and separate university admission, presence: [indonesia] }]
     result: pass
     confidence: assumed
     assumption: The online application and university contact or admission requirements state no overseas application step, so application from Indonesia is assumed possible.
@@ -59,7 +99,12 @@ sharedFindings:
     confidence: assumed
     assumption: The call, FAQ and linked 2025 regulations with model agreement state no requirement to return home or leave after study.
     gap: Check the signed agreement and any university conditions. This finding does not grant residence or work permission.
-    sources: [{ url: *call, checkedAt: 2026-11-27 }, { url: *faq, checkedAt: 2026-11-27 }, { url: *regulations, checkedAt: 2026-11-27 }]
+    sources:
+      [
+        { url: *call, checkedAt: 2026-11-27 },
+        { url: *faq, checkedAt: 2026-11-27 },
+        { url: *regulations, checkedAt: 2026-11-27 },
+      ]
 studyOptions:
   - id: wroclaw-public-fields-2026
     roundId: '2026'

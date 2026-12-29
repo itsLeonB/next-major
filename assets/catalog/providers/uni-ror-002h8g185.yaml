@@ -22,7 +22,7 @@ university:
   city: Bath
   rankings:
     - system: qs
-      rank: "125"
+      rank: '125'
       rankNumber: 125
       year: 2027
       source: https://www.topuniversities.com/world-university-rankings

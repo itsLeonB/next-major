@@ -8,14 +8,20 @@ export async function readSession() {
   const session = await auth({ acceptsToken: 'session_token', treatPendingAsSignedOut: true });
   if (!session.userId || !session.sessionId) return null;
   const user = await clerkClient().users.getUser(session.userId);
-  const primary = user.emailAddresses.find(email => email.id === user.primaryEmailAddressId);
+  const primary = user.emailAddresses.find((email) => email.id === user.primaryEmailAddressId);
   if (primary?.verification?.status !== 'verified') return null;
   return { userId: session.userId, sessionId: session.sessionId };
 }
 export async function requireSession(initiatingSessionId: string) {
   const session = await readSession();
-  if (!session) { setResponseStatus(401); throw new Error('Sign in required'); }
+  if (!session) {
+    setResponseStatus(401);
+    throw new Error('Sign in required');
+  }
   // This ID only binds the request; it never grants ownership.
-  if (session.sessionId !== initiatingSessionId) { setResponseStatus(403); throw new Error('Account changed'); }
+  if (session.sessionId !== initiatingSessionId) {
+    setResponseStatus(403);
+    throw new Error('Account changed');
+  }
   return session;
 }

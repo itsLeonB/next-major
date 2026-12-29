@@ -1,17 +1,15 @@
 {
-	"$schema": "node_modules/wrangler/config-schema.json",
-	"name": "next-major",
-	"main": "@tanstack/react-start/server-entry",
-	"compatibility_date": "2026-12-10",
-	"compatibility_flags": [
-		"nodejs_compat"
-	],
-	"d1_databases": [
-		{
-			"binding": "DB",
-			"database_name": "next-major",
-			"database_id": "a259a5b6-ef05-411c-826f-a22441b73e83",
-			"migrations_dir": "drizzle"
-		}
-	]
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "next-major",
+  "main": "@tanstack/react-start/server-entry",
+  "compatibility_date": "2026-12-10",
+  "compatibility_flags": ["nodejs_compat"],
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "next-major",
+      "database_id": "a259a5b6-ef05-411c-826f-a22441b73e83",
+      "migrations_dir": "drizzle"
+    }
+  ]
 }

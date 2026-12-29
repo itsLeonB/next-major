@@ -9,11 +9,40 @@ funding: Tuition
 applicationMethod: separate-application
 verification: { status: unconfirmed, sourceUrls: [https://college.example/award] }
 sharedFindings:
-  nationality: { countries: [indonesia, malaysia], result: pass, confidence: confirmed, sources: [{ url: https://college.example/rules, checkedAt: 2025-06-12 }] }
-  residence: { rule: No legal residence required., result: pass, confidence: confirmed, sources: [{ url: https://college.example/rules, checkedAt: 2025-06-12 }] }
-  attendance: { steps: [{ name: Application, presence: remote }, { name: Interview, presence: remote }], result: pass, confidence: confirmed, sources: [{ url: https://college.example/rules, checkedAt: 2025-06-12 }] }
-  noPriorTies: { rule: Only future study in the UK is required., result: pass, confidence: confirmed, sources: [{ url: https://college.example/rules, checkedAt: 2025-06-12 }] }
-  degreeLevel: { result: pass, confidence: confirmed, sources: [{ url: https://college.example/levels, checkedAt: 2025-02-10 }] }
+  nationality:
+    {
+      countries: [indonesia, malaysia],
+      result: pass,
+      confidence: confirmed,
+      sources: [{ url: https://college.example/rules, checkedAt: 2025-06-12 }],
+    }
+  residence:
+    {
+      rule: No legal residence required.,
+      result: pass,
+      confidence: confirmed,
+      sources: [{ url: https://college.example/rules, checkedAt: 2025-06-12 }],
+    }
+  attendance:
+    {
+      steps: [{ name: Application, presence: remote }, { name: Interview, presence: remote }],
+      result: pass,
+      confidence: confirmed,
+      sources: [{ url: https://college.example/rules, checkedAt: 2025-06-12 }],
+    }
+  noPriorTies:
+    {
+      rule: Only future study in the UK is required.,
+      result: pass,
+      confidence: confirmed,
+      sources: [{ url: https://college.example/rules, checkedAt: 2025-06-12 }],
+    }
+  degreeLevel:
+    {
+      result: pass,
+      confidence: confirmed,
+      sources: [{ url: https://college.example/levels, checkedAt: 2025-02-10 }],
+    }
 studyOptions:
   - id: direct
     degreeLevel: S2
@@ -21,7 +50,12 @@ studyOptions:
     roundId: autumn
     routeId: campus
     findings:
-      destinationCountry: { result: pass, confidence: confirmed, sources: [{ url: https://college.example/places, checkedAt: 2025-02-11 }] }
+      destinationCountry:
+        {
+          result: pass,
+          confidence: confirmed,
+          sources: [{ url: https://college.example/places, checkedAt: 2025-02-11 }],
+        }
       teachingLanguage: { confidence: unknown, gap: Language not published. }
   - id: campus-exception
     degreeLevel: S2
@@ -37,14 +71,32 @@ studyOptions:
     roundId: autumn
     routeId: partner
     findings:
-      destinationCountry: { result: pass, confidence: confirmed, sources: [{ url: https://college.example/places, checkedAt: 2025-02-11 }] }
-      degreeLevel: { result: fail, confidence: confirmed, sources: [{ url: https://college.example/exclusion, checkedAt: 2025-03-01 }] }
+      destinationCountry:
+        {
+          result: pass,
+          confidence: confirmed,
+          sources: [{ url: https://college.example/places, checkedAt: 2025-02-11 }],
+        }
+      degreeLevel:
+        {
+          result: fail,
+          confidence: confirmed,
+          sources: [{ url: https://college.example/exclusion, checkedAt: 2025-03-01 }],
+        }
   - id: spring
     degreeLevel: S2
     destinationCountry: singapore
     roundId: spring
     findings:
-      destinationCountry: { confidence: conflicting, sources: [{ url: https://college.example/a, checkedAt: 2025-01-02 }, { url: https://college.example/b, checkedAt: 2025-01-03 }] }
+      destinationCountry:
+        {
+          confidence: conflicting,
+          sources:
+            [
+              { url: https://college.example/a, checkedAt: 2025-01-02 },
+              { url: https://college.example/b, checkedAt: 2025-01-03 },
+            ],
+        }
   - id: doctorate
     teachingLanguage: English
     degreeLevel: S3
@@ -70,7 +122,12 @@ studyOptions:
     degreeLevel: S3
     destinationCountry: uk
     findings:
-      destinationCountry: { result: pass, confidence: confirmed, sources: [{ url: https://college.example/places, checkedAt: 2025-02-11 }] }
+      destinationCountry:
+        {
+          result: pass,
+          confidence: confirmed,
+          sources: [{ url: https://college.example/places, checkedAt: 2025-02-11 }],
+        }
     pastTerms:
       year: 2023
       assumption: The doctoral scheme continues.
@@ -82,7 +139,12 @@ studyOptions:
     roundId: autumn
     routeId: campus
     findings:
-      destinationCountry: &historyPass { result: pass, confidence: confirmed, sources: [{ url: https://college.example/places, checkedAt: 2025-02-11 }] }
+      destinationCountry:
+        &historyPass {
+          result: pass,
+          confidence: confirmed,
+          sources: [{ url: https://college.example/places, checkedAt: 2025-02-11 }],
+        }
     pastTerms: &routePast
       year: 2021
       assumption: These are the latest terms for this route and round.
@@ -94,7 +156,13 @@ studyOptions:
     roundId: autumn
     routeId: partner
     findings: &historyFailed
-      nationality: { countries: [indonesia], result: fail, confidence: confirmed, sources: [{ url: https://college.example/rules, checkedAt: 2025-06-12 }] }
+      nationality:
+        {
+          countries: [indonesia],
+          result: fail,
+          confidence: confirmed,
+          sources: [{ url: https://college.example/rules, checkedAt: 2025-06-12 }],
+        }
   - id: older-spring
     teachingLanguage: Japanese
     degreeLevel: S1
@@ -144,7 +212,12 @@ studyOptions:
       gap: Current terms unavailable.
       sources: [{ url: https://college.example/2021, checkedAt: 2025-03-01 }]
     findings:
-      degreeProgramId: &course { result: pass, confidence: confirmed, sources: [{ url: https://college.example/data-msc, checkedAt: 2025-03-01 }] }
+      degreeProgramId:
+        &course {
+          result: pass,
+          confidence: confirmed,
+          sources: [{ url: https://college.example/data-msc, checkedAt: 2025-03-01 }],
+        }
       destinationCountry: *historyPass
   - id: named-it
     degreeLevel: S2
@@ -153,7 +226,12 @@ studyOptions:
     subject: Information Technology
     pastTerms: *coursePast
     findings:
-      degreeProgramId: &it { result: pass, confidence: confirmed, sources: [{ url: https://college.example/it-msc, checkedAt: 2025-03-01 }] }
+      degreeProgramId:
+        &it {
+          result: pass,
+          confidence: confirmed,
+          sources: [{ url: https://college.example/it-msc, checkedAt: 2025-03-01 }],
+        }
       destinationCountry: *historyPass
       subject: *it
   - id: named-software
@@ -161,8 +239,19 @@ studyOptions:
     destinationCountry: uk
     degreeProgramId: software-msc
     findings:
-      degreeProgramId: { result: fail, confidence: confirmed, sources: [{ url: https://college.example/software-msc, checkedAt: 2025-03-01 }] }
-      nationality: &ineligible { countries: [indonesia], result: fail, confidence: confirmed, sources: [{ url: https://college.example/exclusion, checkedAt: 2025-03-01 }] }
+      degreeProgramId:
+        {
+          result: fail,
+          confidence: confirmed,
+          sources: [{ url: https://college.example/software-msc, checkedAt: 2025-03-01 }],
+        }
+      nationality:
+        &ineligible {
+          countries: [indonesia],
+          result: fail,
+          confidence: confirmed,
+          sources: [{ url: https://college.example/exclusion, checkedAt: 2025-03-01 }],
+        }
   - id: computing-english
     degreeLevel: S2
     destinationCountry: uk
@@ -179,7 +268,12 @@ studyOptions:
     subject: Data Science
     teachingLanguage: English
     findings:
-      subject: { result: fail, confidence: confirmed, sources: [{ url: https://college.example/exclusion, checkedAt: 2025-03-01 }] }
+      subject:
+        {
+          result: fail,
+          confidence: confirmed,
+          sources: [{ url: https://college.example/exclusion, checkedAt: 2025-03-01 }],
+        }
       nationality: *ineligible
   - id: computing-japanese
     degreeLevel: S2
@@ -187,7 +281,12 @@ studyOptions:
     subject: Computer Science
     teachingLanguage: Japanese
     findings:
-      teachingLanguage: { result: fail, confidence: confirmed, sources: [{ url: https://college.example/exclusion, checkedAt: 2025-03-01 }] }
+      teachingLanguage:
+        {
+          result: fail,
+          confidence: confirmed,
+          sources: [{ url: https://college.example/exclusion, checkedAt: 2025-03-01 }],
+        }
       nationality: *ineligible
   - id: generous-australia
     degreeLevel: S2
@@ -207,4 +306,9 @@ studyOptions:
       gap: Current terms unavailable.
       sources: [{ url: https://college.example/2025, checkedAt: 2025-03-01 }]
     findings:
-      degreeLevel: { result: fail, confidence: confirmed, sources: [{ url: https://college.example/exclusion, checkedAt: 2025-03-01 }] }
+      degreeLevel:
+        {
+          result: fail,
+          confidence: confirmed,
+          sources: [{ url: https://college.example/exclusion, checkedAt: 2025-03-01 }],
+        }

@@ -34,11 +34,54 @@ degreePrograms:
   - jonkoping-university-msc-software-engineering-for-ai
   - karlstad-university-msc-information-systems
 sharedFindings:
-  degreeLevel: { result: pass, confidence: confirmed, sources: [{ url: *call, checkedAt: 2026-11-26 }] }
-  destinationCountry: { result: pass, confidence: confirmed, sources: [{ url: *call, checkedAt: 2026-11-26 }] }
-  teachingLanguage: { result: pass, confidence: confirmed, sources: [{ url: *call, checkedAt: 2026-11-26 }, { url: *roster, checkedAt: 2026-11-26 }] }
+  degreeLevel:
+    { result: pass, confidence: confirmed, sources: [{ url: *call, checkedAt: 2026-11-26 }] }
+  destinationCountry:
+    { result: pass, confidence: confirmed, sources: [{ url: *call, checkedAt: 2026-11-26 }] }
+  teachingLanguage:
+    {
+      result: pass,
+      confidence: confirmed,
+      sources: [{ url: *call, checkedAt: 2026-11-26 }, { url: *roster, checkedAt: 2026-11-26 }],
+    }
   nationality:
-    countries: [armenia, azerbaijan, bangladesh, belarus, bolivia, brazil, colombia, ecuador, egypt, ethiopia, georgia, guatemala, indonesia, iraq, jordan, kenya, liberia, malaysia, mexico, moldova, morocco, nigeria, peru, philippines, rwanda, senegal, southafrica, tanzania, thailand, uganda, ukraine, uzbekistan, vietnam, zambia]
+    countries:
+      [
+        armenia,
+        azerbaijan,
+        bangladesh,
+        belarus,
+        bolivia,
+        brazil,
+        colombia,
+        ecuador,
+        egypt,
+        ethiopia,
+        georgia,
+        guatemala,
+        indonesia,
+        iraq,
+        jordan,
+        kenya,
+        liberia,
+        malaysia,
+        mexico,
+        moldova,
+        morocco,
+        nigeria,
+        peru,
+        philippines,
+        rwanda,
+        senegal,
+        southafrica,
+        tanzania,
+        thailand,
+        uganda,
+        ukraine,
+        uzbekistan,
+        vietnam,
+        zambia,
+      ]
     result: pass
     confidence: confirmed
     sources: [{ url: *call, checkedAt: 2026-11-26 }]
@@ -50,10 +93,19 @@ sharedFindings:
   attendance:
     result: pass
     confidence: assumed
-    steps: [{ name: University Admissions application, presence: remote }, { name: Separate SI scholarship application, presence: remote }]
+    steps:
+      [
+        { name: University Admissions application, presence: remote },
+        { name: Separate SI scholarship application, presence: remote },
+      ]
     assumption: The online application route and accessible rules state no foreign physical-presence requirement, so application from Indonesia is assumed possible.
     gap: The saved call rendering omits application instructions. Confirm the complete required steps and current SI templates; residence freedom alone does not establish remote attendance.
-    sources: [{ url: *call, checkedAt: 2026-11-26 }, { url: *faq, checkedAt: 2026-11-26 }, { url: *ju, checkedAt: 2026-11-26 }]
+    sources:
+      [
+        { url: *call, checkedAt: 2026-11-26 },
+        { url: *faq, checkedAt: 2026-11-26 },
+        { url: *ju, checkedAt: 2026-11-26 },
+      ]
   noPriorTies:
     result: pass
     confidence: confirmed
@@ -81,8 +133,10 @@ studyOptions:
         result: pass
         confidence: confirmed
         sources: [{ url: *roster, checkedAt: 2026-11-26 }, { url: *ju, checkedAt: 2026-11-26 }]
-      subject: { result: pass, confidence: confirmed, sources: [{ url: *cyber, checkedAt: 2026-11-26 }] }
-      studyMode: { result: pass, confidence: confirmed, sources: [{ url: *cyber, checkedAt: 2026-11-26 }] }
+      subject:
+        { result: pass, confidence: confirmed, sources: [{ url: *cyber, checkedAt: 2026-11-26 }] }
+      studyMode:
+        { result: pass, confidence: confirmed, sources: [{ url: *cyber, checkedAt: 2026-11-26 }] }
       fullFunding: &juFunding
         confidence: unknown
         gap: Full tuition and SEK 12,000 monthly are supported, but no matching Jönköping housing and ordinary-living budget establishes Full Funding for these courses. Karlstad's budget does not prove Jönköping costs. Insurance, application fees, taxes and the paid study period need checks; no award combinations are assessed.
@@ -101,7 +155,12 @@ studyOptions:
         confidence: unknown
         gap: This is a Business Administration degree in Digital Business and AI Management, not a verified Technology subject. Its exact subject has no Study Option filter token; do not relabel it Computer Science or Technology.
         sources: [{ url: *business, checkedAt: 2026-11-26 }]
-      studyMode: { result: pass, confidence: confirmed, sources: [{ url: *business, checkedAt: 2026-11-26 }] }
+      studyMode:
+        {
+          result: pass,
+          confidence: confirmed,
+          sources: [{ url: *business, checkedAt: 2026-11-26 }],
+        }
       fullFunding: *juFunding
   - id: hj-mu110-2027
     roundId: '2027'
@@ -114,8 +173,18 @@ studyOptions:
     sourceUrl: *roster
     findings:
       degreeProgramId: *course
-      subject: { result: pass, confidence: confirmed, sources: [{ url: *software, checkedAt: 2026-11-26 }] }
-      studyMode: { result: pass, confidence: confirmed, sources: [{ url: *software, checkedAt: 2026-11-26 }] }
+      subject:
+        {
+          result: pass,
+          confidence: confirmed,
+          sources: [{ url: *software, checkedAt: 2026-11-26 }],
+        }
+      studyMode:
+        {
+          result: pass,
+          confidence: confirmed,
+          sources: [{ url: *software, checkedAt: 2026-11-26 }],
+        }
       fullFunding: *juFunding
   - id: kau-80969-2027
     roundId: '2027'
@@ -127,15 +196,35 @@ studyOptions:
     studyMode: coursework
     sourceUrl: *roster
     findings:
-      degreeProgramId: { result: pass, confidence: confirmed, sources: [{ url: *roster, checkedAt: 2026-11-26 }, { url: *kau, checkedAt: 2026-11-26 }] }
-      subject: { result: pass, confidence: confirmed, sources: [{ url: *information, checkedAt: 2026-11-26 }] }
-      studyMode: { result: pass, confidence: confirmed, sources: [{ url: *information, checkedAt: 2026-11-26 }] }
+      degreeProgramId:
+        {
+          result: pass,
+          confidence: confirmed,
+          sources: [{ url: *roster, checkedAt: 2026-11-26 }, { url: *kau, checkedAt: 2026-11-26 }],
+        }
+      subject:
+        {
+          result: pass,
+          confidence: confirmed,
+          sources: [{ url: *information, checkedAt: 2026-11-26 }],
+        }
+      studyMode:
+        {
+          result: pass,
+          confidence: confirmed,
+          sources: [{ url: *information, checkedAt: 2026-11-26 }],
+        }
       fullFunding:
         result: pass
         confidence: assumed
         assumption: For the 120-credit two-year Information Systems course, full tuition plus 24 monthly SEK 12,000 payments exceeds 24 months of Karlstad's closest saved student budget. Rent is included once, not added to the total again.
         gap: The budget is a 2026 average, not a 2027–29 guarantee. Confirm paid months, housing availability, inflation, stipend taxes, insurance and required study fees. The application fee and family costs are not funded. Coverage of the shorter one-year exit is unconfirmed.
-        sources: [{ url: *call, checkedAt: 2026-11-26 }, { url: *budget, checkedAt: 2026-11-26 }, { url: *information, checkedAt: 2026-11-26 }]
+        sources:
+          [
+            { url: *call, checkedAt: 2026-11-26 },
+            { url: *budget, checkedAt: 2026-11-26 },
+            { url: *information, checkedAt: 2026-11-26 },
+          ]
         assessment:
           place: Karlstad University, Karlstad, Sweden
           period: Two-year 120-credit course starting autumn 2027; 24-month estimate using 2026 costs

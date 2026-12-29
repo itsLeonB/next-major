@@ -23,12 +23,12 @@ university:
   city: Champaign
   rankings:
     - system: qs
-      rank: "74"
+      rank: '74'
       rankNumber: 74
       year: 2027
       source: https://www.topuniversities.com/universities/university-illinois-urbana-champaign
     - system: the
-      rank: "48"
+      rank: '48'
       rankNumber: 48
       year: 2027
       source: https://www.timeshighereducation.com/world-university-rankings/university-illinois-urbana-champaign

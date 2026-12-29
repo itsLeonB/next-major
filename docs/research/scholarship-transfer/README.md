@@ -2,10 +2,10 @@
 
 Start with the five sample records below. This [#60](https://github.com/itsLeonB/next-major/issues/60) inventory proposes work for [#53](https://github.com/itsLeonB/next-major/issues/53). It does not change the Catalog or confirm eligibility.
 
-| Snapshot | Revision | Scope |
-| --- | --- | --- |
-| NextMajor | `589f2079e445c6e2f6e94772aeb9faaaef3850dbd8b7c79ff622860692d02109` | 404 Providers, 36 Scholarship Opportunities, one Admission Opportunity, no Degree Program records |
-| masters-scholarship-research | `280338c61bce0c9d8288118bc2f52ef1996b10c5` | Shared wiki and screening rules; criteria blob `1a2ccb89a13bdb56d7c29c51cdb740646e1fa380` |
+| Snapshot                     | Revision                                                           | Scope                                                                                             |
+| ---------------------------- | ------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------- |
+| NextMajor                    | `589f2079e445c6e2f6e94772aeb9faaaef3850dbd8b7c79ff622860692d02109` | 404 Providers, 36 Scholarship Opportunities, one Admission Opportunity, no Degree Program records |
+| masters-scholarship-research | `280338c61bce0c9d8288118bc2f52ef1996b10c5`                         | Shared wiki and screening rules; criteria blob `1a2ccb89a13bdb56d7c29c51cdb740646e1fa380`         |
 
 Both snapshots were accessible. The 259 distinct public URLs come from saved references, not live checks. Source captures and archived drafts support the wiki; they do not count as additional offers. The inventory excludes two private pages and 16 institution comparison tables. It includes no private assessments.
 
@@ -13,14 +13,14 @@ Both snapshots were accessible. The 259 distinct public URLs come from saved ref
 
 [Inventory](inventory.csv) uses `source` as a citation key, not a path or a proposed ID. Filter by `kind` and `action`. Read space-separated values as separate references.
 
-| Source | Pages | Inventory rows | Decision |
-| --- | ---: | ---: | --- |
-| Award | 301 | 302 | 254 additions, 21 updates, 9 scope rows, 15 holds, 3 skips |
-| Index | 1 | 9 | 3 standalone additions, 2 scope rows, 3 holds, 1 skip |
-| Program | 26 | 26 | 26 additions; `reviewAwards` identifies possible links, not eligibility |
-| University | 18 | 18 | 11 reuses and 7 additions already counted in the Provider register |
-| List | 22 | 22 | 15 field or course lists and 7 institution lists; supporting evidence only |
-| **Total** | **368** | **377** | One extra Fulbright row and eight extra index rows |
+| Source     |   Pages | Inventory rows | Decision                                                                   |
+| ---------- | ------: | -------------: | -------------------------------------------------------------------------- |
+| Award      |     301 |            302 | 254 additions, 21 updates, 9 scope rows, 15 holds, 3 skips                 |
+| Index      |       1 |              9 | 3 standalone additions, 2 scope rows, 3 holds, 1 skip                      |
+| Program    |      26 |             26 | 26 additions; `reviewAwards` identifies possible links, not eligibility    |
+| University |      18 |             18 | 11 reuses and 7 additions already counted in the Provider register         |
+| List       |      22 |             22 | 15 field or course lists and 7 institution lists; supporting evidence only |
+| **Total**  | **368** |        **377** | One extra Fulbright row and eight extra index rows                         |
 
 - The 301 awards include 39 main entries and all 262 negative or incomplete screenings. A research stop is not an award-wide failure. Keep supported restrictions; leave unchecked criteria unknown.
 - `scope` and `support` point to another row's ID and batch. Eight local Belt and Road research entries share one funding scheme. HKU Talent Development and PKU Type B also belong with their parent awards. Keep local evidence separate.
@@ -32,13 +32,13 @@ Both snapshots were accessible. The 259 distinct public URLs come from saved ref
 
 [Provider register](providers.csv) owns all 151 organization decisions. `University` is a Provider subtype. The register includes 62 reuses (46 Universities), 87 candidate additions (26 Universities) and two holds. Its citation points to an identity lead, not necessarily the organization's own website.
 
-| Target | Add | Update | Existing, read only |
-| --- | ---: | ---: | ---: |
-| Provider, including University | 87 | 0 | 62 |
-| Degree Program | 26 | 0 | 0 |
-| Scholarship Opportunity | 257 | 21 | 0 |
-| Admission Opportunity | 0 | 0 | 1 |
-| **Total** | **370** | **21** | **63** |
+| Target                         |     Add | Update | Existing, read only |
+| ------------------------------ | ------: | -----: | ------------------: |
+| Provider, including University |      87 |      0 |                  62 |
+| Degree Program                 |      26 |      0 |                   0 |
+| Scholarship Opportunity        |     257 |     21 |                   0 |
+| Admission Opportunity          |       0 |      0 |                   1 |
+| **Total**                      | **370** | **21** |              **63** |
 
 The 278 scholarship targets plus 113 shared additions give **391 proposed records**. Count `add` and `update` in the register and in non-University inventory rows only. An update reserves the existing ID for evidence review; it does not require a field change. Preserve all other IDs, prior values and Plan references. Clarendon can use `oxford-graduate` without changing admissions.
 

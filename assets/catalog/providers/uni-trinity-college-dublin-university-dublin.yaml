@@ -23,7 +23,7 @@ university:
   city: Dublin
   rankings:
     - system: qs
-      rank: "75"
+      rank: '75'
       rankNumber: 75
       year: 2027
       source: https://www.topuniversities.com/universities/trinity-college-dublin-university-dublin

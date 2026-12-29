@@ -23,12 +23,12 @@ university:
   city: Singapore
   rankings:
     - system: qs
-      rank: "12"
+      rank: '12'
       rankNumber: 12
       year: 2027
       source: https://www.topuniversities.com/universities/nanyang-technological-university-singapore-ntu-singapore
     - system: the
-      rank: "28"
+      rank: '28'
       rankNumber: 28
       year: 2027
       source: https://www.timeshighereducation.com/world-university-rankings/nanyang-technological-university-singapore

@@ -1,7 +1,10 @@
 import '@tanstack/react-start/server-only';
 import { staticDetailPath, verifiedCard } from './static-catalog';
 
-const details = import.meta.glob<Parameters<typeof verifiedCard>[1]>('../../../assets/catalog/generated/v1/*/*.json', { import: 'default' });
+const details = import.meta.glob<Parameters<typeof verifiedCard>[1]>(
+  '../../../assets/catalog/generated/v1/*/*.json',
+  { import: 'default' },
+);
 export async function readStaticOpportunity(id: string) {
   const path = staticDetailPath(id);
   if (!path) return undefined;

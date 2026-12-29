@@ -18,7 +18,11 @@ levels: [S2, S3]
 funding: For engineering and natural sciences master's students, Government Scholarship pays full KRW 3,840,000 semester tuition plus a stipend above KRW 9,600,000 annually (stated as KRW 800,000 monthly). UNIST Scholarship pays above KRW 17,280,000 annually including tuition; students pay tuition first and advisors reimburse it during the semester. Subtracting two semesters leaves the same KRW 800,000 monthly minimum benchmark before unknown deductions. These are alternatives, not additive awards; actual laboratory support can be higher. Dormitory costs are paid by students. Exclusions include professional-special graduate schools, Management Engineering under these rates, students beyond the study period and specified outside scholarship recipients. The government listing warns that only one fifth of regular tuition is waived after the coursework period, with possible extra tuition.
 eligibleUniversities: [uni-ror-017cjz748]
 eligibleUniversitiesComplete: true
-eligibleFields: [Engineering and natural sciences, including Computer Science and Engineering and Artificial Intelligence; category and major restrictions apply]
+eligibleFields:
+  [
+    Engineering and natural sciences,
+    including Computer Science and Engineering and Artificial Intelligence; category and major restrictions apply,
+  ]
 applicationMethod: automatic-consideration
 studyOptions:
   - id: government-engineering-masters
@@ -62,7 +66,10 @@ studyOptions:
         gap: The guide and FAQ do not supply complete applicable scholarship regulations. No departure requirement was established, but incomplete sources do not establish checked silence or permission to stay.
         sources:
           - { url: *guide, checkedAt: 2026-11-29 }
-          - { url: https://admg-intl.unist.ac.kr/admg-eng/community/graduate_admissions.do?articleNo=308862&attachNo=593357&mode=download, checkedAt: 2026-11-29 }
+          - {
+              url: https://admg-intl.unist.ac.kr/admg-eng/community/graduate_admissions.do?articleNo=308862&attachNo=593357&mode=download,
+              checkedAt: 2026-11-29,
+            }
       fullFunding:
         result: fail
         confidence: confirmed

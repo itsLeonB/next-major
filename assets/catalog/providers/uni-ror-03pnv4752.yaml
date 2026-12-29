@@ -22,7 +22,7 @@ university:
   city: Brisbane
   rankings:
     - system: qs
-      rank: "240"
+      rank: '240'
       rankNumber: 240
       year: 2027
       source: https://www.topuniversities.com/world-university-rankings

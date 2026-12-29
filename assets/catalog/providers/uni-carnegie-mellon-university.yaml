@@ -23,12 +23,12 @@ university:
   city: Pittsburgh
   rankings:
     - system: qs
-      rank: "55"
+      rank: '55'
       rankNumber: 55
       year: 2027
       source: https://www.topuniversities.com/universities/carnegie-mellon-university
     - system: the
-      rank: "24"
+      rank: '24'
       rankNumber: 24
       year: 2027
       source: https://www.timeshighereducation.com/world-university-rankings/carnegie-mellon-university

@@ -85,7 +85,10 @@ studyOptions:
         gap: Check the signed terms. Article 17 in English refers to departure reporting more broadly than the Korean text.
         sources:
           - { url: *notice, checkedAt: 2026-11-16 }
-          - { url: https://www.konkuk.ac.kr/bbs/ciss/1485/1207770/download.do, checkedAt: 2026-11-16 }
+          - {
+              url: https://www.konkuk.ac.kr/bbs/ciss/1485/1207770/download.do,
+              checkedAt: 2026-11-16,
+            }
       fullFunding:
         result: pass
         confidence: assumed
@@ -93,8 +96,14 @@ studyOptions:
         gap: Confirm tuition above the NIIED cap, dorm availability, taxes and extra fees. The KAIST tuition statement names no cohort.
         sources:
           - { url: *notice, checkedAt: 2026-11-16 }
-          - { url: https://admission.kaist.ac.kr/intl-graduate/FinancialSupport/Scholarship/GKS, checkedAt: 2026-11-16 }
-          - { url: https://mo.kaist.ac.kr/wp-content/uploads/2026/02/GT-TEP-Essentials-of-Application-Guide-International-Graduate-2026-Fall.pdf, checkedAt: 2026-11-16 }
+          - {
+              url: https://admission.kaist.ac.kr/intl-graduate/FinancialSupport/Scholarship/GKS,
+              checkedAt: 2026-11-16,
+            }
+          - {
+              url: https://mo.kaist.ac.kr/wp-content/uploads/2026/02/GT-TEP-Essentials-of-Application-Guide-International-Graduate-2026-Fall.pdf,
+              checkedAt: 2026-11-16,
+            }
         assessment:
           place: KAIST, Daejeon
           period: Six months of degree study at 2026 rates

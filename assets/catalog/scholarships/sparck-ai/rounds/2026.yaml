@@ -18,7 +18,10 @@ routes:
     requirements: Obtain an offer for an eligible course, then submit the online scholarship application. No external sponsorship covering all tuition or other UK government funding. Shortlisted applicants face an interview of unspecified mode and location. Selection considers qualifications, statement and essay, reference and interview. Decisions were due by the end of June. Recipients had to attend the Manchester launch on 9–10 September 2026 after selection; this is not an application-location requirement.
     verification:
       status: confirmed
-      sourceUrls: &southampton [https://www.southampton.ac.uk/study/fees-funding/scholarships/sparck-ai-scholarship]
+      sourceUrls:
+        &southampton [
+          https://www.southampton.ac.uk/study/fees-funding/scholarships/sparck-ai-scholarship,
+        ]
       officialSourceUrls: *southampton
       lastCheckedAt: 2026-11-27
       lastVerifiedAt: 2026-11-27
@@ -28,7 +31,10 @@ routes:
     requirements: Be domiciled in an eligible country including Indonesia, hold an offer for an eligible full-time taught postgraduate course and demonstrate AI knowledge, skills and motivation. No other Newcastle award covering full tuition. Ten awards were available, subject to change. Merit and contextual factors apply; recipients must maintain registration, progress and attendance and follow university and DSIT terms. No deferral to a later year.
     verification:
       status: confirmed
-      sourceUrls: &newcastle [https://www.ncl.ac.uk/mediav8/postgraduate/files/funding/central/Sp%C3%A4rck-AI-Scholarship-Regulations-2026-27.pdf]
+      sourceUrls:
+        &newcastle [
+          https://www.ncl.ac.uk/mediav8/postgraduate/files/funding/central/Sp%C3%A4rck-AI-Scholarship-Regulations-2026-27.pdf,
+        ]
       officialSourceUrls: *newcastle
       lastCheckedAt: 2026-11-27
       lastVerifiedAt: 2026-11-27

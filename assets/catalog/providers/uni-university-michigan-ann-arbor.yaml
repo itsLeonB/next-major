@@ -23,12 +23,12 @@ university:
   city: Ann Arbor
   rankings:
     - system: qs
-      rank: "51"
+      rank: '51'
       rankNumber: 51
       year: 2027
       source: https://www.topuniversities.com/universities/university-michigan-ann-arbor
     - system: the
-      rank: "23"
+      rank: '23'
       rankNumber: 23
       year: 2027
       source: https://www.timeshighereducation.com/world-university-rankings/university-michigan-ann-arbor

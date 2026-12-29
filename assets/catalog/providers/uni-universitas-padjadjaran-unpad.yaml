@@ -22,7 +22,7 @@ university:
   city: Bandung
   rankings:
     - system: qs
-      rank: "496"
+      rank: '496'
       rankNumber: 496
       year: 2027
       source: https://www.topuniversities.com/universities/universitas-padjadjaran-unpad

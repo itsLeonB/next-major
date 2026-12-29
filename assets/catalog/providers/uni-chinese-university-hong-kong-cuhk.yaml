@@ -23,12 +23,12 @@ university:
   city: Hong Kong
   rankings:
     - system: qs
-      rank: "18"
+      rank: '18'
       rankNumber: 18
       year: 2027
       source: https://www.topuniversities.com/universities/chinese-university-hong-kong-cuhk
     - system: the
-      rank: "42"
+      rank: '42'
       rankNumber: 42
       year: 2027
       source: https://www.timeshighereducation.com/world-university-rankings/chinese-university-hong-kong

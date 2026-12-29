@@ -5,7 +5,13 @@ destinations: [hongkong]
 destinationsComplete: true
 eligibleUniversities: [uni-hong-kong-polytechnic-university]
 eligibleUniversitiesComplete: true
-eligibleFields: [Business Analytics, Human Resource Management, International Management and Leadership, Marketing Management]
+eligibleFields:
+  [
+    Business Analytics,
+    Human Resource Management,
+    International Management and Leadership,
+    Marketing Management,
+  ]
 website: &award https://www.polyu.edu.hk/mm/study/tpg/ba/
 description: The Department of Management and Marketing invites outstanding applicants to apply in May 2027. It considers academic and non-academic performance. The invitation is not an award or a deadline.
 funding: A full tuition waiver is possible. Non-local applicants may also receive up to HKD 50,000 for living costs. With both benefits, the estimated gap is HKD 128,200 over 18 months.

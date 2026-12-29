@@ -44,8 +44,14 @@ studyOptions:
         assumption: UNSW lists a Computer Science and Engineering MPhil. Its research policy covers MPhil study and links international tuition offsets to RTP stipends.
         gap: Only the handbook title was available. Confirm COMPFR eligibility for 2027.
         sources: &field
-          - { url: https://www.handbook.unsw.edu.au/research/specialisations/2026/COMPFR, checkedAt: 2026-11-14 }
-          - { url: &policy https://www.unsw.edu.au/governance/policy/policy-hub/hdrpolicy, checkedAt: 2026-11-14 }
+          - {
+              url: https://www.handbook.unsw.edu.au/research/specialisations/2026/COMPFR,
+              checkedAt: 2026-11-14,
+            }
+          - {
+              url: &policy https://www.unsw.edu.au/governance/policy/policy-hub/hdrpolicy,
+              checkedAt: 2026-11-14,
+            }
       teachingLanguage:
         result: pass
         confidence: assumed
@@ -90,7 +96,10 @@ studyOptions:
         assumption: The Commonwealth rules end support at completion. Neither those rules nor UNSW policy requires departure in the sections checked.
         gap: Check the individual offer and project terms. This does not establish work rights.
         sources:
-          - { url: https://www.legislation.gov.au/F2025L01474/asmade/2025-12-02/text/original/epub/OEBPS/document_1/document_1.html, checkedAt: 2026-11-16 }
+          - {
+              url: https://www.legislation.gov.au/F2025L01474/asmade/2025-12-02/text/original/epub/OEBPS/document_1/document_1.html,
+              checkedAt: 2026-11-16,
+            }
           - { url: *policy, checkedAt: 2026-11-16 }
       fullFunding:
         result: pass

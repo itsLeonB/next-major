@@ -17,7 +17,7 @@ verification:
   lastCheckedAt: 2026-11-27
 studyOptions:
   - id: masters-2027
-    roundId: "2027"
+    roundId: '2027'
     degreeLevel: S2
     destinationCountry: hongkong
     sourceUrl: *call

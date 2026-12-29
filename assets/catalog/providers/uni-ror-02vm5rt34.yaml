@@ -22,12 +22,12 @@ university:
   city: Nashville
   rankings:
     - system: qs
-      rank: "265"
+      rank: '265'
       rankNumber: 265
       year: 2027
       source: https://www.topuniversities.com/world-university-rankings
     - system: the
-      rank: "92"
+      rank: '92'
       rankNumber: 92
       year: 2027
       source: https://www.timeshighereducation.com/world-university-rankings/vanderbilt-university

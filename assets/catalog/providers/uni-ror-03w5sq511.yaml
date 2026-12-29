@@ -21,7 +21,7 @@ university:
   city: Kharagpur
   rankings:
     - system: qs
-      rank: "205"
+      rank: '205'
       rankNumber: 205
       year: 2027
       source: https://www.topuniversities.com/world-university-rankings

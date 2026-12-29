@@ -23,7 +23,7 @@ university:
   city: Leuven
   rankings:
     - system: qs
-      rank: "59"
+      rank: '59'
       rankNumber: 59
       year: 2027
       source: https://www.topuniversities.com/universities/ku-leuven

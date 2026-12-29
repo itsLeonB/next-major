@@ -33,9 +33,24 @@ studyOptions:
       destinationCountry: *study
       nationality: { confidence: confirmed, result: pass, countries: [indonesia], sources: *terms }
       subject: *study
-      teachingLanguage: { confidence: unknown, gap: Check the language of the Computer Science master’s., sources: *terms }
-      attendance: { confidence: unknown, gap: Submission is online but other admission steps need checking., sources: *terms }
-      noDeparture: { confidence: unknown, gap: The page states no return rule. Check the remaining award conditions., sources: *terms }
+      teachingLanguage:
+        {
+          confidence: unknown,
+          gap: Check the language of the Computer Science master’s.,
+          sources: *terms,
+        }
+      attendance:
+        {
+          confidence: unknown,
+          gap: Submission is online but other admission steps need checking.,
+          sources: *terms,
+        }
+      noDeparture:
+        {
+          confidence: unknown,
+          gap: The page states no return rule. Check the remaining award conditions.,
+          sources: *terms,
+        }
       fullFunding:
         confidence: confirmed
         result: fail

@@ -22,7 +22,7 @@ university:
   city: Surabaya
   rankings:
     - system: qs
-      rank: "276"
+      rank: '276'
       rankNumber: 276
       year: 2027
       source: https://www.topuniversities.com/universities/universitas-airlangga

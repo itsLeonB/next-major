@@ -23,7 +23,7 @@ university:
   city: Sydney
   rankings:
     - system: qs
-      rank: "28"
+      rank: '28'
       rankNumber: 28
       year: 2027
       source: https://www.topuniversities.com/universities/university-sydney

@@ -23,12 +23,12 @@ university:
   city: Glasgow
   rankings:
     - system: qs
-      rank: "80"
+      rank: '80'
       rankNumber: 80
       year: 2027
       source: https://www.topuniversities.com/universities/university-glasgow
     - system: the
-      rank: "83"
+      rank: '83'
       rankNumber: 83
       year: 2027
       source: https://www.timeshighereducation.com/world-university-rankings/university-glasgow

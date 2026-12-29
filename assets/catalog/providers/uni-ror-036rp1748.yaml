@@ -22,7 +22,7 @@ university:
   city: São Paulo
   rankings:
     - system: qs
-      rank: "133"
+      rank: '133'
       rankNumber: 133
       year: 2027
       source: https://www.topuniversities.com/world-university-rankings

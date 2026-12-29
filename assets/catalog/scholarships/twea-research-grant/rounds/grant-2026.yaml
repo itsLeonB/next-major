@@ -1,5 +1,6 @@
 name: 2026 research grant
-officialExistenceSources: [&rules https://ce.nycu.edu.tw/storage/civil_all/2026/06/16/115-1781583305JwISO.pdf]
+officialExistenceSources:
+  [&rules https://ce.nycu.edu.tw/storage/civil_all/2026/06/16/115-1781583305JwISO.pdf]
 applicationWindow:
   closes: 2026-07-10
 eligibility: Environmental engineering students researching sewerage or water reclamation, including first-year graduate students, doctoral students and specified fourth-year undergraduate students. A previous academic-year average of at least 80 and supervisor recommendation are required.

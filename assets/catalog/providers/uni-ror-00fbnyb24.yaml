@@ -22,7 +22,7 @@ university:
   city: Würzburg
   rankings:
     - system: the
-      rank: "182"
+      rank: '182'
       rankNumber: 182
       year: 2027
       source: https://www.timeshighereducation.com/world-university-rankings/university-wurzburg

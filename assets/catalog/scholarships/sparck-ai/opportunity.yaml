@@ -8,7 +8,18 @@ description: UK government funding for selected AI-related master's courses at n
 funding: Full tuition and a living stipend. Southampton's 2026 allowance was GBP 20,780 annually. Newcastle's January 2026 rules state GBP 20,780, to be aligned with the 2026/27 UKRI minimum, for normal registration subject to progress. Housing is not separately guaranteed; local budgets and future amounts differ.
 applicationMethod: separate-application
 eligibleFields: [Technology]
-eligibleUniversities: [uni-university-bristol, uni-university-cambridge, uni-university-edinburgh, uni-imperial-college-london, uni-university-manchester, uni-ror-01kj2bm70, oxford-university, uni-ror-01ryk1543, uni-ucl]
+eligibleUniversities:
+  [
+    uni-university-bristol,
+    uni-university-cambridge,
+    uni-university-edinburgh,
+    uni-imperial-college-london,
+    uni-university-manchester,
+    uni-ror-01kj2bm70,
+    oxford-university,
+    uni-ror-01ryk1543,
+    uni-ucl,
+  ]
 eligibleUniversitiesComplete: true
 verification:
   status: unconfirmed
@@ -54,7 +65,12 @@ studyOptions:
         confidence: assumed
         assumption: The government and Southampton include international students without listing a citizenship restriction, so Indonesians are assumed included.
         gap: Check the signed award and course terms for any narrower rule.
-        sources: &southampton-terms [{ url: *government, checkedAt: 2026-11-27 }, { url: *southampton, checkedAt: 2026-11-27 }, { url: *announcement, checkedAt: 2026-11-27 }]
+        sources:
+          &southampton-terms [
+            { url: *government, checkedAt: 2026-11-27 },
+            { url: *southampton, checkedAt: 2026-11-27 },
+            { url: *announcement, checkedAt: 2026-11-27 },
+          ]
       residence:
         rule: The reviewed Southampton terms state no prior foreign-residence requirement.
         result: pass
@@ -70,7 +86,11 @@ studyOptions:
         gap: Confirm individual course and award conditions.
         sources: *southampton-terms
       attendance:
-        steps: [{ name: Online scholarship application, presence: remote }, { name: Interview, presence: [indonesia] }]
+        steps:
+          [
+            { name: Online scholarship application, presence: remote },
+            { name: Interview, presence: [indonesia] },
+          ]
         result: pass
         confidence: assumed
         assumption: Online submission and an interview with no stated location suggest application from Indonesia is possible. The Manchester launch is after selection, not an application step.
@@ -88,7 +108,8 @@ studyOptions:
         confidence: assumed
         assumption: Full tuition and GBP 20,780 exceed twelve months at the third-party 2026 Southampton estimate of GBP 1,200 monthly including rent.
         gap: Housing availability, taxes, required fees and actual costs are unknown. The guide states no survey method and has overlapping cost ranges. This does not establish Newcastle's budget.
-        sources: [{ url: *announcement, checkedAt: 2026-11-27 }, { url: *budget, checkedAt: 2026-11-27 }]
+        sources:
+          [{ url: *announcement, checkedAt: 2026-11-27 }, { url: *budget, checkedAt: 2026-11-27 }]
         assessment:
           place: University of Southampton, Southampton
           period: Twelve months at 2026 rates
@@ -128,7 +149,8 @@ studyOptions:
         confidence: assumed
         assumption: Government international-student eligibility and Newcastle's express inclusion of Indonesia as a domicile support Indonesian applicants.
         gap: Domicile is not citizenship. Check admission and any further DSIT conditions.
-        sources: [{ url: *government, checkedAt: 2026-11-27 }, { url: *newcastle, checkedAt: 2026-11-27 }]
+        sources:
+          [{ url: *government, checkedAt: 2026-11-27 }, { url: *newcastle, checkedAt: 2026-11-27 }]
       residence:
         rule: Applicants must be domiciled in one of the listed countries, including Indonesia, at application.
         confidence: unknown

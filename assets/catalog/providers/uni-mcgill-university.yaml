@@ -23,12 +23,12 @@ university:
   city: Montreal
   rankings:
     - system: qs
-      rank: "30"
+      rank: '30'
       rankNumber: 30
       year: 2027
       source: https://www.topuniversities.com/universities/mcgill-university
     - system: the
-      rank: "43"
+      rank: '43'
       rankNumber: 43
       year: 2027
       source: https://www.timeshighereducation.com/world-university-rankings/mcgill-university

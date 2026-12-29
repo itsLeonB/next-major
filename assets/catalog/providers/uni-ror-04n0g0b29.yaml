@@ -22,7 +22,7 @@ university:
   city: Barcelona
   rankings:
     - system: qs
-      rank: "263"
+      rank: '263'
       rankNumber: 263
       year: 2027
       source: https://www.topuniversities.com/world-university-rankings

@@ -35,7 +35,8 @@ studyOptions:
       subject:
         confidence: unknown
         gap: Management selects programmes annually and the saved terms name none. The English Computer Science degree alone does not establish technology coverage by this award.
-        sources: &scope [{ url: *award, checkedAt: 2026-11-24 }, { url: *course, checkedAt: 2026-11-24 }]
+        sources:
+          &scope [{ url: *award, checkedAt: 2026-11-24 }, { url: *course, checkedAt: 2026-11-24 }]
       teachingLanguage:
         confidence: unknown
         gap: Computer Science uses English, but its scholarship selection is unknown. Do not combine the course language with funding for an unnamed selected programme.
@@ -62,7 +63,8 @@ studyOptions:
       attendance:
         confidence: assumed
         result: pass
-        steps: [{ name: Online admission with automatic scholarship consideration, presence: remote }]
+        steps:
+          [{ name: Online admission with automatic scholarship consideration, presence: remote }]
         assumption: The reviewed online admission and automatic consideration instructions state no application-location restriction, supporting application from Indonesia.
         gap: Confirm the selected programme's admission steps and any later permit appointments.
         sources: *terms

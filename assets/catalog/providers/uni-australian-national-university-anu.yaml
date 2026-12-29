@@ -23,12 +23,12 @@ university:
   city: Canberra
   rankings:
     - system: qs
-      rank: "29"
+      rank: '29'
       rankNumber: 29
       year: 2027
       source: https://www.topuniversities.com/universities/australian-national-university-anu
     - system: the
-      rank: "77"
+      rank: '77'
       rankNumber: 77
       year: 2027
       source: https://www.timeshighereducation.com/world-university-rankings/australian-national-university

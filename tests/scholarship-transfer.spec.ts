@@ -2,33 +2,65 @@ import { expect } from '@playwright/test';
 import { chooseDestination, test } from './fixtures/public/fixtures';
 import { publish } from './fixtures/public/control';
 
-test.beforeAll(async () => { await publish('catalog'); });
-test.afterAll(async () => { await publish('restore'); });
+test.beforeAll(async () => {
+  await publish('catalog');
+});
+test.afterAll(async () => {
+  await publish('restore');
+});
 
-test('application location cannot prove permanent residence for Invest Your Talent', async ({ page }) => {
-  const search = '/explore?type=scholarship&q=Invest&country=italy&applyFrom=indonesia&noPriorTies=true&likely=true';
+test('application location cannot prove permanent residence for Invest Your Talent', async ({
+  page,
+}) => {
+  const search =
+    '/explore?type=scholarship&q=Invest&country=italy&applyFrom=indonesia&noPriorTies=true&likely=true';
   await page.goto(search);
-  await expect(page.getByRole('article', { name: 'Invest Your Talent in Italy', exact: true })).toHaveCount(0);
+  await expect(
+    page.getByRole('article', { name: 'Invest Your Talent in Italy', exact: true }),
+  ).toHaveCount(0);
   await page.goto(search + '&detail=invest-your-talent-italy');
   const detail = page.getByRole('dialog');
   await expect(detail).toContainText('Residence rules: unknown');
-  await expect(detail).toContainText('Indonesian applicants must be permanently resident in Indonesia.');
+  await expect(detail).toContainText(
+    'Indonesian applicants must be permanently resident in Indonesia.',
+  );
   await expect(detail).not.toContainText('No legal residence required:');
-  await expect(detail.getByRole('link', { name: 'investyourtalentapplication.esteri.it · checked 2026-11-07' }).first()).toHaveAttribute('href', /CALL_IYT_ENGLISH_2026.pdf$/);
+  await expect(
+    detail
+      .getByRole('link', { name: 'investyourtalentapplication.esteri.it · checked 2026-11-07' })
+      .first(),
+  ).toHaveAttribute('href', /CALL_IYT_ENGLISH_2026.pdf$/);
 });
 
 for (const [program, name, subject] of [
-  ['eth-zurich-msc-cyber-security', 'ETH Excellence Scholarship & Opportunity Programme', 'Cybersecurity'],
-  ['keio-international-graduate-program-advanced-science-and-technology-masters', 'Keio Design the Future Award', 'Informatics'],
-  ['peking-university-computer-science-and-technology-masters-beijing', 'Beijing Government Scholarship at Peking University', 'Computer Science'],
+  [
+    'eth-zurich-msc-cyber-security',
+    'ETH Excellence Scholarship & Opportunity Programme',
+    'Cybersecurity',
+  ],
+  [
+    'keio-international-graduate-program-advanced-science-and-technology-masters',
+    'Keio Design the Future Award',
+    'Informatics',
+  ],
+  [
+    'peking-university-computer-science-and-technology-masters-beijing',
+    'Beijing Government Scholarship at Peking University',
+    'Computer Science',
+  ],
 ] as const) {
-  test('a supported named course keeps its subject and Technology match: ' + program, async ({ page }) => {
-    const search = '/explore?type=scholarship&likely=true&degree=S2&degreeProgramId=' + program;
-    for (const field of ['', '&subject=Technology', '&subject=' + encodeURIComponent(subject)]) {
-      await page.goto(search + field);
-      await expect(page.getByRole('article', { name, exact: true })).toContainText('Likely Match');
-    }
-  });
+  test(
+    'a supported named course keeps its subject and Technology match: ' + program,
+    async ({ page }) => {
+      const search = '/explore?type=scholarship&likely=true&degree=S2&degreeProgramId=' + program;
+      for (const field of ['', '&subject=Technology', '&subject=' + encodeURIComponent(subject)]) {
+        await page.goto(search + field);
+        await expect(page.getByRole('article', { name, exact: true })).toContainText(
+          'Likely Match',
+        );
+      }
+    },
+  );
 }
 
 test('ADB–JSP remains available to browse but fails the departure filter', async ({ page }) => {
@@ -36,22 +68,32 @@ test('ADB–JSP remains available to browse but fails the departure filter', asy
   await page.goto(search);
   const award = page.getByRole('article', { name: 'ADB–Japan Scholarship Program' });
   await award.getByRole('button', { name: 'View details' }).click();
-  await expect(page.getByRole('dialog')).toContainText('return home and work there for at least two years');
+  await expect(page.getByRole('dialog')).toContainText(
+    'return home and work there for at least two years',
+  );
   await page.goto(search + '&noDeparture=true&likely=true');
   await expect(page.getByRole('status')).toHaveText('0 opportunities');
 });
 
-test('disputed Indonesian access excludes DAAD even with Likely Matches enabled', async ({ page }) => {
-  await page.goto('/explore?type=scholarship&q=All+Academic+Disciplines&likely=true&detail=daad-all-disciplines');
+test('disputed Indonesian access excludes DAAD even with Likely Matches enabled', async ({
+  page,
+}) => {
+  await page.goto(
+    '/explore?type=scholarship&q=All+Academic+Disciplines&likely=true&detail=daad-all-disciplines',
+  );
   const detail = page.getByRole('dialog');
   await expect(detail).toContainText('Indonesian citizenship: conflicting');
   await expect(detail).toContainText('ISIC includes Indonesia');
-  await expect(detail.getByRole('link', { name: 'jadibeasiswa.id · checked 2026-12-15' })).toHaveAttribute('href', 'https://jadibeasiswa.id/beasiswa-daad/');
+  await expect(
+    detail.getByRole('link', { name: 'jadibeasiswa.id · checked 2026-12-15' }),
+  ).toHaveAttribute('href', 'https://jadibeasiswa.id/beasiswa-daad/');
   await page.keyboard.press('Escape');
   await expect(page.getByRole('status')).toHaveText('0 opportunities');
 });
 
-test('the original search keeps real evidence, historical terms and application location distinct', async ({ page }) => {
+test('the original search keeps real evidence, historical terms and application location distinct', async ({
+  page,
+}) => {
   await page.goto('/explore?type=scholarship');
   const filters = page.getByRole('button', { name: 'Filters', exact: true });
   const apply = page.getByRole('button', { name: 'Apply filters' });
@@ -65,7 +107,17 @@ test('the original search keeps real evidence, historical terms and application 
   await page.getByRole('checkbox', { name: 'Full Funding', exact: true }).check();
   await page.getByLabel('No scholarship requirement to leave', { exact: true }).check();
   await chooseDestination(page, 'Singapore');
-  for (const destination of ['Japan', 'South Korea', 'China', 'Taiwan', 'Hong Kong SAR', 'United Kingdom', 'Europe', 'Malaysia', 'Australia']) {
+  for (const destination of [
+    'Japan',
+    'South Korea',
+    'China',
+    'Taiwan',
+    'Hong Kong SAR',
+    'United Kingdom',
+    'Europe',
+    'Malaysia',
+    'Australia',
+  ]) {
     await chooseDestination(page, destination);
   }
   await apply.click();
@@ -91,11 +143,15 @@ test('the original search keeps real evidence, historical terms and application 
   await expect(detail).toContainText('Living costs excluding housing: 4,650,000');
   await expect(detail).toContainText('Residence rules: confirmed');
   await expect(detail).toContainText('The embassy has not confirmed the interview location');
-  await expect(detail.getByRole('link', { name: 'mo.kaist.ac.kr · checked 2026-11-16' })).toHaveAttribute('href', /2026-Fall.pdf$/);
+  await expect(
+    detail.getByRole('link', { name: 'mo.kaist.ac.kr · checked 2026-11-16' }),
+  ).toHaveAttribute('href', /2026-Fall.pdf$/);
   await expect(detail).toContainText('Indonesian citizenship: confirmed');
   await expect(detail).toContainText('No required prior foreign ties: confirmed');
   await expect(detail).toContainText('Interview if required: in person in Indonesia');
-  await expect(detail).toContainText('Check immigration rules, employment conditions and work rights separately.');
+  await expect(detail).toContainText(
+    'Check immigration rules, employment conditions and work rights separately.',
+  );
   await page.keyboard.press('Escape');
   await erasmus.getByRole('button', { name: 'View details' }).click();
   const current = page.getByRole('region', { name: 'Likely Match', exact: true });
@@ -115,11 +171,19 @@ test('the original search keeps real evidence, historical terms and application 
   await expect(current).toContainText('Indonesian citizenship: confirmed');
   await page.keyboard.press('Escape');
   for (const [id, name, reason] of [
-    ['adb-jsp', 'ADB–Japan Scholarship Program', 'return home and work there for at least two years'],
+    [
+      'adb-jsp',
+      'ADB–Japan Scholarship Program',
+      'return home and work there for at least two years',
+    ],
     ['chevening', 'Chevening Scholarship', 'return home for at least two years'],
     ['invest-your-talent-italy', 'Invest Your Talent in Italy', 'Residence rules: unknown'],
     ['eth-esop', 'ETH Excellence Scholarship & Opportunity Programme', 'Full Funding: unknown'],
-    ['daad-all-disciplines', 'Study Scholarships – Master Studies for All Academic Disciplines', 'Indonesian citizenship: conflicting'],
+    [
+      'daad-all-disciplines',
+      'Study Scholarships – Master Studies for All Academic Disciplines',
+      'Indonesian citizenship: conflicting',
+    ],
   ] as const) {
     await page.goto(search + '&likely=true&q=' + encodeURIComponent(name) + '&detail=' + id);
     await expect(page.getByRole('dialog')).toContainText(reason);
@@ -128,9 +192,12 @@ test('the original search keeps real evidence, historical terms and application 
   }
 });
 
-test('Spärck cannot borrow Southampton funding for the Newcastle coursework route', async ({ page }) => {
-  const search = '/explore?type=scholarship&q=Sp%C3%A4rck&degree=S2&subject=Technology&teachingLanguage=English'
-    + '&country=uk&applyFrom=indonesia&noPriorTies=true&fullFunding=true&noDeparture=true&likely=true';
+test('Spärck cannot borrow Southampton funding for the Newcastle coursework route', async ({
+  page,
+}) => {
+  const search =
+    '/explore?type=scholarship&q=Sp%C3%A4rck&degree=S2&subject=Technology&teachingLanguage=English' +
+    '&country=uk&applyFrom=indonesia&noPriorTies=true&fullFunding=true&noDeparture=true&likely=true';
   await page.goto(search);
   const award = page.getByRole('article', { name: 'Spärck AI Scholarship', exact: true });
   await expect(award).toContainText('Likely Match · 2026 terms');
@@ -138,13 +205,21 @@ test('Spärck cannot borrow Southampton funding for the Newcastle coursework rou
   const match = page.getByRole('region', { name: 'Likely Match', exact: true });
   await expect(match).toContainText('Southampton');
   await expect(match).toContainText('Full Funding: supported estimate');
-  await expect(match.getByText('2026 entry · university-managed applications · Newcastle', { exact: true })).toHaveCount(0);
+  await expect(
+    match.getByText('2026 entry · university-managed applications · Newcastle', { exact: true }),
+  ).toHaveCount(0);
   await page.goto(search + '&studyMode=coursework&detail=sparck-ai');
   const assessments = page.getByRole('region', { name: 'Funding Assessment', exact: true });
-  const newcastle = assessments.filter({ has: page.getByText('2026 entry · university-managed applications · Newcastle', { exact: true }) });
+  const newcastle = assessments.filter({
+    has: page.getByText('2026 entry · university-managed applications · Newcastle', {
+      exact: true,
+    }),
+  });
   await expect(newcastle).toContainText('Residence rules: unknown');
   await expect(newcastle).toContainText('Full Funding: unknown');
-  await expect(newcastle).toContainText('Application location and Indonesian citizenship do not prove this condition.');
+  await expect(newcastle).toContainText(
+    'Application location and Indonesian citizenship do not prove this condition.',
+  );
   await page.keyboard.press('Escape');
   await expect(award).toHaveCount(0);
 });

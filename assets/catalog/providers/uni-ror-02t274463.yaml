@@ -22,7 +22,7 @@ university:
   city: Santa Barbara
   rankings:
     - system: qs
-      rank: "173"
+      rank: '173'
       rankNumber: 173
       year: 2027
       source: https://www.topuniversities.com/world-university-rankings

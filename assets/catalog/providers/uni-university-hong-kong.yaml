@@ -23,12 +23,12 @@ university:
   city: Hong Kong
   rankings:
     - system: qs
-      rank: "11"
+      rank: '11'
       rankNumber: 11
       year: 2027
       source: https://www.topuniversities.com/universities/university-hong-kong
     - system: the
-      rank: "33"
+      rank: '33'
       rankNumber: 33
       year: 2027
       source: https://www.timeshighereducation.com/world-university-rankings/university-hong-kong
