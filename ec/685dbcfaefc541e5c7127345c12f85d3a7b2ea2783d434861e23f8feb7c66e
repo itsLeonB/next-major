@@ -1,0 +1,49 @@
+scripts/build-catalog.ts
+  s_9f7f7981b917fe::t_f2cbadac114533 149
+src/features/catalog/catalog-dialogs.tsx
+  s_9f7f7981b917fe::t_33663157826d1b 18-20,152,169-172
+src/features/catalog/catalog-page.tsx
+  s_9f7f7981b917fe::t_4c7c221e8715fa 132,163,185,203
+src/features/catalog/funding-assessment.ts
+  s_9f7f7981b917fe::t_f4eec2ed07bc9a 7-8,14-19,21,24-25
+src/features/catalog/funding-details.tsx
+  s_9f7f7981b917fe::t_2a54faed97efdd 8-10,13-18,21-27
+src/features/catalog/match-details.tsx
+  s_9f7f7981b917fe::t_c4e4c6a5683113 2
+src/features/catalog/study-match.ts
+  s_9f7f7981b917fe::t_722c05b42980df 6-9,33,35
+src/features/catalog/verification-sources.tsx
+  s_9f7f7981b917fe::t_09f88763726917 6-12
+src/features/catalog/yaml-source.ts
+  s_9f7f7981b917fe::t_7d659fa50633aa 170,220-229,233
+tests/build/eligibility.test.ts
+  s_9f7f7981b917fe::t_4a40ac5dc06080 6-37
+tests/build/funding.test.ts
+  s_9f7f7981b917fe::t_242d48ec6f16f6 6-112
+tests/build/study-matches.test.ts
+  s_9f7f7981b917fe::t_3246f90edd1731 62-101,123-124
+tests/fixtures/public/seed.ts
+  s_9f7f7981b917fe::t_19595a74a7ebf6 80-111
+tests/funding.spec.ts
+  s_9f7f7981b917fe::t_48272e652cecf0 4-44
+tests/motion.spec.ts
+  s_9f7f7981b917fe::t_a9d89516510b34 61
+tests/study-options.spec.ts
+  s_9f7f7981b917fe::t_6b34de86f1727b 4-36
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.8.0",
+  "base_commit_sha": "ec685dbcfaefc541e5c7127345c12f85d3a7b2ea2783d434861e23f8feb7c66e",
+  "prompts": {},
+  "sessions": {
+    "s_9f7f7981b917fe": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "5bbcf1e7-7511-4b0f-9e81-c02b76c16d8e",
+        "model": "claude-sonnet-5-6"
+      },
+      "human_author": "itsLeonB <ellionblessan@gmail.com>"
+    }
+  }
+}
