@@ -326,7 +326,7 @@ function ProfileForm({ initial }: { initial: Profile }) {
                 {'These choices help order your opportunities. You can change them anytime.'}
               </p>
             </div>
-            <div className="grid grid-cols-2 gap-[15px] [@media(420px<width<=700px)]:gap-3 [@media(width<=420px)]:grid-cols-1 [@media(width<=420px)]:gap-0 [&>div]:mb-[18px]">
+            <div className="grid grid-cols-2 gap-[15px] [@media(420px<width<=700px)]:gap-3 [@media(width<=420px)]:grid-cols-1 [@media(width<=420px)]:gap-0 [&>[data-slot=field]]:mb-[18px]">
               <Field className="block" data-invalid={invalid === 'degree'} data-disabled={pending}>
                 <label className={label} htmlFor="profileDegree">
                   {'Degree level'}

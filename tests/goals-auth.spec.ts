@@ -304,6 +304,46 @@ test.describe('mock Clerk study goals with local D1', () => {
     }
   });
 
+  test('Home updates its next step and target action across local midnight without remounting', async ({
+    page,
+    studentA,
+  }) => {
+    await page.emulateMedia({ reducedMotion: 'reduce' });
+    await page.clock.install({ time: new Date('2026-07-01T12:00:00Z') });
+    await login(page, studentA);
+    await fillProfile(page);
+    await page.getByRole('button', { name: 'Save profile', exact: true }).click();
+    await confirmed(page);
+    await page.goto('/explore?lang=en');
+    await page.getByRole('button', { name: 'Save Chevening Scholarship', exact: true }).click();
+    await expect(page.getByRole('status').filter({ hasText: 'Saved.' })).toBeVisible();
+    await page
+      .getByRole('button', { name: 'Open plan Chevening Scholarship', exact: true })
+      .click();
+    await page
+      .getByLabel('Personal preparation target', { exact: true })
+      .and(page.locator('input'))
+      .fill('2026-07-01');
+    await expect(page.getByRole('status').filter({ hasText: 'Target updated' })).toBeVisible();
+    const midnight = await page.evaluate(() => new Date(2026, 6, 2).getTime());
+    await page.goto('/?lang=en');
+    const hero = page.locator('.home-hero');
+    const agenda = page
+      .locator('section')
+      .filter({ has: page.getByRole('heading', { name: 'Your upcoming targets', exact: true }) });
+    await expect(
+      hero.getByRole('link', { name: 'Review requirements', exact: true }),
+    ).toBeVisible();
+    await expect(agenda.getByRole('link', { name: 'Continue', exact: true })).toBeVisible();
+    await page.clock.pauseAt(midnight - 60_000);
+    await page.clock.runFor(60_001);
+    await page.getByRole('button', { name: 'Say hello to Majo', exact: true }).click();
+    await expect(hero.getByRole('link', { name: 'Review target', exact: true })).toBeVisible();
+    await expect(agenda.getByRole('link', { name: 'Review target', exact: true })).toBeVisible();
+    await expect(
+      hero.getByRole('heading', { name: 'Let’s adjust your next step.', exact: true }),
+    ).toBeVisible();
+  });
   test('Home does not replace a failed private journey with public empty progress', async ({
     page,
     studentA,

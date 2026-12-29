@@ -129,7 +129,14 @@ function HomeContent({
 }) {
   const router = useRouter();
 
-  const [now] = useState(() => new Date());
+  const [now, setNow] = useState(() => new Date());
+  useEffect(() => {
+    const current = new Date();
+    const midnight = new Date(current);
+    midnight.setHours(24, 0, 0, 0);
+    const timer = setTimeout(() => setNow(new Date()), midnight.getTime() - current.getTime());
+    return () => clearTimeout(timer);
+  }, [now]);
   const today = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}-${String(now.getDate()).padStart(2, '0')}`;
   const next = nextStep(profile, plans, today);
   const copy = stepCopy(

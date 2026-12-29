@@ -465,7 +465,10 @@ test.describe('Plans features with mock Clerk sessions and local D1', () => {
         }
         await expect(
           dialog.getByRole('progressbar', { name: 'Preparation progress', exact: true }),
-        ).toHaveAttribute('aria-valuenow', '5');
+        ).toHaveJSProperty('value', 5);
+        await expect(
+          dialog.getByRole('progressbar', { name: 'Preparation progress', exact: true }),
+        ).toHaveJSProperty('max', 5);
         await dialog.getByRole('checkbox', { name: names[0], exact: true }).click();
         await expect(dialog.getByRole('checkbox', { name: names[0], exact: true })).toBeEnabled();
         await expect(

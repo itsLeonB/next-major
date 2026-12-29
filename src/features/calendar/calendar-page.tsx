@@ -515,7 +515,7 @@ function CalendarView({ data, privateData }: { data: CalendarData; privateData?:
             className={cn(
               'motion-element mt-[14px] grid grid-cols-[minmax(0,1fr)_auto] items-end gap-[14px] rounded-2xl border border-white/[.94] bg-card bg-[linear-gradient(110deg,#ffffffb3,transparent)] p-4 shadow-control backdrop-blur-[12px] backdrop-saturate-[104%] motion-safe:animate-calendar-filter [@media(width<=760px)]:grid-cols-1 [@media(width<=540px)]:gap-[13px] [@media(width<=540px)]:p-[14px]',
               privateData &&
-                'grid-cols-[minmax(0,1fr)_minmax(0,1.2fr)] [&>[data-slot=field-group]>div:last-child]:col-span-full [@media(760px<width<=1100px)]:grid-cols-2',
+                'grid-cols-[minmax(0,1fr)_minmax(0,1.2fr)] [&>[data-slot=field-group]>[data-slot=field]:last-child]:col-span-full [@media(760px<width<=1100px)]:grid-cols-2',
             )}
             onSubmit={(event) => {
               event.preventDefault();

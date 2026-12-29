@@ -1,4 +1,4 @@
-import { useRef, type ReactNode, type ReactElement } from 'react';
+import { cloneElement, useRef, type ReactNode, type ReactElement } from 'react';
 import { useQuery } from '@tanstack/react-query';
 import { Dialog, DialogTrigger, DialogClose } from '../../components/ui/dialog';
 import { Button } from '../../components/ui/button';
@@ -19,7 +19,7 @@ export function ProgressDialog({
   sessionId: string;
   trigger?: ReactNode;
   footer?: ReactNode;
-  render?: ReactElement;
+  render?: ReactElement<{ 'aria-label'?: string }>;
   label?: string;
 }) {
   const query = useQuery(progressQuery(sessionId));
@@ -31,12 +31,15 @@ export function ProgressDialog({
     <Dialog>
       <DialogTrigger
         ref={focus}
-        aria-label={
-          render
-            ? `${label} · Your journey passport${progress ? ` · ${progress.xp} XP` : ''}`
-            : undefined
+        render={
+          render ? (
+            cloneElement(render, {
+              'aria-label': `${label} · Your journey passport${progress ? ` · ${progress.xp} XP` : ''}`,
+            })
+          ) : (
+            <Button variant={trigger ? 'ghost' : 'outline'} />
+          )
         }
-        render={render ?? <Button variant={trigger ? 'ghost' : 'outline'} />}
       >
         {trigger ?? (
           <>
