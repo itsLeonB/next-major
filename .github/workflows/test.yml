@@ -52,10 +52,23 @@ jobs:
         uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
         with:
           path: ~/.cache/ms-playwright
-          key: playwright-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('node_modules/playwright-core/browsers.json') }}
-      # Skips the browser download on a cache hit; system packages still install.
+          key: playwright-chromium-shell-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('node_modules/playwright-core/browsers.json') }}
+      # Reuses cached headless shell; install system packages only for missing libraries.
       - if: matrix.browser
-        run: node node_modules/@playwright/test/cli.js install --with-deps chromium
+        run: node node_modules/@playwright/test/cli.js install --only-shell chromium
+      - if: matrix.browser
+        run: |
+          browser=$(find "$HOME/.cache/ms-playwright" -name chrome-headless-shell -type f -print -quit)
+          test -n "$browser"
+          libraries=$(ldd "$browser")
+          if grep -q '=> not found' <<<"$libraries"; then
+            node node_modules/@playwright/test/cli.js install-deps chromium
+            libraries=$(ldd "$browser")
+            if grep -q '=> not found' <<<"$libraries"; then
+              printf '%s\n' "$libraries" >&2
+              exit 1
+            fi
+          fi
       # Layout checks expect Noto Sans as the system font.
       - if: matrix.browser
         run: |
