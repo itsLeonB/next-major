@@ -467,10 +467,18 @@ test('Xiamen retains its historical package without passing unresolved local or 
   expect(masters.findings.fullFunding.assessment.period).toContain('not a promise of 24 payments');
   expect(masters.findings.fullFunding.assessment.uncheckedCosts).toContain('not zero');
   expect(doctorate.findings.fullFunding.confidence).toBe('unknown');
+  expect(doctorate.findings.noDeparture).toEqual({
+    confidence: 'unknown',
+    gap: masters.findings.noDeparture.gap,
+    sources: doctorate.findings.degreeLevel.sources,
+  });
   expect(card.catalog.verification.lastVerifiedAt).toBe('2026-11-29');
   expect(card.catalog.rounds.map((round: { id: string }) => round.id)).toEqual(['enrollment-2026']);
   const summaries = entries.find((e: { id: string }) => e.id === card.id).card.catalogSummary
     .studyOptions;
+  const doctoralSearch = { ...originalSearch, degree: 'S3' as const, fullFunding: false };
+  expect(studyMatch(summaries, doctoralSearch)).toMatchObject({ id: 'xiamen-doctorate' });
+  expect(studyMatch(summaries, { ...doctoralSearch, noDeparture: true })).toBeUndefined();
   for (const filters of [originalSearch, strictSearch]) {
     expect(studyMatch(summaries, filters)).toBeUndefined();
     expect(studyMatch(summaries, { ...filters, likely: false })).toBeUndefined();

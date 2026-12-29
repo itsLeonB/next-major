@@ -199,11 +199,8 @@ studyOptions:
         gap: Check Indonesian nomination conditions.
         sources: *official
       noDeparture:
-        terms: checked-silence
-        result: pass
-        confidence: assumed
-        assumption: The guides fund a flight home at graduation but do not expressly require its use or departure.
-        gap: Check the nomination and award agreements. Work and visa rules are separate.
+        confidence: unknown
+        gap: The funded flight home is not itself a departure duty. Public common terms state no explicit bond, but applicable Indonesian civil-service nomination, study-leave and return-service agreements remain unverified. Common-guide silence does not resolve those agreements or establish immigration or work rights.
         sources: *official
       fullFunding:
         confidence: unknown
