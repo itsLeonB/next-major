@@ -30,6 +30,8 @@ for (const width of [1440, 390]) {
     await expect(detail.getByRole('button', { name: 'Save & start a plan', exact: true })).toBeVisible();
     await page.keyboard.press('Escape');
     await label.getByRole('checkbox').check();
+    await page.getByRole('searchbox').fill('Conditional Budget');
+    await expect(label).toHaveCount(0);
     await budget.getByRole('checkbox').check();
     await page.getByRole('button', { name: 'Compare (2)', exact: true }).click();
     const comparison = page.getByRole('dialog');
@@ -78,6 +80,17 @@ test('Full Funding requires one sufficient stipend, with estimates only on reque
   await expect(likely).toContainText('Full Funding: supported estimate');
   await expect(likely).toContainText('Assumption: Shared housing is available.');
   await expect(likely).toContainText('Still to check: Room allocation is pending.');
+});
+
+test('comparison retains numeric funding assumptions and budget limits', async ({ page }) => {
+  await page.goto('/explore?q=Award&fullFunding=true&likely=true');
+  await page.getByRole('article', { name: 'Budget Award', exact: true }).getByRole('checkbox').check();
+  await page.getByRole('article', { name: 'Estimated Award', exact: true }).getByRole('checkbox').check();
+  await page.getByRole('button', { name: 'Compare (2)', exact: true }).click();
+  const conditions = page.getByRole('row').filter({ has: page.getByRole('rowheader', { name: 'Match and assumptions', exact: true }) });
+  await expect(conditions).toContainText('Shared housing is available.');
+  await expect(conditions).toContainText('Stipend: 16,000');
+  await expect(conditions).toContainText('Travel and dependants excluded.');
 });
 
 test('Full Funding for MSc Data Systems cannot satisfy the MSc Software Engineering search', async ({ page }) => {

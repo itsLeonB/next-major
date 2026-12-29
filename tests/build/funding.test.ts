@@ -32,6 +32,7 @@ test('publishes qualitative funding with exact scope, dated evidence and uncheck
     const summary = entries.find((entry: { id: string }) => entry.id === 'budget-award').card.catalogSummary.studyOptions[0];
     expect(summary.confidence.fullFunding).toBe('assumed');
     expect(summary.findings.fullFunding).toEqual(record.sharedFindings.fullFunding);
+    expect(summary.findings.nationality).toBeUndefined();
     const { card } = await Bun.file(join(output, 'v1', version, 'budget-award.json')).json();
     expect(card.catalog.sharedFindings.fullFunding).toEqual(record.sharedFindings.fullFunding);
     expect(card.catalogSummary.studyOptions[1].confidence.fullFunding).toBeUndefined();
@@ -81,6 +82,7 @@ test('qualitative assumptions retain known budgets and cannot replace funding fa
     const published = await file.text();
     for (const shared of [
       original.sharedFindings.fullFunding,
+      { ...assumed, assessment: { ...assumed.assessment, knownBudget: original.sharedFindings.fullFunding.assessment } },
       { confidence: 'conflicting', sources: original.sharedFindings.fullFunding.sources },
       original.studyOptions[1].findings.fullFunding,
     ]) {
@@ -107,7 +109,40 @@ test('qualitative assumptions retain known budgets and cannot replace funding fa
     await buildCatalog(source, output);
     const excluded = (await file.json()).entries.find((entry: { id: string }) => entry.id === 'budget-award').card.catalogSummary.studyOptions[0];
     expect(excluded.confidence.fullFunding).toBeUndefined();
-    expect(excluded.findings.fullFunding).toMatchObject({ confidence: 'confirmed', result: 'fail', assessment: { claim: 'Tuition only. Housing and living costs are excluded.' } });
+    expect(excluded.findings.fullFunding).toBeUndefined();
+    const { version } = await file.json();
+    const { card } = await Bun.file(join(output, 'v1', version, 'budget-award.json')).json();
+    expect(card.catalog.studyOptions[0].findings.fullFunding).toMatchObject({ confidence: 'confirmed', result: 'fail', assessment: { claim: 'Tuition only. Housing and living costs are excluded.' } });
+  } finally { await rm(root, { recursive: true, force: true }); }
+});
+
+test('passing budgets need evidence for zero housing or living costs', async () => {
+  const root = await mkdtemp(join(tmpdir(), 'zero-funding-'));
+  try {
+    const source = join(root, 'source'), output = join(root, 'output');
+    await cp('tests/fixtures/degree-programs', source, { recursive: true });
+    await cp('tests/fixtures/funding', source, { recursive: true });
+    const path = join(source, 'scholarships/budget-award/opportunity.yaml');
+    const record = parse(await Bun.file(path).text());
+    const assessment = record.sharedFindings.fullFunding.assessment;
+    Object.assign(assessment, { stipend: 1, tuition: 0, tuitionWaiver: 0, mandatoryFees: 0, taxes: 0, housing: 0, livingExcludingHousing: 0 });
+    await Bun.write(path, stringify(record));
+    await expect(buildCatalog(source, output)).rejects.toThrow();
+    assessment.zeroCostEvidence = { housing: 'The award provides a room at no charge.', livingExcludingHousing: 'The award provides meals and all ordinary living needs in kind.' };
+    await Bun.write(path, stringify(record));
+    await buildCatalog(source, output);
+    const published = await Bun.file(join(output, 'v1/discovery.json')).text();
+    const documented = structuredClone(assessment);
+    record.sharedFindings.fullFunding = {
+      confidence: 'assumed', result: 'pass', assumption: 'The full-scholarship label applies.', gap: 'Other costs remain unchecked.',
+      sources: record.sharedFindings.fullFunding.sources,
+      assessment: { basis: 'qualitative', method: 'provider-label', claim: 'Full scholarship.', scope: 'Data Science MSc.',
+        place: 'London', period: '2025–2026', limits: 'Selection is separate.', uncheckedCosts: 'Housing and living costs.',
+        knownBudget: { ...documented, zeroCostEvidence: undefined } },
+    };
+    await Bun.write(path, stringify(record));
+    await expect(buildCatalog(source, output)).rejects.toThrow();
+    expect(await Bun.file(join(output, 'v1/discovery.json')).text()).toBe(published);
   } finally { await rm(root, { recursive: true, force: true }); }
 });
 

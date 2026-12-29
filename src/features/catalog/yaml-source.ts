@@ -224,8 +224,9 @@ export const scholarshipRecord = scholarship.refine(validConflicts(scholarship.s
     if (shared.confidence === 'conflicting' || ('result' in shared && shared.result === 'fail')) return false;
     if (key !== 'fullFunding' || !('assessment' in shared) || !('assessment' in local)) return true;
     // A broad label must retain, not erase, an existing numeric assessment.
-    return shared.assessment.basis === 'qualitative' || local.assessment.basis !== 'qualitative'
-      || isDeepStrictEqual(shared.assessment, local.assessment.knownBudget);
+    const budget = shared.assessment.basis === 'qualitative' ? shared.assessment.knownBudget : shared.assessment;
+    return !budget || local.assessment.basis !== 'qualitative'
+      || isDeepStrictEqual({ ...budget, basis: 'numeric' }, { ...local.assessment.knownBudget, basis: 'numeric' });
   })) ?? true, 'An assumption cannot replace a known failure, conflict or numeric funding evidence');
 export type Provider = z.infer<typeof providerRecord> & { id: string };
 export type Scholarship = z.infer<typeof scholarshipRecord> & { id: string; kind: 'scholarship' };

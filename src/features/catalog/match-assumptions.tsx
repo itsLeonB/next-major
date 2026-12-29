@@ -17,7 +17,7 @@ export function MatchAssumptions({ match }: { match: StudyMatch }) {
     </div>}
     {assumptions.map(({ key, fact }) => <div key={key}>
       {key === 'residence' && 'rule' in fact && <p><strong>Residence condition:</strong> {fact.rule}</p>}
-      {'assessment' in fact && fact.assessment.basis === 'qualitative' && <FundingDetails fact={fact}/>}
+      {'assessment' in fact && <FundingDetails fact={fact}/>}
       <p>Assumption: {fact.assumption}</p>
       <p>Still to check: {fact.gap}</p>
       <FindingSources sources={fact.sources}/>

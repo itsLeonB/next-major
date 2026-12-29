@@ -24,6 +24,8 @@ export function FundingDetails({ fact }: { fact: Fact }) {
       <p>Tuition: {number.format(budget.tuition)} · Mandatory fees: {number.format(budget.mandatoryFees)} · Taxes: {number.format(budget.taxes)}</p>
       <p>Housing: {number.format(budget.housing)} · Living costs excluding housing: {number.format(budget.livingExcludingHousing)}</p>
       <p>Limits: {budget.limits}</p>
+      {budget.zeroCostEvidence?.housing && <p>Zero housing cost evidence: {budget.zeroCostEvidence.housing}</p>}
+      {budget.zeroCostEvidence?.livingExcludingHousing && <p>Zero living cost evidence: {budget.zeroCostEvidence.livingExcludingHousing}</p>}
     </>}
   </div>;
 }

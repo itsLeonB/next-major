@@ -160,7 +160,7 @@ export function CatalogPage() {
               {applicationCountries.map(([id, country]) => <option key={id} value={id}>{country.en}</option>)}
             </select>
           </Field>
-          {(type === 'all' || type === 'scholarship') && studyKeys.map(key => <Field key={key} className="block min-w-0">
+          {(type === 'all' || type === 'scholarship') && studyKeys.filter(key => type === 'scholarship' || key === 'subject' || key === 'teachingLanguage').map(key => <Field key={key} className="block min-w-0">
             <label className={labelClass} htmlFor={key}>{studyFilters[key].label}</label>
             <select id={key} name={key} className={selectClass} value={choices[key]} onChange={event => changeChoice(key, event.target.value)}>
               <option value="">Any</option>
@@ -200,7 +200,7 @@ export function CatalogPage() {
     {(limitMessage || toastMessage) && <ToastProvider timeout={4200}><CatalogToast message={limitMessage || toastMessage} limit={Boolean(limitMessage)}/></ToastProvider>}
     <div aria-live="polite" aria-atomic="true" className="sr-only">{announcement}</div>
     <Dialog open={detailID !== null} onOpenChange={open => { if (!open) { setDetailID(null); if (detail) void navigate({ search: previous => ({ ...previous, detail: undefined }), replace: true }); } }}>{detailID && <OpportunityDetail key={detailID} id={detailID} match={data.matches.get(detailID)} finalFocus={focusReturn}/>}</Dialog>
-    <Dialog open={comparisonOpen} onOpenChange={setComparisonOpen}>{comparisonOpen && <ComparisonDetail matches={data.matches} ids={comparing} finalFocus={focusReturn}/>}</Dialog>
+    <Dialog open={comparisonOpen} onOpenChange={setComparisonOpen}>{comparisonOpen && <ComparisonDetail matches={data.comparisonMatches} ids={comparing} finalFocus={focusReturn}/>}</Dialog>
     <Dialog open={destinationsOpen} onOpenChange={setDestinationsOpen}>{destinationsOpen && <CountriesDialog countries={data.countries} finalFocus={focusReturn} onSelect={id => { setDestinationsOpen(false); void update({ country: id, moreCountries: [], page: 1 }).then(() => { window.scrollTo({ top: 0, behavior: 'instant' }); document.getElementById('main')?.focus({ preventScroll: true }); }); }}/>}</Dialog>
   </div>;
 }

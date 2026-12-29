@@ -46,12 +46,16 @@ export function discover(filters: CatalogSearch, profile?: Profile) {
       && (!filters.degree || p.levels.includes(filters.degree));
   }
   const matched = staticCatalog.filter(p =>
-    (!query || [p.name, p.provider, p.rankingAliases?.join(' ') || '', p.country, p.summary, countryNames(destinations(p), ' '), countryNames(p.catalogSummary?.eligibleNationalities ?? [], ' '), countryNames(p.catalogSummary?.providerCountries ?? [], ' ')].join(' ').toLocaleLowerCase(locale).includes(query)) &&
     eligible(p) &&
+    (!query || [p.name, p.provider, p.rankingAliases?.join(' ') || '', p.country, p.summary, countryNames(destinations(p), ' '), countryNames(p.catalogSummary?.eligibleNationalities ?? [], ' '), countryNames(p.catalogSummary?.providerCountries ?? [], ' ')].join(' ').toLocaleLowerCase(locale).includes(query)) &&
     (filters.type === 'all' || (p.catalogSummary?.kind ?? p.type) === filters.type)
   ).sort((a, b) => filters.sort === 'name' ? a.name.localeCompare(b.name, locale) : key ? (a[key] ?? Infinity) - (b[key] ?? Infinity) || a.name.localeCompare(b.name, locale) : profile ? preferenceScore(b, profile) - preferenceScore(a, profile) : 0);
   const pages = Math.max(1, Math.ceil(matched.length / 12));
   const page = Math.min(filters.page, pages);
-  return { matches, items: matched.slice((page - 1) * 12, page * 12), total: matched.length, page, pages,
+  const resultMatches = new Map(matched.flatMap(p => {
+    const match = matches.get(p.id);
+    return match ? [[p.id, match] as const] : [];
+  }));
+  return { matches: resultMatches, comparisonMatches: matches, items: matched.slice((page - 1) * 12, page * 12), total: matched.length, page, pages,
     countries: activeCountries, scholarships: staticCatalog.filter(p => p.type === 'scholarship').length, universities: staticCatalog.filter(p => p.type === 'university' && p.catalogSummary?.kind !== 'admission').length };
 }
