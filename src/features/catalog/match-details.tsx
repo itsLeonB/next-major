@@ -1,4 +1,5 @@
 import { FundingDetails } from './funding-details';
+import { FindingSources as Sources } from './verification-sources';
 import type { CatalogEvidence, OptionSummary, StudyOption } from './yaml-source';
 import type { StudyMatch } from './study-match';
 import { departureTerms } from './departure';
@@ -52,8 +53,4 @@ function OptionDetails({ option, catalog, label, summary }: { option: StudyOptio
       {fact.sources && <Sources sources={fact.sources}/>}
     </div>)}
   </section>;
-}
-
-function Sources({ sources }: { sources: { url: string; checkedAt: string }[] }) {
-  return sources.map(({ url, checkedAt }, i) => <a key={i} className="block text-primary underline underline-offset-4" href={url} target="_blank" rel="noopener noreferrer">{new URL(url).hostname} · checked {checkedAt}</a>);
 }

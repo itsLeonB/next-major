@@ -146,7 +146,7 @@ export async function buildCatalog(source = 'assets/catalog', output = 'assets/c
           const { nationality, attendance } = rules;
           if (nationality && 'countries' in nationality && nationality.countries.length && !nationality.countries.includes('indonesia')) delete confidence.nationality;
           const requiredPresence = attendance && 'steps' in attendance ? attendance.steps.map(step => step.presence) : undefined;
-          return { ...terms, degreeProgramName: terms.degreeProgramId ? programs.get(terms.degreeProgramId)!.name : undefined, pastYear: pastTerms?.year, confidence, requiredPresence };
+          return { ...terms, findings: Object.fromEntries(Object.entries(rules).filter(([, fact]) => fact.confidence === 'assumed')), pastTerms, degreeProgramName: terms.degreeProgramId ? programs.get(terms.degreeProgramId)!.name : undefined, pastYear: pastTerms?.year, confidence, requiredPresence };
         }) : undefined,
         kind: opportunity.kind, hasRounds: opportunity.rounds?.length ? true : undefined, destinations: opportunity.destinations, destinationsComplete: opportunity.destinationsComplete,
         providerCountries: [...new Set(related.flatMap(provider => provider.country ? [provider.country] : []))],

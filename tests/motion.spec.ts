@@ -58,6 +58,7 @@ for (const preference of ['device', 'app'] as const) {
 }
 
 test('existing cards move from their live positions with the pre-port duration and easing', async ({ page }) => {
+  await page.setViewportSize({ width: 1280, height: 1200 });
   await page.emulateMedia({ reducedMotion: 'no-preference' });
   await page.clock.install();
   await page.goto('/explore?lang=en');

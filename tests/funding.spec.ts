@@ -1,6 +1,63 @@
 import { expect } from '@playwright/test';
 import { test } from './fixtures/public/fixtures';
 
+const conditionalCitations = [
+  { date: '2026-10-05', url: 'https://study.example/conditional-residence' },
+  { date: '2026-10-06', url: 'https://study.example/conditional-funding' },
+];
+
+for (const width of [1440, 390]) {
+  test(`conditional residence and Provider-label funding stay visible before Save: ${width}`, async ({ page }) => {
+    await page.setViewportSize({ width, height: 900 });
+    const search = '/explore?q=Conditional&fullFunding=true&subject=Technology&teachingLanguage=English&noDeparture=true';
+    await page.goto(search);
+    await expect(page.getByRole('status')).toHaveText('0 opportunities');
+    await page.getByRole('button', { name: 'Filters', exact: true }).click();
+    await page.getByRole('checkbox', { name: 'Include Likely Matches', exact: true }).check();
+    await page.getByRole('button', { name: 'Apply filters', exact: true }).click();
+    const label = page.getByRole('article', { name: 'Conditional Label Award', exact: true });
+    const budget = page.getByRole('article', { name: 'Conditional Budget Award', exact: true });
+    for (const card of [label, budget]) {
+      await expect(card).toContainText('Likely Match');
+      await expect(card.getByText('You have not lived in Germany for more than 15 months.', { exact: false })).toBeVisible();
+      await expect(card).toContainText('Your residence history is not checked.');
+    }
+    for (const { date, url } of conditionalCitations) {
+      await expect(label.getByRole('link', { name: new RegExp('checked ' + date) })).toHaveAttribute('href', url);
+    }
+    await expect(label.getByText(/Funding coverage is assumed.*costs remain unchecked/)).toBeVisible();
+    await expect(label).toContainText('A full scholarship for eligible master’s study.');
+    await expect(budget).not.toContainText('costs remain unchecked');
+    await expect(budget.getByRole('link', { name: /checked 2026-10-04/ })).toHaveAttribute('href', 'https://study.example/conditional-terms');
+    await label.getByRole('button', { name: 'View details', exact: true }).click();
+    const detail = page.getByRole('dialog');
+    await expect(detail).toContainText('You have not lived in Germany for more than 15 months.');
+    await expect(detail).toContainText('Funding coverage is assumed; costs remain unchecked.');
+    await expect(detail).toContainText('Technology master’s study in Germany');
+    await expect(detail).toContainText('Tuition, housing, ordinary living costs and full course duration.');
+    for (const { date, url } of conditionalCitations) {
+      await expect(detail.getByRole('link', { name: new RegExp('checked ' + date) })).toHaveAttribute('href', url);
+    }
+    await expect(detail.getByRole('button', { name: 'Save & start a plan', exact: true })).toBeVisible();
+    await page.keyboard.press('Escape');
+    await label.getByRole('checkbox').check();
+    await page.getByRole('searchbox').fill('Conditional Budget');
+    await expect(label).toHaveCount(0);
+    await budget.getByRole('checkbox').check();
+    await page.getByRole('button', { name: 'Compare (2)', exact: true }).click();
+    const comparison = page.getByRole('dialog');
+    const conditions = comparison.getByRole('row').filter({ has: page.getByRole('rowheader', { name: 'Match and assumptions', exact: true }) });
+    await expect(conditions).toContainText('You have not lived in Germany for more than 15 months.');
+    await expect(conditions).toContainText('Funding coverage is assumed; costs remain unchecked.');
+    const labelConditions = conditions.getByRole('cell').filter({ hasText: 'Funding coverage is assumed; costs remain unchecked.' });
+    for (const { date, url } of conditionalCitations) {
+      await expect(labelConditions.getByRole('link', { name: new RegExp('checked ' + date) })).toHaveAttribute('href', url);
+    }
+    await expect(comparison.getByRole('button', { name: 'Save choices & continue', exact: true })).toBeVisible();
+    expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
+  });
+}
+
 test('Full Funding requires one sufficient stipend, with estimates only on request', async ({ page }) => {
   await page.goto('/explore?q=Award');
   const filters = page.getByRole('button', { name: 'Filters', exact: true });
@@ -37,6 +94,17 @@ test('Full Funding requires one sufficient stipend, with estimates only on reque
   await expect(likely).toContainText('Full Funding: supported estimate');
   await expect(likely).toContainText('Assumption: Shared housing is available.');
   await expect(likely).toContainText('Still to check: Room allocation is pending.');
+});
+
+test('comparison retains numeric funding assumptions and budget limits', async ({ page }) => {
+  await page.goto('/explore?q=Award&fullFunding=true&likely=true');
+  await page.getByRole('article', { name: 'Budget Award', exact: true }).getByRole('checkbox').check();
+  await page.getByRole('article', { name: 'Estimated Award', exact: true }).getByRole('checkbox').check();
+  await page.getByRole('button', { name: 'Compare (2)', exact: true }).click();
+  const conditions = page.getByRole('row').filter({ has: page.getByRole('rowheader', { name: 'Match and assumptions', exact: true }) });
+  await expect(conditions).toContainText('Shared housing is available.');
+  await expect(conditions).toContainText('Stipend: 16,000');
+  await expect(conditions).toContainText('Travel and dependants excluded.');
 });
 
 test('Full Funding for MSc Data Systems cannot satisfy the MSc Software Engineering search', async ({ page }) => {

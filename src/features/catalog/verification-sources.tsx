@@ -3,6 +3,13 @@ import type { Fact, Verification } from './yaml-source';
 
 export const verificationLabel = { confirmed: 'Confirmed', unconfirmed: 'Unconfirmed — check the sources before acting.', conflicting: 'Conflicting sources — check before acting.' };
 
+export function FindingSources({ sources }: { sources: { url: string; checkedAt: string; excerpt?: string }[] }) {
+  return sources.map(({ url, checkedAt, excerpt }, i) => <div key={i}>
+    {excerpt && <blockquote>“{excerpt}”</blockquote>}
+    <a className="inline-flex min-h-6 items-center text-primary underline underline-offset-4" href={url} target="_blank" rel="noopener noreferrer">{new URL(url).hostname} · checked <time dateTime={checkedAt}>{checkedAt}</time><span className="sr-only"> (opens in a new tab)</span></a>
+  </div>);
+}
+
 function displayFact(value: Fact) {
   if (typeof value !== 'object') return String(value);
   if (Array.isArray(value)) return value.map(item => typeof item === 'string' ? item

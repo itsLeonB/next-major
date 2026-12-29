@@ -59,6 +59,46 @@ test('a sourced residence requirement can stay unknown without losing its rule',
   expect(entries.find((entry: { id: string }) => entry.id === 'archive-award').card.catalogSummary.studyOptions[0].confidence.residence).toBeUndefined();
 }));
 
+test('publishes exact residence assumptions but never lets them replace a known failure or conflict', () => fixture(async (source, output) => {
+  const path = join(source, 'scholarships/archive-award/opportunity.yaml');
+  const record = parse(await Bun.file(path).text());
+  const residence = {
+    confidence: 'assumed', result: 'pass',
+    rule: 'Applicants must not have lived in Germany for more than 15 months before the deadline.',
+    assumption: 'You have not lived in Germany for more than 15 months before the deadline.',
+    gap: 'Your residence history is unknown; citizenship and Apply From do not establish it.',
+    sources: [{ url: 'https://college.example/residence', checkedAt: '2025-06-12' }],
+  };
+  record.studyOptions[0].findings = { ...record.studyOptions[0].findings, residence };
+  await Bun.write(path, stringify(record));
+  await buildCatalog(source, output);
+  const index = Bun.file(join(output, 'v1/discovery.json'));
+  const published = await index.text();
+  const { entries, version } = JSON.parse(published);
+  const summary = entries.find((entry: { id: string }) => entry.id === 'archive-award').card.catalogSummary.studyOptions[0];
+  expect(summary.confidence.residence).toBe('assumed');
+  expect(summary.findings.residence).toEqual(residence);
+  const detail = await Bun.file(join(output, 'v1', version, 'archive-award.json')).json();
+  expect(detail.card.catalog.studyOptions[0].findings.residence).toEqual(residence);
+
+  for (const blocked of [
+    { confidence: 'confirmed', result: 'fail', rule: residence.rule, sources: residence.sources },
+    { confidence: 'conflicting', rule: residence.rule, sources: [...residence.sources, { url: 'https://college.example/other', checkedAt: '2025-06-12' }] },
+  ]) {
+    record.sharedFindings.residence = blocked;
+    await Bun.write(path, stringify(record));
+    await expect(buildCatalog(source, output)).rejects.toThrow();
+    expect(await index.text()).toBe(published);
+  }
+  delete record.sharedFindings.residence;
+  for (const field of ['rule', 'assumption', 'gap', 'sources']) {
+    const incomplete = { ...residence, [field]: undefined };
+    record.studyOptions[0].findings.residence = incomplete;
+    await Bun.write(path, stringify(record));
+    await expect(buildCatalog(source, output)).rejects.toThrow();
+  }
+}));
+
 test('publishes current course failures without filling missing descriptors from historical terms', () => fixture(async (_, output) => {
   const { entries } = await Bun.file(join(output, 'v1/discovery.json')).json();
   const options = entries.find((entry: { id: string }) => entry.id === 'overlap-award').card.catalogSummary.studyOptions;
@@ -80,4 +120,7 @@ test('past terms keep their dated assumption without creating a Round or deadlin
   expect(card.catalog.studyOptions[1].pastTerms).toMatchObject({ year: 2024, gap: 'Current terms unavailable.' });
   expect(card.catalog.rounds).toBeUndefined();
   expect(card.catalogSummary.hasRounds).toBeUndefined();
+  expect(card.catalogSummary.studyOptions[1].pastTerms).toEqual(card.catalog.studyOptions[1].pastTerms);
+  expect(card.catalogSummary.studyOptions[1].findings).toEqual({});
+  expect(card.catalog.sharedFindings.residence).toMatchObject({ confidence: 'confirmed', sources: [{ url: 'https://college.example/rules', checkedAt: '2025-06-12' }] });
 }));

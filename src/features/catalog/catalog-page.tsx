@@ -129,7 +129,7 @@ export function CatalogPage() {
   const regionList = [...regions].map(([id, name]) => ({ id, name }));
   const requirements = [
     { key: 'noPriorTies', show: true, label: 'Exclude required prior foreign ties', info: 'Hide opportunities that need an earlier link to another country, such as citizenship, a degree or residence there.' },
-    { key: 'noDeparture', show: type === 'scholarship', label: noDepartureLabel, info: 'Hide scholarships that make you leave the host country after you finish.' },
+    { key: 'noDeparture', show: type === 'all' || type === 'scholarship', label: noDepartureLabel, info: 'Hide scholarships with a binding duty to leave after study. Funded return travel alone is not a duty to leave. This filter does not confirm immigration permission or work rights.' },
     { key: 'fullFunding', show: true, label: 'Full Funding', info: 'Show only awards that cover tuition, housing and normal living costs without your own money.' },
     { key: 'likely', show: true, label: 'Include Likely Matches', info: 'Also show options that match only if some stated assumptions hold. We label each assumption.' },
   ] as const;
@@ -160,7 +160,7 @@ export function CatalogPage() {
               {applicationCountries.map(([id, country]) => <option key={id} value={id}>{country.en}</option>)}
             </select>
           </Field>
-          {type === 'scholarship' && studyKeys.map(key => <Field key={key} className="block min-w-0">
+          {(type === 'all' || type === 'scholarship') && studyKeys.filter(key => type === 'scholarship' || key === 'subject' || key === 'teachingLanguage').map(key => <Field key={key} className="block min-w-0">
             <label className={labelClass} htmlFor={key}>{studyFilters[key].label}</label>
             <select id={key} name={key} className={selectClass} value={choices[key]} onChange={event => changeChoice(key, event.target.value)}>
               <option value="">Any</option>
@@ -182,7 +182,7 @@ export function CatalogPage() {
       {applied.length > 0 && <div aria-label={'Applied filters'} className="mt-3 flex flex-wrap items-center gap-2">{applied.map(item => <button key={item.key} className="flex min-h-11 items-center justify-between gap-3 rounded-lg border border-[#cbbbad] bg-muted px-3 py-2 text-[14px] text-[#594638] hover:bg-[#e8ddd1] [&_.icon]:size-4" aria-label={'Remove filter ' + item.label} onClick={() => { setChoices(draft => removeFromDraft(draft, item)); void update({ ...item.remove, page: 1 }).then(() => { filterButton.current?.focus(); setAnnouncement('Filters updated.'); }); }}>{item.label}<Icon name="close"/></button>)}<Button variant="ghost" onClick={() => void reset()} className="px-0 font-[650] text-[#9a3717]">{'Clear all'}</Button></div>}
     </section>
     <div className="my-[18px] flex flex-wrap items-center justify-between gap-3 [@media(width<=540px)]:flex-col [@media(width<=540px)]:items-stretch [@media(width<=540px)]:gap-3">
-      <ToggleGroup className="flex-wrap [@media(width>540px)]:shrink-0" aria-label={'Opportunity type'} value={[type]} onValueChange={values => { const value = values[0]; if (value === 'all' || value === 'scholarship' || value === 'admission' || value === 'university') void update({ type: value, ...studySearch.parse({}), page: 1 }); }}><ToggleGroupItem value="all">{'All'}</ToggleGroupItem><ToggleGroupItem value="scholarship">{'Scholarship'}</ToggleGroupItem><ToggleGroupItem value="admission">{'Admission'}</ToggleGroupItem><ToggleGroupItem value="university">{'University'}</ToggleGroupItem></ToggleGroup>
+      <ToggleGroup className="flex-wrap [@media(width>540px)]:shrink-0" aria-label={'Opportunity type'} value={[type]} onValueChange={values => { const value = values[0]; if (value === 'all' || value === 'scholarship' || value === 'admission' || value === 'university') void update({ type: value, ...((type === 'all' || type === 'scholarship') && (value === 'all' || value === 'scholarship') ? {} : studySearch.parse({})), page: 1 }); }}><ToggleGroupItem value="all">{'All'}</ToggleGroupItem><ToggleGroupItem value="scholarship">{'Scholarship'}</ToggleGroupItem><ToggleGroupItem value="admission">{'Admission'}</ToggleGroupItem><ToggleGroupItem value="university">{'University'}</ToggleGroupItem></ToggleGroup>
       <div className="flex items-center gap-2">
         <span role="status" className="mr-auto whitespace-nowrap pr-2 text-[13px] text-muted-foreground">{countText}</span>
         <label htmlFor="sortFilter" className="whitespace-nowrap text-[13px] text-muted-foreground [@media(width<=420px)]:sr-only">Sort results</label><select id="sortFilter" name="sort" value={sort} onChange={event => void update({ sort: catalogSearch.shape.sort.parse(event.target.value), page: 1 })} className="h-10 rounded-lg border border-[#a09184] bg-white px-2 text-[14px] text-foreground"><option value="recommended">{'Your preferences first'}</option><option value="qs">{'QS rank'}</option><option value="the">{'THE rank'}</option><option value="name">{'Name A–Z'}</option></select>
@@ -200,7 +200,7 @@ export function CatalogPage() {
     {(limitMessage || toastMessage) && <ToastProvider timeout={4200}><CatalogToast message={limitMessage || toastMessage} limit={Boolean(limitMessage)}/></ToastProvider>}
     <div aria-live="polite" aria-atomic="true" className="sr-only">{announcement}</div>
     <Dialog open={detailID !== null} onOpenChange={open => { if (!open) { setDetailID(null); if (detail) void navigate({ search: previous => ({ ...previous, detail: undefined }), replace: true }); } }}>{detailID && <OpportunityDetail key={detailID} id={detailID} match={data.matches.get(detailID)} finalFocus={focusReturn}/>}</Dialog>
-    <Dialog open={comparisonOpen} onOpenChange={setComparisonOpen}>{comparisonOpen && <ComparisonDetail ids={comparing} finalFocus={focusReturn}/>}</Dialog>
+    <Dialog open={comparisonOpen} onOpenChange={setComparisonOpen}>{comparisonOpen && <ComparisonDetail matches={data.comparisonMatches} ids={comparing} finalFocus={focusReturn}/>}</Dialog>
     <Dialog open={destinationsOpen} onOpenChange={setDestinationsOpen}>{destinationsOpen && <CountriesDialog countries={data.countries} finalFocus={focusReturn} onSelect={id => { setDestinationsOpen(false); void update({ country: id, moreCountries: [], page: 1 }).then(() => { window.scrollTo({ top: 0, behavior: 'instant' }); document.getElementById('main')?.focus({ preventScroll: true }); }); }}/>}</Dialog>
   </div>;
 }
