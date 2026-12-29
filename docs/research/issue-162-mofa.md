@@ -5,7 +5,7 @@ meta:
 
 # Can MOFA Taiwan support an Indonesian master’s Study Option?
 
-**Outcome on 2026-12-29: pending Indonesian access and mission application rules.** MOFA permits special consideration outside diplomatic allies. That discretion does not prove an Indonesian Application Route. Public searches did not establish one. Keep MOFA out of both the original query and the stricter English/Technology/no-departure query, even with Likely Matches enabled. This is not an award-wide exclusion.
+**Outcome on 2026-12-29: nationality assumed; mission application rules still pending.** The [maintainer’s follow-up decision](https://github.com/itsLeonB/next-major/issues/162#issuecomment-8183893573) permits an Indonesian nationality assumption from MOFA’s special-consideration clause and no explicit Indonesian exclusion. This does not prove an Indonesian Application Route or mission acceptance. Public searches did not establish local submission or attendance rules. Those gaps still exclude MOFA from both query checks, even with Likely Matches enabled. This is not an award-wide rejection.
 
 ## Scope and decision rules
 
@@ -24,12 +24,12 @@ MOFA means the Ministry of Foreign Affairs award. Ministry of Education (MOE), T
 | Master’s study                       | Supported at award level: E1 includes regular master’s degrees; E2 caps master’s support at two years                                                                                  | No individual admission or award follows                                                                                                                                   |
 | English-taught Technology            | A named course lead now has direct evidence: E8 describes NTU Smart Medicine and Health Informatics as fully English-taught with AI/ML and ICT content; E9 lists it for master’s study | Do not attach the Engineering/EECS tuition figure to this International College course. Its applicable net fees and complete funded Study Option need their own assessment |
 | Tuition, housing and ordinary living | E2, E5, E6 and E7 support the existing low-cost NTU dorm assumption for one four-month Engineering/EECS scenario                                                                       | Not guaranteed year-round coverage; no blanket tuition or housing waiver. High dorm and off-campus cases differ                                                            |
-| Indonesian special consideration     | E1 permits non-allied-country consideration; E4 requires MOFA recognition or diplomatic relations                                                                                      | No Indonesian MOFA acceptance procedure, quota, nomination route or applicable mission terms found. Unknown, not pass or fail                                              |
+| Indonesian special consideration     | E1 permits non-allied-country consideration; E4 requires MOFA recognition or diplomatic relations                                                                                      | Assume MOFA considers Indonesian candidates under E1. No Indonesian acceptance procedure, quota or applicable mission terms found; acceptance remains discretionary        |
 | Apply From Indonesia and attendance  | E3 assigns applications to the responsible home-country mission and lets missions set rules                                                                                            | No applicable Indonesian MOFA submission, interview location or attendance procedure found. Other missions’ rules do not transfer                                          |
 | No required Prior Foreign Ties       | E3’s general eligibility does not require a foreign degree, citizenship or residence                                                                                                   | Indonesian special-consideration terms remain unknown; do not turn general silence into an Indonesian-route pass                                                           |
 | No binding post-study departure      | Checked-silence assumption only: E1–E3 and the complete current blank agreement E10 state no express post-study duty to leave                                                          | Signed or mission-specific terms remain unknown. Return travel, farewell attendance and a permanent mailing address are not express departure duties                       |
 
-No criterion permits a Confirmed Match for the complete Study Option. The unresolved access/attendance gaps block a Likely Match too. ADR 0005 permits supported assumptions; it does not permit unsupported route eligibility.
+The nationality finding is an approved inference, not a newly verified source fact. The evidence dates stay unchanged. Unknown mission attendance and route-specific prior-ties terms still block a complete Likely Match. This decision does not permit assumptions for those separate gaps.
 
 ## Exact evidence and source scope
 
@@ -195,12 +195,12 @@ StudyGo’s exact indexed claim is “Beasiswa Taiwan bisa diakses oleh individu
 
 ## Catalog scope
 
-Retain Provider `taiwan-mofa`, Opportunity `mofa-taiwan-scholarship`, existing Study Option IDs and historical evidence. No new Provider or Round is needed. Do not add a route, deadline, funded-course relationship or match-causing nationality assumption.
+Retain Provider `taiwan-mofa`, Opportunity `mofa-taiwan-scholarship`, existing Study Option IDs and historical evidence. No new Provider or Round is needed. Record nationality as assumed only if MOFA grants special consideration to Indonesian candidates. Do not add a route, deadline or funded-course relationship.
 
-Both original-query and stricter-query tests retain exclusion because Indonesian nationality, Apply From/attendance and route-specific ties remain unknown. Opting into Likely Matches must not bypass these gaps. Keep the scoped low-cost dorm assumption and explicit higher-cost failures; do not turn the whole award into a funding failure.
+Both original-query and stricter-query tests retain exclusion because Apply From/attendance and route-specific ties remain unknown, even after nationality becomes assumed. Opting into Likely Matches must not bypass these gaps. Keep the scoped low-cost dorm assumption and explicit higher-cost failures; do not turn the whole award into a funding failure.
 
 E1–E7 and E10 support field-level source updates only for the facts checked. E8–E9 establish a course lead, not a complete proposal with assessed net fees and Indonesian access. Existing Engineering/EECS language stays unknown.
 
-**Precise remaining evidence:** an applicable official MOFA/TETO decision accepting Indonesian candidates through special consideration, with local submission/interview rules and any added eligibility or signed terms. If that evidence appears, assess the same course’s tuition, housing and ordinary living costs without borrowing the Engineering/EECS budget.
+**Precise remaining evidence:** applicable MOFA/TETO local submission/interview rules and any added eligibility or signed terms. An official decision accepting Indonesian candidates would also replace the nationality assumption with evidence of actual acceptance. If that evidence appears, assess the same course’s tuition, housing and ordinary living costs without borrowing the Engineering/EECS budget.
 
 Research stops because the bounded public checks leave that named gap. It does not establish an award-wide refusal.

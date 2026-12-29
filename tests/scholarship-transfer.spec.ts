@@ -185,7 +185,7 @@ test('STEM applicants abroad must still meet the stated Indonesian-origin applic
   }
 });
 
-test('MOFA stays pending Indonesian access despite an affordable NTU dorm scenario', async ({
+test('MOFA assumed nationality does not bypass unknown mission rules despite affordable dorm costs', async ({
   page,
 }) => {
   const original =
@@ -199,9 +199,13 @@ test('MOFA stays pending Indonesian access despite an affordable NTU dorm scenar
   }
   await page.goto(original + '&detail=mofa-taiwan-scholarship');
   const detail = page.getByRole('dialog');
-  await expect(detail).toContainText('Indonesian citizenship: unknown');
+  await expect(detail).toContainText('Indonesian citizenship: assumed');
   await expect(detail).toContainText(
-    'no applicable Indonesian MOFA special-consideration procedure',
+    'MOFA accepts Indonesian candidates under its special-consideration provision',
+  );
+  await expect(detail).toContainText('mission may decline discretionary consideration');
+  await expect(detail).toContainText(
+    'no applicable Indonesian MOFA submission or attendance rules',
   );
   await expect(detail).toContainText('NT$4,316');
   await expect(detail).toContainText('not year-round coverage or proof of a funded English course');

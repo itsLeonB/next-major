@@ -5,7 +5,7 @@ meta:
 
 # Can Indonesian Students use the two DAAD awards?
 
-Research date: **2026-12-29**. For [#162](https://github.com/itsLeonB/next-major/issues/162), under [#160](https://github.com/itsLeonB/next-major/issues/160). The German Academic Exchange Service (DAAD) STEM award supports a conditional, low-cost **Likely Match** on historical terms. All Academic Disciplines remains **pending Indonesian-access evidence**. Neither result proves applications are open. Live DAAD pages currently show an outage notice.
+Research date: **2026-12-29**. For [#162](https://github.com/itsLeonB/next-major/issues/162), under [#160](https://github.com/itsLeonB/next-major/issues/160). The German Academic Exchange Service (DAAD) STEM award supports a conditional, low-cost **Likely Match** on historical terms. All Academic Disciplines remains **pending Indonesian-access evidence**. Neither result proves applications are open. Live DAAD pages currently show an outage notice. The [official-source follow-up](issue-162-daad-official-followup.md) verifies the official entrypoint and Indonesia filter code, and finds a scoped 2025/26 exclusion list. It does not settle 2027/28 access.
 
 ## Scope and decision rules
 

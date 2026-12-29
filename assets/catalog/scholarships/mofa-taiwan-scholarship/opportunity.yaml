@@ -7,7 +7,8 @@ description: >-
   Apply separately to a university and to the mission responsible for the home country;
   mission nomination and MOFA selection determine the award. The rules mainly cover
   diplomatic allies and permit special consideration for other countries. Indonesian
-  access and a local application route remain unconfirmed, not rejected.
+  nationality is assumed eligible only if MOFA grants special consideration; acceptance
+  and local application rules remain unconfirmed.
   Applicants need an excellent academic record, good character and no criminal record.
   Prior Taiwan study at the same level, overseas compatriot status, concurrent exchange
   status and a prior scholarship revocation can exclude applicants. English proof and
@@ -48,8 +49,11 @@ sharedFindings:
         excerpt: 'Degree programs: Recipients may apply for admission to any degree program leading to an undergraduate, master’s or doctoral degree, excluding in-service programs.'
   destinationCountry: *degree
   nationality:
-    confidence: unknown
-    gap: Public checks on 29 December 2026 found no applicable Indonesian MOFA special-consideration procedure, quota or mission acceptance. Discretion alone does not establish Indonesian eligibility. MOE and TaiwanICDF routes are separate awards.
+    countries: [indonesia]
+    result: pass
+    confidence: assumed
+    assumption: MOFA accepts Indonesian candidates under its special-consideration provision for other countries. The guidelines do not explicitly exclude Indonesia; this is not confirmed acceptance.
+    gap: Public checks on 29 December 2026 found no applicable Indonesian MOFA special-consideration procedure, quota or mission acceptance. The mission may decline discretionary consideration. Local submission and attendance rules remain unknown. MOE and TaiwanICDF routes are separate awards.
     sources:
       - url: *rules
         checkedAt: 2026-12-29

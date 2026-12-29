@@ -2,18 +2,20 @@ name: Study Scholarships – Master Studies for All Academic Disciplines
 primaryProvider: daad
 levels: [S2]
 destinations: [germany]
-website: &call https://www2.daad.de/deutschland/stipendium/datenbank/en/21148-scholarship-database/?origin=5&status=3&detail=50026200
+website: &entrypoint https://www.daad.de/go/en/stipa50026200
 description: DAAD supports master’s study at state or state-recognised universities in Germany. Apply separately to DAAD and the university. Indonesian access remains disputed.
 funding: For study starting in 2027, EUR 992 monthly and EUR 460 annually for study expenses. DAAD does not pay tuition.
 applicationMethod: separate-application
 verification:
   status: unconfirmed
   sourceUrls:
-    - *call
+    - &call https://www2.daad.de/deutschland/stipendium/datenbank/en/21148-scholarship-database/?origin=5&status=3&detail=50026200
     - &isic https://www.isic.co.id/beasiswa/daad-study-scholarships-all-academic-fields-2027
     - &jadi https://jadibeasiswa.id/beasiswa-daad/
     - &general https://www2.daad.de/deutschland/stipendium/datenbank/en/21148-scholarship-database.pdf?detail=50026200&origin=16&page=1
-  officialSourceUrls: [*call, *general]
+    - *entrypoint
+    - &historicalCountries https://www2.daad.de/deutschland/stipendium/datenbank/en/21148-scholarship-database/?daad=&detail=50026200&intention=&origin=44&page=1&q=study+scholarship&status=&subjectGrps=
+  officialSourceUrls: [*call, *general, *entrypoint, *historicalCountries]
   lastCheckedAt: 2026-12-29
 studyOptions:
   - id: full-masters-2027
@@ -28,7 +30,7 @@ studyOptions:
       destinationCountry: *study
       nationality:
         confidence: conflicting
-        gap: ISIC includes Indonesia, but JadiBeasiswa reports that DAAD omits Indonesia from the eligible countries. Rechecks on 29 December 2026 did not resolve this conflict. Live DAAD pages showed an outage notice; indexed general terms and another country's contact details do not establish Indonesian access.
+        gap: ISIC includes Indonesia, but JadiBeasiswa reports that DAAD omits Indonesia from the eligible countries. An indexed official 2025/26 application-country list omits Indonesia and bars unlisted countries; it does not establish the 2027/28 decision or exclude Indonesian citizens applying through another eligible country. Rechecks on 29 December 2026 did not resolve current access. Live DAAD pages showed an outage notice; the current country-specific decision remains unavailable.
         sources:
           - url: *isic
             checkedAt: 2026-12-29
@@ -37,6 +39,9 @@ studyOptions:
             checkedAt: 2026-12-29
             excerpt: Perlu dicatat, program “Master Studies for All Academic Disciplines” tidak memuat Indonesia dalam daftar negara di basis data DAAD.
           - { url: *call, checkedAt: 2026-12-15 }
+          - url: *historicalCountries
+            checkedAt: 2026-12-29
+            excerpt: If your status and/or country is not included in the list, you cannot apply for this scholarship programme.
       residence:
         result: pass
         confidence: assumed

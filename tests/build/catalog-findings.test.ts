@@ -37,18 +37,31 @@ const strictSearch = {
   noDeparture: true,
 };
 
-test('MOFA remains pending Indonesian access without losing its scoped funding outcomes', async () => {
+test('MOFA assumed nationality does not resolve mission attendance or scoped funding gaps', async () => {
   const { entries, version } = await Bun.file(join(output, 'v1/discovery.json')).json();
   const { card } = await Bun.file(
     join(output, 'v1', version, 'mofa-taiwan-scholarship.json'),
   ).json();
   const shared = card.catalog.sharedFindings;
-  for (const key of ['nationality', 'attendance', 'noPriorTies']) {
+  for (const key of ['attendance', 'noPriorTies']) {
     expect(shared[key].confidence).toBe('unknown');
     expect(shared[key].sources[0].checkedAt).toBe('2026-12-29');
     expect(shared[key].sources[0].excerpt.length).toBeGreaterThan(0);
   }
-  expect(shared.nationality.gap).toContain('Indonesian MOFA special-consideration');
+  expect(shared.nationality).toMatchObject({
+    confidence: 'assumed',
+    result: 'pass',
+    countries: ['indonesia'],
+  });
+  expect(shared.nationality.assumption).toContain(
+    'MOFA accepts Indonesian candidates under its special-consideration provision',
+  );
+  expect(shared.nationality.gap).toContain('mission may decline discretionary consideration');
+  expect(shared.nationality.sources[0]).toMatchObject({
+    checkedAt: '2026-12-29',
+    excerpt:
+      'The Scholarship is, in principle, granted to students from countries that have diplomatic relations with Taiwan. However, special consideration may also be given to students from other countries.',
+  });
   expect(shared.noDeparture).toMatchObject({ confidence: 'assumed', terms: 'checked-silence' });
   expect(shared.noDeparture.sources).toContainEqual({
     url: 'https://drive.google.com/file/d/1pG75ZEhHMnSuqH2PDJZXCfmE_x37m6z-/view?usp=sharing',
@@ -67,8 +80,15 @@ test('MOFA remains pending Indonesian access without losing its scoped funding o
   ).toBe('2026-12-03');
   const summaries = entries.find((e: { id: string }) => e.id === card.id).card.catalogSummary
     .studyOptions;
+  for (const option of summaries) {
+    expect(option.confidence.nationality).toBe('assumed');
+    expect(option.confidence.attendance).toBeUndefined();
+    expect(option.confidence.noPriorTies).toBeUndefined();
+    expect(option.findings.nationality).toEqual(shared.nationality);
+  }
   for (const filters of [originalSearch, strictSearch]) {
     expect(studyMatch(summaries, filters)).toBeUndefined();
+    expect(studyMatch(summaries, { ...filters, likely: false })).toBeUndefined();
   }
 });
 
@@ -137,7 +157,16 @@ test('DAAD All Disciplines retains the access conflict independently of residenc
   const { entries, version } = await Bun.file(join(output, 'v1/discovery.json')).json();
   const { card } = await Bun.file(join(output, 'v1', version, 'daad-all-disciplines.json')).json();
   const findings = card.catalog.studyOptions[0].findings;
+  expect(card.url).toBe('https://www.daad.de/go/en/stipa50026200');
   expect(findings.nationality.confidence).toBe('conflicting');
+  expect(findings.nationality.gap).toContain('official 2025/26 application-country list');
+  expect(findings.nationality.gap).toContain('does not establish the 2027/28 decision');
+  expect(findings.nationality.sources).toContainEqual({
+    url: 'https://www2.daad.de/deutschland/stipendium/datenbank/en/21148-scholarship-database/?daad=&detail=50026200&intention=&origin=44&page=1&q=study+scholarship&status=&subjectGrps=',
+    checkedAt: '2026-12-29',
+    excerpt:
+      'If your status and/or country is not included in the list, you cannot apply for this scholarship programme.',
+  });
   expect(
     findings.nationality.sources
       .slice(0, 2)
