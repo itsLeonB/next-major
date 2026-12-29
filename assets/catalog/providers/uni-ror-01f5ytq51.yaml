@@ -22,12 +22,12 @@ university:
   city: College Station
   rankings:
     - system: qs
-      rank: "169"
+      rank: '169'
       rankNumber: 169
       year: 2027
       source: https://www.topuniversities.com/world-university-rankings
     - system: the
-      rank: "153"
+      rank: '153'
       rankNumber: 153
       year: 2027
       source: https://www.timeshighereducation.com/world-university-rankings/texas-am-university

@@ -16,7 +16,7 @@ studyOptions:
   - id: discovernus-masters-2025
     degreeLevel: S2
     destinationCountry: singapore
-    roundId: "2025"
+    roundId: '2025'
     sourceUrl: *guide
     pastTerms:
       year: 2025

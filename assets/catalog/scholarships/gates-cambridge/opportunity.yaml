@@ -69,7 +69,10 @@ sharedFindings:
     gap: Check the individual agreement. The scholarship does not confer work rights.
     sources:
       - { url: *terms, checkedAt: 2026-11-16 }
-      - { url: https://www.student-funding.cam.ac.uk/fund/gates-cambridge-scholarship-2026, checkedAt: 2026-11-16 }
+      - {
+          url: https://www.student-funding.cam.ac.uk/fund/gates-cambridge-scholarship-2026,
+          checkedAt: 2026-11-16,
+        }
 studyOptions:
   - id: computer-science-2027
     roundId: international-2027
@@ -99,7 +102,10 @@ studyOptions:
           Check paid months, reductions, taxes, settling-in costs and course charges.
         sources:
           - { url: *terms, checkedAt: 2026-11-14 }
-          - { url: https://www.postgraduate.study.cam.ac.uk/finance/maintenance, checkedAt: 2026-11-14 }
+          - {
+              url: https://www.postgraduate.study.cam.ac.uk/finance/maintenance,
+              checkedAt: 2026-11-14,
+            }
           - *acs
   - id: international-phd-2027
     roundId: international-2027

@@ -23,7 +23,7 @@ university:
   city: Adelaide
   rankings:
     - system: qs
-      rank: "79"
+      rank: '79'
       rankNumber: 79
       year: 2027
       source: https://www.topuniversities.com/universities/adelaide-university

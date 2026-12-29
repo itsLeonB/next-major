@@ -23,12 +23,12 @@ university:
   city: San Diego
   rankings:
     - system: qs
-      rank: "81"
+      rank: '81'
       rankNumber: 81
       year: 2027
       source: https://www.topuniversities.com/universities/university-california-san-diego-ucsd
     - system: the
-      rank: "37"
+      rank: '37'
       rankNumber: 37
       year: 2027
       source: https://www.timeshighereducation.com/world-university-rankings/university-california-san-diego

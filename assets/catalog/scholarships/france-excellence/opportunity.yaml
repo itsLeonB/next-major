@@ -15,7 +15,7 @@ verification:
   lastCheckedAt: 2026-11-26
 studyOptions:
   - id: masters-2025
-    roundId: "2025"
+    roundId: '2025'
     degreeLevel: S2
     destinationCountry: france
     sourceUrl: *call

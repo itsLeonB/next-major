@@ -22,7 +22,7 @@ university:
   city: Darmstadt
   rankings:
     - system: qs
-      rank: "250"
+      rank: '250'
       rankNumber: 250
       year: 2027
       source: https://www.topuniversities.com/world-university-rankings

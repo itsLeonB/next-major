@@ -23,7 +23,7 @@ university:
   city: Osaka City
   rankings:
     - system: qs
-      rank: "95"
+      rank: '95'
       rankNumber: 95
       year: 2027
       source: https://www.topuniversities.com/universities/university-osaka

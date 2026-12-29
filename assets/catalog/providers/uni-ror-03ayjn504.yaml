@@ -21,7 +21,7 @@ university:
   city: Monterrey
   rankings:
     - system: qs
-      rank: "188"
+      rank: '188'
       rankNumber: 188
       year: 2027
       source: https://www.topuniversities.com/world-university-rankings

@@ -26,13 +26,14 @@ studyOptions:
     destinationCountry: taiwan
     subject: Technology
     teachingLanguage: English
-    roundId: "2026"
+    roundId: '2026'
     sourceUrl: *call
     pastTerms:
       year: 2026
       assumption: The saved call and September 2026 rules cover the 2026 research-results round only.
       gap: No later call, current conversion rate or recurrence is confirmed.
-      sources: &terms [{ url: *rules, checkedAt: 2026-12-08 }, { url: *call, checkedAt: 2026-12-08 }]
+      sources:
+        &terms [{ url: *rules, checkedAt: 2026-12-08 }, { url: *call, checkedAt: 2026-12-08 }]
     findings:
       degreeLevel:
         confidence: assumed
@@ -46,7 +47,12 @@ studyOptions:
         result: pass
         assumption: Civil Engineering reports English-taught graduate courses, its master's requirements include AI and data mining, and the incentive rules exclude neither this field nor language.
         gap: An all-English degree completion plan is not verified. This supports broad screening only, not a named Degree Program link.
-        sources: [{ url: *rules, checkedAt: 2026-12-08 }, { url: *language, checkedAt: 2026-12-08 }, { url: *masters, checkedAt: 2026-12-08 }]
+        sources:
+          [
+            { url: *rules, checkedAt: 2026-12-08 },
+            { url: *language, checkedAt: 2026-12-08 },
+            { url: *masters, checkedAt: 2026-12-08 },
+          ]
       teachingLanguage: *scope
       nationality:
         confidence: assumed
@@ -80,4 +86,10 @@ studyOptions:
       fullFunding:
         confidence: unknown
         gap: The current cash conversion, number of payable results, degree total, payment timing and tax are unknown. The 2026 Civil Engineering core budget is TWD 104,250–136,750 per semester (tuition TWD 41,250, dormitory TWD 8,000–20,500 and living costs excluding housing TWD 55,000–75,000). Books, facilities and insurance increase this to TWD 116,750–154,250 before other gaps. A single six-point result at the historical rate is TWD 48,000, but neither that rate nor a six-point total cap is established for 2026. Do not claim an award-wide shortfall or combine separate awards.
-        sources: [{ url: *rules, checkedAt: 2026-12-08 }, { url: *minutes, checkedAt: 2026-12-08 }, { url: *tuition, checkedAt: 2026-12-08 }, { url: *cost, checkedAt: 2026-12-08 }]
+        sources:
+          [
+            { url: *rules, checkedAt: 2026-12-08 },
+            { url: *minutes, checkedAt: 2026-12-08 },
+            { url: *tuition, checkedAt: 2026-12-08 },
+            { url: *cost, checkedAt: 2026-12-08 },
+          ]

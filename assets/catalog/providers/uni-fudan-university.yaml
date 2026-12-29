@@ -23,12 +23,12 @@ university:
   city: Shanghai
   rankings:
     - system: qs
-      rank: "26"
+      rank: '26'
       rankNumber: 26
       year: 2027
       source: https://www.topuniversities.com/universities/fudan-university
     - system: the
-      rank: "38"
+      rank: '38'
       rankNumber: 38
       year: 2027
       source: https://www.timeshighereducation.com/world-university-rankings/fudan-university

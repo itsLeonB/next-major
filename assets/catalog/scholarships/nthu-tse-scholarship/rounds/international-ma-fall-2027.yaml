@@ -63,8 +63,14 @@ routes:
     opens: { date: 2026-09-07, timeZone: Asia/Taipei }
     deadline: { date: 2027-04-25, timeZone: Asia/Taipei }
     milestones:
-      - { name: First complete-application cutoff, date: { date: 2026-11-22, timeZone: Asia/Taipei } }
+      - {
+          name: First complete-application cutoff,
+          date: { date: 2026-11-22, timeZone: Asia/Taipei },
+        }
       - { name: First admission result, date: { date: 2026-12-23, timeZone: Asia/Taipei } }
-      - { name: Second complete-application cutoff, date: { date: 2027-02-21, timeZone: Asia/Taipei } }
+      - {
+          name: Second complete-application cutoff,
+          date: { date: 2027-02-21, timeZone: Asia/Taipei },
+        }
       - { name: Second admission result, date: { date: 2027-04-15, timeZone: Asia/Taipei } }
       - { name: Final admission result, date: { date: 2027-05-27, timeZone: Asia/Taipei } }

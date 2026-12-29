@@ -22,7 +22,7 @@ university:
   city: Tel Aviv
   rankings:
     - system: qs
-      rank: "208"
+      rank: '208'
       rankNumber: 208
       year: 2027
       source: https://www.topuniversities.com/world-university-rankings

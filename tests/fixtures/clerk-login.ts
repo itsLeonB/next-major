@@ -13,7 +13,9 @@ export async function submitEmailCode(page: Page, email: string) {
   const dialog = page.getByRole('dialog');
   await dialog.getByRole('textbox', { name: 'Email', exact: true }).fill(email);
   await dialog.getByRole('button', { name: 'Send email code', exact: true }).click();
-  await dialog.getByRole('textbox', { name: 'Verification code', exact: true }).fill(verificationCode);
+  await dialog
+    .getByRole('textbox', { name: 'Verification code', exact: true })
+    .fill(verificationCode);
   await dialog.getByRole('button', { name: 'Verify code', exact: true }).click();
   await expect(page.getByRole('dialog')).toHaveCount(0);
 }

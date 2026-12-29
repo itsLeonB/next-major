@@ -22,7 +22,7 @@ university:
   city: Padua
   rankings:
     - system: qs
-      rank: "204"
+      rank: '204'
       rankNumber: 204
       year: 2027
       source: https://www.topuniversities.com/world-university-rankings

@@ -23,12 +23,12 @@ university:
   city: London
   rankings:
     - system: qs
-      rank: "62"
+      rank: '62'
       rankNumber: 62
       year: 2027
       source: https://www.topuniversities.com/universities/london-school-economics-political-science-lse
     - system: the
-      rank: "47"
+      rank: '47'
       rankNumber: 47
       year: 2027
       source: https://www.timeshighereducation.com/world-university-rankings/london-school-economics-and-political-science

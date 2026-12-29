@@ -21,7 +21,7 @@ university:
   city: Dunedin
   rankings:
     - system: qs
-      rank: "198"
+      rank: '198'
       rankNumber: 198
       year: 2027
       source: https://www.topuniversities.com/world-university-rankings

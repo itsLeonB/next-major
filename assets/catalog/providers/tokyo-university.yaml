@@ -23,12 +23,12 @@ university:
   city: Tokyo
   rankings:
     - system: qs
-      rank: "39"
+      rank: '39'
       rankNumber: 39
       year: 2027
       source: https://www.topuniversities.com/universities/university-tokyo
     - system: the
-      rank: "27"
+      rank: '27'
       rankNumber: 27
       year: 2027
       source: https://www.timeshighereducation.com/world-university-rankings/university-tokyo

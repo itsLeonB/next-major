@@ -22,7 +22,7 @@ university:
   city: Pohang
   rankings:
     - system: qs
-      rank: "106"
+      rank: '106'
       rankNumber: 106
       year: 2027
       source: https://www.topuniversities.com/world-university-rankings

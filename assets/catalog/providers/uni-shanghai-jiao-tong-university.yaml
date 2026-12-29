@@ -23,12 +23,12 @@ university:
   city: Shanghai
   rankings:
     - system: qs
-      rank: "36"
+      rank: '36'
       rankNumber: 36
       year: 2027
       source: https://www.topuniversities.com/universities/shanghai-jiao-tong-university
     - system: the
-      rank: "39"
+      rank: '39'
       rankNumber: 39
       year: 2027
       source: https://www.timeshighereducation.com/world-university-rankings/shanghai-jiao-tong-university

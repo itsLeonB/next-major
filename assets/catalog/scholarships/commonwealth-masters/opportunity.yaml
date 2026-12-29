@@ -42,7 +42,10 @@ studyOptions:
         sources:
           - { url: *faq, checkedAt: 2026-11-14 }
           - { url: *universities, checkedAt: 2026-11-14 }
-          - &course { url: https://www.gla.ac.uk/postgraduate/taught/computingscience/, checkedAt: 2026-11-14 }
+          - &course {
+              url: https://www.gla.ac.uk/postgraduate/taught/computingscience/,
+              checkedAt: 2026-11-14,
+            }
       teachingLanguage:
         confidence: unknown
         gap: Glasgow lists English entry requirements, not the teaching language of an approved course.
@@ -81,5 +84,11 @@ studyOptions:
           It exceeds Glasgow’s £1,100–£1,700 monthly estimate, which gives no year or breakdown. Neither comparison proves coverage or a shortfall for all scholars.
         sources:
           - { url: *award, checkedAt: 2026-11-14 }
-          - { url: https://www.gla.ac.uk/myglasgow/registry/finance/usloans/costofliving202627/, checkedAt: 2026-11-14 }
-          - { url: https://www.gla.ac.uk/international/inyourcountry/internationalstudentsfaq/, checkedAt: 2026-11-14 }
+          - {
+              url: https://www.gla.ac.uk/myglasgow/registry/finance/usloans/costofliving202627/,
+              checkedAt: 2026-11-14,
+            }
+          - {
+              url: https://www.gla.ac.uk/international/inyourcountry/internationalstudentsfaq/,
+              checkedAt: 2026-11-14,
+            }

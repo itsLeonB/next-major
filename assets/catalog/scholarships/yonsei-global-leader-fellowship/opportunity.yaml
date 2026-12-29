@@ -28,7 +28,12 @@ studyOptions:
       year: 2025
       assumption: The 2025 guide supports the historical award amount and duration only. The later reform notice ends new selection and retains payments for earlier recipients.
       gap: No new selection confirmed. The undated scholarship table does not establish a current offer.
-      sources: [{ url: *guide, checkedAt: 2026-11-28 }, { url: *reform, checkedAt: 2026-11-28 }, { url: *table, checkedAt: 2026-11-28 }]
+      sources:
+        [
+          { url: *guide, checkedAt: 2026-11-28 },
+          { url: *reform, checkedAt: 2026-11-28 },
+          { url: *table, checkedAt: 2026-11-28 },
+        ]
     findings:
       degreeLevel:
         confidence: confirmed

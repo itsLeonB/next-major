@@ -28,7 +28,41 @@ sharedFindings:
   nationality:
     confidence: confirmed
     result: pass
-    countries: [benin, bolivia, burkinafaso, burundi, cambodia, cameroon, cuba, congokinshasa, ecuador, ethiopia, haiti, indonesia, cotedivoire, kenya, madagascar, mali, morocco, mozambique, nepal, niger, palestinianterritories, peru, philippines, guinea, rwanda, senegal, southafrica, tanzania, tunisia, uganda, vietnam, zimbabwe]
+    countries:
+      [
+        benin,
+        bolivia,
+        burkinafaso,
+        burundi,
+        cambodia,
+        cameroon,
+        cuba,
+        congokinshasa,
+        ecuador,
+        ethiopia,
+        haiti,
+        indonesia,
+        cotedivoire,
+        kenya,
+        madagascar,
+        mali,
+        morocco,
+        mozambique,
+        nepal,
+        niger,
+        palestinianterritories,
+        peru,
+        philippines,
+        guinea,
+        rwanda,
+        senegal,
+        southafrica,
+        tanzania,
+        tunisia,
+        uganda,
+        vietnam,
+        zimbabwe,
+      ]
     sources: *terms
   residence:
     confidence: unknown
@@ -58,7 +92,8 @@ studyOptions:
       subject:
         confidence: unknown
         gap: None of the eight listed master's titles clearly establishes technology coverage. Curricula were not fully checked. Cybersecurity is a six-month certificate, not an eligible master's Study Option.
-        sources: [{ url: *page, checkedAt: 2026-12-17 }, { url: *certificate, checkedAt: 2026-12-17 }]
+        sources:
+          [{ url: *page, checkedAt: 2026-12-17 }, { url: *certificate, checkedAt: 2026-12-17 }]
       teachingLanguage:
         confidence: unknown
         gap: Applicants must know the course language. English titles for economics and microfinance do not confirm an English-taught technology combination.

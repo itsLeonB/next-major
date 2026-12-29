@@ -20,7 +20,8 @@ levels: [S2, S3]
 funding: The undated TCU table and regulations amended 14 November 2025 support a full tuition and dormitory waiver plus NT$10,000 monthly for a master's student for one year. A tuition waiver alone can last two years. Current individual selection, tax treatment, vacation housing and other extra costs remain unconfirmed. The saved budget does not establish adequate living-cost coverage; it does not prove a shortfall for every recipient.
 eligibleUniversities: [uni-tzu-chi]
 eligibleUniversitiesComplete: true
-eligibleFields: [Eligible departments participating in the Biomedical Science All-English Credit Program]
+eligibleFields:
+  [Eligible departments participating in the Biomedical Science All-English Credit Program]
 applicationMethod: separate-application
 studyOptions:
   - id: biomedical-credit-masters

@@ -22,12 +22,12 @@ university:
   city: Shanghai
   rankings:
     - system: qs
-      rank: "146"
+      rank: '146'
       rankNumber: 146
       year: 2027
       source: https://www.topuniversities.com/world-university-rankings
     - system: the
-      rank: "124"
+      rank: '124'
       rankNumber: 124
       year: 2027
       source: https://www.timeshighereducation.com/world-university-rankings/tongji-university

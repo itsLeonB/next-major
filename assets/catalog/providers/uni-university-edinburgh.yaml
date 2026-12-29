@@ -23,7 +23,7 @@ university:
   city: Edinburgh
   rankings:
     - system: qs
-      rank: "35"
+      rank: '35'
       rankNumber: 35
       year: 2027
       source: https://www.topuniversities.com/universities/university-edinburgh

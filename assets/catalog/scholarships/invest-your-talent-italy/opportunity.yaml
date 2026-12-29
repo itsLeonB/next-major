@@ -7,7 +7,8 @@ website: &portal https://investyourtalentapplication.esteri.it/SITOIYT/EN/curren
 description: MAECI's separate work-study scholarship with ICE and Uni-Italia. The 2026–27 call covers listed English-taught master's and postgraduate courses with a compulsory internship in Italy. This is not the general MAECI Scholarship.
 funding: EUR 10,800 for nine months from October 2026, plus exemption from enrolment fees and university contributions. Regional tax, stamp duty, insurance, housing and travel remain the student's responsibility. Renewal has separate conditions; Full Funding is unverified.
 applicationMethod: separate-application
-eligibleFields: [Engineering and Advanced Technologies, Architecture and Design, Economics and Management]
+eligibleFields:
+  [Engineering and Advanced Technologies, Architecture and Design, Economics and Management]
 verification:
   status: confirmed
   sourceUrls: &official

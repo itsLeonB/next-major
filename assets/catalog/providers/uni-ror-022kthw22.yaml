@@ -22,7 +22,7 @@ university:
   city: Rochester
   rankings:
     - system: qs
-      rank: "251"
+      rank: '251'
       rankNumber: 251
       year: 2027
       source: https://www.topuniversities.com/world-university-rankings

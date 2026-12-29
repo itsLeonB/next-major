@@ -33,7 +33,8 @@ sharedFindings:
   degreeLevel: &scope
     confidence: confirmed
     result: pass
-    sources: &terms [{ url: *listing, checkedAt: 2026-12-03 }, { url: *poster, checkedAt: 2026-12-03 }]
+    sources:
+      &terms [{ url: *listing, checkedAt: 2026-12-03 }, { url: *poster, checkedAt: 2026-12-03 }]
   destinationCountry: *scope
   nationality:
     confidence: unknown

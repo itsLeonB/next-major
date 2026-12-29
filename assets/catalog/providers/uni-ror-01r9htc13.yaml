@@ -22,7 +22,7 @@ university:
   city: Brussels
   rankings:
     - system: qs
-      rank: "248"
+      rank: '248'
       rankNumber: 248
       year: 2027
       source: https://www.topuniversities.com/world-university-rankings

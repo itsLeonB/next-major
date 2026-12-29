@@ -72,7 +72,13 @@ studyOptions:
       attendance:
         confidence: assumed
         result: pass
-        steps: [{ name: 'Supervisor agreement, admission and international scholarship applications', presence: remote }]
+        steps:
+          [
+            {
+              name: 'Supervisor agreement, admission and international scholarship applications',
+              presence: remote,
+            },
+          ]
         assumption: Online admission and scholarship submission allow application from Indonesia without travel abroad.
         gap: Some offshore applicants must use an education agent, which may charge a fee. Confirm interview and supervisor arrangements.
         sources:

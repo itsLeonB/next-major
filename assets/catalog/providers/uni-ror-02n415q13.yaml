@@ -22,7 +22,7 @@ university:
   city: Perth
   rankings:
     - system: qs
-      rank: "189"
+      rank: '189'
       rankNumber: 189
       year: 2027
       source: https://www.topuniversities.com/world-university-rankings

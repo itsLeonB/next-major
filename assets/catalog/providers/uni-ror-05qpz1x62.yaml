@@ -22,7 +22,7 @@ university:
   city: Jena
   rankings:
     - system: the
-      rank: "217"
+      rank: '217'
       rankNumber: 217
       year: 2027
       source: https://www.timeshighereducation.com/world-university-rankings/friedrich-schiller-university-jena

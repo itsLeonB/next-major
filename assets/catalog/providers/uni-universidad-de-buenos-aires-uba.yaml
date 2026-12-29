@@ -22,7 +22,7 @@ university:
   city: Buenos Aires
   rankings:
     - system: qs
-      rank: "84"
+      rank: '84'
       rankNumber: 84
       year: 2027
       source: https://www.topuniversities.com/universities/universidad-de-buenos-aires-uba

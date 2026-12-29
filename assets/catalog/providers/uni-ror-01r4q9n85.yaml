@@ -22,7 +22,7 @@ university:
   city: Macao
   rankings:
     - system: qs
-      rank: "267"
+      rank: '267'
       rankNumber: 267
       year: 2027
       source: https://www.topuniversities.com/world-university-rankings

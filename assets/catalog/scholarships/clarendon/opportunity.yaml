@@ -40,9 +40,18 @@ studyOptions:
       assumption: Use the reported 2025–26 full-time grant as a guide, not a current offer.
       gap: Confirm the 2027–28 amount and payment dates with Oxford.
       sources: &budget
-        - &about { url: https://www.ox.ac.uk/admissions/graduate/fees-and-funding/funding/clarendon/about, checkedAt: 2026-11-12 }
-        - { url: https://www.scholarshipscentral.com/blog/clarendon-scholarship, checkedAt: 2026-11-27 }
-        - { url: https://www.wadham.ox.ac.uk/documents/1529/2627_Oxford_Financial_Assistance_Guidance_Notes_for_Students.pdf, checkedAt: 2026-11-27 }
+        - &about {
+            url: https://www.ox.ac.uk/admissions/graduate/fees-and-funding/funding/clarendon/about,
+            checkedAt: 2026-11-12,
+          }
+        - {
+            url: https://www.scholarshipscentral.com/blog/clarendon-scholarship,
+            checkedAt: 2026-11-27,
+          }
+        - {
+            url: https://www.wadham.ox.ac.uk/documents/1529/2627_Oxford_Financial_Assistance_Guidance_Notes_for_Students.pdf,
+            checkedAt: 2026-11-27,
+          }
     findings: &masters
       degreeLevel: &graduate
         confidence: confirmed

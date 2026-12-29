@@ -23,12 +23,12 @@ university:
   city: Durham
   rankings:
     - system: qs
-      rank: "70"
+      rank: '70'
       rankNumber: 70
       year: 2027
       source: https://www.topuniversities.com/universities/duke-university
     - system: the
-      rank: "32"
+      rank: '32'
       rankNumber: 32
       year: 2027
       source: https://www.timeshighereducation.com/world-university-rankings/duke-university

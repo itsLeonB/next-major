@@ -16,7 +16,13 @@ test('populated pre-date D1 Plans retain personal data and render unknown submis
   try {
     const baseline = join(path, 'baseline');
     await mkdir(baseline);
-    for (const file of ['0000_catalog-opportunity.sql', '0001_loud_mongu.sql', '0002_awesome_slipstream.sql', '0003_tiny_butterfly.sql']) await cp('drizzle/' + file, join(baseline, file));
+    for (const file of [
+      '0000_catalog-opportunity.sql',
+      '0001_loud_mongu.sql',
+      '0002_awesome_slipstream.sql',
+      '0003_tiny_butterfly.sql',
+    ])
+      await cp('drizzle/' + file, join(baseline, file));
     const config = JSON.parse(await readFile('wrangler.jsonc', 'utf8'));
     config.d1_databases[0].migrations_dir = baseline;
     const configPath = join(path, 'wrangler.json');
@@ -33,27 +39,69 @@ test('populated pre-date D1 Plans retain personal data and render unknown submis
       { owner: 'archived-owner', state: 'submitted', archived: 1 },
     ];
     for (const { owner, state, archived } of fixtures) {
-      await db.prepare('INSERT INTO plans (id, student_id, opportunity_id, last_source, logo_path, state, archived, created_at, checks, notes, notes_version) SELECT ?, ?, id, source, logo_path, ?, ?, ?, ?, ?, ? FROM catalog_opportunities WHERE id = ?')
-        .bind(owner, owner, state, archived, '2026-07-01', JSON.stringify({ eligibility: state !== 'saved', cv: false, academic: false, statement: false, reference: false }), 'Retained 日本語 ' + owner, 3, 'mext').run();
-      await db.prepare('INSERT INTO awards (student_id, key, points, created_at) VALUES (?, ?, ?, ?)').bind(owner, 'submit:mext', 50, '2026-07-01').run();
+      await db
+        .prepare(
+          'INSERT INTO plans (id, student_id, opportunity_id, last_source, logo_path, state, archived, created_at, checks, notes, notes_version) SELECT ?, ?, id, source, logo_path, ?, ?, ?, ?, ?, ? FROM catalog_opportunities WHERE id = ?',
+        )
+        .bind(
+          owner,
+          owner,
+          state,
+          archived,
+          '2026-07-01',
+          JSON.stringify({
+            eligibility: state !== 'saved',
+            cv: false,
+            academic: false,
+            statement: false,
+            reference: false,
+          }),
+          'Retained 日本語 ' + owner,
+          3,
+          'mext',
+        )
+        .run();
+      await db
+        .prepare('INSERT INTO awards (student_id, key, points, created_at) VALUES (?, ?, ?, ?)')
+        .bind(owner, 'submit:mext', 50, '2026-07-01')
+        .run();
     }
     const rows = async () => (await db.prepare('SELECT * FROM plans ORDER BY id').all()).results;
-    const awards = async () => (await db.prepare('SELECT * FROM awards ORDER BY student_id, key').all()).results;
+    const awards = async () =>
+      (await db.prepare('SELECT * FROM awards ORDER BY student_id, key').all()).results;
     const before = await rows();
     const earned = await awards();
     expect(before).toHaveLength(4);
     expect((await migrate()).exitCode).toBe(0);
     const after = await rows();
-    expect(after.map(({ target_date, submitted_at, private_version, ...row }) => row)).toEqual(before);
-    expect(after.every(row => row.target_date === '' && row.submitted_at === '' && row.private_version === 0)).toBe(true);
+    expect(after.map(({ target_date, submitted_at, private_version, ...row }) => row)).toEqual(
+      before,
+    );
+    expect(
+      after.every(
+        (row) => row.target_date === '' && row.submitted_at === '' && row.private_version === 0,
+      ),
+    ).toBe(true);
     expect(await awards()).toEqual(earned);
     expect((await migrate()).exitCode).toBe(0);
     expect(await rows()).toEqual(after);
     for (const { owner, state, archived } of fixtures) {
       const [plan] = await selectPlans(db, owner);
       expect(await selectPlans(db, owner)).toHaveLength(1);
-      expect(plan).toMatchObject({ id: owner, state, archived: Boolean(archived), notes: 'Retained 日本語 ' + owner, notesVersion: 3, targetDate: '', submittedAt: '', checks: { eligibility: state !== 'saved', cv: false } });
-      expect(await readProgress(db, owner)).toMatchObject({ xp: 50, submissionRecorded: state === 'submitted' && !archived });
+      expect(plan).toMatchObject({
+        id: owner,
+        state,
+        archived: Boolean(archived),
+        notes: 'Retained 日本語 ' + owner,
+        notesVersion: 3,
+        targetDate: '',
+        submittedAt: '',
+        checks: { eligibility: state !== 'saved', cv: false },
+      });
+      expect(await readProgress(db, owner)).toMatchObject({
+        xp: 50,
+        submissionRecorded: state === 'submitted' && !archived,
+      });
       if (state === 'submitted') {
         // PlanCard and SubmissionBanner both use this production display boundary.
         expect(displayPlanDate(plan.submittedAt)).toBe('Not set');
@@ -61,5 +109,7 @@ test('populated pre-date D1 Plans retain personal data and render unknown submis
     }
     expect(await rows()).toEqual(after);
     expect(await awards()).toEqual(earned);
-  } finally { await disposeD1(proxy, path); }
+  } finally {
+    await disposeD1(proxy, path);
+  }
 }, 60_000);

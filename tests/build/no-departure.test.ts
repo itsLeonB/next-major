@@ -14,12 +14,20 @@ test('departure evidence stays with the applicable Route and cannot overstate pe
     await buildCatalog(source, output);
     const index = Bun.file(join(output, 'v1/discovery.json'));
     const published = await index.text();
-    const { card } = await Bun.file(join(output, 'v1', JSON.parse(published).version, 'mobility-award.json')).json();
-    expect(card.catalog.sharedFindings.noDeparture).toMatchObject({ terms: 'explicit', sources: [{ url: 'https://college.example/stay', checkedAt: '2025-03-01' }] });
+    const { card } = await Bun.file(
+      join(output, 'v1', JSON.parse(published).version, 'mobility-award.json'),
+    ).json();
+    expect(card.catalog.sharedFindings.noDeparture).toMatchObject({
+      terms: 'explicit',
+      sources: [{ url: 'https://college.example/stay', checkedAt: '2025-03-01' }],
+    });
     expect(card.catalog.studyOptions).toMatchObject([
       { routeId: 'campus' },
       { routeId: 'partner', findings: { noDeparture: { terms: 'deferred', result: 'fail' } } },
-      { routeId: 'regional', findings: { noDeparture: { terms: 'checked-silence', confidence: 'assumed' } } },
+      {
+        routeId: 'regional',
+        findings: { noDeparture: { terms: 'checked-silence', confidence: 'assumed' } },
+      },
       { routeId: 'exchange', findings: { noDeparture: { confidence: 'conflicting' } } },
       { routeId: 'local', findings: { noDeparture: { confidence: 'unknown' } } },
     ]);
@@ -30,5 +38,7 @@ test('departure evidence stays with the applicable Route and cannot overstate pe
       await expect(buildCatalog(source, output)).rejects.toThrow();
       expect(await index.text()).toBe(published);
     }
-  } finally { await rm(root, { recursive: true, force: true }); }
+  } finally {
+    await rm(root, { recursive: true, force: true });
+  }
 });

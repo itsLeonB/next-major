@@ -46,7 +46,10 @@ studyOptions:
         gap: Verify a government-funded MPhil place in the department.
         sources:
           - { url: *handbook, checkedAt: 2026-12-09 }
-          - { url: https://www.cityu.edu.hk/pg/research-degree-programmes/research-areas, checkedAt: 2026-12-09 }
+          - {
+              url: https://www.cityu.edu.hk/pg/research-degree-programmes/research-areas,
+              checkedAt: 2026-12-09,
+            }
       teachingLanguage:
         result: pass
         confidence: assumed
@@ -97,10 +100,19 @@ studyOptions:
         gap: Confirm rent and net pay. At HKD 15,000 monthly rent in the MBA guide, costs exceed the stipend by HKD 55,392. That guide does not specify room type.
         sources:
           - { url: *department, checkedAt: 2026-12-09 }
-          - { url: https://www.ds.cityu.edu.hk/programmes/postgraduate-programmes/phd-programme-data-science, checkedAt: 2026-12-09 }
+          - {
+              url: https://www.ds.cityu.edu.hk/programmes/postgraduate-programmes/phd-programme-data-science,
+              checkedAt: 2026-12-09,
+            }
           - { url: https://youhousehk.com/schools/en/cityu, checkedAt: 2026-12-09 }
-          - { url: https://mba.cb.cityu.edu.hk/admissions/information-for-non-local-applicants, checkedAt: 2026-12-09 }
-          - { url: https://www.cityu.edu.hk/sro/StudentHousing/mos/RPG_new_faq_2026.pdf, checkedAt: 2026-12-09 }
+          - {
+              url: https://mba.cb.cityu.edu.hk/admissions/information-for-non-local-applicants,
+              checkedAt: 2026-12-09,
+            }
+          - {
+              url: https://www.cityu.edu.hk/sro/StudentHousing/mos/RPG_new_faq_2026.pdf,
+              checkedAt: 2026-12-09,
+            }
         assessment:
           place: CityUHK, Hong Kong
           period: 12 months using the 2025/26 stipend and 2026/27 cost estimates

@@ -22,7 +22,7 @@ university:
   city: Exeter
   rankings:
     - system: qs
-      rank: "136"
+      rank: '136'
       rankNumber: 136
       year: 2027
       source: https://www.topuniversities.com/world-university-rankings

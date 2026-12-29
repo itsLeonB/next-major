@@ -21,7 +21,7 @@ university:
   city: Singapore
   rankings:
     - system: qs
-      rank: "266"
+      rank: '266'
       rankNumber: 266
       year: 2027
       source: https://www.topuniversities.com/world-university-rankings

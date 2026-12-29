@@ -23,12 +23,12 @@ university:
   city: Seoul
   rankings:
     - system: qs
-      rank: "38"
+      rank: '38'
       rankNumber: 38
       year: 2027
       source: https://www.topuniversities.com/universities/seoul-national-university
     - system: the
-      rank: "56"
+      rank: '56'
       rankNumber: 56
       year: 2027
       source: https://www.timeshighereducation.com/world-university-rankings/seoul-national-university

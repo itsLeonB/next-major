@@ -22,7 +22,7 @@ university:
   city: Sendai
   rankings:
     - system: qs
-      rank: "102"
+      rank: '102'
       rankNumber: 102
       year: 2027
       source: https://www.topuniversities.com/world-university-rankings

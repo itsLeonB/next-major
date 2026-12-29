@@ -12,5 +12,13 @@ verification:
   lastCheckedAt: 2026-11-26
 funding: Only the EMJM offer pays EUR 1,400 monthly for up to 24 months with participation waiver and insurance. Separate EDISS and tuition-only awards are not this offer.
 eligibility: The scholarship page identifies 2027–29 and August 2027. The application page gives 16 November 2026 to 12 January 2027 at 15:00 Helsinki time, but its round label says sixth intake 2026–28. The FAQ also has stale or inconsistent labels. No application window is assigned until the consortium resolves this scope gap. Do not use disputed self-funded deadlines for this scholarship.
-documents: [Relevant bachelor’s degree and transcript, Accepted English test, Passport or accepted ID, EDISS CV and evidence, Two academic references, Motivation video]
+documents:
+  [
+    Relevant bachelor’s degree and transcript,
+    Accepted English test,
+    Passport or accepted ID,
+    EDISS CV and evidence,
+    Two academic references,
+    Motivation video,
+  ]
 selectionProcess: Competitive consortium selection; second-year placement can differ from the student’s first choice. Previous EMJM awards and concurrent EU funding restrict eligibility.

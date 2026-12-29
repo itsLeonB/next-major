@@ -22,7 +22,7 @@ university:
   city: Vienna
   rankings:
     - system: qs
-      rank: "239"
+      rank: '239'
       rankNumber: 239
       year: 2027
       source: https://www.topuniversities.com/world-university-rankings

@@ -56,7 +56,19 @@ studyOptions:
         gap: Check that the English option applies at master’s level and whether the department requires Chinese.
         sources: *notice
       nationality:
-        countries: [pakistan, bangladesh, nigeria, yemen, ethiopia, afghanistan, indonesia, turkmenistan, tanzania, russia]
+        countries:
+          [
+            pakistan,
+            bangladesh,
+            nigeria,
+            yemen,
+            ethiopia,
+            afghanistan,
+            indonesia,
+            turkmenistan,
+            tanzania,
+            russia,
+          ]
         result: pass
         confidence: confirmed
         sources: *notice
@@ -136,7 +148,10 @@ studyOptions:
         confidence: unknown
         gap: The CSC manual requires departure from China within a prescribed period, not necessarily return home. It gives no period in this clause. Confirm whether it governs PKU Type B and whether a change of status affects this duty.
         sources:
-          - { url: https://cwc.sisu.edu.cn/__local/2/D5/08/2822E65D0D2093F49A609C3D531_E6A9FE2E_96826.pdf, checkedAt: 2026-11-29 }
+          - {
+              url: https://cwc.sisu.edu.cn/__local/2/D5/08/2822E65D0D2093F49A609C3D531_E6A9FE2E_96826.pdf,
+              checkedAt: 2026-11-29,
+            }
           - { url: *pku, checkedAt: 2026-11-29 }
   - id: indonesia-embassy-masters
     roundId: indonesia-2027

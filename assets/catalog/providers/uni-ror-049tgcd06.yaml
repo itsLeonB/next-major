@@ -21,7 +21,7 @@ university:
   city: New Delhi
   rankings:
     - system: qs
-      rank: "118"
+      rank: '118'
       rankNumber: 118
       year: 2027
       source: https://www.topuniversities.com/world-university-rankings

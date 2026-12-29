@@ -22,12 +22,12 @@ university:
   city: Suwon
   rankings:
     - system: qs
-      rank: "108"
+      rank: '108'
       rankNumber: 108
       year: 2027
       source: https://www.topuniversities.com/world-university-rankings
     - system: the
-      rank: "68"
+      rank: '68'
       rankNumber: 68
       year: 2027
       source: https://www.timeshighereducation.com/world-university-rankings/sungkyunkwan-university-skku

@@ -22,12 +22,12 @@ university:
   city: Kongens Lyngby
   rankings:
     - system: qs
-      rank: "105"
+      rank: '105'
       rankNumber: 105
       year: 2027
       source: https://www.topuniversities.com/world-university-rankings
     - system: the
-      rank: "110"
+      rank: '110'
       rankNumber: 110
       year: 2027
       source: https://www.timeshighereducation.com/world-university-rankings/technical-university-denmark

@@ -47,11 +47,16 @@ test('publishes Provider rules and Route exceptions but rejects unknown intervie
     const { version } = await Bun.file(join(output, 'v1/discovery.json')).json();
     const { card } = await Bun.file(join(output, 'v1', version, 'bridge-award.json')).json();
     expect(card.catalog.sharedFindings.nationality.countries).toEqual(['indonesia', 'malaysia']);
-    expect(card.catalog.studyOptions).toContainEqual(expect.objectContaining({
-      routeId: 'local', findings: { nationality: expect.objectContaining({ countries: ['japan'] }) },
-    }));
+    expect(card.catalog.studyOptions).toContainEqual(
+      expect.objectContaining({
+        routeId: 'local',
+        findings: { nationality: expect.objectContaining({ countries: ['japan'] }) },
+      }),
+    );
     const file = Bun.file(join(source, 'scholarships/bridge-award/opportunity.yaml'));
     await Bun.write(file, (await file.text()).replace('presence: [japan]', 'presence: [unknown]'));
     await expect(buildCatalog(source, output)).rejects.toThrow();
-  } finally { await rm(root, { recursive: true, force: true }); }
+  } finally {
+    await rm(root, { recursive: true, force: true });
+  }
 });

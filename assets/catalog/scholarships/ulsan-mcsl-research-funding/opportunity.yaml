@@ -77,5 +77,8 @@ studyOptions:
         sources:
           - { url: *lab, checkedAt: 2026-12-18 }
           - { url: *guide, checkedAt: 2026-12-18 }
-          - { url: https://international.ulsan.ac.kr/international/395?action=view&no=279596, checkedAt: 2026-12-18 }
+          - {
+              url: https://international.ulsan.ac.kr/international/395?action=view&no=279596,
+              checkedAt: 2026-12-18,
+            }
           - { url: https://www.studyinkorea.go.kr/eng/life/livingExpense.do, checkedAt: 2026-12-18 }

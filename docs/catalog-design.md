@@ -4,13 +4,13 @@ This design describes the target, not the current implementation. See the [gloss
 
 ## Records and relationships
 
-| Record | Content and rules |
-| --- | --- |
-| Provider | Require a name and official website. Logo, country and description are optional. |
-| University | A Provider with institutional details such as location and rankings. Visitors can discover it without any listed admissions. |
-| Opportunity | Require a name, primary Provider, country information, description and at least one source URL. Allow additional Providers. Keep the official website and other stable details here. |
-| Admission Opportunity | Follow the University’s actual admissions processes. Separate undergraduate and graduate admissions if the University does. Link the Degree Programs that use each process. |
-| Degree Program | Record the course once with its Universities, degree level, fields, teaching languages and study locations. Link it from each applicable scholarship. |
+| Record                  | Content and rules                                                                                                                                                                                                      |
+| ----------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Provider                | Require a name and official website. Logo, country and description are optional.                                                                                                                                       |
+| University              | A Provider with institutional details such as location and rankings. Visitors can discover it without any listed admissions.                                                                                           |
+| Opportunity             | Require a name, primary Provider, country information, description and at least one source URL. Allow additional Providers. Keep the official website and other stable details here.                                   |
+| Admission Opportunity   | Follow the University’s actual admissions processes. Separate undergraduate and graduate admissions if the University does. Link the Degree Programs that use each process.                                            |
+| Degree Program          | Record the course once with its Universities, degree level, fields, teaching languages and study locations. Link it from each applicable scholarship.                                                                  |
 | Scholarship Opportunity | Separate scholarships that accept independent applications, even if one Provider offers both. Record how Students qualify for consideration: separate application, automatic through admission, nomination or unknown. |
 
 Keep study destinations separate from the Provider’s country and eligible nationalities. A scholarship can cover several countries or allow study abroad. Link eligible Universities and related Admission Opportunities when known. An incomplete list must not imply that other Universities are ineligible.
@@ -52,10 +52,10 @@ Track sources and Verification Status independently for each Provider, Degree Pr
 
 For each filter criterion, record the finding, its evidence and whether the evidence confirms it or supports an assumption. Mark gaps as unknown and unresolved disagreements as conflicting. Never infer a criterion’s confidence from the record’s Verification Status. For example, official rules can confirm tuition coverage while living costs remain unknown.
 
-| Status | Review and display rule |
-| --- | --- |
-| `confirmed` | Official sources support the record’s facts. Link the evidence. |
-| `unconfirmed` | A reputable secondary source can support a proposal. Cite it and show a warning if published. This does not waive the rule for creating Rounds. |
+| Status        | Review and display rule                                                                                                                                                                  |
+| ------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `confirmed`   | Official sources support the record’s facts. Link the evidence.                                                                                                                          |
+| `unconfirmed` | A reputable secondary source can support a proposal. Cite it and show a warning if published. This does not waive the rule for creating Rounds.                                          |
 | `conflicting` | Flag disagreements between official sources for human review. Cite both and retain the previous value, if any, with a warning. Never derive Application Status from a disputed deadline. |
 
 Update `lastCheckedAt` after every research attempt, even when nothing changes. Update `lastVerifiedAt` only when official evidence confirms the record. Show status, source links and dates to visitors. Distinguish a check from successful verification. Age alone never changes Verification Status.

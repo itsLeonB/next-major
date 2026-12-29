@@ -22,12 +22,12 @@ university:
   city: Cerdanyola del Vallès
   rankings:
     - system: qs
-      rank: "211"
+      rank: '211'
       rankNumber: 211
       year: 2027
       source: https://www.topuniversities.com/world-university-rankings
     - system: the
-      rank: "175"
+      rank: '175'
       rankNumber: 175
       year: 2027
       source: https://www.timeshighereducation.com/world-university-rankings/universitat-autonoma-de-barcelona-uab

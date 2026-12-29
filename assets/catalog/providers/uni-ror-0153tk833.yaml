@@ -22,12 +22,12 @@ university:
   city: Charlottesville
   rankings:
     - system: qs
-      rank: "268"
+      rank: '268'
       rankNumber: 268
       year: 2027
       source: https://www.topuniversities.com/world-university-rankings
     - system: the
-      rank: "179"
+      rank: '179'
       rankNumber: 179
       year: 2027
       source: https://www.timeshighereducation.com/world-university-rankings/university-virginia-main-campus

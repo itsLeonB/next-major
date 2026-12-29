@@ -29,24 +29,28 @@ export const test = base.extend<{ accounts: Accounts; studentA: string }>({
         email,
         async track() {
           const id = await page.evaluate(() => window.Clerk.client?.signUp.id);
-          if (!id || (await clerkOperation('getSignup', signUps.get(id))).emailAddress !== email) throw Error('Missing Clerk signup attempt');
+          if (!id || (await clerkOperation('getSignup', signUps.get(id))).emailAddress !== email)
+            throw Error('Missing Clerk signup attempt');
           attempt = id;
         },
       },
     });
     // Resolve the recorded attempt even if the page closed after submitting the code.
     let signupFailure: Error | undefined;
-    const signup = attempt && await signUps.get(attempt).catch(error => {
-      signupFailure = clerkFailure('getSignup', error);
-      return null;
-    });
+    const signup =
+      attempt &&
+      (await signUps.get(attempt).catch((error) => {
+        signupFailure = clerkFailure('getSignup', error);
+        return null;
+      }));
     const signupId = signup && signupUserId(signup, email);
     if (signupId) accounts.owned.add(signupId);
     await accounts.cleanup().catch((error: Error) => {
       if (signupFailure) throw Error(`${error.message}: ${signupFailure.message}`);
       throw error;
     });
-    if (attempt && !signupId) throw Error([cleanupError, signupFailure?.message].filter(Boolean).join(': '));
+    if (attempt && !signupId)
+      throw Error([cleanupError, signupFailure?.message].filter(Boolean).join(': '));
   },
   studentA: async ({ accounts }, use) => use(await accounts.create()),
 });

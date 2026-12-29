@@ -23,7 +23,7 @@ university:
   city: New York City
   rankings:
     - system: qs
-      rank: "58"
+      rank: '58'
       rankNumber: 58
       year: 2027
       source: https://www.topuniversities.com/universities/new-york-university-nyu

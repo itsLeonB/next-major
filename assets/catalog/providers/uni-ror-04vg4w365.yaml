@@ -21,7 +21,7 @@ university:
   city: Loughborough
   rankings:
     - system: qs
-      rank: "203"
+      rank: '203'
       rankNumber: 203
       year: 2027
       source: https://www.topuniversities.com/world-university-rankings

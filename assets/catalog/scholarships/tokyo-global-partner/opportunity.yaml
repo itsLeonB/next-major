@@ -20,13 +20,13 @@ eligibleUniversities: [uni-tokyo-metropolitan]
 eligibleUniversitiesComplete: true
 applicationMethod: separate-application
 eligibleFields:
-  - "TMU field list, not intake-specific — Humanities: Sociology; Social Anthropology; Social Welfare; Psychology; Clinical Psychology; Pedagogy; Language Sciences; Japanese Language Education; Philosophy (Philosophy, Classical Studies); History; Studies of Culture and Representation; Intercultural Studies of Japanese and Asia (Japanese, Chinese); Intercultural Studies of European and American (English, German, French)"
-  - "TMU field list, not intake-specific — Law and Politics: Law; Politics; Law School"
-  - "TMU field list, not intake-specific — Management: Business Administration; Economics; Finance"
-  - "TMU field list, not intake-specific — Science: Mathematical Sciences; Physics; Chemistry; Biological Sciences"
-  - "TMU field list, not intake-specific — Urban Environmental Sciences: Geography; Civil and Environmental Engineering; Architecture and Building Engineering; Applied Chemistry for Environment; Tourism Science; Urban Science and Policy"
-  - "TMU field list, not intake-specific — Systems Design: Computer Science; Electrical Engineering and Computer Science; Mechanical Systems Engineering; Aeronautics and Astronautics; Industrial Art"
-  - "TMU field list, not intake-specific — Human Health Sciences: Nursing Sciences; Physical Therapy; Occupational Therapy; Radiological Sciences; Frontier Health Sciences; Health Promotion Sciences"
+  - 'TMU field list, not intake-specific — Humanities: Sociology; Social Anthropology; Social Welfare; Psychology; Clinical Psychology; Pedagogy; Language Sciences; Japanese Language Education; Philosophy (Philosophy, Classical Studies); History; Studies of Culture and Representation; Intercultural Studies of Japanese and Asia (Japanese, Chinese); Intercultural Studies of European and American (English, German, French)'
+  - 'TMU field list, not intake-specific — Law and Politics: Law; Politics; Law School'
+  - 'TMU field list, not intake-specific — Management: Business Administration; Economics; Finance'
+  - 'TMU field list, not intake-specific — Science: Mathematical Sciences; Physics; Chemistry; Biological Sciences'
+  - 'TMU field list, not intake-specific — Urban Environmental Sciences: Geography; Civil and Environmental Engineering; Architecture and Building Engineering; Applied Chemistry for Environment; Tourism Science; Urban Science and Policy'
+  - 'TMU field list, not intake-specific — Systems Design: Computer Science; Electrical Engineering and Computer Science; Mechanical Systems Engineering; Aeronautics and Astronautics; Industrial Art'
+  - 'TMU field list, not intake-specific — Human Health Sciences: Nursing Sciences; Physical Therapy; Occupational Therapy; Radiological Sciences; Frontier Health Sciences; Health Promotion Sciences'
 studyOptions:
   - id: systems-design-masters
     degreeLevel: S2
@@ -51,7 +51,13 @@ studyOptions:
       teachingLanguage:
         confidence: unknown
         gap: Confirm a funded laboratory that offers the full degree in English.
-        sources: [{ url: https://www.tmu.ac.jp/english/education/english-taught_degree_programs.html, checkedAt: 2026-12-08 }]
+        sources:
+          [
+            {
+              url: https://www.tmu.ac.jp/english/education/english-taught_degree_programs.html,
+              checkedAt: 2026-12-08,
+            },
+          ]
       nationality: { countries: [indonesia], result: pass, confidence: confirmed, sources: *rules }
       residence:
         confidence: unknown
@@ -81,7 +87,10 @@ studyOptions:
         gap: Confirm actual rent, deductions, other required costs and budget approval. Housing referrals do not guarantee a room.
         sources:
           - { url: *general, checkedAt: 2026-12-08 }
-          - { url: https://www.studyinjapan.go.jp/en/assets/pdf/basic_guide_2026_english.pdf, checkedAt: 2026-11-27 }
+          - {
+              url: https://www.studyinjapan.go.jp/en/assets/pdf/basic_guide_2026_english.pdf,
+              checkedAt: 2026-11-27,
+            }
           - { url: https://www.studyinjapan.go.jp/en/life/cost-of-living/, checkedAt: 2026-11-27 }
         assessment:
           place: Tokyo, Japan

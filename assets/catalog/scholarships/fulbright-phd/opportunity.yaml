@@ -20,8 +20,8 @@ verification:
     - field: funding
       previousValue: Doctoral study support within grant duration and conditions
       claims:
-        - { sourceUrl: *call, value: "Up to USD 50,000 per year for three years" }
-        - { sourceUrl: *faq, value: "Up to USD 43,000 per year for three years" }
+        - { sourceUrl: *call, value: 'Up to USD 50,000 per year for three years' }
+        - { sourceUrl: *faq, value: 'Up to USD 43,000 per year for three years' }
   lastCheckedAt: 2026-12-03
 levels:
   - S3

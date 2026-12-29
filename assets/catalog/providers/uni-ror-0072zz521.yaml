@@ -21,7 +21,7 @@ university:
   city: Amherst Center
   rankings:
     - system: qs
-      rank: "260"
+      rank: '260'
       rankNumber: 260
       year: 2027
       source: https://www.topuniversities.com/world-university-rankings

@@ -27,7 +27,10 @@ sharedFindings:
     sources:
       - { url: *study, checkedAt: 2026-11-28 }
       - { url: *faq, checkedAt: 2026-11-28 }
-      - { url: https://www.studyinkorea.go.kr/ko/search/universityInfo.do?tab=univ-basic-info&univCd=100082, checkedAt: 2026-11-28 }
+      - {
+          url: https://www.studyinkorea.go.kr/ko/search/universityInfo.do?tab=univ-basic-info&univCd=100082,
+          checkedAt: 2026-11-28,
+        }
   degreeLevel: *scope
   nationality:
     countries: [indonesia]
@@ -93,7 +96,10 @@ studyOptions:
         gap: Check required courses for the intended semester.
         sources:
           - { url: *faq, checkedAt: 2026-11-28 }
-          - { url: https://www.studyinkorea.go.kr/ko/search/universityInfo.do?tab=univ-basic-info&univCd=100082, checkedAt: 2026-11-28 }
+          - {
+              url: https://www.studyinkorea.go.kr/ko/search/universityInfo.do?tab=univ-basic-info&univCd=100082,
+              checkedAt: 2026-11-28,
+            }
       fullFunding:
         result: fail
         confidence: confirmed
@@ -111,10 +117,22 @@ studyOptions:
           limits: This monthly estimate excludes unknown taxes and the one-time fee. Even all conditional allowances fall below the low USAC estimate with GIST rent substituted once, before taxes, utilities and entry fees. With the reported 2024 research average (KRW 10,286,982 annually), monthly support reaches about 1,217,249 before deductions against 670,100–1,131,740. The 2025 guide lists total monthly minimums of KRW 600,000 and 700,000 for years one and two, not extra payments. Their current scope is unknown. Neither the reported average nor the higher 2025 general incentive guarantees individual support. This is not a proven shortfall for every student.
         sources:
           - { url: *award, checkedAt: 2026-11-28 }
-          - { url: https://www.gist.ac.kr/kr/html/sub05/050209.html?file_id=80594&mode=D&no=220776, checkedAt: 2026-11-28 }
-          - { url: https://usac.edu/study-abroad-programs/korea/gwangju/budget-sheet/2026-27/yearlong/8245, checkedAt: 2026-11-28 }
-          - { url: https://transforme.id/checklist-lengkap-pendaftaran-gist-2026-dokumen-yang-harus-kamu-siapkan/, checkedAt: 2026-11-28 }
-          - { url: https://www.koicascholarship.com/wp-content/uploads/2025/04/AdmissionGuide.pdf, checkedAt: 2026-11-28 }
+          - {
+              url: https://www.gist.ac.kr/kr/html/sub05/050209.html?file_id=80594&mode=D&no=220776,
+              checkedAt: 2026-11-28,
+            }
+          - {
+              url: https://usac.edu/study-abroad-programs/korea/gwangju/budget-sheet/2026-27/yearlong/8245,
+              checkedAt: 2026-11-28,
+            }
+          - {
+              url: https://transforme.id/checklist-lengkap-pendaftaran-gist-2026-dokumen-yang-harus-kamu-siapkan/,
+              checkedAt: 2026-11-28,
+            }
+          - {
+              url: https://www.koicascholarship.com/wp-content/uploads/2025/04/AdmissionGuide.pdf,
+              checkedAt: 2026-11-28,
+            }
           - { url: https://webzine.gist.ac.kr/2026_vol40_en/page13.html, checkedAt: 2026-11-28 }
   - id: international-doctoral
     degreeLevel: S3

@@ -22,7 +22,7 @@ university:
   city: Liverpool
   rankings:
     - system: qs
-      rank: "139"
+      rank: '139'
       rankNumber: 139
       year: 2027
       source: https://www.topuniversities.com/world-university-rankings

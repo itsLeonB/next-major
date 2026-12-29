@@ -23,7 +23,7 @@ university:
   city: Dhahran
   rankings:
     - system: qs
-      rank: "63"
+      rank: '63'
       rankNumber: 63
       year: 2027
       source: https://www.topuniversities.com/universities/kfupm

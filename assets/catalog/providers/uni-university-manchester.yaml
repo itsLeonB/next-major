@@ -28,7 +28,7 @@ university:
       year: 2027
       source: https://www.topuniversities.com/universities/university-manchester
     - system: the
-      rank: "60"
+      rank: '60'
       rankNumber: 60
       year: 2027
       source: https://www.timeshighereducation.com/world-university-rankings/university-manchester

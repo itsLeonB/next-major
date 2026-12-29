@@ -23,12 +23,12 @@ university:
   city: Paris
   rankings:
     - system: qs
-      rank: "34"
+      rank: '34'
       rankNumber: 34
       year: 2027
       source: https://www.topuniversities.com/universities/universite-psl
     - system: the
-      rank: "57"
+      rank: '57'
       rankNumber: 57
       year: 2027
       source: https://www.timeshighereducation.com/world-university-rankings/paris-sciences-et-lettres-psl-research-university-paris

@@ -20,5 +20,11 @@ applicationWindow:
 studyIntake: '2027'
 funding: CHF 13,500 per semester from autumn 2027, plus tuition waiver for three or four regular semesters; approximately 60 awards for 2027/28.
 eligibility: First November application window only; the April Swiss-degree window cannot carry an ESOP application. Top-10% bachelor’s self-assessment, course admission and C1 in the teaching language apply. No completed master’s degree or current ETH master’s enrolment; MAS excluded. The saved source states 30 November at 23:59 CET; this record retains its prior date-only window.
-documents: [Master’s application documents, Thesis pre-proposal of at most 500 words excluding references, Two professor references, Scholarship motivation]
+documents:
+  [
+    Master’s application documents,
+    Thesis pre-proposal of at most 500 words excluding references,
+    Two professor references,
+    Scholarship motivation,
+  ]
 selectionProcess: Programme Admissions Committee review and Rector decision, with a possible phone or video interview in February and decisions by the end of March 2027. A CHF 150 admission application fee applies per programme; up to two programmes can be submitted. Admission does not guarantee ESOP.

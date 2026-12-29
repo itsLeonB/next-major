@@ -23,12 +23,12 @@ university:
   city: Paris
   rankings:
     - system: qs
-      rank: "76"
+      rank: '76'
       rankNumber: 76
       year: 2027
       source: https://www.topuniversities.com/universities/universite-paris-saclay
     - system: the
-      rank: "78"
+      rank: '78'
       rankNumber: 78
       year: 2027
       source: https://www.timeshighereducation.com/world-university-rankings/universite-paris-saclay

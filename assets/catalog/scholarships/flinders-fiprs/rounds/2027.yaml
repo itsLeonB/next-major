@@ -15,5 +15,13 @@ applicationWindow:
   closes: 2026-06-18
 eligibility: The 2027 round lists top 11–15% academic ranking or higher, a research thesis or project report marked at least 85% or equivalent, publication evidence and supervisor agreement among shortlist requirements. English test evidence must remain valid until 31 March 2027. All admission and award exclusions still apply. Dates use Australian Central Standard Time; no exact cutoff hour is established here. The next round is unknown.
 funding: AUD 36,061 tax-free annual stipend at the 2026 rate and full international tuition; the 2027 stipend is unknown.
-documents: [Written supervisor agreement, Admission application or valid offer, Academic transcripts and research thesis or project evidence, English evidence, Publication evidence, Separate international research scholarship application]
+documents:
+  [
+    Written supervisor agreement,
+    Admission application or valid offer,
+    Academic transcripts and research thesis or project evidence,
+    English evidence,
+    Publication evidence,
+    Separate international research scholarship application,
+  ]
 selectionProcess: Academic merit and research potential. One international research scholarship application considers RTP and FIPRS separately; it does not combine their funding. Applicants without publications are unlikely to be competitive.

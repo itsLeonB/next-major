@@ -73,11 +73,26 @@ studyOptions:
         gap: Rooms cost EUR 252–337 and can take one to two semesters. Check advance rent, deposit, interim housing and taxes. Higher rent can remove the margin.
         sources:
           - { url: *call, checkedAt: 2026-12-15 }
-          - { url: https://www.uni-saarland.de/en/study/programmes/master/informatics.html, checkedAt: 2026-12-15 }
-          - { url: https://www.uni-saarland.de/en/global/welcome-center/preparing/financing/cost-of-living.html, checkedAt: 2026-12-15 }
-          - { url: https://www.stw-saarland.de/en/living/guckelsberg-dormitory/, checkedAt: 2026-12-15 }
-          - { url: https://www.uni-saarland.de/en/study/organisation/fees/semester-fee.html, checkedAt: 2026-12-15 }
-          - { url: https://www.uni-saarland.de/en/global/welcome-center/accommodation/dormitories-studierendenwerk.html, checkedAt: 2026-12-15 }
+          - {
+              url: https://www.uni-saarland.de/en/study/programmes/master/informatics.html,
+              checkedAt: 2026-12-15,
+            }
+          - {
+              url: https://www.uni-saarland.de/en/global/welcome-center/preparing/financing/cost-of-living.html,
+              checkedAt: 2026-12-15,
+            }
+          - {
+              url: https://www.stw-saarland.de/en/living/guckelsberg-dormitory/,
+              checkedAt: 2026-12-15,
+            }
+          - {
+              url: https://www.uni-saarland.de/en/study/organisation/fees/semester-fee.html,
+              checkedAt: 2026-12-15,
+            }
+          - {
+              url: https://www.uni-saarland.de/en/global/welcome-center/accommodation/dormitories-studierendenwerk.html,
+              checkedAt: 2026-12-15,
+            }
         assessment:
           place: Saarbrücken
           period: Six months at the summer 2027 semester fee, not a confirmed intake

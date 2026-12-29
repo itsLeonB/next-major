@@ -23,12 +23,12 @@ university:
   city: Toronto
   rankings:
     - system: qs
-      rank: "32"
+      rank: '32'
       rankNumber: 32
       year: 2027
       source: https://www.topuniversities.com/universities/university-toronto
     - system: the
-      rank: "22"
+      rank: '22'
       rankNumber: 22
       year: 2027
       source: https://www.timeshighereducation.com/world-university-rankings/university-toronto

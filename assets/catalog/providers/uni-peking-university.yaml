@@ -23,12 +23,12 @@ university:
   city: Beijing
   rankings:
     - system: qs
-      rank: "13"
+      rank: '13'
       rankNumber: 13
       year: 2027
       source: https://www.topuniversities.com/universities/peking-university
     - system: the
-      rank: "13"
+      rank: '13'
       rankNumber: 13
       year: 2027
       source: https://www.timeshighereducation.com/world-university-rankings/peking-university

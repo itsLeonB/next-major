@@ -23,7 +23,7 @@ university:
   city: Durham
   rankings:
     - system: qs
-      rank: "85"
+      rank: '85'
       rankNumber: 85
       year: 2027
       source: https://www.topuniversities.com/universities/durham-university

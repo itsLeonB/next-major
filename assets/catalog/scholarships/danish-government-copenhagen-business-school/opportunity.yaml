@@ -84,4 +84,9 @@ studyOptions:
           housing: 4000
           livingExcludingHousing: 5550
           limits: The University of Copenhagen estimates EUR 1,280–1,800 including rent. At an illustrative DKK 7.46 per euro, even the rounded low end of DKK 9,550 exceeds gross pay by DKK 1,550. Allocate DKK 4,000 of that total to a low-end shared room and the balance to other costs. Tuition is net of waiver. This estimate excludes tax and extra fees. Actual costs and tax vary.
-        sources: [{ url: *award, checkedAt: 2026-11-25 }, { url: *cost, checkedAt: 2026-11-25 }, { url: *rent, checkedAt: 2026-11-25 }]
+        sources:
+          [
+            { url: *award, checkedAt: 2026-11-25 },
+            { url: *cost, checkedAt: 2026-11-25 },
+            { url: *rent, checkedAt: 2026-11-25 },
+          ]

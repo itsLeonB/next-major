@@ -1,5 +1,8 @@
 name: April 2027 scholarship entrance examination
-officialExistenceSources: [&terms https://www.toyo.ac.jp/assets/gs/hakusan/1_Application_Guidelines_Top_Leading_Students_Scholarship_0910revised.pdf]
+officialExistenceSources:
+  [
+    &terms https://www.toyo.ac.jp/assets/gs/hakusan/1_Application_Guidelines_Top_Leading_Students_Scholarship_0910revised.pdf,
+  ]
 studyIntake: 2027-04
 applicationWindow:
   opens: { date: 2026-09-28, timeZone: Asia/Tokyo }

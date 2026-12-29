@@ -23,7 +23,7 @@ university:
   city: Austin
   rankings:
     - system: qs
-      rank: "72"
+      rank: '72'
       rankNumber: 72
       year: 2027
       source: https://www.topuniversities.com/universities/university-texas-austin

@@ -6,7 +6,8 @@ destinationsComplete: true
 eligibleUniversities: [ntu-university]
 eligibleUniversitiesComplete: true
 eligibleFields: [Full-time Nanyang MBA]
-eligibleNationalities: [brunei, cambodia, indonesia, laos, malaysia, myanmarburma, philippines, thailand, vietnam]
+eligibleNationalities:
+  [brunei, cambodia, indonesia, laos, malaysia, myanmarburma, philippines, thailand, vietnam]
 website: &award https://www.ntu.edu.sg/business/admissions/graduate-studies/nanyang-mba/admissions/scholarships
 description: >-
   For ASEAN nationals except Singaporeans; Singapore Permanent Residents cannot apply.
@@ -44,7 +45,18 @@ studyOptions:
       nationality:
         confidence: confirmed
         result: pass
-        countries: [brunei, cambodia, indonesia, laos, malaysia, myanmarburma, philippines, thailand, vietnam]
+        countries:
+          [
+            brunei,
+            cambodia,
+            indonesia,
+            laos,
+            malaysia,
+            myanmarburma,
+            philippines,
+            thailand,
+            vietnam,
+          ]
         sources: *terms
       fullFunding:
         confidence: unknown

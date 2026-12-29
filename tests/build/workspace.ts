@@ -9,7 +9,15 @@ export async function withBuildWorkspace(run: (root: string) => Promise<void>) {
   const cleanup = () => rmSync(root, { recursive: true, force: true });
   process.once('exit', cleanup);
   try {
-    for (const path of ['src', 'assets', 'scripts', 'package.json', 'tsconfig.json', 'vite.config.ts', 'wrangler.jsonc']) {
+    for (const path of [
+      'src',
+      'assets',
+      'scripts',
+      'package.json',
+      'tsconfig.json',
+      'vite.config.ts',
+      'wrangler.jsonc',
+    ]) {
       await cp(path, join(root, path), { recursive: true });
     }
     // Link read-only packages, not node_modules itself: Vite writes caches beside them.

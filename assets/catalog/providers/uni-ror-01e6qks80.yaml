@@ -21,7 +21,7 @@ university:
   city: Halifax
   rankings:
     - system: qs
-      rank: "298"
+      rank: '298'
       rankNumber: 298
       year: 2027
       source: https://www.topuniversities.com/world-university-rankings

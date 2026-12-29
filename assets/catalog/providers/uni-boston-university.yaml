@@ -23,12 +23,12 @@ university:
   city: Boston
   rankings:
     - system: qs
-      rank: "94"
+      rank: '94'
       rankNumber: 94
       year: 2027
       source: https://www.topuniversities.com/universities/boston-university
     - system: the
-      rank: "86"
+      rank: '86'
       rankNumber: 86
       year: 2027
       source: https://www.timeshighereducation.com/world-university-rankings/boston-university

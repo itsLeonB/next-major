@@ -16,10 +16,7 @@
       "height": 600,
       "bytes": 47168,
       "sha256": "6b381882a696b396b62d9b9b2811dd922bf3b23e09c90bb5f5298dc3984d3c7b",
-      "alphaExtrema": [
-        0,
-        255
-      ]
+      "alphaExtrema": [0, 255]
     },
     {
       "key": "calendar",
@@ -31,10 +28,7 @@
       "height": 600,
       "bytes": 44058,
       "sha256": "e457aae2669d4895e30a4a8eded0fe7901a39c17f5b9e878e02a5ae48993d1a6",
-      "alphaExtrema": [
-        0,
-        255
-      ]
+      "alphaExtrema": [0, 255]
     },
     {
       "key": "plans",
@@ -46,10 +40,7 @@
       "height": 600,
       "bytes": 44888,
       "sha256": "6f2b6bb9b9790ea80d46825f4c1c22b6de52711a99db67bbca9930171f32d0ff",
-      "alphaExtrema": [
-        0,
-        255
-      ]
+      "alphaExtrema": [0, 255]
     },
     {
       "key": "support",
@@ -61,10 +52,7 @@
       "height": 600,
       "bytes": 42078,
       "sha256": "503b9b60138ba404fc8092b58350c2e4a82af54dad272701351f9bf124dacb4d",
-      "alphaExtrema": [
-        0,
-        255
-      ]
+      "alphaExtrema": [0, 255]
     },
     {
       "key": "account",
@@ -76,10 +64,7 @@
       "height": 600,
       "bytes": 42636,
       "sha256": "4a4e2403841013e5ab23cc4133cf880e2edce1f3577ddc45247f00d19d678c35",
-      "alphaExtrema": [
-        0,
-        255
-      ]
+      "alphaExtrema": [0, 255]
     }
   ]
 }

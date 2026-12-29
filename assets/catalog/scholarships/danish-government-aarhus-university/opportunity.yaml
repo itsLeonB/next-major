@@ -62,7 +62,8 @@ studyOptions:
         steps: [{ name: Online admission application, presence: remote }]
         assumption: The application process shows no requirement to attend in person.
         gap: Confirm any course-specific steps and later permit appointments separately.
-        sources: [{ url: *award, checkedAt: 2026-11-25 }, { url: *admission, checkedAt: 2026-11-25 }]
+        sources:
+          [{ url: *award, checkedAt: 2026-11-25 }, { url: *admission, checkedAt: 2026-11-25 }]
       noDeparture:
         confidence: assumed
         result: pass
@@ -73,4 +74,9 @@ studyOptions:
       fullFunding:
         confidence: unknown
         gap: A waiver alone leaves living costs unpaid. Aarhus estimates EUR 1,000 monthly and warns the grant may fall short. Check the waiver share, net grant and paid months.
-        sources: [{ url: *award, checkedAt: 2026-11-25 }, { url: *payment, checkedAt: 2026-11-25 }, { url: *cost, checkedAt: 2026-11-25 }]
+        sources:
+          [
+            { url: *award, checkedAt: 2026-11-25 },
+            { url: *payment, checkedAt: 2026-11-25 },
+            { url: *cost, checkedAt: 2026-11-25 },
+          ]

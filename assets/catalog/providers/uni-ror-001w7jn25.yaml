@@ -22,7 +22,7 @@ university:
   city: Berlin
   rankings:
     - system: the
-      rank: "94"
+      rank: '94'
       rankNumber: 94
       year: 2027
       source: https://www.timeshighereducation.com/world-university-rankings/charite-universitatsmedizin-berlin

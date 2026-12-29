@@ -22,12 +22,12 @@ university:
   city: Davis
   rankings:
     - system: qs
-      rank: "137"
+      rank: '137'
       rankNumber: 137
       year: 2027
       source: https://www.topuniversities.com/world-university-rankings
     - system: the
-      rank: "65"
+      rank: '65'
       rankNumber: 65
       year: 2027
       source: https://www.timeshighereducation.com/world-university-rankings/university-california-davis

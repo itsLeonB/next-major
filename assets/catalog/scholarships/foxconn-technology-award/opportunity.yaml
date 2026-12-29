@@ -14,7 +14,7 @@ verification:
   lastCheckedAt: 2026-12-08
 studyOptions:
   - id: masters-2026
-    roundId: "2026"
+    roundId: '2026'
     degreeLevel: S2
     destinationCountry: taiwan
     sourceUrl: *call
@@ -39,7 +39,7 @@ studyOptions:
         gap: The prizes reward research. No degree cost comparison is available.
         sources: *terms
   - id: doctoral-2026
-    roundId: "2026"
+    roundId: '2026'
     degreeLevel: S3
     destinationCountry: taiwan
     sourceUrl: *call

@@ -22,7 +22,7 @@ university:
   city: Newcastle upon Tyne
   rankings:
     - system: qs
-      rank: "149"
+      rank: '149'
       rankNumber: 149
       year: 2027
       source: https://www.topuniversities.com/world-university-rankings

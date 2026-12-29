@@ -21,7 +21,7 @@ university:
   city: Bangkok
   rankings:
     - system: qs
-      rank: "212"
+      rank: '212'
       rankNumber: 212
       year: 2027
       source: https://www.topuniversities.com/world-university-rankings

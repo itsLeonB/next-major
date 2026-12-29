@@ -22,7 +22,7 @@ university:
   city: Graz
   rankings:
     - system: the
-      rank: "221"
+      rank: '221'
       rankNumber: 221
       year: 2027
       source: https://www.timeshighereducation.com/world-university-rankings/medical-university-graz

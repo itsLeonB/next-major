@@ -22,12 +22,12 @@ university:
   city: Harbin
   rankings:
     - system: qs
-      rank: "190"
+      rank: '190'
       rankNumber: 190
       year: 2027
       source: https://www.topuniversities.com/world-university-rankings
     - system: the
-      rank: "96"
+      rank: '96'
       rankNumber: 96
       year: 2027
       source: https://www.timeshighereducation.com/world-university-rankings/harbin-institute-technology

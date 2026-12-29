@@ -4,7 +4,7 @@ officialExistenceSources: &sources
   - https://ord.nycu.edu.tw/ord/ch/app/news/view?id=1568&module=headnews&serno=5e94214b-efa8-4556-95e2-89ab4144286b
 milestones:
   - name: Civil Engineering paper submission deadline
-    date: { date: 2026-10-07, time: "12:00", timeZone: Asia/Taipei }
+    date: { date: 2026-10-07, time: '12:00', timeZone: Asia/Taipei }
   - name: University submission deadline
     date: 2026-10-14
 eligibility: Eligible research results during NYCU enrolment. The call covers 2026 results and expressly permits acceptance or publication dates for its 2026 journal-paper transition. Online completion without the required signed paper submission is not accepted. The two deadlines are different review stages, not competing dates.

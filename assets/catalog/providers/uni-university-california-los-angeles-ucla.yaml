@@ -23,12 +23,12 @@ university:
   city: Los Angeles
   rankings:
     - system: qs
-      rank: "49"
+      rank: '49'
       rankNumber: 49
       year: 2027
       source: https://www.topuniversities.com/universities/university-california-los-angeles-ucla
     - system: the
-      rank: "20"
+      rank: '20'
       rankNumber: 20
       year: 2027
       source: https://www.timeshighereducation.com/world-university-rankings/university-california-los-angeles

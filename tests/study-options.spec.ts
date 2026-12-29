@@ -50,7 +50,10 @@ test('one course must offer the selected language at the selected campus', async
   await apply.click();
   await expect(award).toContainText('MSc Computing');
   await expect(award).toContainText('Computer Science · English · Kenya');
-  await expect(award.getByRole('link', { name: 'Study terms' })).toHaveAttribute('href', 'https://study.example/award');
+  await expect(award.getByRole('link', { name: 'Study terms' })).toHaveAttribute(
+    'href',
+    'https://study.example/award',
+  );
   await page.reload();
   await catalogReady(page);
   await open.click();
@@ -72,7 +75,9 @@ test('one course must offer the selected language at the selected campus', async
   await expect(page.getByRole('status')).toHaveText('0 opportunities');
 });
 
-test('a group rule covers a region search but not a named course or specific subject', async ({ page }) => {
+test('a group rule covers a region search but not a named course or specific subject', async ({
+  page,
+}) => {
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto('/explore?type=scholarship');
   await catalogReady(page);

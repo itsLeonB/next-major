@@ -22,7 +22,7 @@ university:
   city: Freiburg im Breisgau
   rankings:
     - system: qs
-      rank: "245"
+      rank: '245'
       rankNumber: 245
       year: 2027
       source: https://www.topuniversities.com/world-university-rankings

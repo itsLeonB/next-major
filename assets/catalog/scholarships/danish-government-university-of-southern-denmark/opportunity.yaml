@@ -32,9 +32,25 @@ studyOptions:
         sources: &terms [{ url: *award, checkedAt: 2026-11-25 }]
       destinationCountry: *study
       nationality: { confidence: confirmed, result: pass, countries: [indonesia], sources: *terms }
-      attendance: { confidence: unknown, gap: SDU describes an online interview. Check the other admission steps., sources: *terms }
-      noDeparture: { confidence: unknown, gap: Check the complete award terms for a departure rule., sources: *terms }
+      attendance:
+        {
+          confidence: unknown,
+          gap: SDU describes an online interview. Check the other admission steps.,
+          sources: *terms,
+        }
+      noDeparture:
+        {
+          confidence: unknown,
+          gap: Check the complete award terms for a departure rule.,
+          sources: *terms,
+        }
       fullFunding:
         confidence: unknown
         gap: Archived SDU terms give DKK 3,000 gross monthly in 2023. ICCD reports DKK 6,090 for 2025. Neither confirms current support. A Sønderborg example totals DKK 5,500 monthly including DKK 2,500 rent. The later figure leaves DKK 590 before tax and omitted costs only if that grant applies. Check fees and the waiver share.
-        sources: [{ url: *award, checkedAt: 2026-11-25 }, { url: *archive, checkedAt: 2026-11-25 }, { url: *listing, checkedAt: 2026-11-25 }, { url: *cost, checkedAt: 2026-11-25 }]
+        sources:
+          [
+            { url: *award, checkedAt: 2026-11-25 },
+            { url: *archive, checkedAt: 2026-11-25 },
+            { url: *listing, checkedAt: 2026-11-25 },
+            { url: *cost, checkedAt: 2026-11-25 },
+          ]

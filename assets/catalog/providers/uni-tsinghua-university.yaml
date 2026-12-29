@@ -23,12 +23,12 @@ university:
   city: Beijing
   rankings:
     - system: qs
-      rank: "14"
+      rank: '14'
       rankNumber: 14
       year: 2027
       source: https://www.topuniversities.com/universities/tsinghua-university
     - system: the
-      rank: "11"
+      rank: '11'
       rankNumber: 11
       year: 2027
       source: https://www.timeshighereducation.com/world-university-rankings/tsinghua-university

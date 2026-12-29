@@ -38,7 +38,10 @@ studyOptions:
         confidence: confirmed
         sources:
           - { url: *list, checkedAt: 2026-11-24 }
-          - &hft { url: https://www.hft-stuttgart.com/geomatics/master-photogrammetry-and-geoinformatics, checkedAt: 2026-11-24 }
+          - &hft {
+              url: https://www.hft-stuttgart.com/geomatics/master-photogrammetry-and-geoinformatics,
+              checkedAt: 2026-11-24,
+            }
       destinationCountry: *listed
       subject: *listed
       teachingLanguage: *listed
@@ -50,7 +53,10 @@ studyOptions:
         gap: Confirm Indonesia on the list for 2027–28.
         sources:
           - { url: *indonesia, checkedAt: 2026-11-24 }
-          - { url: https://static.daad.de/media/daad_de/pdfs_nicht_barrierefrei/in-deutschland-studieren-forschen-lehren/dac_laenderliste_epos.pdf, checkedAt: 2026-11-24 }
+          - {
+              url: https://static.daad.de/media/daad_de/pdfs_nicht_barrierefrei/in-deutschland-studieren-forschen-lehren/dac_laenderliste_epos.pdf,
+              checkedAt: 2026-11-24,
+            }
       residence:
         confidence: unknown
         rule: No German residence required. More than 15 months of residence in Germany at the deadline rules out an application.
@@ -74,7 +80,10 @@ studyOptions:
         gap: Check any additional attendance requirements with HFT.
         sources:
           - *hft
-          - &faq { url: https://static.daad.de/media/daad_de/pdfs_nicht_barrierefrei/in-deutschland-studieren-forschen-lehren/epos_faq_en.pdf, checkedAt: 2026-11-24 }
+          - &faq {
+              url: https://static.daad.de/media/daad_de/pdfs_nicht_barrierefrei/in-deutschland-studieren-forschen-lehren/epos_faq_en.pdf,
+              checkedAt: 2026-11-24,
+            }
       noDeparture:
         terms: checked-silence
         result: pass
@@ -93,8 +102,14 @@ studyOptions:
           - { url: *call, checkedAt: 2026-11-24 }
           - *faq
           - *hft
-          - { url: https://www.hft-stuttgart.com/studies/international/incoming, checkedAt: 2026-11-24 }
-          - { url: https://www.uni-stuttgart.de/en/study/new-in-stuttgart/finances/international/, checkedAt: 2026-11-24 }
+          - {
+              url: https://www.hft-stuttgart.com/studies/international/incoming,
+              checkedAt: 2026-11-24,
+            }
+          - {
+              url: https://www.uni-stuttgart.de/en/study/new-in-stuttgart/finances/international/,
+              checkedAt: 2026-11-24,
+            }
         assessment:
           place: HFT Stuttgart, MSc Photogrammetry and Geoinformatics
           period: First six months of the 18-month course at costs checked in November 2026

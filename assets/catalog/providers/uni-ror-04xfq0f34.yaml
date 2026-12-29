@@ -22,12 +22,12 @@ university:
   city: Aachen
   rankings:
     - system: qs
-      rank: "104"
+      rank: '104'
       rankNumber: 104
       year: 2027
       source: https://www.topuniversities.com/world-university-rankings
     - system: the
-      rank: "90"
+      rank: '90'
       rankNumber: 90
       year: 2027
       source: https://www.timeshighereducation.com/world-university-rankings/rwth-aachen-university

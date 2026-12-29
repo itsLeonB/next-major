@@ -22,12 +22,12 @@ university:
   city: Beijing
   rankings:
     - system: qs
-      rank: "243"
+      rank: '243'
       rankNumber: 243
       year: 2027
       source: https://www.topuniversities.com/world-university-rankings
     - system: the
-      rank: "234"
+      rank: '234'
       rankNumber: 234
       year: 2027
       source: https://www.timeshighereducation.com/world-university-rankings/beijing-institute-technology

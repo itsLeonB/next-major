@@ -20,8 +20,14 @@ verification:
   lastCheckedAt: 2026-11-23
   lastVerifiedAt: 2026-11-23
 sharedFindings:
-  degreeLevel: { result: pass, confidence: confirmed, sources: [{ url: *lab, checkedAt: 2026-11-23 }, { url: *guide, checkedAt: 2026-11-23 }] }
-  destinationCountry: { result: pass, confidence: confirmed, sources: [{ url: *guide, checkedAt: 2026-11-23 }] }
+  degreeLevel:
+    {
+      result: pass,
+      confidence: confirmed,
+      sources: [{ url: *lab, checkedAt: 2026-11-23 }, { url: *guide, checkedAt: 2026-11-23 }],
+    }
+  destinationCountry:
+    { result: pass, confidence: confirmed, sources: [{ url: *guide, checkedAt: 2026-11-23 }] }
   nationality:
     countries: [indonesia]
     result: pass
@@ -42,7 +48,11 @@ sharedFindings:
   attendance:
     result: pass
     confidence: assumed
-    steps: [{ name: Lab contact and online application with documents by post, presence: remote }, { name: Department evaluation or interview, presence: remote }]
+    steps:
+      [
+        { name: Lab contact and online application with documents by post, presence: remote },
+        { name: Department evaluation or interview, presence: remote },
+      ]
     assumption: Lab contact, online submission and posted documents can start in Indonesia. Remote evaluation is assumed for this route, not confirmed by the lab.
     gap: The guide permits online or offline interviews or written evaluation by department. Confirm that all required steps can occur from Indonesia; do not treat remote attendance as guaranteed.
     sources: [{ url: *lab, checkedAt: 2026-11-23 }, { url: *guide, checkedAt: 2026-11-23 }]
@@ -52,7 +62,12 @@ sharedFindings:
     confidence: assumed
     assumption: No general TA/RA return-home condition was found in the reviewed lab page, support policy and admissions guide.
     gap: Check the individual project and advisor terms. External fellowships and immigration or work rights have separate rules.
-    sources: [{ url: *lab, checkedAt: 2026-11-23 }, { url: *policy, checkedAt: 2026-11-23 }, { url: *guide, checkedAt: 2026-11-23 }]
+    sources:
+      [
+        { url: *lab, checkedAt: 2026-11-23 },
+        { url: *policy, checkedAt: 2026-11-23 },
+        { url: *guide, checkedAt: 2026-11-23 },
+      ]
 studyOptions:
   - id: aim-masters-2026-terms
     degreeLevel: S2
@@ -66,9 +81,16 @@ studyOptions:
       gap: No later AIM award or intake terms are confirmed. The general admissions second round closed on 11 September 2026; this is not an AIM scholarship deadline or Round.
       sources: [{ url: *policy, checkedAt: 2026-11-23 }, { url: *guide, checkedAt: 2026-11-23 }]
     findings:
-      subject: { result: pass, confidence: confirmed, sources: [{ url: *lab, checkedAt: 2026-11-23 }] }
-      teachingLanguage: { result: pass, confidence: confirmed, sources: [{ url: *lab, checkedAt: 2026-11-23 }] }
+      subject:
+        { result: pass, confidence: confirmed, sources: [{ url: *lab, checkedAt: 2026-11-23 }] }
+      teachingLanguage:
+        { result: pass, confidence: confirmed, sources: [{ url: *lab, checkedAt: 2026-11-23 }] }
       fullFunding:
         confidence: unknown
         gap: General 2026 master's support is KRW 884,000 tuition plus KRW 966,000 living allowance monthly, but actual AIM payments, duration and the treatment of dormitory fees are not confirmed. The guide lists annual tuition KRW 10,608,000, unmarried dormitory KRW 2,246,000, matriculation KRW 898,000 and insurance costs, but no complete same-period ordinary-living budget was established for this offer. General coverage does not confirm Full Funding for a two-year AIM MS. Do not double-count rent or combine awards.
-        sources: [{ url: *lab, checkedAt: 2026-11-23 }, { url: *policy, checkedAt: 2026-11-23 }, { url: *guide, checkedAt: 2026-11-23 }]
+        sources:
+          [
+            { url: *lab, checkedAt: 2026-11-23 },
+            { url: *policy, checkedAt: 2026-11-23 },
+            { url: *guide, checkedAt: 2026-11-23 },
+          ]

@@ -2,7 +2,16 @@ name: CTCI Foundation Research Scholarship for Overseas Students
 primaryProvider: ctci-foundation
 levels: [S2, S3]
 destinations: [taiwan]
-eligibleUniversities: [uni-national-taiwan-university-ntu, uni-ror-00zdnkx70, uni-ror-01b8kcc49, uni-ror-00se2k293, uni-national-central-taiwan, uni-ntust, uni-taipei-tech]
+eligibleUniversities:
+  [
+    uni-national-taiwan-university-ntu,
+    uni-ror-00zdnkx70,
+    uni-ror-01b8kcc49,
+    uni-ror-00se2k293,
+    uni-national-central-taiwan,
+    uni-ntust,
+    uni-taipei-tech,
+  ]
 eligibleUniversitiesComplete: false
 website: &award https://www.ctci.org.tw/8831/8838/talent_en/ctci-scholarship_en/46623/46787/
 description: Overseas master’s and doctoral students must already study in one of 109 designated science and engineering departments or institutes at eight universities in Taiwan. Departments nominate students through their universities. The Foundation encourages work in Taiwan after graduation.

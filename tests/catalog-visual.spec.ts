@@ -8,13 +8,20 @@ async function box(locator: Locator) {
 }
 
 // Keep both sides of every former shell, artwork, control and height breakpoint.
-const viewports = [320, 359, 360, 361, 390, 480, 481, 500, 540, 541, 760, 761, 1000, 1001, 1120, 1121, 1440]
-  .map(width => ({ width, height: width === 1440 ? 900 : 844 }));
-viewports.push(...[
-  { width: 390, height: 420 }, { width: 390, height: 421 },
-  { width: 844, height: 390 }, { width: 844, height: 480 }, { width: 844, height: 481 },
-  { width: 1440, height: 640 }, { width: 1440, height: 641 },
-]);
+const viewports = [
+  320, 359, 360, 361, 390, 480, 481, 500, 540, 541, 760, 761, 1000, 1001, 1120, 1121, 1440,
+].map((width) => ({ width, height: width === 1440 ? 900 : 844 }));
+viewports.push(
+  ...[
+    { width: 390, height: 420 },
+    { width: 390, height: 421 },
+    { width: 844, height: 390 },
+    { width: 844, height: 480 },
+    { width: 844, height: 481 },
+    { width: 1440, height: 640 },
+    { width: 1440, height: 641 },
+  ],
+);
 for (const viewport of viewports) {
   const { width, height } = viewport;
   for (const lang of ['en']) {
@@ -23,10 +30,16 @@ for (const viewport of viewports) {
       await page.emulateMedia({ reducedMotion: 'reduce' });
       await page.clock.setFixedTime(new Date('2026-07-01T05:00:00Z'));
       await page.goto('/explore?lang=' + lang);
-      await expect(page.getByRole('heading', { name: 'ADB–Japan Scholarship Program', exact: true })).toBeVisible();
+      await expect(
+        page.getByRole('heading', { name: 'ADB–Japan Scholarship Program', exact: true }),
+      ).toBeVisible();
       await page.evaluate(async () => {
         await document.fonts.ready;
-        await Promise.all(Array.from(document.images).filter(image => image.getBoundingClientRect().top < innerHeight).map(image => image.decode()));
+        await Promise.all(
+          Array.from(document.images)
+            .filter((image) => image.getBoundingClientRect().top < innerHeight)
+            .map((image) => image.decode()),
+        );
       });
 
       const mobile = width <= 760;
@@ -52,24 +65,43 @@ for (const viewport of viewports) {
       const brand = page.locator('.topbar-brand');
       if (mobile) {
         await expect(brand).toBeVisible();
-        await expect(brand).toHaveCSS('font-size', width <= 360 ? '16.5px' : compact ? '21px' : '23px');
+        await expect(brand).toHaveCSS(
+          'font-size',
+          width <= 360 ? '16.5px' : compact ? '21px' : '23px',
+        );
         expect((await box(brand)).x).toBe(10 + 1 + (width <= 360 ? 8 : 10));
       } else await expect(brand).toBeHidden();
 
       const sidebar = page.locator('.sidebar');
       const sidebarBox = await box(sidebar);
       await expect(sidebar).toHaveCSS('position', 'fixed');
-      expect(sidebarBox).toEqual(mobile
-        ? { x: 10, y: height - 82, width: width - 20, height: 72 }
-        : { x: 12, y: 12, width: rail - 24, height: height - 24 });
+      expect(sidebarBox).toEqual(
+        mobile
+          ? { x: 10, y: height - 82, width: width - 20, height: 72 }
+          : { x: 12, y: 12, width: rail - 24, height: height - 24 },
+      );
       const nav = page.locator('.nav-list');
       await expect(nav).toHaveCSS('display', mobile ? 'grid' : 'flex');
       const navItem = nav.getByRole('link').first();
       await expect(navItem).toHaveCSS('font-size', mobile ? '11px' : '15px');
       await expect(navItem).toHaveCSS('flex-direction', mobile ? 'column' : 'row');
       expect((await box(navItem)).height).toBeGreaterThanOrEqual(44);
-      await expect(sidebar).toHaveCSS('gap', mobile ? '28px' : height <= 480 ? '8px' : height <= 640 ? '14px' : width <= 1000 ? '24px' : '28px');
-      await expect(page.locator('.sidebar-bottom')).toHaveCSS('display', mobile ? 'none' : height <= 480 ? 'grid' : 'flex');
+      await expect(sidebar).toHaveCSS(
+        'gap',
+        mobile
+          ? '28px'
+          : height <= 480
+            ? '8px'
+            : height <= 640
+              ? '14px'
+              : width <= 1000
+                ? '24px'
+                : '28px',
+      );
+      await expect(page.locator('.sidebar-bottom')).toHaveCSS(
+        'display',
+        mobile ? 'none' : height <= 480 ? 'grid' : 'flex',
+      );
 
       const header = main.locator('section').first();
       const headerBox = await box(header);
@@ -84,30 +116,42 @@ for (const viewport of viewports) {
       const heading = page.getByRole('heading', { level: 1 });
       await expect(heading).toHaveText('Explore opportunities');
       await expect(heading).toHaveCSS('font-weight', '700');
-      expect(parseFloat(await heading.evaluate(element => getComputedStyle(element).fontSize))).toBeCloseTo(width <= 360 ? 22 : Math.max(24, Math.min(32, width * .025)), 1);
+      expect(
+        parseFloat(await heading.evaluate((element) => getComputedStyle(element).fontSize)),
+      ).toBeCloseTo(width <= 360 ? 22 : Math.max(24, Math.min(32, width * 0.025)), 1);
       const description = header.locator('p').first();
       await expect(description).toHaveCSS('font-size', compact ? '15px' : '16px');
-      expect((await box(description)).y).toBeGreaterThanOrEqual((await box(heading)).y + (await box(heading)).height);
+      expect((await box(description)).y).toBeGreaterThanOrEqual(
+        (await box(heading)).y + (await box(heading)).height,
+      );
       const context = header.locator('strong').first().locator('..').locator('..');
       await expect(context).toHaveCSS('flex-wrap', 'wrap');
       await expect(context).toHaveCSS('font-size', mobile ? '13px' : '14px');
       const destination = page.getByRole('button', { name: 'Destinations', exact: true });
       expect((await box(destination)).height).toBeGreaterThanOrEqual(44);
-      if (compact) expect((await box(destination)).width).toBeCloseTo(headerBox.width - 2 * (padding + 1), 1);
+      if (compact)
+        expect((await box(destination)).width).toBeCloseTo(headerBox.width - 2 * (padding + 1), 1);
 
       const mascot = page.locator('img[src="/assets/majo-v12/explore.webp"]').first();
       const mascotBox = await box(mascot);
-      expect(mascotBox.width).toBe(width <= 360 ? 70 : compact ? 82 : mobile ? 118 : width <= 1120 ? 130 : 144);
+      expect(mascotBox.width).toBe(
+        width <= 360 ? 70 : compact ? 82 : mobile ? 118 : width <= 1120 ? 130 : 144,
+      );
       expect(mascotBox.height).toBe(width <= 360 ? 86 : compact ? 94 : mascotBox.width);
-      expect(mascotBox.x).toBeGreaterThanOrEqual((await box(heading)).x + (await box(heading)).width);
+      expect(mascotBox.x).toBeGreaterThanOrEqual(
+        (await box(heading)).x + (await box(heading)).width,
+      );
       await expect(mascot).toHaveCSS('object-fit', 'contain');
       const landscape = header.locator('img[src="/assets/journey-hero-v14.webp"]');
       await expect(landscape).toHaveCSS('object-fit', 'cover');
       await expect(landscape).toHaveCSS('object-position', compact ? '82% 50%' : '85% 52%');
       await expect(landscape).toHaveCSS('opacity', compact ? '0.3' : '0.48');
-      await expect(landscape).toHaveCSS('mask-image', compact
-        ? 'linear-gradient(rgb(0, 0, 0), rgba(0, 0, 0, 0) 88%)'
-        : 'linear-gradient(90deg, rgba(0, 0, 0, 0) 35%, rgb(0, 0, 0) 86%)');
+      await expect(landscape).toHaveCSS(
+        'mask-image',
+        compact
+          ? 'linear-gradient(rgb(0, 0, 0), rgba(0, 0, 0, 0) 88%)'
+          : 'linear-gradient(90deg, rgba(0, 0, 0, 0) 35%, rgb(0, 0, 0) 86%)',
+      );
 
       const toolbar = page.getByRole('region', { name: 'Search and filters' });
       const toolbarBox = await box(toolbar);
@@ -144,11 +188,13 @@ for (const viewport of viewports) {
       expect(groupBox.x).toBe(headerBox.x);
       if (compact) expect(groupBox.width).toBe(headerBox.width);
       const buttonPadding = width <= 360 ? 6 : width <= 480 ? 8 : 12;
-      const intrinsic = [44.20, 107.16, 98.59, 97.92].map(size => size - 2 * (12 - buttonPadding));
+      const intrinsic = [44.2, 107.16, 98.59, 97.92].map((size) => size - 2 * (12 - buttonPadding));
       // University wraps only when the four labels, gaps and insets cannot fit.
       const wraps = headerBox.width < intrinsic.reduce((sum, item) => sum + item, 22);
       const firstRow = wraps ? 3 : 4;
-      const naturalWidth = intrinsic.slice(0, firstRow).reduce((sum, item) => sum + item, 10 + 4 * (firstRow - 1));
+      const naturalWidth = intrinsic
+        .slice(0, firstRow)
+        .reduce((sum, item) => sum + item, 10 + 4 * (firstRow - 1));
       const growth = compact ? (headerBox.width - naturalWidth) / firstRow : 0;
       expect(groupBox.height).toBe(wraps ? 102 : 54);
       for (let index = 0; index < labels.length; index++) {
@@ -156,8 +202,12 @@ for (const viewport of viewports) {
         await expect(button).toHaveAccessibleName(labels[index]);
         const bounds = await box(button);
         const secondRow = index === firstRow;
-        expect(bounds.width).toBeCloseTo(secondRow ? headerBox.width - 10 : intrinsic[index] + growth, 1);
-        if (index === firstRow - 1 || secondRow) expect(groupBox.x + groupBox.width - bounds.x - bounds.width).toBeCloseTo(5, 1);
+        expect(bounds.width).toBeCloseTo(
+          secondRow ? headerBox.width - 10 : intrinsic[index] + growth,
+          1,
+        );
+        if (index === firstRow - 1 || secondRow)
+          expect(groupBox.x + groupBox.width - bounds.x - bounds.width).toBeCloseTo(5, 1);
         expect(bounds.height).toBe(44);
         expect(bounds.y).toBe(groupBox.y + 5 + (secondRow ? 48 : 0));
         await expect(button).toHaveCSS('padding-left', `${buttonPadding}px`);

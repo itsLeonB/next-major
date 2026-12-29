@@ -28,7 +28,7 @@ university:
       year: 2027
       source: https://www.topuniversities.com/universities/columbia-university
     - system: the
-      rank: "19"
+      rank: '19'
       rankNumber: 19
       year: 2027
       source: https://www.timeshighereducation.com/world-university-rankings/columbia-university

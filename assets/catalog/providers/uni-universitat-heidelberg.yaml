@@ -23,7 +23,7 @@ university:
   city: Heidelberg
   rankings:
     - system: qs
-      rank: "86"
+      rank: '86'
       rankNumber: 86
       year: 2027
       source: https://www.topuniversities.com/universities/universitat-heidelberg

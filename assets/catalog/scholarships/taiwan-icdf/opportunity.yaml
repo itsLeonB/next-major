@@ -43,7 +43,13 @@ studyOptions:
       destinationCountry: *study
       subject: *study
       teachingLanguage: *study
-      nationality: &indonesia { confidence: confirmed, result: pass, countries: [indonesia], sources: *guideSources }
+      nationality:
+        &indonesia {
+          confidence: confirmed,
+          result: pass,
+          countries: [indonesia],
+          sources: *guideSources,
+        }
       noDeparture: &return
         confidence: confirmed
         result: fail

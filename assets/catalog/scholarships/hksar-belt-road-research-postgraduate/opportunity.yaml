@@ -99,7 +99,11 @@ studyOptions:
       degreeLevel:
         confidence: confirmed
         result: pass
-        sources: [&baptist { url: *hkbu, checkedAt: 2026-12-17 }, &fee { url: *fees, checkedAt: 2026-12-17 }]
+        sources:
+          [
+            &baptist { url: *hkbu, checkedAt: 2026-12-17 },
+            &fee { url: *fees, checkedAt: 2026-12-17 },
+          ]
       nationality:
         confidence: unknown
         gap: HKBU requires Belt and Road country status. Check Indonesian eligibility and other qualifying ties.

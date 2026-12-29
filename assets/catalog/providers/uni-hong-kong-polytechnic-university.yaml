@@ -23,12 +23,12 @@ university:
   city: Hong Kong
   rankings:
     - system: qs
-      rank: "50"
+      rank: '50'
       rankNumber: 50
       year: 2027
       source: https://www.topuniversities.com/universities/hong-kong-polytechnic-university
     - system: the
-      rank: "79"
+      rank: '79'
       rankNumber: 79
       year: 2027
       source: https://www.timeshighereducation.com/world-university-rankings/hong-kong-polytechnic-university

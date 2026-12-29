@@ -22,7 +22,7 @@ university:
   city: Gothenburg
   rankings:
     - system: qs
-      rank: "225"
+      rank: '225'
       rankNumber: 225
       year: 2027
       source: https://www.topuniversities.com/world-university-rankings

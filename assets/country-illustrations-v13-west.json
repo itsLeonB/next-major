@@ -14,9 +14,7 @@
       "height": 600,
       "bytes": 16316,
       "sha256": "78cbd98a9ce2d02c4717e390c5cd24ec7c2f2be60792399d04b94d914b5a6ef6",
-      "references": [
-        "/workspace/scratch/1ea1a69eeddf/upload/image(8).webp"
-      ],
+      "references": ["/workspace/scratch/1ea1a69eeddf/upload/image(8).webp"],
       "generation_tool": "image_gen.imagegen",
       "postprocess": "Packaging only: original 1536x1024 PNG resized to 900x600 WebP quality88. No creative recoloring or compositing.",
       "review": "Visually inspected native output: recognizable assigned landmark, flat simplified geometric shapes, restrained reference palette, no text or UI. All focal landmarks and foreground identifiers remain in expected 16:9 crop."
@@ -31,9 +29,7 @@
       "height": 600,
       "bytes": 17332,
       "sha256": "53ce6a6a7f669527e7920deaae6ac7a39ec3a71498efc2954f216d306bcc5549",
-      "references": [
-        "/workspace/scratch/1ea1a69eeddf/upload/image(8).webp"
-      ],
+      "references": ["/workspace/scratch/1ea1a69eeddf/upload/image(8).webp"],
       "generation_tool": "image_gen.imagegen",
       "postprocess": "Packaging only: original 1536x1024 PNG resized to 900x600 WebP quality88. No creative recoloring or compositing.",
       "review": "Visually inspected native output: recognizable assigned landmark, flat simplified geometric shapes, restrained reference palette, no text or UI. All focal landmarks and foreground identifiers remain in expected 16:9 crop."
@@ -48,9 +44,7 @@
       "height": 600,
       "bytes": 25700,
       "sha256": "5e2eaf2a194fbb89f894a9de4e7d24c06b3ce7dbc5d0194531e30d6ce3eaadae",
-      "references": [
-        "/workspace/scratch/1ea1a69eeddf/upload/image(8).webp"
-      ],
+      "references": ["/workspace/scratch/1ea1a69eeddf/upload/image(8).webp"],
       "generation_tool": "image_gen.imagegen",
       "postprocess": "Packaging only: original 1536x1024 PNG resized to 900x600 WebP quality88. No creative recoloring or compositing.",
       "review": "Visually inspected native output: recognizable assigned landmark, flat simplified geometric shapes, restrained reference palette, no text or UI. All focal landmarks and foreground identifiers remain in expected 16:9 crop."
@@ -65,9 +59,7 @@
       "height": 600,
       "bytes": 19016,
       "sha256": "133db152e3f95351f5079958f9f78d04500da7affeff5f4325e3f54266c20d50",
-      "references": [
-        "/workspace/scratch/1ea1a69eeddf/upload/image(8).webp"
-      ],
+      "references": ["/workspace/scratch/1ea1a69eeddf/upload/image(8).webp"],
       "generation_tool": "image_gen.imagegen",
       "postprocess": "Packaging only: original 1536x1024 PNG resized to 900x600 WebP quality88. No creative recoloring or compositing.",
       "review": "Visually inspected native output: recognizable assigned landmark, flat simplified geometric shapes, restrained reference palette, no text or UI. All focal landmarks and foreground identifiers remain in expected 16:9 crop."
@@ -82,9 +74,7 @@
       "height": 600,
       "bytes": 20844,
       "sha256": "6075e03618e1f3376b2dba1752f6bdff1e270985436a0abf6f5e7bdf812380f1",
-      "references": [
-        "/workspace/scratch/1ea1a69eeddf/upload/image(8).webp"
-      ],
+      "references": ["/workspace/scratch/1ea1a69eeddf/upload/image(8).webp"],
       "generation_tool": "image_gen.imagegen",
       "postprocess": "Packaging only: original 1536x1024 PNG resized to 900x600 WebP quality88. No creative recoloring or compositing.",
       "review": "Visually inspected native output: recognizable assigned landmark, flat simplified geometric shapes, restrained reference palette, no text or UI. All focal landmarks and foreground identifiers remain in expected 16:9 crop."
@@ -99,9 +89,7 @@
       "height": 600,
       "bytes": 17718,
       "sha256": "28048daaeda3ce80c0078a4ce1ccd8901edf995d69a7ef80f1f10ef9c2c10699",
-      "references": [
-        "/workspace/scratch/1ea1a69eeddf/upload/image(8).webp"
-      ],
+      "references": ["/workspace/scratch/1ea1a69eeddf/upload/image(8).webp"],
       "generation_tool": "image_gen.imagegen",
       "postprocess": "Packaging only: original 1536x1024 PNG resized to 900x600 WebP quality88. No creative recoloring or compositing.",
       "review": "Visually inspected native output: recognizable assigned landmark, flat simplified geometric shapes, restrained reference palette, no text or UI. All focal landmarks and foreground identifiers remain in expected 16:9 crop."
@@ -116,9 +104,7 @@
       "height": 600,
       "bytes": 21208,
       "sha256": "afb8acbed43ba37a7ecdfe9f3c34339e1b5fca6ca92b3411d0cf978ed47c627f",
-      "references": [
-        "/workspace/scratch/1ea1a69eeddf/upload/image(8).webp"
-      ],
+      "references": ["/workspace/scratch/1ea1a69eeddf/upload/image(8).webp"],
       "generation_tool": "image_gen.imagegen",
       "postprocess": "Packaging only: original 1536x1024 PNG resized to 900x600 WebP quality88. No creative recoloring or compositing.",
       "review": "Visually inspected native output: recognizable assigned landmark, flat simplified geometric shapes, restrained reference palette, no text or UI. All focal landmarks and foreground identifiers remain in expected 16:9 crop."
@@ -133,9 +119,7 @@
       "height": 600,
       "bytes": 21478,
       "sha256": "727ff9e582d85248176f659f29e11afc07d7cd3620090c61eb02238aa1d817b3",
-      "references": [
-        "/workspace/scratch/1ea1a69eeddf/upload/image(8).webp"
-      ],
+      "references": ["/workspace/scratch/1ea1a69eeddf/upload/image(8).webp"],
       "generation_tool": "image_gen.imagegen",
       "postprocess": "Packaging only: original 1536x1024 PNG resized to 900x600 WebP quality88. No creative recoloring or compositing.",
       "review": "Visually inspected native output: recognizable assigned landmark, flat simplified geometric shapes, restrained reference palette, no text or UI. All focal landmarks and foreground identifiers remain in expected 16:9 crop."
@@ -150,9 +134,7 @@
       "height": 600,
       "bytes": 25028,
       "sha256": "3e4c1362160a2307de4b9d519153b51dd04ac974721f312cf93dcb8c7abd0770",
-      "references": [
-        "/workspace/scratch/1ea1a69eeddf/upload/image(8).webp"
-      ],
+      "references": ["/workspace/scratch/1ea1a69eeddf/upload/image(8).webp"],
       "generation_tool": "image_gen.imagegen",
       "postprocess": "Packaging only: original 1536x1024 PNG resized to 900x600 WebP quality88. No creative recoloring or compositing.",
       "review": "Visually inspected native output: recognizable assigned landmark, flat simplified geometric shapes, restrained reference palette, no text or UI. All focal landmarks and foreground identifiers remain in expected 16:9 crop."
@@ -167,9 +149,7 @@
       "height": 600,
       "bytes": 23488,
       "sha256": "2cfca9097203f63927886ea2f835d208bfdaa5a1937b0d10109050b0af91e1ce",
-      "references": [
-        "/workspace/scratch/1ea1a69eeddf/upload/image(8).webp"
-      ],
+      "references": ["/workspace/scratch/1ea1a69eeddf/upload/image(8).webp"],
       "generation_tool": "image_gen.imagegen",
       "postprocess": "Packaging only: original 1536x1024 PNG resized to 900x600 WebP quality88. No creative recoloring or compositing.",
       "review": "Visually inspected native output: recognizable assigned landmark, flat simplified geometric shapes, restrained reference palette, no text or UI. All focal landmarks and foreground identifiers remain in expected 16:9 crop."
