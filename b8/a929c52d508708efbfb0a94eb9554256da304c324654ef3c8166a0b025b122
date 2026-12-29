@@ -1,0 +1,19 @@
+src/features/catalog/funding-assessment.ts
+  s_9f7f7981b917fe::t_81934fcb8e3319 12,27-28
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.8.0",
+  "base_commit_sha": "b8a929c52d508708efbfb0a94eb9554256da304c324654ef3c8166a0b025b122",
+  "prompts": {},
+  "sessions": {
+    "s_9f7f7981b917fe": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "5bbcf1e7-7511-4b0f-9e81-c02b76c16d8e",
+        "model": "claude-sonnet-5-6"
+      },
+      "human_author": "itsLeonB <ellionblessan@gmail.com>"
+    }
+  }
+}
