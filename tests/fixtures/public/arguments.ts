@@ -24,6 +24,19 @@ export function parseArgs(args: string[], port = 4398) {
       assert(Number.isInteger(port) && port >= 1024 && port < 65535);
       continue;
     }
+    if (arg === '--shard' || arg.startsWith('--shard=')) {
+      const value = arg === '--shard' ? args[++i] : arg.slice('--shard='.length);
+      const match = value?.match(/^([1-9]\d*)\/([1-9]\d*)$/);
+      assert(
+        match &&
+          Number.isSafeInteger(Number(match[1])) &&
+          Number.isSafeInteger(Number(match[2])) &&
+          Number(match[1]) <= Number(match[2]),
+        `Invalid shard: ${value}`,
+      );
+      playwright.push(`--shard=${value}`);
+      continue;
+    }
     if (arg === '--grep' || arg === '--project') {
       const value = args[++i];
       assert(value && !value.startsWith('-'));
