@@ -325,6 +325,158 @@ test('Ulsan publishes its lab-label assumption without hiding fees, duration or 
   }
 });
 
+test('PKU Beijing Type A keeps the English tuition gap without inheriting another package', async () => {
+  const { entries, version } = await Bun.file(join(output, 'v1/discovery.json')).json();
+  const { card } = await Bun.file(
+    join(output, 'v1', version, 'pku-beijing-government-scholarship.json'),
+  ).json();
+  expect(card.catalog.verification).toMatchObject({
+    lastCheckedAt: '2026-12-29',
+    lastVerifiedAt: '2026-11-30',
+  });
+  expect(card.catalog.rounds.map((round: { id: string }) => round.id).sort()).toEqual([
+    'graduate-2026',
+    'graduate-2027',
+  ]);
+  for (const option of card.catalog.studyOptions) {
+    expect(option.roundId).toBe('graduate-2027');
+    expect(option.findings.fullFunding.confidence).toBe('unknown');
+    for (const limit of ['50,000', '150,000', '800', '36 payments', 'Types B/C']) {
+      expect(option.findings.fullFunding.gap).toContain(limit);
+    }
+    expect(option.findings.fullFunding.sources).toContainEqual({
+      url: 'https://isd.pku.edu.cn/en/detail.php?id=857',
+      checkedAt: '2026-12-29',
+      excerpt: 'The application fee for each program or major is 800 RMB.',
+    });
+  }
+  const summaries = entries.find((e: { id: string }) => e.id === card.id).card.catalogSummary
+    .studyOptions;
+  for (const filters of [originalSearch, strictSearch]) {
+    expect(studyMatch(summaries, filters)).toBeUndefined();
+    expect(studyMatch(summaries, { ...filters, likely: false })).toBeUndefined();
+  }
+});
+
+test('CSC matches only the assessed CSU package without bypassing departure or other Route gaps', async () => {
+  const { entries, version } = await Bun.file(join(output, 'v1/discovery.json')).json();
+  const { card } = await Bun.file(
+    join(output, 'v1', version, 'chinese-government-scholarship.json'),
+  ).json();
+  expect(card.catalog.verification.lastVerifiedAt).toBe('2026-11-29');
+  expect(card.catalog.rounds.map((round: { id: string }) => round.id).sort()).toEqual([
+    'csu-silk-road-2027',
+    'indonesia-2027',
+    'pku-graduate-2026',
+  ]);
+  const summaries = entries.find((e: { id: string }) => e.id === card.id).card.catalogSummary
+    .studyOptions;
+  const [csu, pku, embassy] = card.catalog.studyOptions;
+  expect(csu.findings.fullFunding).toMatchObject({
+    confidence: 'assumed',
+    result: 'pass',
+    assessment: { basis: 'qualitative', method: 'provider-label' },
+  });
+  expect(csu.findings.fullFunding.assessment.limits).toContain('CNY 500');
+  expect(csu.findings.fullFunding.sources[0]).toMatchObject({
+    checkedAt: '2026-12-29',
+    excerpt:
+      'The full scholarship includes tuition fees, on-campus accommodation, medical insurance fees, and monthly living allowances.',
+  });
+  expect(pku.findings.fullFunding.confidence).toBe('unknown');
+  expect(pku.pastTerms.year).toBe(2026);
+  expect(embassy.findings.fullFunding.assessment).toMatchObject({
+    basis: 'qualitative',
+    method: 'provider-label',
+    claim: 'Full scholarship',
+  });
+  expect(embassy.findings.fullFunding.assessment.limits).toContain(
+    'International travel is explicitly not covered',
+  );
+  for (const option of card.catalog.studyOptions) {
+    expect(option.findings.noDeparture.confidence).toBe('unknown');
+    expect(option.findings.noDeparture.sources[0]).toMatchObject({
+      url: 'https://cwc.sisu.edu.cn/__local/2/D5/08/2822E65D0D2093F49A609C3D531_E6A9FE2E_96826.pdf',
+      checkedAt: '2026-12-29',
+      excerpt: '奖学金生在毕业、结业、肄业、退学后，须在规定的时间内离境。',
+    });
+    expect(
+      studyMatch(
+        summaries.filter((summary: { id: string }) => summary.id === option.id),
+        strictSearch,
+      ),
+    ).toBeUndefined();
+    if (option.id !== 'csu-silk-road-masters') {
+      expect(
+        studyMatch(
+          summaries.filter((summary: { id: string }) => summary.id === option.id),
+          originalSearch,
+        ),
+      ).toBeUndefined();
+    }
+  }
+  expect(studyMatch(summaries, originalSearch)).toMatchObject({
+    id: 'csu-silk-road-masters',
+    label: 'Likely Match',
+  });
+  expect(studyMatch(summaries, { ...originalSearch, likely: false })).toBeUndefined();
+  expect(
+    studyMatch(summaries, {
+      ...originalSearch,
+      degreeProgramId: 'peking-university-computer-science-and-technology-masters-beijing',
+    }),
+  ).toBeUndefined();
+  expect(studyMatch(summaries, { ...strictSearch, noDeparture: false })).toMatchObject({
+    id: 'csu-silk-road-masters',
+    label: 'Likely Match',
+  });
+});
+
+test('Xiamen retains its historical package without passing unresolved local or Technology rules', async () => {
+  const { entries, version } = await Bun.file(join(output, 'v1/discovery.json')).json();
+  const { card } = await Bun.file(
+    join(output, 'v1', version, 'xiamen-mofcom-scholarship-csc.json'),
+  ).json();
+  const [masters, doctorate] = card.catalog.studyOptions;
+  expect(masters).toMatchObject({
+    id: 'xiamen-masters',
+    roundId: 'enrollment-2026',
+    routeId: 'type-a',
+    pastTerms: { year: 2026 },
+  });
+  expect(masters.findings.nationality).toMatchObject({
+    confidence: 'confirmed',
+    result: 'pass',
+    countries: ['indonesia'],
+  });
+  expect(masters.findings.nationality.sources[1]).toMatchObject({
+    url: 'https://corpu.kemkes.go.id/b/china-scholarship-council-csc-2026-upqexqf7',
+    checkedAt: '2026-12-29',
+  });
+  expect(masters.findings.subject.confidence).toBe('unknown');
+  expect(masters.findings.subject.gap).toContain('21 Xiamen');
+  expect(masters.findings.attendance.confidence).toBe('unknown');
+  expect(masters.findings.attendance.gap).toContain('civil-service nomination');
+  expect(masters.findings.noDeparture.confidence).toBe('unknown');
+  expect(masters.findings.noDeparture.gap).toContain('return-service agreements remain unverified');
+  expect(masters.findings.fullFunding).toMatchObject({
+    result: 'pass',
+    confidence: 'assumed',
+    assessment: { basis: 'qualitative', method: 'provider-label' },
+  });
+  expect(masters.findings.fullFunding.assessment.period).toContain('not a promise of 24 payments');
+  expect(masters.findings.fullFunding.assessment.uncheckedCosts).toContain('not zero');
+  expect(doctorate.findings.fullFunding.confidence).toBe('unknown');
+  expect(card.catalog.verification.lastVerifiedAt).toBe('2026-11-29');
+  expect(card.catalog.rounds.map((round: { id: string }) => round.id)).toEqual(['enrollment-2026']);
+  const summaries = entries.find((e: { id: string }) => e.id === card.id).card.catalogSummary
+    .studyOptions;
+  for (const filters of [originalSearch, strictSearch]) {
+    expect(studyMatch(summaries, filters)).toBeUndefined();
+    expect(studyMatch(summaries, { ...filters, likely: false })).toBeUndefined();
+  }
+});
+
 test('publishes standard subjects and their own evidence on supported named courses', async () => {
   const { entries, version } = await Bun.file(join(output, 'v1/discovery.json')).json();
   for (const [award, program, subject, confidence] of [

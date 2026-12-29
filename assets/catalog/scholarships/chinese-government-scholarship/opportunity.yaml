@@ -15,9 +15,11 @@ verification:
     - &csu https://intl.csu.edu.cn/info/1143/4045.htm
     - &pku https://www.isd.pku.edu.cn/en/detail.php?id=819
     - &embassy https://id.china-embassy.gov.cn/eng/whjy/lxxx/202610/t20261027_12047772.htm
-  officialSourceUrls: [*csu, *pku, *embassy]
+    - &manual https://cwc.sisu.edu.cn/__local/2/D5/08/2822E65D0D2093F49A609C3D531_E6A9FE2E_96826.pdf
+  officialSourceUrls: [*csu, *pku, *embassy, *manual]
   lastVerifiedAt: 2026-11-29
-  lastCheckedAt: 2026-12-03
+  lastCheckedAt: 2026-12-29
+  lastCheckOutcome: unchanged
 levels:
   - S1
   - S2
@@ -94,16 +96,35 @@ studyOptions:
         rule: The target list includes Indonesia. Applicants can qualify with language tests instead of prior study abroad.
         sources: *notice
       fullFunding:
-        confidence: unknown
-        gap: CSU covers tuition, campus housing and medical insurance. The notice gives no allowance amount or duration to compare with Changsha living costs. Check the CNY 500 fee and any language preparation year separately.
-        sources: *notice
-      noDeparture:
         confidence: assumed
         result: pass
-        terms: checked-silence
-        assumption: The CSU Silk Road notice sets no duty to leave after graduation.
-        gap: Check the signed CSC terms for this route. The notice does not establish work rights.
-        sources: *notice
+        assumption: CSU's own full-scholarship statement supports tuition, provided campus housing and ordinary living support for this Route, subject to final CSC selection and annual review.
+        gap: Costs remain unchecked. The allowance amount, net payments, paid months, compulsory extra costs and language-year coverage are unverified. The CNY 500 application/review fee is not waived.
+        assessment:
+          basis: qualitative
+          method: provider-label
+          claim: The full scholarship includes tuition fees, on-campus accommodation, medical insurance fees, and monthly living allowances.
+          scope: CSU Silk Road 2027 master's study; English Computer Science eligibility remains a grouped-call assumption.
+          place: Changsha, China; CSU campus housing
+          period: Awarded study duration under the admission notice; exact funded months and any language year remain unchecked, with annual review required.
+          limits: The CNY 500 application/review fee is non-refundable and due within seven days after initial review notification. WeChat, Alipay and UnionPay are listed; access from Indonesia is unverified. CSC makes the final award decision. Do not borrow another host's stipend, budget or paid duration.
+          uncheckedCosts: Allowance amount, ordinary-living budget, net payments, paid months, extra compulsory costs, language preparation, travel, documents, deposits and payment timing remain unchecked, not zero.
+        sources:
+          - {
+              url: *csu,
+              checkedAt: 2026-12-29,
+              excerpt: 'The full scholarship includes tuition fees, on-campus accommodation, medical insurance fees, and monthly living allowances.',
+            }
+      noDeparture:
+        confidence: unknown
+        gap: The CSC-authored manual says scholarship students must leave within a prescribed period after graduation, in its residence-permit guidance. Its date and current application to this Route remain unverified. The live Route notice's silence cannot resolve that wording. No scholarship-duty or immigration/work-rights conclusion follows.
+        sources:
+          - {
+              url: *manual,
+              checkedAt: 2026-12-29,
+              excerpt: 奖学金生在毕业、结业、肄业、退学后，须在规定的时间内离境。,
+            }
+          - { url: *csu, checkedAt: 2026-12-29 }
   - id: pku-type-b-masters
     roundId: pku-graduate-2026
     routeId: type-b
@@ -139,18 +160,23 @@ studyOptions:
         sources: *pkuTerms
       fullFunding:
         confidence: unknown
-        gap: PKU offers full or partial tuition, housing, insurance and a living stipend. The waiver size and current stipend are unknown. The 2027 English computer science guide also lists Type B but does not guarantee full coverage.
+        gap: PKU offers full or partial tuition, housing, insurance and a living stipend. The separate 2027 English Computer Science guide lists Type B, CNY 50,000 annual tuition (CNY 150,000 total) and a non-refundable CNY 800 application fee. The applicable full-waiver treatment, current stipend and paid duration remain unresolved; do not attach 2027 course facts as confirmed 2026 terms or borrow another host's package.
         sources:
           - { url: *pku, checkedAt: 2026-11-29 }
           - { url: https://isd.pku.edu.cn/en/detail.php?id=839, checkedAt: 2026-11-29 }
-          - { url: https://isd.pku.edu.cn/en/detail.php?id=857, checkedAt: 2026-11-29 }
+          - {
+              url: https://isd.pku.edu.cn/en/detail.php?id=857,
+              checkedAt: 2026-12-29,
+              excerpt: 'English-taught program: RMB 50, 000 Yuan per year, and RMB 150,000 Yuan in total for three years',
+            }
       noDeparture:
         confidence: unknown
-        gap: The CSC manual requires departure from China within a prescribed period, not necessarily return home. It gives no period in this clause. Confirm whether it governs PKU Type B and whether a change of status affects this duty.
+        gap: The CSC manual requires departure within a prescribed period in its residence-permit guidance, not necessarily return home. Its date and current PKU Type B application remain unresolved. Do not infer a present scholarship duty, an exception or immigration/work rights.
         sources:
           - {
-              url: https://cwc.sisu.edu.cn/__local/2/D5/08/2822E65D0D2093F49A609C3D531_E6A9FE2E_96826.pdf,
-              checkedAt: 2026-11-29,
+              url: *manual,
+              checkedAt: 2026-12-29,
+              excerpt: 奖学金生在毕业、结业、肄业、退学后，须在规定的时间内离境。,
             }
           - { url: *pku, checkedAt: 2026-11-29 }
   - id: indonesia-embassy-masters
@@ -176,6 +202,33 @@ studyOptions:
         gap: The embassy accepts online applications. Check the host university’s pre-admission steps separately.
         sources: *call
       fullFunding:
+        confidence: assumed
+        result: pass
+        assumption: The full-scholarship label from China's embassy in Indonesia supports assumed Full Funding for its 2027/28 bilateral call, not a verified host budget or course place.
+        gap: Costs remain unchecked. International travel is not covered. Host, itemized benefits, ordinary-living budget, extra compulsory costs, net payments and paid duration remain unverified.
+        assessment:
+          basis: qualitative
+          method: provider-label
+          claim: Full scholarship
+          scope: 20-place China–Indonesia higher education call from China's embassy in Indonesia for 2027/28; master's host and eligible English Technology pairing remain unknown.
+          place: China; host not yet verified
+          period: 2027/28 call; funded course duration and paid months remain unchecked.
+          limits: International travel is explicitly not covered. University pre-admission is required. Do not transfer CSU or PKU benefits, stipend or duration to this Route.
+          uncheckedCosts: Host, itemized tuition and housing benefits, ordinary-living budget, extra compulsory costs, net payments, paid duration and payment timing remain unchecked, not zero. International travel is applicant-funded.
+        sources:
+          - { url: *embassy, checkedAt: 2026-12-29, excerpt: Full scholarship }
+          - {
+              url: *embassy,
+              checkedAt: 2026-12-29,
+              excerpt: Does not include international travel expenses,
+            }
+      noDeparture:
         confidence: unknown
-        gap: The embassy calls this a full scholarship but excludes international travel. Verify the host, allowance and local costs before relying on coverage.
-        sources: *call
+        gap: The CSC-authored manual's residence-permit section states departure within a prescribed period after graduation. Its date and current application to this bilateral Route remain unresolved; the embassy call gives no clarification. Do not infer a current scholarship duty, an exception or immigration/work rights.
+        sources:
+          - {
+              url: *manual,
+              checkedAt: 2026-12-29,
+              excerpt: 奖学金生在毕业、结业、肄业、退学后，须在规定的时间内离境。,
+            }
+          - { url: *embassy, checkedAt: 2026-12-29 }

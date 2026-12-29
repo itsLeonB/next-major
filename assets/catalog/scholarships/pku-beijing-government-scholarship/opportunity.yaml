@@ -24,7 +24,8 @@ verification:
     - &archived https://web.archive.org/web/20260611123833/https://www.isd.pku.edu.cn/cn/scholarship/detail.php?id=819
     - &cost https://isdplus.pku.edu.cn/ORIENTATION/zwb/cyxx1/bjsh/shfyyg.htm
   officialSourceUrls: [*award, *municipal, *guide, *cs, *call, *cost]
-  lastCheckedAt: 2026-11-30
+  lastCheckedAt: 2026-12-29
+  lastCheckOutcome: unchanged
   lastVerifiedAt: 2026-11-30
 studyOptions:
   - id: changping-type-a-masters-2027
@@ -83,12 +84,22 @@ studyOptions:
           - { url: *cs, checkedAt: 2026-11-30 }
       fullFunding:
         confidence: unknown
-        gap: Type A states tuition, separate housing and a living stipend, so the saved screening policy permits a qualitative assumption that remaining living costs are covered. No numeric assessment can verify it without the stipend amount, paid months, net tuition, fees and taxes. Confirm that the CNY 50,000 annual English-track tuition is fully covered under the regular-tuition rule. The undated Beijing budget gives rent about CNY 4,000 monthly, food 1,500 monthly and transport and miscellaneous costs 5,000 per academic year; it is not a Changping-specific budget. Do not add rent when housing is provided. Types B and C state no stipend and cannot inherit Type A’s assumption. No universal shortfall is proved.
+        gap: Type A states tuition, provided housing and monthly living expenses, but PKU restricts it to regular-tuition courses. Confirm full waiver of the English course’s CNY 50,000 annual tuition (CNY 150,000 total). The CNY 800 application fee is non-refundable and no waiver is verified. Stipend amount, paid months, net fees and deductions remain unknown; three-year award duration does not prove 36 payments. A qualitative living-cost inference cannot settle the tuition-scope gap. The undated Beijing budget is not Changping-specific; do not add rent to provided housing. Types B/C cannot inherit Type A living support. No award-wide failure or universal shortfall is established.
         sources:
           - { url: *award, checkedAt: 2026-11-30 }
           - { url: *municipal, checkedAt: 2026-11-30 }
           - { url: *cs, checkedAt: 2026-11-30 }
           - { url: *cost, checkedAt: 2026-11-29 }
+          - {
+              url: *cs,
+              checkedAt: 2026-12-29,
+              excerpt: The application fee for each program or major is 800 RMB.,
+            }
+          - {
+              url: *award,
+              checkedAt: 2026-12-29,
+              excerpt: Only for programs with regular tuition fees;,
+            }
   - id: changping-computer-science-type-a-2027
     roundId: graduate-2027
     degreeLevel: S2

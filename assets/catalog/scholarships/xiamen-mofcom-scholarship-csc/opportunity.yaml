@@ -11,8 +11,10 @@ verification:
     - *host
     - &guide https://sl.china-embassy.gov.cn/eng/xwdt/202604/P020260403009201102513.pdf
     - &list https://sl.china-embassy.gov.cn/eng/xwdt/202604/P020260403009200849377.pdf
+    - &indonesia https://corpu.kemkes.go.id/b/china-scholarship-council-csc-2026-upqexqf7
   officialSourceUrls: *urls
-  lastCheckedAt: 2026-11-29
+  lastCheckedAt: 2026-12-29
+  lastCheckOutcome: unchanged
   lastVerifiedAt: 2026-11-29
 levels: [S2, S3]
 funding: Tuition, teaching materials, research and dissertation guidance fees waived. Free campus housing, medical insurance, travel and RMB 3,000 to settle in. Annual stipend of RMB 36,000 for a master's or RMB 42,000 for a doctorate, paid monthly for time in China.
@@ -38,7 +40,116 @@ studyOptions:
         - { url: *guide, checkedAt: 2026-11-29 }
         - { url: *list, checkedAt: 2026-11-29 }
         - { url: *host, checkedAt: 2026-11-29 }
-    findings: &terms
+    findings:
+      degreeLevel: &confirmed { result: pass, confidence: confirmed, sources: *official }
+      destinationCountry: *confirmed
+      teachingLanguage: *confirmed
+      subject:
+        confidence: unknown
+        gap: None of the 21 Xiamen master's entries in the official 2026 list establishes a Technology subject. Chemical Engineering and Statistics are not Technology subjects in this Catalog. The undated third-party computing list cannot establish 2026 coverage.
+        sources:
+          - { url: *list, checkedAt: 2026-11-29 }
+          - {
+              url: https://admissions.xmu.edu.cn/Programs/English_Medium_Master_s.htm,
+              checkedAt: 2026-11-29,
+            }
+      nationality:
+        countries: [indonesia]
+        result: pass
+        confidence: confirmed
+        sources:
+          - { url: *guide, checkedAt: 2026-11-29 }
+          - {
+              url: *indonesia,
+              checkedAt: 2026-12-29,
+              excerpt: Program ini memberikan kesempatan kepada kandidat dari Indonesia untuk menempuh pendidikan pada 26 perguruan tinggi terkemuka di Tiongkok,
+            }
+      residence:
+        result: pass
+        confidence: assumed
+        rule: Applicants must not already study in China.
+        assumption: The general rules require home-government approval but state no legal residence condition.
+        gap: Check local nomination rules for citizens living abroad.
+        sources: *official
+      attendance:
+        confidence: unknown
+        gap: The verified Indonesian Ministry of Health path requires civil-service nomination through the work unit, ministry recommendation and State Secretariat endorsement before ECCO recommendation. Exact original-check venue, interview and any separate host application remain unverified. Private-sector and academic nomination paths are not established. Online filing does not replace on-site checks.
+        sources:
+          - {
+              url: *indonesia,
+              checkedAt: 2026-12-29,
+              excerpt: Proses pengusulan dilakukan secara berjenjang melalui Sekretaris Unit Utama sesuai dengan ketentuan yang berlaku.,
+            }
+          - {
+              url: *guide,
+              checkedAt: 2026-12-29,
+              excerpt: 'An original copy of degrees, transcripts, Foreigner Physical Examination Form and language certificates must be presented for on-site verification.',
+            }
+      noPriorTies:
+        result: pass
+        confidence: assumed
+        rule: A qualifying senior role and at least three years of work experience are required.
+        assumption: The general rules allow domestic qualifications and do not specify prior ties abroad.
+        gap: Check Indonesian nomination conditions.
+        sources: *official
+      noDeparture:
+        confidence: unknown
+        gap: The funded flight home is not itself a departure duty. Public common terms state no explicit bond, but applicable Indonesian civil-service nomination, study-leave and return-service agreements remain unverified. Common-guide silence does not resolve those agreements or establish immigration or work rights.
+        sources:
+          - {
+              url: *host,
+              checkedAt: 2026-12-29,
+              excerpt: 'First time fly to China after enrollment, and Fly back to home country while graduation',
+            }
+          - {
+              url: *indonesia,
+              checkedAt: 2026-12-29,
+              excerpt: unit kerja terkait dapat mengusulkan PNS yang memenuhi persyaratan dan memiliki keterkaitan tugas dan fungsi dengan tema program yang ditawarkan.,
+            }
+      fullFunding:
+        result: pass
+        confidence: assumed
+        assumption: The applicable full-scholarship label and tuition, campus housing and living stipend support Full Funding for the historical two-year Xiamen master's package, subject to admission and annual review.
+        gap: Costs remain unchecked. Confirm actual paid months in China, summer housing, utilities, fees, deductions and payment timing; no extension is funded.
+        assessment:
+          basis: qualitative
+          method: provider-label
+          claim: Those who pass the review may continue to enjoy full scholarships in the next year.
+          scope: 2026 MOFCOM-CSC Xiamen master's pre-selection; final placement and duration follow admission, with annual review.
+          place: Xiamen, China; provided campus housing
+          period: Two-year master's enrolled duration; stipend paid for actual time in China, not a promise of 24 payments.
+          limits: Tuition and specified study charges are waived, campus housing and insurance are provided, and the master's stipend is RMB 36,000 per year, paid monthly for actual time in China. The RMB 3,000 resettlement payment is one-off. General food estimates of RMB 1,000–1,500 monthly are not a complete same-period budget. Do not add housing rent to provided accommodation or infer that utilities are free. Funding ends at the enrolled duration and depends on annual review.
+          uncheckedCosts: Utilities, internet, transport, personal costs, taxes or deductions, pre-arrival documents and testing, any host fee, summer housing and payment timing remain unchecked, not zero. The full-scholarship label is not a verified numeric budget.
+        sources:
+          - {
+              url: *host,
+              checkedAt: 2026-12-29,
+              excerpt: Those who pass the review may continue to enjoy full scholarships in the next year.,
+            }
+          - {
+              url: *host,
+              checkedAt: 2026-12-29,
+              excerpt: "MOFCOM Scholarship supports Master's program for 2 years and PhD program for 4 years.",
+            }
+          - {
+              url: *guide,
+              checkedAt: 2026-12-29,
+              excerpt: "Stipends will be distributed to the students by the universities on a monthly basis according to the students' actual time spent in China.",
+            }
+          - {
+              url: https://admissions.xmu.edu.cn/Admissions/Costs.htm,
+              checkedAt: 2026-12-29,
+              excerpt: International students accommodating on campus are required to pay the water and electricity fees in accordance with the University’s regulations.,
+            }
+  - id: xiamen-doctorate
+    degreeLevel: S3
+    destinationCountry: china
+    teachingLanguage: English
+    roundId: enrollment-2026
+    routeId: type-a
+    sourceUrl: *list
+    pastTerms: *past
+    findings:
       degreeLevel: &confirmed { result: pass, confidence: confirmed, sources: *official }
       destinationCountry: *confirmed
       teachingLanguage: *confirmed
@@ -98,12 +209,3 @@ studyOptions:
         confidence: unknown
         gap: Tuition and campus housing are covered. Compare the stipend with Xiamen living costs excluding rent, taxes and other required fees for the same period. Funding stops if study extends beyond the enrolled duration.
         sources: *official
-  - id: xiamen-doctorate
-    degreeLevel: S3
-    destinationCountry: china
-    teachingLanguage: English
-    roundId: enrollment-2026
-    routeId: type-a
-    sourceUrl: *list
-    pastTerms: *past
-    findings: *terms

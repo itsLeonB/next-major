@@ -63,6 +63,90 @@ for (const [program, name, subject] of [
   );
 }
 
+for (const width of [1440, 390]) {
+  test(`CSC CSU funding stays conditional and cannot bypass departure terms: ${width}`, async ({
+    page,
+  }) => {
+    await page.setViewportSize({ width, height: 900 });
+    const original =
+      '/explore?type=scholarship&q=Chinese+Government+Scholarship&degree=S2&country=china' +
+      '&applyFrom=indonesia&noPriorTies=true&fullFunding=true';
+    const award = page.getByRole('article', {
+      name: 'Chinese Government Scholarship',
+      exact: true,
+    });
+    await page.goto(original);
+    await expect(award).toHaveCount(0);
+    await page.goto(original + '&likely=true');
+    await expect(award).toContainText('Likely Match');
+    await expect(award).toContainText('Funding coverage is assumed; costs remain unchecked.');
+    await expect(award).toContainText('CNY 500');
+    await page.goto(
+      original + '&likely=true&subject=Technology&teachingLanguage=English&noDeparture=true',
+    );
+    await expect(award).toHaveCount(0);
+    await page.goto(original + '&likely=true&subject=Technology&teachingLanguage=English');
+    await expect(award).toContainText('Likely Match');
+    await award.getByRole('button', { name: 'View details', exact: true }).click();
+    const detail = page.getByRole('dialog');
+    await expect(detail).toContainText('Full Funding: qualitative assumption');
+    await expect(detail).toContainText('Scholarship departure terms: unknown');
+    await expect(detail).toContainText('residence-permit guidance');
+    await expect(detail).not.toContainText('International travel is explicitly not covered');
+    await expect(
+      detail.getByRole('link', { name: 'intl.csu.edu.cn · checked 2026-12-29' }).first(),
+    ).toHaveAttribute('href', 'https://intl.csu.edu.cn/info/1143/4045.htm');
+  });
+}
+
+test('PKU Type A retains its English tuition and application-fee gaps', async ({ page }) => {
+  const original =
+    '/explore?type=scholarship&q=Beijing+Government&degree=S2&country=china' +
+    '&applyFrom=indonesia&noPriorTies=true&fullFunding=true&likely=true';
+  for (const filters of ['', '&subject=Technology&teachingLanguage=English&noDeparture=true']) {
+    await page.goto(original + filters);
+    await expect(
+      page.getByRole('article', {
+        name: 'Beijing Government Scholarship at Peking University',
+        exact: true,
+      }),
+    ).toHaveCount(0);
+  }
+  await page.goto(original + '&detail=pku-beijing-government-scholarship');
+  const detail = page.getByRole('dialog');
+  await expect(detail).toContainText('Full Funding: unknown');
+  await expect(detail).toContainText('CNY 50,000 annual tuition');
+  await expect(detail).toContainText('CNY 800 application fee is non-refundable');
+  await expect(detail).toContainText('Types B/C cannot inherit Type A living support');
+});
+
+test('Xiamen funding does not bypass unresolved local access or Technology coverage', async ({
+  page,
+}) => {
+  const original =
+    '/explore?type=scholarship&q=Xiamen&degree=S2&country=china' +
+    '&applyFrom=indonesia&noPriorTies=true&fullFunding=true&likely=true';
+  for (const filters of ['', '&subject=Technology&teachingLanguage=English&noDeparture=true']) {
+    await page.goto(original + filters);
+    await expect(
+      page.getByRole('article', { name: 'Xiamen MOFCOM Scholarship-CSC', exact: true }),
+    ).toHaveCount(0);
+  }
+  await page.goto(original + '&detail=xiamen-mofcom-scholarship-csc');
+  const detail = page.getByRole('dialog');
+  await expect(detail).toContainText('Full Funding: qualitative assumption');
+  await expect(detail).toContainText('not a promise of 24 payments');
+  await expect(detail).toContainText('civil-service nomination');
+  await expect(detail).toContainText('return-service agreements remain unverified');
+  await expect(detail).toContainText('21 Xiamen');
+  await expect(
+    detail.getByRole('link', { name: 'corpu.kemkes.go.id · checked 2026-12-29' }).first(),
+  ).toHaveAttribute(
+    'href',
+    'https://corpu.kemkes.go.id/b/china-scholarship-council-csc-2026-upqexqf7',
+  );
+});
+
 test('ADB–JSP remains available to browse but fails the departure filter', async ({ page }) => {
   const search = '/explore?type=scholarship&q=ADB';
   await page.goto(search);
