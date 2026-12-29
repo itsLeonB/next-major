@@ -214,6 +214,88 @@ test('MOFA assumed nationality does not bypass unknown mission rules despite aff
   ).toHaveAttribute('href', 'https://law.mofa.gov.tw/EngLawContent.aspx?id=54&lan=E');
 });
 
+for (const width of [1440, 390]) {
+  for (const [id, name, query, warning, source] of [
+    [
+      'hkust-asian-future-leaders',
+      'HKUST Asian Future Leaders Scholarship Program',
+      'HKUST',
+      'maximum HKD 279,120 annual MPhil package',
+      'https://fytgs.hkust.edu.hk/scholarships/asian-future-leaders-scholarship-program',
+    ],
+    [
+      'ulsan-mcsl-research-funding',
+      'University of Ulsan MCSL research funding',
+      'MCSL',
+      'does not prove 24 stipend payments',
+      'https://mcsl.ulsan.ac.kr/opportunities',
+    ],
+  ] as const) {
+    test(`${id} shows its scoped funding assumptions before Save: ${width}`, async ({ page }) => {
+      await page.setViewportSize({ width, height: 900 });
+      const original =
+        '/explore?type=scholarship&q=' +
+        query +
+        '&degree=S2&applyFrom=indonesia&noPriorTies=true&fullFunding=true';
+      const award = page.getByRole('article', { name, exact: true });
+      await page.goto(original);
+      await expect(award).toHaveCount(0);
+      for (const filters of ['', '&subject=Technology&teachingLanguage=English&noDeparture=true']) {
+        await page.goto(original + '&likely=true' + filters);
+        await expect(award).toContainText('Likely Match');
+        await expect(award).toContainText('Funding coverage is assumed; costs remain unchecked.');
+        await expect(award).toContainText(warning);
+      }
+      if (id === 'ulsan-mcsl-research-funding') {
+        await expect(award).toContainText('2026 terms');
+        await expect(award).toContainText('Confirm MCSL placement');
+        await expect(award).toContainText('application and bank charges are applicant-paid');
+      } else {
+        await expect(award).toContainText('remote access for every selection stage');
+        await expect(award).toContainText('73,160 shortfall');
+        await expect(award).not.toContainText('2026 terms');
+      }
+      await page.reload();
+      await expect(award).toContainText(warning);
+      await award.getByRole('button', { name: 'View details', exact: true }).click();
+      const detail = page.getByRole('dialog');
+      await expect(detail).toContainText('Full Funding: qualitative assumption');
+      await expect(detail).toContainText('Funding coverage is assumed; costs remain unchecked.');
+      await expect(detail).toContainText(warning);
+      await expect(
+        detail
+          .getByRole('link', { name: new URL(source).hostname + ' · checked 2026-12-29' })
+          .first(),
+      ).toHaveAttribute('href', source);
+      await expect(
+        detail.getByRole('button', { name: 'Save & start a plan', exact: true }),
+      ).toBeVisible();
+      await page.keyboard.press('Escape');
+      await award.getByRole('checkbox').check();
+      await page.getByRole('searchbox').fill('Clarendon');
+      await page
+        .getByRole('article', { name: 'Clarendon Scholarships', exact: true })
+        .getByRole('checkbox')
+        .check();
+      await page.getByRole('button', { name: 'Compare (2)', exact: true }).click();
+      const comparison = page.getByRole('dialog');
+      const conditions = comparison.getByRole('row').filter({
+        has: page.getByRole('rowheader', { name: 'Match and assumptions', exact: true }),
+      });
+      await expect(conditions).toContainText(
+        'Funding coverage is assumed; costs remain unchecked.',
+      );
+      await expect(conditions).toContainText(warning);
+      await expect(
+        comparison.getByRole('button', { name: 'Save choices & continue', exact: true }),
+      ).toBeVisible();
+      expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(
+        true,
+      );
+    });
+  }
+}
+
 test('the original search keeps real evidence, historical terms and application location distinct', async ({
   page,
 }) => {
