@@ -17,15 +17,38 @@ test('default Bun discovery finds colocated units, not browser, D1 or build test
   expect(output).not.toMatch(/\n(?:unit\/|tests\/(?:integration|build)\/|.*\.spec\.ts:)/);
 });
 
-test('D1 and build commands discover only their own suites', () => {
+test('D1 and build scripts use two isolated file workers, not concurrent tests', async () => {
+  const { scripts } = await Bun.file('package.json').json();
+  for (const command of ['test:integration', 'test:build']) {
+    const args = scripts[command].split(/\s+/) as string[];
+    expect(args.filter((arg) => arg.startsWith('--parallel'))).toEqual(['--parallel=2']);
+    expect(args).not.toContain('--no-isolate');
+    expect(args.some((arg) => arg.startsWith('--concurrent'))).toBe(false);
+  }
+});
+
+test('D1 and build commands discover only their own suites', async () => {
+  const { scripts } = await Bun.file('package.json').json();
   for (const [command, directory] of [
     ['test:integration', 'integration'],
     ['test:build', 'build'],
   ]) {
-    const output = discover(['bun', 'run', command!, '--']);
+    const parallel = discover(['bun', 'run', command!, '--']);
+    // Parallel output hides file names; use the same command without workers to check every path.
+    const output = discover([
+      'sh',
+      '-c',
+      scripts[command!].replace(' --parallel=2', '') + ' "$@"',
+      command!,
+    ]);
     const files = output.split('\n').filter((line) => /\.(?:test|spec)\.tsx?:$/.test(line));
-    expect(files.length).toBeGreaterThan(0);
-    for (const file of files) expect(file).toStartWith(`tests/${directory}/`);
+    const expected = [...new Bun.Glob('**/*.test.{ts,tsx}').scanSync(`tests/${directory}`)].map(
+      (file) => `tests/${directory}/${file}:`,
+    );
+    expect(expected.length).toBeGreaterThan(0);
+    expect(parallel).toContain('2x PARALLEL');
+    expect(parallel).toContain(`Searched ${expected.length} files`);
+    expect(files.sort()).toEqual(expected.sort());
     expect(output).not.toContain('.spec.ts:');
   }
 }, 15_000);
