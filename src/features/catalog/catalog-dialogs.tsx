@@ -15,6 +15,9 @@ import { countryNames } from './country-names';
 import { CatalogGeography, degreeText, listingType, Logo, rankings } from './catalog-display';
 
 import { MatchDetails } from './match-details';
+import { MatchAssumptions } from './match-assumptions';
+import { StudyTerms } from './catalog-display';
+import type { StudyMatch } from './study-match';
 import { catalogSearch } from './source';
 import type { PublicOpportunity } from './source';
 import { SavePlanButton } from '../plans/save-button';
@@ -146,7 +149,7 @@ export function RoundDetails({ rounds, calendar = false }: { rounds?: Applicatio
 function RelatedLinks({ records, onNavigate }: { records: { id: string; name: string }[]; onNavigate?: () => void }) {
   return <ul>{records.map(record => <li key={record.id}><Link to="/explore" search={catalogSearch.parse({ detail: record.id })} onClick={onNavigate} className="inline-flex min-h-11 items-center text-primary underline underline-offset-4">{record.name}</Link></li>)}</ul>;
 }
-export function ComparisonDetail({ ids, finalFocus }: { ids: string[];  finalFocus: RefObject<HTMLElement | null> }) {
+export function ComparisonDetail({ ids, matches, finalFocus }: { ids: string[]; matches: Map<string, StudyMatch>; finalFocus: RefObject<HTMLElement | null> }) {
   const { sessionId } = useStudent();
   const goals = useQuery({ ...goalsQuery(sessionId ?? ''), enabled: Boolean(sessionId) });
   const query = useQuery(comparisonQuery(ids));
@@ -163,7 +166,10 @@ export function ComparisonDetail({ ids, finalFocus }: { ids: string[];  finalFoc
   return <CatalogModal wide finalFocus={finalFocus} title={'More informed choices.'} description={`Compare ${ids.length} opportunities, then save your choices for a closer look.`} footer={<><DialogClose render={<Button variant="outline"/>}>{'Review again'}</DialogClose>{list && <ComparisonSave targets={list.map(p => ({ opportunityId: p.id, kind: p.catalogSummary!.kind }))}/>}</>}>
     {!list ? <QueryFeedback  error={query.isError} retry={() => void query.refetch()}/> : <>
       <p className="mb-[10px] hidden text-[13px] text-muted-foreground [@media(width<=760px)]:block">{'Swipe the table sideways to see each choice.'}</p>
-      <div role="region" aria-label={'Comparison table, scroll horizontally to see every choice'} tabIndex={0} className="overflow-x-auto rounded-xl border border-border"><table className="w-full min-w-[560px] border-collapse text-[14px] [&_th]:bg-muted [&_th]:font-bold [&_th]:first:w-[140px] [&_th]:first:min-w-[110px] [&_td]:min-w-[175px] [&_td]:bg-white [&_th:not(:first-child)]:min-w-[175px] [&_th]:border-r [&_th]:border-b [&_th]:border-border [&_th]:p-[14px] [&_th]:text-left [&_th]:align-top [&_td]:border-r [&_td]:border-b [&_td]:border-border [&_td]:p-[14px] [&_td]:align-top"><caption className="sr-only">{'Comparison of your selected opportunities'}</caption><thead><tr><th scope="col">{'Aspect'}</th>{list.map(p => <th scope="col" key={p.id}><div className="mb-[10px]"><Logo opportunity={p}/></div><h3 className="leading-[1.25] font-bold tracking-[-.015em]">{p.name}</h3></th>)}</tr></thead><tbody>{rows.map(([label, read]) => <tr key={label}><th scope="row">{label}</th>{list.map(p => <td key={p.id}>{read(p)}</td>)}</tr>)}<tr><th scope="row">{'Source'}</th>{list.map(p => <td key={p.id}><a className="text-[#9a3717] underline underline-offset-[3px]" href={p.url} target="_blank" rel="noopener noreferrer">{'Official website'}<span className="sr-only"> {p.name} {'(new tab)'}</span></a></td>)}</tr></tbody></table></div>
+      <div role="region" aria-label={'Comparison table, scroll horizontally to see every choice'} tabIndex={0} className="overflow-x-auto rounded-xl border border-border"><table className="w-full min-w-[560px] border-collapse text-[14px] [&_th]:bg-muted [&_th]:font-bold [&_th]:first:w-[140px] [&_th]:first:min-w-[110px] [&_td]:min-w-[175px] [&_td]:bg-white [&_th:not(:first-child)]:min-w-[175px] [&_th]:border-r [&_th]:border-b [&_th]:border-border [&_th]:p-[14px] [&_th]:text-left [&_th]:align-top [&_td]:border-r [&_td]:border-b [&_td]:border-border [&_td]:p-[14px] [&_td]:align-top"><caption className="sr-only">{'Comparison of your selected opportunities'}</caption><thead><tr><th scope="col">{'Aspect'}</th>{list.map(p => <th scope="col" key={p.id}><div className="mb-[10px]"><Logo opportunity={p}/></div><h3 className="leading-[1.25] font-bold tracking-[-.015em]">{p.name}</h3></th>)}</tr></thead><tbody>{rows.map(([label, read]) => <tr key={label}><th scope="row">{label}</th>{list.map(p => <td key={p.id}>{read(p)}</td>)}</tr>)}<tr><th scope="row">Match and assumptions</th>{list.map(p => {
+        const match = matches.get(p.id);
+        return <td key={p.id}>{match ? <><strong>{match.label}</strong><StudyTerms option={match}/><MatchAssumptions match={match}/></> : p.catalogSummary?.studyOptions ? 'No Study Option matches the current filters.' : 'No assessed Study Option.'}</td>;
+      })}</tr><tr><th scope="row">{'Source'}</th>{list.map(p => <td key={p.id}><a className="text-[#9a3717] underline underline-offset-[3px]" href={p.url} target="_blank" rel="noopener noreferrer">{'Official website'}<span className="sr-only"> {p.name} {'(new tab)'}</span></a></td>)}</tr></tbody></table></div>
       <Alert role={undefined} className={infoClass}><Icon name="compass"/><p>{'Scholarship and university admission applications may be separate. Consider the degree level, funding coverage, and requirements when making your plan.'}</p></Alert>
     </>}
   </CatalogModal>;

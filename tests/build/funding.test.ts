@@ -3,6 +3,113 @@ import { cp, mkdtemp, rm } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { buildCatalog } from '../../scripts/build-catalog';
+import { parse, stringify } from 'yaml';
+
+test('publishes qualitative funding with exact scope, dated evidence and unchecked costs', async () => {
+  const root = await mkdtemp(join(tmpdir(), 'qualitative-funding-'));
+  try {
+    const source = join(root, 'source'), output = join(root, 'output');
+    await cp('tests/fixtures/degree-programs', source, { recursive: true });
+    await cp('tests/fixtures/funding', source, { recursive: true });
+    const path = join(source, 'scholarships/budget-award/opportunity.yaml');
+    const record = parse(await Bun.file(path).text());
+    const numericBudget = record.sharedFindings.fullFunding.assessment;
+    record.sharedFindings.fullFunding = {
+      confidence: 'assumed', result: 'pass',
+      assumption: 'The provider full-scholarship label covers tuition, housing and ordinary living costs.',
+      gap: 'Costs and renewal remain unchecked.',
+      sources: [{ url: 'https://college.example/budget-award', checkedAt: '2025-05-01', excerpt: 'A full scholarship for the MSc in Data Science.' }],
+      assessment: {
+        basis: 'qualitative', method: 'provider-label', claim: 'A full scholarship for the MSc in Data Science.',
+        scope: 'Data Science MSc in London, 2025 intake.', place: 'London', period: '2025–2026',
+        uncheckedCosts: 'Housing, ordinary living costs and renewal duration remain unchecked.',
+        limits: 'Admission and selection are separate requirements.',
+      },
+    };
+    await Bun.write(path, stringify(record));
+    await buildCatalog(source, output);
+    const { version, entries } = await Bun.file(join(output, 'v1/discovery.json')).json();
+    const summary = entries.find((entry: { id: string }) => entry.id === 'budget-award').card.catalogSummary.studyOptions[0];
+    expect(summary.confidence.fullFunding).toBe('assumed');
+    expect(summary.findings.fullFunding).toEqual(record.sharedFindings.fullFunding);
+    const { card } = await Bun.file(join(output, 'v1', version, 'budget-award.json')).json();
+    expect(card.catalog.sharedFindings.fullFunding).toEqual(record.sharedFindings.fullFunding);
+    expect(card.catalogSummary.studyOptions[1].confidence.fullFunding).toBeUndefined();
+
+    const publication = await Bun.file(join(output, 'v1/discovery.json')).text();
+    const valid = structuredClone(record.sharedFindings.fullFunding);
+    const invalid = [
+      { ...valid, confidence: 'confirmed' },
+      { ...valid, assumption: '' }, { ...valid, gap: '' }, { ...valid, sources: [] },
+      { ...valid, sources: [{ url: 'https://college.example/budget-award' }] },
+      { ...valid, assessment: { ...valid.assessment, knownBudget: { ...numericBudget, tuition: 9000 } } },
+      { ...valid, assessment: { ...valid.assessment, stipend: 0 } },
+      ...['claim', 'scope', 'place', 'period', 'limits', 'uncheckedCosts', 'method'].map(field => {
+        const assessment = { ...valid.assessment };
+        delete assessment[field];
+        return { ...valid, assessment };
+      }),
+    ];
+    for (const finding of invalid) {
+      record.sharedFindings.fullFunding = finding;
+      await Bun.write(path, stringify(record));
+      await expect(buildCatalog(source, output)).rejects.toThrow();
+      expect(await Bun.file(join(output, 'v1/discovery.json')).text()).toBe(publication);
+    }
+    record.sharedFindings.fullFunding = { ...valid, assessment: { ...valid.assessment, method: 'inference', knownBudget: numericBudget } };
+    await Bun.write(path, stringify(record));
+    await buildCatalog(source, output);
+  } finally { await rm(root, { recursive: true, force: true }); }
+});
+
+test('qualitative assumptions retain known budgets and cannot replace funding failures or conflicts', async () => {
+  const root = await mkdtemp(join(tmpdir(), 'funding-protections-'));
+  try {
+    const source = join(root, 'source'), output = join(root, 'output');
+    await cp('tests/fixtures/degree-programs', source, { recursive: true });
+    await cp('tests/fixtures/funding', source, { recursive: true });
+    await buildCatalog(source, output);
+    const path = join(source, 'scholarships/budget-award/opportunity.yaml');
+    const original = parse(await Bun.file(path).text());
+    const assumed = {
+      confidence: 'assumed', result: 'pass', assumption: 'The provider label covers ordinary costs.', gap: 'Costs remain unchecked.',
+      sources: [{ url: 'https://college.example/budget-award', checkedAt: '2025-05-01' }],
+      assessment: { basis: 'qualitative', method: 'provider-label', claim: 'Full scholarship.', scope: 'Data Science MSc in London.',
+        place: 'London', period: '2025–2026', limits: 'Selection is not guaranteed.', uncheckedCosts: 'Costs remain unchecked.' },
+    };
+    const file = Bun.file(join(output, 'v1/discovery.json'));
+    const published = await file.text();
+    for (const shared of [
+      original.sharedFindings.fullFunding,
+      { confidence: 'conflicting', sources: original.sharedFindings.fullFunding.sources },
+      original.studyOptions[1].findings.fullFunding,
+    ]) {
+      const record = structuredClone(original);
+      record.sharedFindings.fullFunding = shared;
+      record.studyOptions[0].findings = { fullFunding: assumed };
+      await Bun.write(path, stringify(record));
+      await expect(buildCatalog(source, output)).rejects.toThrow();
+      expect(await file.text()).toBe(published);
+    }
+    const record = structuredClone(original);
+    record.studyOptions[0].findings = { fullFunding: {
+      ...assumed, assessment: { ...assumed.assessment, knownBudget: original.sharedFindings.fullFunding.assessment },
+    } };
+    await Bun.write(path, stringify(record));
+    await buildCatalog(source, output);
+    const { entries } = await file.json();
+    expect(entries.find((entry: { id: string }) => entry.id === 'budget-award').card.catalogSummary.studyOptions[0].findings.fullFunding.assessment.knownBudget).toMatchObject({ stipend: 16000, housing: 9000, livingExcludingHousing: 6000 });
+    record.studyOptions[0].findings.fullFunding = {
+      confidence: 'confirmed', result: 'fail', sources: assumed.sources,
+      assessment: { ...assumed.assessment, method: 'inference', claim: 'Tuition only. Housing and living costs are excluded.' },
+    };
+    await Bun.write(path, stringify(record));
+    await buildCatalog(source, output);
+    const excluded = (await file.json()).entries.find((entry: { id: string }) => entry.id === 'budget-award').card.catalogSummary.studyOptions[0];
+    expect(excluded.confidence.fullFunding).toBeUndefined();
+    expect(excluded.findings.fullFunding).toMatchObject({ confidence: 'confirmed', result: 'fail', assessment: { claim: 'Tuition only. Housing and living costs are excluded.' } });
+  } finally { await rm(root, { recursive: true, force: true }); }
+});
 
 test('publishes one award budget with dated evidence and the course-specific shortfall', async () => {
   const root = await mkdtemp(join(tmpdir(), 'funding-'));

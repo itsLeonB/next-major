@@ -167,7 +167,7 @@ const admission = z.strictObject({
   logo: assetName.optional(),
 });
 export const admissionRecord = admission.refine(validConflicts(admission.shape), conflictError);
-const sources = z.array(z.strictObject({ url: httpsURL, checkedAt: z.iso.date() })).min(1);
+const sources = z.array(z.strictObject({ url: httpsURL, checkedAt: z.iso.date(), excerpt: text.optional() })).min(1);
 const support = { assumption: text, gap: text, sources };
 const confirmed = z.strictObject({ confidence: z.literal('confirmed'), result: z.enum(['pass', 'fail']), sources });
 const assumed = z.strictObject({ confidence: z.literal('assumed'), result: z.literal('pass'), ...support });
@@ -217,11 +217,20 @@ const scholarship = admission.extend({
   relatedAdmissions: z.array(sourceID).optional(),
   applicationMethod: z.enum(['separate-application', 'automatic-consideration', 'nomination', 'unknown']),
 });
-export const scholarshipRecord = scholarship.refine(validConflicts(scholarship.shape), conflictError);
+export const scholarshipRecord = scholarship.refine(validConflicts(scholarship.shape), conflictError)
+  .refine(record => record.studyOptions?.every(option => (['residence', 'fullFunding'] as const).every(key => {
+    const shared = record.sharedFindings?.[key], local = option.findings?.[key];
+    if (local?.confidence !== 'assumed' || !shared) return true;
+    if (shared.confidence === 'conflicting' || ('result' in shared && shared.result === 'fail')) return false;
+    if (key !== 'fullFunding' || !('assessment' in shared) || !('assessment' in local)) return true;
+    // A broad label must retain, not erase, an existing numeric assessment.
+    return shared.assessment.basis === 'qualitative' || local.assessment.basis !== 'qualitative'
+      || isDeepStrictEqual(shared.assessment, local.assessment.knownBudget);
+  })) ?? true, 'An assumption cannot replace a known failure, conflict or numeric funding evidence');
 export type Provider = z.infer<typeof providerRecord> & { id: string };
 export type Scholarship = z.infer<typeof scholarshipRecord> & { id: string; kind: 'scholarship' };
 export type Admission = z.infer<typeof admissionRecord> & { id: string; kind: 'admission' };
-export type OptionSummary = Omit<StudyOption, 'findings' | 'pastTerms'> & {
+export type OptionSummary = StudyOption & {
   degreeProgramName?: string;
   pastYear?: number;
   requiredPresence?: ('remote' | string[])[];

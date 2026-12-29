@@ -1,6 +1,39 @@
 import { expect } from '@playwright/test';
 import { catalogReady, chooseDestination, test } from './fixtures/public/fixtures';
 
+for (const width of [1440, 390]) {
+  test(`All exposes study filters and preserves them through Scholarship and reload: ${width}`, async ({ page }) => {
+    await page.setViewportSize({ width, height: 900 });
+    await page.goto('/explore');
+    await catalogReady(page);
+    const open = page.getByRole('button', { name: 'Filters', exact: true });
+    await open.click();
+    await page.getByLabel('Teaching language', { exact: true }).selectOption('English');
+    await page.getByLabel('Subject or group', { exact: true }).selectOption('Technology');
+    await page.getByRole('checkbox', { name: 'No scholarship requirement to leave', exact: true }).check();
+    await page.getByRole('button', { name: 'Apply filters', exact: true }).click();
+    const type = page.getByRole('group', { name: 'Opportunity type', exact: true });
+    for (const view of ['Scholarship', 'All']) {
+      await type.getByRole('button', { name: view, exact: true }).click();
+      await expect(page).toHaveURL(/teachingLanguage=English/);
+      await expect(page).toHaveURL(/subject=Technology/);
+      await expect(page).toHaveURL(/noDeparture=true/);
+      for (const label of ['English', 'Technology', 'No scholarship requirement to leave']) {
+        await expect(page.getByRole('button', { name: 'Remove filter ' + label, exact: true })).toBeVisible();
+      }
+    }
+    const shared = page.url();
+    await page.reload();
+    await catalogReady(page);
+    await expect(page).toHaveURL(shared);
+    await open.click();
+    await expect(page.getByLabel('Teaching language', { exact: true })).toHaveValue('English');
+    await expect(page.getByLabel('Subject or group', { exact: true })).toHaveValue('Technology');
+    await expect(page.getByRole('checkbox', { name: 'No scholarship requirement to leave', exact: true })).toBeChecked();
+    expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
+  });
+}
+
 test('one course must offer the selected language at the selected campus', async ({ page }) => {
   await page.goto('/explore?type=scholarship');
   await catalogReady(page);

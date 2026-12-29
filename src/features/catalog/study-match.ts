@@ -3,7 +3,10 @@ import type { CatalogSearch } from './source';
 import { matchesStudy } from './study';
 import type { OptionSummary } from './yaml-source';
 
-export type StudyMatch = OptionSummary & { label: 'Confirmed Match' | 'Likely Match' };
+export type StudyMatch = OptionSummary & {
+  label: 'Confirmed Match' | 'Likely Match';
+  activeConditions: (keyof OptionSummary['confidence'])[];
+};
 
 export function studyMatch(options: OptionSummary[], filters: CatalogSearch): StudyMatch | undefined {
   const active: (keyof OptionSummary['confidence'])[] = ['nationality', 'residence', 'attendance'];
@@ -27,9 +30,9 @@ export function studyMatch(options: OptionSummary[], filters: CatalogSearch): St
     if (!canAttend(option, filters.applyFrom)) continue;
     if (!active.every(key => option.confidence[key])) continue;
     if (!option.pastYear && active.every(key => option.confidence[key] === 'confirmed')) {
-      return { ...option, label: 'Confirmed Match' };
+      return { ...option, label: 'Confirmed Match', activeConditions: active };
     }
-    if (filters.likely) likely ??= { ...option, label: 'Likely Match' };
+    if (filters.likely) likely ??= { ...option, label: 'Likely Match', activeConditions: active };
   }
   return likely;
 }
