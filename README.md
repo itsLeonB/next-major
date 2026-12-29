@@ -21,7 +21,7 @@
 
 ## Check code before committing
 
-- `bun install --frozen-lockfile` installs the pre-commit hook. It formats staged content and applies safe lint fixes without committing unstaged edits. Remaining lint warnings or errors block the commit.
+- `bun install --frozen-lockfile` installs the pre-commit hook. It formats staged content and applies safe lint fixes without committing unstaged edits. Remaining lint warnings or errors block the commit. The hook then typechecks the whole working tree, including unstaged edits, and type errors block the commit.
 - Run `bun run lint` and `bun run format:check` to check all maintained files. CI runs both checks alongside the existing checks.
 - Run `bun run lint:fix` and `bun run format` to fix files before staging them. Generated files, installed skills, migration metadata, archived Catalog data, and reference fixtures stay unchanged.
 

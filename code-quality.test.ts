@@ -53,6 +53,10 @@ test('pre-commit fixes staged content, preserves unstaged edits, and restores fa
     for (const path of ['package.json', '.oxlintrc.json', '.oxfmtrc.json', '.husky/pre-commit']) {
       write(path, readFileSync(join(root, path), 'utf8'));
     }
+    // The fixture has no app to typecheck, so a stub stands in: it fails while the marker exists.
+    const manifest = JSON.parse(readFileSync(join(cwd, 'package.json'), 'utf8'));
+    manifest.scripts.typecheck = 'test ! -e type-error';
+    write('package.json', JSON.stringify(manifest, null, 2) + '\n');
     write('.gitignore', 'node_modules/\n.husky/_/\n');
     ok('git', 'init');
     ok('git', 'config', 'user.name', 'Hook test');
@@ -88,6 +92,13 @@ test('pre-commit fixes staged content, preserves unstaged edits, and restores fa
     expect(ok('git', 'diff')).toBe(unstaged);
     expect(readFileSync(join(cwd, 'broken.tsx'), 'utf8')).toBe('export const broken= <img />;\n');
     expect(ok('git', 'stash', 'list')).toBe('');
+    ok('git', 'restore', '--staged', 'broken.tsx');
+    write('type-error', '');
+    write('typed.ts', 'export const typed = 1;\n');
+    ok('git', 'add', 'typed.ts');
+    expect(run('git', 'commit', '-m', 'type error').code).not.toBe(0);
+    rmSync(join(cwd, 'type-error'));
+    ok('git', 'commit', '-m', 'types pass');
     const ignored = [
       'src/routeTree.gen.ts',
       'worker-configuration.d.ts',
@@ -99,7 +110,6 @@ test('pre-commit fixes staged content, preserves unstaged edits, and restores fa
       mkdirSync(dirname(join(cwd, path)), { recursive: true });
       write(path, 'deliberately invalid generated content');
     }
-    ok('git', 'restore', '--staged', 'broken.tsx');
     ok('git', 'add', ...ignored);
     ok('git', 'commit', '-m', 'ignored generated files');
     ok(
