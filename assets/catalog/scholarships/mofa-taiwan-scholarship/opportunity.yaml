@@ -7,7 +7,8 @@ description: >-
   Apply separately to a university and to the mission responsible for the home country;
   mission nomination and MOFA selection determine the award. The rules mainly cover
   diplomatic allies and permit special consideration for other countries. Indonesian
-  access and a local application route remain unconfirmed, not rejected.
+  nationality is assumed eligible only if MOFA grants special consideration; acceptance
+  and local application rules remain unconfirmed.
   Applicants need an excellent academic record, good character and no criminal record.
   Prior Taiwan study at the same level, overseas compatriot status, concurrent exchange
   status and a prior scholarship revocation can exclude applicants. English proof and
@@ -24,8 +25,10 @@ verification:
     - &nccu https://imba.nccu.edu.tw/en/Admissions/Tuition&Fees
     - &gmba https://gmba.ntu.edu.tw/en/facts_figures/program_details
     - &reference https://drive.google.com/file/d/1N0adFppX-GM1W5_nDkvoTffT8vACiqG0/view?usp=sharing
-  officialSourceUrls: [*rules, *fees, *living, *nccu, *gmba]
-  lastCheckedAt: 2026-12-03
+    - &programOffice https://taiwanscholarship.moe.gov.tw/web/pages.aspx?p=7
+    - &currentAgreement https://drive.google.com/file/d/1UYYSpYt4aOGG8Al1ZyyJaoxXtVSlq_pC/view?usp=sharing
+  officialSourceUrls: [*rules, *fees, *living, *nccu, *gmba, *programOffice, *currentAgreement]
+  lastCheckedAt: 2026-12-29
 levels: [S1, S2, S3]
 funding: >-
   NT$33,000 monthly for degree study plus economy flights to and from Taiwan.
@@ -40,20 +43,38 @@ sharedFindings:
   degreeLevel: &degree
     result: pass
     confidence: confirmed
-    sources: [{ url: *rules, checkedAt: 2026-12-03 }]
+    sources:
+      - url: *rules
+        checkedAt: 2026-12-29
+        excerpt: 'Degree programs: Recipients may apply for admission to any degree program leading to an undergraduate, master’s or doctoral degree, excluding in-service programs.'
   destinationCountry: *degree
   nationality:
-    confidence: unknown
-    gap: The 11 July 2023 guidelines allow special consideration outside diplomatic allies, but no Indonesian MOFA call, quota or acceptance procedure was confirmed. Discretion alone does not establish Indonesian eligibility. MOE and TaiwanICDF routes are separate awards.
-    sources: [{ url: *rules, checkedAt: 2026-12-03 }]
+    countries: [indonesia]
+    result: pass
+    confidence: assumed
+    assumption: MOFA accepts Indonesian candidates under its special-consideration provision for other countries. The guidelines do not explicitly exclude Indonesia; this is not confirmed acceptance.
+    gap: Public checks on 29 December 2026 found no applicable Indonesian MOFA special-consideration procedure, quota or mission acceptance. The mission may decline discretionary consideration. Local submission and attendance rules remain unknown. MOE and TaiwanICDF routes are separate awards.
+    sources:
+      - url: *rules
+        checkedAt: 2026-12-29
+        excerpt: 'The Scholarship is, in principle, granted to students from countries that have diplomatic relations with Taiwan. However, special consideration may also be given to students from other countries.'
+      - url: *programOffice
+        checkedAt: 2026-12-29
+        excerpt: Countries that have diplomatic relations with Taiwan, or have been recognized as friendly relations with Taiwan by MOFA.
   attendance:
     confidence: unknown
-    gap: Missions set local submission and interview rules. The home-country mission rule does not confirm the steps or application location for an Indonesian MOFA route.
-    sources: [{ url: *rules, checkedAt: 2026-12-03 }]
+    gap: Missions set local submission and interview rules. Public checks on 29 December 2026 found no applicable Indonesian MOFA submission or attendance rules. Other missions' procedures do not establish access from Indonesia.
+    sources:
+      - url: *rules
+        checkedAt: 2026-12-29
+        excerpt: 'Applicants should submit the following documents to the ROC diplomatic mission responsible for their home country:'
   noPriorTies:
     confidence: unknown
-    gap: Confirm an Indonesian special-consideration route without another country's qualifying ties before using this award as a match.
-    sources: [{ url: *rules, checkedAt: 2026-12-03 }]
+    gap: General eligibility does not require prior foreign ties, but Indonesian special-consideration terms remain unknown. Confirm those terms before using this award as a match.
+    sources:
+      - url: *rules
+        checkedAt: 2026-12-29
+        excerpt: Other documents requested by diplomatic missions accepting the application.
   degreeProgramId:
     confidence: unknown
     gap: The April 2026 English-course reference is not an exclusive MOFA roster. Confirm the regular non-in-service course and individual MOFA acceptance; reviewAwards tokens alone do not establish a funded link.
@@ -64,11 +85,14 @@ sharedFindings:
     result: pass
     confidence: assumed
     terms: checked-silence
-    assumption: The reviewed guidelines and blank agreement state no post-study departure duty. Return airfare and farewell speeches do not create a binding return rule.
+    assumption: The guidelines and the blank agreement linked by the program office on 29 December 2026 state no express post-study departure duty. Return airfare, farewell attendance and a permanent mailing address do not require departure.
     gap: Signed or mission-specific terms may differ. This assumption grants no immigration or work rights.
     sources:
-      - { url: *rules, checkedAt: 2026-12-03 }
+      - { url: *rules, checkedAt: 2026-12-29 }
       - { url: *agreement, checkedAt: 2026-12-03 }
+      - url: *currentAgreement
+        checkedAt: 2026-12-29
+        excerpt: Upon completion of my study program in Taiwan, I will submit a school report and my permanent residence mailing address to the institution at which I was enrolled in Taiwan and to the representative office in my home country.
 studyOptions:
   - id: ntu-low-cost-dorm-masters
     degreeLevel: S2
@@ -85,12 +109,18 @@ studyOptions:
         assumption: Four monthly stipends at NT$33,000 cover the selected low-cost dorm estimate and the published NTU MOFA Engineering/EECS fee for the same four-month semester comparison. Rent appears once.
         gap: Dorm availability, summer costs, taxes, initial insurance, deposits, extra course fees and start-up cash remain uncertain. This is not year-round coverage or proof of a funded English course.
         sources: &ntuBudget
-          - { url: *rules, checkedAt: 2026-12-03 }
-          - { url: *fees, checkedAt: 2026-12-03 }
-          - { url: *living, checkedAt: 2026-12-03 }
+          - url: *rules
+            checkedAt: 2026-12-29
+            excerpt: Scholarship recipients will be given a monthly stipend of NT$28,000 for the LEP and NT$33,000 for degree programs.
+          - url: *fees
+            checkedAt: 2026-12-29
+            excerpt: '30,360'
+          - url: *living
+            checkedAt: 2026-12-29
+            excerpt: Estimated cost of living per semester (based on 4 months) in Taipei
         assessment:
           place: National Taiwan University, Taipei · low-cost on-campus dorm scenario
-          period: Four-month semester estimate using 2026/27 tuition and the cost page checked 3 December 2026
+          period: Four-month semester estimate using 2026/27 tuition and the cost page checked 29 December 2026
           currency: TWD
           stipend: 132000
           tuitionWaiver: 0
@@ -117,7 +147,7 @@ studyOptions:
         sources: *ntuBudget
         assessment:
           place: National Taiwan University, Taipei · published low off-campus scenario
-          period: Four-month semester estimate using 2026/27 tuition and the cost page checked 3 December 2026
+          period: Four-month semester estimate using 2026/27 tuition and the cost page checked 29 December 2026
           currency: TWD
           stipend: 132000
           tuitionWaiver: 0
