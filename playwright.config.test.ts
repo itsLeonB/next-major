@@ -74,7 +74,19 @@ test('isolated runner forwards valid shards without treating them as file filter
     expect(needsFeaturePublication(parseArgs(args).files)).toBe(true);
   }
   expect(parseArgs(['--shard=1/4', 'tests/home.spec.ts']).files).toEqual(['tests/home.spec.ts']);
-  for (const value of ['', '0/4', '1/0', '5/4', '-1/4', '1.5/4', '1/4/2', '1/9007199254740992'])
+  expect(parseArgs(['--shard=256/256']).playwright).toEqual(['--shard=256/256']);
+  for (const value of [
+    '',
+    '0/4',
+    '1/0',
+    '5/4',
+    '-1/4',
+    '1.5/4',
+    '1/4/2',
+    '1/257',
+    '1/4294967296',
+    '1/9007199254740992',
+  ])
     expect(() => parseArgs([`--shard=${value}`])).toThrow();
   expect(() => parseArgs(['--shard'])).toThrow();
 });

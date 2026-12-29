@@ -30,7 +30,7 @@ export function parseArgs(args: string[], port = 4398) {
       assert(
         match &&
           Number.isSafeInteger(Number(match[1])) &&
-          Number.isSafeInteger(Number(match[2])) &&
+          Number(match[2]) <= 256 &&
           Number(match[1]) <= Number(match[2]),
         `Invalid shard: ${value}`,
       );
