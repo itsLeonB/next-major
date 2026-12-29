@@ -18,7 +18,7 @@ concurrency:
 
 jobs:
   test:
-    name: ${{ matrix.name }}
+    name: ${{ matrix.shard && format('{0} ({1})', matrix.name, matrix.shard) || matrix.name }}
     runs-on: ubuntu-24.04
     timeout-minutes: 45
     strategy:
@@ -33,8 +33,40 @@ jobs:
           - name: test:build
           - name: test:public
             browser: true
+            shard: 1/4
+          - name: test:public
+            browser: true
+            shard: 2/4
+          - name: test:public
+            browser: true
+            shard: 3/4
+          - name: test:public
+            browser: true
+            shard: 4/4
           - name: test:features
             browser: true
+            shard: 1/8
+          - name: test:features
+            browser: true
+            shard: 2/8
+          - name: test:features
+            browser: true
+            shard: 3/8
+          - name: test:features
+            browser: true
+            shard: 4/8
+          - name: test:features
+            browser: true
+            shard: 5/8
+          - name: test:features
+            browser: true
+            shard: 6/8
+          - name: test:features
+            browser: true
+            shard: 7/8
+          - name: test:features
+            browser: true
+            shard: 8/8
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -82,4 +114,5 @@ jobs:
           </fontconfig>
           XML
           fc-match system-ui
-      - run: bun run ${{ matrix.name }}
+      # Each shard owns its Worker, D1 database and serial Playwright worker.
+      - run: bun run ${{ matrix.name }} ${{ matrix.shard && format('--shard={0}', matrix.shard) || '' }}

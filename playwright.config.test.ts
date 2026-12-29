@@ -68,6 +68,29 @@ test('isolated runner accepts only bounded test filters and a single port', () =
   for (const port of ['0', '65535', '4409.5', 'invalid'])
     expect(() => parseArgs(['--port', port])).toThrow();
 });
+test('isolated runner forwards valid shards without treating them as file filters', () => {
+  for (const args of [['--shard', '2/8'], ['--shard=2/8']]) {
+    expect(parseArgs(args)).toEqual({ port: 4398, files: [], playwright: ['--shard=2/8'] });
+    expect(needsFeaturePublication(parseArgs(args).files)).toBe(true);
+  }
+  expect(parseArgs(['--shard=1/4', 'tests/home.spec.ts']).files).toEqual(['tests/home.spec.ts']);
+  expect(parseArgs(['--shard=256/256']).playwright).toEqual(['--shard=256/256']);
+  for (const value of [
+    '',
+    '0/4',
+    '1/0',
+    '5/4',
+    '-1/4',
+    '1.5/4',
+    '1/4/2',
+    '1/257',
+    '1/4294967296',
+    '1/9007199254740992',
+  ])
+    expect(() => parseArgs([`--shard=${value}`])).toThrow();
+  expect(() => parseArgs(['--shard'])).toThrow();
+});
+
 test('feature publication builds follow Playwright file regexes without narrowing grep or line filters', () => {
   for (const args of [
     [],

@@ -8,9 +8,9 @@ const root = import.meta.dir;
 
 test('CI adds lint and format checks without dropping existing checks or enabling Catalog install scripts', () => {
   const workflow = parse(readFileSync('.github/workflows/test.yml', 'utf8'));
-  expect(
-    workflow.jobs.test.strategy.matrix.include.map((job: { name: string }) => job.name),
-  ).toEqual([
+  expect([
+    ...new Set(workflow.jobs.test.strategy.matrix.include.map((job: { name: string }) => job.name)),
+  ]).toEqual([
     'lint',
     'format:check',
     'typecheck',
