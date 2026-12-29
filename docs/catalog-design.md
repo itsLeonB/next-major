@@ -1,6 +1,6 @@
 # How NextMajor maintains the Catalog
 
-This design describes the target, not the current implementation. See the [glossary](../GLOSSARY.md) for terms and [ADR 0003](adr/0003-catalog-management.md) for the publication decision.
+This design describes the target, not the current implementation. See the [glossary](../GLOSSARY.md) for terms, [ADR 0003](adr/0003-catalog-management.md) for publication, and [ADR 0005](adr/0005-allow-conditional-and-qualitative-likely-matches.md) for the accepted Likely Match evidence policy. The [research and implementation spec](https://github.com/itsLeonB/next-major/issues/160) defines the pending work.
 
 ## Records and relationships
 
@@ -24,12 +24,14 @@ Show a scholarship only if one Study Option meets all selected conditions togeth
 - Match degree level, destination, field and teaching language together. If the rules cover that combination without naming a course, show “Eligible field, no course verified.” A named course search requires evidence for that course.
 - Use standard subject names. Let Students choose a Subject Group or a specific subject. Eligibility for Computer Science can satisfy Technology, but does not establish eligibility for Data Science.
 - For the first release, check eligibility for Indonesian citizens. Keep nationality rules in the Catalog as published by each Provider. Study destinations remain unrestricted.
-- Default the application location to Indonesia. Let Students abroad choose where they will apply from. Check physical presence requirements for each step, including interviews. Do not infer legal residence from location.
+- Default the application location to Indonesia. Let Students abroad choose where they will apply from. Check physical presence requirements for each step, including interviews. Do not infer legal residence from location. A documented residence rule can support a conditional Likely Match if the exact personal condition appears with the result.
 - Let Students exclude Routes that require prior ties outside Indonesia, such as citizenship, residence or a degree there.
-- Compare one award with tuition, housing and ordinary living costs for the same place and period. Cite the budget, count each cost once and label estimates. A tuition waiver alone does not establish Full Funding. Store the award and cost figures with their currencies and periods. The researcher records the Funding Assessment. The app filters on that assessment instead of recalculating it.
+- Assess one award against tuition, housing and ordinary living costs for the same place and period. Numeric assessments cite a budget, count costs once, label estimates and retain known amounts, currencies and periods. Qualitative assessments record the applicable Provider claim and its scope, assumptions and unchecked costs. An applicable “full scholarship” claim can support assumed Full Funding without a numeric budget, but never override an explicit failure or unresolved conflict. Do not invent missing amounts or replace them with zeros. A tuition waiver alone does not establish Full Funding. The researcher records the Funding Assessment; the app filters on it instead of recalculating it.
 - “No scholarship requirement to leave” excludes mandatory departure even if it comes later. It says nothing about immigration or work rights.
 
-Show Confirmed Matches by default. Let Students include Likely Matches. Explain each assumption, its source and what could change the result. For example, finding no departure clause after checking the terms supports at most a Likely Match. Unknown or disputed conditions cannot satisfy a filter.
+Show Confirmed Matches by default. Let Students include Likely Matches. Explain each match-causing assumption on the result card, with sources and limits in details and comparison before saving. Mark qualitative Provider-label funding as assumed and warn that costs remain unchecked. Conditional residence and qualitative funding findings cannot produce Confirmed Matches. For example, finding no departure clause after checking the terms supports at most a Likely Match. Unsupported gaps and unresolved disputes cannot satisfy a filter.
+
+Expose teaching language, Subject Group and no-departure controls under both All and Scholarship in the existing Filters form. Preserve compatible selections when Students switch between those views, along with URL state and applied summaries. Keep defaults unchanged. No departure requirement refers to award terms, not immigration or work permission.
 
 If current terms are unavailable, show the year of the latest applicable past terms. Use them only for Likely Matches, never to infer an open Round or deadline. Exclude discontinued awards from current matches.
 

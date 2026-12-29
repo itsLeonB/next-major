@@ -39,7 +39,7 @@ A distinct offer of study funding. A **Provider** may consider a **Student** aut
 Support from one **Scholarship Opportunity** that covers tuition, housing and ordinary living costs without personal funds. A stipend can cover more than one cost.
 
 **Funding Assessment**:
-A comparison of one award with the cost of study and living at a specific place and time. It explains whether the award provides **Full Funding** and which assumptions affect that conclusion.
+A finding about whether one award provides **Full Funding** at a specific place and time, based on numeric costs or qualitative funding evidence. It states the evidence, assumptions and limits of that conclusion.
 
 **Study Option**:
 One combination of study and funding terms that can apply together. It can cover a named **Degree Program** or a group of eligible courses.
@@ -48,7 +48,7 @@ One combination of study and funding terms that can apply together. It can cover
 A **Study Option** for which evidence confirms every condition a **Student** selected.
 
 **Likely Match**:
-A **Study Option** that meets all selected conditions only if one or more stated assumptions hold. Missing or conflicting evidence alone does not support a match.
+A **Study Option** that meets all selected conditions only if one or more stated assumptions hold, including a personal residence condition or a qualitative **Funding Assessment**. An assumption needs a stated evidence basis; an unsupported gap or unresolved conflict does not support a match.
 
 ## Applications
 
