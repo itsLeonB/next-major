@@ -1,0 +1,27 @@
+name: AFLSP 2027/28 intake
+officialExistenceSources:
+  - &award https://fytgs.hkust.edu.hk/scholarships/asian-future-leaders-scholarship-program
+verification:
+  status: confirmed
+  sourceUrls: &sources [*award]
+  officialSourceUrls: *sources
+  lastCheckedAt: 2026-12-29
+  lastVerifiedAt: 2026-12-29
+  lastCheckOutcome: verified
+applicationWindow:
+  closes: 2027-01-24
+eligibility: Non-local students from Asia admitted to a participating full-time HKUST master's course. Previous Bai Xian Scholars cannot apply again.
+funding: MPhil support is up to about HKD 279,120 annually including tuition and PGS, for two years subject to renewal. Taught master's terms differ; do not transfer MPhil funding findings to them.
+selectionProcess: Academic and English performance, intercultural understanding, leadership and service inform selection. HKUST can interview face-to-face or by video; a BXAI panel may also interview. Results are expected by late April 2027.
+routes:
+  - id: hkust-online
+    name: HKUST online admission and AFLSP application
+    requirements: Select the AFLSP checkbox under Program Choice and upload the separate scholarship form. Submit both the course admission application and required scholarship forms by the award deadline. The opening date, closing time and interview location for an individual applicant remain unverified.
+    deadline: 2027-01-24
+    verification:
+      status: confirmed
+      sourceUrls: *sources
+      officialSourceUrls: *sources
+      lastCheckedAt: 2026-12-29
+      lastVerifiedAt: 2026-12-29
+      lastCheckOutcome: verified

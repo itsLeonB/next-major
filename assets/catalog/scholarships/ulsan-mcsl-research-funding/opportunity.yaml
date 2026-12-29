@@ -10,10 +10,11 @@ verification:
     - *lab
     - &guide https://grad.ulsan.ac.kr/upload/352/board/2026/10/16/e196a7ac-a52f-413d-9b3b-85bc1c10a857.pdf
   officialSourceUrls: *urls
-  lastCheckedAt: 2026-12-18
+  lastCheckedAt: 2026-12-29
+  lastCheckOutcome: unchanged
   lastVerifiedAt: 2026-12-18
 levels: [S2]
-funding: MCSL describes a full scholarship with about KRW 800,000 per month for master's students. The undated offer does not specify tuition coverage, fees, deductions or paid months.
+funding: MCSL states a full scholarship with about KRW 800,000 monthly for master's students. Funding coverage is assumed, not a verified budget. Tuition waiver, required fees, net living costs and paid months remain unchecked. University tuition support covers coursework only, up to four master's semesters; application and bank fees are applicant-paid.
 eligibleUniversities: [uni-ulsan]
 eligibleUniversitiesComplete: true
 applicationMethod: separate-application
@@ -40,9 +41,19 @@ studyOptions:
       teachingLanguage:
         result: pass
         confidence: assumed
-        assumption: MCSL recruits computing and engineering graduates with English scores. Ulsan lists English tracks in Electrical Engineering and AI & Computer Engineering.
-        gap: Confirm which English track accepts MCSL researchers and whether all degree requirements are available in English.
-        sources: *both
+        assumption: MCSL recruits computing and engineering graduates with English scores. Its researchers can use Ulsan's English master's tracks in Electrical Engineering or AI & Computer Engineering.
+        gap: Confirm MCSL placement and all degree requirements in the English track. The Spring 2027 guide also requires TOPIK Level 1 or a 100-hour university Korean language course for English-track graduation.
+        sources:
+          - {
+              url: *lab,
+              checkedAt: 2026-12-29,
+              excerpt: 'TOEFL/IELTS/TOEIC score (for international applicants).',
+            }
+          - {
+              url: *guide,
+              checkedAt: 2026-12-29,
+              excerpt: 'Applicants must follow the language tracks according to the medium of instruction, either Korean (KO) or English (EN).',
+            }
       nationality: { countries: [indonesia], result: pass, confidence: confirmed, sources: *both }
       residence:
         result: pass
@@ -70,13 +81,45 @@ studyOptions:
         confidence: assumed
         assumption: Neither the lab invitation nor the admissions guide states a duty to leave after graduation.
         gap: Check the lab agreement. Immigration and work permission are separate.
-        sources: *both
-      fullFunding:
-        confidence: unknown
-        gap: Engineering tuition is KRW 5,698,000 per semester before a professor-set waiver. Check the waiver, entrance fee of KRW 775,000, registration, insurance, taxes and duration. A 2026 Ulsan room with weekday lunches and dinners cost about KRW 441,000 monthly, not a full budget. The national KRW 750,000–1,000,000 monthly estimate already includes housing and cannot establish Ulsan costs.
         sources:
-          - { url: *lab, checkedAt: 2026-12-18 }
-          - { url: *guide, checkedAt: 2026-12-18 }
+          - { url: *lab, checkedAt: 2026-12-29 }
+          - { url: *guide, checkedAt: 2026-12-29 }
+      fullFunding:
+        result: pass
+        confidence: assumed
+        assumption: MCSL's applicable full-scholarship label supports assumed tuition, housing and ordinary living coverage, not a verified budget or guaranteed waiver.
+        gap: Confirm the assigned waiver, required fees, net stipend, complete living budget and paid months. Application and bank fees are applicant-paid. A lower assigned waiver or supported shortfall overrides this label. No current funding Round is confirmed.
+        assessment:
+          basis: qualitative
+          method: provider-label
+          claim: Full scholarship with following living support.
+          scope: MCSL research master's students only, not Work & Study in Ulsan or UNIST funding.
+          place: University of Ulsan, South Korea
+          period: Undated lab offer assessed against the 2026 application terms for Spring 2027; stipend duration unknown.
+          uncheckedCosts: Tuition waiver; required-fee coverage; taxes and deductions; net living budget; housing access and deposits; insurance classification; paid months, renewal and thesis-only support. Visa, travel and document costs lack reimbursement evidence.
+          limits: >-
+            Around KRW 800,000 monthly is not a guaranteed net minimum. Engineering tuition is KRW 5,698,000 per semester before a professor-set 100%, 85%, 50% or 20% waiver; MCSL's assigned tier is unknown.
+            The guide limits tuition support to coursework, up to four master's semesters, with GPA 3.0 maintenance after the first semester and tier-specific research requirements. This does not prove 24 stipend payments. AF-1 engineering master's requires one SCIE-level thesis or two KCI-level theses as first author; no AF-1 selection is confirmed.
+            Known charges are KRW 775,000 entrance, KRW 100,000 registration, KRW 60,000 university insurance and conditional KRW 100,000 visa-document delivery. The guide estimates national health insurance at KRW 82,000 monthly in 2027 for students without regular income; applicability remains unchecked.
+            KRW 70,000 application and bank charges are applicant-paid. Without a professor or university Financial Support Guarantee Letter, successful applicants need a KRW 16,000,000 bank statement; MCSL's letter is unconfirmed.
+            Optional guide costs are about KRW 1,100,000 housing per semester and KRW 800,000 weekday or KRW 950,000 Monday–Saturday lunches and dinners. A saved Fall 2026 room and weekday-meal example costs KRW 1,638,560 for 113 days, about KRW 441,000 monthly, not a complete budget.
+            The national KRW 750,000–1,000,000 monthly estimate includes housing and is not a Ulsan budget; do not add rent again. No numeric surplus or full-duration coverage is established.
+        sources:
+          - {
+              url: *lab,
+              checkedAt: 2026-12-29,
+              excerpt: 'Full scholarship with following living support. Around 800,000 KRW/month (M.S.)',
+            }
+          - {
+              url: *guide,
+              checkedAt: 2026-12-29,
+              excerpt: 'Scholarship will be granted only for coursework periods.',
+            }
+          - {
+              url: *guide,
+              checkedAt: 2026-12-29,
+              excerpt: 'The amount of the stipend and its conditions may vary according to the professor.',
+            }
           - {
               url: https://international.ulsan.ac.kr/international/395?action=view&no=279596,
               checkedAt: 2026-12-18,

@@ -186,6 +186,145 @@ test('DAAD All Disciplines retains the access conflict independently of residenc
   }
 });
 
+test('HKUST publishes the real BXAI provider and only the assessed maximum-award MPhil match', async () => {
+  const { entries, version } = await Bun.file(join(output, 'v1/discovery.json')).json();
+  const { card } = await Bun.file(
+    join(output, 'v1', version, 'hkust-asian-future-leaders.json'),
+  ).json();
+  expect(card.catalog.providers[0]).toMatchObject({
+    id: 'bai-xian-asia',
+    name: 'Bai Xian Asia Institute',
+    website: 'https://www.bxai.org/',
+  });
+  expect(card.catalog.providers[0].country).toBeUndefined();
+  expect(card.catalog.providers[0].verification.officialSourceUrls).toContain(
+    'https://fytgs.hkust.edu.hk/scholarships/asian-future-leaders-scholarship-program',
+  );
+  expect(card.catalog.rounds).toHaveLength(1);
+  expect(card.catalog.rounds[0]).toMatchObject({
+    id: 'intake-2027-28',
+    applicationWindow: { closes: '2027-01-24' },
+    routes: [{ id: 'hkust-online', deadline: '2027-01-24' }],
+  });
+  expect(card.catalog.rounds[0].applicationWindow.opens).toBeUndefined();
+  const [option] = card.catalog.studyOptions;
+  expect(option).toMatchObject({
+    id: 'mphil-computer-science',
+    degreeProgramId: 'hkust-mphil-computer-science-and-engineering',
+    roundId: 'intake-2027-28',
+    routeId: 'hkust-online',
+  });
+  expect(option.findings.fullFunding).toMatchObject({
+    result: 'pass',
+    confidence: 'assumed',
+    assessment: { basis: 'qualitative', method: 'inference' },
+  });
+  const funding = option.findings.fullFunding;
+  for (const amount of [
+    '279,120',
+    '49,500',
+    '139,200',
+    '1,580',
+    '190,280',
+    '88,840',
+    '73,160',
+    '61,160',
+  ]) {
+    expect(funding.assessment.limits).toContain(amount);
+  }
+  expect(funding.assessment.uncheckedCosts).toContain('unknown, not zero');
+  expect(funding.sources.every((s: { checkedAt: string }) => s.checkedAt === '2026-12-29')).toBe(
+    true,
+  );
+  expect(option.findings.attendance.confidence).toBe('assumed');
+  expect(option.findings.noDeparture).toMatchObject({
+    confidence: 'assumed',
+    terms: 'checked-silence',
+  });
+  const summaries = entries.find((e: { id: string }) => e.id === card.id).card.catalogSummary
+    .studyOptions;
+  for (const filters of [originalSearch, strictSearch]) {
+    const match = studyMatch(summaries, filters)!;
+    expect(match.label).toBe('Likely Match');
+    expect(match.findings?.fullFunding).toEqual(funding);
+    expect(studyMatch(summaries, { ...filters, likely: false })).toBeUndefined();
+    expect(studyMatch(summaries, { ...filters, studyMode: 'coursework' })).toBeUndefined();
+    expect(
+      studyMatch(summaries, {
+        ...filters,
+        degreeProgramId: 'hkust-msc-information-and-cyber-security-management',
+      }),
+    ).toBeUndefined();
+  }
+});
+
+test('Ulsan publishes its lab-label assumption without hiding fees, duration or English-track gaps', async () => {
+  const { entries, version } = await Bun.file(join(output, 'v1/discovery.json')).json();
+  const { card } = await Bun.file(
+    join(output, 'v1', version, 'ulsan-mcsl-research-funding.json'),
+  ).json();
+  expect(card.catalog.rounds).toBeUndefined();
+  expect(card.catalog.verification).toMatchObject({
+    lastCheckedAt: '2026-12-29',
+    lastVerifiedAt: '2026-12-18',
+  });
+  const [option] = card.catalog.studyOptions;
+  expect(option.id).toBe('graduate-research');
+  expect(option.pastTerms.year).toBe(2026);
+  expect(option.findings.teachingLanguage.confidence).toBe('assumed');
+  expect(option.findings.teachingLanguage.gap).toContain('Confirm MCSL placement');
+  const funding = option.findings.fullFunding;
+  expect(funding).toMatchObject({
+    result: 'pass',
+    confidence: 'assumed',
+    assessment: {
+      basis: 'qualitative',
+      method: 'provider-label',
+      claim: 'Full scholarship with following living support.',
+    },
+  });
+  for (const amount of [
+    '800,000',
+    '5,698,000',
+    '775,000',
+    '100,000',
+    '60,000',
+    '82,000',
+    '70,000',
+    '16,000,000',
+    '1,638,560',
+    '750,000–1,000,000',
+  ]) {
+    expect(funding.assessment.limits).toContain(amount);
+  }
+  expect(funding.assessment.limits).toContain('does not prove 24 stipend payments');
+  expect(funding.sources).toContainEqual({
+    url: 'https://mcsl.ulsan.ac.kr/opportunities',
+    checkedAt: '2026-12-29',
+    excerpt: 'Full scholarship with following living support. Around 800,000 KRW/month (M.S.)',
+  });
+  expect(funding.sources).toContainEqual({
+    url: 'https://www.studyinkorea.go.kr/eng/life/livingExpense.do',
+    checkedAt: '2026-12-18',
+  });
+  const summaries = entries.find((e: { id: string }) => e.id === card.id).card.catalogSummary
+    .studyOptions;
+  for (const filters of [originalSearch, strictSearch]) {
+    const match = studyMatch(summaries, filters)!;
+    expect(match.label).toBe('Likely Match');
+    expect(match.pastYear).toBe(2026);
+    expect(match.findings?.fullFunding).toEqual(funding);
+    expect(match.findings?.teachingLanguage).toEqual(option.findings.teachingLanguage);
+    expect(studyMatch(summaries, { ...filters, likely: false })).toBeUndefined();
+    expect(
+      studyMatch(summaries, {
+        ...filters,
+        degreeProgramId: 'hkust-mphil-computer-science-and-engineering',
+      }),
+    ).toBeUndefined();
+  }
+});
+
 test('publishes standard subjects and their own evidence on supported named courses', async () => {
   const { entries, version } = await Bun.file(join(output, 'v1/discovery.json')).json();
   for (const [award, program, subject, confidence] of [

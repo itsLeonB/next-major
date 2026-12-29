@@ -1,0 +1,13 @@
+name: Bai Xian Asia Institute
+website: https://www.bxai.org/
+description: Funds the Asian Future Leaders Scholarship Program with partner universities, including HKUST. Its official contact address is in Hong Kong; its legal home country remains unverified.
+verification:
+  status: confirmed
+  sourceUrls: &sources
+    - https://fytgs.hkust.edu.hk/scholarships/asian-future-leaders-scholarship-program
+    - https://www.bxai.org/partner-universities/the-hong-kong-university-of-science-and-technology/
+    - https://www.bxai.org/who-we-are/about-us/contact-us/
+  officialSourceUrls: *sources
+  lastCheckedAt: 2026-12-29
+  lastVerifiedAt: 2026-12-29
+  lastCheckOutcome: verified

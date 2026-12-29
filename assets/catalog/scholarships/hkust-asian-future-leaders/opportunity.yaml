@@ -1,0 +1,231 @@
+name: HKUST Asian Future Leaders Scholarship Program
+primaryProvider: bai-xian-asia
+additionalProviders: [uni-hong-kong-university-science-technology]
+destinations: [hongkong]
+destinationsComplete: true
+description: BXAI and HKUST support non-local Asian master's students through funding and enrichment activities. This assessment covers only the full-time Computer Science and Engineering MPhil with PGS-funded admission, a maximum award and low-cost living. Apply through HKUST's online admissions system. Admission, award selection and renewal are separate decisions. The 2027/28 award deadline is 24 January 2027; no opening date is verified.
+website: &award https://fytgs.hkust.edu.hk/scholarships/asian-future-leaders-scholarship-program
+verification:
+  status: confirmed
+  sourceUrls: &urls
+    - *award
+    - &partner https://www.bxai.org/partner-universities/the-hong-kong-university-of-science-and-technology/
+    - &faq https://www.bxai.org/aflsp/scholarships/faq/
+  officialSourceUrls: *urls
+  lastCheckedAt: 2026-12-29
+  lastVerifiedAt: 2026-12-29
+  lastCheckOutcome: verified
+levels: [S2]
+funding: The MPhil package is up to about HKD 279,120 per year, including tuition and Postgraduate Studentship, for two years subject to renewal. Full Funding is assumed only for the maximum-award, low-cost PGS-funded scenario. Other funding can reduce BXAI support. Taught master's packages differ and cannot inherit this assessment.
+eligibleUniversities: [uni-hong-kong-university-science-technology]
+eligibleUniversitiesComplete: true
+degreePrograms: [hkust-mphil-computer-science-and-engineering]
+applicationMethod: separate-application
+studyOptions:
+  - id: mphil-computer-science
+    degreeProgramId: hkust-mphil-computer-science-and-engineering
+    degreeLevel: S2
+    destinationCountry: hongkong
+    studyMode: research
+    subject: Computer Science
+    teachingLanguage: English
+    roundId: intake-2027-28
+    routeId: hkust-online
+    sourceUrl: *award
+    findings:
+      degreeLevel: &degree
+        result: pass
+        confidence: confirmed
+        sources:
+          - {
+              url: &course https://prog-crs.hkust.edu.hk/pgprog/2027-28/mphil-phd-cse,
+              checkedAt: 2026-12-29,
+              excerpt: 'Master of Philosophy in Computer Science and Engineering',
+            }
+      degreeProgramId:
+        result: pass
+        confidence: confirmed
+        sources:
+          - {
+              url: *partner,
+              checkedAt: 2026-12-29,
+              excerpt: 'Eligibility extends to all research master’s and designated taught master’s programs offered at HKUST.',
+            }
+          - {
+              url: *course,
+              checkedAt: 2026-12-29,
+              excerpt: 'Master of Philosophy in Computer Science and Engineering',
+            }
+      destinationCountry:
+        result: pass
+        confidence: confirmed
+        sources:
+          - {
+              url: *award,
+              checkedAt: 2026-12-29,
+              excerpt: "With funding support from BXAI, the Scholarship covers tuition, lodging and daily subsistence costs for the students' study in Hong Kong.",
+            }
+      studyMode:
+        result: pass
+        confidence: confirmed
+        sources:
+          - {
+              url: *course,
+              checkedAt: 2026-12-29,
+              excerpt: 'Presentation and oral defense of the MPhil thesis.',
+            }
+      subject: *degree
+      teachingLanguage:
+        result: pass
+        confidence: confirmed
+        sources:
+          - {
+              url: https://fytgs.hkust.edu.hk/academics/Academic-Regulations-and-Requirements/Handbook-for-Research-Postgraduate-Studies/curriculum-requirements,
+              checkedAt: 2026-12-29,
+              excerpt: 'Unless otherwise approved by the Senate for a specific course or program of study, English is the medium of instruction and assessment at the University.',
+            }
+          - { url: *course, checkedAt: 2026-12-29 }
+      nationality:
+        countries: [indonesia]
+        result: pass
+        confidence: confirmed
+        sources:
+          - { url: *award, checkedAt: 2026-12-29, excerpt: 'A non-local student from Asia' }
+          - {
+              url: *award,
+              checkedAt: 2026-12-29,
+              excerpt: 'Past Scholars came from Chinese Mainland, India, Indonesia, Japan, Kazakhstan, South Korea, Malaysia, The Philippines, Vietnam, and more',
+            }
+      residence:
+        result: pass
+        confidence: assumed
+        rule: Non-local Asian applicants; no prior foreign residence requirement appears in the checked award, application form or course rules.
+        assumption: An Indonesian applicant can meet the non-local requirement without prior foreign residence. During study, scholars must remain in the partner university's city for most of the academic year.
+        gap: Confirm non-local classification and individual offer terms. Citizenship and Apply From do not establish personal residence history.
+        sources:
+          - { url: *award, checkedAt: 2026-12-29, excerpt: 'A non-local student from Asia' }
+          - {
+              url: &form https://fytgs.hkust.edu.hk/downloads/admissions/AFLSP202728.pdf,
+              checkedAt: 2026-12-29,
+              excerpt: 'Current Country of Residence:',
+            }
+          - {
+              url: *faq,
+              checkedAt: 2026-12-29,
+              excerpt: 'Remain in the city of the relevant Partner University for the majority of the academic year.',
+            }
+      attendance:
+        result: pass
+        confidence: assumed
+        steps:
+          - { name: HKUST online admission and AFLSP form upload, presence: remote }
+          - {
+              name: HKUST and any BXAI selection interviews if remote participation is accepted,
+              presence: remote,
+            }
+        assumption: HKUST's video interview option and any BXAI panel allow this applicant to complete selection from Indonesia.
+        gap: HKUST also permits face-to-face interviews and may require a separate BXAI panel. Confirm remote access for every selection stage; the online form alone does not prove it.
+        sources:
+          - {
+              url: *award,
+              checkedAt: 2026-12-29,
+              excerpt: 'Interested candidates can apply for the AFLSP via the Online Admissions System:',
+            }
+          - {
+              url: *award,
+              checkedAt: 2026-12-29,
+              excerpt: 'You will be invited to a face-to-face or video interview by an HKUST panel. There may also be another interview conducted by a BXAI panel.',
+            }
+      noPriorTies:
+        result: pass
+        confidence: confirmed
+        rule: Non-local Asian applicants need a recognised bachelor's degree, not a prior foreign degree or residence. The checked rules require no prior foreign ties. Previous Bai Xian Scholars cannot apply again.
+        sources:
+          - {
+              url: *course,
+              checkedAt: 2026-12-29,
+              excerpt: "Applicants seeking admissions to a master's degree program should have obtained a bachelor’s degree from a recognized institution, or an approved equivalent qualification;",
+            }
+          - { url: *award, checkedAt: 2026-12-29, excerpt: 'A non-local student from Asia' }
+          - {
+              url: *faq,
+              checkedAt: 2026-12-29,
+              excerpt: 'No. The AFLSP is only open to candidates who have never previously been selected as Bai Xian Scholars.',
+            }
+      noDeparture:
+        result: pass
+        confidence: assumed
+        terms: checked-silence
+        assumption: The checked HKUST award, 2027 cohort form and BXAI FAQ state no binding post-study departure duty. Summer participation and study-period residence are not post-study return requirements.
+        gap: Check the individual award letter. Missing the required summer program can cause disqualification and repayment. This finding gives no immigration permission or work rights.
+        sources:
+          - { url: *award, checkedAt: 2026-12-29 }
+          - {
+              url: *form,
+              checkedAt: 2026-12-29,
+              excerpt: 'Q1. Why are you applying to the Asian Future Leaders Scholarship Program (AFLSP) and what are your plans after graduation?',
+            }
+          - {
+              url: *faq,
+              checkedAt: 2026-12-29,
+              excerpt: 'Failure to attend will result in disqualification from the AFLSP and repayment (by the student to BXAI) of any scholarship funds he/she has already received.',
+            }
+      fullFunding:
+        result: pass
+        confidence: assumed
+        assumption: The maximum HKD 279,120 annual MPhil package covers tuition and low-cost ordinary living for a PGS-funded admit, using the dated off-campus estimate as a comparison. The maximum award and this budget are not guaranteed.
+        gap: Verify the actual award, fee treatment, insurance, taxes, future prices, renewal and cash before disbursement. A lower award or known shortfall overrides this scenario. No taught MSc or self-financed bench-fee case inherits this pass.
+        assessment:
+          basis: qualitative
+          method: inference
+          claim: With funding support from BXAI, the Scholarship covers tuition, lodging and daily subsistence costs for the students' study in Hong Kong.
+          scope: Full-time MPhil Computer Science and Engineering, maximum AFLSP package including tuition and PGS; low-cost off-campus scenario only.
+          place: HKUST, Hong Kong
+          period: First year of 2027/28 intake, compared with the April 2026 housing guide's 2025/26 estimates. Second-year renewal and prices remain conditional.
+          uncheckedCosts: Insurance and medical charges, taxes if applicable, general travel, courier and test fees, stamp duty, setup items, future fee and rent changes, individual award conditions and payment access. These amounts are unknown, not zero.
+          limits: >-
+            Up to about HKD 279,120 annually includes tuition and PGS; do not add a second tuition waiver or studentship. BXAI may revise support for other funding. Two years depend on renewal, full-time progress, required enrichment, first-summer attendance and other partner terms.
+            Known first-year comparison costs are HKD 49,500 tuition plus HKD 139,200 ordinary living (12 times HKD 11,600) plus HKD 1,580 application, visa and caution money (180 + 1,000 + 400), totaling HKD 190,280. The HKD 88,840 margin precedes unpriced costs, not a verified net surplus.
+            Monthly rent is HKD 4,500, utilities 700, food 4,800, transport 400 and personal costs 1,200. Housing appears once. At the guide's upper HKD 25,100 monthly total, known first-year costs reach HKD 352,280, a HKD 73,160 shortfall even at the maximum award.
+            PGS-funded admission is required for this scenario. The separate 2026/27 self-financed RPG bench fee is HKD 150,000 annually; adding it to the low comparison gives HKD 340,280, a HKD 61,160 shortfall. Its 2027/28 rate remains unknown.
+            Campus housing is guaranteed only for the first research year for admits from 2026/27 onward. This scenario does not require a second-year campus room. A typical two-month refundable deposit at low rent needs HKD 9,000 upfront; agent commission, stamp duty and setup costs may add cash needs.
+            BXAI pays two equal installments per academic year within 30 business days after receiving enrollment proof each semester. This does not guarantee cash at arrival. The HKD 558,240 two-year maximum requires renewal; 2028/29 tuition and living costs remain unverified.
+        sources:
+          - {
+              url: *award,
+              checkedAt: 2026-12-29,
+              excerpt: 'including the prevailing tuition fee and Postgraduate Studentship of the academic year',
+            }
+          - {
+              url: *award,
+              checkedAt: 2026-12-29,
+              excerpt: 'Tenable for 2 years, subject to renewal conditions',
+            }
+          - {
+              url: https://registry.hkust.edu.hk/sites/default/files/2025-08/RPG_Tuition_adjustment%20details_Aug25.pdf,
+              checkedAt: 2026-12-29,
+              excerpt: '2027-28 $49,500 per annum',
+            }
+          - {
+              url: https://offcamphouse.hkust.edu.hk/Housing-Guide/budget,
+              checkedAt: 2026-12-29,
+              excerpt: 'Monthly Estimated Cost of Living Outside Campus in 2025/26',
+            }
+          - {
+              url: https://fytgs.hkust.edu.hk/admissions/Admissions-to-Hong-Kong-Campus/submitting-an-application/scholarships-and-fees,
+              checkedAt: 2026-12-29,
+            }
+          - { url: https://fytgs.hkust.edu.hk/visa, checkedAt: 2026-12-29 }
+          - {
+              url: https://registry.hkust.edu.hk/resource-library/caution-money-graduation-fee,
+              checkedAt: 2026-12-29,
+            }
+          - {
+              url: https://registry.hkust.edu.hk/resource-library/other-fees-charges,
+              checkedAt: 2026-12-29,
+            }
+          - {
+              url: https://shrl.hkust.edu.hk/apply-for-housing/pg/hall-charges-continuing-rpgs-new-rpgs,
+              checkedAt: 2026-12-29,
+            }
+          - { url: *faq, checkedAt: 2026-12-29 }
