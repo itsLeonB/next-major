@@ -141,27 +141,30 @@ export function CalendarGrid({
           {'Choose a day to see its dates, or read this month’s agenda below.'}
         </p>
       </div>
-      <div
-        className="calendar-grid w-full min-w-0 rounded-[10px] border border-[#dce2da] bg-white [@media(width<=380px)]:hidden"
-        role="table"
+      <table
+        className="calendar-grid block w-full min-w-0 rounded-[10px] border border-[#dce2da] bg-white [@media(width<=380px)]:hidden"
+
         aria-labelledby="calendarMonthTitle"
       >
-        <div
-          role="row"
-          className="grid grid-cols-7 rounded-t-[10px] bg-[#f4eee7] text-[14px] font-semibold text-[#5d5149]"
-        >
-          {weekdays.map((name) => (
-            <div key={name} role="columnheader" className="min-w-0 px-[2px] py-[9px] text-center">
-              {name}
-            </div>
-          ))}
-        </div>
-        <div role="rowgroup">
+        <thead className="block">
+          <tr className="grid grid-cols-7 rounded-t-[10px] bg-[#f4eee7] text-[14px] font-semibold text-[#5d5149]">
+            {weekdays.map((name) => (
+              <th
+                key={name}
+                scope="col"
+                className="min-w-0 px-[2px] py-[9px] text-center font-semibold"
+              >
+                {name}
+              </th>
+            ))}
+          </tr>
+        </thead>
+        <tbody className="block">
           {Array.from({ length: Math.ceil((days + offset) / 7) }, (_, week) => (
-            <div
+            <tr
               key={week}
-              role="row"
-              className="grid grid-cols-7 border-b border-[#e0e5dd] last:border-b-0 [&>div:not(:last-child)]:border-r [&>div]:border-[#e0e5dd]"
+
+              className="grid grid-cols-7 border-b border-[#e0e5dd] last:border-b-0 [&>td:not(:last-child)]:border-r [&>td]:border-[#e0e5dd]"
             >
               {Array.from({ length: 7 }, (_, weekday) => {
                 const number = week * 7 + weekday - offset + 1;
@@ -169,12 +172,16 @@ export function CalendarGrid({
                   'relative flex h-[72px] min-h-[68px] w-full min-w-11 flex-col items-center justify-start gap-[5px] px-[5px] py-[7px] text-center text-[16px] text-[#294337] [@media(width<=600px)]:h-16 [@media(width<=600px)]:min-h-16 [@media(width<=600px)]:gap-[3px] [@media(width<=600px)]:px-[2px] [@media(width<=600px)]:py-[6px]';
                 if (number < 1 || number > days)
                   return (
-                    <div role="cell" key={weekday} className={cn(base, 'min-w-0 bg-[#fafbf9]')} />
+                    <td
+                      aria-label="Outside this month"
+                      key={weekday}
+                      className={cn(base, 'min-w-0 bg-[#fafbf9]')}
+                    />
                   );
                 const date = `${year}-${String(month).padStart(2, '0')}-${String(number).padStart(2, '0')}`,
                   items = markers(events, date);
                 return (
-                  <div role="cell" key={weekday} className="min-w-0">
+                  <td key={weekday} className="min-w-0">
                     <button
                       className={cn(
                         base,
@@ -212,13 +219,13 @@ export function CalendarGrid({
                         )}
                       </span>
                     </button>
-                  </div>
+                  </td>
                 );
               })}
-            </div>
+            </tr>
           ))}
-        </div>
-      </div>
+        </tbody>
+      </table>
       <div className="calendar-legend mt-[14px] flex flex-wrap gap-x-[18px] gap-y-[6px] text-[14px] leading-[1.6] text-muted-foreground [@media(width<=380px)]:hidden">
         <span className="flex items-center gap-[7px]">
           <i className="size-[6px] rounded-full bg-[#32704e]" aria-hidden="true" />

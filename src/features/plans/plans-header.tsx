@@ -1,4 +1,4 @@
-import { useRef, useState } from 'react';
+import { useLayoutEffect, useRef, useState } from 'react';
 import { Link } from '@tanstack/react-router';
 import { useQuery } from '@tanstack/react-query';
 import { PageHeader } from '../../components/page-header';
@@ -31,11 +31,13 @@ export function PlansHeader({ sessionId, plans }: { sessionId: string; plans: Pl
           active.length,
           'active plans',
           <ProgressDialog
+            key="active-plans"
             sessionId={sessionId}
             label={`${active.length} active plans`}
             render={
               <button
                 type="button"
+                aria-label={`${active.length} active plans`}
                 className="relative text-left after:absolute after:inset-x-0 after:-inset-y-[10px] after:content-['']"
               />
             }
@@ -76,7 +78,9 @@ function AddPlan({ sessionId }: { sessionId: string }) {
   const [open, setOpen] = useState(false);
   const [task, setTask] = useState<string | null>(null);
   const currentTask = useRef(task);
-  currentTask.current = task;
+  useLayoutEffect(() => {
+    currentTask.current = task;
+  }, [task]);
   const content = (icon: 'compass' | 'plus' | 'check', title: string, copy: string) => (
     <>
       <span className="grid size-11 shrink-0 place-items-center rounded-[10px] bg-[#ffeadb] text-[#9a3717]">

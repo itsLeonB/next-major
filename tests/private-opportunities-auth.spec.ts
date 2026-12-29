@@ -18,7 +18,7 @@ test.describe('private Opportunities: mock Clerk sessions and local D1', () => {
     await signInStudent(page, student, lang, sameDocument ? undefined : '/explore?lang=' + lang);
     await expect(page.getByRole('button', { name: 'Account menu', exact: true })).toBeVisible();
   }
-  async function open(page: Page, lang = 'en') {
+  async function open(page: Page, _lang = 'en') {
     await page.getByRole('button', { name: 'Add it to My plans', exact: true }).click();
     await expect(page.getByRole('form', { name: 'Private opportunity' })).toBeVisible();
   }
@@ -29,7 +29,7 @@ test.describe('private Opportunities: mock Clerk sessions and local D1', () => {
     await form.locator('[name="url"]').fill('https://example.org/');
     await form.locator('[name="notes"]').fill('Keep my preparation');
   }
-  const save = (page: Page, lang = 'en') =>
+  const save = (page: Page, _lang = 'en') =>
     page.getByRole('button', { name: 'Save plan', exact: true });
   async function create(page: Page) {
     await open(page);

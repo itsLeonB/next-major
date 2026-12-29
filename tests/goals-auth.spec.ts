@@ -208,14 +208,12 @@ test.describe('mock Clerk study goals with local D1', () => {
           'One small task for your next step.',
         );
         // The original same-document Plans capture starts at the workspace, not its outer margin.
-        await page
-          .locator('.workspace')
-          .evaluate((element) =>
-            window.scrollTo({
-              top: element.getBoundingClientRect().top + scrollY,
-              behavior: 'instant',
-            }),
-          );
+        await page.locator('.workspace').evaluate((element) =>
+          window.scrollTo({
+            top: element.getBoundingClientRect().top + scrollY,
+            behavior: 'instant',
+          }),
+        );
         await expect(page.getByRole('main')).toHaveScreenshot([
           width === 390 ? 'english' : 'reference',
           'retained',
@@ -681,11 +679,9 @@ test.describe('mock Clerk study goals with local D1', () => {
             expect(await page.evaluate(() => performance.timeOrigin)).toBe(documentOrigin);
             await expect(page.getByRole('main')).not.toContainText('Pending A');
             await expect(
-              page
-                .getByRole('status')
-                .filter({
-                  hasText: /Profile saved on the server\.|Preferences saved on the server\./,
-                }),
+              page.getByRole('status').filter({
+                hasText: /Profile saved on the server\.|Preferences saved on the server\./,
+              }),
             ).toHaveCount(0);
             await page.goto('/profile?lang=en');
             await expect(
@@ -752,14 +748,12 @@ test.describe('mock Clerk study goals with local D1', () => {
         })
         .click();
       await expect(
-        page
-          .getByRole('status')
-          .filter({
-            hasText:
-              kind === 'profile'
-                ? 'Profile saved on the server.'
-                : 'Preferences saved on the server.',
-          }),
+        page.getByRole('status').filter({
+          hasText:
+            kind === 'profile'
+              ? 'Profile saved on the server.'
+              : 'Preferences saved on the server.',
+        }),
       ).toBeVisible();
       const request = await captured;
       const session = decodeServerFnRequest(request.postData()!).data.initiatingSessionId;

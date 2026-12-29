@@ -19,6 +19,12 @@
 4. Make each migration backwards compatible: the live Worker must still work after it runs. Remove a table or column only after no live Worker uses it.
 5. To roll back, select a previous static Worker release with its own assets and a compatible Planner schema. Never restore D1 for a Catalog change. After `0010`, do not select a release that reads Catalog tables.
 
+## Check code before committing
+
+- `bun install --frozen-lockfile` installs the pre-commit hook. It formats staged content and applies safe lint fixes without committing unstaged edits. Remaining lint warnings or errors block the commit.
+- Run `bun run lint` and `bun run format:check` to check all maintained files. CI runs both checks alongside the existing checks.
+- Run `bun run lint:fix` and `bun run format` to fix files before staging them. Generated files, installed skills, migration metadata, archived Catalog data, and reference fixtures stay unchanged.
+
 ## What local checks cannot prove
 
 - Mock sign-in checks app behavior, not real identity verification or email delivery.

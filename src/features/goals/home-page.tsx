@@ -49,7 +49,7 @@ const scenes: Record<MascotPose, string> = {
 export function HomePage() {
   const { sessionId, ready } = useStudent();
   const data = discover(catalogSearch.parse({}));
-  if (!ready) return <p role="status">{'Loading account…'}</p>;
+  if (!ready) return <output className="block">{'Loading account…'}</output>;
   return (
     <>
       {sessionId ? (
@@ -103,7 +103,7 @@ function PrivateHome({ sessionId, catalog }: { sessionId: string; catalog: Catal
       </div>
     );
   if (!goals.data || !plans.data || !progress.data)
-    return <p role="status">{'Loading your journey…'}</p>;
+    return <output className="block">{'Loading your journey…'}</output>;
   return (
     <HomeContent
       profile={goals.data.profile}
@@ -129,7 +129,7 @@ function HomeContent({
 }) {
   const router = useRouter();
 
-  const now = new Date();
+  const [now] = useState(() => new Date());
   const today = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}-${String(now.getDate()).padStart(2, '0')}`;
   const next = nextStep(profile, plans, today);
   const copy = stepCopy(
@@ -280,9 +280,9 @@ function HomeContent({
               <span className="mb-[2px] block text-[12px] leading-[1.4] font-[750] text-[#9a3717]">
                 Majo
               </span>
-              <span
+              <output
                 id="heroMessage"
-                role="status"
+
                 aria-live="polite"
                 aria-atomic="true"
                 className="block text-[14px] leading-[1.45] [@media(width<=540px)]:text-[13px]"
@@ -296,7 +296,7 @@ function HomeContent({
                       : fresh
                         ? 'I’m Majo. Let’s find your next step.'
                         : 'One step at a time. I’m with you.'}
-              </span>
+              </output>
               {nextLink(
                 <>
                   <span className="[&_.icon]:size-[18px] [@media(width<=540px)]:hidden">
@@ -496,19 +496,13 @@ function HomeContent({
             <strong>{`${progress.xp} XP earned`}</strong>
             <span>{progress.next ? `${progress.next.xp} XP` : 'Highest level'}</span>
           </div>
-          <div
-            role="progressbar"
+          <progress
             aria-label={'Level progress'}
-            aria-valuenow={progress.percent}
-            aria-valuemin={0}
-            aria-valuemax={100}
-            className="h-[7px] overflow-hidden rounded bg-[#e7ddd2]"
-          >
-            <span
-              className="motion-element block h-full rounded bg-primary transition-[width] duration-220 ease-nextmajor"
-              style={{ width: `${progress.percent}%` }}
-            />
-          </div>
+            value={progress.percent}
+
+            max={100}
+            className="preparation-progress h-[7px] overflow-hidden rounded bg-[#e7ddd2]"
+          ></progress>
           <div className="my-5 flex justify-between gap-[10px] [@media(width<=760px)]:max-w-[300px]">
             {(['compass', 'book', 'document', 'flag'] as const).map((icon, i) => (
               <span
@@ -625,6 +619,7 @@ function PublicPassport({ gallery }: { gallery: ReactNode }) {
         render={
           <button
             ref={focus}
+            aria-label="View achievements"
             className="inline-flex min-h-11 items-center gap-[7px] py-2 text-[14px] leading-[1.55] font-[650] text-[#9b3515] hover:underline"
           />
         }
@@ -713,9 +708,7 @@ function MascotGallery({
             </ToggleGroupItem>
           ))}
         </ToggleGroup>
-        <p role="status" className="sr-only">
-          {announcement}
-        </p>
+        <output className="block sr-only">{announcement}</output>
         <Alert
           role={undefined}
           className="mt-5 flex items-start gap-[10px] rounded-[10px] border border-[#d8e0e4] bg-[#f0f4f6] px-4 py-[14px] text-[14px] text-[#435c6a] [&>.icon]:mt-[2px] [&>.icon]:size-[19px]"

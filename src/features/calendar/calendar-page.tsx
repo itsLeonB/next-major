@@ -2,7 +2,7 @@ import { useMotion } from '../../lib/motion';
 import { Empty } from '../../components/ui/empty';
 import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { useQuery, useQueryErrorResetBoundary, useSuspenseQuery } from '@tanstack/react-query';
-import { useRouter } from '@tanstack/react-router';
+import { useHydrated, useRouter } from '@tanstack/react-router';
 import { Route } from '../../routes/calendar';
 import { animateListMove } from '../../lib/list-motion';
 import { calendarQuery } from './calendar.queries';
@@ -102,20 +102,23 @@ function CalendarView({ data, privateData }: { data: CalendarData; privateData?:
     null,
   );
   const currentEditor = useRef(editor);
-  currentEditor.current = editor;
+  useLayoutEffect(() => {
+    currentEditor.current = editor;
+  }, [editor]);
   const [taskEditor, setTaskEditor] = useState<{
     task: import('../tasks/tasks.queries').Task;
   } | null>(null);
   const currentTaskEditor = useRef(taskEditor);
-  currentTaskEditor.current = taskEditor;
+  useLayoutEffect(() => {
+    currentTaskEditor.current = taskEditor;
+  }, [taskEditor]);
   const [removing, setRemoving] = useState<{ event: PersonalEvent } | null>(null);
   const currentRemoving = useRef(removing);
-  currentRemoving.current = removing;
+  useLayoutEffect(() => {
+    currentRemoving.current = removing;
+  }, [removing]);
   const addButton = useRef<HTMLButtonElement>(null);
-  const [mounted, setMounted] = useState(false);
-  useEffect(() => {
-    setMounted(true);
-  }, []);
+  const mounted = useHydrated();
   const today = mounted ? localToday() : '';
   const [filtersOpen, setFiltersOpen] = useState(false),
     [choice, setChoice] = useState(country),
@@ -365,6 +368,8 @@ function CalendarView({ data, privateData }: { data: CalendarData; privateData?:
     filtersOpen,
     motion,
     today,
+    list.length,
+    personalList.length,
     privateData?.events,
     privateData?.tasks,
     privateData?.plans,
@@ -779,7 +784,7 @@ function CalendarView({ data, privateData }: { data: CalendarData; privateData?:
             </div>
             {addAction('min-h-11 text-[14px]', false, addButton)}
           </div>
-          {privateData?.pending && <p role="status">{'Loading personal dates…'}</p>}
+          {privateData?.pending && <output className="block">{'Loading personal dates…'}</output>}
           {privateData?.error && (
             <div role="alert">
               <p>{'Could not refresh. Showing the last confirmed data.'}</p>
@@ -933,10 +938,10 @@ function CalendarView({ data, privateData }: { data: CalendarData; privateData?:
           </Dialog>
         </>
       )}
-      <p role="status" className="sr-only">
+      <output className="block sr-only">
         {announcement} {`${personalList.length + catalogCount} dates and references`}
         {day ? ` · ${formatDate(day)}` : ''}
-      </p>
+      </output>
       <Dialog
         open={detail !== null}
         onOpenChange={(open) => {

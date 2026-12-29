@@ -12,15 +12,13 @@ const viewports = [
   320, 359, 360, 361, 390, 480, 481, 500, 540, 541, 760, 761, 1000, 1001, 1120, 1121, 1440,
 ].map((width) => ({ width, height: width === 1440 ? 900 : 844 }));
 viewports.push(
-  ...[
-    { width: 390, height: 420 },
-    { width: 390, height: 421 },
-    { width: 844, height: 390 },
-    { width: 844, height: 480 },
-    { width: 844, height: 481 },
-    { width: 1440, height: 640 },
-    { width: 1440, height: 641 },
-  ],
+  { width: 390, height: 420 },
+  { width: 390, height: 421 },
+  { width: 844, height: 390 },
+  { width: 844, height: 480 },
+  { width: 844, height: 481 },
+  { width: 1440, height: 640 },
+  { width: 1440, height: 641 },
 );
 for (const viewport of viewports) {
   const { width, height } = viewport;

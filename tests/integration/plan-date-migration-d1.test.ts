@@ -74,9 +74,16 @@ test('populated pre-date D1 Plans retain personal data and render unknown submis
     expect(before).toHaveLength(4);
     expect((await migrate()).exitCode).toBe(0);
     const after = await rows();
-    expect(after.map(({ target_date, submitted_at, private_version, ...row }) => row)).toEqual(
-      before,
-    );
+    expect(
+      after.map(
+        ({
+          target_date: _targetDate,
+          submitted_at: _submittedAt,
+          private_version: _version,
+          ...row
+        }) => row,
+      ),
+    ).toEqual(before);
     expect(
       after.every(
         (row) => row.target_date === '' && row.submitted_at === '' && row.private_version === 0,

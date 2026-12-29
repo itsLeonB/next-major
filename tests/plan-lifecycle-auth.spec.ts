@@ -21,7 +21,7 @@ test.describe('Plan lifecycle features with mock Clerk sessions and local D1', (
   async function login(page: Page, student: string, lang = 'en') {
     await signInStudent(page, student, lang, '/explore?lang=' + lang);
   }
-  async function createPlan(page: Page, lang = 'en') {
+  async function createPlan(page: Page, _lang = 'en') {
     await page
       .getByRole('button', { name: 'Save ' + 'Chevening Scholarship', exact: true })
       .click();
@@ -326,7 +326,7 @@ test.describe('Plan lifecycle features with mock Clerk sessions and local D1', (
     expect(errors).toEqual([]);
   });
 
-  async function openSubmit(page: Page, lang = 'en') {
+  async function openSubmit(page: Page, _lang = 'en') {
     await page.getByRole('button', { name: 'Record submission', exact: true }).click();
     return page.getByRole('dialog', { name: 'Record your big step.', exact: true });
   }

@@ -4,10 +4,11 @@ import { cn } from '@/lib/utils';
 function Card({
   className,
   size = 'default',
+  as: Component = 'div',
   ...props
-}: React.ComponentProps<'div'> & { size?: 'default' | 'sm' }) {
+}: React.ComponentProps<'div'> & { size?: 'default' | 'sm'; as?: 'div' | 'article' | 'section' }) {
   return (
-    <div
+    <Component
       data-slot="card"
       data-size={size}
       className={cn(
@@ -23,13 +24,15 @@ function CardHeader({ className, ...props }: React.ComponentProps<'div'>) {
   return <div data-slot="card-header" className={cn('flex flex-col', className)} {...props} />;
 }
 
-function CardTitle({ className, ...props }: React.ComponentProps<'h2'>) {
+function CardTitle({ className, children, ...props }: React.ComponentProps<'h2'>) {
   return (
     <h2
       data-slot="card-title"
       className={cn('px-5 text-[19px] leading-[1.4] font-bold tracking-[-.025em]', className)}
       {...props}
-    />
+    >
+      {children}
+    </h2>
   );
 }
 

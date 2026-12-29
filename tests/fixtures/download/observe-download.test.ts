@@ -9,12 +9,12 @@ function callback(
   action: () => void,
 ) {
   const source = observeDownload(
-    `onClick={async event => {\n${body}\n  }}>{children}</Button>`,
+    `onClick={async (event) => {\n${body}\n        }}\n      >\n        {children}\n      </Button>`,
     './observer',
   );
   const arrow = source.slice(
     source.indexOf('onClick={') + 'onClick={'.length,
-    source.indexOf('}>{children}</Button>'),
+    source.indexOf('}}\n      >') + 1,
   );
   return new Function(
     'beginDownloadCallback',
@@ -24,6 +24,11 @@ function callback(
     `return (${arrow})`,
   )(started, finished, read, action) as () => Promise<void>;
 }
+
+test('observer matches the formatted production download callback', async () => {
+  const source = await Bun.file('src/features/downloads/private-download.tsx').text();
+  expect(() => observeDownload(source, './observer')).not.toThrow();
+});
 
 test('observer waits for the real callback continuation, not a completed response or frames', async () => {
   let decode!: () => void,
@@ -78,6 +83,6 @@ test('observer refuses source changes rather than missing or guessing a callback
     'Expected one private download callback',
   );
   expect(() =>
-    observeDownload('onClick={async event => { onClick={async event => {', './observer'),
+    observeDownload('onClick={async (event) => { onClick={async (event) => {', './observer'),
   ).toThrow('Expected one private download callback');
 });

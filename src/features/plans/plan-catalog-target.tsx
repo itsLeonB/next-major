@@ -37,10 +37,10 @@ export function PlanCatalogTarget({ plan }: { plan: Plan }) {
       <p>{plan.source.provider}</p>
       {plan.source.summary && <p>{plan.source.summary}</p>}
       {plan.round && (
-        <p role="status">
+        <output className="block">
           Round: {plan.round.name}
           {plan.roundUnavailable && ' (unavailable)'}
-        </p>
+        </output>
       )}
       {!plan.archived && !plan.unavailable && (choices.length > 0 || plan.round) && (
         <form

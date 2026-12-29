@@ -2,8 +2,8 @@ import assert from 'node:assert/strict';
 import type { Plugin } from 'vite';
 
 export function observeDownload(source: string, observer: string) {
-  const start = 'onClick={async event => {',
-    end = '  }}>{children}</Button>';
+  const start = 'onClick={async (event) => {',
+    end = '\n        }}\n      >\n        {children}\n      </Button>';
   assert.equal(source.split(start).length, 2, 'Expected one private download callback');
   assert.equal(source.split(end).length, 2, 'Expected one private download callback end');
   return (

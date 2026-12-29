@@ -58,7 +58,7 @@ test.describe('private Calendar: mock Clerk sessions and local D1', () => {
     page: Page,
     title = 'Education fair',
     {
-      lang = 'en',
+      lang: _lang = 'en',
       linked = false,
       date = '2026-07-14',
       endDate = '2026-07-16',

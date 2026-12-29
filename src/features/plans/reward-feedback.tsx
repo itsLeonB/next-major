@@ -1,4 +1,3 @@
-import { Alert } from '../../components/ui/alert';
 import { useEffect, useState, type CSSProperties } from 'react';
 import { Icon } from '../../components/icon';
 
@@ -19,18 +18,17 @@ export function RewardFeedback({ message, gained }: { message: string; gained: n
   if (!visible) return null;
   return (
     <>
-      <Alert
-        role="status"
+      <output
         aria-live="polite"
         aria-atomic="true"
-        className="flex items-center gap-[10px] rounded-[10px] border border-[#cbdcc6] bg-[#eaf3e7] px-3 py-[10px] text-[14px] text-[#285031]"
+        className="relative w-full flex items-center gap-[10px] rounded-[10px] border border-[#cbdcc6] bg-[#eaf3e7] px-3 py-[10px] text-[14px] text-[#285031]"
       >
         <Icon name={gained ? 'sparkles' : 'check'} />
         <span>
           {message}
           {gained > 0 && ` · +${gained} XP`}
         </span>
-      </Alert>
+      </output>
       {gained > 0 &&
         pieces.map((style, index) => (
           <i

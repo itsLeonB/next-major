@@ -89,14 +89,12 @@ test('two scholarships show their shared Provider and distinguish primary from a
     }
     const dialog = page.getByRole('dialog');
     await expect(dialog.getByRole('heading', { name, exact: true })).toBeVisible();
-    const shared = dialog
-      .getByRole('listitem')
-      .filter({
-        has: page.getByRole('heading', {
-          name: 'Foreign, Commonwealth & Development Office',
-          exact: true,
-        }),
-      });
+    const shared = dialog.getByRole('listitem').filter({
+      has: page.getByRole('heading', {
+        name: 'Foreign, Commonwealth & Development Office',
+        exact: true,
+      }),
+    });
     await expect(
       shared.getByRole('link', { name: 'Provider website', exact: true }),
     ).toHaveAttribute(
@@ -107,14 +105,12 @@ test('two scholarships show their shared Provider and distinguish primary from a
       name === 'Chevening Scholarship' ? 'Primary Provider' : 'Additional Provider',
     );
     if (name !== 'Chevening Scholarship') {
-      const primary = dialog
-        .getByRole('listitem')
-        .filter({
-          has: page.getByRole('heading', {
-            name: 'Commonwealth Scholarship Commission in the UK',
-            exact: true,
-          }),
-        });
+      const primary = dialog.getByRole('listitem').filter({
+        has: page.getByRole('heading', {
+          name: 'Commonwealth Scholarship Commission in the UK',
+          exact: true,
+        }),
+      });
       await expect(primary).toContainText('Primary Provider');
       await expect(primary).toContainText('United Kingdom');
       await expect(primary).toContainText('Provides UK government scholarships');

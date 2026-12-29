@@ -183,7 +183,7 @@ export function EventEditor({
             form={formId}
             disabled={pending}
             onClick={(event) => {
-              pendingFocus.current = event.currentTarget;
+              pendingFocus(event.currentTarget);
             }}
           >
             {pending ? 'Saving…' : 'Save event'}
@@ -355,7 +355,7 @@ export function EventDelete({
           <Button
             disabled={pending}
             onClick={(event) => {
-              pendingFocus.current = event.currentTarget;
+              pendingFocus(event.currentTarget);
               void remove();
             }}
           >

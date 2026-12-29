@@ -931,13 +931,11 @@ test.describe('Plans features with mock Clerk sessions and local D1', () => {
     const pieces = page.locator('.plan-confetti');
     await expect(pieces).toHaveCount(18);
     expect(
-      await pieces
-        .first()
-        .evaluate((el) => ({
-          duration: getComputedStyle(el).animationDuration,
-          easing: getComputedStyle(el).animationTimingFunction,
-          name: getComputedStyle(el).animationName,
-        })),
+      await pieces.first().evaluate((el) => ({
+        duration: getComputedStyle(el).animationDuration,
+        easing: getComputedStyle(el).animationTimingFunction,
+        name: getComputedStyle(el).animationName,
+      })),
     ).toEqual({ duration: '1s', easing: 'ease-out', name: 'plan-confetti' });
     const path = new URL(page.url()).pathname;
     await setMotionCookie(page, 'off');

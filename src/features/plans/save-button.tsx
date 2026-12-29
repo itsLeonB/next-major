@@ -59,7 +59,7 @@ export function SavePlanButton({
         aria-label={children ? undefined : (saved ? 'Open plan ' : 'Save ') + name}
         disabled={mutation.isPending}
         onClick={(event) => {
-          focus.current = event.currentTarget;
+          focus(event.currentTarget);
           if (saved) void navigate({ to: '/plans/$planId', params: { planId: saved.id } });
           else mutation.mutate(sessionId);
         }}
@@ -67,19 +67,19 @@ export function SavePlanButton({
         <Icon name={saved ? 'check' : 'bookmark'} />
         {children && (saved ? 'Open plan' : children)}
       </Button>
-      {mutation.isPending && <span role="status">{'Saving…'}</span>}
+      {mutation.isPending && <output className="block">{'Saving…'}</output>}
       {mutation.isError && (
         <span role="alert" className="max-w-48 text-sm">
           {'Not saved. Check your connection and try again.'}
         </span>
       )}
       {mutation.isSuccess && mutation.variables === sessionId && (
-        <span role="status" className="text-sm">
+        <output className="block text-sm">
           {'Saved. '}
           <Link to="/plans" className="underline">
             {'Open plans'}
           </Link>
-        </span>
+        </output>
       )}
     </div>
   );

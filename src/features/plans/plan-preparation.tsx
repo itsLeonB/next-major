@@ -1,5 +1,5 @@
 import { Alert } from '../../components/ui/alert';
-import { useEffect, useState } from 'react';
+import { useState } from 'react';
 import { useMutation } from '@tanstack/react-query';
 import { Button } from '../../components/ui/button';
 import { Icon } from '../../components/icon';
@@ -17,19 +17,13 @@ import { PlanDownload, EssayOutline } from './plan-download-controls';
 export type Plan = Awaited<ReturnType<typeof getPlan>>;
 export function PreparationBar({ completed, label }: { completed: number; label: string }) {
   return (
-    <div
-      role="progressbar"
+    <progress
       aria-label={label}
-      aria-valuenow={completed}
-      aria-valuemin={0}
-      aria-valuemax={5}
-      className="h-[7px] overflow-hidden rounded-[4px] bg-[#e7ddd2]"
-    >
-      <span
-        className="motion-element block h-full rounded-[4px] bg-[#bd461b] transition-[width] duration-220 ease-nextmajor"
-        style={{ width: `${completed * 20}%` }}
-      />
-    </div>
+      value={completed}
+
+      max={5}
+      className="preparation-progress h-[7px] overflow-hidden rounded-[4px] bg-[#e7ddd2]"
+    ></progress>
   );
 }
 export function PlanPreparation({
@@ -147,7 +141,7 @@ export function PlanPreparation({
                         disabled={checks.isPending || !sessionId}
                         className="mt-[2px] size-[19px] shrink-0 accent-[#5d5149]"
                         onChange={(event) => {
-                          focus.current = event.currentTarget;
+                          focus(event.currentTarget);
                           if (sessionId)
                             checks.mutate({
                               initiatingSessionId: sessionId,
@@ -176,7 +170,7 @@ export function PlanPreparation({
               })}
             </FieldGroup>
           </FieldSet>
-          {checks.isPending && <p role="status">{'Saving preparation…'}</p>}
+          {checks.isPending && <output className="block">{'Saving preparation…'}</output>}
           {checks.isError && (
             <p role="alert">{'Preparation not saved. Try marking the task again.'}</p>
           )}
@@ -222,14 +216,9 @@ function PlanNotes({ plan }: { plan: Plan }) {
       setDraft((current) => ({ ...current, base: result.notes, version: result.version }));
     },
   });
-  useEffect(() => {
-    if (mutation.isPending) return;
-    setDraft((current) =>
-      current.text === current.base && plan.notesVersion > current.version
-        ? { text: plan.notes, base: plan.notes, version: plan.notesVersion }
-        : current,
-    );
-  }, [plan.notes, plan.notesVersion, mutation.isPending]);
+  if (!mutation.isPending && draft.text === draft.base && plan.notesVersion > draft.version) {
+    setDraft({ text: plan.notes, base: plan.notes, version: plan.notesVersion });
+  }
   const focus = usePendingFocus(mutation.isPending);
   const dirty = draft.text !== draft.base;
   const save = (version: number) => {
@@ -262,13 +251,13 @@ function PlanNotes({ plan }: { plan: Plan }) {
             className="min-h-[130px] w-full resize-y rounded-xl border border-[#a09184] bg-white px-3 py-[11px] text-[16px] leading-[1.55]"
           />
         </Field>
-        <p id="noteFeedback" role="status" className="mt-[6px] text-[13px] text-muted-foreground">
+        <output id="noteFeedback" className="block mt-[6px] text-[13px] text-muted-foreground">
           {mutation.isPending
             ? 'Saving notes…'
             : dirty
               ? 'You have unsaved changes.'
               : 'Notes saved to your account.'}
-        </p>
+        </output>
         {mutation.isError && (
           <p role="alert" className="mt-2 text-[14px]">
             {'Notes not saved. Your draft is still here. Check your connection and try again.'}
@@ -299,7 +288,7 @@ function PlanNotes({ plan }: { plan: Plan }) {
               type="button"
               disabled={mutation.isPending}
               onClick={() => {
-                focus.current = document.getElementById('planNotes');
+                focus(document.getElementById('planNotes'));
                 save(conflict.version);
               }}
             >
@@ -313,7 +302,7 @@ function PlanNotes({ plan }: { plan: Plan }) {
             type="submit"
             disabled={mutation.isPending || !dirty}
             onClick={() => {
-              focus.current = document.getElementById('planNotes');
+              focus(document.getElementById('planNotes'));
             }}
           >
             {'Save notes'}

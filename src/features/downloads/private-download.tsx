@@ -35,7 +35,7 @@ export function PrivateDownload({
         onClick={async (event) => {
           if (!sessionId || pending || account.current !== sessionId) return;
           const initiating = sessionId;
-          focus.current = event.currentTarget;
+          focus(event.currentTarget);
           setPending(true);
           setStatus('');
           setError(false);

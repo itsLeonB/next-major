@@ -70,7 +70,7 @@ export function PlansPage({ selectedPlanId }: { selectedPlanId?: string }) {
         </header>
       )}
       {!ready ? (
-        <p role="status">{'Loading account…'}</p>
+        <output className="block">{'Loading account…'}</output>
       ) : sessionId ? (
         <SavedPlans key={sessionId} sessionId={sessionId} selectedPlanId={selectedPlanId} />
       ) : (
@@ -95,9 +95,14 @@ function SavedPlans({ sessionId, selectedPlanId }: { sessionId: string; selected
   const [feedback, setFeedback] = useState(
     savedFeedback?.sessionId === sessionId ? savedFeedback : undefined,
   );
+  const [previousFeedback, setPreviousFeedback] = useState(savedFeedback);
+  if (previousFeedback !== savedFeedback) {
+    setPreviousFeedback(savedFeedback);
+    if (savedFeedback)
+      setFeedback(savedFeedback.sessionId === sessionId ? savedFeedback : undefined);
+  }
   useEffect(() => {
     if (savedFeedback) {
-      setFeedback(savedFeedback.sessionId === sessionId ? savedFeedback : undefined);
       void navigate({
         to: '.',
         search,
@@ -111,9 +116,11 @@ function SavedPlans({ sessionId, selectedPlanId }: { sessionId: string; selected
   const query = useQuery(plansQuery(sessionId));
   const focusReturn = useRef<HTMLElement>(null);
   const [filter, setFilter] = useState(status ?? 'all');
-  useEffect(() => {
+  const [previousStatus, setPreviousStatus] = useState(status);
+  if (previousStatus !== status) {
+    setPreviousStatus(status);
     setFilter(status ?? 'all');
-  }, [status]);
+  }
   // A pending Restore callback can outlive its card and the filter it captured.
   const activeFilter = useRef(filter);
   useLayoutEffect(() => {
@@ -175,10 +182,10 @@ function SavedPlans({ sessionId, selectedPlanId }: { sessionId: string; selected
     ) ?? [];
   if (query.isPending)
     return (
-      <div role="status">
+      <output className="block">
         {'Loading plans…'}
         <Skeleton className="h-48" />
-      </div>
+      </output>
     );
   if (query.isError && !query.data)
     return (
@@ -192,7 +199,9 @@ function SavedPlans({ sessionId, selectedPlanId }: { sessionId: string; selected
   return (
     <>
       <PlansHeader sessionId={sessionId} plans={query.data ?? []} />
-      {privateSaved === sessionId && <p role="status">{'Your personal opportunity is saved.'}</p>}
+      {privateSaved === sessionId && (
+        <output className="block">{'Your personal opportunity is saved.'}</output>
+      )}
       {feedback && (
         <RewardFeedback
           message={`${feedback.count} choices added to your plans`}
@@ -233,9 +242,7 @@ function SavedPlans({ sessionId, selectedPlanId }: { sessionId: string; selected
           </ToggleGroupItem>
         ))}
       </ToggleGroup>
-      <p role="status" className="sr-only">
-        {announcement}
-      </p>
+      <output className="block sr-only">{announcement}</output>
       {filter !== 'all' && !visible.length ? (
         <Empty className="motion-element rounded-[14px] border border-dashed border-[#d2c3b6] bg-[#fcfaf7] px-6 py-8 text-center motion-safe:animate-reveal">
           <img
@@ -410,11 +417,7 @@ function PlanCard({
     plan.targetDate < localDay(Intl.DateTimeFormat().resolvedOptions().timeZone) &&
     plan.state !== 'submitted';
   return (
-    <Card
-      data-plan={plan.id}
-      role="article"
-      className="min-w-0 p-[22px] [@media(width<=540px)]:p-5"
-    >
+    <Card data-plan={plan.id} as="article" className="min-w-0 p-[22px] [@media(width<=540px)]:p-5">
       <CardHeader>
         <div className="mb-4 flex min-w-0 items-center justify-between gap-3">
           <div className="flex h-11 w-[82px] shrink-0 items-center rounded-lg bg-white p-[7px]">
@@ -583,7 +586,7 @@ function PlanRecord({
             </Button>
           </div>
         ) : (
-          <p role="status">{'Loading plan…'}</p>
+          <output className="block">{'Loading plan…'}</output>
         )
       ) : (
         <>
@@ -598,12 +601,9 @@ function PlanRecord({
             </Alert>
           )}
           {plan.unavailable && (
-            <Alert
-              role="status"
-              className="mb-5 rounded-[10px] bg-[#f4eee7] px-[15px] py-3 text-[14px] text-[#5d5149]"
-            >
+            <output className="block relative w-full mb-5 rounded-[10px] bg-[#f4eee7] px-[15px] py-3 text-[14px] text-[#5d5149]">
               {'No longer in the Catalog. Last details and your plan remain saved.'}
-            </Alert>
+            </output>
           )}
           {plan.kind && (
             <PlanCatalogTarget

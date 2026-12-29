@@ -1,3 +1,4 @@
+import { ScrollArea } from '@base-ui/react/scroll-area';
 import { Alert } from '../../components/ui/alert';
 import { useRef, type ReactNode, type RefObject } from 'react';
 import type { ApplicationRound } from './yaml-source';
@@ -106,7 +107,7 @@ function QueryFeedback({ error, retry }: { error: boolean; retry: () => void }) 
       </Button>
     </div>
   ) : (
-    <p role="status">{'Loading opportunities…'}</p>
+    <output className="block">{'Loading opportunities…'}</output>
   );
 }
 export function OpportunityDetail({
@@ -459,7 +460,7 @@ function ProgramDetails({
       </p>
     );
   const program = query.data;
-  if (!program) return <p role="status">Loading course…</p>;
+  if (!program) return <output className="block">Loading course…</output>;
   return (
     <section
       aria-label={program.name}
@@ -694,79 +695,85 @@ export function ComparisonDetail({
           <p className="mb-[10px] hidden text-[13px] text-muted-foreground [@media(width<=760px)]:block">
             {'Swipe the table sideways to see each choice.'}
           </p>
-          <div
-            role="region"
-            aria-label={'Comparison table, scroll horizontally to see every choice'}
-            tabIndex={0}
-            className="overflow-x-auto rounded-xl border border-border"
-          >
-            <table className="w-full min-w-[560px] border-collapse text-[14px] [&_th]:bg-muted [&_th]:font-bold [&_th]:first:w-[140px] [&_th]:first:min-w-[110px] [&_td]:min-w-[175px] [&_td]:bg-white [&_th:not(:first-child)]:min-w-[175px] [&_th]:border-r [&_th]:border-b [&_th]:border-border [&_th]:p-[14px] [&_th]:text-left [&_th]:align-top [&_td]:border-r [&_td]:border-b [&_td]:border-border [&_td]:p-[14px] [&_td]:align-top">
-              <caption className="sr-only">{'Comparison of your selected opportunities'}</caption>
-              <thead>
-                <tr>
-                  <th scope="col">{'Aspect'}</th>
-                  {list.map((p) => (
-                    <th scope="col" key={p.id}>
-                      <div className="mb-[10px]">
-                        <Logo opportunity={p} />
-                      </div>
-                      <h3 className="leading-[1.25] font-bold tracking-[-.015em]">{p.name}</h3>
-                    </th>
-                  ))}
-                </tr>
-              </thead>
-              <tbody>
-                {rows.map(([label, read]) => (
-                  <tr key={label}>
-                    <th scope="row">{label}</th>
+          <ScrollArea.Root>
+            <ScrollArea.Viewport
+              render={(props) => (
+                <section
+                  {...props}
+                  className="overflow-x-auto rounded-xl border border-border"
+                  style={{ ...props.style, overflow: 'auto' }}
+                />
+              )}
+              aria-label={'Comparison table, scroll horizontally to see every choice'}
+            >
+              <table className="w-full min-w-[560px] border-collapse text-[14px] [&_th]:bg-muted [&_th]:font-bold [&_th]:first:w-[140px] [&_th]:first:min-w-[110px] [&_td]:min-w-[175px] [&_td]:bg-white [&_th:not(:first-child)]:min-w-[175px] [&_th]:border-r [&_th]:border-b [&_th]:border-border [&_th]:p-[14px] [&_th]:text-left [&_th]:align-top [&_td]:border-r [&_td]:border-b [&_td]:border-border [&_td]:p-[14px] [&_td]:align-top">
+                <caption className="sr-only">{'Comparison of your selected opportunities'}</caption>
+                <thead>
+                  <tr>
+                    <th scope="col">{'Aspect'}</th>
                     {list.map((p) => (
-                      <td key={p.id}>{read(p)}</td>
+                      <th scope="col" key={p.id}>
+                        <div className="mb-[10px]">
+                          <Logo opportunity={p} />
+                        </div>
+                        <h3 className="leading-[1.25] font-bold tracking-[-.015em]">{p.name}</h3>
+                      </th>
                     ))}
                   </tr>
-                ))}
-                <tr>
-                  <th scope="row">Match and assumptions</th>
-                  {list.map((p) => {
-                    const match = matches.get(p.id);
-                    return (
-                      <td key={p.id}>
-                        {match ? (
-                          <>
-                            <strong>{match.label}</strong>
-                            <StudyTerms option={match} />
-                            <MatchAssumptions match={match} />
-                          </>
-                        ) : p.catalogSummary?.studyOptions ? (
-                          'No Study Option matches the current filters.'
-                        ) : (
-                          'No assessed Study Option.'
-                        )}
-                      </td>
-                    );
-                  })}
-                </tr>
-                <tr>
-                  <th scope="row">{'Source'}</th>
-                  {list.map((p) => (
-                    <td key={p.id}>
-                      <a
-                        className="text-[#9a3717] underline underline-offset-[3px]"
-                        href={p.url}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                      >
-                        {'Official website'}
-                        <span className="sr-only">
-                          {' '}
-                          {p.name} {'(new tab)'}
-                        </span>
-                      </a>
-                    </td>
+                </thead>
+                <tbody>
+                  {rows.map(([label, read]) => (
+                    <tr key={label}>
+                      <th scope="row">{label}</th>
+                      {list.map((p) => (
+                        <td key={p.id}>{read(p)}</td>
+                      ))}
+                    </tr>
                   ))}
-                </tr>
-              </tbody>
-            </table>
-          </div>
+                  <tr>
+                    <th scope="row">Match and assumptions</th>
+                    {list.map((p) => {
+                      const match = matches.get(p.id);
+                      return (
+                        <td key={p.id}>
+                          {match ? (
+                            <>
+                              <strong>{match.label}</strong>
+                              <StudyTerms option={match} />
+                              <MatchAssumptions match={match} />
+                            </>
+                          ) : p.catalogSummary?.studyOptions ? (
+                            'No Study Option matches the current filters.'
+                          ) : (
+                            'No assessed Study Option.'
+                          )}
+                        </td>
+                      );
+                    })}
+                  </tr>
+                  <tr>
+                    <th scope="row">{'Source'}</th>
+                    {list.map((p) => (
+                      <td key={p.id}>
+                        <a
+                          className="text-[#9a3717] underline underline-offset-[3px]"
+                          href={p.url}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                        >
+                          {'Official website'}
+                          <span className="sr-only">
+                            {' '}
+                            {p.name} {'(new tab)'}
+                          </span>
+                        </a>
+                      </td>
+                    ))}
+                  </tr>
+                </tbody>
+              </table>
+            </ScrollArea.Viewport>
+          </ScrollArea.Root>
           <Alert role={undefined} className={infoClass}>
             <Icon name="compass" />
             <p>

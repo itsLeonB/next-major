@@ -1,6 +1,6 @@
 import { expect } from '@playwright/test';
 import { test } from './fixtures/public/fixtures';
-import { sql, publish } from './fixtures/public/control';
+import { sql } from './fixtures/public/control';
 
 for (const lang of ['en'])
   test(`guest event entry requires login and returns focus without saving: ${lang}`, async ({

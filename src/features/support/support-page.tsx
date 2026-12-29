@@ -191,16 +191,16 @@ export function SupportPage() {
                   ? 'Enter this amount again in your payment app.'
                   : 'Change the amount to try the preview. No money is sent.'}
               </small>
-              <small
+              <output
                 id="supportAmountFeedback"
-                role="status"
+
                 hidden={!corrected}
                 className="mt-[6px] block text-[13px] text-muted-foreground"
               >
                 {corrected
                   ? `Amount adjusted to ${currency(amount)}. Choose between Rp1.000 and Rp10.000.000.`
                   : ''}
-              </small>
+              </output>
             </div>
           </div>
         </section>

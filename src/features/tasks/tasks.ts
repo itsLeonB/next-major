@@ -1,4 +1,5 @@
 import { z } from 'zod';
+import { isNonTextControl } from '../../lib/text';
 import { calendarDate } from '../calendar/calendar-source';
 import { sessionInput } from '../plans/preparation';
 
@@ -6,7 +7,7 @@ const plainText = (max: number) =>
   z
     .string()
     .max(max)
-    .refine((value) => !/[\u0000-\u0008\u000b\u000c\u000e-\u001f\u007f]/.test(value))
+    .refine((value) => !Array.from(value).some(isNonTextControl))
     .transform((value) => value.trim());
 export const taskFields = z
   .object({

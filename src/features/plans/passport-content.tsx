@@ -55,19 +55,13 @@ export function PassportContent({
               <span>{'Your self-recorded checklist'}</span>
               <strong>{count}/5</strong>
             </div>
-            <div
-              role="progressbar"
+            <progress
               aria-label={'Preparation checklist'}
-              aria-valuenow={count}
-              aria-valuemin={0}
-              aria-valuemax={5}
-              className="h-[7px] overflow-hidden rounded bg-[#e7ddd2]"
-            >
-              <span
-                className="motion-element block h-full rounded bg-primary transition-[width] duration-220 ease-nextmajor"
-                style={{ width: count * 20 + '%' }}
-              />
-            </div>
+              value={count}
+
+              max={5}
+              className="preparation-progress h-[7px] overflow-hidden rounded bg-[#e7ddd2]"
+            ></progress>
           </>
         )}
         <NextStepLink
@@ -90,19 +84,13 @@ export function PassportContent({
         </div>
         <h3 className="my-[6px] text-[22px] font-bold">{progress.current.name}</h3>
         <p className="text-[14px] text-muted-foreground">{`Level ${progress.level + 1} · ${progress.xp} XP from real progress`}</p>
-        <div
-          role="progressbar"
+        <progress
           aria-label={'Level progress'}
-          aria-valuenow={progress.percent}
-          aria-valuemin={0}
-          aria-valuemax={100}
-          className="mx-auto my-3 h-[7px] max-w-[340px] overflow-hidden rounded-[4px] bg-[#e7ddd2]"
-        >
-          <span
-            className="motion-element block h-full rounded-[4px] bg-[#bd461b] transition-[width] duration-220 ease-nextmajor"
-            style={{ width: `${progress.percent}%` }}
-          />
-        </div>
+          value={progress.percent}
+
+          max={100}
+          className="preparation-progress mx-auto my-3 h-[7px] max-w-[340px] overflow-hidden rounded-[4px] bg-[#e7ddd2]"
+        ></progress>
         <p className="text-[14px] text-muted-foreground">
           {progress.next
             ? `${progress.next.xp - progress.xp} XP to ${progress.next.name}`

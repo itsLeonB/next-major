@@ -98,9 +98,9 @@ test('all archived scholarship listings convert repeatedly into distinct discove
         id === 'fulbright-masters' ? 'US master’s study' : 'US doctoral study',
       );
     }
-    expect(Object.keys(first).filter((path) => /providers\/aminef\.yaml$/.test(path))).toHaveLength(
-      1,
-    );
+    expect(
+      Object.keys(first).filter((path) => path.endsWith('providers/aminef.yaml')),
+    ).toHaveLength(1);
     const detail = async (id: string) => {
       const entry = entries.find((row: { id: string }) => row.id === id);
       return JSON.parse(

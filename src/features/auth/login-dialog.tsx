@@ -101,7 +101,8 @@ function EmailCodeForm({ inputRef }: { inputRef: RefObject<HTMLInputElement | nu
     }
   }
   const { sessionId } = useStudent();
-  if (sessionId) return <p role="status">{'Signed in. Close this dialog to continue.'}</p>;
+  if (sessionId)
+    return <output className="block">{'Signed in. Close this dialog to continue.'}</output>;
   return (
     <form
       className="flex flex-col gap-4"
@@ -129,7 +130,8 @@ function EmailCodeForm({ inputRef }: { inputRef: RefObject<HTMLInputElement | nu
             maxLength={sent ? 6 : 254}
             value={sent ? code : email}
             onChange={(event) => {
-              sent ? setCode(event.target.value) : setEmail(event.target.value);
+              if (sent) setCode(event.target.value);
+              else setEmail(event.target.value);
               setError('');
             }}
             aria-describedby={error ? id + '-error' : undefined}
@@ -158,7 +160,7 @@ function EmailCodeForm({ inputRef }: { inputRef: RefObject<HTMLInputElement | nu
       )}
       {sent && (
         <>
-          <p role="status">{'Code sent. Check your email.'}</p>
+          <output className="block">{'Code sent. Check your email.'}</output>
           <Button
             type="button"
             variant="outline"

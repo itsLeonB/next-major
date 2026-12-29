@@ -1,15 +1,10 @@
 import { z } from 'zod';
+import { cleanText } from '../../lib/text';
 import { calendarDate } from './calendar-source';
 import { sessionInput } from '../plans/preparation';
 import { personalURL } from '../private-opportunities/private-opportunity';
 
-const text = (max: number) =>
-  z
-    .string()
-    .max(max)
-    .transform((value) =>
-      value.replace(/[\u0000-\u0008\u000b\u000c\u000e-\u001f\u007f]/g, '').trim(),
-    );
+const text = (max: number) => z.string().max(max).transform(cleanText);
 const oneLine = (max: number) =>
   text(max).transform((value) => value.replace(/[\r\n\t]+/g, ' ').trim());
 const time = z.string().regex(/^(?:[01]\d|2[0-3]):[0-5]\d$/);

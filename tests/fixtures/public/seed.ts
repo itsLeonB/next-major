@@ -157,32 +157,89 @@ export async function seedCatalog(scratch: string, features: boolean) {
     const sources = [{ url: 'https://study.example/conditional-terms', checkedAt: '2026-10-04' }];
     const pass = { confidence: 'confirmed', result: 'pass', sources };
     for (const id of ['conditional-label', 'conditional-budget']) {
-      await award(id, id === 'conditional-label' ? 'Conditional Label Award' : 'Conditional Budget Award', 'germany', {
-        studyOptions: [{
-          id: 'technology', degreeLevel: 'S2', destinationCountry: 'germany', subject: 'Technology', teachingLanguage: 'English',
-          findings: {
-            nationality: { ...pass, countries: ['indonesia'] },
-            attendance: { ...pass, steps: [{ name: 'Application', presence: 'remote' }] },
-            residence: { confidence: 'assumed', result: 'pass', sources: id === 'conditional-label'
-              ? [{ url: 'https://study.example/conditional-residence', checkedAt: '2026-10-05' }] : sources,
-              rule: 'Applicants must not have lived in Germany for more than 15 months.',
-              assumption: 'You have not lived in Germany for more than 15 months.', gap: 'Your residence history is not checked.' },
-            degreeLevel: pass, destinationCountry: pass, subject: pass, teachingLanguage: pass,
-            noDeparture: { ...pass, terms: 'explicit' },
-            fullFunding: id === 'conditional-label' ? {
-              confidence: 'assumed', result: 'pass', sources: [{ url: 'https://study.example/conditional-funding', checkedAt: '2026-10-06' }],
-              assumption: 'The Provider’s full scholarship label covers tuition, housing and ordinary living costs.',
-              gap: 'Cost amounts and support for the full course duration are not checked.',
-              assessment: { basis: 'qualitative', method: 'provider-label', claim: 'A full scholarship for eligible master’s study.',
-                scope: 'Technology master’s study in Germany', place: 'Germany', period: '2026 terms',
-                limits: 'Award selection and renewal are separate conditions.', uncheckedCosts: 'Tuition, housing, ordinary living costs and full course duration.' },
-            } : { ...pass, assessment: {
-              place: 'Berlin', period: '2026 academic year', currency: 'EUR', limits: 'One Student without dependants.',
-              stipend: 18000, tuitionWaiver: 0, tuition: 1000, mandatoryFees: 500, taxes: 500, housing: 8000, livingExcludingHousing: 6000,
-            } },
-          },
-        }],
-      });
+      await award(
+        id,
+        id === 'conditional-label' ? 'Conditional Label Award' : 'Conditional Budget Award',
+        'germany',
+        {
+          studyOptions: [
+            {
+              id: 'technology',
+              degreeLevel: 'S2',
+              destinationCountry: 'germany',
+              subject: 'Technology',
+              teachingLanguage: 'English',
+              findings: {
+                nationality: { ...pass, countries: ['indonesia'] },
+                attendance: { ...pass, steps: [{ name: 'Application', presence: 'remote' }] },
+                residence: {
+                  confidence: 'assumed',
+                  result: 'pass',
+                  sources:
+                    id === 'conditional-label'
+                      ? [
+                          {
+                            url: 'https://study.example/conditional-residence',
+                            checkedAt: '2026-10-05',
+                          },
+                        ]
+                      : sources,
+                  rule: 'Applicants must not have lived in Germany for more than 15 months.',
+                  assumption: 'You have not lived in Germany for more than 15 months.',
+                  gap: 'Your residence history is not checked.',
+                },
+                degreeLevel: pass,
+                destinationCountry: pass,
+                subject: pass,
+                teachingLanguage: pass,
+                noDeparture: { ...pass, terms: 'explicit' },
+                fullFunding:
+                  id === 'conditional-label'
+                    ? {
+                        confidence: 'assumed',
+                        result: 'pass',
+                        sources: [
+                          {
+                            url: 'https://study.example/conditional-funding',
+                            checkedAt: '2026-10-06',
+                          },
+                        ],
+                        assumption:
+                          'The Provider’s full scholarship label covers tuition, housing and ordinary living costs.',
+                        gap: 'Cost amounts and support for the full course duration are not checked.',
+                        assessment: {
+                          basis: 'qualitative',
+                          method: 'provider-label',
+                          claim: 'A full scholarship for eligible master’s study.',
+                          scope: 'Technology master’s study in Germany',
+                          place: 'Germany',
+                          period: '2026 terms',
+                          limits: 'Award selection and renewal are separate conditions.',
+                          uncheckedCosts:
+                            'Tuition, housing, ordinary living costs and full course duration.',
+                        },
+                      }
+                    : {
+                        ...pass,
+                        assessment: {
+                          place: 'Berlin',
+                          period: '2026 academic year',
+                          currency: 'EUR',
+                          limits: 'One Student without dependants.',
+                          stipend: 18000,
+                          tuitionWaiver: 0,
+                          tuition: 1000,
+                          mandatoryFees: 500,
+                          taxes: 500,
+                          housing: 8000,
+                          livingExcludingHousing: 6000,
+                        },
+                      },
+              },
+            },
+          ],
+        },
+      );
     }
   }
 

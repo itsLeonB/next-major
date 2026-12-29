@@ -75,7 +75,7 @@ export function PrivateOpportunityDialog({
           />
         )}
       </Dialog>
-      {saved && <span role="status">{'Your personal opportunity is saved.'}</span>}
+      {saved && <output className="block">{'Your personal opportunity is saved.'}</output>}
     </>
   );
 }
@@ -249,7 +249,7 @@ function PrivateForm({
             form={`${id}-form`}
             disabled={mutation.isPending || Boolean(conflict)}
             onClick={(event) => {
-              focus.current = event.currentTarget;
+              focus(event.currentTarget);
             }}
           >
             {'Save plan'}
@@ -436,7 +436,7 @@ function PrivateForm({
             </Field>
           </FieldGroup>
         </FieldSet>
-        {mutation.isPending && <p role="status">{'Saving opportunity…'}</p>}
+        {mutation.isPending && <output className="block">{'Saving opportunity…'}</output>}
       </form>
     </CatalogModal>
   );

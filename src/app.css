@@ -386,6 +386,32 @@
     scroll-behavior: auto !important;
   }
 }
+.preparation-progress {
+  appearance: none;
+  display: block;
+  width: 100%;
+  border: 0;
+}
+.preparation-progress::-webkit-progress-bar {
+  background: transparent;
+}
+.preparation-progress::-webkit-progress-value {
+  border-radius: inherit;
+  background: var(--color-primary);
+  transition: width 220ms var(--ease-nextmajor);
+}
+.preparation-progress::-moz-progress-bar {
+  border-radius: inherit;
+  background: var(--color-primary);
+}
+[data-motion='off'] .preparation-progress::-webkit-progress-value {
+  transition: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  .preparation-progress::-webkit-progress-value {
+    transition: none;
+  }
+}
 .plan-confetti {
   position: fixed;
   left: var(--left);

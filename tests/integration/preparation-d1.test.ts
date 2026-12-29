@@ -281,7 +281,7 @@ test('reversed note writes report a conflict and never erase a confirmed newer n
   expect(race.filter((result) => result?.status === 'conflict')).toHaveLength(1);
   const [stored] = await selectPlans(db, 'notes', plan.id);
   expect(stored.notesVersion).toBe(2);
-  expect(stored.notes).toBe(race.find((result) => result?.status === 'saved')?.notes!);
+  expect(stored.notes).toBe(race.find((result) => result?.status === 'saved')!.notes);
   expect(await writeNotes(db, 'stranger', plan.id, 'Foreign write', 2)).toBeNull();
   expect(await recordCheck(db, 'stranger', plan.id, 'eligibility', true)).toEqual({
     found: false,

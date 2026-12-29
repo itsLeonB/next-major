@@ -74,7 +74,7 @@ export function ProgressDialog({
               </Button>
             </div>
           ) : (
-            <p role="status">{'Loading progress…'}</p>
+            <output className="block">{'Loading progress…'}</output>
           )
         ) : (
           <PassportContent profile={goals.data.profile} plans={plans.data} progress={progress} />

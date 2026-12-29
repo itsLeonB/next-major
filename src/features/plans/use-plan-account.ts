@@ -5,7 +5,6 @@ import { useStudent } from '../auth/auth-provider';
 export function usePlanAccount() {
   const student = useStudent();
   const account = useRef(student.sessionId);
-  account.current = student.sessionId;
   useLayoutEffect(() => {
     account.current = student.sessionId;
     return () => {
@@ -32,5 +31,7 @@ export function usePendingFocus(pending: boolean) {
       target.current.focus({ preventScroll: true });
     wasPending.current = pending;
   }, [pending]);
-  return target;
+  return (element: HTMLElement | null) => {
+    target.current = element;
+  };
 }

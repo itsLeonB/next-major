@@ -45,7 +45,7 @@ export function CatalogCard({
   const provider = !university && p.provider.trim().toLowerCase() !== p.name.trim().toLowerCase();
   return (
     <Card
-      role="article"
+      as="article"
       aria-labelledby={'name-' + p.id}
       data-opportunity={p.id}
       className="motion-element min-w-0 [&_.institution-logo]:max-w-[calc(100%-52px)] backdrop-blur-[10px] backdrop-saturate-[104%] [@media(width<=760px)]:[backdrop-filter:blur(6px)] motion-safe:animate-reveal"

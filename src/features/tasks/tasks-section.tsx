@@ -36,7 +36,9 @@ export function TasksSection({ sessionId, planId }: { sessionId: string; planId?
   const [filter, setFilter] = useState<TaskFilter>('open');
   const [editor, setEditor] = useState<{ taskId: string; task?: Task } | null>(null);
   const currentEditor = useRef(editor);
-  currentEditor.current = editor;
+  useLayoutEffect(() => {
+    currentEditor.current = editor;
+  }, [editor]);
   const [removing, setRemoving] = useState<Task | null>(null);
   const [pending, setPending] = useState<string | null>(null);
   const [error, setError] = useState('');
@@ -44,7 +46,7 @@ export function TasksSection({ sessionId, planId }: { sessionId: string; planId?
   const focusReturn = useRef<HTMLElement | null>(null);
   const pendingFocus = usePendingFocus(pending !== null);
   const root = useRef<HTMLDivElement>(null);
-  const { completionFocus, fallback, activeFilter } = useTaskCompletionFocus(
+  const { rememberCompletion, fallback, activeFilter } = useTaskCompletionFocus(
     account,
     query.data,
     query.isError,
@@ -115,7 +117,7 @@ export function TasksSection({ sessionId, planId }: { sessionId: string; planId?
   };
   async function toggle(task: Task, element: HTMLElement) {
     if (pending || account.current !== sessionId) return;
-    pendingFocus.current = element;
+    pendingFocus(element);
     setPending(task.id);
     setError('');
     setMessage('Saving task…');
@@ -124,18 +126,18 @@ export function TasksSection({ sessionId, planId }: { sessionId: string; planId?
         data: { initiatingSessionId: sessionId, taskId: task.id, completed: !task.completed },
       });
       if (account.current === sessionId)
-        completionFocus.current = {
+        rememberCompletion({
           sessionId,
           taskId: task.id,
           completed: !task.completed,
           element,
-        };
+        });
       await client.invalidateQueries({ queryKey: tasksQuery(sessionId).queryKey });
       if (account.current !== sessionId) return;
       setMessage(task.completed ? 'Task reopened.' : 'Task complete.');
     } catch {
       if (account.current === sessionId) {
-        completionFocus.current = null;
+        rememberCompletion(null);
         setMessage('');
         setError('Not saved. Check your connection and try again.');
       }
@@ -146,7 +148,7 @@ export function TasksSection({ sessionId, planId }: { sessionId: string; planId?
   const Wrapper = planId ? 'section' : Card;
   return (
     <Wrapper
-      role="region"
+      {...(planId ? {} : { as: 'section' as const })}
       aria-labelledby={headingId}
       className={cn(
         'mt-[26px] scroll-mt-6 overflow-visible p-[22px] [@media(width<=540px)]:p-[18px]',
@@ -215,21 +217,20 @@ export function TasksSection({ sessionId, planId }: { sessionId: string; planId?
             </span>
           </div>
         )}
-        <p
-          role="status"
+        <output
           aria-live="polite"
           aria-atomic="true"
           className={cn('text-[13px]', !message && 'sr-only')}
         >
           {message}
-        </p>
+        </output>
         {error && (
           <p role="alert" className="text-destructive">
             {error}
           </p>
         )}
         {query.isPending ? (
-          <p role="status">{'Loading tasks…'}</p>
+          <output className="block">{'Loading tasks…'}</output>
         ) : query.isError && !query.data ? (
           <div role="alert">
             <p>{'Could not load tasks.'}</p>
@@ -497,7 +498,7 @@ export function TaskEditor({
             form={formId}
             disabled={pending}
             onClick={(event) => {
-              pendingFocus.current = event.currentTarget;
+              pendingFocus(event.currentTarget);
             }}
           >
             {pending ? 'Saving…' : 'Save task'}
@@ -703,7 +704,7 @@ function TaskDelete({
             className="border-[#a43624] bg-[#a43624] text-white hover:bg-[#882c1e]"
             disabled={pending}
             onClick={(event) => {
-              pendingFocus.current = event.currentTarget;
+              pendingFocus(event.currentTarget);
               void remove();
             }}
           >

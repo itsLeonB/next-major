@@ -1,9 +1,9 @@
 import { Alert } from '../../components/ui/alert';
-import { useEffect, useRef, useState } from 'react';
+import { useRef, useState } from 'react';
 import { useMutation } from '@tanstack/react-query';
 import { Button } from '../../components/ui/button';
 import { Input } from '../../components/ui/input';
-import { Field, FieldGroup } from '../../components/ui/field';
+import { Field, FieldGroup, FieldSet } from '../../components/ui/field';
 import { Dialog, DialogClose, DialogTrigger } from '../../components/ui/dialog';
 import { Icon } from '../../components/icon';
 import { cn } from '../../lib/utils';
@@ -74,11 +74,7 @@ const fieldClass =
 function LifecycleFeedback({ mutation }: { mutation: ReturnType<typeof useLifecycle> }) {
   return (
     <>
-      {mutation.isPending && (
-        <p role="status" className="mt-2 text-[13px]">
-          {'Saving…'}
-        </p>
-      )}
+      {mutation.isPending && <output className="block mt-2 text-[13px]">{'Saving…'}</output>}
       {mutation.isError && (
         <p role="alert" className="mt-2 text-[14px]">
           {'Changes not saved. Your input is still here. Check your connection and try again.'}
@@ -97,22 +93,19 @@ function LifecycleFeedback({ mutation }: { mutation: ReturnType<typeof useLifecy
 export function PlanTarget({ plan }: { plan: Plan }) {
   const [draft, setDraft] = useState({ value: plan.targetDate, base: plan.targetDate });
   const mutation = useLifecycle(plan);
-  useEffect(() => {
-    if (!mutation.isPending)
-      setDraft((current) =>
-        current.value === current.base
-          ? { value: plan.targetDate, base: plan.targetDate }
-          : current.value === plan.targetDate
-            ? { ...current, base: plan.targetDate }
-            : current,
-      );
-  }, [plan.targetDate, mutation.isPending]);
+  if (
+    !mutation.isPending &&
+    draft.base !== plan.targetDate &&
+    (draft.value === draft.base || draft.value === plan.targetDate)
+  ) {
+    setDraft({ value: plan.targetDate, base: plan.targetDate });
+  }
   const overdue =
     draft.value &&
     draft.value < localDay(Intl.DateTimeFormat().resolvedOptions().timeZone) &&
     plan.state !== 'submitted';
   return (
-    <FieldGroup className="mb-[18px] block" role="group" aria-label={'Personal preparation target'}>
+    <FieldSet className="mb-[18px] block" aria-label={'Personal preparation target'}>
       <Field
         className="contents"
         data-invalid={mutation.isError}
@@ -133,7 +126,7 @@ export function PlanTarget({ plan }: { plan: Plan }) {
           aria-invalid={mutation.isError}
           onChange={(event) => {
             const value = event.currentTarget.value;
-            mutation.focus.current = event.currentTarget;
+            mutation.focus(event.currentTarget);
             setDraft((current) => ({ ...current, value }));
             mutation.save({ action: 'target', targetDate: value });
           }}
@@ -157,34 +150,31 @@ export function PlanTarget({ plan }: { plan: Plan }) {
           className="mt-2"
           disabled={mutation.isPending}
           onClick={() => {
-            mutation.focus.current = document.getElementById('targetDate');
+            mutation.focus(document.getElementById('targetDate'));
             mutation.save({ action: 'target', targetDate: draft.value });
           }}
         >
           {'Try again'}
         </Button>
       )}
-    </FieldGroup>
+    </FieldSet>
   );
 }
 export function SubmissionBanner({ plan }: { plan: Plan }) {
   if (plan.state !== 'submitted') return null;
   return (
-    <Alert
-      role="status"
-      className="mb-5 flex items-center gap-[13px] rounded-xl border border-[#d9cbbd] bg-[#f4eee7] p-4 text-[#5d5149]"
-    >
+    <output className="relative w-full mb-5 flex items-center gap-[13px] rounded-xl border border-[#d9cbbd] bg-[#f4eee7] p-4 text-[#5d5149]">
       <Icon name="flag" />
-      <div>
+      <span className="block">
         <strong>
           {'Submission recorded on '}
           {displayPlanDate(plan.submittedAt)}
         </strong>
-        <p className="mt-[3px] text-[14px] text-muted-foreground">
+        <span className="block mt-[3px] text-[14px] text-muted-foreground">
           {'Check your email and the official portal. Majo is looking forward to your good news.'}
-        </p>
-      </div>
-    </Alert>
+        </span>
+      </span>
+    </output>
   );
 }
 export function PlanSubmission({ plan }: { plan: Plan }) {
@@ -223,7 +213,7 @@ export function PlanSubmission({ plan }: { plan: Plan }) {
             className="text-[12px]"
             disabled={mutation.isPending || plan.archived}
             onClick={(event) => {
-              mutation.focus.current = event.currentTarget;
+              mutation.focus(event.currentTarget);
               mutation.save({ action: 'undo' });
             }}
           >
@@ -267,7 +257,7 @@ export function PlanSubmission({ plan }: { plan: Plan }) {
                 form="submitForm"
                 disabled={mutation.isPending}
                 onClick={(event) => {
-                  mutation.focus.current = event.currentTarget;
+                  mutation.focus(event.currentTarget);
                 }}
               >
                 {'Save submission'}
@@ -279,12 +269,9 @@ export function PlanSubmission({ plan }: { plan: Plan }) {
             role={undefined}
             className="mb-5 flex items-center gap-4 rounded-[11px] bg-[#fff2e7] px-4 py-[14px] [@media(width<=540px)]:gap-[10px] [@media(width<=540px)]:p-3"
           >
-            <span
-              role="img"
-              aria-label="Majo"
-              className="w-[76px] shrink-0 [@media(width<=540px)]:w-[60px]"
-            >
+            <span className="w-[76px] shrink-0 [@media(width<=540px)]:w-[60px]">
               <Mascot pose="celebrate" />
+              <span className="sr-only">Majo</span>
             </span>
             <p className="text-[14px] text-[#72513a]">
               <strong className="mb-1 block text-foreground">{'One big step!'}</strong>
@@ -360,7 +347,10 @@ export function PlanSubmission({ plan }: { plan: Plan }) {
                 data-invalid={invalid === 'confirmation'}
               >
                 {' '}
-                <label className="mb-[10px] flex items-start gap-3 rounded-[10px] border border-[#e4dcd3] p-[15px] [@media(width<=540px)]:gap-[9px] [@media(width<=540px)]:px-[10px] [@media(width<=540px)]:py-[13px]">
+                <label
+                  aria-label="I have submitted my application through the official portal."
+                  className="mb-[10px] flex items-start gap-3 rounded-[10px] border border-[#e4dcd3] p-[15px] [@media(width<=540px)]:gap-[9px] [@media(width<=540px)]:px-[10px] [@media(width<=540px)]:py-[13px]"
+                >
                   <input
                     id="submissionConfirmation"
                     type="checkbox"
@@ -448,7 +438,7 @@ export function PlanArchive({
             <Button
               disabled={mutation.isPending}
               onClick={(event) => {
-                mutation.focus.current = event.currentTarget;
+                mutation.focus(event.currentTarget);
                 mutation.save({ action: 'archive', archived: true });
               }}
             >
@@ -489,7 +479,7 @@ export function RestorePlan({
         variant="outline"
         disabled={mutation.isPending}
         onClick={(event) => {
-          mutation.focus.current = event.currentTarget;
+          mutation.focus(event.currentTarget);
           mutation.save({ action: 'archive', archived: false });
         }}
       >

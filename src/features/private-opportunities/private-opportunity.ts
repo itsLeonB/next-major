@@ -1,4 +1,5 @@
 import { z } from 'zod';
+import { cleanText } from '../../lib/text';
 import { calendarDate } from '../calendar/calendar-source';
 import countries from '../../../assets/countries.json';
 import { sessionInput } from '../plans/preparation';
@@ -9,14 +10,12 @@ export const countryChoices = Object.entries(countries).map(([id, country]) => (
   name: country.name,
   en: country.en,
 }));
-const clean = (value: string) =>
-  value.replace(/[\u0000-\u0008\u000b\u000c\u000e-\u001f\u007f]/g, '').trim();
 const line = (max: number) =>
   z
     .string()
     .max(max)
     .transform((value) =>
-      clean(value)
+      cleanText(value)
         .replace(/[\r\n\t]+/g, ' ')
         .trim(),
     );
@@ -26,7 +25,13 @@ export const personalURL = z
   .max(2000)
   .refine((value) => {
     if (!value) return true;
-    if (/[\u0000-\u0020\u007f]/.test(value) || !/^https?:\/\//i.test(value) || !URL.canParse(value))
+    if (
+      Array.from(value).some(
+        (character) => character.charCodeAt(0) <= 32 || character.charCodeAt(0) === 127,
+      ) ||
+      !/^https?:\/\//i.test(value) ||
+      !URL.canParse(value)
+    )
       return false;
     const url = new URL(value);
     return Boolean(url.hostname && !url.username && !url.password);
@@ -42,7 +47,7 @@ export const privateDetails = z.strictObject({
     .max(3)
     .transform((levels) => [...new Set(levels)]),
   url: personalURL,
-  summary: z.string().max(2000).transform(clean),
+  summary: z.string().max(2000).transform(cleanText),
 });
 export const privateId = z
   .string()

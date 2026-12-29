@@ -1,0 +1,21 @@
+{
+  "$schema": "./node_modules/oxfmt/configuration_schema.json",
+  "singleQuote": true,
+  "sortPackageJson": false,
+  "overrides": [
+    {
+      "files": ["wrangler.jsonc"],
+      "options": { "trailingComma": "none" }
+    }
+  ],
+  "ignorePatterns": [
+    ".agents/skills/**",
+    "src/routeTree.gen.ts",
+    "worker-configuration.d.ts",
+    "drizzle/meta/**",
+    "tests/reference/**",
+    "docs/research/catalog-archive/**",
+    "bun.lock",
+    "skills-lock.json"
+  ]
+}

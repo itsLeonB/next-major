@@ -86,7 +86,7 @@ test.describe('tasks: mock Clerk and isolated local D1', () => {
   async function add(
     page: Page,
     title: string,
-    { date = '', linked = false, lang = 'en', notes = '' } = {},
+    { date = '', linked = false, lang: _lang = 'en', notes = '' } = {},
   ) {
     await section(page).getByRole('button', { name: 'Add task', exact: true }).click();
     const dialog = page.getByRole('dialog').last();

@@ -46,17 +46,13 @@ export function ComparisonSave({ targets }: { targets: CatalogTarget[] }) {
       <Button
         disabled={!ready || mutation.isPending}
         onClick={(event) => {
-          focus.current = event.currentTarget;
+          focus(event.currentTarget);
           mutation.mutate(sessionId);
         }}
       >
         {text}
       </Button>
-      {mutation.isPending && (
-        <span role="status" className="text-sm">
-          {'Saving…'}
-        </span>
-      )}
+      {mutation.isPending && <output className="block text-sm">{'Saving…'}</output>}
       {mutation.isError && (
         <span role="alert" className="max-w-72 text-sm">
           {'Choices not saved. Try again; your selection is still here.'}

@@ -80,6 +80,11 @@ export function CatalogPage() {
   const changeChoice = (key: keyof typeof choices, value: string) =>
     setChoices(catalogSearch.parse({ ...choices, [key]: value }));
   const [detailID, setDetailID] = useState<string | null>(detail ?? null);
+  const [previousDetail, setPreviousDetail] = useState(detail);
+  if (previousDetail !== detail) {
+    setPreviousDetail(detail);
+    setDetailID(detail ?? null);
+  }
   const [destinationsOpen, setDestinationsOpen] = useState(false);
   const [comparing, setComparing] = useState<string[]>([]);
   const [comparisonOpen, setComparisonOpen] = useState(false);
@@ -98,12 +103,15 @@ export function CatalogPage() {
   const filterButton = useRef<HTMLButtonElement>(null);
   const focusReturn = useRef<HTMLElement>(null);
   useEffect(() => {
-    setDetailID(detail ?? null);
     if (detail) focusReturn.current = searchInput.current;
   }, [detail]);
   const previous = useRef(new Map<string, { x: number; y: number }>());
   const countText = `${data.total} ${data.total === 1 ? 'opportunity' : 'opportunities'}`;
-  useEffect(() => setQuery(q), [q]);
+  const [previousQuery, setPreviousQuery] = useState(q);
+  if (previousQuery !== q) {
+    setPreviousQuery(q);
+    setQuery(q);
+  }
   useLayoutEffect(() => {
     const current = new Map<string, { x: number; y: number }>();
     const animations: Animation[] = [];
@@ -497,12 +505,9 @@ export function CatalogPage() {
           <ToggleGroupItem value="university">{'University'}</ToggleGroupItem>
         </ToggleGroup>
         <div className="flex items-center gap-2">
-          <span
-            role="status"
-            className="mr-auto whitespace-nowrap pr-2 text-[13px] text-muted-foreground"
-          >
+          <output className="block mr-auto whitespace-nowrap pr-2 text-[13px] text-muted-foreground">
             {countText}
-          </span>
+          </output>
           <label
             htmlFor="sortFilter"
             className="whitespace-nowrap text-[13px] text-muted-foreground [@media(width<=420px)]:sr-only"
@@ -609,7 +614,10 @@ export function CatalogPage() {
         ) : (
           <LoginDialog
             trigger={
-              <button className="min-h-11 py-2 font-[650] text-[#9a3717] [@media(width<=540px)]:ml-[26px]" />
+              <button
+                aria-label="Add it to My plans"
+                className="min-h-11 py-2 font-[650] text-[#9a3717] [@media(width<=540px)]:ml-[26px]"
+              />
             }
           >
             {'Add it to My plans'}

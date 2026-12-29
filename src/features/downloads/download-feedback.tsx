@@ -50,7 +50,8 @@ function DownloadToast({ message }: { message: string }) {
             <Toast
               key={toast.id}
               toast={toast}
-              role="status"
+              render={<output />}
+              role={undefined}
               tabIndex={-1}
               aria-live="polite"
               aria-atomic="true"
@@ -66,14 +67,13 @@ function DownloadToast({ message }: { message: string }) {
 }
 function InlineFeedback({ message }: { message: string }) {
   return (
-    <p
-      role="status"
+    <output
       aria-live="polite"
       aria-atomic="true"
       className="motion-element col-span-full flex items-center gap-[10px] rounded-[10px] border border-[#d4c4b6] bg-[#f4eee7] px-3 py-[10px] text-[14px] text-[#5d5149] motion-safe:animate-reveal [&>.icon]:size-[19px]"
     >
       <Icon name="check" />
       <span>{message}</span>
-    </p>
+    </output>
   );
 }

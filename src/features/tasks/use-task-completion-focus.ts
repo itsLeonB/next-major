@@ -31,5 +31,8 @@ export function useTaskCompletionFocus(
     if (!operation.element.isConnected && document.activeElement === document.body)
       (activeFilter.current ?? fallback.current)?.focus({ preventScroll: true });
   });
-  return { completionFocus, activeFilter, fallback };
+  const rememberCompletion = (operation: typeof completionFocus.current) => {
+    completionFocus.current = operation;
+  };
+  return { rememberCompletion, activeFilter, fallback };
 }

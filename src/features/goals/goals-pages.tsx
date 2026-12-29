@@ -166,7 +166,7 @@ function GoalsLoad({
         </Button>
       </div>
     );
-  return <p role="status">{'Loading your Planner…'}</p>;
+  return <output className="block">{'Loading your Planner…'}</output>;
 }
 export function ProfilePage() {
   const { sessionId, ready } = useStudent();
@@ -181,7 +181,7 @@ export function ProfilePage() {
         </Link>
       </GoalsHeader>
       {!ready ? (
-        <p role="status">{'Loading account…'}</p>
+        <output className="block">{'Loading account…'}</output>
       ) : sessionId ? (
         <GoalsLoad sessionId={sessionId}>
           {(data) => <ProfileForm key={sessionId} initial={data.profile} />}
@@ -230,7 +230,7 @@ function ProfileForm({ initial }: { initial: Profile }) {
       return;
     }
     const initiating = sessionId;
-    focus.current = document.activeElement as HTMLElement;
+    focus(document.activeElement as HTMLElement);
     setPending(true);
     setError('');
     setFeedback(null);
@@ -462,12 +462,9 @@ function ProfileForm({ initial }: { initial: Profile }) {
                 {'Discard changes'}
               </Button>
             </div>
-            <p
-              className="mt-[9px] min-h-[22px] text-[12px] leading-[1.6] text-muted-foreground"
-              role="status"
-            >
+            <output className="block mt-[9px] min-h-[22px] text-[12px] leading-[1.6] text-muted-foreground">
               {'Press Save. Wait for server confirmation before leaving this page.'}
-            </p>
+            </output>
             {feedback && (
               <RewardFeedback
                 key={feedback.key}
@@ -573,7 +570,7 @@ function PreferencesForm({ initial }: { initial: Preferences }) {
     const initiating = sessionId;
     setPending(true);
     setStatus('');
-    focus.current = document.activeElement as HTMLElement;
+    focus(document.activeElement as HTMLElement);
     try {
       const result = await savePreferences({ data: { ...draft, initiatingSessionId: initiating } });
       void refresh(initiating);
@@ -597,6 +594,7 @@ function PreferencesForm({ initial }: { initial: Preferences }) {
           <label
             className="mt-[15px] flex min-h-11 items-start gap-[10px] text-[14px] leading-[1.55]"
             htmlFor="reduceMotion"
+            aria-label="Reduce motion"
           >
             <input
               id="reduceMotion"

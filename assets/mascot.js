@@ -1,5 +1,5 @@
 /* Majo, NextMajor's original red-panda guide. Code-native vector poses. */
-function majoSVG(pose = 'wave', uniqueId = 'majo') {
+export function majoSVG(pose = 'wave', uniqueId = 'majo') {
   const allowed = ['wave', 'study', 'search', 'plan', 'celebrate', 'rest'];
   if (!allowed.includes(pose)) pose = 'wave';
   const uid = String(uniqueId).replace(/[^a-zA-Z0-9_-]/g, '') || 'majo';
