@@ -106,6 +106,26 @@ test('DAAD STEM publishes only a dated conditional low-cost match with the exact
     expect(match.findings?.residence).toEqual(option.findings.residence);
     expect(match.findings?.fullFunding).toEqual(option.findings.fullFunding);
     expect(studyMatch(summaries, { ...filters, likely: false })).toBeUndefined();
+    for (const applyFrom of ['indonesia', 'france', 'germany']) {
+      const abroad = studyMatch(summaries, { ...filters, applyFrom })!;
+      expect(abroad.label).toBe('Likely Match');
+      expect(abroad.findings?.attendance).toEqual(option.findings.attendance);
+      const attendance = abroad.findings?.attendance;
+      expect(attendance?.confidence).toBe('assumed');
+      if (attendance?.confidence !== 'assumed') throw new Error('Expected conditional attendance');
+      expect(attendance.assumption).toContain('Indonesia as your DAAD country of origin');
+      expect(attendance.gap).toContain(
+        'remote steps do not establish application-country eligibility',
+      );
+      expect(attendance.gap).toContain('obtaining your last degree there');
+      expect(abroad.findings?.attendance?.sources).toContainEqual({
+        url: 'https://www.daad.de/en/studying-in-germany/scholarships/information-for-scholarship-applicants/',
+        checkedAt: '2026-12-29',
+        excerpt:
+          'In any case, you can apply from your country of origin, even if you currently live in another country and meet the above requirements. Your country of origin is usually the country in which you have spent most of your life and may differ from your nationality.',
+      });
+      expect(studyMatch(summaries, { ...filters, applyFrom, likely: false })).toBeUndefined();
+    }
   }
   expect(
     studyMatch(summaries, { ...strictSearch, degreeProgramId: 'ntu-global-mba' }),

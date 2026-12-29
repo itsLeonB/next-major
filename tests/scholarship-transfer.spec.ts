@@ -112,6 +112,7 @@ for (const width of [1440, 390]) {
         'resident in Germany for longer than 15 months at the application deadline',
       );
       await expect(award).toContainText('Initial cash');
+      await expect(award).toContainText('Indonesia as your DAAD country of origin');
       await expect(award).toContainText('six-month example does not establish all 24 months');
     }
     await award.getByRole('button', { name: 'View details', exact: true }).click();
@@ -141,6 +142,7 @@ for (const width of [1440, 390]) {
       'resident in Germany for longer than 15 months at the application deadline',
     );
     await expect(conditions).toContainText('Initial cash');
+    await expect(conditions).toContainText('Indonesia as your DAAD country of origin');
     await expect(
       comparison.getByRole('button', { name: 'Save choices & continue', exact: true }),
     ).toBeVisible();
@@ -149,6 +151,39 @@ for (const width of [1440, 390]) {
     );
   });
 }
+
+test('STEM applicants abroad must still meet the stated Indonesian-origin application assumption', async ({
+  page,
+}) => {
+  const search =
+    '/explore?type=scholarship&q=STEM&degree=S2&subject=Technology' +
+    '&teachingLanguage=English&noPriorTies=true&fullFunding=true&noDeparture=true';
+  const award = page.getByRole('article', {
+    name: 'Study Scholarships for STEM Disciplines',
+    exact: true,
+  });
+  for (const applyFrom of ['france', 'germany']) {
+    await page.goto(search + '&applyFrom=' + applyFrom);
+    await expect(award).toHaveCount(0);
+    await page.goto(search + '&likely=true&applyFrom=' + applyFrom);
+    await expect(award).toContainText('Likely Match');
+    await expect(award).toContainText('Indonesia as your DAAD country of origin');
+    await expect(award).toContainText(
+      'remote steps do not establish application-country eligibility',
+    );
+    await expect(award).toContainText('obtaining your last degree there by the funding start');
+    await award.getByRole('button', { name: 'View details', exact: true }).click();
+    const detail = page.getByRole('dialog');
+    await expect(detail).toContainText('This condition also applies if you currently live abroad');
+    await expect(detail).toContainText('does not establish access through that foreign country');
+    await expect(
+      detail.getByRole('link', { name: 'www.daad.de · checked 2026-12-29' }).first(),
+    ).toHaveAttribute(
+      'href',
+      'https://www.daad.de/en/studying-in-germany/scholarships/information-for-scholarship-applicants/',
+    );
+  }
+});
 
 test('MOFA stays pending Indonesian access despite an affordable NTU dorm scenario', async ({
   page,

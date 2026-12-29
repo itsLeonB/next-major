@@ -79,13 +79,16 @@ studyOptions:
         steps:
           - { name: DAAD portal and separate university application, presence: remote }
           - { name: Selection interview, presence: remote }
-        assumption: DAAD offers this applicant its virtual interview alternative. The DAAD portal and Saarland course application allow online submission from Indonesia.
-        gap: DAAD may instead require an on-site interview; its location is unconfirmed. The portal was unavailable on 29 December 2026. Saarland requires GRE/GATE for degrees outside the stated European regions, accepts home editions and checks enrollment documents after admission.
+        assumption: You apply through Indonesia as your DAAD country of origin, usually where you spent most of your life. DAAD accepts that application country and offers you its virtual interview alternative. This condition also applies if you currently live abroad.
+        gap: Indonesian citizenship and remote steps do not establish application-country eligibility. Applying through your current foreign country of residence for study over six months has added rules, including obtaining your last degree there by the funding start. Check your applicable route; this finding does not establish access through that foreign country. DAAD may instead require an on-site interview at an unconfirmed location. The portal was unavailable on 29 December 2026. Saarland requires GRE/GATE for degrees outside the stated European regions, accepts home editions and checks enrollment documents after admission.
         sources:
           - { url: *call, checkedAt: 2026-12-15 }
           - url: https://saarland-informatics-campus.de/en/studium-studies/master-english/application-guide/
             checkedAt: 2026-12-29
             excerpt: Applications for our postgraduate programmes have to be submitted online in the application system of the computer science department!
+          - url: https://www.daad.de/en/studying-in-germany/scholarships/information-for-scholarship-applicants/
+            checkedAt: 2026-12-29
+            excerpt: In any case, you can apply from your country of origin, even if you currently live in another country and meet the above requirements. Your country of origin is usually the country in which you have spent most of your life and may differ from your nationality.
       noDeparture:
         terms: checked-silence
         result: pass
