@@ -5,7 +5,7 @@ meta:
 
 # Can MOFA Taiwan support an Indonesian master’s Study Option?
 
-**Outcome on 2026-12-29: nationality assumed; mission application rules still pending.** The [maintainer’s follow-up decision](https://github.com/itsLeonB/next-major/issues/162#issuecomment-8183893573) permits an Indonesian nationality assumption from MOFA’s special-consideration clause and no explicit Indonesian exclusion. This does not prove an Indonesian Application Route or mission acceptance. Public searches did not establish local submission or attendance rules. Those gaps still exclude MOFA from both query checks, even with Likely Matches enabled. This is not an award-wide rejection.
+**Outcome on 2026-12-29: nationality assumed; mission application rules still pending.** The [maintainer’s follow-up decision](https://github.com/itsLeonB/next-major/issues/162#issuecomment-8183893573) permits an Indonesian nationality assumption from MOFA’s special-consideration clause and no explicit Indonesian exclusion. This does not prove an Indonesian Application Route or mission acceptance. Public searches did not establish local submission or attendance rules. The [mission-specific follow-up](issue-162-mofa-mission-followup.md) identifies TETO Jakarta but finds no applicable MOFA submission or interview procedure. Those gaps still exclude MOFA from both query checks, even with Likely Matches enabled. This is not an award-wide rejection.
 
 ## Scope and decision rules
 
