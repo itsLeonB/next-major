@@ -5,7 +5,7 @@ destinationsComplete: true
 levels: [S2, S3]
 website: &lab https://aim.postech.ac.kr/join.html
 description: AIM Lab supports graduate students through research assistantships on funded projects. Its two-year MS combines coursework and an industry-facing research project. Contact the lab before applying through POSTECH graduate admissions. The lab names Industrial and Management Engineering, AI Convergence, Industrial Data Science and Defense Science and Technology as entry routes, not a verified scholarship roster. Confirm each route's international access, MS availability and advisor offer. A bachelor's degree before enrollment is required. The ordinary international route requires foreign citizenship for the applicant and both parents; Korean dual citizens do not qualify on that route. IELTS 6.0 or listed English-test or English-medium alternatives apply. No general age, GPA or work minimum was found; department rules may differ.
-funding: POSTECH's 2026 regular master's TA/RA rates list KRW 884,000 tuition and KRW 966,000 living allowance per month, with actual amounts set by the lab and advisor and later payments linked to achievement. The 2026–27 guide describes tuition, living and dormitory coverage for advisor-selected assistants. Applying those general terms to AIM is an inference, not an individual offer. Confirm the amount, paid months, dormitory treatment, fees and taxes. Do not add another award or a separate housing payment to this rate.
+funding: POSTECH's temporary financial-aid page retains 2026 reference rates of KRW 884,000 tuition and KRW 966,000 living allowance per month for master's assistants; actual amounts vary by department, advisor and research performance. The government-hosted POSTECH profile, modified 9 December 2026, instead states a minimum KRW 1,500,000 monthly living allowance for MS students, with tuition and dormitory fees covered separately. The difference remains unresolved, and neither general statement establishes an AIM-specific offer. AIM confirms project-funded assistantships for graduate students, but its explicit full-funding claim applies to Ph.D. students, not the two-year MS. The saved 2026–27 general guide describes tuition, living and dormitory coverage for advisor-selected assistants. Applying those general terms to AIM is an inference, not an individual offer. Confirm the amount, paid months, dormitory treatment, fees and taxes. Do not add another award or a separate housing payment to this rate.
 applicationMethod: separate-application
 eligibleUniversities: [uni-ror-04xysgw12]
 eligibleUniversitiesComplete: true
@@ -16,15 +16,31 @@ verification:
     - *lab
     - &policy https://adm-g.postech.ac.kr/ENG/graduate-info/support-policy/
     - &guide https://adm-g.postech.ac.kr/ENG/wp-content/uploads/2026/10/20261029111621_AdHis9PHmk.pdf
+    - &aid https://adm-g.postech.ac.kr/eng/life/financial-aid/
+    - &admissions https://adm-g.postech.ac.kr/eng/admission/guide/
+    - &apply https://adm-g.postech.ac.kr/eng/admission/how-to-apply/
+    - &faq https://adm-g.postech.ac.kr/eng/faq/
+    - &manual https://adm-g.postech.ac.kr/admission-guides/manual-general-2027-28.docx
+    - &housing https://www.postech.ac.kr/eng/student-life/dormitory.do
+    - &mirror https://www.studyinkorea.go.kr/en/search/universityInfo.do?tab=univ-basic-info&univCd=100400
   officialSourceUrls: *official
-  lastCheckedAt: 2026-11-23
+  lastCheckedAt: 2026-12-30
   lastVerifiedAt: 2026-11-23
+  lastCheckOutcome: unchanged
 sharedFindings:
   degreeLevel:
     {
       result: pass,
       confidence: confirmed,
-      sources: [{ url: *lab, checkedAt: 2026-11-23 }, { url: *guide, checkedAt: 2026-11-23 }],
+      sources:
+        [
+          {
+            url: *lab,
+            checkedAt: 2026-12-30,
+            excerpt: Two-year programme combining coursework with an industry-facing research project.,
+          },
+          { url: *admissions, checkedAt: 2026-12-30 },
+        ],
     }
   destinationCountry:
     { result: pass, confidence: confirmed, sources: [{ url: *guide, checkedAt: 2026-11-23 }] }
@@ -32,40 +48,66 @@ sharedFindings:
     countries: [indonesia]
     result: pass
     confidence: confirmed
-    sources: [{ url: *guide, checkedAt: 2026-11-23 }]
+    sources:
+      [
+        {
+          url: *admissions,
+          checkedAt: 2026-12-30,
+          excerpt: Applicants and both of their parents must hold non-Korean citizenship.,
+        },
+      ]
   noPriorTies:
     result: pass
     confidence: confirmed
     rule: The ordinary international route requires non-Korean citizenship for applicants and parents, not a prior foreign residence or degree. The separate Korean-national overseas-education route is not the basis of this finding.
-    sources: [{ url: *guide, checkedAt: 2026-11-23 }]
+    sources: [{ url: *admissions, checkedAt: 2026-12-30 }, { url: *faq, checkedAt: 2026-12-30 }]
   residence:
     result: pass
     confidence: assumed
-    rule: The reviewed international admission rules state citizenship and degree conditions but no prior Korean residence condition for this route.
-    assumption: The ordinary international route can accept applicants resident in Indonesia under the saved location-screening rule.
-    gap: Confirm the chosen department's and lab's conditions for the intake.
-    sources: [{ url: *guide, checkedAt: 2026-11-23 }, { url: *lab, checkedAt: 2026-11-23 }]
+    rule: The current international admission rules state non-Korean citizenship and degree conditions. The application manual requires overseas contact details and makes Korean contact information optional.
+    assumption: The ordinary international route can accept applicants resident in Indonesia without prior Korean residence.
+    gap: Confirm the chosen department's and lab's conditions for the intake; the 2027–28 General Graduate School guide is not yet available.
+    sources:
+      [
+        { url: *admissions, checkedAt: 2026-12-30 },
+        { url: *manual, checkedAt: 2026-12-30, excerpt: Contact information in Korea is optional. },
+        { url: *lab, checkedAt: 2026-12-30 },
+      ]
   attendance:
     result: pass
     confidence: assumed
     steps:
       [
-        { name: Lab contact and online application with documents by post, presence: remote },
+        { name: 'Lab contact, online application, advisor form and fee payment', presence: remote },
+        { name: Authenticated originals mailed after conditional admission, presence: remote },
         { name: Department evaluation or interview, presence: remote },
       ]
-    assumption: Lab contact, online submission and posted documents can start in Indonesia. Remote evaluation is assumed for this route, not confirmed by the lab.
-    gap: The guide permits online or offline interviews or written evaluation by department. Confirm that all required steps can occur from Indonesia; do not treat remote attendance as guaranteed.
-    sources: [{ url: *lab, checkedAt: 2026-11-23 }, { url: *guide, checkedAt: 2026-11-23 }]
+    assumption: The 2027–28 application, advisor form and payment can start online from Indonesia; foreign-issued card payment is listed. Remote department evaluation remains an assumption, not an AIM guarantee.
+    gap: The current admissions page permits an online or on-site interview or a written test. Confirm every required evaluation can occur from Indonesia. Only conditionally admitted applicants mail authenticated originals; do not use the old application-stage postal rule.
+    sources:
+      [
+        { url: *lab, checkedAt: 2026-12-30 },
+        { url: *apply, checkedAt: 2026-12-30 },
+        { url: *manual, checkedAt: 2026-12-30 },
+        { url: *faq, checkedAt: 2026-12-30 },
+        {
+          url: *admissions,
+          checkedAt: 2026-12-30,
+          excerpt: Applicants who pass the document review may be asked to take an online or on-site interview or a written test.,
+        },
+      ]
   noDeparture:
     terms: checked-silence
     result: pass
     confidence: assumed
-    assumption: No general TA/RA return-home condition was found in the reviewed lab page, support policy and admissions guide.
-    gap: Check the individual project and advisor terms. External fellowships and immigration or work rights have separate rules.
+    assumption: No binding post-study departure duty was found in the lab page, temporary financial-aid page, FAQ or application manual, or in the saved 2026–27 general guide.
+    gap: Check the individual project and advisor terms and the pending 2027–28 General Graduate School guide. Checked silence supports only a Likely Match; it establishes no immigration or work rights.
     sources:
       [
-        { url: *lab, checkedAt: 2026-11-23 },
-        { url: *policy, checkedAt: 2026-11-23 },
+        { url: *lab, checkedAt: 2026-12-30 },
+        { url: *aid, checkedAt: 2026-12-30 },
+        { url: *faq, checkedAt: 2026-12-30 },
+        { url: *manual, checkedAt: 2026-12-30 },
         { url: *guide, checkedAt: 2026-11-23 },
       ]
 studyOptions:
@@ -77,20 +119,57 @@ studyOptions:
     sourceUrl: *lab
     pastTerms:
       year: 2026
-      assumption: The 2026 TA/RA rates and 2026–27 guide are the latest saved general funding evidence for the lab's MS route.
-      gap: No later AIM award or intake terms are confirmed. The general admissions second round closed on 11 September 2026; this is not an AIM scholarship deadline or Round.
-      sources: [{ url: *policy, checkedAt: 2026-11-23 }, { url: *guide, checkedAt: 2026-11-23 }]
+      assumption: Applying the university's 2026 reference TA/RA rates to the AIM MS still depends on an advisor offer; the temporary financial-aid page does not establish 2027 award terms.
+      gap: The temporary site lists 2027–28 general admissions procedures, but its General Graduate School guide is pending. Neither those dates nor the closed 11 September 2026 general admission deadline establish an AIM scholarship Round.
+      sources:
+        [
+          { url: *aid, checkedAt: 2026-12-30 },
+          { url: *admissions, checkedAt: 2026-12-30 },
+          { url: *guide, checkedAt: 2026-11-23 },
+        ]
     findings:
       subject:
-        { result: pass, confidence: confirmed, sources: [{ url: *lab, checkedAt: 2026-11-23 }] }
+        { result: pass, confidence: confirmed, sources: [{ url: *lab, checkedAt: 2026-12-30 }] }
       teachingLanguage:
-        { result: pass, confidence: confirmed, sources: [{ url: *lab, checkedAt: 2026-11-23 }] }
+        {
+          result: pass,
+          confidence: confirmed,
+          sources:
+            [
+              {
+                url: *lab,
+                checkedAt: 2026-12-30,
+                excerpt: 'Graduate courses relevant to the lab are offered in English, and lab meetings accommodate international members.',
+              },
+            ],
+        }
       fullFunding:
         confidence: unknown
-        gap: General 2026 master's support is KRW 884,000 tuition plus KRW 966,000 living allowance monthly, but actual AIM payments, duration and the treatment of dormitory fees are not confirmed. The guide lists annual tuition KRW 10,608,000, unmarried dormitory KRW 2,246,000, matriculation KRW 898,000 and insurance costs, but no complete same-period ordinary-living budget was established for this offer. General coverage does not confirm Full Funding for a two-year AIM MS. Do not double-count rent or combine awards.
+        gap: AIM's explicit full-funding claim is scoped to Ph.D. students, not the two-year MS. Its MS project assistantship has no verified amount or paid months. The temporary university page retains 2026 reference rates of KRW 884,000 tuition plus KRW 966,000 living allowance monthly, subject to department, advisor and performance. The government-hosted POSTECH profile, modified 9 December 2026, instead states minimum KRW 1,500,000 monthly MS living support with tuition and dormitory fees covered separately. The allowance and dormitory-treatment difference remains unresolved; neither source confirms an AIM-specific MS offer. The saved general guide lists annual tuition KRW 10,608,000, unmarried dormitory KRW 2,246,000, matriculation KRW 898,000 and insurance costs. Current housing rules list graduate monthly general double-room rent KRW 149,000 from Spring 2026, subject to room availability, not a free room. The current application fee is KRW 80,000 non-refundable. No complete same-period ordinary-living budget or applicable MS full-funding claim establishes coverage. Confirm dormitory deductions, fees, taxes and all paid months; do not combine settlement support, GKS, POSCO or other awards.
         sources:
           [
-            { url: *lab, checkedAt: 2026-11-23 },
+            {
+              url: *lab,
+              checkedAt: 2026-12-30,
+              excerpt: Graduate students in the lab are supported through research assistantships on funded projects.,
+            },
+            {
+              url: *aid,
+              checkedAt: 2026-12-30,
+              excerpt: The information on this page is based on the 2026 standards and is provided for reference only.,
+            },
+            {
+              url: *faq,
+              checkedAt: 2026-12-30,
+              excerpt: Amounts and conditions vary by department and advisor.,
+            },
+            {
+              url: *mirror,
+              checkedAt: 2026-12-30,
+              excerpt: 'MS : Minimum KRW 1,500,000/month / PhD : Minimum KRW 2,000,000/month (living allowance; tuition and dormitory fee covered separately)',
+            },
+            { url: *housing, checkedAt: 2026-12-30 },
+            { url: *manual, checkedAt: 2026-12-30 },
             { url: *policy, checkedAt: 2026-11-23 },
             { url: *guide, checkedAt: 2026-11-23 },
           ]

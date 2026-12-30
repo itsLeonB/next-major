@@ -208,18 +208,21 @@ test('the deployed Catalog covers each reconciled identity once and only contain
     }
   }));
 
-test('the transfer scopes KAIST Data Science to GKS and retains failed and disputed screenings', () =>
+test('KAIST Data Science links supported awards and retains failed and disputed screenings', () =>
   fixture(async (_, output) => {
     await buildCatalog('assets/catalog', output);
     const { version } = await Bun.file(join(output, 'v1/discovery.json')).json();
     const detail = (id: string) => Bun.file(join(output, 'v1', version, id + '.json')).json();
     const { program } = await detail('programs/kaist-msc-data-science');
     expect(program.universities).toMatchObject([{ id: 'uni-kaist' }]);
-    expect(program.scholarships).toMatchObject([{ id: 'gks' }]);
+    expect(program.scholarships).toMatchObject([
+      { id: 'gks' },
+      { id: 'kaist-global-presidential-scholarship' },
+    ]);
     const kgps = (await detail('kaist-global-presidential-scholarship')).card;
     expect(kgps.levels).toEqual(['S2']);
     expect(kgps.catalog.eligibleFields).toEqual(['All departments except GDI-GTIP']);
-    expect(kgps.catalog.degreePrograms).toBeUndefined();
+    expect(kgps.catalog.degreePrograms).toEqual(['kaist-msc-data-science']);
     expect(kgps.catalogSummary.hasRounds).toBeUndefined();
     expect((await detail('kaist-undergraduate')).card.levels).toEqual(['S1']);
     expect((await detail('adb-jsp')).card.catalog.sharedFindings.noDeparture).toMatchObject({

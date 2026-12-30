@@ -147,6 +147,51 @@ test('Xiamen funding does not bypass unresolved local access or Technology cover
   );
 });
 
+test('POSTECH AIM does not turn PhD funding into a master’s Full Funding match', async ({
+  page,
+}) => {
+  const original =
+    '/explore?type=scholarship&q=POSTECH+AIM&degree=S2&country=korea' +
+    '&applyFrom=indonesia&noPriorTies=true&fullFunding=true&likely=true';
+  for (const filters of ['', '&subject=Technology&teachingLanguage=English&noDeparture=true']) {
+    await page.goto(original + filters);
+    await expect(
+      page.getByRole('article', { name: 'POSTECH AIM Lab Research Assistantship', exact: true }),
+    ).toHaveCount(0);
+  }
+  await page.goto(original + '&detail=postech-aim-research-assistantship');
+  const detail = page.getByRole('dialog');
+  await expect(detail).toContainText('Full Funding: unknown');
+  await expect(detail).toContainText('966,000');
+  await expect(detail).toContainText('1,500,000');
+  await expect(detail).toContainText('difference remains unresolved');
+  await expect(
+    detail.getByRole('link', { name: 'adm-g.postech.ac.kr · checked 2026-12-30' }).first(),
+  ).toBeVisible();
+});
+
+test('POSCO preserves its scoped funding and application-access gaps', async ({ page }) => {
+  const original =
+    '/explore?type=scholarship&q=POSCO+Global&degree=S2&country=korea' +
+    '&applyFrom=indonesia&noPriorTies=true&fullFunding=true&likely=true';
+  for (const filters of ['', '&subject=Technology&teachingLanguage=English&noDeparture=true']) {
+    await page.goto(original + filters);
+    await expect(
+      page.getByRole('article', { name: 'POSCO Global Scholarship in Korea', exact: true }),
+    ).toHaveCount(0);
+  }
+  await page.goto(original + '&detail=posco-global-scholarship');
+  const detail = page.getByRole('dialog');
+  await expect(detail).toContainText('Full Funding: unknown');
+  await expect(detail).toContainText('online or on-site interview or a written test');
+  await expect(detail).toContainText('22 months');
+  await expect(detail).toContainText('February–December 2027');
+  await expect(detail).toContainText('concurrent external scholarships');
+  await expect(
+    detail.getByRole('link', { name: 'postf.org · checked 2026-12-30' }).first(),
+  ).toBeVisible();
+});
+
 test('ADB–JSP remains available to browse but fails the departure filter', async ({ page }) => {
   const search = '/explore?type=scholarship&q=ADB';
   await page.goto(search);
@@ -299,13 +344,14 @@ test('MOFA assumed nationality does not bypass unknown mission rules despite aff
 });
 
 for (const width of [1440, 390]) {
-  for (const [id, name, query, warning, source] of [
+  for (const [id, name, query, warning, source, checkedAt] of [
     [
       'hkust-asian-future-leaders',
       'HKUST Asian Future Leaders Scholarship Program',
       'HKUST',
       'maximum HKD 279,120 annual MPhil package',
       'https://fytgs.hkust.edu.hk/scholarships/asian-future-leaders-scholarship-program',
+      '2026-12-29',
     ],
     [
       'ulsan-mcsl-research-funding',
@@ -313,6 +359,15 @@ for (const width of [1440, 390]) {
       'MCSL',
       'does not prove 24 stipend payments',
       'https://mcsl.ulsan.ac.kr/opportunities',
+      '2026-12-29',
+    ],
+    [
+      'kaist-global-presidential-scholarship',
+      'KAIST Global Presidential Scholarship',
+      'KAIST+Global+Presidential',
+      'Four regular semesters do not establish 24 paid months',
+      'https://admission.kaist.ac.kr/intl-graduate/FinancialSupport/Scholarship/KAISTScholarship/',
+      '2026-12-30',
     ],
   ] as const) {
     test(`${id} shows its scoped funding assumptions before Save: ${width}`, async ({ page }) => {
@@ -334,6 +389,12 @@ for (const width of [1440, 390]) {
         await expect(award).toContainText('2026 terms');
         await expect(award).toContainText('Confirm MCSL placement');
         await expect(award).toContainText('application and bank charges are applicant-paid');
+      } else if (id === 'kaist-global-presidential-scholarship') {
+        await expect(award).toContainText('2023 costs, not current prices');
+        await expect(award).toContainText(
+          'interview mode and current Data Science intake instructions remain unverified',
+        );
+        await expect(award).not.toContainText('2026 terms');
       } else {
         await expect(award).toContainText('remote access for every selection stage');
         await expect(award).toContainText('73,160 shortfall');
@@ -348,7 +409,7 @@ for (const width of [1440, 390]) {
       await expect(detail).toContainText(warning);
       await expect(
         detail
-          .getByRole('link', { name: new URL(source).hostname + ' · checked 2026-12-29' })
+          .getByRole('link', { name: new URL(source).hostname + ' · checked ' + checkedAt })
           .first(),
       ).toHaveAttribute('href', source);
       await expect(
