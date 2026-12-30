@@ -537,7 +537,7 @@ test('POSTECH AIM uses the latest dated general package only as an explicit MS f
   }
 });
 
-test('POSCO keeps POSTECH and KDI funding periods separate without assuming remote selection', async () => {
+test('POSCO permits disclosed assumed access without mixing POSTECH and KDI terms', async () => {
   const { entries, version } = await Bun.file(join(output, 'v1/discovery.json')).json();
   const { card } = await Bun.file(
     join(output, 'v1', version, 'posco-global-scholarship.json'),
@@ -547,8 +547,15 @@ test('POSCO keeps POSTECH and KDI funding periods separate without assuming remo
     lastVerifiedAt: '2026-11-17',
   });
   expect(card.catalog.rounds.map((round: { id: string }) => round.id)).toEqual(['kdi-spring-2027']);
-  expect(card.catalog.sharedFindings.attendance).toMatchObject({
-    confidence: 'unknown',
+  const attendance = card.catalog.sharedFindings.attendance;
+  expect(attendance).toMatchObject({
+    result: 'pass',
+    confidence: 'assumed',
+    steps: [
+      { name: 'Admission application and school nomination', presence: 'remote' },
+      { name: 'Department evaluation or interview if required', presence: 'remote' },
+      { name: 'Foundation selection interview', presence: 'remote' },
+    ],
     sources: expect.arrayContaining([
       {
         url: 'https://adm-g.postech.ac.kr/eng/admission/guide/',
@@ -592,11 +599,27 @@ test('POSCO keeps POSTECH and KDI funding periods separate without assuming remo
   const summaries = entries.find((e: { id: string }) => e.id === card.id).card.catalogSummary
     .studyOptions;
   expect(summaries[0].confidence.fullFunding).toBe('assumed');
-  expect(summaries[0].confidence.attendance).toBeUndefined();
+  expect(summaries[0].confidence.attendance).toBe('assumed');
+  expect(attendance.assumption).toContain('reviewed terms state no explicit exclusion');
+  expect(attendance.gap).toContain('An explicit in-person requirement would invalidate it');
   for (const filters of [originalSearch, strictSearch]) {
-    expect(studyMatch(summaries, filters)).toBeUndefined();
-    expect(studyMatch(summaries, { ...filters, fullFunding: false })).toBeUndefined();
+    const match = studyMatch(summaries, filters)!;
+    expect(match).toMatchObject({ id: 'postech-masters-general-terms', label: 'Likely Match' });
+    expect(match.findings?.attendance).toEqual(attendance);
+    expect(match.findings?.fullFunding).toEqual(funding);
     expect(studyMatch(summaries, { ...filters, likely: false })).toBeUndefined();
+    expect(
+      studyMatch(
+        summaries.filter((o: { id: string }) => o.id === kdi.id),
+        filters,
+      ),
+    ).toBeUndefined();
+    expect(
+      studyMatch([{ ...summaries[0], requiredPresence: [['korea']] }], filters),
+    ).toBeUndefined();
+    expect(
+      studyMatch(summaries, { ...filters, degreeProgramId: 'kaist-msc-data-science' }),
+    ).toBeUndefined();
   }
 });
 

@@ -5,7 +5,7 @@ destinationsComplete: true
 levels: [S2, S3]
 website: &award https://postf.org/en/asia/abroad/business
 description: The POSCO TJ Park Foundation selects non-Korean graduate students after admission and nomination by their Korean graduate school. A bachelor's degree or expected degree is required. Korean dual citizens are excluded. The tentative institution list names KDI School, Korea University, POSTECH, Seoul National University, the Academy of Korean Studies and Yonsei University; it confirms no individual course. Confirm current nomination availability. General timelines are not deadlines.
-funding: General master's terms provide full tuition for four semesters, KRW 1,000,000 monthly for 22 months, a one-time KRW 1,000,000 settlement payment and NHIS premiums. Doctoral or integrated terms cover six semesters and 36 monthly payments. KDI Spring 2027 instead pays KRW 1,400,000 monthly for 11 months, February–December 2027; its terms prohibit concurrent external scholarships and suspend payment after insufficient grades. For the general POSTECH pathway, assess the 22 payments plus the same-award settlement payment across an assumed 24-month stay. Historical costs support only an assumed Full Funding finding with low-cost housing and unchecked-cost warnings, not 24 payments or current verified affordability. Keep KDI's package separate. Complete application access from Indonesia remains unknown.
+funding: General master's terms provide full tuition for four semesters, KRW 1,000,000 monthly for 22 months, a one-time KRW 1,000,000 settlement payment and NHIS premiums. Doctoral or integrated terms cover six semesters and 36 monthly payments. KDI Spring 2027 instead pays KRW 1,400,000 monthly for 11 months, February–December 2027; its terms prohibit concurrent external scholarships and suspend payment after insufficient grades. For the general POSTECH pathway, assess the 22 payments plus the same-award settlement payment across an assumed 24-month stay. Historical costs support only an assumed Full Funding finding with low-cost housing and unchecked-cost warnings, not 24 payments or current verified affordability. Keep KDI's package separate. Application access from Indonesia is assumed where the reviewed terms state no explicit exclusion; remote evaluation is not guaranteed.
 applicationMethod: nomination
 eligibleFields: [Humanities, Social sciences, Natural sciences and engineering]
 eligibleUniversities:
@@ -79,8 +79,16 @@ sharedFindings:
     gap: Confirm any school- or intake-specific residence condition; the general pages do not settle it.
     sources: [{ url: *award, checkedAt: 2026-11-17 }, { url: *faq, checkedAt: 2026-11-17 }]
   attendance:
-    confidence: unknown
-    gap: POSTECH accepts online admission applications but departments may require an online or on-site interview or a written test. The foundation requires school nomination after admission; its general interview mode remains unstated. KDI Spring 2027 explicitly uses online foundation interviews, but that does not establish POSTECH's mode or KDI admission access from Indonesia. Confirm every application step for the same institution and intake.
+    result: pass
+    confidence: assumed
+    steps:
+      [
+        { name: Admission application and school nomination, presence: remote },
+        { name: Department evaluation or interview if required, presence: remote },
+        { name: Foundation selection interview, presence: remote },
+      ]
+    assumption: Application access from Indonesia is assumed because the reviewed terms state no explicit exclusion. Assume admission, nomination and selection can be completed from Indonesia; online submission supports this inference, but remote interviews are not guaranteed.
+    gap: POSTECH permits an online or on-site interview or a written test, and the general foundation interview mode remains unstated. Confirm remote arrangements for every required step before relying on this assumption. An explicit in-person requirement would invalidate it. KDI Spring 2027 confirms only its own online foundation interview, not POSTECH's mode or all KDI admission steps.
     sources:
       [
         {

@@ -147,22 +147,13 @@ test('Xiamen funding does not bypass unresolved local access or Technology cover
   );
 });
 
-test('POSCO whole-course funding inference cannot bypass unknown application access', async ({
-  page,
-}) => {
+test('POSCO match shows its scoped funding and application-access limits', async ({ page }) => {
   const original =
     '/explore?type=scholarship&q=POSCO+Global&degree=S2&country=korea' +
     '&applyFrom=indonesia&noPriorTies=true&fullFunding=true&likely=true';
-  for (const filters of ['', '&subject=Technology&teachingLanguage=English&noDeparture=true']) {
-    await page.goto(original + filters);
-    await expect(
-      page.getByRole('article', { name: 'POSCO Global Scholarship in Korea', exact: true }),
-    ).toHaveCount(0);
-  }
   await page.goto(original + '&detail=posco-global-scholarship');
   const detail = page.getByRole('dialog');
   await expect(detail).toContainText('Full Funding: qualitative assumption');
-  await expect(detail).toContainText('Full Funding: unknown');
   await expect(detail).toContainText('online or on-site interview or a written test');
   await expect(detail).toContainText('22 monthly living allowances, not 24');
   await expect(detail).toContainText('23,000,000');
@@ -360,6 +351,14 @@ for (const width of [1440, 390]) {
       'https://www.studyinkorea.go.kr/en/search/universityInfo.do?tab=univ-basic-info&univCd=100400',
       '2026-12-30',
     ],
+    [
+      'posco-global-scholarship',
+      'POSCO Global Scholarship in Korea',
+      'POSCO+Global',
+      '22 monthly living allowances, not 24',
+      'https://postf.org/en/asia/abroad/business',
+      '2026-12-30',
+    ],
   ] as const) {
     test(`${id} shows its scoped funding assumptions before Save: ${width}`, async ({ page }) => {
       await page.setViewportSize({ width, height: 900 });
@@ -385,6 +384,11 @@ for (const width of [1440, 390]) {
         await expect(award).toContainText('modified 9 December 2026');
         await expect(award).toContainText('Remote department evaluation remains an assumption');
         await expect(award).toContainText('No individual AIM MS offer');
+      } else if (id === 'posco-global-scholarship') {
+        await expect(award).toContainText('reviewed terms state no explicit exclusion');
+        await expect(award).toContainText('remote interviews are not guaranteed');
+        await expect(award).toContainText('An explicit in-person requirement would invalidate it');
+        await expect(award).toContainText('low-cost graduate housing');
       } else if (id === 'kaist-global-presidential-scholarship') {
         await expect(award).toContainText('2023 costs, not current prices');
         await expect(award).toContainText(
@@ -406,6 +410,11 @@ for (const width of [1440, 390]) {
       if (id === 'postech-aim-research-assistantship') {
         await expect(detail).toContainText('modified 9 December 2026');
         await expect(detail).toContainText('No individual AIM MS offer');
+      }
+      if (id === 'posco-global-scholarship') {
+        await expect(detail).toContainText('reviewed terms state no explicit exclusion');
+        await expect(detail).toContainText('remote interviews are not guaranteed');
+        await expect(detail).toContainText('An explicit in-person requirement would invalidate it');
       }
       await expect(
         detail
@@ -434,6 +443,13 @@ for (const width of [1440, 390]) {
       if (id === 'postech-aim-research-assistantship') {
         await expect(conditions).toContainText('modified 9 December 2026');
         await expect(conditions).toContainText('No individual AIM MS offer');
+      }
+      if (id === 'posco-global-scholarship') {
+        await expect(conditions).toContainText('reviewed terms state no explicit exclusion');
+        await expect(conditions).toContainText('remote interviews are not guaranteed');
+        await expect(conditions).toContainText(
+          'An explicit in-person requirement would invalidate it',
+        );
       }
       await expect(
         comparison.getByRole('button', { name: 'Save choices & continue', exact: true }),
