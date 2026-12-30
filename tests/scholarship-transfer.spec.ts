@@ -548,6 +548,14 @@ test('the original search keeps real evidence, historical terms and application 
   await apply.click();
   await expect(page).toHaveURL(/applyFrom=japan/);
   await page.getByRole('searchbox').fill('Global Korea Scholarship');
+  await expect(page).toHaveURL(
+    (url) =>
+      url.searchParams.get('q') === 'Global Korea Scholarship' &&
+      url.searchParams.get('applyFrom') === 'japan',
+  );
+  await expect(
+    page.getByRole('heading', { name: 'No opportunities match these filters.', exact: true }),
+  ).toBeVisible();
   await expect(gks).toHaveCount(0);
   await page.getByRole('searchbox').fill('Erasmus Mundus');
   await expect(erasmus).toContainText('Likely Match');
