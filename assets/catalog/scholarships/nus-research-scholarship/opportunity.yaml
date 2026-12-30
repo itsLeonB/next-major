@@ -18,7 +18,8 @@ verification:
     - &cost https://nusgs.nus.edu.sg/cost-of-living/
     - &directory https://www.comp.nus.edu.sg/graduate/
   officialSourceUrls: [*award, *rules, *directory]
-  lastCheckedAt: 2026-11-16
+  lastCheckOutcome: unchanged
+  lastCheckedAt: 2026-12-30
   lastVerifiedAt: 2026-11-16
 sharedFindings:
   degreeLevel: &scope
@@ -61,20 +62,24 @@ sharedFindings:
       - { url: *rules, checkedAt: 2026-11-16 }
   subject:
     confidence: unknown
-    gap: The broad research award and Computing graduate directory do not confirm an eligible English-taught technology research master’s. Do not substitute the taught Master of Computing.
+    gap: The checked Computing directory lists research programmes as PhD and lists Computing master's programmes separately. It does not establish an English-taught Technology research master's funded by this award. Do not substitute the taught Master of Computing.
     sources:
       - { url: *award, checkedAt: 2026-11-12 }
-      - { url: *directory, checkedAt: 2026-11-13 }
+      - url: *directory
+        checkedAt: 2026-12-30
+        excerpt: Research Programmes (PhD) in Computer Science and Information Systems
   teachingLanguage:
     confidence: unknown
     gap: Optional English tests do not establish teaching language for a funded research course. Confirm course, language and award coverage together.
     sources: *terms
   fullFunding:
     confidence: unknown
-    gap: The main page states full tuition cover; the terms say subsidy and permit miscellaneous fee deductions. Confirm net tuition, net stipend, paid months and NUS-specific housing and living costs. The cost page was blocked in the saved check. NTU’s Singapore budget is only a proxy, not proof of NUS coverage or a universal shortfall.
+    gap: The main page states full tuition cover; the 30 October 2025 terms say subsidy, which is not an explicit denial of full cover. Applicable miscellaneous fees can reduce the SGD 2,900 monthly international master's stipend from January 2026. One year initially, discretionary semester renewals and a two-year maximum do not guarantee 24 payments. Confirm net tuition, deductions, paid months and NUS-specific housing and living costs. The cost page remained unreadable on 2026-12-30. NTU costs prove neither NUS coverage nor a universal shortfall.
     sources:
       - { url: *award, checkedAt: 2026-11-12 }
-      - { url: *rules, checkedAt: 2026-11-13 }
+      - url: *rules
+        checkedAt: 2026-12-30
+        excerpt: Miscellaneous Student Fees, if applicable, would be deducted from the Scholar’s monthly stipend at the beginning of each semester.
       - { url: *cost, checkedAt: 2026-11-13 }
 studyOptions:
   - id: international-research-masters

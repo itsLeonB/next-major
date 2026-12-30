@@ -24,7 +24,8 @@ verification:
     - &registry https://ar.hkbu.edu.hk/tpg-admissions/programmes/master-of-science-msc-in-finance-fintech-and-financial-analytics
     - &summary https://mscfinance-fintech.hkbu.edu.hk/programme-summary.html
   officialSourceUrls: *sources
-  lastCheckedAt: 2026-11-16
+  lastCheckOutcome: unchanged
+  lastCheckedAt: 2026-12-30
 sharedFindings:
   degreeLevel: &scope
     result: pass
@@ -96,10 +97,14 @@ studyOptions:
     findings:
       subject:
         confidence: conflicting
-        gap: The FinTech page names the scholarship but the central list omits MSc Finance (FinTech and Financial Analytics). Neither dates the award to 2027.
+        gap: The FinTech page names the scholarship but the central list still limits IPS to five other programmes on 2026-12-30. Neither dates IPS coverage for FinTech to 2027. Keep this unresolved conflict blocking.
         sources: &conflict
-          - *list
-          - { url: *fintech, checkedAt: 2026-11-16 }
+          - url: *central
+            checkedAt: 2026-12-30
+            excerpt: Outstanding international students who applied for one of the applicable full-time (1 Year) taught postgraduate programmes (i.e., MSc in Business Management, MSc in Applied Accounting & Finance, MSc in Applied Economics; MSc in Corporate Governance and Directorship, or Master of Accountancy).
+          - url: *fintech
+            checkedAt: 2026-12-30
+            excerpt: Scholarship recipients will get full tuition waiver plus HK$100,000 living allowance (approx. US$12,820).
       teachingLanguage:
         confidence: conflicting
         gap: The registry confirms English for September 2027, not scholarship coverage for that course.
@@ -121,11 +126,13 @@ studyOptions:
       attendance:
         confidence: unknown
         gap: >-
-          Confirm scholarship designation and the admissions interview format. For September 2027 the registry gives 28 February 2027.
-          The programme lists non-local deadlines of 28 February, 30 April and 7 June 2027 with possible early closure.
-          These are admission dates, not scholarship deadlines.
+          The registry requires an admission interview but does not state its mode. A possible online scholarship interview does not prove this separate step is remote.
+          Scholarship designation also remains disputed. For September 2027 the saved registry and programme admission deadlines differ;
+          neither establishes a scholarship deadline.
         sources:
-          - { url: *registry, checkedAt: 2026-11-16 }
+          - url: *registry
+            checkedAt: 2026-12-30
+            excerpt: Qualified applicants will be required to attend an admission interview as part of the selection process.
           - { url: *summary, checkedAt: 2026-11-16 }
       fullFunding:
         confidence: conflicting

@@ -12,7 +12,8 @@ verification:
     - &general https://www.ic.tmu.ac.jp/tokyogp/en/file/application_guidelines.pdf?260715=
     - &school https://www.sd.tmu.ac.jp/assets/files/download/nyushi/2027-4gp/01-2_Tokyo_Global_Partner_Scholarship_Program_en_2027_4.pdf
   officialSourceUrls: *urls
-  lastCheckedAt: 2026-12-08
+  lastCheckOutcome: unchanged
+  lastCheckedAt: 2026-12-30
   lastVerifiedAt: 2026-12-08
 levels: [S2, S3]
 funding: Examination, admission and tuition fees waived. JPY 150,000 monthly for up to two consecutive years for a master's or three for a doctorate. Conditional economy flights exclude local transfers. Students pay rent and meals.
@@ -50,24 +51,31 @@ studyOptions:
         sources: [{ url: *site, checkedAt: 2026-12-08 }]
       teachingLanguage:
         confidence: unknown
-        gap: Confirm a funded laboratory that offers the full degree in English.
+        gap: No full English-taught degree is verified for this option. The Systems Design FAQ says master's classes are mostly in Japanese; an English application or language threshold does not prove English teaching.
         sources:
-          [
-            {
+          - {
               url: https://www.tmu.ac.jp/english/education/english-taught_degree_programs.html,
               checkedAt: 2026-12-08,
-            },
-          ]
+            }
+          - url: https://www.sd.tmu.ac.jp/english/admissions/postgraduate.html
+            checkedAt: 2026-12-30
+            excerpt: Classes of Master’s program at TMU are mostly in Japanese so you may require Japanese language skills.
       nationality: { countries: [indonesia], result: pass, confidence: confirmed, sources: *rules }
       residence:
         confidence: unknown
-        rule: An Indonesian institution can qualify. Japanese citizenship and permanent residence exclude applicants. Student status applies during study.
-        sources: *rules
+        rule: Applicants need a qualifying institutional affiliation; an institution in Indonesia can qualify. Japanese citizenship, special permanent resident status and permission to reside permanently in Japan exclude applicants. Student status applies during study.
+        sources:
+          - url: *school
+            checkedAt: 2026-12-30
+            excerpt: Those with Japanese citizenship, special permanent resident status, or who are allowed to reside in Japan permanently
         gap: The search does not establish the applicant's legal residence or residence history. Application location and Indonesian citizenship do not prove this condition.
       attendance:
         confidence: unknown
-        gap: The school sets the oral exam venue. Email and postal submission do not confirm remote examination or attendance from Indonesia.
-        sources: *rules
+        gap: The school designates the oral examination venue without confirming a remote option. Email and postal submission do not establish completion of selection from Indonesia.
+        sources:
+          - url: *school
+            checkedAt: 2026-12-30
+            excerpt: 'Test Venue: Location designated by the school'
       noPriorTies:
         result: pass
         confidence: confirmed

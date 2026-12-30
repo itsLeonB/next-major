@@ -562,6 +562,83 @@ test('the original search keeps real evidence, historical terms and application 
   }
 });
 
+test('the four Asian award reviews keep unresolved criteria out of Full Funding searches', async ({
+  page,
+}) => {
+  for (const [id, name, query, gap] of [
+    [
+      'tokyo-global-partner',
+      'Tokyo Global Partner Scholarship Program',
+      'Tokyo+Global',
+      'completion of selection from Indonesia',
+    ],
+    [
+      'mext',
+      'Japanese Government (MEXT) Scholarship',
+      'MEXT',
+      'not the JPY 143,000 non-degree preparation rate',
+    ],
+    [
+      'nus-research-scholarship',
+      'NUS Research Scholarship',
+      'NUS+Research',
+      'do not guarantee 24 payments',
+    ],
+    [
+      'hkbu-international-postgraduate-scholarship',
+      'HKBU International Postgraduate Scholarships',
+      'HKBU+International',
+      'possible online scholarship interview does not prove this separate step is remote',
+    ],
+  ] as const) {
+    const original =
+      '/explore?type=scholarship&q=' +
+      query +
+      '&degree=S2&applyFrom=indonesia&noPriorTies=true&fullFunding=true';
+    const award = page.getByRole('article', { name, exact: true });
+    for (const filters of [
+      '',
+      '&likely=true',
+      '&likely=true&subject=Technology&teachingLanguage=English&noDeparture=true',
+    ]) {
+      await page.goto(original + filters);
+      await expect(award).toHaveCount(0);
+    }
+    await page.goto(original + '&likely=true&detail=' + id);
+    await expect(page.getByRole('dialog')).toContainText(gap);
+    await page.keyboard.press('Escape');
+    await expect(award).toHaveCount(0);
+  }
+});
+
+test('MEXT departure inference does not claim Full Funding or remote screening', async ({
+  page,
+}) => {
+  const search =
+    '/explore?type=scholarship&q=MEXT&degree=S2&applyFrom=indonesia&noPriorTies=true&noDeparture=true';
+  const award = page.getByRole('article', {
+    name: 'Japanese Government (MEXT) Scholarship',
+    exact: true,
+  });
+  await page.goto(search);
+  await expect(award).toHaveCount(0);
+  await page.goto(search + '&likely=true');
+  await expect(award).toContainText('Likely Match');
+  await expect(award).toContainText(
+    'Return airfare is conditional on returning, not an order to leave',
+  );
+  await award.getByRole('button', { name: 'View details', exact: true }).click();
+  const detail = page.getByRole('dialog');
+  await expect(detail).toContainText('Full Funding: unknown');
+  await expect(detail).toContainText(
+    'Interview at the Japanese Embassy in Jakarta: in person in Indonesia',
+  );
+  await expect(detail).toContainText('This finding grants no immigration or work rights');
+  await page.keyboard.press('Escape');
+  await page.goto(search + '&likely=true&fullFunding=true');
+  await expect(award).toHaveCount(0);
+});
+
 test('Spärck cannot borrow Southampton funding for the Newcastle coursework route', async ({
   page,
 }) => {

@@ -13,7 +13,8 @@ verification:
     - https://www.studyinjapan.go.jp/en/planning/scholarships/mext-scholarships/
     - &embassy https://www.id.emb-japan.go.jp/itpr_id/sch_rs.html
   officialSourceUrls: [*embassy]
-  lastCheckedAt: 2026-12-03
+  lastCheckOutcome: failed
+  lastCheckedAt: 2026-12-30
   lastVerifiedAt: 2026-12-03
 levels:
   - S1
@@ -63,12 +64,22 @@ studyOptions:
         sources: [{ url: *embassy, checkedAt: 2026-08-29 }]
       fullFunding:
         confidence: unknown
-        gap: Full tuition and JPY 144,000 monthly for master's study are stated, but no same-place living and housing budget was saved. Housing depends on availability. Do not infer Full Funding from the benefit label.
-        sources: [{ url: *embassy, checkedAt: 2026-08-29 }]
+        gap: The 2027 general terms state waived tuition and JPY 144,000 monthly for regular master's study, not the JPY 143,000 non-degree preparation rate. No same-place housing and ordinary-living assessment was established. Housing availability, initial costs and payment timing remain unchecked; benefits alone do not establish Full Funding.
+        sources:
+          - { url: *embassy, checkedAt: 2026-08-29 }
+          - url: &general https://www.studyinjapan.go.jp/en/_mt/2026/04/01-2027_Research_Guidelines_E.pdf
+            checkedAt: 2026-12-30
+            excerpt: 'Regular students enrolled in master’s or professional degree courses: 144,000 yen per month'
       noDeparture:
-        confidence: unknown
-        gap: The saved overview and Indonesian call do not establish the applicable post-study obligations. Return airfare alone proves no departure duty; check the signed Research Students terms.
-        sources: [{ url: *embassy, checkedAt: 2026-08-29 }]
+        confidence: assumed
+        result: pass
+        terms: checked-silence
+        assumption: The 2027 general Research Students terms describe further study or employment in Japan after the scholarship without stating a binding departure duty. Return airfare is conditional on returning, not an order to leave.
+        gap: Check the individual signed agreement. This finding grants no immigration or work rights.
+        sources:
+          - url: *general
+            checkedAt: 2026-12-30
+            excerpt: If a grantee continues to stay in Japan after the scholarship period has ended (eg., proceeding to further education or being employed in Japan, continuing to be registered at the university), travel expenses for a temporary return will also not be paid.
       teachingLanguage:
         confidence: unknown
         gap: The open-field Research Students call does not establish English teaching for a particular master's course.

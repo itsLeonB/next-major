@@ -712,6 +712,190 @@ test('publishes standard subjects and their own evidence on supported named cour
   }
 });
 
+test('Tokyo retains its dated route and blocks unsupported English teaching and remote selection', async () => {
+  const { entries, version } = await Bun.file(join(output, 'v1/discovery.json')).json();
+  const { card } = await Bun.file(join(output, 'v1', version, 'tokyo-global-partner.json')).json();
+  expect(card.catalog.verification).toMatchObject({
+    lastCheckOutcome: 'unchanged',
+    lastCheckedAt: '2026-12-30',
+    lastVerifiedAt: '2026-12-08',
+  });
+  const option = card.catalog.studyOptions.find(
+    (item: { id: string }) => item.id === 'systems-design-masters',
+  );
+  expect(option).toMatchObject({
+    roundId: 'april-2027',
+    routeId: 'systems-design',
+    pastTerms: { year: 2026 },
+  });
+  expect(option.findings.teachingLanguage.confidence).toBe('unknown');
+  expect(option.findings.teachingLanguage.sources).toContainEqual({
+    url: 'https://www.sd.tmu.ac.jp/english/admissions/postgraduate.html',
+    checkedAt: '2026-12-30',
+    excerpt:
+      'Classes of Master’s program at TMU are mostly in Japanese so you may require Japanese language skills.',
+  });
+  expect(option.findings.attendance).toMatchObject({
+    confidence: 'unknown',
+    sources: [
+      expect.objectContaining({
+        checkedAt: '2026-12-30',
+        excerpt: 'Test Venue: Location designated by the school',
+      }),
+    ],
+  });
+  expect(option.findings.residence.rule).toContain('special permanent resident status');
+  expect(option.findings.fullFunding.sources[1].checkedAt).toBe('2026-11-27');
+  expect(card.catalog.rounds[0].verification.lastVerifiedAt).toBe('2026-12-08');
+  const summaries = entries.find((entry: { id: string }) => entry.id === card.id).card
+    .catalogSummary.studyOptions;
+  for (const filters of [originalSearch, strictSearch]) {
+    expect(studyMatch(summaries, filters)).toBeUndefined();
+    expect(studyMatch(summaries, { ...filters, likely: false })).toBeUndefined();
+  }
+});
+
+test('MEXT separates regular master’s benefits from preparation and keeps its funding gap blocking', async () => {
+  const { entries, version } = await Bun.file(join(output, 'v1/discovery.json')).json();
+  const { card } = await Bun.file(join(output, 'v1', version, 'mext.json')).json();
+  expect(card.catalog.verification).toMatchObject({
+    lastCheckOutcome: 'failed',
+    lastCheckedAt: '2026-12-30',
+    lastVerifiedAt: '2026-12-03',
+  });
+  const [option] = card.catalog.studyOptions;
+  expect(option).toMatchObject({
+    id: 'indonesia-research-masters-2027',
+    roundId: 'research-students-2027',
+    routeId: 'indonesia-embassy',
+  });
+  expect(option.findings.fullFunding.confidence).toBe('unknown');
+  expect(option.findings.fullFunding.gap).toContain(
+    'not the JPY 143,000 non-degree preparation rate',
+  );
+  expect(option.findings.fullFunding.sources[1]).toMatchObject({
+    checkedAt: '2026-12-30',
+    excerpt: expect.stringContaining('144,000 yen per month'),
+  });
+  expect(option.findings.noDeparture).toMatchObject({
+    confidence: 'assumed',
+    result: 'pass',
+    terms: 'checked-silence',
+  });
+  expect(
+    option.findings.attendance.steps.map((step: { presence: string[] }) => step.presence),
+  ).toEqual([['indonesia'], ['indonesia']]);
+  expect(card.catalog.rounds[0].verification.lastCheckedAt).toBe('2026-08-29');
+  expect(card.catalog.rounds[0].routes[0].id).toBe('indonesia-embassy');
+  const summaries = entries.find((entry: { id: string }) => entry.id === card.id).card
+    .catalogSummary.studyOptions;
+  for (const filters of [originalSearch, strictSearch]) {
+    expect(studyMatch(summaries, filters)).toBeUndefined();
+    expect(studyMatch(summaries, { ...filters, likely: false })).toBeUndefined();
+  }
+  expect(
+    studyMatch(summaries, { ...originalSearch, fullFunding: false, noDeparture: true }),
+  ).toMatchObject({ label: 'Likely Match' });
+  expect(
+    studyMatch(summaries, {
+      ...originalSearch,
+      fullFunding: false,
+      noDeparture: true,
+      likely: false,
+    }),
+  ).toBeUndefined();
+});
+
+test('NUS retains unknown net funding and research-master’s scope without borrowing NTU costs', async () => {
+  const { entries, version } = await Bun.file(join(output, 'v1/discovery.json')).json();
+  const { card } = await Bun.file(
+    join(output, 'v1', version, 'nus-research-scholarship.json'),
+  ).json();
+  expect(card.catalog.verification).toMatchObject({
+    lastCheckedAt: '2026-12-30',
+    lastVerifiedAt: '2026-11-16',
+  });
+  expect(card.catalog.rounds).toBeUndefined();
+  expect(card.catalog.studyOptions[0].id).toBe('international-research-masters');
+  const shared = card.catalog.sharedFindings;
+  expect(shared.subject).toMatchObject({
+    confidence: 'unknown',
+    sources: expect.arrayContaining([
+      expect.objectContaining({
+        checkedAt: '2026-12-30',
+        excerpt: 'Research Programmes (PhD) in Computer Science and Information Systems',
+      }),
+    ]),
+  });
+  expect(shared.teachingLanguage.confidence).toBe('unknown');
+  expect(shared.fullFunding.confidence).toBe('unknown');
+  expect(shared.fullFunding.gap).toContain('not an explicit denial of full cover');
+  expect(shared.fullFunding.gap).toContain('do not guarantee 24 payments');
+  expect(shared.fullFunding.gap).toContain(
+    'NTU costs prove neither NUS coverage nor a universal shortfall',
+  );
+  expect(shared.fullFunding.sources[1]).toMatchObject({
+    checkedAt: '2026-12-30',
+    excerpt: expect.stringContaining('deducted from the Scholar’s monthly stipend'),
+  });
+  expect(shared.fullFunding.sources[0].checkedAt).toBe('2026-11-12');
+  const summaries = entries.find((entry: { id: string }) => entry.id === card.id).card
+    .catalogSummary.studyOptions;
+  for (const filters of [originalSearch, strictSearch]) {
+    expect(studyMatch(summaries, filters)).toBeUndefined();
+    expect(studyMatch(summaries, { ...filters, likely: false })).toBeUndefined();
+  }
+});
+
+test('HKBU keeps business awards separate from the disputed FinTech designation and admission interview', async () => {
+  const { entries, version } = await Bun.file(join(output, 'v1/discovery.json')).json();
+  const { card } = await Bun.file(
+    join(output, 'v1', version, 'hkbu-international-postgraduate-scholarship.json'),
+  ).json();
+  expect(card.catalog.verification).toMatchObject({
+    status: 'unconfirmed',
+    lastCheckedAt: '2026-12-30',
+  });
+  expect(card.catalog.verification.lastVerifiedAt).toBeUndefined();
+  expect(card.catalog.rounds).toBeUndefined();
+  const fintech = card.catalog.studyOptions.find(
+    (option: { id: string }) => option.id === 'finance-fintech',
+  );
+  expect(fintech.findings.subject).toMatchObject({
+    confidence: 'conflicting',
+    sources: [
+      expect.objectContaining({ checkedAt: '2026-12-30' }),
+      expect.objectContaining({ checkedAt: '2026-12-30' }),
+    ],
+  });
+  expect(fintech.findings.fullFunding.confidence).toBe('conflicting');
+  expect(fintech.findings.attendance).toMatchObject({
+    confidence: 'unknown',
+    sources: expect.arrayContaining([
+      expect.objectContaining({
+        checkedAt: '2026-12-30',
+        excerpt:
+          'Qualified applicants will be required to attend an admission interview as part of the selection process.',
+      }),
+    ]),
+  });
+  expect(card.catalog.sharedFindings.fullFunding.confidence).toBe('unknown');
+  expect(card.catalog.sharedFindings.fullFunding.sources[0].checkedAt).toBe('2026-11-16');
+  const summaries = entries.find((entry: { id: string }) => entry.id === card.id).card
+    .catalogSummary.studyOptions;
+  for (const filters of [originalSearch, strictSearch]) {
+    expect(studyMatch(summaries, filters)).toBeUndefined();
+    expect(studyMatch(summaries, { ...filters, likely: false })).toBeUndefined();
+  }
+  expect(studyMatch(summaries, { ...strictSearch, fullFunding: false })).toBeUndefined();
+  expect(
+    studyMatch(
+      summaries.filter((option: { id: string }) => option.id === 'designated-business'),
+      { ...originalSearch, fullFunding: false },
+    ),
+  ).toMatchObject({ id: 'designated-business' });
+});
+
 test('residence restrictions never publish a pass from citizenship or application location', async () => {
   const { entries, version } = await Bun.file(join(output, 'v1/discovery.json')).json();
   for (const id of [
