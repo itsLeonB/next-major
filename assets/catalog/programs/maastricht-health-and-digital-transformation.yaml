@@ -1,0 +1,14 @@
+name: MSc Health and Digital Transformation
+universities: [uni-ror-02jz4aj89]
+level: S2
+subjects: [Technology]
+teachingLanguages: [English]
+studyLocations: [netherlands]
+verification:
+  status: confirmed
+  sourceUrls: &sources
+    - https://www.maastrichtuniversity.nl/education/master/programmes/health-and-digital-transformation
+  officialSourceUrls: *sources
+  lastCheckOutcome: verified
+  lastCheckedAt: 2026-12-30
+  lastVerifiedAt: 2026-12-30

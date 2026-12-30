@@ -1,0 +1,17 @@
+name: UM NL-High Potential 2027–28
+officialExistenceSources:
+  - &award https://www.maastrichtuniversity.nl/studeren/toelating-inschrijving/financing-your-studies/scholarships/maastricht-university-nl-high
+  - &list https://www.maastrichtuniversity.nl/file/um-hhpstudieprogrammas-2027-2028pdf-1
+verification:
+  status: confirmed
+  sourceUrls: &sources [*award, *list]
+  officialSourceUrls: *sources
+  lastCheckOutcome: verified
+  lastCheckedAt: 2026-12-30
+  lastVerifiedAt: 2026-12-30
+applicationWindow:
+  opens: 2026-10-01
+  closes: { date: 2027-02-01, time: '23:59', timeZone: Europe/Amsterdam }
+eligibility: Complete the eligible full-time master's admission file before 10 December 2026. Applicants must meet programme requirements, have GPA at least 7.5 out of 10, be no older than 35 on 1 September 2027, hold eligible non-EU/EEA/Swiss/Surinam nationality without EU/EEA or Swiss dual nationality, and have no prior degree-seeking higher education in the Netherlands. Dutch exchanges are allowed. Preference goes to applicants without a master's degree. Other Schengen residence-permit and MVV conditions apply. The later scholarship deadline does not reopen the admission-file deadline.
+funding: Joint UM Scholarship Fund High Potential and ministry-co-funded NL package; no separate NL selection. Tuition at cost, 13-month or 25-month living allowance, arranged insurance, visa and training support. Airfare, approximate EUR 75 upfront cleaning fee and any course handling fee are excluded. Check the applicable course duration and award letter.
+selectionProcess: Apply for an eligible master's course through Studielink, then use the UM scholarship form and account. Selected candidates receive an online interview invitation. One application for one scholarship only. Recipients agree to ambassador activity during and after study.
