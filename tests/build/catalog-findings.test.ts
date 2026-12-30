@@ -728,6 +728,19 @@ test('Tokyo retains its dated route and blocks unsupported English teaching and 
     routeId: 'systems-design',
     pastTerms: { year: 2026 },
   });
+  const doctorate = card.catalog.studyOptions.find(
+    (item: { id: string }) => item.id === 'systems-design-doctorate',
+  );
+  expect(doctorate.findings.teachingLanguage).toEqual({
+    confidence: 'unknown',
+    gap: 'Confirm a funded laboratory that offers the full degree in English.',
+    sources: [
+      {
+        url: 'https://www.tmu.ac.jp/english/education/english-taught_degree_programs.html',
+        checkedAt: '2026-12-08',
+      },
+    ],
+  });
   expect(option.findings.teachingLanguage.confidence).toBe('unknown');
   expect(option.findings.teachingLanguage.sources).toContainEqual({
     url: 'https://www.sd.tmu.ac.jp/english/admissions/postgraduate.html',
@@ -893,7 +906,13 @@ test('NAIST publishes a historical MEXT computing match without borrowing embass
   const round = card.catalog.rounds.find((item: { id: string }) => item.id === 'naist-ipgp-2027');
   expect(round.applicationWindow).toEqual({ opens: '2026-10-14', closes: '2026-11-13' });
   expect(round.routes[0].id).toBe('naist-ipgp');
-  expect(round.verification).toMatchObject({ status: 'confirmed', lastVerifiedAt: '2026-12-30' });
+  expect(round.verification).toMatchObject({
+    status: 'confirmed',
+    lastCheckOutcome: 'verified',
+    lastCheckedAt: '2026-12-30',
+    lastVerifiedAt: '2026-12-30',
+  });
+  expect(round.routes[0].verification).toEqual(round.verification);
   expect(card.catalog.eligibleUniversities).toContainEqual(
     expect.objectContaining({ id: 'uni-naist' }),
   );
@@ -1033,9 +1052,30 @@ test('HKBU keeps business awards separate from the disputed FinTech designation 
     join(output, 'v1', version, 'hkbu-international-postgraduate-scholarship.json'),
   ).json();
   expect(card.catalog.verification).toMatchObject({
-    status: 'unconfirmed',
+    status: 'conflicting',
+    lastCheckOutcome: 'conflicting',
     lastCheckedAt: '2026-12-30',
   });
+  expect(card.catalog.verification.conflicts).toEqual([
+    {
+      field: 'description',
+      previousValue: expect.stringContaining('FinTech eligibility remains disputed.'),
+      claims: [
+        {
+          sourceUrl:
+            'https://sa.hkbu.edu.hk/en/sfa/scholarships/academic-scholarships/for-postgraduate-students.html',
+          value:
+            'IPS applies to the five named business programmes; MSc Finance (FinTech and Financial Analytics) is not listed.',
+        },
+        {
+          sourceUrl:
+            'https://mscfinance-fintech.hkbu.edu.hk/admission/scholarships-financial-subsidy.html',
+          value:
+            'IPS applies to eligible international applicants to MSc Finance (FinTech and Financial Analytics).',
+        },
+      ],
+    },
+  ]);
   expect(card.catalog.verification.lastVerifiedAt).toBeUndefined();
   expect(card.catalog.rounds).toBeUndefined();
   const fintech = card.catalog.studyOptions.find(

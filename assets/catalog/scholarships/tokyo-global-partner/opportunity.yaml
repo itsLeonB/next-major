@@ -42,10 +42,10 @@ studyOptions:
       sources: &rules
         - { url: *school, checkedAt: 2026-12-08 }
         - { url: *general, checkedAt: 2026-12-08 }
-    findings: &terms
+    findings:
       degreeLevel: &confirmed { result: pass, confidence: confirmed, sources: *rules }
       destinationCountry: *confirmed
-      subject:
+      subject: &subject
         confidence: unknown
         gap: TMU lists Computer Science in Systems Design but does not confirm individual fields by degree and intake.
         sources: [{ url: *site, checkedAt: 2026-12-08 }]
@@ -59,8 +59,14 @@ studyOptions:
           - url: https://www.sd.tmu.ac.jp/english/admissions/postgraduate.html
             checkedAt: 2026-12-30
             excerpt: Classes of Master’s program at TMU are mostly in Japanese so you may require Japanese language skills.
-      nationality: { countries: [indonesia], result: pass, confidence: confirmed, sources: *rules }
-      residence:
+      nationality:
+        &nationality {
+          countries: [indonesia],
+          result: pass,
+          confidence: confirmed,
+          sources: *rules,
+        }
+      residence: &residence
         confidence: unknown
         rule: Applicants need a qualifying institutional affiliation; an institution in Indonesia can qualify. Japanese citizenship, special permanent resident status and permission to reside permanently in Japan exclude applicants. Student status applies during study.
         sources:
@@ -68,26 +74,26 @@ studyOptions:
             checkedAt: 2026-12-30
             excerpt: Those with Japanese citizenship, special permanent resident status, or who are allowed to reside in Japan permanently
         gap: The search does not establish the applicant's legal residence or residence history. Application location and Indonesian citizenship do not prove this condition.
-      attendance:
+      attendance: &attendance
         confidence: unknown
         gap: The school designates the oral examination venue without confirming a remote option. Email and postal submission do not establish completion of selection from Indonesia.
         sources:
           - url: *school
             checkedAt: 2026-12-30
             excerpt: 'Test Venue: Location designated by the school'
-      noPriorTies:
+      noPriorTies: &noPriorTies
         result: pass
         confidence: confirmed
         rule: Affiliation with a qualifying institution in Indonesia or graduation there less than a year before applying can suffice without prior ties abroad.
         sources: *rules
-      noDeparture:
+      noDeparture: &noDeparture
         terms: checked-silence
         result: pass
         confidence: assumed
         assumption: The rules allow career plans in Japan and state no duty to leave. Return airfare alone does not require departure.
         gap: Check the signed terms and separate work and residence rules.
         sources: *rules
-      fullFunding:
+      fullFunding: &fullFunding
         result: pass
         confidence: assumed
         assumption: With fees waived, the monthly stipend exceeds JASSO's Tokyo example of JPY 130,000 including rent by JPY 20,000.
@@ -118,4 +124,19 @@ studyOptions:
     routeId: systems-design
     sourceUrl: *school
     pastTerms: *selection
-    findings: *terms
+    findings:
+      degreeLevel: *confirmed
+      destinationCountry: *confirmed
+      subject: *subject
+      teachingLanguage:
+        confidence: unknown
+        gap: Confirm a funded laboratory that offers the full degree in English.
+        sources:
+          - url: https://www.tmu.ac.jp/english/education/english-taught_degree_programs.html
+            checkedAt: 2026-12-08
+      nationality: *nationality
+      residence: *residence
+      attendance: *attendance
+      noPriorTies: *noPriorTies
+      noDeparture: *noDeparture
+      fullFunding: *fullFunding

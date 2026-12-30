@@ -7,6 +7,7 @@ verification: &verified
     - *call
     - https://www.naist.jp/en/international_students/prospective_students/admission_information/file/2027_Master%27s_course.pdf
   officialSourceUrls: *sources
+  lastCheckOutcome: verified
   lastCheckedAt: 2026-12-30
   lastVerifiedAt: 2026-12-30
 applicationWindow:

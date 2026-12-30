@@ -7,7 +7,7 @@ eligibleUniversities: [uni-ror-0145fw131]
 eligibleUniversitiesComplete: true
 applicationMethod: automatic-consideration
 website: &school https://bus.hkbu.edu.hk/study/international-postgraduate-scholarships.html
-description: >-
+description: &description >-
   Apply online to a designated full-time School of Business programme (HK$450 application fee).
   HKBU automatically considers outstanding applicants from outside Greater China. The School nominates recipients.
   Applicants need a recognised bachelor’s degree and IELTS or TOEFL evidence if their first degree was not taught in English.
@@ -16,7 +16,7 @@ description: >-
   Neither confirms a scholarship deadline.
 funding: Full tuition waiver and HK$100,000 living allowance. HKBU lists no separate housing benefit or fixed quota.
 verification:
-  status: unconfirmed
+  status: conflicting
   sourceUrls: &sources
     - *school
     - &central https://sa.hkbu.edu.hk/en/sfa/scholarships/academic-scholarships/for-postgraduate-students.html
@@ -24,7 +24,15 @@ verification:
     - &registry https://ar.hkbu.edu.hk/tpg-admissions/programmes/master-of-science-msc-in-finance-fintech-and-financial-analytics
     - &summary https://mscfinance-fintech.hkbu.edu.hk/programme-summary.html
   officialSourceUrls: *sources
-  lastCheckOutcome: unchanged
+  conflicts:
+    - field: description
+      previousValue: *description
+      claims:
+        - sourceUrl: *central
+          value: IPS applies to the five named business programmes; MSc Finance (FinTech and Financial Analytics) is not listed.
+        - sourceUrl: *fintech
+          value: IPS applies to eligible international applicants to MSc Finance (FinTech and Financial Analytics).
+  lastCheckOutcome: conflicting
   lastCheckedAt: 2026-12-30
 sharedFindings:
   degreeLevel: &scope
