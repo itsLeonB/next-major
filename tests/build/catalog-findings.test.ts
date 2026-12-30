@@ -485,7 +485,7 @@ test('Xiamen retains its historical package without passing unresolved local or 
   }
 });
 
-test('POSTECH AIM keeps master’s funding unknown rather than borrowing the PhD funding label', async () => {
+test('POSTECH AIM uses the latest dated general package only as an explicit MS funding inference', async () => {
   const { entries, version } = await Bun.file(join(output, 'v1/discovery.json')).json();
   const { card } = await Bun.file(
     join(output, 'v1', version, 'postech-aim-research-assistantship.json'),
@@ -500,11 +500,19 @@ test('POSTECH AIM keeps master’s funding unknown rather than borrowing the PhD
     teachingLanguage: 'English',
     pastTerms: { year: 2026 },
   });
-  expect(option.findings.fullFunding.confidence).toBe('unknown');
-  expect(option.findings.fullFunding.gap).toContain('966,000');
-  expect(option.findings.fullFunding.gap).toContain('1,500,000');
-  expect(option.findings.fullFunding.gap).toContain('difference remains unresolved');
-  expect(option.findings.fullFunding.sources).toContainEqual({
+  const funding = option.findings.fullFunding;
+  expect(funding).toMatchObject({
+    result: 'pass',
+    confidence: 'assumed',
+    assessment: { basis: 'qualitative', method: 'inference' },
+  });
+  expect(funding.assumption).toContain('modified 9 December 2026');
+  expect(funding.assumption).toContain('1,500,000');
+  expect(funding.assessment.limits).toContain('966,000');
+  expect(funding.assessment.limits).toContain('not extra income');
+  expect(funding.assessment.scope).toContain("not the lab's Ph.D.-only full-funding label");
+  expect(funding.assessment.uncheckedCosts).toContain('Unknown amounts are not zero');
+  expect(funding.sources).toContainEqual({
     url: 'https://www.studyinkorea.go.kr/en/search/universityInfo.do?tab=univ-basic-info&univCd=100400',
     checkedAt: '2026-12-30',
     excerpt:
@@ -512,10 +520,20 @@ test('POSTECH AIM keeps master’s funding unknown rather than borrowing the PhD
   });
   const summaries = entries.find((e: { id: string }) => e.id === card.id).card.catalogSummary
     .studyOptions;
-  expect(summaries[0].confidence.fullFunding).toBeUndefined();
+  expect(summaries[0].confidence.fullFunding).toBe('assumed');
   for (const filters of [originalSearch, strictSearch]) {
-    expect(studyMatch(summaries, filters)).toBeUndefined();
+    const match = studyMatch(summaries, filters)!;
+    expect(match).toMatchObject({
+      id: 'aim-masters-2026-terms',
+      label: 'Likely Match',
+      pastYear: 2026,
+    });
+    expect(match.findings?.fullFunding).toEqual(funding);
+    expect(match.findings?.attendance).toEqual(card.catalog.sharedFindings.attendance);
     expect(studyMatch(summaries, { ...filters, likely: false })).toBeUndefined();
+    expect(
+      studyMatch(summaries, { ...filters, degreeProgramId: 'kaist-msc-data-science' }),
+    ).toBeUndefined();
   }
 });
 
@@ -542,9 +560,20 @@ test('POSCO keeps POSTECH and KDI funding periods separate without assuming remo
   });
   const [postech, kdi] = card.catalog.studyOptions;
   expect(postech.id).toBe('postech-masters-general-terms');
-  expect(postech.findings.fullFunding.confidence).toBe('unknown');
-  expect(postech.findings.fullFunding.gap).toContain('22 months');
-  expect(postech.findings.fullFunding.gap).toContain('80,000');
+  const funding = postech.findings.fullFunding;
+  expect(funding).toMatchObject({
+    result: 'pass',
+    confidence: 'assumed',
+    assessment: { basis: 'qualitative', method: 'inference' },
+  });
+  expect(funding.assumption).toContain('22 monthly living allowances, not 24');
+  expect(funding.assumption).toContain('80,000');
+  for (const amount of ['23,000,000', '21,146,400', '1,773,600', '875,600', '629,400']) {
+    expect(funding.assessment.limits).toContain(amount);
+  }
+  expect(22 * 1_000_000 + 1_000_000 - 660 * 1335 * 24 - 80_000 - 898_000).toBe(875_600);
+  expect(funding.assessment.scope).toContain('low-cost graduate housing');
+  expect(funding.assessment.uncheckedCosts).toContain('Unknown amounts are not zero');
   expect(postech.findings.fullFunding.sources).toContainEqual({
     url: 'https://postf.org/en/asia/abroad/business',
     checkedAt: '2026-12-30',
@@ -562,6 +591,8 @@ test('POSCO keeps POSTECH and KDI funding periods separate without assuming remo
   });
   const summaries = entries.find((e: { id: string }) => e.id === card.id).card.catalogSummary
     .studyOptions;
+  expect(summaries[0].confidence.fullFunding).toBe('assumed');
+  expect(summaries[0].confidence.attendance).toBeUndefined();
   for (const filters of [originalSearch, strictSearch]) {
     expect(studyMatch(summaries, filters)).toBeUndefined();
     expect(studyMatch(summaries, { ...filters, fullFunding: false })).toBeUndefined();

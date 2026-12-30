@@ -147,30 +147,9 @@ test('Xiamen funding does not bypass unresolved local access or Technology cover
   );
 });
 
-test('POSTECH AIM does not turn PhD funding into a master’s Full Funding match', async ({
+test('POSCO whole-course funding inference cannot bypass unknown application access', async ({
   page,
 }) => {
-  const original =
-    '/explore?type=scholarship&q=POSTECH+AIM&degree=S2&country=korea' +
-    '&applyFrom=indonesia&noPriorTies=true&fullFunding=true&likely=true';
-  for (const filters of ['', '&subject=Technology&teachingLanguage=English&noDeparture=true']) {
-    await page.goto(original + filters);
-    await expect(
-      page.getByRole('article', { name: 'POSTECH AIM Lab Research Assistantship', exact: true }),
-    ).toHaveCount(0);
-  }
-  await page.goto(original + '&detail=postech-aim-research-assistantship');
-  const detail = page.getByRole('dialog');
-  await expect(detail).toContainText('Full Funding: unknown');
-  await expect(detail).toContainText('966,000');
-  await expect(detail).toContainText('1,500,000');
-  await expect(detail).toContainText('difference remains unresolved');
-  await expect(
-    detail.getByRole('link', { name: 'adm-g.postech.ac.kr · checked 2026-12-30' }).first(),
-  ).toBeVisible();
-});
-
-test('POSCO preserves its scoped funding and application-access gaps', async ({ page }) => {
   const original =
     '/explore?type=scholarship&q=POSCO+Global&degree=S2&country=korea' +
     '&applyFrom=indonesia&noPriorTies=true&fullFunding=true&likely=true';
@@ -182,9 +161,13 @@ test('POSCO preserves its scoped funding and application-access gaps', async ({ 
   }
   await page.goto(original + '&detail=posco-global-scholarship');
   const detail = page.getByRole('dialog');
+  await expect(detail).toContainText('Full Funding: qualitative assumption');
   await expect(detail).toContainText('Full Funding: unknown');
   await expect(detail).toContainText('online or on-site interview or a written test');
-  await expect(detail).toContainText('22 months');
+  await expect(detail).toContainText('22 monthly living allowances, not 24');
+  await expect(detail).toContainText('23,000,000');
+  await expect(detail).toContainText('875,600');
+  await expect(detail).toContainText('Personal upfront funds may be needed');
   await expect(detail).toContainText('February–December 2027');
   await expect(detail).toContainText('concurrent external scholarships');
   await expect(
@@ -369,6 +352,14 @@ for (const width of [1440, 390]) {
       'https://admission.kaist.ac.kr/intl-graduate/FinancialSupport/Scholarship/KAISTScholarship/',
       '2026-12-30',
     ],
+    [
+      'postech-aim-research-assistantship',
+      'POSTECH AIM Lab Research Assistantship',
+      'POSTECH+AIM',
+      'minimum KRW 1,500,000 monthly living support',
+      'https://www.studyinkorea.go.kr/en/search/universityInfo.do?tab=univ-basic-info&univCd=100400',
+      '2026-12-30',
+    ],
   ] as const) {
     test(`${id} shows its scoped funding assumptions before Save: ${width}`, async ({ page }) => {
       await page.setViewportSize({ width, height: 900 });
@@ -389,6 +380,11 @@ for (const width of [1440, 390]) {
         await expect(award).toContainText('2026 terms');
         await expect(award).toContainText('Confirm MCSL placement');
         await expect(award).toContainText('application and bank charges are applicant-paid');
+      } else if (id === 'postech-aim-research-assistantship') {
+        await expect(award).toContainText('2026 terms');
+        await expect(award).toContainText('modified 9 December 2026');
+        await expect(award).toContainText('Remote department evaluation remains an assumption');
+        await expect(award).toContainText('No individual AIM MS offer');
       } else if (id === 'kaist-global-presidential-scholarship') {
         await expect(award).toContainText('2023 costs, not current prices');
         await expect(award).toContainText(
@@ -407,6 +403,10 @@ for (const width of [1440, 390]) {
       await expect(detail).toContainText('Full Funding: qualitative assumption');
       await expect(detail).toContainText('Funding coverage is assumed; costs remain unchecked.');
       await expect(detail).toContainText(warning);
+      if (id === 'postech-aim-research-assistantship') {
+        await expect(detail).toContainText('modified 9 December 2026');
+        await expect(detail).toContainText('No individual AIM MS offer');
+      }
       await expect(
         detail
           .getByRole('link', { name: new URL(source).hostname + ' · checked ' + checkedAt })
@@ -431,6 +431,10 @@ for (const width of [1440, 390]) {
         'Funding coverage is assumed; costs remain unchecked.',
       );
       await expect(conditions).toContainText(warning);
+      if (id === 'postech-aim-research-assistantship') {
+        await expect(conditions).toContainText('modified 9 December 2026');
+        await expect(conditions).toContainText('No individual AIM MS offer');
+      }
       await expect(
         comparison.getByRole('button', { name: 'Save choices & continue', exact: true }),
       ).toBeVisible();
