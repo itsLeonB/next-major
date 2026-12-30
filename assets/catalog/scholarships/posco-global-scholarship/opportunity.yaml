@@ -5,7 +5,7 @@ destinationsComplete: true
 levels: [S2, S3]
 website: &award https://postf.org/en/asia/abroad/business
 description: The POSCO TJ Park Foundation selects non-Korean graduate students after admission and nomination by their Korean graduate school. A bachelor's degree or expected degree is required. Korean dual citizens are excluded. The tentative institution list names KDI School, Korea University, POSTECH, Seoul National University, the Academy of Korean Studies and Yonsei University; it confirms no individual course. Confirm current nomination availability. General timelines are not deadlines.
-funding: General master's terms provide full tuition for four semesters, KRW 1,000,000 monthly for 22 months, a one-time KRW 1,000,000 settlement payment and NHIS premiums. Doctoral or integrated terms cover six semesters and 36 monthly payments. KDI Spring 2027 instead pays KRW 1,400,000 monthly for 11 months, February–December 2027. POSTECH's 2026–27 guide omits the amount and duration; that omission does not cancel the foundation's general terms. Do not combine these scopes.
+funding: General master's terms provide full tuition for four semesters, KRW 1,000,000 monthly for 22 months, a one-time KRW 1,000,000 settlement payment and NHIS premiums. Doctoral or integrated terms cover six semesters and 36 monthly payments. KDI Spring 2027 instead pays KRW 1,400,000 monthly for 11 months, February–December 2027; its terms prohibit concurrent external scholarships and suspend payment after insufficient grades. For the general POSTECH pathway, assess the 22 payments plus the same-award settlement payment across an assumed 24-month stay. Historical costs support only an assumed Full Funding finding with low-cost housing and unchecked-cost warnings, not 24 payments or current verified affordability. Keep KDI's package separate. Application access from Indonesia is assumed where the reviewed terms state no explicit exclusion; remote evaluation is not guaranteed.
 applicationMethod: nomination
 eligibleFields: [Humanities, Social sciences, Natural sciences and engineering]
 eligibleUniversities:
@@ -29,8 +29,30 @@ verification:
     - &language https://adm-g.postech.ac.kr/ENG/category/board/faq/
     - &budget https://international.postech.ac.kr/user/comm/board/10fff3188677d83313790724c1af9255/index.do
     - &fx https://wise.com/us/currency-converter/usd-to-krw-rate/history/17-11-2026
-  officialSourceUrls: [*award, *faq, *purpose, *announcement, *kdi, *guide, *language, *budget]
-  lastCheckedAt: 2026-11-17
+    - &aid https://adm-g.postech.ac.kr/eng/life/financial-aid/
+    - &admissions https://adm-g.postech.ac.kr/eng/admission/guide/
+    - &mirror https://www.studyinkorea.go.kr/en/search/universityInfo.do?tab=univ-basic-info&univCd=100400
+    - &kdiTerms https://kdischool.ac.kr/boardDownload.es?mid=a60501040000&bid=0039&list_no=20269&seq=1
+    - &housing https://www.postech.ac.kr/eng/student-life/dormitory.do
+    - &apartments https://www.postech.ac.kr/eng/student-life/apartments.do
+  officialSourceUrls:
+    [
+      *award,
+      *faq,
+      *purpose,
+      *announcement,
+      *kdi,
+      *guide,
+      *language,
+      *budget,
+      *aid,
+      *admissions,
+      *mirror,
+      *kdiTerms,
+      *housing,
+      *apartments,
+    ]
+  lastCheckedAt: 2026-12-30
   lastVerifiedAt: 2026-11-17
 sharedFindings:
   degreeLevel:
@@ -61,12 +83,31 @@ sharedFindings:
     confidence: assumed
     steps:
       [
-        { name: Graduate application and school nomination, presence: remote },
-        { name: Foundation interview, presence: remote },
+        { name: Admission application and school nomination, presence: remote },
+        { name: Department evaluation or interview if required, presence: remote },
+        { name: Foundation selection interview, presence: remote },
       ]
-    assumption: The reviewed foundation pages specify no physical application or interview location; remote completion from Indonesia is assumed.
-    gap: Confirm the school's submission rules and the foundation's interview location for the same intake.
-    sources: [{ url: *award, checkedAt: 2026-11-17 }]
+    assumption: Application access from Indonesia is assumed because the reviewed terms state no explicit exclusion. Assume admission, nomination and selection can be completed from Indonesia; online submission supports this inference, but remote interviews are not guaranteed.
+    gap: POSTECH permits an online or on-site interview or a written test, and the general foundation interview mode remains unstated. Confirm remote arrangements for every required step before relying on this assumption. An explicit in-person requirement would invalidate it. KDI Spring 2027 confirms only its own online foundation interview, not POSTECH's mode or all KDI admission steps.
+    sources:
+      [
+        {
+          url: *admissions,
+          checkedAt: 2026-12-30,
+          excerpt: Applicants who pass the document review may be asked to take an online or on-site interview or a written test.,
+        },
+        {
+          url: *language,
+          checkedAt: 2026-12-30,
+          excerpt: Applications are accepted online only through Study in Korea (www.studyinkorea.go.kr).,
+        },
+        { url: *award, checkedAt: 2026-12-30 },
+        {
+          url: *kdiTerms,
+          checkedAt: 2026-12-30,
+          excerpt: The Foundation then conducts online interviews to evaluate applicants in accordance with its leadership values and scholarship criteria.,
+        },
+      ]
   noDeparture:
     terms: checked-silence
     result: pass
@@ -100,14 +141,52 @@ studyOptions:
           sources: [{ url: *language, checkedAt: 2026-11-17 }],
         }
       fullFunding:
-        confidence: unknown
-        gap: General terms pay KRW 1,000,000 monthly for 22 months, not a confirmed full 24-month stay. The undated POSTECH FAQ estimates USD 125 housing plus USD 535 other monthly costs, excluding USD 55 insurance already funded. At the saved KRW 1,335/USD rate this is KRW 881,100 monthly, below the stipend during paid months only. Dorm access, current graduate costs, fees, taxes, unpaid months and current POSTECH terms remain unknown. KDI's 11-month period does not apply here.
+        result: pass
+        confidence: assumed
+        assumption: Assumed Full Funding for the general POSTECH pathway, based on the provider's tuition-and-living claim. Assumes completion within four tuition semesters and a 24-month stay with low-cost graduate housing. The award pays 22 monthly living allowances, not 24, plus one settlement payment and NHIS. Historical costs suggest the total may cover that stay, but current affordability is unverified. The KRW 80,000 application fee requires payment before the award; reimbursement and award-payment timing are unverified. Personal upfront funds may be needed. Higher-cost housing can exceed this budget.
+        gap: Confirm current net payments, taxes, other fees including matriculation, deposits, utilities, books, travel, NHIS coverage duration, medical costs outside NHIS and any longer stay. The positive historical margin does not establish a current numeric funding pass. Do not add assistantships, POSTECH settlement support or KDI's different package.
+        assessment:
+          basis: qualitative
+          method: inference
+          claim: The foundation offers full tuition and living expenses; the government-hosted POSTECH profile describes tuition and monthly living support throughout the study period. General master's terms provide four tuition semesters, 22 monthly living payments, a one-time settlement payment and NHIS.
+          scope: General POSCO master's funding at POSTECH alone, conditional on a 24-month stay within four tuition semesters and low-cost graduate housing. Excludes higher-cost single or married housing, off-campus living, course extensions and the separate KDI package.
+          place: POSTECH Pohang, low-cost on-campus graduate housing
+          period: Assumed 24-month whole stay under the standing four-semester general master's terms, funded by exactly 22 living payments and one settlement payment
+          limits: Cash is 22 times KRW 1,000,000 plus KRW 1,000,000 settlement, totaling KRW 23,000,000; tuition and NHIS are not extra cash. The undated USD 660 monthly housing-and-living estimate excludes award-paid USD 55 insurance; at the saved 17 November 2026 rate of KRW 1,335/USD it gives KRW 881,100 monthly or KRW 21,146,400 over 24 months. The KRW 80,000 application fee leaves KRW 1,773,600; including the unverified KRW 898,000 matriculation-fee sensitivity leaves KRW 875,600. These are historical diagnostic estimates, not current graduate costs or zero taxes. Current general double-room rent of KRW 149,000 replaces the historical KRW 166,875 housing component, not an added cost. Using KRW 267,000 single-room rent instead gives a KRW 629,400 shortfall before other unchecked costs; that scenario cannot use this assumed pass. Do not increase the stipend count to 24 or count insurance twice.
+          uncheckedCosts: Current non-housing graduate costs and budget scope, exchange-rate relevance, low-cost room availability, deductions, taxes, fees, deposits, utilities, payment timing, application-fee reimbursement, NHIS coverage duration, additional medical costs, travel and any longer stay. Unknown amounts are not zero. The award may require personal upfront cash even if its total covers the assumed stay.
         sources:
           [
             { url: *award, checkedAt: 2026-11-17 },
             { url: *budget, checkedAt: 2026-11-17 },
             { url: *fx, checkedAt: 2026-11-17 },
             { url: *guide, checkedAt: 2026-11-17 },
+            {
+              url: *award,
+              checkedAt: 2026-12-30,
+              excerpt: "Master's program: Full tuition for 4 semesters and living expenses for 22 months (KRW 1,000,000/month).",
+            },
+            {
+              url: *award,
+              checkedAt: 2026-12-30,
+              excerpt: 'Initial settlement fee of KRW 1,000,000 (one-time payment), National Health Insurance premium (NHIS), etc.',
+            },
+            {
+              url: *aid,
+              checkedAt: 2026-12-30,
+              excerpt: Full tuition and a monthly living allowance,
+            },
+            {
+              url: *mirror,
+              checkedAt: 2026-12-30,
+              excerpt: Full tuition + monthly living allowance throughout the study period,
+            },
+            {
+              url: *language,
+              checkedAt: 2026-12-30,
+              excerpt: 'The application fee is KRW 80,000 and is non-refundable.',
+            },
+            { url: *housing, checkedAt: 2026-12-30, excerpt: Effective from Spring Semester 2026 },
+            { url: *apartments, checkedAt: 2026-12-30, excerpt: Utility TV settled separately },
           ]
   - id: kdi-spring-2027-masters
     roundId: kdi-spring-2027
@@ -129,5 +208,13 @@ studyOptions:
         }
       fullFunding:
         confidence: unknown
-        gap: KDI Spring 2027 covers four semesters of tuition but pays KRW 1,400,000 monthly only for February–December 2027, plus KRW 1,000,000 settlement and insurance during support. A matching KDI living budget, full course support period, fees and taxes remain unknown; do not use the POSTECH budget.
-        sources: [{ url: *kdi, checkedAt: 2026-11-17 }]
+        gap: KDI Spring 2027 covers four semesters of tuition but pays KRW 1,400,000 monthly only for February–December 2027, plus KRW 1,000,000 settlement and insurance during support. Payment begins after opening the scholar's own account after classes start. The linked terms prohibit concurrent external scholarships and suspend the next semester's scholarship after insufficient grades. A matching KDI living budget, full course support period, fees and taxes remain unknown; do not use the POSTECH budget or borrow its general 22-month package.
+        sources:
+          [
+            { url: *kdi, checkedAt: 2026-12-30 },
+            {
+              url: *kdiTerms,
+              checkedAt: 2026-12-30,
+              excerpt: Recipients must not receive other external scholarships concurrently.,
+            },
+          ]

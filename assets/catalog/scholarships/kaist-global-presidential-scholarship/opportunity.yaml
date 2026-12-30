@@ -7,7 +7,7 @@ eligibleUniversities: [uni-kaist]
 eligibleUniversitiesComplete: true
 eligibleFields: [All departments except GDI-GTIP]
 website: &award https://admission.kaist.ac.kr/intl-graduate/FinancialSupport/Scholarship/KAISTScholarship/
-description: International master’s and integrated master’s–PhD applicants who select KAIST Scholarship receive automatic consideration. Department heads recommend candidates. The graduate directory does not confirm coverage for a particular course or intake.
+description: International master’s and integrated master’s–PhD applicants who select KAIST Scholarship receive automatic consideration. Department heads recommend highly competitive candidates. Standing terms cover all departments except GDI-GTIP in Spring and Fall; the linked Data Science option does not confirm a particular intake.
 funding: Full tuition and KRW 1,000,000 per month for four regular semesters.
 applicationMethod: automatic-consideration
 verification:
@@ -16,5 +16,128 @@ verification:
     - *award
     - https://admission.kaist.ac.kr/intl-graduate/Discover/ExplorePrograms
   officialSourceUrls: *sources
-  lastCheckedAt: 2026-11-16
-  lastVerifiedAt: 2026-11-16
+  lastCheckedAt: 2026-12-30
+  lastVerifiedAt: 2026-12-30
+degreePrograms: [kaist-msc-data-science]
+studyOptions:
+  - id: kaist-data-science
+    degreeProgramId: kaist-msc-data-science
+    degreeLevel: S2
+    destinationCountry: korea
+    subject: Data Science
+    teachingLanguage: English
+    studyMode: research
+    sourceUrl: *award
+    findings:
+      degreeProgramId: &course
+        confidence: confirmed
+        result: pass
+        sources:
+          - {
+              url: *award,
+              checkedAt: 2026-12-30,
+              excerpt: 'Departments Accepting Applications: All departments( except the Global Technology Innovation Program (GDI-GTIP Track)).',
+            }
+          - {
+              url: https://admission.kaist.ac.kr/intl-graduate/Discover/ExplorePrograms,
+              checkedAt: 2026-12-30,
+            }
+      degreeLevel: *course
+      destinationCountry: *course
+      subject: *course
+      teachingLanguage:
+        confidence: confirmed
+        result: pass
+        sources:
+          - {
+              url: &eligibility https://admission.kaist.ac.kr/intl-graduate/Admission/Eligibility,
+              checkedAt: 2026-12-30,
+              excerpt: 'Our official language of communication and instructions for international students at KAIST is English.',
+            }
+      studyMode:
+        confidence: confirmed
+        result: pass
+        sources:
+          - {
+              url: &courseRequirements https://ise.kaist.ac.kr/gsds-masters,
+              checkedAt: 2026-12-30,
+              excerpt: 'at least 9 credits (including 1 in seminar).',
+            }
+      nationality:
+        countries: [indonesia]
+        confidence: confirmed
+        result: pass
+        sources: &eligibilityEvidence
+          - {
+              url: *eligibility,
+              checkedAt: 2026-12-30,
+              excerpt: 'Applicants must be citizens of countries other than Korea to be eligible for KAIST International Graduate Admissions.',
+            }
+      noPriorTies:
+        confidence: confirmed
+        result: pass
+        rule: A qualifying bachelor’s degree and English test can satisfy admission without prior foreign citizenship, study or residence. Education entirely in Indonesia can satisfy the outside-Korea schooling alternative for applicants of Korean descent.
+        sources: *eligibilityEvidence
+      residence:
+        rule: The published non-Korean citizenship and academic eligibility rules impose no stated country-of-application restriction.
+        confidence: assumed
+        result: pass
+        assumption: The non-Korean applicant rules and international application process permit application while living in Indonesia; no Indonesia-specific residence restriction appears in the checked sources.
+        gap: No explicit Indonesia residence clause was found. Do not infer personal residence history or visa eligibility.
+        sources: *eligibilityEvidence
+      attendance:
+        confidence: assumed
+        result: pass
+        steps:
+          - { name: Application and documents, presence: remote }
+        assumption: The online application portal and the historical guide’s postal submission route support application from Indonesia. Any required departmental interview must also permit attendance from Indonesia.
+        gap: The interview mode and current Data Science intake instructions remain unverified; the portal does not prove remote interviews.
+        sources:
+          - {
+              url: https://admission.kaist.ac.kr/intl-graduate/Admission/Apply,
+              checkedAt: 2026-12-30,
+            }
+          - {
+              url: &guide https://admission.kaist.ac.kr/wz/api/board/44/1766/download/0,
+              checkedAt: 2026-12-30,
+              excerpt: 'Post your application materials to our office',
+            }
+      noDeparture:
+        confidence: assumed
+        result: pass
+        terms: checked-silence
+        assumption: No KGPS duty to leave Korea after study appears in the standing award terms, engineering scholarship page or full 2024 Fall guide checked here.
+        gap: The individual KGPS agreement and renewal rules remain unavailable. This finding gives no immigration or work rights.
+        sources:
+          - { url: *award, checkedAt: 2026-12-30 }
+          - {
+              url: &engineering https://engineering.kaist.ac.kr/content?menu=155,
+              checkedAt: 2026-12-30,
+            }
+          - { url: *guide, checkedAt: 2026-12-30 }
+      fullFunding:
+        confidence: assumed
+        result: pass
+        assumption: KGPS is part of the KAIST Scholarship scheme that promises full tuition and minimum living expenses. Assume its KRW 1,000,000 monthly stipend covers the single-student on-campus budget without extra research income, with payments through vacations and continued award eligibility.
+        gap: The published campus budget uses 2023 costs, not current prices. Four regular semesters do not establish 24 paid months, summer payments or renewal thresholds. Housing availability, deductions and upfront costs remain unchecked. Off-campus study and dependants are outside this assessment.
+        sources:
+          - {
+              url: *award,
+              checkedAt: 2026-12-30,
+              excerpt: 'Benefits: Full tuition coverage and a monthly stipend of 1,000,000 KRW for 4 regular semesters',
+            }
+          - {
+              url: &budget https://admission.kaist.ac.kr/intl-graduate/FinancialSupport/CostofAttendance,
+              checkedAt: 2026-12-30,
+              excerpt: 'The grants will cover the full tuition fee and guarantee minimum living expenses.',
+            }
+          - { url: *engineering, checkedAt: 2026-12-30 }
+        assessment:
+          basis: qualitative
+          method: inference
+          claim: KAIST states that its scholarship grants cover full tuition and guarantee minimum living expenses; KGPS guarantees full tuition and KRW 1,000,000 monthly for four regular semesters.
+          scope: KGPS alone for the linked Data Science master’s at Daejeon, one student in on-campus housing without dependants. No KPS, GKS or extra research earnings are added.
+          place: KAIST Daejeon, on campus
+          period: Four regular semesters under the standing KGPS terms; exact paid months and vacation coverage remain unverified
+          limits: The 2023 annual budget is KRW 11,070,787 excluding tuition, including KRW 1,400,000 housing, KRW 7,000,000 meals, KRW 300,000 books, KRW 1,726,080 health insurance, KRW 201,707 travel, KRW 83,000 student health insurance and KRW 360,000 telecommunications. Twelve hypothetical stipend payments total KRW 12,000,000, but neither twelve payments nor current affordability is confirmed. Do not count housing or insurance twice. No numeric assessment or zero placeholders are supplied.
+          uncheckedCosts: Current prices, renewal thresholds, funded vacation months, payment timing, tax and other deductions, application fee reimbursement for master’s students, deposits, visa, authentication and international travel costs. The 2024 Fall guide charges KRW 80,000 or USD 80 to apply; the current fee remains unverified.

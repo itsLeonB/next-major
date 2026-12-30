@@ -147,6 +147,25 @@ test('Xiamen funding does not bypass unresolved local access or Technology cover
   );
 });
 
+test('POSCO match shows its scoped funding and application-access limits', async ({ page }) => {
+  const original =
+    '/explore?type=scholarship&q=POSCO+Global&degree=S2&country=korea' +
+    '&applyFrom=indonesia&noPriorTies=true&fullFunding=true&likely=true';
+  await page.goto(original + '&detail=posco-global-scholarship');
+  const detail = page.getByRole('dialog');
+  await expect(detail).toContainText('Full Funding: qualitative assumption');
+  await expect(detail).toContainText('online or on-site interview or a written test');
+  await expect(detail).toContainText('22 monthly living allowances, not 24');
+  await expect(detail).toContainText('23,000,000');
+  await expect(detail).toContainText('875,600');
+  await expect(detail).toContainText('Personal upfront funds may be needed');
+  await expect(detail).toContainText('February–December 2027');
+  await expect(detail).toContainText('concurrent external scholarships');
+  await expect(
+    detail.getByRole('link', { name: 'postf.org · checked 2026-12-30' }).first(),
+  ).toBeVisible();
+});
+
 test('ADB–JSP remains available to browse but fails the departure filter', async ({ page }) => {
   const search = '/explore?type=scholarship&q=ADB';
   await page.goto(search);
@@ -299,13 +318,14 @@ test('MOFA assumed nationality does not bypass unknown mission rules despite aff
 });
 
 for (const width of [1440, 390]) {
-  for (const [id, name, query, warning, source] of [
+  for (const [id, name, query, warning, source, checkedAt] of [
     [
       'hkust-asian-future-leaders',
       'HKUST Asian Future Leaders Scholarship Program',
       'HKUST',
       'maximum HKD 279,120 annual MPhil package',
       'https://fytgs.hkust.edu.hk/scholarships/asian-future-leaders-scholarship-program',
+      '2026-12-29',
     ],
     [
       'ulsan-mcsl-research-funding',
@@ -313,6 +333,31 @@ for (const width of [1440, 390]) {
       'MCSL',
       'does not prove 24 stipend payments',
       'https://mcsl.ulsan.ac.kr/opportunities',
+      '2026-12-29',
+    ],
+    [
+      'kaist-global-presidential-scholarship',
+      'KAIST Global Presidential Scholarship',
+      'KAIST+Global+Presidential',
+      'Four regular semesters do not establish 24 paid months',
+      'https://admission.kaist.ac.kr/intl-graduate/FinancialSupport/Scholarship/KAISTScholarship/',
+      '2026-12-30',
+    ],
+    [
+      'postech-aim-research-assistantship',
+      'POSTECH AIM Lab Research Assistantship',
+      'POSTECH+AIM',
+      'minimum KRW 1,500,000 monthly living support',
+      'https://www.studyinkorea.go.kr/en/search/universityInfo.do?tab=univ-basic-info&univCd=100400',
+      '2026-12-30',
+    ],
+    [
+      'posco-global-scholarship',
+      'POSCO Global Scholarship in Korea',
+      'POSCO+Global',
+      '22 monthly living allowances, not 24',
+      'https://postf.org/en/asia/abroad/business',
+      '2026-12-30',
     ],
   ] as const) {
     test(`${id} shows its scoped funding assumptions before Save: ${width}`, async ({ page }) => {
@@ -334,6 +379,22 @@ for (const width of [1440, 390]) {
         await expect(award).toContainText('2026 terms');
         await expect(award).toContainText('Confirm MCSL placement');
         await expect(award).toContainText('application and bank charges are applicant-paid');
+      } else if (id === 'postech-aim-research-assistantship') {
+        await expect(award).toContainText('2026 terms');
+        await expect(award).toContainText('modified 9 December 2026');
+        await expect(award).toContainText('Remote department evaluation remains an assumption');
+        await expect(award).toContainText('No individual AIM MS offer');
+      } else if (id === 'posco-global-scholarship') {
+        await expect(award).toContainText('reviewed terms state no explicit exclusion');
+        await expect(award).toContainText('remote interviews are not guaranteed');
+        await expect(award).toContainText('An explicit in-person requirement would invalidate it');
+        await expect(award).toContainText('low-cost graduate housing');
+      } else if (id === 'kaist-global-presidential-scholarship') {
+        await expect(award).toContainText('2023 costs, not current prices');
+        await expect(award).toContainText(
+          'interview mode and current Data Science intake instructions remain unverified',
+        );
+        await expect(award).not.toContainText('2026 terms');
       } else {
         await expect(award).toContainText('remote access for every selection stage');
         await expect(award).toContainText('73,160 shortfall');
@@ -346,9 +407,18 @@ for (const width of [1440, 390]) {
       await expect(detail).toContainText('Full Funding: qualitative assumption');
       await expect(detail).toContainText('Funding coverage is assumed; costs remain unchecked.');
       await expect(detail).toContainText(warning);
+      if (id === 'postech-aim-research-assistantship') {
+        await expect(detail).toContainText('modified 9 December 2026');
+        await expect(detail).toContainText('No individual AIM MS offer');
+      }
+      if (id === 'posco-global-scholarship') {
+        await expect(detail).toContainText('reviewed terms state no explicit exclusion');
+        await expect(detail).toContainText('remote interviews are not guaranteed');
+        await expect(detail).toContainText('An explicit in-person requirement would invalidate it');
+      }
       await expect(
         detail
-          .getByRole('link', { name: new URL(source).hostname + ' · checked 2026-12-29' })
+          .getByRole('link', { name: new URL(source).hostname + ' · checked ' + checkedAt })
           .first(),
       ).toHaveAttribute('href', source);
       await expect(
@@ -370,6 +440,17 @@ for (const width of [1440, 390]) {
         'Funding coverage is assumed; costs remain unchecked.',
       );
       await expect(conditions).toContainText(warning);
+      if (id === 'postech-aim-research-assistantship') {
+        await expect(conditions).toContainText('modified 9 December 2026');
+        await expect(conditions).toContainText('No individual AIM MS offer');
+      }
+      if (id === 'posco-global-scholarship') {
+        await expect(conditions).toContainText('reviewed terms state no explicit exclusion');
+        await expect(conditions).toContainText('remote interviews are not guaranteed');
+        await expect(conditions).toContainText(
+          'An explicit in-person requirement would invalidate it',
+        );
+      }
       await expect(
         comparison.getByRole('button', { name: 'Save choices & continue', exact: true }),
       ).toBeVisible();

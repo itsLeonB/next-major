@@ -485,6 +485,191 @@ test('Xiamen retains its historical package without passing unresolved local or 
   }
 });
 
+test('POSTECH AIM uses the latest dated general package only as an explicit MS funding inference', async () => {
+  const { entries, version } = await Bun.file(join(output, 'v1/discovery.json')).json();
+  const { card } = await Bun.file(
+    join(output, 'v1', version, 'postech-aim-research-assistantship.json'),
+  ).json();
+  expect(card.catalog.rounds).toBeUndefined();
+  expect(card.catalog.verification.lastCheckedAt).toBe('2026-12-30');
+  const [option] = card.catalog.studyOptions;
+  expect(option).toMatchObject({
+    id: 'aim-masters-2026-terms',
+    degreeLevel: 'S2',
+    subject: 'Technology',
+    teachingLanguage: 'English',
+    pastTerms: { year: 2026 },
+  });
+  const funding = option.findings.fullFunding;
+  expect(funding).toMatchObject({
+    result: 'pass',
+    confidence: 'assumed',
+    assessment: { basis: 'qualitative', method: 'inference' },
+  });
+  expect(funding.assumption).toContain('modified 9 December 2026');
+  expect(funding.assumption).toContain('1,500,000');
+  expect(funding.assessment.limits).toContain('966,000');
+  expect(funding.assessment.limits).toContain('not extra income');
+  expect(funding.assessment.scope).toContain("not the lab's Ph.D.-only full-funding label");
+  expect(funding.assessment.uncheckedCosts).toContain('Unknown amounts are not zero');
+  expect(funding.sources).toContainEqual({
+    url: 'https://www.studyinkorea.go.kr/en/search/universityInfo.do?tab=univ-basic-info&univCd=100400',
+    checkedAt: '2026-12-30',
+    excerpt:
+      'MS : Minimum KRW 1,500,000/month / PhD : Minimum KRW 2,000,000/month (living allowance; tuition and dormitory fee covered separately)',
+  });
+  const summaries = entries.find((e: { id: string }) => e.id === card.id).card.catalogSummary
+    .studyOptions;
+  expect(summaries[0].confidence.fullFunding).toBe('assumed');
+  for (const filters of [originalSearch, strictSearch]) {
+    const match = studyMatch(summaries, filters)!;
+    expect(match).toMatchObject({
+      id: 'aim-masters-2026-terms',
+      label: 'Likely Match',
+      pastYear: 2026,
+    });
+    expect(match.findings?.fullFunding).toEqual(funding);
+    expect(match.findings?.attendance).toEqual(card.catalog.sharedFindings.attendance);
+    expect(studyMatch(summaries, { ...filters, likely: false })).toBeUndefined();
+    expect(
+      studyMatch(summaries, { ...filters, degreeProgramId: 'kaist-msc-data-science' }),
+    ).toBeUndefined();
+  }
+});
+
+test('POSCO permits disclosed assumed access without mixing POSTECH and KDI terms', async () => {
+  const { entries, version } = await Bun.file(join(output, 'v1/discovery.json')).json();
+  const { card } = await Bun.file(
+    join(output, 'v1', version, 'posco-global-scholarship.json'),
+  ).json();
+  expect(card.catalog.verification).toMatchObject({
+    lastCheckedAt: '2026-12-30',
+    lastVerifiedAt: '2026-11-17',
+  });
+  expect(card.catalog.rounds.map((round: { id: string }) => round.id)).toEqual(['kdi-spring-2027']);
+  const attendance = card.catalog.sharedFindings.attendance;
+  expect(attendance).toMatchObject({
+    result: 'pass',
+    confidence: 'assumed',
+    steps: [
+      { name: 'Admission application and school nomination', presence: 'remote' },
+      { name: 'Department evaluation or interview if required', presence: 'remote' },
+      { name: 'Foundation selection interview', presence: 'remote' },
+    ],
+    sources: expect.arrayContaining([
+      {
+        url: 'https://adm-g.postech.ac.kr/eng/admission/guide/',
+        checkedAt: '2026-12-30',
+        excerpt:
+          'Applicants who pass the document review may be asked to take an online or on-site interview or a written test.',
+      },
+    ]),
+  });
+  const [postech, kdi] = card.catalog.studyOptions;
+  expect(postech.id).toBe('postech-masters-general-terms');
+  const funding = postech.findings.fullFunding;
+  expect(funding).toMatchObject({
+    result: 'pass',
+    confidence: 'assumed',
+    assessment: { basis: 'qualitative', method: 'inference' },
+  });
+  expect(funding.assumption).toContain('22 monthly living allowances, not 24');
+  expect(funding.assumption).toContain('80,000');
+  for (const amount of ['23,000,000', '21,146,400', '1,773,600', '875,600', '629,400']) {
+    expect(funding.assessment.limits).toContain(amount);
+  }
+  expect(22 * 1_000_000 + 1_000_000 - 660 * 1335 * 24 - 80_000 - 898_000).toBe(875_600);
+  expect(funding.assessment.scope).toContain('low-cost graduate housing');
+  expect(funding.assessment.uncheckedCosts).toContain('Unknown amounts are not zero');
+  expect(postech.findings.fullFunding.sources).toContainEqual({
+    url: 'https://postf.org/en/asia/abroad/business',
+    checkedAt: '2026-12-30',
+    excerpt:
+      "Master's program: Full tuition for 4 semesters and living expenses for 22 months (KRW 1,000,000/month).",
+  });
+  expect(kdi).toMatchObject({ id: 'kdi-spring-2027-masters', roundId: 'kdi-spring-2027' });
+  expect(kdi.findings.subject.confidence).toBe('unknown');
+  expect(kdi.findings.fullFunding.confidence).toBe('unknown');
+  expect(kdi.findings.fullFunding.gap).toContain('February–December 2027');
+  expect(kdi.findings.fullFunding.sources).toContainEqual({
+    url: 'https://kdischool.ac.kr/boardDownload.es?mid=a60501040000&bid=0039&list_no=20269&seq=1',
+    checkedAt: '2026-12-30',
+    excerpt: 'Recipients must not receive other external scholarships concurrently.',
+  });
+  const summaries = entries.find((e: { id: string }) => e.id === card.id).card.catalogSummary
+    .studyOptions;
+  expect(summaries[0].confidence.fullFunding).toBe('assumed');
+  expect(summaries[0].confidence.attendance).toBe('assumed');
+  expect(attendance.assumption).toContain('reviewed terms state no explicit exclusion');
+  expect(attendance.gap).toContain('An explicit in-person requirement would invalidate it');
+  for (const filters of [originalSearch, strictSearch]) {
+    const match = studyMatch(summaries, filters)!;
+    expect(match).toMatchObject({ id: 'postech-masters-general-terms', label: 'Likely Match' });
+    expect(match.findings?.attendance).toEqual(attendance);
+    expect(match.findings?.fullFunding).toEqual(funding);
+    expect(studyMatch(summaries, { ...filters, likely: false })).toBeUndefined();
+    expect(
+      studyMatch(
+        summaries.filter((o: { id: string }) => o.id === kdi.id),
+        filters,
+      ),
+    ).toBeUndefined();
+    expect(
+      studyMatch([{ ...summaries[0], requiredPresence: [['korea']] }], filters),
+    ).toBeUndefined();
+    expect(
+      studyMatch(summaries, { ...filters, degreeProgramId: 'kaist-msc-data-science' }),
+    ).toBeUndefined();
+  }
+});
+
+test('KAIST publishes a scoped Data Science Likely Match with dated campus-budget limits', async () => {
+  const { entries, version } = await Bun.file(join(output, 'v1/discovery.json')).json();
+  const { card } = await Bun.file(
+    join(output, 'v1', version, 'kaist-global-presidential-scholarship.json'),
+  ).json();
+  expect(card.catalog.rounds).toBeUndefined();
+  const [option] = card.catalog.studyOptions;
+  expect(option).toMatchObject({
+    id: 'kaist-data-science',
+    degreeProgramId: 'kaist-msc-data-science',
+    degreeLevel: 'S2',
+    subject: 'Data Science',
+    teachingLanguage: 'English',
+  });
+  const funding = option.findings.fullFunding;
+  expect(funding).toMatchObject({
+    result: 'pass',
+    confidence: 'assumed',
+    assessment: { basis: 'qualitative', method: 'inference' },
+  });
+  expect(funding.assessment.limits).toContain('2023');
+  expect(funding.assessment.limits).toContain('11,070,787');
+  expect(funding.assessment.limits).toContain(
+    'neither twelve payments nor current affordability is confirmed',
+  );
+  expect(funding.gap).toContain('24 paid months');
+  expect(funding.assessment.uncheckedCosts).toContain('renewal');
+  expect(funding.sources).toContainEqual({
+    url: 'https://admission.kaist.ac.kr/intl-graduate/FinancialSupport/CostofAttendance',
+    checkedAt: '2026-12-30',
+    excerpt: 'The grants will cover the full tuition fee and guarantee minimum living expenses.',
+  });
+  const summaries = entries.find((e: { id: string }) => e.id === card.id).card.catalogSummary
+    .studyOptions;
+  for (const filters of [originalSearch, strictSearch]) {
+    const match = studyMatch(summaries, filters)!;
+    expect(match).toMatchObject({ id: 'kaist-data-science', label: 'Likely Match' });
+    expect(match.findings?.fullFunding).toEqual(funding);
+    expect(match.findings?.attendance).toEqual(option.findings.attendance);
+    expect(studyMatch(summaries, { ...filters, likely: false })).toBeUndefined();
+    expect(studyMatch(summaries, { ...filters, studyMode: 'coursework' })).toBeUndefined();
+    expect(
+      studyMatch(summaries, { ...filters, degreeProgramId: 'ntu-global-mba' }),
+    ).toBeUndefined();
+  }
+});
+
 test('publishes standard subjects and their own evidence on supported named courses', async () => {
   const { entries, version } = await Bun.file(join(output, 'v1/discovery.json')).json();
   for (const [award, program, subject, confidence] of [
