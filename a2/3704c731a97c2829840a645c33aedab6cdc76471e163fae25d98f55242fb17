@@ -1,0 +1,27 @@
+docs/research/issue-168-eth.md
+  s_44be5643ff0c1e::t_530ee3e662ad43 1-90
+docs/research/issue-168-gates.md
+  s_44be5643ff0c1e::t_bc53b57e7b5640 1-79
+docs/research/issue-168-iyt.md
+  s_44be5643ff0c1e::t_b3d7c7473586b2 1-71
+docs/research/issue-168-si.md
+  s_44be5643ff0c1e::t_c5feb8341eb762 1-75
+docs/research/issue-168-verification.md
+  s_44be5643ff0c1e::t_2aa6c7a94b3fea 1-41
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.8.0",
+  "base_commit_sha": "a23704c731a97c2829840a645c33aedab6cdc76471e163fae25d98f55242fb17",
+  "prompts": {},
+  "sessions": {
+    "s_44be5643ff0c1e": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "28752030-61c5-41bb-9abe-f74974697b08",
+        "model": "claude-haiku-5-5"
+      },
+      "human_author": "itsLeonB <ellionblessan@gmail.com>"
+    }
+  }
+}
