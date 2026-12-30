@@ -791,8 +791,11 @@ test('MEXT separates regular master’s benefits from preparation and keeps its 
   expect(
     option.findings.attendance.steps.map((step: { presence: string[] }) => step.presence),
   ).toEqual([['indonesia'], ['indonesia']]);
-  expect(card.catalog.rounds[0].verification.lastCheckedAt).toBe('2026-08-29');
-  expect(card.catalog.rounds[0].routes[0].id).toBe('indonesia-embassy');
+  const embassyRound = card.catalog.rounds.find(
+    (round: { id: string }) => round.id === 'research-students-2027',
+  );
+  expect(embassyRound.verification.lastCheckedAt).toBe('2026-08-29');
+  expect(embassyRound.routes[0].id).toBe('indonesia-embassy');
   expect(card.catalog.eligibleUniversitiesComplete).toBe(false);
   expect(card.catalog.eligibleUniversities).toContainEqual(
     expect.objectContaining({ id: 'uni-kyoto-university' }),
@@ -825,9 +828,12 @@ test('MEXT separates regular master’s benefits from preparation and keeps its 
   });
   const summaries = entries.find((entry: { id: string }) => entry.id === card.id).card
     .catalogSummary.studyOptions;
+  const withoutNaist = summaries.filter(
+    (item: { id: string }) => item.id !== 'naist-information-science-2027',
+  );
   for (const filters of [originalSearch, strictSearch]) {
-    expect(studyMatch(summaries, filters)).toBeUndefined();
-    expect(studyMatch(summaries, { ...filters, likely: false })).toBeUndefined();
+    expect(studyMatch(withoutNaist, filters)).toBeUndefined();
+    expect(studyMatch(withoutNaist, { ...filters, likely: false })).toBeUndefined();
   }
   expect(
     studyMatch(summaries, { ...originalSearch, fullFunding: false, noDeparture: true }),
@@ -842,7 +848,70 @@ test('MEXT separates regular master’s benefits from preparation and keeps its 
   ).toBeUndefined();
 });
 
-test('NUS adds a scoped English Engineering funding inference without promoting its broad unknowns', async () => {
+test('NAIST publishes a historical MEXT computing match without borrowing embassy or standalone-award terms', async () => {
+  const { entries, version } = await Bun.file(join(output, 'v1/discovery.json')).json();
+  const { card } = await Bun.file(join(output, 'v1', version, 'mext.json')).json();
+  const option = card.catalog.studyOptions.find(
+    (item: { id: string }) => item.id === 'naist-information-science-2027',
+  );
+  expect(option).toMatchObject({
+    degreeLevel: 'S2',
+    subject: 'Technology',
+    teachingLanguage: 'English',
+    studyMode: 'research',
+    roundId: 'naist-ipgp-2027',
+    routeId: 'naist-ipgp',
+    pastTerms: { year: 2026 },
+  });
+  expect(option.degreeProgramId).toBeUndefined();
+  expect(option.findings.teachingLanguage).toMatchObject({
+    confidence: 'confirmed',
+    result: 'pass',
+    sources: [
+      expect.objectContaining({
+        checkedAt: '2026-12-30',
+        excerpt:
+          'NAIST has conventionally offered curriculum that enables students to obtain degrees solely using English.',
+      }),
+    ],
+  });
+  expect(option.findings.attendance).toMatchObject({ confidence: 'assumed', result: 'pass' });
+  expect(option.findings.attendance.gap).toContain(
+    'does not separately label the IPGP entrance exam online',
+  );
+  const funding = option.findings.fullFunding;
+  expect(funding).toMatchObject({
+    confidence: 'assumed',
+    result: 'pass',
+    assessment: { basis: 'qualitative', method: 'inference' },
+  });
+  expect(funding.assessment.limits).toContain('JPY 48,650–66,650');
+  expect(funding.assessment.limits).toContain('JPY 1,650 monthly network fee');
+  expect(funding.gap).toContain('JPY 30,000 examination fee');
+  expect(funding.assumption).toContain('No NAIST International Scholar award');
+  expect(7_900 + 5_100 + 20_000 + 10_000 + 2_000 + 2_000 + 1_650).toBe(48_650);
+  const round = card.catalog.rounds.find((item: { id: string }) => item.id === 'naist-ipgp-2027');
+  expect(round.applicationWindow).toEqual({ opens: '2026-10-14', closes: '2026-11-13' });
+  expect(round.routes[0].id).toBe('naist-ipgp');
+  expect(round.verification).toMatchObject({ status: 'confirmed', lastVerifiedAt: '2026-12-30' });
+  expect(card.catalog.eligibleUniversities).toContainEqual(
+    expect.objectContaining({ id: 'uni-naist' }),
+  );
+  const summaries = entries.find((entry: { id: string }) => entry.id === card.id).card
+    .catalogSummary.studyOptions;
+  for (const filters of [originalSearch, strictSearch]) {
+    const match = studyMatch(summaries, filters)!;
+    expect(match).toMatchObject({ id: option.id, label: 'Likely Match', pastYear: 2026 });
+    expect(match.findings?.fullFunding).toEqual(funding);
+    expect(studyMatch(summaries, { ...filters, likely: false })).toBeUndefined();
+    expect(studyMatch(summaries, { ...filters, studyMode: 'coursework' })).toBeUndefined();
+    expect(
+      studyMatch(summaries, { ...filters, degreeProgramId: 'kaist-msc-data-science' }),
+    ).toBeUndefined();
+  }
+});
+
+test('NUS adds scoped Engineering and ECE Cybersecurity funding inferences without promoting broad unknowns', async () => {
   const { entries, version } = await Bun.file(join(output, 'v1/discovery.json')).json();
   const { card } = await Bun.file(
     join(output, 'v1', version, 'nus-research-scholarship.json'),
@@ -920,7 +989,28 @@ test('NUS adds a scoped English Engineering funding inference without promoting 
     label: 'Likely Match',
   });
   expect(studyMatch(summaries, originalSearch)?.findings?.fullFunding).toEqual(funding);
-  expect(studyMatch(summaries, strictSearch)).toBeUndefined();
+  const cyber = card.catalog.studyOptions.find(
+    (option: { id: string }) => option.id === 'cde-ece-cybersecurity-research-masters',
+  );
+  expect(cyber).toMatchObject({
+    degreeLevel: 'S2',
+    studyMode: 'research',
+    subject: 'Cybersecurity',
+    teachingLanguage: 'English',
+  });
+  expect(cyber.findings.subject.sources).toContainEqual(
+    expect.objectContaining({ checkedAt: '2026-12-30', excerpt: 'Cybersecurity' }),
+  );
+  expect(cyber.findings.fullFunding).toEqual(funding);
+  expect(funding.assumption).toContain('finishes within the two-year scholarship maximum');
+  expect(funding.assessment.limits).toContain('A third year is not covered');
+  expect(studyMatch(summaries, strictSearch)).toMatchObject({
+    id: cyber.id,
+    label: 'Likely Match',
+  });
+  for (const subject of ['Computer Science', 'Information Systems']) {
+    expect(studyMatch(summaries, { ...strictSearch, subject })).toBeUndefined();
+  }
   for (const filters of [originalSearch, strictSearch]) {
     expect(studyMatch(summaries, { ...filters, likely: false })).toBeUndefined();
     expect(
