@@ -17,7 +17,8 @@ verification:
     - &budget https://studyindenmark.dk/live-in-denmark/bank-budget
     - &course https://www.ku.dk/studies/masters/computer-science
   officialSourceUrls: [*award, *budget, *course]
-  lastCheckedAt: 2026-11-24
+  lastCheckOutcome: unchanged
+  lastCheckedAt: 2026-12-30
   lastVerifiedAt: 2026-11-24
 studyOptions:
   - id: selected-masters
@@ -35,8 +36,11 @@ studyOptions:
       subject:
         confidence: unknown
         gap: Management selects programmes annually and the saved terms name none. The English Computer Science degree alone does not establish technology coverage by this award.
-        sources:
-          &scope [{ url: *award, checkedAt: 2026-11-24 }, { url: *course, checkedAt: 2026-11-24 }]
+        sources: &scope
+          - url: *award
+            checkedAt: 2026-12-30
+            excerpt: Each year the University Management will decide which programmes will be awarded scholarships.
+          - { url: *course, checkedAt: 2026-11-24 }
       teachingLanguage:
         confidence: unknown
         gap: Computer Science uses English, but its scholarship selection is unknown. Do not combine the course language with funding for an unnamed selected programme.
@@ -51,10 +55,24 @@ studyOptions:
         countries: [indonesia]
         sources: *terms
       residence:
-        confidence: unknown
-        rule: The study permit concerns future study, not required prior Danish residence. Equivalent Danish rights, SU eligibility and certain residence statuses can exclude applicants.
-        sources: *terms
-        gap: The search does not establish the applicant's legal residence or residence history. Application location and Indonesian citizenship do not prove this condition.
+        confidence: assumed
+        result: pass
+        rule: You must not have a legal claim to Danish-citizen rights, be eligible for the State Educational Grant and Loan Scheme (SU), or hold at admission the excluded §9c(1) permit as the child of a non-EU/EEA foreign citizen with a §9m permit. You must obtain a time-limited Danish study residence permit.
+        assumption: You meet these exact rights, SU and residence-permit conditions. Indonesian citizenship and applying from Indonesia do not prove your personal status.
+        gap: Check your own legal status and offer terms. The study permit concerns future study, not required prior Danish residence.
+        sources:
+          - url: *award
+            checkedAt: 2026-12-30
+            excerpt: have been granted a residence permit at the time of admission by the Danish Aliens Consolidations Act §9c, subsection 1, as the child of a foreign citizen who has been granted a residence permit in accordance with the Danish Aliens Consolidations Act §9m, and who is a citizen of a country that is not acceded to the EU or covered by the EEA agreement.
+          - url: *award
+            checkedAt: 2026-12-30
+            excerpt: have a legal claim to the rights of Danish citizens
+          - url: *award
+            checkedAt: 2026-12-30
+            excerpt: are eligible for a grant in accordance with Danish law regarding the State Educational Grant and Loan Scheme (SU)
+          - url: *award
+            checkedAt: 2026-12-30
+            excerpt: granted a time-limited residence permit for the purpose of studying a higher educational programme in Denmark.
       noPriorTies:
         confidence: confirmed
         result: pass
@@ -79,17 +97,31 @@ studyOptions:
         confidence: assumed
         result: pass
         assumption: Saving part of the 22 monthly grants could cover 24 months of the low-end shared-housing budget at the saved 2026 rate.
-        gap: Confirm the selected programme's duration, payment schedule, tax, fees, deposits and housing. Higher costs or deductions can remove the margin.
+        gap: Costs remain unchecked for the selected programme's duration, payment schedule, tax, fees, deposits and actual housing. Savings must cover two unpaid months; higher costs or deductions can remove the margin. Computer Science scholarship selection remains unknown.
         assessment:
+          basis: qualitative
+          method: inference
+          claim: The dated 22-month tuition-waiver and stipend package can cover a low-cost 24-month study budget if savings bridge the unpaid months.
+          scope: One selected Copenhagen master's programme lasting no more than 24 months, at the published 2026 rate. No named course selection is established.
           place: Copenhagen, using the national Danish student budget
-          period: Two-year study budget against 22 funded months at the 2026 level
-          currency: DKK
-          stipend: 246950
-          tuition: 0
-          tuitionWaiver: 0
-          mandatoryFees: 0
-          taxes: 0
-          housing: 72000
-          livingExcludingHousing: 130800
-          limits: DKK 11,225 times 22 months versus DKK 3,000 rent and DKK 5,450 other costs times 24 months. Tuition is net of the full waiver; rent appears once. The DKK 44,150 margin assumes savings from paid months cover the two unpaid months. National low-end estimates are not guaranteed Copenhagen costs. Zero tax and fees mean unknown amounts excluded, not exemptions. The saved monthly range totals DKK 8,450–14,450; high-cost budgets fail this estimate. This assessment does not establish scholarship coverage for Computer Science or later intakes.
-        sources: [{ url: *award, checkedAt: 2026-11-24 }, { url: *budget, checkedAt: 2026-11-24 }]
+          period: Historical 2026 package, 22 funded months against a conditional 24-month study budget
+          limits: Retain the saved numeric comparison below, not a guaranteed net budget. Its zero tax and fee entries exclude unknown charges; they are not exemptions. The DKK 44,150 difference is before those unknown costs. Higher-cost scenarios fail; no selected programme, current call or new Round is established. Do not infer Computer Science funding from its independent course page.
+          uncheckedCosts: Actual local housing and availability, net tax, fees, deposits, payment timing, selected programme duration and the two unpaid months remain unchecked.
+          knownBudget:
+            place: Copenhagen, using the national Danish student budget
+            period: Two-year study budget against 22 funded months at the 2026 level
+            currency: DKK
+            stipend: 246950
+            tuition: 0
+            tuitionWaiver: 0
+            mandatoryFees: 0
+            taxes: 0
+            housing: 72000
+            livingExcludingHousing: 130800
+            limits: DKK 11,225 times 22 months versus DKK 3,000 rent and DKK 5,450 other costs times 24 months. Tuition is net of the full waiver; rent appears once. The DKK 44,150 margin assumes savings from paid months cover the two unpaid months. National low-end estimates are not guaranteed Copenhagen costs. Zero tax and fees mean unknown amounts excluded, not exemptions. The saved monthly range totals DKK 8,450–14,450; high-cost budgets fail this estimate. This assessment does not establish scholarship coverage for Computer Science or later intakes.
+        sources:
+          - { url: *award, checkedAt: 2026-11-24 }
+          - { url: *budget, checkedAt: 2026-11-24 }
+          - url: *award
+            checkedAt: 2026-12-30
+            excerpt: 'The Danish Government Scholarships are granted as full tuition fee waivers and to cover basic living expenses for 22 months (2026 level: DKK 11,225 per month).'

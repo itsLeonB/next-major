@@ -692,6 +692,153 @@ test('MEXT keeps its Kyoto funding evidence separate from unresolved course acce
   await expect(award).toContainText('NAIST Information Science');
 });
 
+test('Maastricht retains its co-funder and fee shortfall instead of matching a broad full-scholarship label', async ({
+  page,
+}) => {
+  const search =
+    '/explore?type=scholarship&q=Maastricht&degree=S2&country=region-europe&applyFrom=indonesia&noPriorTies=true&likely=true';
+  const award = page.getByRole('article', {
+    name: 'Maastricht University NL-High Potential Scholarship',
+    exact: true,
+  });
+  for (const filters of ['', '&subject=Technology&teachingLanguage=English&noDeparture=true']) {
+    await page.goto(search + '&fullFunding=true' + filters);
+    await expect(award).toHaveCount(0);
+  }
+  await page.goto(search + '&fullFunding=true&detail=maastricht-university-nl-high-potential');
+  const detail = page.getByRole('dialog');
+  await expect(detail).toContainText('Ministry of Education, Culture and Science');
+  await expect(detail).toContainText('Maastricht University Scholarship Fund');
+  await expect(detail).toContainText('EUR 75 shortfall');
+  await expect(detail).toContainText('before 10 December 2026');
+  await expect(detail).toContainText('not an award-wide failure');
+  await expect(detail.getByRole('link', { name: 'www.government.nl' }).first()).toHaveAttribute(
+    'href',
+    'https://www.government.nl/ministries/ministry-of-education-culture-and-science',
+  );
+  await page.keyboard.press('Escape');
+  await page.goto(search + '&subject=Technology&teachingLanguage=English&noDeparture=true');
+  await expect(award).toContainText('Likely Match');
+  await award.getByRole('button', { name: 'View details', exact: true }).click();
+  await expect(detail).toContainText('MSc Health and Digital Transformation');
+});
+
+test('EPOS exposes historical low-rent, residence and country-of-origin assumptions', async ({
+  page,
+}) => {
+  const search =
+    '/explore?type=scholarship&q=Development-Related&degree=S2&country=region-europe&applyFrom=indonesia&noPriorTies=true&fullFunding=true';
+  const award = page.getByRole('article', {
+    name: 'Development-Related Postgraduate Courses (EPOS)',
+    exact: true,
+  });
+  await page.goto(search);
+  await expect(award).toHaveCount(0);
+  for (const filters of ['', '&subject=Technology&teachingLanguage=English&noDeparture=true']) {
+    await page.goto(search + '&likely=true' + filters);
+    await expect(award).toContainText('Likely Match · 2026 terms');
+    await expect(award).toContainText('15 months');
+    await expect(award).toContainText('country of origin');
+    await expect(award).toContainText('eligible-country list remains unverified');
+    await expect(award).toContainText('Funding coverage is assumed; costs remain unchecked.');
+  }
+  await award.getByRole('button', { name: 'View details', exact: true }).click();
+  const detail = page.getByRole('dialog');
+  await expect(detail).toContainText('EUR 1,699.50');
+  await expect(detail).toContainText('EUR 100.50 shortfall');
+  await expect(detail).toContainText('two years of relevant work');
+  await expect(detail).toContainText('does not establish immigration or work permission');
+  await expect(
+    detail.getByRole('button', { name: 'Save & start a plan', exact: true }),
+  ).toBeVisible();
+});
+
+test('Copenhagen keeps its broad conditional result out of English Technology and named-course searches', async ({
+  page,
+}) => {
+  const search =
+    '/explore?type=scholarship&q=University+of+Copenhagen&degree=S2&country=region-europe&applyFrom=indonesia&noPriorTies=true&fullFunding=true';
+  const award = page.getByRole('article', {
+    name: 'Danish Government Scholarship at the University of Copenhagen',
+    exact: true,
+  });
+  await page.goto(search);
+  await expect(award).toHaveCount(0);
+  await page.goto(search + '&likely=true');
+  await expect(award).toContainText('Likely Match · 2026 terms');
+  await expect(award).toContainText('State Educational Grant and Loan Scheme');
+  await expect(award).toContainText('two unpaid months');
+  await expect(award).toContainText('Funding coverage is assumed; costs remain unchecked.');
+  await award.getByRole('button', { name: 'View details', exact: true }).click();
+  const detail = page.getByRole('dialog');
+  await expect(detail).toContainText('Computer Science scholarship selection remains unknown');
+  await expect(detail).toContainText('DKK 44,150');
+  await expect(
+    detail.getByRole('button', { name: 'Save & start a plan', exact: true }),
+  ).toBeVisible();
+  await page.keyboard.press('Escape');
+  for (const filters of [
+    '&subject=Technology&teachingLanguage=English&noDeparture=true',
+    '&degreeProgramId=university-of-copenhagen-msc-computer-science',
+  ]) {
+    await page.goto(search + '&likely=true' + filters);
+    await expect(award).toHaveCount(0);
+  }
+});
+
+for (const width of [1440, 390]) {
+  test(`Aalborg shows exact residence conditions and 2027 cost warnings before Save: ${width}`, async ({
+    page,
+  }) => {
+    await page.setViewportSize({ width, height: 900 });
+    const search =
+      '/explore?q=Aalborg&degree=S2&country=region-europe&applyFrom=indonesia&noPriorTies=true&fullFunding=true&subject=Technology&teachingLanguage=English&noDeparture=true';
+    const award = page.getByRole('article', {
+      name: 'Danish Government Scholarship at Aalborg University',
+      exact: true,
+    });
+    await page.goto(search);
+    await expect(award).toHaveCount(0);
+    await page.goto(search + '&likely=true');
+    await expect(award).toContainText('Likely Match');
+    await expect(award).toContainText('State Education Fund');
+    await expect(award).toContainText('do not prove your personal status');
+    await expect(award).toContainText('Funding coverage is assumed; costs remain unchecked.');
+    await expect(award).toContainText('EUR 200');
+    await expect(award).toContainText('might not cover all living expenses');
+    await page.reload();
+    await expect(award).toContainText('§9m');
+    await page.goto(search + '&likely=true&type=scholarship');
+    await expect(award).toContainText('EUR 200');
+    await award.getByRole('button', { name: 'View details', exact: true }).click();
+    const detail = page.getByRole('dialog');
+    const match = detail.getByRole('region', { name: 'Likely Match', exact: true });
+    await expect(match).toContainText('Residence rules: assumed');
+    await expect(match).toContainText('2027 entrants');
+    await expect(match).toContainText('This finding grants no immigration or work rights');
+    await expect(
+      detail.getByRole('button', { name: 'Save & start a plan', exact: true }),
+    ).toBeVisible();
+    await page.keyboard.press('Escape');
+    await award.getByRole('checkbox').check();
+    await page.getByRole('searchbox').fill('Clarendon');
+    await page
+      .getByRole('article', { name: 'Clarendon Scholarships', exact: true })
+      .getByRole('checkbox')
+      .check();
+    await page.getByRole('button', { name: 'Compare (2)', exact: true }).click();
+    const comparison = page.getByRole('dialog');
+    const conditions = comparison
+      .getByRole('row')
+      .filter({ has: page.getByRole('rowheader', { name: 'Match and assumptions', exact: true }) });
+    await expect(conditions).toContainText('State Education Fund');
+    await expect(conditions).toContainText('EUR 200');
+    await expect(
+      comparison.getByRole('button', { name: 'Save choices & continue', exact: true }),
+    ).toBeVisible();
+  });
+}
+
 test('Spärck cannot borrow Southampton funding for the Newcastle coursework route', async ({
   page,
 }) => {

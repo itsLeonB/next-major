@@ -8,7 +8,7 @@ eligibleUniversities: [uni-ror-04m5j1k67]
 eligibleUniversitiesComplete: true
 website: &award https://www.en.aau.dk/education/apply/master/finance-and-fees
 description: Aalborg automatically considers non-EU master’s applicants for competitive September scholarships, based on academic qualifications and strategic considerations. National rules require non-EU/EEA/Swiss citizenship, full-degree study and a study residence permit; certain residence rights and Danish state support exclude applicants. The admission page lists 15 January at 23:59 CET for fee-paying September applicants without an intake year. Scholarship decisions can follow the tuition payment deadline; later awards trigger a tuition refund. Admission requirements apply separately.
-funding: Tuition waiver and DKK 11,225 monthly for four semesters at the 2026 entrant rate. Tax may apply and the stipend may not cover every budget. Payment can start late, retroactively, after Danish registration, banking and tax requirements. The non-refundable application fee is EUR 150 (DKK 1,150) unless exempt. Later rates are unknown.
+funding: Tuition waiver and DKK 11,500 monthly for four semesters for 2027 entrants. Tax may apply; Aalborg warns that the stipend might not cover all living expenses. Payment can start late and retroactively after CPR, NemKonto and tax registration. The current application fee is EUR 200 unless exempt. Saved 2026 terms retain their DKK 11,225 rate and historical fee; do not use them for 2027.
 applicationMethod: automatic-consideration
 verification:
   status: confirmed
@@ -18,8 +18,10 @@ verification:
     - &admission https://www.en.aau.dk/education/apply/master
     - &course https://www.en.aau.dk/education/master/computer-science-it
     - &budget https://studyindenmark.dk/live-in-denmark/bank-budget
-  officialSourceUrls: [*award, *national, *admission, *course, *budget]
-  lastCheckedAt: 2026-11-24
+    - &current https://www.en.aau.dk/education/apply/master/non-eu-applicants
+  officialSourceUrls: [*award, *national, *admission, *course, *budget, *current]
+  lastCheckOutcome: unchanged
+  lastCheckedAt: 2026-12-30
   lastVerifiedAt: 2026-11-24
 studyOptions:
   - id: masters-computer-science
@@ -94,3 +96,115 @@ studyOptions:
           livingExcludingHousing: 130800
           limits: DKK 11,225 times 24 months versus DKK 3,000 rent and DKK 5,450 other costs monthly, plus DKK 1,150 application fee. Tuition is net of the full waiver. Rent appears once. The DKK 65,450 margin is before unknown tax, deposits and extra fees; zero tax here is not a tax exemption. National low-end estimates are not a local guarantee. Higher budgets can exceed the stipend. Funding ends after four semesters even if study continues.
         sources: [{ url: *award, checkedAt: 2026-11-24 }, { url: *budget, checkedAt: 2026-11-24 }]
+  - id: masters-computer-science-2027
+    degreeLevel: S2
+    destinationCountry: denmark
+    subject: Computer Science
+    teachingLanguage: English
+    sourceUrl: *current
+    findings:
+      degreeLevel: &current-study
+        confidence: confirmed
+        result: pass
+        sources: &current-course
+          - url: *course
+            checkedAt: 2026-12-30
+            excerpt: Computer Science is an international programme conducted in English.
+      destinationCountry: *current-study
+      subject: *current-study
+      teachingLanguage: *current-study
+      nationality:
+        confidence: confirmed
+        result: pass
+        countries: [indonesia]
+        sources: &current-national
+          - url: *national
+            checkedAt: 2026-12-30
+            excerpt: a citizen of a country outside the EU, the European Economic Area or Switzerland
+      residence:
+        confidence: assumed
+        result: pass
+        rule: You must not have a legal claim to Danish-citizen rights, be eligible for Danish State Education Fund support, or hold at admission the excluded §9c(1) permit as the child of a non-EU/EEA foreign citizen with a §9m permit. You must obtain a time-limited Danish study residence permit.
+        assumption: You meet these exact Danish rights, state-support and residence-permit conditions. Indonesian citizenship and applying from Indonesia do not prove your personal status.
+        gap: Check your own legal status and award terms. This is a conditional finding, not a check of your residence history.
+        sources:
+          - url: *national
+            checkedAt: 2026-12-30
+            excerpt: have been granted a residence permit at the time of admission by the Danish Aliens Consolidations Act §9c, subsection 1, as the child of a foreign citizen who has been granted a residence permit in accordance with the Danish Aliens Consolidations Act §9m, and who is a citizen of a country that is not acceded to the EU or covered by the EEA agreement
+          - url: *national
+            checkedAt: 2026-12-30
+            excerpt: have a legal claim to the rights of Danish citizens
+          - url: *national
+            checkedAt: 2026-12-30
+            excerpt: are student who is eligible for a grant in accordance with Danish Law regarding the State Education Fund
+          - url: *national
+            checkedAt: 2026-12-30
+            excerpt: granted a time-limited residence permit in Denmark due to education
+      noPriorTies:
+        confidence: confirmed
+        result: pass
+        rule: The reviewed non-EU eligibility rules do not require prior foreign citizenship, residence or a foreign degree. The study permit concerns future study.
+        sources: *current-national
+      attendance:
+        confidence: assumed
+        result: pass
+        steps:
+          [
+            {
+              name: AAU online application and automatic scholarship consideration,
+              presence: remote,
+            },
+          ]
+        assumption: The online portal and automatic consideration support applying from Indonesia without application travel.
+        gap: Confirm programme-specific steps and later permit appointments; online filing does not establish legal residence.
+        sources:
+          - url: *current
+            checkedAt: 2026-12-30
+            excerpt: Applications for Master’s programmes must be submitted via the Application Portal.
+          - url: *current
+            checkedAt: 2026-12-30
+            excerpt: All non-EU applicants are automatically considered when applying to a master’s programme.
+      noDeparture:
+        confidence: assumed
+        result: pass
+        terms: checked-silence
+        assumption: The reviewed Aalborg award and national eligibility terms state no binding post-study departure duty.
+        gap: Check the signed award agreement. This finding grants no immigration or work rights.
+        sources:
+          [{ url: *current, checkedAt: 2026-12-30 }, { url: *national, checkedAt: 2026-12-30 }]
+      fullFunding:
+        confidence: assumed
+        result: pass
+        assumption: One 2027 Aalborg award covers tuition and, if the dated low-cost national budget remains available, housing and ordinary living costs within its four funded semesters. Unknown amounts are not zero.
+        gap: Costs remain unchecked for your actual housing and net award. Tax, the EUR 200 application fee, deposits and delayed payments can require personal cash; Aalborg warns that the scholarship might not cover all living expenses.
+        assessment:
+          basis: qualitative
+          method: inference
+          claim: A tuition waiver and DKK 11,500 monthly for 2027 entrants can cover the dated low-end national student budget, subject to tax and actual costs.
+          scope: One Aalborg Computer Science (IT) master’s award for 2027 entrants, four semesters only; no separate award or work income added.
+          place: Aalborg, compared with national Danish student estimates
+          period: Four semesters at the stated 2027 entrant rate against national budget estimates checked in December 2026
+          limits: DKK 11,500 times 24 is DKK 276,000 gross. The saved national low-end budget is DKK 8,450 monthly including DKK 3,000 rent, or DKK 202,800 over 24 months. The DKK 73,200 difference is before unknown tax, fees and deposits, not a proven net surplus. Higher budgets can exceed funding. Do not convert the EUR 200 fee without evidence or reuse the historical DKK 1,150 fee. No support after two years or unchanged funding during study abroad is established. No application Round or opening is established.
+          uncheckedCosts: Net tax, EUR 200 application fee, deposits, actual local rent and availability, other fees, payment timing and costs after four semesters remain unchecked.
+        sources:
+          - url: *current
+            checkedAt: 2026-12-30
+            excerpt: A scholarship consists of a tuition fee waiver and a monthly stipend aimed at covering living expenses during the four semesters of your master's programme.
+          - url: *current
+            checkedAt: 2026-12-30
+            excerpt: The stipend rate for new students in 2027 is 11,500 DKK / 1538 EUR per month.
+          - url: *current
+            checkedAt: 2026-12-30
+            excerpt: Please note that you might be required to pay tax - read more here.
+          - url: *current
+            checkedAt: 2026-12-30
+            excerpt: Be aware that the scholarship might not cover all your living expenses in Denmark.
+          - url: *current
+            checkedAt: 2026-12-30
+            excerpt: The application fee is 200 EUR.
+          - url: *current
+            checkedAt: 2026-12-30
+            excerpt: The stipend is paid for four semesters, which is the standard duration of a master’s degree. If your studies are prolonged, you will not receive further stipends beyond the first two years of study.
+          - url: *budget
+            checkedAt: 2026-12-30
+            excerpt: Rent Varies from 3000-6,500 DKK

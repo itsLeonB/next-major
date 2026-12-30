@@ -1,0 +1,141 @@
+name: Maastricht University NL-High Potential Scholarship
+primaryProvider: uni-ror-02jz4aj89
+additionalProviders: [nl-education-ministry]
+destinations: [netherlands]
+destinationsComplete: true
+levels: [S2]
+degreePrograms: [maastricht-health-and-digital-transformation]
+eligibleUniversities: [uni-ror-02jz4aj89]
+eligibleUniversitiesComplete: true
+website: &award https://www.maastrichtuniversity.nl/studeren/toelating-inschrijving/financing-your-studies/scholarships/maastricht-university-nl-high
+description: One joint package combines the High Potential Scholarship, funded by the Maastricht University Scholarship Fund, and the NL Scholarship, financed by the Dutch Ministry of Education, Culture and Science with Dutch institutions. There is no separately selected NL component here. Applicants need eligible full-time master's admission, no prior Dutch degree-seeking study, no EU/EEA or Swiss dual nationality, GPA at least 7.5 out of 10 and age no more than 35 on 1 September 2027. Exchange study in the Netherlands is allowed. The admission file was due before 10 December 2026; the later scholarship deadline does not let new applicants bypass it. Ambassador activity applies during and after study.
+funding: Tuition at cost and living allowance of EUR 20,150 for 13 months or EUR 38,750 for 25 months, plus arranged health/liability insurance, visa and pre-academic training. The published monthly budget uses the full EUR 1,550 allowance. Airfare, approximately EUR 75 upfront housing cleaning fee and any course handling fee are excluded. Arranging year-two housing does not itself prove a funding shortfall. The published one-year budget plus cleaning fee has a EUR 75 shortfall; actual lower spending is not verified.
+applicationMethod: separate-application
+verification:
+  status: confirmed
+  sourceUrls: &sources
+    - *award
+    - &list https://www.maastrichtuniversity.nl/file/um-hhpstudieprogrammas-2027-2028pdf-1
+    - &course https://www.maastrichtuniversity.nl/education/master/programmes/health-and-digital-transformation
+  officialSourceUrls: *sources
+  lastCheckOutcome: verified
+  lastCheckedAt: 2026-12-30
+  lastVerifiedAt: 2026-12-30
+studyOptions:
+  - id: health-digital-transformation-published-budget
+    degreeProgramId: maastricht-health-and-digital-transformation
+    degreeLevel: S2
+    destinationCountry: netherlands
+    subject: Technology
+    teachingLanguage: English
+    roundId: nl-high-potential-2027-28
+    sourceUrl: *list
+    findings:
+      degreeLevel: &study
+        confidence: confirmed
+        result: pass
+        sources:
+          - url: *list
+            checkedAt: 2026-12-30
+            excerpt: MSc Health and Digital Transformation
+          - url: *course
+            checkedAt: 2026-12-30
+            excerpt: You'll obtain a Master of Science (MSc) degree.
+      degreeProgramId: *study
+      destinationCountry: *study
+      subject:
+        confidence: confirmed
+        result: pass
+        sources:
+          - url: *course
+            checkedAt: 2026-12-30
+            excerpt: In this master's, you’ll gain the expertise to bridge healthcare, data science, and technology.
+      teachingLanguage:
+        confidence: confirmed
+        result: pass
+        sources:
+          - url: *course
+            checkedAt: 2026-12-30
+            excerpt: Language English
+      nationality:
+        confidence: assumed
+        result: pass
+        countries: [indonesia]
+        assumption: You hold Indonesian citizenship and no EU/EEA or Swiss dual nationality, as required by the award's published nationality class.
+        gap: Indonesian citizenship does not establish your other citizenships. Check your own status.
+        sources:
+          - url: *award
+            checkedAt: 2026-12-30
+            excerpt: You do not have dual nationality from an EU/EEA country or Switzerland.
+          - url: *award
+            checkedAt: 2026-12-30
+            excerpt: You hold a nationality in a country outside the EU/EEA, Switzerland or Surinam
+      residence:
+        confidence: assumed
+        result: pass
+        rule: You must never have participated in degree-seeking higher education in the Netherlands; Dutch exchange programmes are allowed. You must meet the Dutch entry and study residence-permit conditions.
+        assumption: You meet the exact no-prior-Dutch-degree-study and entry conditions; applying from Indonesia does not prove your history.
+        gap: Check personal study and permit history. If another Schengen permit expires before 2 September 2027, the award requires application from your home country through MVV.
+        sources:
+          - url: *award
+            checkedAt: 2026-12-30
+            excerpt: You have never participated in a degree-seeking higher education programme in the Netherlands. Students who have completed exchange programmes in the Netherlands are welcome to apply.
+      noPriorTies:
+        confidence: confirmed
+        result: pass
+        rule: No prior foreign citizenship, degree or residence is required. The Dutch-degree-study exclusion and future study permit are separate conditions.
+        sources:
+          - url: *award
+            checkedAt: 2026-12-30
+            excerpt: You have never participated in a degree-seeking higher education programme in the Netherlands. Students who have completed exchange programmes in the Netherlands are welcome to apply.
+      attendance:
+        confidence: assumed
+        result: pass
+        steps:
+          [
+            {
+              name: 'Online admission, scholarship form and selected-candidate interview',
+              presence: remote,
+            },
+          ]
+        assumption: Online filing and interviews support applying from Indonesia if it satisfies your home-country and permit conditions.
+        gap: Confirm course-specific admission steps and your permit route. A Schengen permit expiring before 2 September 2027 requires home-country MVV application; online filing alone does not prove your status.
+        sources:
+          - url: *award
+            checkedAt: 2026-12-30
+            excerpt: We can only accept applications via the application form
+          - url: *award
+            checkedAt: 2026-12-30
+            excerpt: will invite the selected candidates for an online interview.
+          - url: *award
+            checkedAt: 2026-12-30
+            excerpt: If your residence permit expires before 2 September 2027 you can only apply for the Scholarship from your home country via a MVV visa application.
+      noDeparture:
+        confidence: assumed
+        result: pass
+        terms: checked-silence
+        assumption: The reviewed public award terms require ambassador activity, but state no binding post-study departure duty.
+        gap: Check the signed award agreement. This finding grants no immigration or work rights.
+        sources: [{ url: *award, checkedAt: 2026-12-30 }]
+      fullFunding:
+        confidence: confirmed
+        result: fail
+        sources:
+          - url: *award
+            checkedAt: 2026-12-30
+            excerpt: The amount of € 20,150 for living expenses (€ 1,550 per month) covers the following expenses and can be broken down as follows (amounts are subject to change)
+          - url: *award
+            checkedAt: 2026-12-30
+            excerpt: Cleaning fee (approx. € 75) is not included in the Scholarship and has to be paid to Maastricht Housing upfront.
+        assessment:
+          place: Maastricht, one-year full-time MSc Health and Digital Transformation
+          period: Published 13-month 2027–28 living allowance and itemized monthly budget
+          currency: EUR
+          stipend: 20150
+          tuition: 0
+          tuitionWaiver: 0
+          mandatoryFees: 75
+          taxes: 0
+          housing: 12480
+          livingExcludingHousing: 7670
+          limits: The published monthly items total EUR 1,550 exactly, including EUR 960 housing and EUR 590 other living costs. Over 13 months that uses EUR 20,150; the expressly excluded approximate EUR 75 upfront cleaning fee creates a EUR 75 shortfall in this published-budget scenario. Tuition is net of the explicit at-cost coverage; insurance and visa are separately arranged and paid, not extra cash. Unknown tax, airfare and any course handling fee are not set to zero as exemptions; they remain outside this minimum comparison and cannot remove the shortfall. Actual lower spending might change affordability but has not been evidenced. This is not an award-wide failure, and arranging second-year housing is not the reason for exclusion. The broad full-scholarship label cannot override this scoped known extra cost.

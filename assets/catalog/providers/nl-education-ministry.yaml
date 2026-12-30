@@ -1,0 +1,10 @@
+name: Ministry of Education, Culture and Science
+website: &official https://www.government.nl/ministries/ministry-of-education-culture-and-science
+country: netherlands
+verification:
+  status: confirmed
+  sourceUrls: [*official]
+  officialSourceUrls: [*official]
+  lastCheckOutcome: verified
+  lastCheckedAt: 2026-12-30
+  lastVerifiedAt: 2026-12-30

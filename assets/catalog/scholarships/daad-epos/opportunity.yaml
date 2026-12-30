@@ -15,7 +15,8 @@ verification:
     - &list https://static.daad.de/media/daad_de/pdfs_nicht_barrierefrei/in-deutschland-studieren-forschen-lehren/epos-course_overview__2027_28.pdf
     - https://www2.daad.de/deutschland/stipendium/datenbank/en/21148-scholarship-database?detail=50076777
   officialSourceUrls: [*call, *list, *indonesia]
-  lastCheckedAt: 2026-12-03
+  lastCheckOutcome: unchanged
+  lastCheckedAt: 2026-12-30
   lastVerifiedAt: 2026-12-03
 levels:
   - S2
@@ -32,6 +33,14 @@ studyOptions:
     subject: Technology
     teachingLanguage: English
     sourceUrl: *list
+    pastTerms: &historical
+      year: 2026
+      assumption: The dated 2027–28 course and award terms support only a historical conditional match, not an open application.
+      gap: HFT states that its combined DAAD scholarship application for 2027 is closed. DAAD's general outage notice establishes no new EPOS deadline or extension.
+      sources:
+        - url: https://www.hft-stuttgart.com/geomatics/master-photogrammetry-and-geoinformatics
+          checkedAt: 2026-12-30
+          excerpt: CLOSED! Combined application DAAD scholarship + study course
     findings:
       degreeLevel: &listed
         result: pass
@@ -49,19 +58,21 @@ studyOptions:
         countries: [indonesia]
         result: pass
         confidence: assumed
-        assumption: DAAD Indonesia lists EPOS and the 2024–25 country list includes Indonesia.
-        gap: Confirm Indonesia on the list for 2027–28.
+        assumption: DAAD Indonesia lists EPOS for Indonesian applicants and the saved 2024–25 country list includes Indonesia; assume that this country route applies to the dated course terms, not that the current list was verified.
+        gap: The exact 2027–28 EPOS eligible-country list remains unverified during the DAAD outage. Current OECD membership alone does not establish the award's list. Confirm before relying on eligibility.
         sources:
           - { url: *indonesia, checkedAt: 2026-11-24 }
           - {
               url: https://static.daad.de/media/daad_de/pdfs_nicht_barrierefrei/in-deutschland-studieren-forschen-lehren/dac_laenderliste_epos.pdf,
               checkedAt: 2026-11-24,
             }
-      residence:
-        confidence: unknown
-        rule: No German residence required. More than 15 months of residence in Germany at the deadline rules out an application.
+      residence: &residence
+        confidence: assumed
+        result: pass
+        rule: Applicants who have been resident in Germany for longer than 15 months at the application deadline cannot be considered.
+        assumption: You have not been resident in Germany for longer than 15 months at the scholarship application deadline. Citizenship and Apply From Indonesia do not prove your history.
         sources: &terms [{ url: *call, checkedAt: 2026-11-24 }]
-        gap: The search does not establish the applicant's legal residence or residence history. Application location and Indonesian citizenship do not prove this condition.
+        gap: Check your residence history and DAAD's calculation of residence periods. The current indexed wording agrees with the saved rule, but live award verification remains unavailable.
       noPriorTies:
         result: pass
         confidence: assumed
@@ -76,28 +87,31 @@ studyOptions:
           - { name: HFT application, presence: remote }
           - { name: Telephone interview, presence: remote }
           - { name: DAAD portal after nomination, presence: remote }
-        assumption: HFT accepts digital applications and DAAD describes a phone interview, so applicants should be able to apply from Indonesia or abroad.
-        gap: Check any additional attendance requirements with HFT.
+        assumption: HFT's remote application steps support applying from Indonesia if you qualify with Indonesia as your DAAD country of origin. DAAD defines origin by where you spent most of your life, which can differ from nationality.
+        gap: Confirm country-of-origin eligibility, the exact EPOS country list and any additional HFT attendance requirements. Remote steps alone do not establish application-country eligibility.
         sources:
           - *hft
           - &faq {
               url: https://static.daad.de/media/daad_de/pdfs_nicht_barrierefrei/in-deutschland-studieren-forschen-lehren/epos_faq_en.pdf,
               checkedAt: 2026-11-24,
             }
+          - url: https://www.daad.de/en/studying-in-germany/scholarships/information-for-scholarship-applicants/
+            checkedAt: 2026-12-30
+            excerpt: In any case, you can apply from your country of origin, even if you currently live in another country and meet the above requirements. Your country of origin is usually the country in which you have spent most of your life and may differ from your nationality.
       noDeparture:
         terms: checked-silence
         result: pass
         confidence: assumed
         assumption: DAAD asks for a guarantee of employment on return if possible. Neither this request nor its development aims impose a clear duty to return.
-        gap: Check the signed scholarship and employer agreements.
+        gap: Check the signed scholarship and employer agreements. This finding does not establish immigration or work permission.
         sources:
           - *faq
           - { url: *call, checkedAt: 2026-11-24 }
       fullFunding:
         result: pass
         confidence: assumed
-        assumption: HFT exempts DAAD scholars from non-EU tuition. At EUR 300 monthly rent the stipend covers the first semester, including enrolment.
-        gap: Rooms can take six months or more. EUR 400 rent leaves a shortfall before insurance support. The University of Stuttgart estimates at least EUR 992 monthly before fees.
+        assumption: HFT exempts DAAD EPOS scholars from non-EU tuition. One award can cover the 18-month course if the dated EUR 300 rent and other published low-end costs remain available throughout; no DAAD insurance payment is added to the stipend.
+        gap: Costs remain unchecked for actual housing, deposits, tax and payment timing. Rooms can take six months or more. The EUR 400 rent scenario has a shortfall before unquantified insurance support; the University of Stuttgart's different budget also warns against a general affordability claim.
         sources:
           - { url: *call, checkedAt: 2026-11-24 }
           - *faq
@@ -110,15 +124,67 @@ studyOptions:
               url: https://www.uni-stuttgart.de/en/study/new-in-stuttgart/finances/international/,
               checkedAt: 2026-11-24,
             }
+          - url: https://www.hft-stuttgart.com/studies/international/incoming
+            checkedAt: 2026-12-30
+            excerpt: 'Rent: 300 to 400 euros'
+          - url: https://www.hft-stuttgart.com/studies/international/incoming
+            checkedAt: 2026-12-30
+            excerpt: 'Health insurance: approx. 150 Euro'
+          - url: https://www.hft-stuttgart.com/geomatics/master-photogrammetry-and-geoinformatics
+            checkedAt: 2026-12-30
+            excerpt: The enrolment fee amounts to EUR 203.50 for the first semester and EUR 191.50 for each following semester (as of July 2026).
         assessment:
+          basis: qualitative
+          method: inference
+          claim: The saved EUR 992 monthly grant and HFT tuition exemption support a low-end 18-month funding scenario, not guaranteed affordability.
+          scope: One DAAD EPOS award for HFT Photogrammetry and Geoinformatics, 18 months, at the dated published low-end rent. No unrelated award or insurance payment is added.
           place: HFT Stuttgart, MSc Photogrammetry and Geoinformatics
-          period: First six months of the 18-month course at costs checked in November 2026
-          currency: EUR
-          stipend: 5952
-          tuition: 0
-          tuitionWaiver: 0
-          mandatoryFees: 203.50
-          taxes: 0
-          housing: 1800
-          livingExcludingHousing: 3390
-          limits: Net tuition after exemption. Includes EUR 565 monthly for insurance, transport, food and other costs. Assumes no tax and counts no insurance payment or rent subsidy. Later semester charges were EUR 191.50 each.
+          period: 18-month course scenario using dated 2026 grant, fee and living-cost evidence
+          limits: EUR 992 times 18 is EUR 17,856. EUR 865 monthly including EUR 300 rent, all EUR 150 health insurance, EUR 65 transport, EUR 200 food and EUR 150 other costs totals EUR 15,570. Adding EUR 203.50 and twice EUR 191.50 semester fees gives EUR 16,156.50, leaving EUR 1,699.50 before unchecked costs. This extrapolates published monthly estimates across the course; it is not a verified 18-month budget or room offer. At EUR 400 rent, costs reach EUR 17,956.50, a EUR 100.50 shortfall before unquantified insurance support. The earlier six-month numeric comparison remains below, not proof of the full course. Its zero entries do not establish tax or fee exemptions. The different University of Stuttgart budget is a warning, not a replacement HFT budget.
+          uncheckedCosts: Room access, future rent and costs, deposits, tax, payment timing and the amount of DAAD insurance support remain unchecked. Unknown amounts are not zero; no insurance cost is subtracted.
+          knownBudget:
+            place: HFT Stuttgart, MSc Photogrammetry and Geoinformatics
+            period: First six months of the 18-month course at costs checked in November 2026
+            currency: EUR
+            stipend: 5952
+            tuition: 0
+            tuitionWaiver: 0
+            mandatoryFees: 203.50
+            taxes: 0
+            housing: 1800
+            livingExcludingHousing: 3390
+            limits: Net tuition after exemption. Includes EUR 565 monthly for insurance, transport, food and other costs. Assumes no tax and counts no insurance payment or rent subsidy. Later semester charges were EUR 191.50 each.
+  - id: stuttgart-geoinformatics-high-rent
+    roundId: courses-2027-28
+    degreeLevel: S2
+    destinationCountry: germany
+    subject: Technology
+    teachingLanguage: English
+    sourceUrl: *list
+    pastTerms: *historical
+    findings:
+      degreeLevel: *listed
+      destinationCountry: *listed
+      subject: *listed
+      teachingLanguage: *listed
+      residence: *residence
+      fullFunding:
+        confidence: confirmed
+        result: fail
+        sources:
+          - { url: *call, checkedAt: 2026-11-24 }
+          - url: https://www.hft-stuttgart.com/studies/international/incoming
+            checkedAt: 2026-12-30
+            excerpt: 'Rent: 300 to 400 euros'
+          - url: https://www.hft-stuttgart.com/geomatics/master-photogrammetry-and-geoinformatics
+            checkedAt: 2026-12-30
+            excerpt: The enrolment fee amounts to EUR 203.50 for the first semester and EUR 191.50 for each following semester (as of July 2026).
+        assessment:
+          basis: qualitative
+          method: inference
+          claim: At EUR 400 monthly rent, HFT's published costs plus semester fees exceed the saved EUR 992 monthly stipend before unquantified DAAD insurance support.
+          scope: High-rent HFT 18-month scenario only, including all EUR 150 monthly health insurance and no additional insurance payment or rent subsidy; not an award-wide failure.
+          place: HFT Stuttgart, MSc Photogrammetry and Geoinformatics
+          period: 18-month course scenario using dated 2026 grant, fee and living-cost evidence
+          limits: EUR 965 times 18 plus EUR 203.50 and twice EUR 191.50 totals EUR 17,956.50 against EUR 17,856 stipend, a EUR 100.50 shortfall. The six-month case costs EUR 5,993.50 against EUR 5,952, a EUR 41.50 shortfall. Unquantified insurance support could change the result but is not credited without evidence; keep this scoped scenario out of Full Funding results.
+          uncheckedCosts: Actual room costs, deposits, tax, payment timing, future rates and DAAD insurance support remain unchecked; they do not turn this scenario into a pass.
