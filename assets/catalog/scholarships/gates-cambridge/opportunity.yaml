@@ -19,7 +19,8 @@ verification:
     - &apply https://www.gatescambridge.org/apply/how-to-apply/
     - https://www.postgraduate.study.cam.ac.uk/courses/directory/egegpdfie
   officialSourceUrls: [*rules, *terms, *apply]
-  lastCheckedAt: 2026-12-03
+  lastCheckedAt: 2026-12-30
+  lastCheckOutcome: unchanged
 levels:
   - S2
   - S3
@@ -91,21 +92,46 @@ studyOptions:
       teachingLanguage:
         result: pass
         confidence: assumed
-        assumption: The UK MPhil in Advanced Computer Science includes taught modules, a research project and compulsory written English training.
-        gap: The department names Gates applicants but does not explicitly confirm English for all teaching.
-        sources: [*acs]
-      fullFunding:
-        confidence: unknown
-        gap: >-
-          Cambridge estimates £15,525 for nine months in 2027–28 for one student, including £8,325 rent and utilities.
-          The £23,152 annual allowance for 2026–27 prorates to £17,364 for nine months, not a confirmed 2027–28 rate.
-          Check paid months, reductions, taxes, settling-in costs and course charges.
+        assumption: The MPhil’s official English-language course guide describes teaching and written assessment and includes Academic English core units. English instruction is inferred for this course only, not confirmed for every module or all Cambridge degrees.
+        gap: No explicit statement confirms the teaching language of every module. The booklet is for 2026–27; confirm the 2027–28 course and language before applying.
         sources:
-          - { url: *terms, checkedAt: 2026-11-14 }
-          - {
-              url: https://www.postgraduate.study.cam.ac.uk/finance/maintenance,
-              checkedAt: 2026-11-14,
-            }
+          - *acs
+          - url: https://www.postgraduate.study.cam.ac.uk/courses/directory/cscsmpacs/study
+            checkedAt: 2026-12-30
+            excerpt: It combines lectures, seminars and project work in various combinations tailored to the individual student. Students choose five modules from an extensive list of topics.
+          - url: https://www.cl.cam.ac.uk/admissions/postgraduate/acs_course_booklet_2026-27.pdf
+            checkedAt: 2026-12-30
+            excerpt: Taught modules are delivered in a range of styles
+      fullFunding:
+        confidence: assumed
+        result: pass
+        assumption: The Trust’s full-cost scholarship claim supports assumed coverage of this nine-month full-time MPhil. Costs remain unchecked; the published £23,152 rate is for 2026–27, not 2027–28. Salary or substantial other funding can reduce or remove maintenance.
+        gap: Confirm the 2027–28 maintenance rate, paid months, deductions, taxes, arrival costs and any course-specific charges. Bench fees and scientific equipment are excluded. A known uncovered cost or reduction cannot be overridden by the full-cost claim.
+        assessment:
+          basis: qualitative
+          method: provider-label
+          claim: A Gates Cambridge Scholarship covers the full cost of studying at Cambridge.
+          scope: One Gates award for the full-time nine-month MPhil in Advanced Computer Science under international-2027; not the part-time MRes + PhD or another award.
+          place: University of Cambridge, Cambridge, UK
+          period: 2027–28 MPhil; allowance example is 2026–27 and must not be rolled forward
+          limits: The published £23,152 for 12 months is the 2026–27 rate, pro rata for shorter courses; £17,364 for nine months is illustrative arithmetic only. Cambridge’s 2027–28 basic-living estimate is £15,525 for nine months, including £8,325 accommodation. These different-year figures prove no same-period surplus. The University Composition Fee, economy airfare at both ends and inbound visa/health surcharge are covered. Salary or substantial other funding can reduce or remove maintenance; bench fees and scientific equipment are excluded. Maintenance normally arrives in the first week of term. Up to £500 advance is conditional on having no other arrival funds and is deducted from the first term, not extra funding. Return airfare is not a binding departure duty.
+          uncheckedCosts: The applicable 2027–28 allowance, exact payment schedule, tax, settling-in costs, course-specific extras and any personal maintenance reduction remain unchecked.
+        sources:
+          - url: *terms
+            checkedAt: 2026-12-30
+            excerpt: A Gates Cambridge Scholarship covers the full cost of studying at Cambridge.
+          - url: *terms
+            checkedAt: 2026-12-30
+            excerpt: a maintenance allowance for a single student (£23,152 for 12 months at the 2026-27 rate; pro rata for courses shorter than 12 months)
+          - url: *terms
+            checkedAt: 2026-12-30
+            excerpt: Gates Cambridge does not cover bench fees or the costs of scientific equipment or similar academic resources.
+          - url: https://www.postgraduate.study.cam.ac.uk/finance/maintenance
+            checkedAt: 2026-12-30
+            excerpt: For 2027/28, we estimate that a full-time student without dependants will need around £20,700 per year, or £15,525 for nine months, to cover basic living costs.
+          - url: https://www.gatescambridge.org/current-scholars/
+            checkedAt: 2026-12-30
+            excerpt: your first term of maintenance allowance will be reduced by the amount of advance funding you receive.
           - *acs
   - id: international-phd-2027
     roundId: international-2027

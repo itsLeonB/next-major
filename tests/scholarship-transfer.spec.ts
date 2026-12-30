@@ -9,27 +9,25 @@ test.afterAll(async () => {
   await publish('restore');
 });
 
-test('application location cannot prove permanent residence for Invest Your Talent', async ({
-  page,
-}) => {
+test('IYT discloses permanent residence but keeps its funding gap excluded', async ({ page }) => {
   const search =
-    '/explore?type=scholarship&q=Invest&country=italy&applyFrom=indonesia&noPriorTies=true&likely=true';
+    '/explore?type=scholarship&q=Invest&degree=S2&country=italy&applyFrom=indonesia&noPriorTies=true&subject=Technology&teachingLanguage=English&noDeparture=true';
+  const award = page.getByRole('article', { name: 'Invest Your Talent in Italy', exact: true });
   await page.goto(search);
-  await expect(
-    page.getByRole('article', { name: 'Invest Your Talent in Italy', exact: true }),
-  ).toHaveCount(0);
-  await page.goto(search + '&detail=invest-your-talent-italy');
+  await expect(award).toHaveCount(0);
+  await page.goto(search + '&likely=true');
+  await expect(award).toContainText('permanently resident in Indonesia');
+  await expect(award).toContainText('do not prove your permanent residence');
+  await award.getByRole('button', { name: 'View details', exact: true }).click();
   const detail = page.getByRole('dialog');
-  await expect(detail).toContainText('Residence rules: unknown');
-  await expect(detail).toContainText(
-    'Indonesian applicants must be permanently resident in Indonesia.',
-  );
+  await expect(detail).toContainText('Residence rules: assumed');
+  await expect(detail).toContainText('Full Funding: unknown');
+  await expect(detail).toContainText('EUR 10,800');
+  await expect(detail).toContainText('Remaining months are unfunded');
   await expect(detail).not.toContainText('No legal residence required:');
-  await expect(
-    detail
-      .getByRole('link', { name: 'investyourtalentapplication.esteri.it · checked 2026-11-07' })
-      .first(),
-  ).toHaveAttribute('href', /CALL_IYT_ENGLISH_2026.pdf$/);
+  await page.keyboard.press('Escape');
+  await page.goto(search + '&likely=true&fullFunding=true');
+  await expect(award).toHaveCount(0);
 });
 
 for (const [program, name, subject] of [
@@ -512,10 +510,9 @@ test('the original search keeps real evidence, historical terms and application 
   await filters.click();
   await page.getByRole('checkbox', { name: 'Include Likely Matches' }).check();
   await page.getByRole('button', { name: 'Apply filters' }).click();
+  await page.getByRole('searchbox').fill('Global Korea Scholarship');
   await expect(gks).toContainText('Likely Match · 2026 terms');
   const erasmus = page.getByRole('article', { name: 'Erasmus Mundus Joint Masters', exact: true });
-  await expect(erasmus).toContainText('Likely Match');
-  await expect(erasmus).not.toContainText('2026 terms');
   await gks.getByRole('button', { name: 'View details' }).click();
   const detail = page.getByRole('region', { name: 'Likely Match' });
   await expect(detail).toContainText('Master of Science in Data Science');
@@ -537,6 +534,9 @@ test('the original search keeps real evidence, historical terms and application 
     'Check immigration rules, employment conditions and work rights separately.',
   );
   await page.keyboard.press('Escape');
+  await page.getByRole('searchbox').fill('Erasmus Mundus');
+  await expect(erasmus).toContainText('Likely Match');
+  await expect(erasmus).not.toContainText('2026 terms');
   await erasmus.getByRole('button', { name: 'View details' }).click();
   const current = page.getByRole('region', { name: 'Likely Match', exact: true });
   await expect(current).toContainText('EDISS EMJM 2027–29 offer');
@@ -547,7 +547,9 @@ test('the original search keeps real evidence, historical terms and application 
   await page.getByLabel('Apply from', { exact: true }).selectOption('japan');
   await apply.click();
   await expect(page).toHaveURL(/applyFrom=japan/);
+  await page.getByRole('searchbox').fill('Global Korea Scholarship');
   await expect(gks).toHaveCount(0);
+  await page.getByRole('searchbox').fill('Erasmus Mundus');
   await expect(erasmus).toContainText('Likely Match');
   await erasmus.getByRole('button', { name: 'View details' }).click();
   await expect(current).toContainText('Residence rules: confirmed');
@@ -561,8 +563,7 @@ test('the original search keeps real evidence, historical terms and application 
       'return home and work there for at least two years',
     ],
     ['chevening', 'Chevening Scholarship', 'return home for at least two years'],
-    ['invest-your-talent-italy', 'Invest Your Talent in Italy', 'Residence rules: unknown'],
-    ['eth-esop', 'ETH Excellence Scholarship & Opportunity Programme', 'Full Funding: unknown'],
+    ['invest-your-talent-italy', 'Invest Your Talent in Italy', 'Full Funding: unknown'],
     [
       'daad-all-disciplines',
       'Study Scholarships – Master Studies for All Academic Disciplines',
@@ -833,6 +834,92 @@ for (const width of [1440, 390]) {
       .filter({ has: page.getByRole('rowheader', { name: 'Match and assumptions', exact: true }) });
     await expect(conditions).toContainText('State Education Fund');
     await expect(conditions).toContainText('EUR 200');
+    await expect(
+      comparison.getByRole('button', { name: 'Save choices & continue', exact: true }),
+    ).toBeVisible();
+  });
+}
+
+for (const [query, name, course, limits] of [
+  [
+    'Gates',
+    'Gates Cambridge Scholarship',
+    '',
+    ['£23,152', '2026–27', '£15,525', '2027–28', 'in-person'],
+  ],
+  [
+    'SI+Scholarship',
+    'SI Scholarship for Global Professionals',
+    'jonkoping-university-msc-cybersecurity',
+    ['Råslätt', 'SEK 850', '3,000', 'DAC ODA'],
+  ],
+  [
+    'SI+Scholarship',
+    'SI Scholarship for Global Professionals',
+    'karlstad-university-msc-information-systems',
+    ['SEK 10,728', 'Karlstad', '3,000', 'DAC ODA'],
+  ],
+] as const) {
+  test(`European funding assumptions remain scoped before saving: ${query} ${course}`, async ({
+    page,
+  }) => {
+    const search =
+      '/explore?type=scholarship&q=' +
+      query +
+      '&degree=S2&country=region-europe&applyFrom=indonesia&noPriorTies=true&fullFunding=true&subject=Technology&teachingLanguage=English&noDeparture=true' +
+      (course ? '&degreeProgramId=' + course : '');
+    const award = page.getByRole('article', { name, exact: true });
+    await page.goto(search);
+    await expect(award).toHaveCount(0);
+    await page.goto(search + '&likely=true');
+    await expect(award).toContainText('Likely Match');
+    await expect(award).toContainText('Funding coverage is assumed; costs remain unchecked.');
+    await award.getByRole('button', { name: 'View details', exact: true }).click();
+    const detail = page.getByRole('dialog');
+    const match = detail.getByRole('region', { name: 'Likely Match', exact: true });
+    for (const limit of limits) await expect(match).toContainText(limit);
+    await expect(
+      detail.getByRole('button', { name: 'Save & start a plan', exact: true }),
+    ).toBeVisible();
+  });
+}
+
+for (const width of [1440, 390]) {
+  test(`ETH shows its qualitative funding limits before saving: ${width}`, async ({ page }) => {
+    await page.setViewportSize({ width, height: 900 });
+    const search =
+      '/explore?q=ETH+Excellence&degree=S2&country=region-europe&applyFrom=indonesia&noPriorTies=true&fullFunding=true&subject=Technology&teachingLanguage=English&noDeparture=true';
+    const award = page.getByRole('article', {
+      name: 'ETH Excellence Scholarship & Opportunity Programme',
+      exact: true,
+    });
+    await page.goto(search);
+    await expect(award).toHaveCount(0);
+    await page.goto(search + '&likely=true');
+    await expect(award).toContainText('Likely Match');
+    await expect(award).toContainText('Funding coverage is assumed; costs remain unchecked.');
+    await expect(award).toContainText('CHF 13,500');
+    await award.getByRole('button', { name: 'View details', exact: true }).click();
+    const detail = page.getByRole('dialog');
+    await expect(detail).toContainText('2024');
+    await expect(detail).toContainText('Swiss account');
+    await expect(
+      detail.getByRole('button', { name: 'Save & start a plan', exact: true }),
+    ).toBeVisible();
+    await page.keyboard.press('Escape');
+    await award.getByRole('checkbox').check();
+    await page.getByRole('searchbox').fill('Clarendon');
+    await page
+      .getByRole('article', { name: 'Clarendon Scholarships', exact: true })
+      .getByRole('checkbox')
+      .check();
+    await page.getByRole('button', { name: 'Compare (2)', exact: true }).click();
+    const comparison = page.getByRole('dialog');
+    const conditions = comparison
+      .getByRole('row')
+      .filter({ has: page.getByRole('rowheader', { name: 'Match and assumptions', exact: true }) });
+    await expect(conditions).toContainText('CHF 13,500');
+    await expect(conditions).toContainText('Funding coverage is assumed; costs remain unchecked.');
     await expect(
       comparison.getByRole('button', { name: 'Save choices & continue', exact: true }),
     ).toBeVisible();

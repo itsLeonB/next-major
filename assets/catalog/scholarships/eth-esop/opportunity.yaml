@@ -12,11 +12,12 @@ verification:
     - &faq https://ethz.ch/students/en/studies/financial/scholarships/excellencescholarship/faq.html
     - &directive https://ethz.ch/content/dam/ethz/common/docs/weisungssammlung/files-de/esop.pdf
   officialSourceUrls: *sources
-  lastCheckedAt: 2026-12-03
+  lastCheckedAt: 2026-12-30
+  lastCheckOutcome: unchanged
 levels:
   - S2
 logo: qs-eth-zurich.jpg
-funding: Tuition waiver and study/living-cost grant. CHF 13,500 per semester from autumn 2027, CHF 12,000 before that, for the regular three or four semesters. ETH describes full study and living costs; a same-period housing and living budget is missing. Travel, visa, health insurance and semester-fee coverage need checks.
+funding: Tuition waiver and study/living-cost grant. CHF 13,500 per semester from autumn 2027, CHF 12,000 before that, for the regular three or four semesters. ETH describes full study and living costs; this supports an assumed qualitative assessment, not a verified current budget. Costs and payment timing remain unchecked. Exchange and qualifying internships can suspend the grant.
 eligibleUniversities:
   - uni-eth-zurich
 eligibleUniversitiesComplete: false
@@ -170,6 +171,35 @@ sharedFindings:
       - { url: *award, checkedAt: 2026-11-16 }
       - { url: *faq, checkedAt: 2026-11-16 }
   fullFunding:
-    confidence: unknown
-    gap: ETH describes full study and living costs and a tuition waiver, but no same-period Zurich housing and ordinary-living budget supports a numeric comparison. Check semester fees, insurance, tax, travel and payment timing.
-    sources: *terms
+    confidence: assumed
+    result: pass
+    assumption: ETH says ESOP covers full study and living costs, with a tuition waiver and CHF 13,500 per semester from autumn 2027 for the regular three or four semesters. This Provider claim supports assumed coverage only; current costs remain unchecked.
+    gap: Confirm actual Zurich costs, insurance, taxes, separate semester fees, deposits, travel, visa and initial cash. Payments require semester enrolment and a personal Swiss account. Exchange and qualifying internships can suspend the grant; funding cannot move to another programme.
+    assessment:
+      basis: qualitative
+      method: provider-label
+      claim: The scholarship covers the full study and living costs during the Master’s degree course.
+      scope: Existing eligible ETH-entry master’s options only, excluding MAS, current master’s students and prior master’s holders; not separate EPFL admission or funding.
+      place: ETH Zurich, Switzerland
+      period: Autumn 2027 entry, regular three or four semesters; historical cost comparison only
+      limits: CHF 13,500 per semester from autumn 2027 gives CHF 40,500 for three semesters or CHF 54,000 for four; the earlier rate is CHF 12,000. ETH’s dated Group 2 annual estimate is CHF 28,100 including CHF 4,380 tuition, CHF 11,300 rent (Zurich-canton average 2024), CHF 7,200 meals, CHF 586 transport, CHF 1,320 insurance, CHF 1,680 individual expenses, CHF 1,000 materials, CHF 500 excursions and CHF 148 separate compulsory fees. Its CHF 24,000 ESOP figure uses the old rate. These are historical estimates, not verified 2027 costs. Insurance has an age/status limit. The tuition waiver does not waive every semester charge. No uninterrupted stipend during exchange or qualifying internships is promised.
+      uncheckedCosts: Current housing and availability, ordinary living costs, insurance, taxes, non-tuition fees, deposits, travel, visa, Swiss account setup and cash before the first payment remain unchecked.
+    sources:
+      - url: *award
+        checkedAt: 2026-12-30
+        excerpt: The scholarship covers the full study and living costs during the Master’s degree course.
+      - url: *award
+        checkedAt: 2026-12-30
+        excerpt: CHF 12'000 per semester, from HS27 onwards 13'500 CHF
+      - url: *award
+        checkedAt: 2026-12-30
+        excerpt: ESOP is awarded for the regular duration of the Master’s programme (three or four semesters). This also applies for the tuition fee waiver.
+      - url: https://ethz.ch/content/dam/ethz/main/education/finanzielles/files-en/cost-of-living.pdf
+        checkedAt: 2026-12-30
+        excerpt: Rent (room including heating, etc; canton of Zurich, average 2024)
+      - url: *faq
+        checkedAt: 2026-12-30
+        excerpt: The grant is paid out to your personal bank or post office account in Switzerland.
+      - url: *faq
+        checkedAt: 2026-12-30
+        excerpt: In programmes with a compulsory internship with a duration of at least 10 weeks, the grant will, as a rule, not be provided during this time.

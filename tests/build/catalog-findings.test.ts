@@ -1343,10 +1343,8 @@ test('Aalborg keeps 2026 terms and publishes only a conditional 2027 low-cost op
 test('residence restrictions never publish a pass from citizenship or application location', async () => {
   const { entries, version } = await Bun.file(join(output, 'v1/discovery.json')).json();
   for (const id of [
-    'invest-your-talent-italy',
     'australia-awards',
     'ares-international-training-scholarship',
-    'si-global-professionals',
     'knight-hennessy',
     'tokyo-global-partner',
   ]) {
@@ -1386,4 +1384,193 @@ test('residence restrictions never publish a pass from citizenship or applicatio
     confidence: 'confirmed',
     result: 'pass',
   });
+});
+
+test('ETH ESOP uses only a disclosed Provider funding assumption for existing ETH-entry options', async () => {
+  const { entries, version } = await Bun.file(join(output, 'v1/discovery.json')).json();
+  const { card } = await Bun.file(join(output, 'v1', version, 'eth-esop.json')).json();
+  const funding = card.catalog.sharedFindings.fullFunding;
+  expect(funding).toMatchObject({
+    confidence: 'assumed',
+    result: 'pass',
+    assessment: {
+      basis: 'qualitative',
+      method: 'provider-label',
+      place: 'ETH Zurich, Switzerland',
+    },
+  });
+  expect(funding.assessment.limits).toContain('CHF 13,500');
+  expect(funding.assessment.limits).toContain('CHF 12,000');
+  expect(funding.assessment.limits).toContain('2024');
+  expect(funding.assessment.uncheckedCosts).toContain('non-tuition fees');
+  expect(funding.sources[0]).toMatchObject({
+    checkedAt: '2026-12-30',
+    excerpt:
+      'The scholarship covers the full study and living costs during the Master’s degree course.',
+  });
+  expect(card.catalog.studyOptions).toHaveLength(6);
+  expect(
+    card.catalog.studyOptions.every((option: { roundId: string }) => option.roundId === '2027'),
+  ).toBe(true);
+  expect(
+    card.catalog.studyOptions.find(
+      (option: { id: string }) => option.id === 'cyber-security-eth-entry',
+    ).degreeProgramId,
+  ).toBe('eth-zurich-msc-cyber-security');
+  expect(card.catalog.rounds).toHaveLength(1);
+  const summaries = entries.find((entry: { id: string }) => entry.id === card.id).card
+    .catalogSummary.studyOptions;
+  for (const filters of [originalSearch, strictSearch]) {
+    expect(studyMatch(summaries, filters)).toMatchObject({
+      label: 'Likely Match',
+      findings: { fullFunding: funding },
+    });
+    expect(studyMatch(summaries, { ...filters, likely: false })).toBeUndefined();
+  }
+});
+
+test('Gates keeps the nine-month MPhil and different-year funding amounts only as Likely Matches', async () => {
+  const { entries, version } = await Bun.file(join(output, 'v1/discovery.json')).json();
+  const { card } = await Bun.file(join(output, 'v1', version, 'gates-cambridge.json')).json();
+  const option = card.catalog.studyOptions.find(
+    (option: { id: string }) => option.id === 'computer-science-2027',
+  );
+  expect(option.roundId).toBe('international-2027');
+  expect(card.catalog.rounds.map((round: { id: string }) => round.id).sort()).toEqual([
+    'international-2027',
+    'us-2027',
+  ]);
+  expect(option.findings.teachingLanguage.confidence).toBe('assumed');
+  expect(option.findings.teachingLanguage.sources[2].url).toContain('2026-27.pdf');
+  const funding = option.findings.fullFunding;
+  expect(funding).toMatchObject({
+    confidence: 'assumed',
+    result: 'pass',
+    assessment: { basis: 'qualitative', method: 'provider-label' },
+  });
+  for (const amount of ['£23,152', '2026–27', '£17,364', '£15,525', '2027–28', '£500'])
+    expect(funding.assessment.limits).toContain(amount);
+  expect(funding.assessment.limits).toContain('not extra funding');
+  expect(funding.gap).toContain('Bench fees');
+  expect(funding.sources[0]).toMatchObject({
+    checkedAt: '2026-12-30',
+    excerpt: 'A Gates Cambridge Scholarship covers the full cost of studying at Cambridge.',
+  });
+  expect(card.catalog.sharedFindings.attendance.gap).toContain('in-person');
+  const summaries = entries.find((entry: { id: string }) => entry.id === card.id).card
+    .catalogSummary.studyOptions;
+  for (const filters of [originalSearch, strictSearch]) {
+    expect(studyMatch(summaries, filters)).toMatchObject({
+      id: option.id,
+      label: 'Likely Match',
+      findings: { fullFunding: funding },
+    });
+    expect(studyMatch(summaries, { ...filters, likely: false })).toBeUndefined();
+  }
+});
+
+test('SI separates city budgets and preserves historical inputs, exact residence rules and unresolved cutoffs', async () => {
+  const { entries, version } = await Bun.file(join(output, 'v1/discovery.json')).json();
+  const { card } = await Bun.file(
+    join(output, 'v1', version, 'si-global-professionals.json'),
+  ).json();
+  expect(card.catalog.verification.lastVerifiedAt).toBe('2026-11-26');
+  expect(card.catalog.rounds.map((round: { id: string }) => round.id)).toEqual(['2027']);
+  const residence = card.catalog.sharedFindings.residence;
+  expect(residence).toMatchObject({ confidence: 'assumed', result: 'pass' });
+  for (const term of [
+    'two cumulative years',
+    'August 2027',
+    'EU/EEA',
+    'DAC ODA',
+    'do not prove',
+    '3,000',
+    '1–7 February',
+  ])
+    expect(residence.assumption).toContain(term);
+  expect(residence.rule).toContain('Moldovans');
+  expect(residence.rule).toContain('Ukrainians');
+  expect(residence.gap).toContain('HTTP 403');
+  const summaries = entries.find((entry: { id: string }) => entry.id === card.id).card
+    .catalogSummary.studyOptions;
+  for (const id of ['hj-mu107-2027', 'hj-mu110-2027', 'kau-80969-2027']) {
+    const option = card.catalog.studyOptions.find((option: { id: string }) => option.id === id);
+    const funding = option.findings.fullFunding;
+    expect(funding).toMatchObject({
+      confidence: 'assumed',
+      result: 'pass',
+      assessment: { basis: 'qualitative', method: 'inference' },
+    });
+    if (id === 'kau-80969-2027') {
+      expect(funding.assessment.place).toContain('Karlstad');
+      expect(funding.assessment.limits).toContain('SEK 10,728');
+      expect(funding.assessment.knownBudget).toMatchObject({
+        stipend: 288000,
+        housing: 117600,
+        livingExcludingHousing: 138144,
+        taxes: 0,
+        mandatoryFees: 0,
+      });
+      expect(funding.sources[0].checkedAt).toBe('2026-11-26');
+    } else {
+      expect(funding.assessment.place).toContain('Jönköping');
+      expect(funding.assessment.limits).toContain('SEK 4,000–5,600');
+      expect(funding.assessment.uncheckedCosts).toContain('SEK 850');
+      expect(funding.assessment.knownBudget).toBeUndefined();
+    }
+    const scoped = summaries.filter((item: { id: string }) => item.id === id);
+    for (const filters of [originalSearch, strictSearch]) {
+      expect(studyMatch(scoped, filters)).toMatchObject({
+        id,
+        label: 'Likely Match',
+        findings: { residence, fullFunding: funding },
+      });
+      expect(studyMatch(scoped, { ...filters, likely: false })).toBeUndefined();
+    }
+  }
+  const business = summaries.filter((item: { id: string }) => item.id === 'hj-mu114-2027');
+  expect(studyMatch(business, originalSearch)).toBeUndefined();
+  expect(studyMatch(business, { ...strictSearch, fullFunding: false })).toBeUndefined();
+});
+
+test('IYT preserves nine-month funding gaps and discloses permanent residence without claiming a Full Funding match', async () => {
+  const { entries, version } = await Bun.file(join(output, 'v1/discovery.json')).json();
+  const { card } = await Bun.file(
+    join(output, 'v1', version, 'invest-your-talent-italy.json'),
+  ).json();
+  expect(card.catalog.verification.lastVerifiedAt).toBe('2026-11-16');
+  expect(card.catalog.rounds.map((round: { id: string }) => round.id)).toEqual(['2026-27']);
+  const option = card.catalog.studyOptions[0];
+  expect(option).toMatchObject({ id: 'listed-technology-masters', pastTerms: { year: 2026 } });
+  expect(option.degreeProgramId).toBeUndefined();
+  expect(option.findings.fullFunding.confidence).toBe('unknown');
+  expect(option.findings.fullFunding.gap).toContain('EUR 10,800');
+  expect(option.findings.fullFunding.gap).toContain('Remaining months are unfunded');
+  expect(option.findings.fullFunding.sources[0].checkedAt).toBe('2026-12-30');
+  const residence = card.catalog.sharedFindings.residence;
+  expect(residence).toMatchObject({ confidence: 'assumed', result: 'pass' });
+  expect(residence.assumption).toContain('permanently resident in Indonesia');
+  expect(residence.assumption).toContain('do not prove');
+  expect(residence.sources[0].excerpt).toContain('permanently resident there');
+  expect(card.catalog.sharedFindings.noDeparture).toMatchObject({
+    confidence: 'assumed',
+    terms: 'checked-silence',
+  });
+  const summaries = entries.find((entry: { id: string }) => entry.id === card.id).card
+    .catalogSummary.studyOptions;
+  for (const filters of [originalSearch, strictSearch]) {
+    expect(studyMatch(summaries, filters)).toBeUndefined();
+    expect(studyMatch(summaries, { ...filters, likely: false })).toBeUndefined();
+    expect(studyMatch(summaries, { ...filters, fullFunding: false })).toMatchObject({
+      label: 'Likely Match',
+      findings: { residence },
+    });
+  }
+  expect(
+    studyMatch(summaries, {
+      ...strictSearch,
+      fullFunding: false,
+      degreeProgramId: 'eth-zurich-msc-computer-science',
+    }),
+  ).toBeUndefined();
 });
