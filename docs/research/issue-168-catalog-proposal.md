@@ -1,0 +1,34 @@
+# Check the four European funding outcomes
+
+For [#168](https://github.com/itsLeonB/next-major/issues/168), under [#160](https://github.com/itsLeonB/next-major/issues/160). Research date: 2026-12-30. Base: `65b46af69438bcba0c15560b609d103b56626bbc1fdb4c867455633b5a9f209c`. Read the linked reports for source excerpts, dates and failed checks. These proposals need human review; they do not change the live Catalog.
+
+## Review each outcome
+
+| Award                                           | Proposed outcome                                                                                                                                                                                                                                                                                        | Original query / stricter query                                                    |
+| ----------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------- |
+| [ETH ESOP](issue-168-eth.md)                    | Supported conditional funding from ETH’s full-study-and-living-cost claim. Preserve six existing ETH-entry options, exclusions, payment suspensions and separate EPFL admission. Keep the 2024-period cost estimate distinct from the autumn 2027 stipend.                                              | Likely Match / Likely Match; neither with Likely Matches off                       |
+| [Gates Cambridge](issue-168-gates.md)           | Supported conditional nine-month Advanced Computer Science MPhil. English instruction remains a course-specific inference. The full-cost label supports funding, not a verified budget. Keep the 2026–27 allowance separate from 2027–28 costs, reductions, excluded equipment and conditional advance. | Likely Match / Likely Match; neither with Likely Matches off                       |
+| [Invest Your Talent in Italy](issue-168-iyt.md) | Pending Full Funding. Preserve EUR 10,800 for nine months, uncovered costs, payment conditions, renewal and compulsory internship. Disclose permanent residence in Indonesia as a personal condition, not a fact inferred from Apply From.                                                              | Excluded / excluded with Full Funding; conditional broad match without that filter |
+| [SI Global Professionals](issue-168-si.md)      | Supported conditional Karlstad Information Systems and Jönköping Cybersecurity/Software Engineering options. Keep city costs separate, personal exclusions explicit and work-hour/date conflicts unresolved. Digital Business remains outside Technology and has no transferred funding assessment.     | Likely Match / Likely Match; neither with Likely Matches off                       |
+
+The original query includes the supplied destinations, S2, Apply From Indonesia, no Prior Foreign Ties, Full Funding and Likely Matches. It does not select English, Technology or no-departure. The stricter query adds those three conditions without changing the destination set. No fixed result count or current application window follows from either result.
+
+## Check evidence and preservation
+
+The four changed assets are `assets/catalog/scholarships/{eth-esop,gates-cambridge,invest-your-talent-italy,si-global-professionals}/opportunity.yaml`. Each changed finding cites its source URL, excerpt and check date. The linked award reports give field-level evidence and source periods. The [independent ETH/SI check](issue-168-verification.md) records direct-access and evidence limits.
+
+All four records update `lastCheckedAt` and use `lastCheckOutcome: unchanged`. They retain existing record status and successful verification dates. A research check does not verify every inherited fact. Existing Round, Route, Provider, Degree Program and Study Option IDs stay unchanged. No new Round, deadline, Provider or course relationship is required. The joint ETH/EPFL course still uses ETH entry only; the separate general MAECI award stays separate. No private Plan changes.
+
+The Catalog uses the existing qualitative assessment schema. ETH and Gates use `provider-label`; SI uses city-specific `inference`. All remain assumed, with unchecked-cost warnings. Known failures, unsupported findings and conflicts cannot become Confirmed Matches. A full-cost label cannot resolve unrelated eligibility or language gaps.
+
+Karlstad keeps its entire old numeric assessment under `assessment.knownBudget`, with its original source dates and amounts. The new qualitative layer states the current SEK 10,728 estimate and its limits. This uses the existing EPOS/Copenhagen preservation pattern instead of adding a second Study Option for the same course and Round. Historical zero tax/fee inputs remain visible as old assumptions, not verified current costs. Jönköping uses no invented numeric inputs; its Råslätt scenario retains the reported SEK 850 fee as unchecked because independent access did not confirm the exact passage. Neither city has a verified net surplus.
+
+SI’s new call check used indexed official text after direct requests returned HTTP 403. The old call verification date stays unchanged. The residence assumption lists exclusions and exceptions without claiming personal eligibility. It also requires leadership and 3,000 work hours before February 2027; it does not resolve the call/FAQ disagreement over 1–7 February. Existing Round date conflicts stay unchanged. No scholarship duty to depart means only a checked award-term assumption, not immigration or work permission.
+
+## Check published behavior
+
+`tests/build/catalog-findings.test.ts` checks one evidence/outcome per award against generated discovery and detail assets. It tests original and stricter queries, confirmed-only exclusion, preserved terms, separate SI cities and the unsupported business option. Existing funding validation tests retain failure/conflict precedence.
+
+`tests/scholarship-transfer.spec.ts` checks all four outcomes in public Explore. ETH has mobile, desktop and comparison checks before Save. Gates and both SI cities show scoped limits in details. IYT shows its residence condition but stays outside Full Funding results. The existing GKS/Erasmus check searches by name so pagination cannot hide an unaffected result.
+
+Generate the existing Catalog review from the exact committed base and head. Keep `report.md`, `report.json` and `raw.diff` outside the repository. Record final check results and artifact paths in the review handoff, not as changing research facts. No merge or deployment approval is implied.

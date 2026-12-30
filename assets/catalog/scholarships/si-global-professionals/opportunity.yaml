@@ -19,7 +19,8 @@ verification:
     - &software https://ju.se/en/education/our-programmes/masters-programmes/software-engineering-for-ai-master-tasef?id=6fecaf37-bb08-11f0-953d-cdfbd18d49f3
     - &business https://ju.se/en/education/our-programmes/masters-programmes/master-in-digital-business-and-ai-management--jamid?id=a585918e-c6c0-11f0-a255-650837bd40cf
   officialSourceUrls: *official
-  lastCheckedAt: 2026-12-03
+  lastCheckedAt: 2026-12-30
+  lastCheckOutcome: unchanged
   lastVerifiedAt: 2026-11-26
 levels:
   - S2
@@ -86,10 +87,16 @@ sharedFindings:
     confidence: confirmed
     sources: [{ url: *call, checkedAt: 2026-11-26 }]
   residence:
-    confidence: unknown
-    rule: Applicants need not reside in their citizenship country when applying. The call's exclusions for Swedish residence, permits, university study and specified citizenships still apply.
-    sources: [{ url: *call, checkedAt: 2026-11-26 }]
-    gap: The search does not establish the applicant's legal residence or residence history. Application location and Indonesian citizenship do not prove this condition.
+    confidence: assumed
+    result: pass
+    rule: Applicants need not live in their citizenship country. Exclusions cover at least two cumulative years in Sweden before August 2027; current Swedish university enrolment or a Swedish university degree; prior SI scholarship recipients; Swedish or EU/EEA citizenship; Swedish permanent residence; temporary work/residence permits based on work or family ties; and dual citizenship of a non-DAC-ODA country. The call retains exceptions for Ukrainians under temporary protection in Sweden and Moldovans with Romanian dual citizenship applying as Moldovan citizens.
+    assumption: You have spent less than two cumulative years in Sweden before August 2027, have no current Swedish university enrolment or Swedish university degree, no prior SI scholarship, no Swedish or EU/EEA citizenship, no Swedish permanent residence or temporary work/family-based permit, and no dual citizenship of a country outside the DAC ODA list. Indonesian citizenship and Apply From Indonesia do not prove your history or legal status. The stated Ukrainian and Moldovan exceptions do not establish eligibility for an Indonesian applicant. You also meet the leadership rule and have 3,000 documented work hours from at most three employers before February 2027; do not rely on the disputed 1–7 February interval.
+    sources:
+      - { url: *call, checkedAt: 2026-11-26 }
+      - url: *call
+        checkedAt: 2026-12-30
+        excerpt: have already resided in Sweden for cumulatively two years or more, prior to the scholarship period (starting August 2027)
+    gap: Confirm your personal history, permits and all citizenships against the full call and signed terms. Direct SI fetches returned HTTP 403; the new check used indexed official text, not direct-page re-verification. A known exclusion cannot pass. Indonesian applicants still need leadership and 3,000 work hours from at most three employers; the call says before February 2027 while the FAQ says before 8 February. Do not rely on hours in that disputed interval.
   attendance:
     result: pass
     confidence: assumed
@@ -138,9 +145,34 @@ studyOptions:
       studyMode:
         { result: pass, confidence: confirmed, sources: [{ url: *cyber, checkedAt: 2026-11-26 }] }
       fullFunding: &juFunding
-        confidence: unknown
-        gap: Full tuition and SEK 12,000 monthly are supported, but no matching Jönköping housing and ordinary-living budget establishes Full Funding for these courses. Karlstad's budget does not prove Jönköping costs. Insurance, application fees, taxes and the paid study period need checks; no award combinations are assessed.
-        sources: [{ url: *call, checkedAt: 2026-11-26 }, { url: *ju, checkedAt: 2026-11-26 }]
+        confidence: assumed
+        result: pass
+        assumption: Full tuition and SEK 12,000 monthly for the awarded two-year course can cover the separately sourced Jönköping Råslätt housing scenario and listed ordinary costs. This is a conditional low-cost estimate; costs remain unchecked, not guaranteed coverage.
+        gap: Confirm 24 paid months, actual housing and payment timing, taxes, insurance and fees. SI excludes insurance, University Admissions fees and family support. The reported SEK 850 housing fee still needs an exact accessible source passage. Housing requires a valid application and timely arrival; the stipend cannot guarantee a room.
+        assessment:
+          basis: qualitative
+          method: inference
+          claim: SEK 288,000 over 24 months can cover the dated Jönköping Råslätt scenario, before unknown extra costs.
+          scope: SI-funded Jönköping Cybersecurity or Software Engineering for AI, 120 credits over two years; no other award or employment income.
+          place: Jönköping University, Råslätt housing scenario, Sweden
+          period: Autumn 2027 two-year course compared with JU estimates checked in December 2026; not guaranteed 2027–29 prices
+          limits: Full tuition is separately covered; each linked Technology course lists SEK 340,000. SEK 12,000 times 24 is SEK 288,000. Råslätt rent is SEK 4,000–5,600 monthly including electricity, water and internet. Other JU listed items total SEK 5,760 (food 2,400, phone 250, bus 610, laundry/hygiene 500 and other expenses 2,000); the phone item may overlap included internet, so retain the full estimate conservatively. Total costs are SEK 234,240–272,640 over 24 months, leaving SEK 15,360–53,760 before insurance, taxes, fees and price changes. The general JU rent estimate is higher at SEK 5,000–8,500; this assessment requires the separately sourced Råslätt scenario. The reported SEK 850 housing fee is not treated as zero; its exact passage was inaccessible in the independent check. No Karlstad cost is used and no net surplus is verified.
+          uncheckedCosts: Insurance, University Admissions fee, reported SEK 850 housing fee, taxes, deposits, actual housing availability, future prices and cash before payments remain unchecked.
+        sources:
+          - { url: *call, checkedAt: 2026-11-26 }
+          - { url: *ju, checkedAt: 2026-11-26 }
+          - url: https://ju.se/en/education/after-admission/living-costs
+            checkedAt: 2026-12-30
+            excerpt: 'Accommodation: 5,000–8,500 SEK depending on location, size, etc.'
+          - url: https://ju.se/en/education/after-admission/living-costs
+            checkedAt: 2026-12-30
+            excerpt: 'Food: 2,400 SEK'
+          - url: https://ju.se/en/education/after-admission/living-costs
+            checkedAt: 2026-12-30
+            excerpt: 'Phone: 250 SEK'
+          - url: https://ju.se/en/education/accomodation-and-arrival/housing-options/apartment/raslatt
+            checkedAt: 2026-12-30
+            excerpt: Monthly rent SEK 4000-5600 / person
   - id: hj-mu114-2027
     roundId: '2027'
     degreeProgramId: jonkoping-university-msc-digital-business-and-ai-management
@@ -161,7 +193,10 @@ studyOptions:
           confidence: confirmed,
           sources: [{ url: *business, checkedAt: 2026-11-26 }],
         }
-      fullFunding: *juFunding
+      fullFunding:
+        confidence: unknown
+        gap: This Business Administration option has no separately assessed course funding period or Technology scope. Do not borrow a Technology option’s assessment.
+        sources: [{ url: *business, checkedAt: 2026-11-26 }]
   - id: hj-mu110-2027
     roundId: '2027'
     degreeProgramId: jonkoping-university-msc-software-engineering-for-ai
@@ -217,23 +252,33 @@ studyOptions:
       fullFunding:
         result: pass
         confidence: assumed
-        assumption: For the 120-credit two-year Information Systems course, full tuition plus 24 monthly SEK 12,000 payments exceeds 24 months of Karlstad's closest saved student budget. Rent is included once, not added to the total again.
-        gap: The budget is a 2026 average, not a 2027–29 guarantee. Confirm paid months, housing availability, inflation, stipend taxes, insurance and required study fees. The application fee and family costs are not funded. Coverage of the shorter one-year exit is unconfirmed.
+        assumption: For the 120-credit Information Systems course, full tuition and 24 monthly SEK 12,000 payments can cover Karlstad’s dated university budget. Funding coverage is assumed; current costs remain unchecked. No Jönköping costs or other awards are used.
+        gap: Confirm paid months, actual housing, inflation, taxes, insurance and fees. SI excludes insurance, University Admissions fees and family costs. The shorter one-year exit remains unassessed; zero tax and fee inputs below belong only to the retained historical scenario, not verified current costs.
         sources:
           [
             { url: *call, checkedAt: 2026-11-26 },
             { url: *budget, checkedAt: 2026-11-26 },
             { url: *information, checkedAt: 2026-11-26 },
+            { url: *budget, checkedAt: 2026-12-30, excerpt: 'Total: SEK 10,728' },
           ]
         assessment:
+          basis: qualitative
+          method: inference
+          claim: The two-year SI award can cover the dated Karlstad university estimate, subject to actual costs and deductions.
+          scope: Karlstad Information Systems, 120-credit two-year course only; not the one-year exit, Jönköping or family costs.
           place: Karlstad University, Karlstad, Sweden
-          period: Two-year 120-credit course starting autumn 2027; 24-month estimate using 2026 costs
-          currency: SEK
-          stipend: 288000
-          tuition: 290000
-          tuitionWaiver: 290000
-          housing: 117600
-          livingExcludingHousing: 138144
-          taxes: 0
-          mandatoryFees: 0
-          limits: Assumes 24 paid months and no stipend deductions or extra required study fees. Housing is SEK 4,900 and other costs SEK 5,756 monthly; the SEK 10,656 total already includes rent. Insurance is not provided by SI and its net extra cost is unknown. Application fees are excluded, not assumed paid by the award. Do not extend this estimate to Jönköping, family members or the one-year exit.
+          period: Autumn 2027 two-year course compared with dated Karlstad estimates; not guaranteed 2027–29 prices
+          limits: The current university estimate is SEK 10,728 monthly, including SEK 4,900 housing and SEK 5,828 other costs (food 2,788, travel 650, phone/internet 400, miscellaneous 1,990). SEK 257,472 over 24 months leaves SEK 30,528 from SEK 288,000 before unknown insurance, taxes, fees, inflation and cash timing. Tuition SEK 290,000 is separately covered. Retain the original SEK 10,656 monthly scenario below and its 2026 source dates; its zero tax/fee inputs were assumptions, not current evidence of zero costs. No net surplus is verified.
+          uncheckedCosts: Insurance, University Admissions fees, taxes, other required fees, deposits, housing availability, future prices, payment timing and any costs beyond the award period remain unchecked.
+          knownBudget:
+            place: Karlstad University, Karlstad, Sweden
+            period: Two-year 120-credit course starting autumn 2027; 24-month estimate using 2026 costs
+            currency: SEK
+            stipend: 288000
+            tuition: 290000
+            tuitionWaiver: 290000
+            housing: 117600
+            livingExcludingHousing: 138144
+            taxes: 0
+            mandatoryFees: 0
+            limits: Assumes 24 paid months and no stipend deductions or extra required study fees. Housing is SEK 4,900 and other costs SEK 5,756 monthly; the SEK 10,656 total already includes rent. Insurance is not provided by SI and its net extra cost is unknown. Application fees are excluded, not assumed paid by the award. Do not extend this estimate to Jönköping, family members or the one-year exit.

@@ -19,7 +19,8 @@ verification:
     - &regulations https://investyourtalentapplication.esteri.it/sitoiyt/en/pdf/Regulations_of_the_IYT_Scholaship.pdf
     - &faq https://investyourtalentapplication.esteri.it/sitoiyt/EN/frequently-asked-questions
   officialSourceUrls: *official
-  lastCheckedAt: 2026-11-16
+  lastCheckedAt: 2026-12-30
+  lastCheckOutcome: unchanged
   lastVerifiedAt: 2026-11-16
 sharedFindings:
   degreeLevel: &degree
@@ -38,10 +39,18 @@ sharedFindings:
     rule: Indonesian citizens permanently resident in Indonesia qualify without prior foreign ties. Current Italian university students and holders of Italian degrees are excluded.
     sources: *rules
   residence:
-    confidence: unknown
-    rule: Indonesian applicants must be permanently resident in Indonesia. Being physically in Indonesia alone does not prove permanent residence; this option does not establish eligibility for Indonesian permanent residents of another country.
-    sources: *rules
-    gap: The search does not establish the applicant's legal residence or residence history. Application location and Indonesian citizenship do not prove this condition.
+    confidence: assumed
+    result: pass
+    rule: Indonesian applicants must be permanently resident in Indonesia. Current Italian university students and holders of Italian university degrees are excluded.
+    assumption: You are permanently resident in Indonesia and are neither enrolled at an Italian university nor the holder of an Italian university degree. Indonesian citizenship and Apply From Indonesia do not prove your permanent residence or study history.
+    sources:
+      - url: https://investyourtalent.esteri.it/SitoIYT/EN/pdf/CALL_IYT_ENGLISH_2026.pdf
+        checkedAt: 2026-12-30
+        excerpt: The scholarships offered through the Program are reserved for citizens of the following countries who are permanently resident there
+      - url: https://investyourtalent.esteri.it/SitoIYT/EN/pdf/CALL_IYT_ENGLISH_2026.pdf
+        checkedAt: 2026-12-30
+        excerpt: Current students enrolled in Italian universities and students who have obtained a degree at an Italian university are not eligible.
+    gap: Confirm your permanent residence and study history. A known failure cannot satisfy this condition.
   attendance:
     result: pass
     confidence: assumed
@@ -84,5 +93,17 @@ studyOptions:
       teachingLanguage: *technology
       fullFunding:
         confidence: unknown
-        gap: The EUR 10,800 stipend and tuition exemption do not establish Full Funding. No same-place budget covers housing, living costs, regional tax, stamp duty and required insurance. Nine funded months do not cover every month of a two-year degree. Payments begin after arrival and enrolment; renewal is conditional.
-        sources: *rules
+        gap: The EUR 10,800 stipend for nine months from October 2026 and tuition exemption do not establish Full Funding. No same-place budget covers housing, living costs, regional tax, stamp duty and required insurance. The call excludes accommodation and travel; no supported shortfall amount is known. Payments of EUR 4,800, EUR 3,000 and EUR 3,000 depend on arrival, enrolment and progress; the first is due in December/January. Remaining months are unfunded. Renewal requires 30 credits by 20 July 2027, Italian-course attendance and internship paperwork, not guaranteed support for a whole degree.
+        sources:
+          - url: https://investyourtalent.esteri.it/SitoIYT/EN/pdf/CALL_IYT_ENGLISH_2026.pdf
+            checkedAt: 2026-12-30
+            excerpt: The winner of an IYT scholarship will receive an annual scholarship of €10,800
+          - url: https://investyourtalent.esteri.it/SitoIYT/EN/pdf/CALL_IYT_ENGLISH_2026.pdf
+            checkedAt: 2026-12-30
+            excerpt: Scholarships have a duration of 9 (nine) months and are effective from 1st October 2026.
+          - url: https://investyourtalent.esteri.it/SitoIYT/EN/pdf/CALL_IYT_ENGLISH_2026.pdf
+            checkedAt: 2026-12-30
+            excerpt: The scholarship does not cover travel expenses and does not include accommodation.
+          - url: https://investyourtalent.esteri.it/SitoIYT/EN/pdf/CALL_IYT_ENGLISH_2026.pdf
+            checkedAt: 2026-12-30
+            excerpt: Winners of scholarships offered by the IYT programme are exempt from paying enrolment fees and university contributions, except for the following amounts
