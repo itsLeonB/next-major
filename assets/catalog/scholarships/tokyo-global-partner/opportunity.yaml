@@ -51,12 +51,11 @@ studyOptions:
         sources: [{ url: *site, checkedAt: 2026-12-08 }]
       teachingLanguage:
         confidence: unknown
-        gap: No full English-taught degree is verified for this option. The Systems Design FAQ says master's classes are mostly in Japanese; an English application or language threshold does not prove English teaching.
+        gap: TMU says regular Systems Design students may obtain degrees in English depending on the laboratory/supervisor. No source verifies all required master's credits and supervision in English for this Tokyo GP intake. The school FAQ says master's classes are mostly in Japanese; this does not exclude every lab-dependent English option.
         sources:
-          - {
-              url: https://www.tmu.ac.jp/english/education/english-taught_degree_programs.html,
-              checkedAt: 2026-12-08,
-            }
+          - url: https://www.tmu.ac.jp/english/education/english-taught_degree_programs.html
+            checkedAt: 2026-12-30
+            excerpt: there are other fields of study where students are actively accepted as regular students to obtain degrees in English depending on the laboratory/supervisor.
           - url: https://www.sd.tmu.ac.jp/english/admissions/postgraduate.html
             checkedAt: 2026-12-30
             excerpt: Classes of Master’s program at TMU are mostly in Japanese so you may require Japanese language skills.

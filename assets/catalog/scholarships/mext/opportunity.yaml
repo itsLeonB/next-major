@@ -12,7 +12,11 @@ verification:
   sourceUrls:
     - https://www.studyinjapan.go.jp/en/planning/scholarships/mext-scholarships/
     - &embassy https://www.id.emb-japan.go.jp/itpr_id/sch_rs.html
-  officialSourceUrls: [*embassy]
+    - &general https://www.studyinjapan.go.jp/en/_mt/2026/04/01-2027_Research_Guidelines_E.pdf
+    - &kyoto https://www.kyoto-u.ac.jp/en/education-campus/procedures/scholarships/mext
+    - &costs https://www.kyoto-u.ac.jp/sites/default/files/inline-files/5%20Support%E3%83%BBLiving%20Expenses%20and%20Houseing-dcb41582988f68c06a32adfb50a26486.pdf
+    - &obaku https://kuiso.oc.kyoto-u.ac.jp/en/housing/obaku/
+  officialSourceUrls: [*embassy, *general, *kyoto, *costs, *obaku]
   lastCheckOutcome: failed
   lastCheckedAt: 2026-12-30
   lastVerifiedAt: 2026-12-03
@@ -21,7 +25,8 @@ levels:
   - S2
   - S3
 logo: mext.png
-funding: Tuition, living allowance, and travel according to the award category
+funding: Tuition, living allowance, and travel according to the award category. The Kyoto-only cost scenario assumes regular master's living coverage; it does not establish course selection access, arrival cash or an all-Japan budget.
+eligibleUniversities: [uni-kyoto-university]
 eligibleUniversitiesComplete: false
 applicationMethod: nomination
 studyOptions:
@@ -37,12 +42,12 @@ studyOptions:
         confidence: confirmed
         sources: [{ url: *embassy, checkedAt: 2026-08-29 }]
       destinationCountry: *embassyFinding
-      nationality:
+      nationality: &embassyNationality
         countries: [indonesia]
         result: pass
         confidence: confirmed
         sources: [{ url: *embassy, checkedAt: 2026-08-29 }]
-      residence:
+      residence: &embassyResidence
         result: pass
         confidence: confirmed
         rule: The Indonesia embassy Research Students route requires no prior legal residence in Japan. Its Indonesian examinations and Jakarta interview remain physical attendance requirements.
@@ -57,20 +62,20 @@ studyOptions:
             }
           - { name: Interview at the Japanese Embassy in Jakarta, presence: [indonesia] }
         sources: [{ url: *embassy, checkedAt: 2026-08-29 }]
-      noPriorTies:
+      noPriorTies: &embassyTies
         result: pass
         confidence: confirmed
         rule: The Indonesian embassy route requires no prior citizenship, residence or degree outside Indonesia.
         sources: [{ url: *embassy, checkedAt: 2026-08-29 }]
       fullFunding:
         confidence: unknown
-        gap: The 2027 general terms state waived tuition and JPY 144,000 monthly for regular master's study, not the JPY 143,000 non-degree preparation rate. No same-place housing and ordinary-living assessment was established. Housing availability, initial costs and payment timing remain unchecked; benefits alone do not establish Full Funding.
+        gap: The 2027 general terms state waived tuition and JPY 144,000 monthly for regular master's study, not the JPY 143,000 non-degree preparation rate. No award-wide housing and living assessment is established; the separate Kyoto option has a local qualitative assessment. Housing availability, initial costs and payment timing remain unchecked; benefits alone do not establish Full Funding.
         sources:
           - { url: *embassy, checkedAt: 2026-08-29 }
-          - url: &general https://www.studyinjapan.go.jp/en/_mt/2026/04/01-2027_Research_Guidelines_E.pdf
+          - url: *general
             checkedAt: 2026-12-30
             excerpt: 'Regular students enrolled in master’s or professional degree courses: 144,000 yen per month'
-      noDeparture:
+      noDeparture: &departure
         confidence: assumed
         result: pass
         terms: checked-silence
@@ -88,3 +93,51 @@ studyOptions:
         confidence: unknown
         gap: The applicant must pursue their previous field or a related field. No named technology course is linked by this embassy call.
         sources: [{ url: *embassy, checkedAt: 2026-08-29 }]
+  - id: kyoto-masters-cost-scenario-2027
+    degreeLevel: S2
+    destinationCountry: japan
+    roundId: research-students-2027
+    routeId: indonesia-embassy
+    sourceUrl: *kyoto
+    findings:
+      degreeLevel: *embassyFinding
+      destinationCountry: *embassyFinding
+      nationality: *embassyNationality
+      residence: *embassyResidence
+      noPriorTies: *embassyTies
+      noDeparture: *departure
+      attendance:
+        confidence: unknown
+        gap: The Indonesian embassy screening remains in Indonesia, but Kyoto also requires a graduate-school entrance examination. No programme-specific selection path from Indonesia is verified for this cost scenario. The MCI course lead specifies an examination at Kyoto; its English teaching does not resolve application access.
+        sources:
+          - url: *kyoto
+            checkedAt: 2026-12-30
+            excerpt: In particular, those wishing to enroll in a master's, doctoral, or professional-degree program are required to pass the entrance exam carried out by the graduate school concerned.
+      fullFunding:
+        confidence: assumed
+        result: pass
+        assumption: For one regular master's student at Kyoto University, assume the MEXT tuition waiver and JPY 144,000 monthly apply throughout the standard funded course, and suitable housing and ordinary living remain near the cited Kyoto/Osaka regional average. Affordable private housing is an alternative to limited university rooms. No non-degree preparation, extension or second award is added.
+        gap: The regional living average uses 2021–2022 data, not a verified current personal budget. Room access, campus fit, actual deductions, current prices and initial cash remain unchecked. Advance lease costs and travel charges can require personal funds before the first payment; no 2027 first-payment date is established. This funding assessment does not resolve course eligibility or selection access.
+        sources:
+          - url: *general
+            checkedAt: 2026-12-30
+            excerpt: 'Regular students enrolled in master’s or professional degree courses: 144,000 yen per month'
+          - url: *costs
+            checkedAt: 2026-12-30
+            excerpt: the average living expenses for international students in the Kyoto and Osaka area are 93,000 JPY per month (excluding academic fees)
+          - url: *obaku
+            checkedAt: 2026-12-30
+            excerpt: Admission fee will be charged ￥11,000 at the beginning of the tenancy together with the rent for the first month.
+          - url: https://kuiso.oc.kyoto-u.ac.jp/en/housing/movein_application/
+            checkedAt: 2026-12-30
+          - url: https://u.kyoto-u.jp/4yokz
+            checkedAt: 2026-12-30
+        assessment:
+          basis: qualitative
+          method: inference
+          claim: The 2027 regular master's stipend is JPY 144,000 monthly with university fees waived; Kyoto cites a JASSO regional living average of JPY 93,000 excluding academic fees and offers affordable dorm/private housing examples.
+          scope: MEXT alone for a single regular master's student at Kyoto University under the Indonesian embassy Route. This is not an all-Japan assessment or a verified MCI admission option.
+          place: Kyoto University, Kyoto/Osaka regional cost reference
+          period: Standard regular master's funding period under 2027 terms; no preparation period or extension included
+          limits: The historical 2021–2022 regional average includes ordinary living and housing; JPY 144,000 minus JPY 93,000 is JPY 51,000, not a guaranteed modern surplus. Do not add rent again to that total. Kyoto's published private examples are JPY 25,000–30,000 monthly with shared kitchen/toilet or upwards of JPY 45,000 with private facilities. Ohbaku's new-student rate from October 2026 is JPY 14,500 monthly plus JPY 11,000 admission; rooms are limited and may require lottery selection. Ohbaku is at Uji, so commute suitability is unverified. Private deposit/key money can total two or three months' rent, with other charges extra. The scholarship amount can change by fiscal year and extended absence can suspend payments.
+          uncheckedCosts: Updated regional living prices, actual room/lease and campus transport, deductions, commission, insurance, guarantor, furnishings, deposits, application-related charges, applicant-paid airport and domestic travel charges, exact paid months and arrival cash before the first stipend. Unknown amounts are not zero.
