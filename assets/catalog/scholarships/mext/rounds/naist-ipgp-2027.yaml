@@ -1,0 +1,63 @@
+name: NAIST Information Science IPGP 2027 entry
+officialExistenceSources:
+  - &call https://www.naist.jp/en/international_students/prospective_students/financial_support/mext_international_priority_graduate_programs.html
+verification: &verified
+  status: confirmed
+  sourceUrls: &sources
+    - *call
+    - https://www.naist.jp/en/international_students/prospective_students/admission_information/file/2027_Master%27s_course.pdf
+  officialSourceUrls: *sources
+  lastCheckOutcome: verified
+  lastCheckedAt: 2026-12-30
+  lastVerifiedAt: 2026-12-30
+applicationWindow:
+  opens: 2026-10-14
+  closes: 2026-11-13
+studyIntake: 2027-10-01
+eligibility: >-
+  Four master's scholarship places in the Division of Information Science.
+  Applicants need nationality of a country with diplomatic relations with Japan,
+  must come to Japan to enter NAIST, and must have been born after 2 April 1992.
+  A 16-year school curriculum completed by 30 September 2027 or the stated NAIST
+  equivalence screening can qualify. The call requires GPA 2.30 or higher and
+  English CEFR B2 or the stated English-medium degree alternative. Supervisor
+  acceptance, academic selection and final MEXT approval are separate conditions.
+funding: >-
+  JPY 144,000 monthly for the master's period October 2027–September 2029,
+  tuition and entrance-fee exemption, and limited inbound/return airfare.
+  Amounts depend on the annual budget. The general entrance guide charges
+  JPY 30,000 for examination and exempts existing MEXT scholars; whether that
+  exemption applies before an IPGP nominee becomes a grantee remains unchecked.
+  Housing, other costs and first-payment cash are not guaranteed.
+documents:
+  - MEXT application form and field of study/research plan
+  - Dean-level recommendation addressed to NAIST's President
+  - Citizenship proof, photo, academic transcript and graduation certificate
+  - Language evidence and evaluation report
+  - Prospective NAIST supervisor's letter of acceptance and thesis/research abstract
+selectionProcess: >-
+  Email documents to one prospective Information Science supervisor, with the
+  required committee copy. IPGP screens documents and may interview by internet/email.
+  Preselected candidates then apply for the NAIST entrance examination. The call
+  links the general master's guide and gives 10 March 2027; that guide lists this
+  examination as online. Confirm the individual IPGP exam instructions and voucher.
+  A separate partner-university special-recommendation screening is optional and
+  is not the basis of this option. MEXT makes the formal final award decision.
+routes:
+  - id: naist-ipgp
+    name: NAIST Information Science university recommendation
+    requirements: >-
+      Apply through the named NAIST IPGP supervisor/committee process, not the
+      Indonesian embassy. The ordinary entrance-exam path in the linked guide does
+      not require graduation from a NAIST partner university. The optional special
+      recommendation path has its own partner-institution conditions and is not
+      combined with the ordinary path. Initial IPGP applications are closed; the
+      later entrance-exam application window is only for preselected candidates.
+    verification: *verified
+    opens: 2026-10-14
+    deadline: 2026-11-13
+    milestones:
+      - { name: Preliminary screening result notification, date: 2026-12-25 }
+      - name: Entrance examination application for preselected master's candidates
+        period: { start: 2027-02-08, end: 2027-02-10 }
+      - { name: Master's entrance examination, date: 2027-03-10 }

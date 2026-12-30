@@ -12,7 +12,8 @@ verification:
     - &general https://www.ic.tmu.ac.jp/tokyogp/en/file/application_guidelines.pdf?260715=
     - &school https://www.sd.tmu.ac.jp/assets/files/download/nyushi/2027-4gp/01-2_Tokyo_Global_Partner_Scholarship_Program_en_2027_4.pdf
   officialSourceUrls: *urls
-  lastCheckedAt: 2026-12-08
+  lastCheckOutcome: unchanged
+  lastCheckedAt: 2026-12-30
   lastVerifiedAt: 2026-12-08
 levels: [S2, S3]
 funding: Examination, admission and tuition fees waived. JPY 150,000 monthly for up to two consecutive years for a master's or three for a doctorate. Conditional economy flights exclude local transfers. Students pay rent and meals.
@@ -41,46 +42,58 @@ studyOptions:
       sources: &rules
         - { url: *school, checkedAt: 2026-12-08 }
         - { url: *general, checkedAt: 2026-12-08 }
-    findings: &terms
+    findings:
       degreeLevel: &confirmed { result: pass, confidence: confirmed, sources: *rules }
       destinationCountry: *confirmed
-      subject:
+      subject: &subject
         confidence: unknown
         gap: TMU lists Computer Science in Systems Design but does not confirm individual fields by degree and intake.
         sources: [{ url: *site, checkedAt: 2026-12-08 }]
       teachingLanguage:
         confidence: unknown
-        gap: Confirm a funded laboratory that offers the full degree in English.
+        gap: TMU says regular Systems Design students may obtain degrees in English depending on the laboratory/supervisor. No source verifies all required master's credits and supervision in English for this Tokyo GP intake. The school FAQ says master's classes are mostly in Japanese; this does not exclude every lab-dependent English option.
         sources:
-          [
-            {
-              url: https://www.tmu.ac.jp/english/education/english-taught_degree_programs.html,
-              checkedAt: 2026-12-08,
-            },
-          ]
-      nationality: { countries: [indonesia], result: pass, confidence: confirmed, sources: *rules }
-      residence:
+          - url: https://www.tmu.ac.jp/english/education/english-taught_degree_programs.html
+            checkedAt: 2026-12-30
+            excerpt: there are other fields of study where students are actively accepted as regular students to obtain degrees in English depending on the laboratory/supervisor.
+          - url: https://www.sd.tmu.ac.jp/english/admissions/postgraduate.html
+            checkedAt: 2026-12-30
+            excerpt: Classes of Master’s program at TMU are mostly in Japanese so you may require Japanese language skills.
+      nationality:
+        &nationality {
+          countries: [indonesia],
+          result: pass,
+          confidence: confirmed,
+          sources: *rules,
+        }
+      residence: &residence
         confidence: unknown
-        rule: An Indonesian institution can qualify. Japanese citizenship and permanent residence exclude applicants. Student status applies during study.
-        sources: *rules
+        rule: Applicants need a qualifying institutional affiliation; an institution in Indonesia can qualify. Japanese citizenship, special permanent resident status and permission to reside permanently in Japan exclude applicants. Student status applies during study.
+        sources:
+          - url: *school
+            checkedAt: 2026-12-30
+            excerpt: Those with Japanese citizenship, special permanent resident status, or who are allowed to reside in Japan permanently
         gap: The search does not establish the applicant's legal residence or residence history. Application location and Indonesian citizenship do not prove this condition.
-      attendance:
+      attendance: &attendance
         confidence: unknown
-        gap: The school sets the oral exam venue. Email and postal submission do not confirm remote examination or attendance from Indonesia.
-        sources: *rules
-      noPriorTies:
+        gap: The school designates the oral examination venue without confirming a remote option. Email and postal submission do not establish completion of selection from Indonesia.
+        sources:
+          - url: *school
+            checkedAt: 2026-12-30
+            excerpt: 'Test Venue: Location designated by the school'
+      noPriorTies: &noPriorTies
         result: pass
         confidence: confirmed
         rule: Affiliation with a qualifying institution in Indonesia or graduation there less than a year before applying can suffice without prior ties abroad.
         sources: *rules
-      noDeparture:
+      noDeparture: &noDeparture
         terms: checked-silence
         result: pass
         confidence: assumed
         assumption: The rules allow career plans in Japan and state no duty to leave. Return airfare alone does not require departure.
         gap: Check the signed terms and separate work and residence rules.
         sources: *rules
-      fullFunding:
+      fullFunding: &fullFunding
         result: pass
         confidence: assumed
         assumption: With fees waived, the monthly stipend exceeds JASSO's Tokyo example of JPY 130,000 including rent by JPY 20,000.
@@ -111,4 +124,19 @@ studyOptions:
     routeId: systems-design
     sourceUrl: *school
     pastTerms: *selection
-    findings: *terms
+    findings:
+      degreeLevel: *confirmed
+      destinationCountry: *confirmed
+      subject: *subject
+      teachingLanguage:
+        confidence: unknown
+        gap: Confirm a funded laboratory that offers the full degree in English.
+        sources:
+          - url: https://www.tmu.ac.jp/english/education/english-taught_degree_programs.html
+            checkedAt: 2026-12-08
+      nationality: *nationality
+      residence: *residence
+      attendance: *attendance
+      noPriorTies: *noPriorTies
+      noDeparture: *noDeparture
+      fullFunding: *fullFunding

@@ -352,6 +352,14 @@ for (const width of [1440, 390]) {
       '2026-12-30',
     ],
     [
+      'mext',
+      'Japanese Government (MEXT) Scholarship',
+      'MEXT',
+      'JPY 30,000 examination fee',
+      'https://www.naist.jp/en/international_students/prospective_students/financial_support/mext_international_priority_graduate_programs.html',
+      '2026-12-30',
+    ],
+    [
       'posco-global-scholarship',
       'POSCO Global Scholarship in Korea',
       'POSCO+Global',
@@ -389,6 +397,12 @@ for (const width of [1440, 390]) {
         await expect(award).toContainText('remote interviews are not guaranteed');
         await expect(award).toContainText('An explicit in-person requirement would invalidate it');
         await expect(award).toContainText('low-cost graduate housing');
+      } else if (id === 'mext') {
+        await expect(award).toContainText('2026 terms');
+        await expect(award).toContainText('NAIST Information Science');
+        await expect(award).toContainText(
+          'does not separately label the IPGP entrance exam online',
+        );
       } else if (id === 'kaist-global-presidential-scholarship') {
         await expect(award).toContainText('2023 costs, not current prices');
         await expect(award).toContainText(
@@ -560,6 +574,122 @@ test('the original search keeps real evidence, historical terms and application 
     await page.keyboard.press('Escape');
     await expect(page.getByRole('article', { name, exact: true })).toHaveCount(0);
   }
+});
+
+test('unresolved Asian award criteria stay out of Full Funding searches', async ({ page }) => {
+  for (const [id, name, query, gap] of [
+    [
+      'tokyo-global-partner',
+      'Tokyo Global Partner Scholarship Program',
+      'Tokyo+Global',
+      'completion of selection from Indonesia',
+    ],
+    [
+      'hkbu-international-postgraduate-scholarship',
+      'HKBU International Postgraduate Scholarships',
+      'HKBU+International',
+      'possible online scholarship interview does not prove this separate step is remote',
+    ],
+  ] as const) {
+    const original =
+      '/explore?type=scholarship&q=' +
+      query +
+      '&degree=S2&applyFrom=indonesia&noPriorTies=true&fullFunding=true';
+    const award = page.getByRole('article', { name, exact: true });
+    for (const filters of [
+      '',
+      '&likely=true',
+      '&likely=true&subject=Technology&teachingLanguage=English&noDeparture=true',
+    ]) {
+      await page.goto(original + filters);
+      await expect(award).toHaveCount(0);
+    }
+    await page.goto(original + '&likely=true&detail=' + id);
+    await expect(page.getByRole('dialog')).toContainText(gap);
+    if (id === 'hkbu-international-postgraduate-scholarship') {
+      await expect(page.getByRole('dialog')).toContainText('HK$80,000–110,000');
+      await expect(page.getByRole('dialog')).toContainText(
+        'hostel eligibility/access for an HKBU taught postgraduate',
+      );
+    }
+    await page.keyboard.press('Escape');
+    await expect(award).toHaveCount(0);
+  }
+});
+
+test('NUS distinguishes its ECE Cybersecurity match from the broad Engineering option', async ({
+  page,
+}) => {
+  const search =
+    '/explore?type=scholarship&q=NUS+Research&degree=S2&applyFrom=indonesia&noPriorTies=true&fullFunding=true';
+  const award = page.getByRole('article', { name: 'NUS Research Scholarship', exact: true });
+  await page.goto(search);
+  await expect(award).toHaveCount(0);
+  await page.goto(search + '&likely=true');
+  await expect(award).toContainText('Likely Match');
+  await expect(award).toContainText('Funding coverage is assumed; costs remain unchecked.');
+  await expect(award).toContainText('one CDE Engineering research master');
+  await expect(award).toContainText('Remote department assessment is not guaranteed');
+  await page.goto(
+    search + '&likely=true&subject=Technology&teachingLanguage=English&noDeparture=true',
+  );
+  await expect(award).toContainText('Likely Match');
+  await award.getByRole('button', { name: 'View details', exact: true }).click();
+  await expect(page.getByRole('dialog')).toContainText('Cybersecurity');
+  await expect(page.getByRole('dialog')).toContainText('A third year is not covered');
+  await page.keyboard.press('Escape');
+  await page.goto(
+    search + '&likely=true&subject=Engineering&teachingLanguage=English&noDeparture=true',
+  );
+  await expect(award).toContainText('Likely Match');
+  await award.getByRole('button', { name: 'View details', exact: true }).click();
+  const detail = page.getByRole('dialog');
+  await expect(detail).toContainText('Full Funding: qualitative assumption');
+  await expect(detail).toContainText('2021 monthly essentials');
+  await expect(detail).toContainText('SGD 193 weekly');
+  await expect(detail).toContainText('SGD 3,400 exceeds gross stipend by SGD 500');
+  await expect(detail).toContainText('Unknown amounts are not zero');
+  await expect(detail).toContainText('Priority for this competitive award goes to PhD applicants');
+  await expect(detail).toContainText('Eligible field, no course verified');
+  await page.keyboard.press('Escape');
+  await page.reload();
+  await expect(award).toContainText('Funding coverage is assumed; costs remain unchecked.');
+});
+
+test('MEXT keeps its Kyoto funding evidence separate from unresolved course access', async ({
+  page,
+}) => {
+  const search =
+    '/explore?type=scholarship&q=MEXT&degree=S2&applyFrom=indonesia&noPriorTies=true&noDeparture=true';
+  const award = page.getByRole('article', {
+    name: 'Japanese Government (MEXT) Scholarship',
+    exact: true,
+  });
+  await page.goto(search);
+  await expect(award).toHaveCount(0);
+  await page.goto(search + '&likely=true');
+  await expect(award).toContainText('Likely Match');
+  await expect(award).toContainText(
+    'Return airfare is conditional on returning, not an order to leave',
+  );
+  await award.getByRole('button', { name: 'View details', exact: true }).click();
+  const detail = page.getByRole('dialog');
+  await expect(detail).toContainText('Full Funding: unknown');
+  await expect(detail).toContainText(
+    'Interview at the Japanese Embassy in Jakarta: in person in Indonesia',
+  );
+  await expect(detail).toContainText('This finding grants no immigration or work rights');
+  await page.keyboard.press('Escape');
+  await page.goto(search + '&likely=true&fullFunding=true&subject=Engineering&detail=mext');
+  await expect(detail).toContainText('JPY 51,000');
+  await expect(detail).toContainText(
+    'No programme-specific selection path from Indonesia is verified',
+  );
+  await expect(detail).toContainText('Do not add rent again');
+  await page.keyboard.press('Escape');
+  await page.goto(search + '&likely=true&fullFunding=true');
+  await expect(award).toContainText('Likely Match · 2026 terms');
+  await expect(award).toContainText('NAIST Information Science');
 });
 
 test('Spärck cannot borrow Southampton funding for the Newcastle coursework route', async ({

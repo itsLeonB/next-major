@@ -712,6 +712,418 @@ test('publishes standard subjects and their own evidence on supported named cour
   }
 });
 
+test('Tokyo retains its dated route and blocks unsupported English teaching and remote selection', async () => {
+  const { entries, version } = await Bun.file(join(output, 'v1/discovery.json')).json();
+  const { card } = await Bun.file(join(output, 'v1', version, 'tokyo-global-partner.json')).json();
+  expect(card.catalog.verification).toMatchObject({
+    lastCheckOutcome: 'unchanged',
+    lastCheckedAt: '2026-12-30',
+    lastVerifiedAt: '2026-12-08',
+  });
+  const option = card.catalog.studyOptions.find(
+    (item: { id: string }) => item.id === 'systems-design-masters',
+  );
+  expect(option).toMatchObject({
+    roundId: 'april-2027',
+    routeId: 'systems-design',
+    pastTerms: { year: 2026 },
+  });
+  const doctorate = card.catalog.studyOptions.find(
+    (item: { id: string }) => item.id === 'systems-design-doctorate',
+  );
+  expect(doctorate.findings.teachingLanguage).toEqual({
+    confidence: 'unknown',
+    gap: 'Confirm a funded laboratory that offers the full degree in English.',
+    sources: [
+      {
+        url: 'https://www.tmu.ac.jp/english/education/english-taught_degree_programs.html',
+        checkedAt: '2026-12-08',
+      },
+    ],
+  });
+  expect(option.findings.teachingLanguage.confidence).toBe('unknown');
+  expect(option.findings.teachingLanguage.sources).toContainEqual({
+    url: 'https://www.sd.tmu.ac.jp/english/admissions/postgraduate.html',
+    checkedAt: '2026-12-30',
+    excerpt:
+      'Classes of Master’s program at TMU are mostly in Japanese so you may require Japanese language skills.',
+  });
+  expect(option.findings.attendance).toMatchObject({
+    confidence: 'unknown',
+    sources: [
+      expect.objectContaining({
+        checkedAt: '2026-12-30',
+        excerpt: 'Test Venue: Location designated by the school',
+      }),
+    ],
+  });
+  expect(option.findings.residence.rule).toContain('special permanent resident status');
+  expect(option.findings.teachingLanguage.sources[0]).toMatchObject({
+    checkedAt: '2026-12-30',
+    excerpt: expect.stringContaining(
+      'obtain degrees in English depending on the laboratory/supervisor',
+    ),
+  });
+  expect(option.findings.fullFunding.sources[1].checkedAt).toBe('2026-11-27');
+  expect(card.catalog.rounds[0].verification.lastVerifiedAt).toBe('2026-12-08');
+  const summaries = entries.find((entry: { id: string }) => entry.id === card.id).card
+    .catalogSummary.studyOptions;
+  for (const filters of [originalSearch, strictSearch]) {
+    expect(studyMatch(summaries, filters)).toBeUndefined();
+    expect(studyMatch(summaries, { ...filters, likely: false })).toBeUndefined();
+  }
+});
+
+test('MEXT separates regular master’s benefits from preparation and keeps its funding gap blocking', async () => {
+  const { entries, version } = await Bun.file(join(output, 'v1/discovery.json')).json();
+  const { card } = await Bun.file(join(output, 'v1', version, 'mext.json')).json();
+  expect(card.catalog.verification).toMatchObject({
+    lastCheckOutcome: 'failed',
+    lastCheckedAt: '2026-12-30',
+    lastVerifiedAt: '2026-12-03',
+  });
+  const [option] = card.catalog.studyOptions;
+  expect(option).toMatchObject({
+    id: 'indonesia-research-masters-2027',
+    roundId: 'research-students-2027',
+    routeId: 'indonesia-embassy',
+  });
+  expect(option.findings.fullFunding.confidence).toBe('unknown');
+  expect(option.findings.fullFunding.gap).toContain(
+    'not the JPY 143,000 non-degree preparation rate',
+  );
+  expect(option.findings.fullFunding.sources[1]).toMatchObject({
+    checkedAt: '2026-12-30',
+    excerpt: expect.stringContaining('144,000 yen per month'),
+  });
+  expect(option.findings.noDeparture).toMatchObject({
+    confidence: 'assumed',
+    result: 'pass',
+    terms: 'checked-silence',
+  });
+  expect(
+    option.findings.attendance.steps.map((step: { presence: string[] }) => step.presence),
+  ).toEqual([['indonesia'], ['indonesia']]);
+  const embassyRound = card.catalog.rounds.find(
+    (round: { id: string }) => round.id === 'research-students-2027',
+  );
+  expect(embassyRound.verification.lastCheckedAt).toBe('2026-08-29');
+  expect(embassyRound.routes[0].id).toBe('indonesia-embassy');
+  expect(card.catalog.eligibleUniversitiesComplete).toBe(false);
+  expect(card.catalog.eligibleUniversities).toContainEqual(
+    expect.objectContaining({ id: 'uni-kyoto-university' }),
+  );
+  const kyoto = card.catalog.studyOptions.find(
+    (item: { id: string }) => item.id === 'kyoto-masters-cost-scenario-2027',
+  );
+  expect(kyoto).toMatchObject({ roundId: 'research-students-2027', routeId: 'indonesia-embassy' });
+  expect(kyoto.findings.fullFunding).toMatchObject({
+    confidence: 'assumed',
+    result: 'pass',
+    assessment: { basis: 'qualitative', method: 'inference' },
+  });
+  expect(kyoto.findings.fullFunding.assessment.limits).toContain('2021–2022');
+  expect(kyoto.findings.fullFunding.assessment.limits).toContain('JPY 51,000');
+  expect(kyoto.findings.fullFunding.assessment.limits).toContain('Do not add rent again');
+  expect(kyoto.findings.fullFunding.gap).toContain('initial cash remain unchecked');
+  expect(kyoto.findings.fullFunding.sources[1]).toMatchObject({
+    checkedAt: '2026-12-30',
+    excerpt: expect.stringContaining('93,000 JPY per month'),
+  });
+  expect(kyoto.findings.attendance).toMatchObject({
+    confidence: 'unknown',
+    sources: [
+      expect.objectContaining({
+        checkedAt: '2026-12-30',
+        excerpt: expect.stringContaining('required to pass the entrance exam'),
+      }),
+    ],
+  });
+  const summaries = entries.find((entry: { id: string }) => entry.id === card.id).card
+    .catalogSummary.studyOptions;
+  const withoutNaist = summaries.filter(
+    (item: { id: string }) => item.id !== 'naist-information-science-2027',
+  );
+  for (const filters of [originalSearch, strictSearch]) {
+    expect(studyMatch(withoutNaist, filters)).toBeUndefined();
+    expect(studyMatch(withoutNaist, { ...filters, likely: false })).toBeUndefined();
+  }
+  expect(
+    studyMatch(summaries, { ...originalSearch, fullFunding: false, noDeparture: true }),
+  ).toMatchObject({ label: 'Likely Match' });
+  expect(
+    studyMatch(summaries, {
+      ...originalSearch,
+      fullFunding: false,
+      noDeparture: true,
+      likely: false,
+    }),
+  ).toBeUndefined();
+});
+
+test('NAIST publishes a historical MEXT computing match without borrowing embassy or standalone-award terms', async () => {
+  const { entries, version } = await Bun.file(join(output, 'v1/discovery.json')).json();
+  const { card } = await Bun.file(join(output, 'v1', version, 'mext.json')).json();
+  const option = card.catalog.studyOptions.find(
+    (item: { id: string }) => item.id === 'naist-information-science-2027',
+  );
+  expect(option).toMatchObject({
+    degreeLevel: 'S2',
+    subject: 'Technology',
+    teachingLanguage: 'English',
+    studyMode: 'research',
+    roundId: 'naist-ipgp-2027',
+    routeId: 'naist-ipgp',
+    pastTerms: { year: 2026 },
+  });
+  expect(option.degreeProgramId).toBeUndefined();
+  expect(option.findings.teachingLanguage).toMatchObject({
+    confidence: 'confirmed',
+    result: 'pass',
+    sources: [
+      expect.objectContaining({
+        checkedAt: '2026-12-30',
+        excerpt:
+          'NAIST has conventionally offered curriculum that enables students to obtain degrees solely using English.',
+      }),
+    ],
+  });
+  expect(option.findings.attendance).toMatchObject({ confidence: 'assumed', result: 'pass' });
+  expect(option.findings.attendance.gap).toContain(
+    'does not separately label the IPGP entrance exam online',
+  );
+  const funding = option.findings.fullFunding;
+  expect(funding).toMatchObject({
+    confidence: 'assumed',
+    result: 'pass',
+    assessment: { basis: 'qualitative', method: 'inference' },
+  });
+  expect(funding.assessment.limits).toContain('JPY 48,650–66,650');
+  expect(funding.assessment.limits).toContain('JPY 1,650 monthly network fee');
+  expect(funding.gap).toContain('JPY 30,000 examination fee');
+  expect(funding.assumption).toContain('No NAIST International Scholar award');
+  expect(7_900 + 5_100 + 20_000 + 10_000 + 2_000 + 2_000 + 1_650).toBe(48_650);
+  const round = card.catalog.rounds.find((item: { id: string }) => item.id === 'naist-ipgp-2027');
+  expect(round.applicationWindow).toEqual({ opens: '2026-10-14', closes: '2026-11-13' });
+  expect(round.routes[0].id).toBe('naist-ipgp');
+  expect(round.verification).toMatchObject({
+    status: 'confirmed',
+    lastCheckOutcome: 'verified',
+    lastCheckedAt: '2026-12-30',
+    lastVerifiedAt: '2026-12-30',
+  });
+  expect(round.routes[0].verification).toEqual(round.verification);
+  expect(card.catalog.eligibleUniversities).toContainEqual(
+    expect.objectContaining({ id: 'uni-naist' }),
+  );
+  const summaries = entries.find((entry: { id: string }) => entry.id === card.id).card
+    .catalogSummary.studyOptions;
+  for (const filters of [originalSearch, strictSearch]) {
+    const match = studyMatch(summaries, filters)!;
+    expect(match).toMatchObject({ id: option.id, label: 'Likely Match', pastYear: 2026 });
+    expect(match.findings?.fullFunding).toEqual(funding);
+    expect(studyMatch(summaries, { ...filters, likely: false })).toBeUndefined();
+    expect(studyMatch(summaries, { ...filters, studyMode: 'coursework' })).toBeUndefined();
+    expect(
+      studyMatch(summaries, { ...filters, degreeProgramId: 'kaist-msc-data-science' }),
+    ).toBeUndefined();
+  }
+});
+
+test('NUS adds scoped Engineering and ECE Cybersecurity funding inferences without promoting broad unknowns', async () => {
+  const { entries, version } = await Bun.file(join(output, 'v1/discovery.json')).json();
+  const { card } = await Bun.file(
+    join(output, 'v1', version, 'nus-research-scholarship.json'),
+  ).json();
+  expect(card.catalog.verification).toMatchObject({
+    lastCheckedAt: '2026-12-30',
+    lastVerifiedAt: '2026-11-16',
+  });
+  expect(card.catalog.rounds).toBeUndefined();
+  expect(card.catalog.studyOptions[0].id).toBe('international-research-masters');
+  const shared = card.catalog.sharedFindings;
+  expect(shared.subject).toMatchObject({
+    confidence: 'unknown',
+    sources: expect.arrayContaining([
+      expect.objectContaining({
+        checkedAt: '2026-12-30',
+        excerpt: 'Research Programmes (PhD) in Computer Science and Information Systems',
+      }),
+    ]),
+  });
+  expect(shared.teachingLanguage.confidence).toBe('unknown');
+  expect(shared.fullFunding.confidence).toBe('unknown');
+  expect(shared.fullFunding.gap).toContain('not an explicit denial of full cover');
+  expect(shared.fullFunding.gap).toContain('do not guarantee 24 payments');
+  expect(shared.fullFunding.gap).toContain(
+    'NTU costs prove neither NUS coverage nor a universal shortfall',
+  );
+  expect(shared.fullFunding.sources[1]).toMatchObject({
+    checkedAt: '2026-12-30',
+    excerpt: expect.stringContaining('deducted from the Scholar’s monthly stipend'),
+  });
+  expect(shared.fullFunding.sources[0].checkedAt).toBe('2026-11-12');
+  const scoped = card.catalog.studyOptions.find(
+    (option: { id: string }) => option.id === 'cde-engineering-research-masters',
+  );
+  expect(scoped).toMatchObject({
+    degreeLevel: 'S2',
+    subject: 'Engineering',
+    teachingLanguage: 'English',
+    studyMode: 'research',
+  });
+  expect(scoped.degreeProgramId).toBeUndefined();
+  expect(scoped.findings.teachingLanguage).toMatchObject({
+    confidence: 'confirmed',
+    result: 'pass',
+    sources: [
+      expect.objectContaining({
+        checkedAt: '2026-12-30',
+        excerpt: 'The graduate courses are conducted in English.',
+      }),
+    ],
+  });
+  const funding = scoped.findings.fullFunding;
+  expect(funding).toMatchObject({
+    confidence: 'assumed',
+    result: 'pass',
+    assessment: { basis: 'qualitative', method: 'inference' },
+  });
+  expect(funding.assessment.limits).toContain('2021');
+  expect(funding.assessment.limits).toContain('SGD 193 weekly');
+  expect(funding.assessment.limits).toContain('SGD 3,400 exceeds gross stipend by SGD 500');
+  expect(funding.assessment.uncheckedCosts).toContain('Unknown amounts are not zero');
+  expect(funding.gap).toContain('Priority for this competitive award goes to PhD applicants');
+  expect(scoped.findings.attendance.gap).toContain(
+    'an explicit in-person requirement abroad would invalidate this assumption',
+  );
+  const summaries = entries.find((entry: { id: string }) => entry.id === card.id).card
+    .catalogSummary.studyOptions;
+  expect(studyMatch(summaries, originalSearch)).toMatchObject({
+    id: scoped.id,
+    label: 'Likely Match',
+  });
+  expect(studyMatch(summaries, { ...strictSearch, subject: 'Engineering' })).toMatchObject({
+    id: scoped.id,
+    label: 'Likely Match',
+  });
+  expect(studyMatch(summaries, originalSearch)?.findings?.fullFunding).toEqual(funding);
+  const cyber = card.catalog.studyOptions.find(
+    (option: { id: string }) => option.id === 'cde-ece-cybersecurity-research-masters',
+  );
+  expect(cyber).toMatchObject({
+    degreeLevel: 'S2',
+    studyMode: 'research',
+    subject: 'Cybersecurity',
+    teachingLanguage: 'English',
+  });
+  expect(cyber.findings.subject.sources).toContainEqual(
+    expect.objectContaining({ checkedAt: '2026-12-30', excerpt: 'Cybersecurity' }),
+  );
+  expect(cyber.findings.fullFunding).toEqual(funding);
+  expect(funding.assumption).toContain('finishes within the two-year scholarship maximum');
+  expect(funding.assessment.limits).toContain('A third year is not covered');
+  expect(studyMatch(summaries, strictSearch)).toMatchObject({
+    id: cyber.id,
+    label: 'Likely Match',
+  });
+  for (const subject of ['Computer Science', 'Information Systems']) {
+    expect(studyMatch(summaries, { ...strictSearch, subject })).toBeUndefined();
+  }
+  for (const filters of [originalSearch, strictSearch]) {
+    expect(studyMatch(summaries, { ...filters, likely: false })).toBeUndefined();
+    expect(
+      studyMatch(
+        summaries.filter(
+          (option: { id: string }) => option.id === 'international-research-masters',
+        ),
+        filters,
+      ),
+    ).toBeUndefined();
+  }
+  expect(
+    studyMatch(summaries, { ...originalSearch, degreeProgramId: 'kaist-msc-data-science' }),
+  ).toBeUndefined();
+});
+
+test('HKBU keeps business awards separate from the disputed FinTech designation and admission interview', async () => {
+  const { entries, version } = await Bun.file(join(output, 'v1/discovery.json')).json();
+  const { card } = await Bun.file(
+    join(output, 'v1', version, 'hkbu-international-postgraduate-scholarship.json'),
+  ).json();
+  expect(card.catalog.verification).toMatchObject({
+    status: 'conflicting',
+    lastCheckOutcome: 'conflicting',
+    lastCheckedAt: '2026-12-30',
+  });
+  expect(card.catalog.verification.conflicts).toEqual([
+    {
+      field: 'description',
+      previousValue: expect.stringContaining('FinTech eligibility remains disputed.'),
+      claims: [
+        {
+          sourceUrl:
+            'https://sa.hkbu.edu.hk/en/sfa/scholarships/academic-scholarships/for-postgraduate-students.html',
+          value:
+            'IPS applies to the five named business programmes; MSc Finance (FinTech and Financial Analytics) is not listed.',
+        },
+        {
+          sourceUrl:
+            'https://mscfinance-fintech.hkbu.edu.hk/admission/scholarships-financial-subsidy.html',
+          value:
+            'IPS applies to eligible international applicants to MSc Finance (FinTech and Financial Analytics).',
+        },
+      ],
+    },
+  ]);
+  expect(card.catalog.verification.lastVerifiedAt).toBeUndefined();
+  expect(card.catalog.rounds).toBeUndefined();
+  const fintech = card.catalog.studyOptions.find(
+    (option: { id: string }) => option.id === 'finance-fintech',
+  );
+  expect(fintech.findings.subject).toMatchObject({
+    confidence: 'conflicting',
+    sources: [
+      expect.objectContaining({ checkedAt: '2026-12-30' }),
+      expect.objectContaining({ checkedAt: '2026-12-30' }),
+    ],
+  });
+  expect(fintech.findings.fullFunding.confidence).toBe('conflicting');
+  expect(fintech.findings.attendance).toMatchObject({
+    confidence: 'unknown',
+    sources: expect.arrayContaining([
+      expect.objectContaining({
+        checkedAt: '2026-12-30',
+        excerpt:
+          'Qualified applicants will be required to attend an admission interview as part of the selection process.',
+      }),
+    ]),
+  });
+  expect(card.catalog.sharedFindings.fullFunding.confidence).toBe('unknown');
+  expect(card.catalog.sharedFindings.fullFunding.sources[0].checkedAt).toBe('2026-11-16');
+  expect(card.catalog.sharedFindings.fullFunding.gap).toContain('HK$80,000–110,000');
+  expect(card.catalog.sharedFindings.fullFunding.gap).toContain(
+    'hostel eligibility/access for an HKBU taught postgraduate',
+  );
+  expect(card.catalog.sharedFindings.fullFunding.sources[2]).toMatchObject({
+    checkedAt: '2026-12-30',
+    excerpt: 'Living expenses Approx. HK$50,000',
+  });
+  const summaries = entries.find((entry: { id: string }) => entry.id === card.id).card
+    .catalogSummary.studyOptions;
+  for (const filters of [originalSearch, strictSearch]) {
+    expect(studyMatch(summaries, filters)).toBeUndefined();
+    expect(studyMatch(summaries, { ...filters, likely: false })).toBeUndefined();
+  }
+  expect(studyMatch(summaries, { ...strictSearch, fullFunding: false })).toBeUndefined();
+  expect(
+    studyMatch(
+      summaries.filter((option: { id: string }) => option.id === 'designated-business'),
+      { ...originalSearch, fullFunding: false },
+    ),
+  ).toMatchObject({ id: 'designated-business' });
+});
+
 test('residence restrictions never publish a pass from citizenship or application location', async () => {
   const { entries, version } = await Bun.file(join(output, 'v1/discovery.json')).json();
   for (const id of [
