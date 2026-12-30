@@ -1,0 +1,21 @@
+assets/catalog/scholarships/hkbu-international-postgraduate-scholarship/opportunity.yaml
+  s_a26eb9f93908fb::t_f342b724ded5e7 74-80,84-86
+assets/catalog/scholarships/tokyo-global-partner/opportunity.yaml
+  s_a26eb9f93908fb::t_f2645dc3b0c1e9 54,56-58
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.8.0",
+  "base_commit_sha": "370b51fabc147e9ab11588d54541a5497f59968eb4875ac87d38297a4f4f8dfc",
+  "prompts": {},
+  "sessions": {
+    "s_a26eb9f93908fb": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "9c719d61-d175-45a9-8e92-d2c9b55a38ef",
+        "model": "claude-sonnet-5-5"
+      },
+      "human_author": "itsLeonB <ellionblessan@gmail.com>"
+    }
+  }
+}
