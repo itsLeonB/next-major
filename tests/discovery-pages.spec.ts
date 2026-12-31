@@ -1,3 +1,4 @@
+import { chooseCatalogOption } from './catalog-picker';
 import { expect } from '@playwright/test';
 import { chooseDestination, test } from './fixtures/public/fixtures';
 import { listings, japanMasters } from './fixtures/public/catalog';
@@ -36,9 +37,9 @@ for (const [size, viewport] of Object.entries({
       await page.getByRole('button', { name: 'Filters', exact: true }).click();
       await checkOverflow('filters');
       await chooseDestination(page, 'Japan');
-      await page.getByLabel('Degree level', { exact: true }).selectOption('S2');
+      await chooseCatalogOption(page, 'Degree level', 'Master’s');
       await page.getByRole('button', { name: 'Apply filters', exact: true }).click();
-      await page.getByLabel('Sort results', { exact: true }).selectOption('qs');
+      await chooseCatalogOption(page, 'Sort results', 'QS rank');
       await expect(page.getByRole('form')).not.toBeVisible();
       await expect(page.getByRole('status')).toHaveText(`${japanMasters.length} opportunities`);
       await checkOverflow('filtered');

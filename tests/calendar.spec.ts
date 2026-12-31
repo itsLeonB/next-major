@@ -1,3 +1,4 @@
+import { chooseOption } from './helpers/select';
 import { expect } from '@playwright/test';
 import { catalogReady, test } from './fixtures/public/fixtures';
 const registration = 'KIP Kuliah — account registration';
@@ -44,9 +45,9 @@ for (const lang of ['en'] as const) {
       await expect(card.getByText('Past', { exact: true })).toBeVisible();
     }
     await page.getByRole('button', { name: 'Next month' }).click();
-    await expect(page.getByLabel('Month', { exact: true })).toHaveValue('5');
+    await expect(page.getByLabel('Month', { exact: true })).toHaveText('May');
     await page.getByRole('searchbox').fill('KIP Kuliah');
-    await page.getByLabel('Year', { exact: true }).selectOption('2027');
+    await chooseOption(page.getByLabel('Year', { exact: true }), '2027');
     await expect(page.getByRole('article')).toHaveCount(0);
     await expect(
       page.getByText('No official dates or references for this selection.', { exact: true }),
@@ -63,7 +64,7 @@ for (const lang of ['en'] as const) {
       await page.keyboard.press('Enter');
       await expect(filters).toBeFocused();
       await expect(filters).toHaveAttribute('aria-expanded', 'true');
-      await page.getByLabel('Destination', { exact: true }).selectOption('indonesia');
+      await chooseOption(page.getByLabel('Destination', { exact: true }), 'Indonesia');
       await page.getByRole('button', { name: 'Apply filters', exact: true }).click();
       await expect(filters).toBeFocused();
       await expect(page.getByRole('status')).toContainText('Filters applied.');
@@ -130,9 +131,12 @@ test('only supported schedules appear in their original months and years', async
     ],
   };
   for (const [year, months] of Object.entries(schedule)) {
-    await page.getByLabel('Year', { exact: true }).selectOption(year);
+    await chooseOption(page.getByLabel('Year', { exact: true }), year);
     for (const [index, names] of months.entries()) {
-      await page.getByLabel('Month', { exact: true }).selectOption(String(index + 1));
+      await chooseOption(
+        page.getByLabel('Month', { exact: true }),
+        new Date(2026, Number(String(index + 1)) - 1, 1).toLocaleString('en-GB', { month: 'long' }),
+      );
       await expect(page.getByRole('article')).toHaveCount(names.length);
       for (const name of names) {
         const card = page.getByRole('article', { name, exact: true });
@@ -169,7 +173,7 @@ test('Calendar and related Opportunity entry points use the integrated public de
     .click();
   await expect(page).toHaveURL(/\/calendar\?.*opportunity=lpdp/);
   await expect(page.getByRole('searchbox')).toHaveValue('Beasiswa LPDP');
-  await expect(page.getByLabel('Month', { exact: true })).toHaveValue('6');
+  await expect(page.getByLabel('Month', { exact: true })).toHaveText('June');
   const card = page.getByRole('article').first();
   const trigger = card.getByRole('button', { name: 'Opportunity details', exact: true });
   await trigger.focus();
@@ -198,14 +202,14 @@ test('English-only preferences and app motion retain the selected public Calenda
   await page.getByRole('button', { name: 'Account menu', exact: true }).click();
   await expect(page.getByRole('link', { name: /Bahasa|Switch to English/ })).toHaveCount(0);
   await page.getByRole('button', { name: 'Close', exact: true }).click();
-  await expect(page.getByLabel('Year', { exact: true })).toHaveValue('2027');
-  await expect(page.getByLabel('Month', { exact: true })).toHaveValue('2');
+  await expect(page.getByLabel('Year', { exact: true })).toHaveText('2027');
+  await expect(page.getByLabel('Month', { exact: true })).toHaveText('February');
   await expect(page.getByRole('searchbox')).toHaveValue('Swedish');
   await page.getByRole('button', { name: 'Account menu', exact: true }).click();
   await page.getByRole('button', { name: 'Reduce motion', exact: true }).click();
   await page.getByRole('button', { name: 'Close', exact: true }).click();
-  await expect(page.getByLabel('Year', { exact: true })).toHaveValue('2027');
-  await expect(page.getByLabel('Month', { exact: true })).toHaveValue('2');
+  await expect(page.getByLabel('Year', { exact: true })).toHaveText('2027');
+  await expect(page.getByLabel('Month', { exact: true })).toHaveText('February');
   await expect(page.getByRole('searchbox')).toHaveValue('Swedish');
 });
 

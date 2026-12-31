@@ -209,9 +209,9 @@ test.describe('private downloads: mock Clerk sessions and isolated D1', () => {
     expect(content).toContain('URL:https://provider.example/direct');
     expect(content).not.toContain('Summer admission: Study intake');
     await page.goto('/calendar?year=2026&month=6&kind=official&q=Direct%20admission');
-    await expect(
-      page.getByLabel('Year', { exact: true }).getByRole('option', { name: '2035' }),
-    ).toHaveCount(1);
+    await page.getByLabel('Year', { exact: true }).click();
+    await expect(page.getByRole('option', { name: '2035', exact: true })).toHaveCount(1);
+    await page.keyboard.press('Escape');
     const button = page.getByRole('button', { name: 'Download this month’s dates (.ics)' });
     await expect(button).toBeEnabled();
     const filtered = (await text(await download(page, () => button.click()))).replace(

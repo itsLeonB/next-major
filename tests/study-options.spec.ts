@@ -1,3 +1,4 @@
+import { chooseCatalogOption } from './catalog-picker';
 import { expect } from '@playwright/test';
 import { catalogReady, chooseDestination, test } from './fixtures/public/fixtures';
 
@@ -10,8 +11,8 @@ for (const width of [1440, 390]) {
     await catalogReady(page);
     const open = page.getByRole('button', { name: 'Filters', exact: true });
     await open.click();
-    await page.getByLabel('Teaching language', { exact: true }).selectOption('English');
-    await page.getByLabel('Subject or group', { exact: true }).selectOption('Technology');
+    await chooseCatalogOption(page, 'Teaching language', 'English');
+    await chooseCatalogOption(page, 'Subject or group', 'Technology');
     await page
       .getByRole('checkbox', { name: 'No scholarship requirement to leave', exact: true })
       .check();
@@ -19,8 +20,8 @@ for (const width of [1440, 390]) {
     const type = page.getByRole('group', { name: 'Opportunity type', exact: true });
     for (const view of ['Scholarship', 'All']) {
       await type.getByRole('button', { name: view, exact: true }).click();
-      await expect(page).toHaveURL(/teachingLanguage=English/);
-      await expect(page).toHaveURL(/subject=Technology/);
+      await expect(page).toHaveURL(/teachingLanguage=(?:English|%5B%22English%22%5D)/);
+      await expect(page).toHaveURL(/subject=(?:Technology|%5B%22Technology%22%5D)/);
       await expect(page).toHaveURL(/noDeparture=true/);
       for (const label of ['English', 'Technology', 'No scholarship requirement to leave']) {
         await expect(
@@ -33,8 +34,10 @@ for (const width of [1440, 390]) {
     await catalogReady(page);
     await expect(page).toHaveURL(shared);
     await open.click();
-    await expect(page.getByLabel('Teaching language', { exact: true })).toHaveValue('English');
-    await expect(page.getByLabel('Subject or group', { exact: true })).toHaveValue('Technology');
+    await expect(page.getByRole('button', { name: 'Remove English', exact: true })).toBeVisible();
+    await expect(
+      page.getByRole('button', { name: 'Remove Technology', exact: true }),
+    ).toBeVisible();
     await expect(
       page.getByRole('checkbox', { name: 'No scholarship requirement to leave', exact: true }),
     ).toBeChecked();
@@ -51,11 +54,11 @@ test('one course must offer the selected language at the selected campus', async
   const apply = page.getByRole('button', { name: 'Apply filters' });
   const award = page.getByRole('article', { name: 'World Study Award' });
   await open.click();
-  await page.getByLabel('Degree level').selectOption('S2');
-  await page.getByLabel('Master’s study').selectOption('coursework');
-  await page.getByLabel('Subject or group').selectOption('Technology');
-  await page.getByLabel('Teaching language').selectOption('English');
-  await page.getByLabel('Degree program', { exact: true }).selectOption({ label: 'MSc Computing' });
+  await chooseCatalogOption(page, 'Degree level', 'Master’s');
+  await chooseCatalogOption(page, 'Master’s study', 'Coursework');
+  await chooseCatalogOption(page, 'Subject or group', 'Technology');
+  await chooseCatalogOption(page, 'Teaching language', 'English');
+  await chooseCatalogOption(page, 'Degree program', 'MSc Computing');
   await chooseDestination(page, 'Africa');
   await apply.click();
   await expect(award).toContainText('MSc Computing');
@@ -67,14 +70,14 @@ test('one course must offer the selected language at the selected campus', async
   await page.reload();
   await catalogReady(page);
   await open.click();
-  await page.getByLabel('Master’s study').selectOption('');
+  await chooseCatalogOption(page, 'Master’s study', 'Any');
   await page.getByRole('button', { name: 'Clear destinations' }).click();
   await chooseDestination(page, 'France');
   await apply.click();
   await expect(page.getByRole('status')).toHaveText('0 opportunities');
   await open.click();
-  await page.getByLabel('Teaching language').selectOption('French');
-  await page.getByLabel('Master’s study').selectOption('research');
+  await chooseCatalogOption(page, 'Teaching language', 'French');
+  await chooseCatalogOption(page, 'Master’s study', 'Research');
   await apply.click();
   await expect(award).toContainText('Computer Science · French · France');
   await expect(award).toContainText('SCHOLARSHIP · France');
@@ -96,8 +99,8 @@ test('a group rule covers a region search but not a named course or specific sub
   await open.click();
   await chooseDestination(page, 'Japan');
   await chooseDestination(page, 'Europe');
-  await page.getByLabel('Subject or group').selectOption('Technology');
-  await page.getByLabel('Teaching language').selectOption('English');
+  await chooseCatalogOption(page, 'Subject or group', 'Technology');
+  await chooseCatalogOption(page, 'Teaching language', 'English');
   await apply.click();
   const award = page.getByRole('article', { name: 'World Study Award' });
   await expect(award).toContainText('Eligible field, no course verified');
@@ -106,12 +109,12 @@ test('a group rule covers a region search but not a named course or specific sub
   await expect(page.getByRole('dialog')).toContainText('Technology · English · United Kingdom');
   await page.keyboard.press('Escape');
   await open.click();
-  await page.getByLabel('Degree program', { exact: true }).selectOption('computing-msc');
+  await chooseCatalogOption(page, 'Degree program', 'MSc Computing');
   await apply.click();
   await expect(page.getByRole('status')).toHaveText('0 opportunities');
   await open.click();
-  await page.getByLabel('Degree program', { exact: true }).selectOption('');
-  await page.getByLabel('Subject or group').selectOption('Computer Science');
+  await chooseCatalogOption(page, 'Degree program', 'Any');
+  await chooseCatalogOption(page, 'Subject or group', 'Computer Science');
   await apply.click();
   await expect(page.getByRole('status')).toHaveText('0 opportunities');
   await page.getByRole('button', { name: 'Remove filter Europe' }).click();

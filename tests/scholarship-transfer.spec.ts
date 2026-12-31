@@ -1,3 +1,4 @@
+import { chooseCatalogOption } from './catalog-picker';
 import { expect } from '@playwright/test';
 import { chooseDestination, test } from './fixtures/public/fixtures';
 import { publish } from './fixtures/public/control';
@@ -500,11 +501,11 @@ test('the original search keeps real evidence, historical terms and application 
   const filters = page.getByRole('button', { name: 'Filters', exact: true });
   const apply = page.getByRole('button', { name: 'Apply filters' });
   await filters.click();
-  await expect(page.getByLabel('Apply from', { exact: true })).toHaveValue('indonesia');
+  await expect(page.getByRole('button', { name: 'Remove Indonesia', exact: true })).toBeVisible();
   await expect(page.getByRole('checkbox', { name: 'Include Likely Matches' })).not.toBeChecked();
-  await page.getByLabel('Degree level').selectOption('S2');
-  await page.getByLabel('Subject or group').selectOption('Technology');
-  await page.getByLabel('Teaching language').selectOption('English');
+  await chooseCatalogOption(page, 'Degree level', 'Master’s');
+  await chooseCatalogOption(page, 'Subject or group', 'Technology');
+  await chooseCatalogOption(page, 'Teaching language', 'English');
   await page.getByLabel('Exclude required prior foreign ties', { exact: true }).check();
   await page.getByRole('checkbox', { name: 'Full Funding', exact: true }).check();
   await page.getByLabel('No scholarship requirement to leave', { exact: true }).check();
@@ -564,14 +565,14 @@ test('the original search keeps real evidence, historical terms and application 
   await expect(current).not.toContainText('No new application confirmed');
   await page.keyboard.press('Escape');
   await filters.click();
-  await page.getByLabel('Apply from', { exact: true }).selectOption('japan');
+  await chooseCatalogOption(page, 'Apply from', 'Japan');
   await apply.click();
-  await expect(page).toHaveURL(/applyFrom=japan/);
+  await expect(page).toHaveURL(/applyFrom=(?:japan|%5B%22japan%22%5D)/);
   await page.getByRole('searchbox').fill('Global Korea Scholarship');
   await expect(page).toHaveURL(
     (url) =>
       url.searchParams.get('q') === 'Global Korea Scholarship' &&
-      url.searchParams.get('applyFrom') === 'japan',
+      url.searchParams.get('applyFrom') === '["japan"]',
   );
   await expect(
     page.getByRole('heading', { name: 'No opportunities match these filters.', exact: true }),

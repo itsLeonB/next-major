@@ -125,11 +125,15 @@ for (const finding of [undefined, unknown, conflict]) {
         sourceUrls: countries.canada!.teachingLanguageSources,
       });
       for (const teachingLanguage of ['English', 'French']) {
-        const result = discover({ ...filters, teachingLanguage }, undefined, cards);
+        const result = discover(
+          { ...filters, teachingLanguage: [teachingLanguage] },
+          undefined,
+          cards,
+        );
         expect(result.matches.get('sample-data-award')?.label).toBe('Match');
       }
       expect(
-        discover({ ...filters, teachingLanguage: 'German' }, undefined, cards).matches.has(
+        discover({ ...filters, teachingLanguage: ['German'] }, undefined, cards).matches.has(
           'sample-data-award',
         ),
       ).toBe(false);
@@ -170,12 +174,15 @@ for (const finding of [undefined, pass, assumed]) {
       const expected =
         finding?.confidence === 'assumed' ? undefined : finding ? 'Confirmed Match' : 'Match';
       for (const teachingLanguage of ['English', 'German']) {
-        expect(studyMatch([option], { ...filters, teachingLanguage })?.label).toBe(expected);
-        expect(studyMatch([option], { ...filters, teachingLanguage, likely: true })?.label).toBe(
-          finding?.confidence === 'assumed' ? 'Likely Match' : expected,
-        );
+        expect(
+          studyMatch([option], { ...filters, teachingLanguage: [teachingLanguage] })?.label,
+        ).toBe(expected);
+        expect(
+          studyMatch([option], { ...filters, teachingLanguage: [teachingLanguage], likely: true })
+            ?.label,
+        ).toBe(finding?.confidence === 'assumed' ? 'Likely Match' : expected);
       }
-      expect(studyMatch([option], { ...filters, teachingLanguage: '' })?.label).toBe(
+      expect(studyMatch([option], { ...filters, teachingLanguage: [] })?.label).toBe(
         'Confirmed Match',
       );
     }));
@@ -195,7 +202,7 @@ for (const shared of [true, false]) {
       expect(option.language.blocked).toBe(true);
       expect(option.language.evidence.filter((fact) => fact.finding)).toHaveLength(2);
       expect(studyMatch([option], { ...filters, likely: true })).toBeUndefined();
-      expect(studyMatch([option], { ...filters, teachingLanguage: '' })?.label).toBe(
+      expect(studyMatch([option], { ...filters, teachingLanguage: [] })?.label).toBe(
         'Confirmed Match',
       );
     }));
@@ -302,9 +309,11 @@ test('all listing types pair country with language; course and destination defau
     });
     const { cards, program } = await publish();
     const match = (id: string, country: string, teachingLanguage: string) =>
-      discover({ ...filters, country, teachingLanguage }, undefined, cards).items.some(
-        (card) => card.id === id,
-      );
+      discover(
+        { ...filters, country, teachingLanguage: [teachingLanguage] },
+        undefined,
+        cards,
+      ).items.some((card) => card.id === id);
     expect(match('example-college', 'canada', 'German')).toBe(true);
     expect(match('example-college', 'canada', 'English')).toBe(false);
     expect(match('partner-college', 'france', 'French')).toBe(true);

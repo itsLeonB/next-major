@@ -34,7 +34,7 @@ for (const lang of ['en'] as const) {
       await expect(selected).toHaveAttribute('aria-pressed', 'false');
       await expect(page.getByRole('heading', { name: 'July 2026', exact: true })).toBeFocused();
       await page.getByRole('button', { name: 'Next month', exact: true }).click();
-      await expect(page.getByLabel('Month', { exact: true })).toHaveValue('8');
+      await expect(page.getByLabel('Month', { exact: true })).toHaveText('August');
       await expect(page.getByRole('searchbox')).toHaveValue('Beasiswa LPDP');
       await expect(page.getByRole('button', { name: 'Show full month', exact: true })).toHaveCount(
         0,
@@ -72,8 +72,10 @@ for (const lang of ['en'] as const) {
       await page.clock.install({ time: new Date(entry.time + 'T05:00:00Z') });
       await enterFromDetail(page, lang, entry.name);
       await expect(page.getByRole('searchbox')).toHaveValue(entry.name);
-      await expect(page.getByLabel('Year', { exact: true })).toHaveValue(entry.year);
-      await expect(page.getByLabel('Month', { exact: true })).toHaveValue(entry.month);
+      await expect(page.getByLabel('Year', { exact: true })).toHaveText(entry.year);
+      await expect(page.getByLabel('Month', { exact: true })).toHaveText(
+        new Date(2026, Number(entry.month) - 1, 1).toLocaleString('en-GB', { month: 'long' }),
+      );
       await expect(page.getByRole('article')).toHaveCount(entry.count);
       await expect(page.getByRole('button', { name: 'Show full month', exact: true })).toHaveCount(
         entry.day ? 1 : 0,
@@ -92,7 +94,7 @@ for (const lang of ['en'] as const) {
         `/calendar?lang=${lang}&opportunity=lpdp&year=2026&month=4&q=KIP&country=indonesia&kind=official&day=2026-04-07`,
       );
       await expect(page.getByRole('searchbox')).toHaveValue('KIP');
-      await expect(page.getByLabel('Month', { exact: true })).toHaveValue('4');
+      await expect(page.getByLabel('Month', { exact: true })).toHaveText('April');
       await expect(page.getByRole('status')).toContainText('7 Apr 2026');
       await expect(page.getByRole('article')).toHaveCount(2);
       await expect(page.getByRole('button', { name: 'Official', exact: true })).toHaveAttribute(
@@ -103,8 +105,8 @@ for (const lang of ['en'] as const) {
         page.getByRole('button', { name: 'Remove filter Indonesia', exact: true }),
       ).toBeVisible();
       await page.goto(`/calendar?lang=${lang}&opportunity=lpdp&year=2027&month=2`);
-      await expect(page.getByLabel('Year', { exact: true })).toHaveValue('2027');
-      await expect(page.getByLabel('Month', { exact: true })).toHaveValue('2');
+      await expect(page.getByLabel('Year', { exact: true })).toHaveText('2027');
+      await expect(page.getByLabel('Month', { exact: true })).toHaveText('February');
       await expect(page.getByRole('button', { name: 'Show full month', exact: true })).toHaveCount(
         0,
       );
@@ -122,7 +124,7 @@ for (const lang of ['en'] as const) {
       await enterFromDetail(page, lang, 'Djarum Beasiswa Plus');
       await expect(page.getByRole('searchbox')).toHaveValue('Djarum Beasiswa Plus');
       await expect(page.getByRole('article')).toHaveCount(0);
-      await expect(page.getByLabel('Month', { exact: true })).toHaveValue('7');
+      await expect(page.getByLabel('Month', { exact: true })).toHaveText('July');
       await expect(page.getByRole('status')).toContainText('0 dates and references');
       for (const [id, name] of [
         ['clarendon', 'Clarendon Scholarships'],

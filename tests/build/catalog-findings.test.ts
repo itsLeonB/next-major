@@ -32,8 +32,8 @@ const originalSearch = catalogSearch.parse({
 });
 const strictSearch = {
   ...originalSearch,
-  subject: 'Technology',
-  teachingLanguage: 'English',
+  subject: ['Technology'],
+  teachingLanguage: ['English'],
   noDeparture: true,
 };
 
@@ -127,7 +127,7 @@ test('DAAD STEM publishes only a dated conditional low-cost match with the exact
     expect(match.findings?.fullFunding).toEqual(option.findings.fullFunding);
     expect(studyMatch(summaries, { ...filters, likely: false })).toBeUndefined();
     for (const applyFrom of ['indonesia', 'france', 'germany']) {
-      const abroad = studyMatch(summaries, { ...filters, applyFrom })!;
+      const abroad = studyMatch(summaries, { ...filters, applyFrom: [applyFrom] })!;
       expect(abroad.label).toBe('Likely Match');
       expect(abroad.findings?.attendance).toEqual(option.findings.attendance);
       const attendance = abroad.findings?.attendance;
@@ -144,13 +144,15 @@ test('DAAD STEM publishes only a dated conditional low-cost match with the exact
         excerpt:
           'In any case, you can apply from your country of origin, even if you currently live in another country and meet the above requirements. Your country of origin is usually the country in which you have spent most of your life and may differ from your nationality.',
       });
-      expect(studyMatch(summaries, { ...filters, applyFrom, likely: false })).toBeUndefined();
+      expect(
+        studyMatch(summaries, { ...filters, applyFrom: [applyFrom], likely: false }),
+      ).toBeUndefined();
     }
   }
   expect(
     studyMatch(summaries, { ...strictSearch, degreeProgramId: 'ntu-global-mba' }),
   ).toBeUndefined();
-  expect(studyMatch(summaries, { ...strictSearch, subject: 'Management' })).toBeUndefined();
+  expect(studyMatch(summaries, { ...strictSearch, subject: ['Management'] })).toBeUndefined();
 });
 
 test('DAAD All Disciplines retains the access conflict independently of residence and departure', async () => {
@@ -1003,7 +1005,7 @@ test('NUS adds scoped Engineering and ECE Cybersecurity funding inferences witho
     id: scoped.id,
     label: 'Likely Match',
   });
-  expect(studyMatch(summaries, { ...strictSearch, subject: 'Engineering' })).toMatchObject({
+  expect(studyMatch(summaries, { ...strictSearch, subject: ['Engineering'] })).toMatchObject({
     id: scoped.id,
     label: 'Likely Match',
   });
@@ -1028,7 +1030,7 @@ test('NUS adds scoped Engineering and ECE Cybersecurity funding inferences witho
     label: 'Likely Match',
   });
   for (const subject of ['Computer Science', 'Information Systems']) {
-    expect(studyMatch(summaries, { ...strictSearch, subject })).toBeUndefined();
+    expect(studyMatch(summaries, { ...strictSearch, subject: [subject] })).toBeUndefined();
   }
   for (const filters of [originalSearch, strictSearch]) {
     expect(studyMatch(summaries, { ...filters, likely: false })).toBeUndefined();
@@ -1212,7 +1214,7 @@ test('HKBU scopes the conditional AIB technical match without resolving FinTech 
   expect(studyMatch(summaries, { ...strictSearch, fullFunding: false })).toMatchObject({
     id: aib.id,
   });
-  expect(studyMatch(summaries, { ...strictSearch, subject: 'FinTech' })).toBeUndefined();
+  expect(studyMatch(summaries, { ...strictSearch, subject: ['FinTech'] })).toBeUndefined();
   expect(
     studyMatch(
       summaries.filter((option: { id: string }) => option.id === 'designated-business'),

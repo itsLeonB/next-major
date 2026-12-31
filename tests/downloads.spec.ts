@@ -1,3 +1,4 @@
+import { chooseOption } from './helpers/select';
 import { setMotionCookie } from './fixtures/motion';
 import { expect, type Download } from '@playwright/test';
 import { test } from './fixtures/public/fixtures';
@@ -109,7 +110,7 @@ for (const lang of ['en'] as const)
         await readFile(`tests/reference/downloads/public-${lang}-one.ics`, 'utf8'),
       );
       expect(file.suggestedFilename()).toBe(`NextMajor_Calendar_2026-07.ics`);
-      await page.getByLabel('Year', { exact: true }).selectOption('2027');
+      await chooseOption(page.getByLabel('Year', { exact: true }), '2027');
       await expect(monthButton).toBeDisabled();
       expect(downloads).toHaveLength(2);
       expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(
@@ -173,7 +174,7 @@ for (const timezoneId of ['Pacific/Honolulu', 'Pacific/Kiritimati'])
       const text = await bytes(await download);
       expect(text).toContain('DTSTART;VALUE=DATE:20260630\r\nDTEND;VALUE=DATE:20260801');
       expect(text).not.toContain('DTSTART;VALUE=DATE:2028');
-      await page.getByLabel('Month', { exact: true }).selectOption('4');
+      await chooseOption(page.getByLabel('Month', { exact: true }), 'April');
       const reference = page.getByRole('article').filter({ hasText: '2026 PDF reference' }).first();
       await expect(reference).toHaveCount(0);
     });

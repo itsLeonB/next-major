@@ -1,3 +1,4 @@
+import { chooseOption } from './helpers/select';
 import { expect } from '@playwright/test';
 import { decodeServerFnRequest, encodeServerFnRequest } from './fixtures/server-fn-request';
 import { test, signInStudent, signOutStudent, sql } from './fixtures/clerk-mock/fixtures';
@@ -28,13 +29,11 @@ test('a Student refines an Oxford Plan, chooses a Round and saves funding separa
   await notes.fill('Private Oxford notes');
   await dialog.getByRole('button', { name: 'Save notes' }).click();
   await expect(dialog.getByRole('button', { name: 'Save notes' })).toBeDisabled();
-  await dialog
-    .getByLabel('Admission opportunity')
-    .selectOption({ label: 'Oxford graduate admissions' });
+  await chooseOption(dialog.getByLabel('Admission opportunity'), 'Oxford graduate admissions');
   await dialog.getByRole('button', { name: 'Change to admission' }).click();
   await expect(dialog.getByRole('heading', { name: 'Oxford graduate admissions' })).toBeVisible();
   const round = dialog.getByLabel('Application round');
-  await round.selectOption({ label: 'Sample 2024 admission' });
+  await chooseOption(round, 'Sample 2024 admission');
   const target = page.waitForRequest(
     (req) => req.method() === 'POST' && Boolean(req.postData()?.includes('roundId')),
   );
@@ -60,7 +59,7 @@ test('a Student refines an Oxford Plan, chooses a Round and saves funding separa
   await expect(round).toHaveCount(0);
   await dialog.getByRole('button', { name: 'Restore', exact: true }).click();
   await expect(notes).toHaveValue('Private Oxford notes');
-  await expect(round).toHaveValue('2024');
+  await expect(round).toHaveText('Sample 2024 admission');
   await page.goto('/explore?q=Clarendon&likely=true');
   await page.getByRole('button', { name: 'Save Clarendon Scholarships', exact: true }).click();
   await expect(

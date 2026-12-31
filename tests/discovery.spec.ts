@@ -1,3 +1,4 @@
+import { chooseCatalogOption } from './catalog-picker';
 import { expect, type Page } from '@playwright/test';
 import { catalogReady, chooseDestination, test } from './fixtures/public/fixtures';
 import { comparison, japanMasters, listings, usa } from './fixtures/public/catalog';
@@ -48,12 +49,12 @@ for (const lang of ['en'] as const) {
       await filter.click();
       await expect(filter).toHaveAttribute('aria-expanded', 'true');
       await chooseDestination(page, 'Japan');
-      await page.getByLabel('Degree level', { exact: true }).selectOption('S2');
+      await chooseCatalogOption(page, 'Degree level', 'Master’s');
       await page.getByRole('button', { name: 'Apply filters', exact: true }).click();
       await expect(page.getByRole('status')).toHaveText(`${japanMasters.length} opportunities`);
       await expect(filter).toBeFocused();
       await expect(filter).toHaveAttribute('aria-expanded', 'false');
-      await page.getByLabel('Sort results', { exact: true }).selectOption('qs');
+      await chooseCatalogOption(page, 'Sort results', 'QS rank');
       await expectPage(page, japanMasters);
       await expect(page.locator('[aria-live=polite]').last()).toContainText('Filters applied.');
       await page.getByRole('button', { name: 'Remove filter ' + 'Japan', exact: true }).click();
@@ -141,7 +142,16 @@ for (const lang of ['en'] as const) {
       await expect(page.getByRole('status')).toHaveText('4 opportunities');
       await expect(page.getByRole('main')).toBeFocused();
       for (const sort of ['name', 'the', 'qs', 'recommended'] as const) {
-        await page.getByLabel('Sort results', { exact: true }).selectOption(sort);
+        await chooseCatalogOption(
+          page,
+          'Sort results',
+          {
+            name: 'Name A–Z',
+            the: 'THE rank',
+            qs: 'QS rank',
+            recommended: 'Your preferences first',
+          }[sort],
+        );
         await expectPage(page, usa[sort]);
       }
       await page

@@ -1,4 +1,5 @@
-import { useState } from 'react';
+import { SelectPicker } from '../../components/select-picker';
+import { useId, useState } from 'react';
 import { useMutation } from '@tanstack/react-query';
 import { Button } from '../../components/ui/button';
 import type { Plan } from './plan-preparation';
@@ -6,6 +7,7 @@ import { changePlanTarget } from './plans.functions';
 import { usePlanAccount } from './use-plan-account';
 
 export function PlanCatalogTarget({ plan }: { plan: Plan }) {
+  const id = useId();
   const { account, sessionId, refresh } = usePlanAccount();
   const admission = plan.kind === 'university';
   const choices = admission ? plan.admissions : plan.rounds;
@@ -50,30 +52,27 @@ export function PlanCatalogTarget({ plan }: { plan: Plan }) {
             if (sessionId && choice !== initial && !save.isPending) save.mutate(sessionId);
           }}
         >
-          <label className="grid min-w-0 flex-1 basis-48 gap-1 font-semibold">
-            {admission ? 'Admission opportunity' : 'Application round (optional)'}
-            <select
-              className="min-h-11 min-w-0 rounded-lg border border-input bg-background px-2 text-base font-normal"
+          <div className="grid min-w-0 flex-1 basis-48 gap-1">
+            <label htmlFor={id} className="font-semibold">
+              {admission ? 'Admission opportunity' : 'Application round (optional)'}
+            </label>
+            <SelectPicker
+              id={id}
               value={choice}
               disabled={save.isPending}
-              onChange={(event) => {
-                setChoice(event.target.value);
+              onChange={(value) => {
+                setChoice(value);
                 save.reset();
               }}
-            >
-              <option value="">{admission ? 'Keep university plan' : 'No specific round'}</option>
-              {plan.roundUnavailable && plan.round && (
-                <option value={initial} disabled>
-                  {plan.round.name} (unavailable)
-                </option>
-              )}
-              {choices.map((item) => (
-                <option key={item.id} value={item.id}>
-                  {item.name}
-                </option>
-              ))}
-            </select>
-          </label>
+              options={[
+                { id: '', name: admission ? 'Keep university plan' : 'No specific round' },
+                ...(plan.roundUnavailable && plan.round
+                  ? [{ id: initial, name: plan.round.name + ' (unavailable)', disabled: true }]
+                  : []),
+                ...choices.map((item) => ({ id: item.id, name: item.name })),
+              ]}
+            />
+          </div>
           <Button type="submit" variant="outline" disabled={save.isPending || choice === initial}>
             {save.isPending ? 'Saving…' : admission ? 'Change to admission' : 'Save round'}
           </Button>

@@ -6,6 +6,11 @@ export const applicationCountries = Object.entries(countries).sort(([, a], [, b]
 );
 export const isCountry = (id: string) => Object.hasOwn(countries, id);
 
-export function canAttend({ requiredPresence }: OptionSummary, applyFrom: string) {
-  return requiredPresence?.every((step) => step === 'remote' || step.includes(applyFrom));
+export function canAttend({ requiredPresence }: OptionSummary, applyFrom: string[]) {
+  return (
+    !applyFrom.length ||
+    applyFrom.some((country) =>
+      requiredPresence?.every((step) => step === 'remote' || step.includes(country)),
+    )
+  );
 }
