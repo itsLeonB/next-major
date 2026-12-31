@@ -1,3 +1,4 @@
+import { SelectPicker } from '../../components/select-picker';
 import { useMotion } from '../../lib/motion';
 import { Badge } from '../../components/ui/badge';
 import { Empty } from '../../components/ui/empty';
@@ -450,8 +451,8 @@ export function TaskEditor({
     if (!parsed.success) {
       setInvalidFields(parsed.error.issues.map((issue) => String(issue.path[0])));
       setError('Check the task title, date and note length.');
-      const control = event.currentTarget.elements.namedItem(
-        String(parsed.error.issues[0]?.path[0]),
+      const control = event.currentTarget.querySelector<HTMLElement>(
+        `[data-field="${String(parsed.error.issues[0]?.path[0])}"], [name="${String(parsed.error.issues[0]?.path[0])}"]:not([type="hidden"])`,
       );
       if (control instanceof HTMLElement) control.focus();
       return;
@@ -583,23 +584,20 @@ export function TaskEditor({
               >
                 {'Link to a plan · optional'}
               </FieldLabel>
-              <select
+              <SelectPicker
                 id={formId + '-plan'}
                 name="planId"
+                disabled={pending}
                 aria-invalid={invalidFields.includes('planId') || undefined}
                 value={fields.planId ?? ''}
-                onChange={(event) => patch({ planId: event.target.value || null })}
-                className={cn(controlClass, 'appearance-none')}
-              >
-                <option value="">{'Not linked to a plan'}</option>
-                {plans.data
-                  ?.filter((plan) => !plan.archived || plan.id === fields.planId)
-                  .map((plan) => (
-                    <option key={plan.id} value={plan.id}>
-                      {plan.source.name}
-                    </option>
-                  ))}
-              </select>
+                onChange={(value) => patch({ planId: value || null })}
+                options={[
+                  { id: '', name: 'Not linked to a plan' },
+                  ...(plans.data
+                    ?.filter((plan) => !plan.archived || plan.id === fields.planId)
+                    .map((plan) => ({ id: plan.id, name: plan.source.name })) ?? []),
+                ]}
+              />
               {plans.isError && (
                 <p role="alert">
                   {'Could not load plan choices.'}{' '}

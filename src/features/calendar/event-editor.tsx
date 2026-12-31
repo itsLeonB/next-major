@@ -1,3 +1,4 @@
+import { SelectPicker } from '../../components/select-picker';
 import { Alert } from '../../components/ui/alert';
 import { useId, useRef, useState } from 'react';
 import { useQuery, useQueryClient } from '@tanstack/react-query';
@@ -96,7 +97,9 @@ export function EventEditor({
                 ? 'Use a valid http:// or https:// link.'
                 : 'Check the times and field lengths.',
       );
-      const element = event.currentTarget.elements.namedItem(key);
+      const element = event.currentTarget.querySelector<HTMLElement>(
+        `[data-field="${key}"], [name="${key}"]:not([type="hidden"])`,
+      );
       if (element instanceof HTMLElement) element.focus();
       return;
     }
@@ -233,22 +236,19 @@ export function EventEditor({
               >
                 {'Link to a plan · optional'}
               </FieldLabel>
-              <select
+              <SelectPicker
                 id={formId + '-plan'}
                 name="planId"
+                disabled={pending}
                 value={fields.planId ?? ''}
-                onChange={(event) => patch({ planId: event.target.value || null })}
-                className={cn(control, 'appearance-none')}
-              >
-                <option value="">{'Not linked to a plan'}</option>
-                {plans.data
-                  ?.filter((plan) => !plan.archived || plan.id === fields.planId)
-                  .map((plan) => (
-                    <option key={plan.id} value={plan.id}>
-                      {plan.source.name}
-                    </option>
-                  ))}
-              </select>
+                onChange={(value) => patch({ planId: value || null })}
+                options={[
+                  { id: '', name: 'Not linked to a plan' },
+                  ...(plans.data
+                    ?.filter((plan) => !plan.archived || plan.id === fields.planId)
+                    .map((plan) => ({ id: plan.id, name: plan.source.name })) ?? []),
+                ]}
+              />
               {plans.isError && (
                 <p role="alert">
                   {'Could not load plan choices.'}{' '}

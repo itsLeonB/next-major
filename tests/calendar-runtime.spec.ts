@@ -1,3 +1,4 @@
+import { chooseOption } from './helpers/select';
 import { expect } from '@playwright/test';
 import { decodeServerFnRequest, encodeServerFnRequest } from './fixtures/server-fn-request';
 import { test } from './fixtures/public/fixtures';
@@ -41,8 +42,8 @@ test('Calendar reads the versioned public schedule through a validated GET serve
   expect(rejected).toContain('unrecognized_keys');
   expect(rejected).toContain('language');
   expect(rejected).not.toContain(marker);
-  await page.getByLabel('Year', { exact: true }).selectOption('2026');
-  await page.getByLabel('Month', { exact: true }).selectOption('7');
+  await chooseOption(page.getByLabel('Year', { exact: true }), '2026');
+  await chooseOption(page.getByLabel('Month', { exact: true }), 'July');
   await expect(
     page.getByRole('article', { name: 'LPDP — second-round applications', exact: true }),
   ).toContainText(marker);
@@ -105,16 +106,16 @@ test('route inputs cannot produce impossible days or unbounded months', async ({
   await page.goto(
     '/calendar?lang=en&year=999999&month=13&day=2026-02-30&country=../outside&kind=private',
   );
-  await expect(page.getByLabel('Month', { exact: true })).toHaveValue('7');
-  await expect(page.getByLabel('Year', { exact: true })).toHaveValue('2026');
+  await expect(page.getByLabel('Month', { exact: true })).toHaveText('July');
+  await expect(page.getByLabel('Year', { exact: true })).toHaveText('2026');
   await expect(page.getByRole('button', { name: 'All', exact: true })).toHaveAttribute(
     'aria-pressed',
     'true',
   );
   await expect(page.getByRole('article').first()).toBeVisible();
   await page.goto('/calendar?lang=en&year=2026&month=12&day=2028-02-29');
-  await expect(page.getByLabel('Month', { exact: true })).toHaveValue('2');
-  await expect(page.getByLabel('Year', { exact: true })).toHaveValue('2028');
+  await expect(page.getByLabel('Month', { exact: true })).toHaveText('February');
+  await expect(page.getByLabel('Year', { exact: true })).toHaveText('2028');
   await page.goto('/calendar?lang=en&year=1900&month=1');
   await expect(page.getByRole('button', { name: 'Previous month', exact: true })).toBeDisabled();
   await page.goto('/calendar?lang=en&year=2200&month=12');
@@ -138,8 +139,12 @@ for (const timezoneId of ['Pacific/Kiritimati', 'America/Los_Angeles']) {
       ).toContainText('30 Jun 2026 – 31 Jul 2026');
       await page.getByRole('button', { name: 'Show full month', exact: true }).click();
       await page.getByRole('button', { name: 'This month', exact: true }).click();
-      await expect(page.getByLabel('Month', { exact: true })).toHaveValue(
-        timezoneId === 'Pacific/Kiritimati' ? '7' : '6',
+      await expect(page.getByLabel('Month', { exact: true })).toHaveText(
+        new Date(
+          2026,
+          Number(timezoneId === 'Pacific/Kiritimati' ? '7' : '6') - 1,
+          1,
+        ).toLocaleString('en-GB', { month: 'long' }),
       );
       await expect(page.getByRole('button', { name: /Next date:/ })).toBeVisible();
       await page.getByRole('button', { name: /Next date:/ }).click();

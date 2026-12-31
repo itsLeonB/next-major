@@ -109,15 +109,32 @@ export type PublicOpportunity = {
   catalogSummary?: import('./yaml-source').CatalogSummary;
 };
 export const catalogInput = z.strictObject({});
+const filterValues = (value: unknown) =>
+  typeof value === 'string' ? (value ? [value] : []) : value;
+const textChoices = z.preprocess(
+  filterValues,
+  z
+    .array(z.string().min(1).max(100))
+    .transform((values) => [...new Set(values)])
+    .catch([])
+    .default([]),
+);
 export const studySearch = z.object({
-  applyFrom: sourceID.refine(isCountry).catch('indonesia').default('indonesia'),
+  applyFrom: z.preprocess(
+    (value) => (typeof value === 'string' ? [value] : value),
+    z
+      .array(sourceID.refine(isCountry))
+      .transform((values) => [...new Set(values)])
+      .catch(['indonesia'])
+      .default(['indonesia']),
+  ),
   noPriorTies: z.boolean().catch(false).default(false),
   noDeparture: z.boolean().catch(false).default(false),
   fullFunding: z.boolean().catch(false).default(false),
   moreCountries: z.array(sourceID).max(260).catch([]).default([]),
   studyMode: z.enum(['coursework', 'research', '']).catch('').default(''),
-  subject: z.string().max(100).catch('').default(''),
-  teachingLanguage: z.string().max(100).catch('').default(''),
+  subject: textChoices,
+  teachingLanguage: textChoices,
   degreeProgramId: sourceID.or(z.literal('')).catch('').default(''),
 });
 export const catalogSearch = studySearch.extend({

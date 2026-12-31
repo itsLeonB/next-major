@@ -1,3 +1,4 @@
+import { chooseOption, closePicker } from './helpers/select';
 import { setMotionCookie } from './fixtures/motion';
 import type { Page, Request } from '@playwright/test';
 import { expect } from '@playwright/test';
@@ -53,13 +54,22 @@ test.describe('mock Clerk study goals with local D1', () => {
   async function fillProfile(page: Page, name = 'Maya') {
     await page.goto('/profile?lang=en');
     await page.getByRole('textbox', { name: 'Preferred name', exact: true }).fill(name);
-    await page.getByRole('combobox', { name: 'Degree level', exact: true }).selectOption('S2');
-    await page
-      .getByRole('combobox', { name: 'Field of interest', exact: true })
-      .selectOption('Teknologi & data');
-    await page.getByText('Choose destinations', { exact: false }).click();
-    await page.getByRole('checkbox', { name: 'Japan', exact: true }).check();
-    await page.getByRole('checkbox', { name: 'Canada', exact: true }).check();
+    await chooseOption(
+      page.getByRole('combobox', { name: 'Degree level', exact: true }),
+      'Master’s',
+    );
+    await chooseOption(
+      page.getByRole('combobox', { name: 'Field of interest', exact: true }),
+      'Technology & data',
+    );
+
+    const destinations = page.getByRole('combobox', { name: 'Destinations', exact: true });
+    for (const name of ['Japan', 'Canada']) {
+      await destinations.fill(name);
+      await page.getByRole('option', { name, exact: true }).click();
+      await closePicker(destinations);
+      await expect(page.getByRole('button', { name: 'Remove ' + name, exact: true })).toBeVisible();
+    }
   }
   const confirmed = (page: Page) =>
     expect(
@@ -564,15 +574,15 @@ test.describe('mock Clerk study goals with local D1', () => {
       await expect(page.getByRole('textbox', { name: 'Preferred name', exact: true })).toHaveValue(
         'Private A',
       );
-      await expect(page.getByRole('combobox', { name: 'Degree level', exact: true })).toHaveValue(
-        'S2',
+      await expect(page.getByRole('combobox', { name: 'Degree level', exact: true })).toHaveText(
+        'Master’s',
       );
       await expect(
         page.getByRole('combobox', { name: 'Field of interest', exact: true }),
-      ).toHaveValue('Teknologi & data');
-      await page.getByText('Choose destinations', { exact: false }).click();
-      await expect(page.getByRole('checkbox', { name: 'Japan', exact: true })).toBeChecked();
-      await expect(page.getByRole('checkbox', { name: 'Canada', exact: true })).toBeChecked();
+      ).toHaveText('Technology & data');
+
+      await expect(page.getByRole('button', { name: 'Remove Japan', exact: true })).toBeVisible();
+      await expect(page.getByRole('button', { name: 'Remove Canada', exact: true })).toBeVisible();
       await signOut(page);
       await login(page, studentB!);
       await page.goto('/profile?lang=en');
@@ -637,10 +647,13 @@ test.describe('mock Clerk study goals with local D1', () => {
             await started;
             if (kind === 'profile') {
               await expect(
-                page.getByRole('checkbox', { name: 'Japan', exact: true }),
+                page.getByRole('combobox', { name: 'Destinations', exact: true }),
               ).toBeDisabled();
               await expect(
-                page.getByRole('checkbox', { name: 'Canada', exact: true }),
+                page.getByRole('button', { name: 'Remove Japan', exact: true }),
+              ).toBeDisabled();
+              await expect(
+                page.getByRole('button', { name: 'Remove Canada', exact: true }),
               ).toBeDisabled();
             }
             await signOut(page);
@@ -686,13 +699,13 @@ test.describe('mock Clerk study goals with local D1', () => {
                 await expect(
                   page.getByRole('textbox', { name: 'Preferred name', exact: true }),
                 ).toHaveValue('Pending A');
-                await page.getByText('Choose destinations', { exact: false }).click();
+
                 await expect(
-                  page.getByRole('checkbox', { name: 'Japan', exact: true }),
-                ).toBeChecked();
+                  page.getByRole('button', { name: 'Remove Japan', exact: true }),
+                ).toBeVisible();
                 await expect(
-                  page.getByRole('checkbox', { name: 'Canada', exact: true }),
-                ).toBeChecked();
+                  page.getByRole('button', { name: 'Remove Canada', exact: true }),
+                ).toBeVisible();
               } else {
                 await signInStudent(page, studentA, 'id', '/settings?lang=id');
                 await expect(

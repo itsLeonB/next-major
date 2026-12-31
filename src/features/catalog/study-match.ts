@@ -13,18 +13,14 @@ export function studyMatch(
   options: OptionSummary[],
   filters: CatalogSearch,
 ): StudyMatch | undefined {
-  const active: (keyof OptionSummary['confidence'])[] = ['nationality', 'residence', 'attendance'];
+  const active: (keyof OptionSummary['confidence'])[] = ['nationality', 'residence'];
+  if (filters.applyFrom.length) active.push('attendance');
+  if (filters.subject.length) active.push('subject');
+  if (filters.teachingLanguage.length) active.push('teachingLanguage');
   if (filters.noPriorTies) active.push('noPriorTies');
   if (filters.degree || filters.studyMode) active.push('degreeLevel');
   if (filters.country || filters.moreCountries.length) active.push('destinationCountry');
-  for (const key of [
-    'studyMode',
-    'subject',
-    'teachingLanguage',
-    'degreeProgramId',
-    'noDeparture',
-    'fullFunding',
-  ] as const) {
+  for (const key of ['studyMode', 'degreeProgramId', 'noDeparture', 'fullFunding'] as const) {
     if (filters[key]) active.push(key);
   }
   let likely: StudyMatch | undefined;

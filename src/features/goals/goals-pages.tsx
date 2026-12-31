@@ -1,3 +1,4 @@
+import { MultiSelectPicker, SelectPicker } from '../../components/select-picker';
 import { setMotion, useMotion } from '../../lib/motion';
 import { useEffect, useRef, useState, type ReactNode, type FormEvent } from 'react';
 import { Link } from '@tanstack/react-router';
@@ -226,7 +227,9 @@ function ProfileForm({ initial }: { initial: Profile }) {
       setError(
         'Check your name (1–60 characters), degree, field (up to 100 characters), and destinations.',
       );
-      form.current?.querySelector<HTMLElement>(`[name="${key}"]`)?.focus();
+      form.current
+        ?.querySelector<HTMLElement>(`[data-field="${key}"], [name="${key}"]:not([type="hidden"])`)
+        ?.focus();
       return;
     }
     const initiating = sessionId;
@@ -331,46 +334,41 @@ function ProfileForm({ initial }: { initial: Profile }) {
                 <label className={label} htmlFor="profileDegree">
                   {'Degree level'}
                 </label>
-                <select
+                <SelectPicker
                   id="profileDegree"
                   name="degree"
-                  className={control}
                   value={draft.degree}
                   disabled={pending}
                   aria-invalid={invalid === 'degree'}
-                  onChange={(event) => change({ degree: event.target.value as Profile['degree'] })}
-                >
-                  <option value="">{'Not decided yet'}</option>
-                  {['S1', 'S2', 'S3'].map((degree) => (
-                    <option key={degree} value={degree}>
-                      {degreeName(degree)}
-                    </option>
-                  ))}
-                </select>
+                  onChange={(value) => change({ degree: value as Profile['degree'] })}
+                  options={[
+                    { id: '', name: 'Not decided yet' },
+                    ...['S1', 'S2', 'S3'].map((degree) => ({
+                      id: degree,
+                      name: degreeName(degree),
+                    })),
+                  ]}
+                />
               </Field>
               <Field className="block" data-invalid={invalid === 'field'} data-disabled={pending}>
                 <label className={label} htmlFor="profileField">
                   {'Field of interest'}
                 </label>
-                <select
+                <SelectPicker
                   id="profileField"
                   name="field"
-                  className={control}
                   value={draft.field}
                   disabled={pending}
                   aria-invalid={invalid === 'field'}
-                  onChange={(event) => change({ field: event.target.value })}
-                >
-                  <option value="">{'Choose a field'}</option>
-                  {FIELDS.map((field) => (
-                    <option key={field} value={field}>
-                      {fieldName(field)}
-                    </option>
-                  ))}
-                  {draft.field && !FIELDS.includes(draft.field as (typeof FIELDS)[number]) && (
-                    <option value={draft.field}>{draft.field}</option>
-                  )}
-                </select>
+                  onChange={(value) => change({ field: value })}
+                  options={[
+                    { id: '', name: 'Choose a field' },
+                    ...FIELDS.map((field) => ({ id: field, name: fieldName(field) })),
+                    ...(draft.field && !FIELDS.includes(draft.field as (typeof FIELDS)[number])
+                      ? [{ id: draft.field, name: draft.field }]
+                      : []),
+                  ]}
+                />
               </Field>
             </div>
             <FieldSet
@@ -389,54 +387,21 @@ function ProfileForm({ initial }: { initial: Profile }) {
                   ? draft.countries.map((id) => countryName(id)).join(', ')
                   : 'Open to all destinations.'}
               </p>
-              <details className="rounded-[10px] border border-[#d8dedb]">
-                <summary className="min-h-[46px] cursor-pointer rounded-[10px] p-3 text-[14px] font-semibold hover:bg-[#f2f6f2]">
-                  {'Choose destinations'}
-                  <span className="mt-[3px] ml-[18px] block text-[12px] font-normal text-muted-foreground">
-                    {draft.countries.length ? `${draft.countries.length} selected` : 'Open to all'}
-                  </span>
-                </summary>
-                <FieldGroup className="grid grid-cols-2 gap-x-2 gap-y-[2px] px-3 py-[10px] [@media(width<=420px)]:grid-cols-1">
-                  {COUNTRY_IDS.map((id) => (
-                    <Field
-                      key={id}
-                      orientation="horizontal"
-                      className="contents"
-                      data-disabled={pending}
-                      data-invalid={invalid === 'countries'}
-                    >
-                      <label className="flex min-h-11 min-w-0 cursor-pointer items-center gap-2 rounded-[5px] px-1 py-[6px] text-[14px] hover:bg-[#edf3ef]">
-                        <input
-                          type="checkbox"
-                          name="countries"
-                          value={id}
-                          className="m-[3px_3px_3px_4px] size-[18px] shrink-0 accent-[#9b3515]"
-                          checked={draft.countries.includes(id)}
-                          disabled={pending}
-                          aria-invalid={invalid === 'countries'}
-                          aria-describedby={invalid === 'countries' ? 'profileError' : undefined}
-                          onChange={(event) =>
-                            change({
-                              countries: event.target.checked
-                                ? [...draft.countries, id]
-                                : draft.countries.filter((country) => country !== id),
-                            })
-                          }
-                        />
-                        <span>{countryName(id)}</span>
-                      </label>
-                    </Field>
-                  ))}
-                </FieldGroup>
-                <Button
-                  type="button"
-                  variant="ghost"
-                  disabled={pending || !draft.countries.length}
-                  onClick={() => change({ countries: [] })}
-                >
-                  {'Clear destination choices'}
-                </Button>
-              </details>
+              <label htmlFor="profileCountries" className="sr-only">
+                Destinations
+              </label>
+              <MultiSelectPicker
+                id="profileCountries"
+                label="destinations"
+                name="countries"
+                placeholder="All destinations"
+                disabled={pending}
+                value={draft.countries}
+                onChange={(countries) => change({ countries: countries as Profile['countries'] })}
+                options={COUNTRY_IDS.map((id) => ({ id, name: countryName(id) }))}
+                aria-invalid={invalid === 'countries'}
+                aria-describedby={invalid === 'countries' ? 'profileError' : undefined}
+              />
             </FieldSet>
             <p className="mt-3 text-[12px] leading-[1.6] text-muted-foreground">
               {

@@ -1,3 +1,4 @@
+import { chooseOption } from './helpers/select';
 import { expect, type Locator } from '@playwright/test';
 import { test } from './fixtures/public/fixtures';
 import layouts from './reference/calendar/layout.json' with { type: 'json' };
@@ -68,8 +69,8 @@ for (const [size, viewport] of Object.entries({
         await page.clock.setSystemTime(new Date('2026-12-03T05:00:00Z'));
         await page.getByRole('button', { name: 'Official', exact: true }).click();
         await compare('expired');
-        await page.getByLabel('Month', { exact: true }).selectOption('4');
-        await page.getByLabel('Year', { exact: true }).selectOption('2027');
+        await chooseOption(page.getByLabel('Month', { exact: true }), 'April');
+        await chooseOption(page.getByLabel('Year', { exact: true }), '2027');
         await page.getByRole('searchbox').fill('KIP Kuliah');
         await compare('empty');
       },

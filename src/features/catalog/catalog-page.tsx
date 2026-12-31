@@ -33,6 +33,7 @@ import {
 } from '../../components/ui/toast';
 import { Field } from '../../components/ui/field';
 import { DestinationPicker, InfoTip } from './filter-controls';
+import { MultiSelectPicker, SelectPicker } from '../../components/select-picker';
 import { ToggleGroup, ToggleGroupItem } from '../../components/ui/toggle-group';
 import { LoginDialog } from '../auth/login-dialog';
 import { useStudent } from '../auth/auth-provider';
@@ -43,14 +44,22 @@ import { PrivateOpportunityDialog } from '../private-opportunities/private-oppor
 const labelClass = 'mb-[7px] block text-[14px] font-[650]';
 const filterGrid =
   'grid grid-cols-4 items-end gap-x-[14px] gap-y-4 [@media(width<=1100px)]:grid-cols-2 [@media(width<=540px)]:grid-cols-1';
-const selectClass =
-  'h-[48.8px] min-h-[46px] w-full min-w-0 max-w-full rounded-xl border border-[#a09184] bg-white px-3 py-[11px] text-[16px] leading-[1.55]';
 
 // Removing an applied chip also clears it from an open draft, keeping other pending edits.
-function removeFromDraft<T extends { country: string; moreCountries: string[] }>(
-  draft: T,
-  item: { key: string; remove: object },
-): T {
+function removeFromDraft<
+  T extends Pick<
+    CatalogSearch,
+    'country' | 'moreCountries' | 'applyFrom' | 'subject' | 'teachingLanguage'
+  >,
+>(draft: T, item: { key: string; remove: object }): T {
+  if (item.key === 'applyFrom' && draft.applyFrom.length) return draft;
+  for (const key of ['applyFrom', 'subject', 'teachingLanguage'] as const) {
+    if (item.key.startsWith(key + '-'))
+      return {
+        ...draft,
+        [key]: draft[key].filter((value) => value !== item.key.slice(key.length + 1)),
+      };
+  }
   if (!item.key.startsWith('country-')) return { ...draft, ...item.remove };
   const [country = '', ...moreCountries] = [draft.country, ...draft.moreCountries].filter(
     (id) => id && id !== item.key.slice(8),
@@ -77,7 +86,7 @@ export function CatalogPage() {
   const [filtersOpen, setFiltersOpen] = useState(false);
   const [choices, setChoices] = useState({ country, degree, likely, ...study });
   const countryInput = useRef<HTMLInputElement>(null);
-  const changeChoice = (key: keyof typeof choices, value: string) =>
+  const changeChoice = (key: keyof typeof choices, value: string | string[]) =>
     setChoices(catalogSearch.parse({ ...choices, [key]: value }));
   const [detailID, setDetailID] = useState<string | null>(detail ?? null);
   const [previousDetail, setPreviousDetail] = useState(detail);
@@ -160,16 +169,25 @@ export function CatalogPage() {
       focused.focus({ preventScroll: true });
   };
   const reset = async () => {
+    const defaults = catalogSearch.parse({});
     setQuery('');
-    await update(catalogSearch.parse({}));
+    setChoices(defaults);
+    await update(defaults);
     searchInput.current?.focus();
   };
   const selected = [country, ...study.moreCountries].filter(Boolean);
   const applied = [
-    study.applyFrom !== 'indonesia' && {
+    ...(study.applyFrom.length === 1 && study.applyFrom[0] === 'indonesia'
+      ? []
+      : study.applyFrom.map((id) => ({
+          key: 'applyFrom-' + id,
+          label: 'Apply from ' + countryNames([id]),
+          remove: { applyFrom: study.applyFrom.filter((value) => value !== id) },
+        }))),
+    !study.applyFrom.length && {
       key: 'applyFrom',
-      label: 'Apply from ' + countryNames([study.applyFrom]),
-      remove: { applyFrom: 'indonesia' },
+      label: 'Any application location',
+      remove: { applyFrom: ['indonesia'] },
     },
     study.noPriorTies && {
       key: 'noPriorTies',
@@ -196,14 +214,14 @@ export function CatalogPage() {
       };
     }),
     degree && { key: 'degree', label: degreeName(degree), remove: { degree: '' as const } },
-    ...studyKeys.map(
-      (key) =>
-        study[key] && {
-          key,
-          label: studyFilters[key].values.get(study[key]) ?? study[key],
-          remove: { [key]: '' },
-        },
-    ),
+    ...studyKeys.flatMap((key) => {
+      const value = study[key];
+      return (Array.isArray(value) ? value : value ? [value] : []).map((id) => ({
+        key: Array.isArray(value) ? key + '-' + id : key,
+        label: studyFilters[key].values.get(id) ?? id,
+        remove: { [key]: Array.isArray(value) ? value.filter((item) => item !== id) : '' },
+      }));
+    }),
   ].filter((item) => !!item);
   const regionList = [...regions].map(([id, name]) => ({ id, name }));
   const requirements = [
@@ -346,37 +364,29 @@ export function CatalogPage() {
                 <label className={labelClass} htmlFor="degreeFilter">
                   {'Degree level'}
                 </label>
-                <select
+                <SelectPicker
                   id="degreeFilter"
                   name="degree"
                   value={choices.degree}
-                  onChange={(event) => changeChoice('degree', event.target.value)}
-                  className={selectClass}
-                >
-                  <option value="">{'All degree levels'}</option>
-                  {['S1', 'S2', 'S3'].map((level) => (
-                    <option key={level} value={level}>
-                      {degreeName(level)}
-                    </option>
-                  ))}
-                </select>
+                  onChange={(value) => changeChoice('degree', value)}
+                  options={[
+                    { id: '', name: 'All degree levels' },
+                    ...['S1', 'S2', 'S3'].map((id) => ({ id, name: degreeName(id) })),
+                  ]}
+                />
               </Field>
               <Field className="block min-w-0">
                 <label className={labelClass} htmlFor="applyFrom">
                   Apply from
                 </label>
-                <select
+                <MultiSelectPicker
                   id="applyFrom"
-                  className={selectClass}
+                  label="application countries"
+                  placeholder="Any application location"
                   value={choices.applyFrom}
-                  onChange={(event) => setChoices({ ...choices, applyFrom: event.target.value })}
-                >
-                  {applicationCountries.map(([id, country]) => (
-                    <option key={id} value={id}>
-                      {country.en}
-                    </option>
-                  ))}
-                </select>
+                  onChange={(applyFrom) => setChoices({ ...choices, applyFrom })}
+                  options={applicationCountries.map(([id, country]) => ({ id, name: country.en }))}
+                />
               </Field>
               {studyKeys
                 .filter(
@@ -390,20 +400,27 @@ export function CatalogPage() {
                     <label className={labelClass} htmlFor={key}>
                       {studyFilters[key].label}
                     </label>
-                    <select
-                      id={key}
-                      name={key}
-                      className={selectClass}
-                      value={choices[key]}
-                      onChange={(event) => changeChoice(key, event.target.value)}
-                    >
-                      <option value="">Any</option>
-                      {[...studyFilters[key].values].map(([value, label]) => (
-                        <option key={value} value={value}>
-                          {label}
-                        </option>
-                      ))}
-                    </select>
+                    {key === 'subject' || key === 'teachingLanguage' ? (
+                      <MultiSelectPicker
+                        id={key}
+                        name={key}
+                        label={key === 'subject' ? 'subjects' : 'teaching languages'}
+                        value={choices[key]}
+                        onChange={(value) => changeChoice(key, value)}
+                        options={[...studyFilters[key].values].map(([id, name]) => ({ id, name }))}
+                      />
+                    ) : (
+                      <SelectPicker
+                        id={key}
+                        name={key}
+                        value={choices[key]}
+                        onChange={(value) => changeChoice(key, value)}
+                        options={[
+                          { id: '', name: 'Any' },
+                          ...[...studyFilters[key].values].map(([id, name]) => ({ id, name })),
+                        ]}
+                      />
+                    )}
                   </Field>
                 ))}
             </div>
@@ -489,15 +506,30 @@ export function CatalogPage() {
               value === 'scholarship' ||
               value === 'admission' ||
               value === 'university'
-            )
+            ) {
+              if (!(
+                (type === 'all' || type === 'scholarship') &&
+                (value === 'all' || value === 'scholarship')
+              ))
+                setChoices((draft) => ({
+                  ...draft,
+                  ...studySearch.parse({}),
+                  moreCountries: draft.moreCountries,
+                  teachingLanguage: draft.teachingLanguage,
+                }));
               void update({
                 type: value,
                 ...((type === 'all' || type === 'scholarship') &&
                 (value === 'all' || value === 'scholarship')
                   ? {}
-                  : { ...studySearch.parse({}), teachingLanguage: study.teachingLanguage }),
+                  : {
+                      ...studySearch.parse({}),
+                      moreCountries: study.moreCountries,
+                      teachingLanguage: study.teachingLanguage,
+                    }),
                 page: 1,
               });
+            }
           }}
         >
           <ToggleGroupItem value="all">{'All'}</ToggleGroupItem>
@@ -505,7 +537,7 @@ export function CatalogPage() {
           <ToggleGroupItem value="admission">{'Admission'}</ToggleGroupItem>
           <ToggleGroupItem value="university">{'University'}</ToggleGroupItem>
         </ToggleGroup>
-        <div className="flex items-center gap-2">
+        <div className="flex min-w-0 max-w-full items-center gap-2 [@media(width<=540px)]:w-full">
           <output className="block mr-auto whitespace-nowrap pr-2 text-[13px] text-muted-foreground">
             {countText}
           </output>
@@ -515,20 +547,21 @@ export function CatalogPage() {
           >
             Sort results
           </label>
-          <select
+          <SelectPicker
             id="sortFilter"
             name="sort"
+            className="w-auto min-w-0 flex-1"
             value={sort}
-            onChange={(event) =>
-              void update({ sort: catalogSearch.shape.sort.parse(event.target.value), page: 1 })
+            onChange={(value) =>
+              void update({ sort: catalogSearch.shape.sort.parse(value), page: 1 })
             }
-            className="h-10 rounded-lg border border-[#a09184] bg-white px-2 text-[14px] text-foreground"
-          >
-            <option value="recommended">{'Your preferences first'}</option>
-            <option value="qs">{'QS rank'}</option>
-            <option value="the">{'THE rank'}</option>
-            <option value="name">{'Name A–Z'}</option>
-          </select>
+            options={[
+              { id: 'recommended', name: 'Your preferences first' },
+              { id: 'qs', name: 'QS rank' },
+              { id: 'the', name: 'THE rank' },
+              { id: 'name', name: 'Name A–Z' },
+            ]}
+          />
         </div>
       </div>
       <section

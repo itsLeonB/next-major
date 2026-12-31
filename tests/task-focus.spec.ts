@@ -1,3 +1,4 @@
+import { chooseOption } from './helpers/select';
 import { expect, type Page, type Request } from '@playwright/test';
 import { test, signInStudent, signOutStudent as signOut } from './fixtures/clerk-mock/fixtures';
 
@@ -12,9 +13,10 @@ async function add(page: Page, linked = false) {
   await tasks(page).getByRole('button', { name: 'Add task', exact: true }).click();
   await page.getByRole('textbox', { name: 'Task title' }).fill('Focus task');
   if (linked)
-    await page
-      .getByRole('combobox', { name: 'Link to a plan · optional', exact: true })
-      .selectOption({ label: 'Japanese Government (MEXT) Scholarship' });
+    await chooseOption(
+      page.getByRole('combobox', { name: 'Link to a plan · optional', exact: true }),
+      'Japanese Government (MEXT) Scholarship',
+    );
   const refreshed = page.waitForResponse(
     async (response) =>
       response.request().method() === 'GET' &&

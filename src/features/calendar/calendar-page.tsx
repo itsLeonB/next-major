@@ -1,3 +1,4 @@
+import { SelectPicker } from '../../components/select-picker';
 import { useMotion } from '../../lib/motion';
 import { Empty } from '../../components/ui/empty';
 import { useEffect, useLayoutEffect, useRef, useState } from 'react';
@@ -20,7 +21,7 @@ import {
 } from './calendar-model';
 import { CalendarHeader } from './calendar-header';
 import { CalendarCard } from './calendar-card';
-import { CalendarGrid, calendarLabel, calendarSelect, calendarTextButton } from './calendar-grid';
+import { CalendarGrid, calendarLabel, calendarTextButton } from './calendar-grid';
 import { Button } from '../../components/ui/button';
 import { Footer } from '../../components/footer';
 import { Input } from '../../components/ui/input';
@@ -130,7 +131,7 @@ function CalendarView({ data, privateData }: { data: CalendarData; privateData?:
     sequence: number;
   } | null>(null);
   const filterButton = useRef<HTMLButtonElement>(null),
-    countrySelect = useRef<HTMLSelectElement>(null),
+    countrySelect = useRef<HTMLButtonElement>(null),
     searchInput = useRef<HTMLInputElement>(null);
   const focusReturn = useRef<HTMLElement>(null),
     agenda = useRef<HTMLDivElement>(null);
@@ -532,22 +533,16 @@ function CalendarView({ data, privateData }: { data: CalendarData; privateData?:
                 <label className={calendarLabel} htmlFor="calendarCountry">
                   {'Destination'}
                 </label>
-                <select
-                  ref={countrySelect}
+                <SelectPicker
+                  inputRef={countrySelect}
                   id="calendarCountry"
-                  className={cn(calendarSelect, 'min-h-[46px] py-[11px]')}
                   value={choice}
-                  onChange={(event) => setChoice(event.target.value)}
-                >
-                  <option value="">{'All destinations'}</option>
-                  {[...countries]
-                    .sort((a, b) => a.name.localeCompare(b.name, 'en-GB'))
-                    .map((value) => (
-                      <option key={value.id} value={value.id}>
-                        {value.name}
-                      </option>
-                    ))}
-                </select>
+                  onChange={setChoice}
+                  options={[
+                    { id: '', name: 'All destinations' },
+                    ...[...countries].sort((a, b) => a.name.localeCompare(b.name, 'en-GB')),
+                  ]}
+                />
               </Field>
               {privateData && (
                 <Field className="contents">

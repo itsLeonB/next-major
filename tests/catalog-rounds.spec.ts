@@ -1,3 +1,4 @@
+import { chooseOption } from './helpers/select';
 import { expect, test } from './fixtures/public/fixtures';
 
 for (const width of [390])
@@ -193,9 +194,11 @@ test('Calendar offers reference years without inventing days or downloads', asyn
   await page.clock.setFixedTime(new Date('2026-01-01T00:00:00Z'));
   await page.goto('/calendar?year=2030&month=1&q=Placement');
   const year = page.getByLabel('Year', { exact: true });
+  await year.click();
   for (const option of ['2033', '2032'])
-    await expect(year.getByRole('option', { name: option })).toHaveCount(1);
-  await year.selectOption('2033');
+    await expect(page.getByRole('option', { name: option, exact: true })).toHaveCount(1);
+  await page.keyboard.press('Escape');
+  await chooseOption(year, '2033');
   await expect(
     page.getByRole('button', { name: '1 Jan 2033, 0 dated events', exact: true }),
   ).toBeVisible();

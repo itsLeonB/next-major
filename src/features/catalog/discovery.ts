@@ -60,13 +60,15 @@ export function discover(filters: CatalogSearch, profile?: Profile, catalog = st
     filters.noDeparture ||
     filters.fullFunding ||
     filters.studyMode ||
-    filters.subject ||
+    filters.subject.length ||
     filters.degreeProgramId;
   const destination = filters.country || filters.moreCountries.length;
   function eligible(p: (typeof staticCatalog)[number]) {
     const options = p.catalogSummary?.studyOptions;
     if (p.catalogSummary?.discontinued) return false;
-    const eligibilityFilter = filters.applyFrom !== 'indonesia' || filters.noPriorTies;
+    const eligibilityFilter =
+      (filters.applyFrom.length > 0 && !filters.applyFrom.includes('indonesia')) ||
+      filters.noPriorTies;
     if (eligibilityFilter && !options) return false;
     if (options) {
       const match = studyMatch(options, filters);
@@ -75,7 +77,7 @@ export function discover(filters: CatalogSearch, profile?: Profile, catalog = st
     }
     return (
       !needsOption &&
-      (filters.teachingLanguage
+      (filters.teachingLanguage.length
         ? !!p.catalogSummary && evaluateTeachingLanguage(p.catalogSummary.language, filters).matches
         : !destination || destinations(p).some((id) => matchesDestination(id, filters))) &&
       (!filters.degree || p.levels.includes(filters.degree))

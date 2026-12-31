@@ -164,7 +164,7 @@ export function evaluateTeachingLanguage(
   language: PublishedTeachingLanguage,
   filters: CatalogSearch,
 ) {
-  if (!filters.teachingLanguage) return { matches: true, confidence: 'confirmed' as const };
+  if (!filters.teachingLanguage.length) return { matches: true, confidence: 'confirmed' as const };
   return {
     matches:
       !language.blocked &&
@@ -172,7 +172,7 @@ export function evaluateTeachingLanguage(
       language.locations.some(
         (location) =>
           matchesDestination(location.country, filters) &&
-          location.languages.includes(filters.teachingLanguage),
+          filters.teachingLanguage.some((choice) => location.languages.includes(choice)),
       ),
     confidence: language.confidence,
   };

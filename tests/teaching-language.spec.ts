@@ -25,10 +25,12 @@ for (const [type, name] of [
     await expect(card).not.toContainText('Confirmed Match');
     await page.getByRole('button', { name: 'Filters', exact: true }).click();
     const language = page.getByRole('combobox', { name: 'Teaching language', exact: true });
-    await expect(language).toHaveValue('English');
-    await expect(
-      language.getByRole('option', { name: /assumed|not verified|default/i }),
-    ).toHaveCount(0);
+    await expect(page.getByRole('button', { name: 'Remove English', exact: true })).toBeVisible();
+    await language.click();
+    await expect(page.getByRole('option', { name: /assumed|not verified|default/i })).toHaveCount(
+      0,
+    );
+    await language.press('Escape');
     await page.getByRole('button', { name: 'Apply filters', exact: true }).click();
     await card.getByRole('button', { name: 'View details', exact: true }).click();
     await expect(page.getByRole('dialog')).toContainText(provenance);
@@ -45,14 +47,19 @@ test('language selection survives every listing-type change while incompatible s
   const types = page.getByRole('group', { name: 'Opportunity type', exact: true });
   for (const type of ['University', 'Admission', 'All', 'Scholarship']) {
     await types.getByRole('button', { name: type, exact: true }).click();
-    await expect(page).toHaveURL(/teachingLanguage=English/);
-    await expect(page).not.toHaveURL(/(?:subject|studyMode)=[^&]+|noDeparture=true/);
+    await expect(page).toHaveURL(/teachingLanguage=(?:English|%5B%22English%22%5D)/);
+    await expect(page).toHaveURL(
+      (url) =>
+        url.searchParams.get('subject') === '[]' &&
+        !url.searchParams.get('studyMode') &&
+        url.searchParams.get('noDeparture') === 'false',
+    );
     await expect(
       page.getByRole('button', { name: 'Remove filter English', exact: true }),
     ).toBeVisible();
     await page.reload();
     await catalogReady(page);
-    await expect(page).toHaveURL(/teachingLanguage=English/);
+    await expect(page).toHaveURL(/teachingLanguage=(?:English|%5B%22English%22%5D)/);
   }
 });
 

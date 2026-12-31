@@ -1,3 +1,4 @@
+import { chooseOption } from './helpers/select';
 import { setMotionCookie } from './fixtures/motion';
 import type { Page, Request } from '@playwright/test';
 import { expect } from '@playwright/test';
@@ -73,9 +74,7 @@ test.describe('private Calendar: mock Clerk sessions and local D1', () => {
     await dialog.getByLabel('Start date', { exact: false }).fill(date);
     await dialog.getByLabel('End date · optional', { exact: true }).fill(endDate);
     if (linked)
-      await dialog
-        .getByRole('combobox')
-        .selectOption({ label: 'Japanese Government (MEXT) Scholarship' });
+      await chooseOption(dialog.getByRole('combobox'), 'Japanese Government (MEXT) Scholarship');
     await dialog.getByRole('textbox', { name: 'Location · optional', exact: true }).fill(location);
     await dialog.getByRole('textbox', { name: 'Notes · optional', exact: true }).fill(notes);
     await dialog.getByRole('textbox', { name: 'Event link · optional', exact: true }).fill(url);
@@ -98,9 +97,7 @@ test.describe('private Calendar: mock Clerk sessions and local D1', () => {
         let dialog = page.getByRole('dialog');
         await dialog.getByRole('textbox', { name: 'Task title' }).fill('Book my IELTS test');
         await dialog.getByLabel('Due date · optional', { exact: true }).fill('2026-07-15');
-        await dialog
-          .getByRole('combobox')
-          .selectOption({ label: 'Japanese Government (MEXT) Scholarship' });
+        await chooseOption(dialog.getByRole('combobox'), 'Japanese Government (MEXT) Scholarship');
         await dialog
           .getByRole('textbox', { name: 'Notes · optional', exact: true })
           .fill('Confirm language requirements.');
@@ -171,7 +168,7 @@ test.describe('private Calendar: mock Clerk sessions and local D1', () => {
     await page.getByRole('button', { name: 'Add it to My plans', exact: true }).click();
     const form = page.getByRole('form', { name: 'Private opportunity', exact: true });
     await form.locator('[name="name"]').fill('Private Indonesia grant');
-    await form.locator('[name="country"]').selectOption('indonesia');
+    await chooseOption(form.getByRole('combobox', { name: 'Destination · optional' }), 'Indonesia');
     await form.locator('[name="targetDate"]').fill('2026-07-15');
     await page.getByRole('button', { name: 'Save plan', exact: true }).click();
     await expect(page).toHaveURL(/\/plans\//);
@@ -180,12 +177,12 @@ test.describe('private Calendar: mock Clerk sessions and local D1', () => {
     await personal(page).getByRole('button', { name: 'Add event', exact: true }).click();
     const dialog = page.getByRole('dialog');
     await dialog.getByRole('textbox', { name: 'Event title' }).fill('Private linked session');
-    await dialog.getByRole('combobox').selectOption({ label: 'Private Indonesia grant' });
+    await chooseOption(dialog.getByRole('combobox'), 'Private Indonesia grant');
     await dialog.getByRole('button', { name: 'Save event', exact: true }).click();
     await expect(dialog).toHaveCount(0);
     await page.getByRole('button', { name: 'Show full month', exact: true }).click();
     await page.getByRole('button', { name: 'Filters', exact: false }).click();
-    await page.getByLabel('Destination', { exact: true }).selectOption('indonesia');
+    await chooseOption(page.getByLabel('Destination', { exact: true }), 'Indonesia');
     await page.getByRole('button', { name: 'Apply filters', exact: true }).click();
     await expect(eventCard(page, 'Private linked session')).toBeVisible();
     await expect(eventCard(page, 'Private Indonesia grant')).toBeVisible();
@@ -211,9 +208,7 @@ test.describe('private Calendar: mock Clerk sessions and local D1', () => {
         const dialog = page.getByRole('dialog');
         await dialog.getByRole('textbox', { name: 'Task title' }).fill('Education fair');
         await dialog.getByLabel('Due date · optional', { exact: true }).fill('2026-07-14');
-        await dialog
-          .getByRole('combobox')
-          .selectOption({ label: 'Japanese Government (MEXT) Scholarship' });
+        await chooseOption(dialog.getByRole('combobox'), 'Japanese Government (MEXT) Scholarship');
         await dialog.getByRole('button', { name: 'Save task', exact: true }).click();
         await expect(dialog).toHaveCount(0);
       } else {
@@ -269,7 +264,7 @@ test.describe('private Calendar: mock Clerk sessions and local D1', () => {
         expect((await response.body()).length).toBeGreaterThan(0);
         await expect(dialog).toHaveCount(0);
         if (mode === 'event' || mode === 'dated-task') {
-          await expect(page.getByLabel('Month', { exact: true })).toHaveValue('8');
+          await expect(page.getByLabel('Month', { exact: true })).toHaveText('August');
           await expect(page.getByRole('button', { name: /^2 Aug 2026,/ })).toHaveAttribute(
             'aria-pressed',
             'true',
@@ -287,7 +282,9 @@ test.describe('private Calendar: mock Clerk sessions and local D1', () => {
             personal(page).getByRole('button', { name: 'Add event', exact: true }),
           ).toBeFocused();
           await page.getByRole('button', { name: 'Filters', exact: false }).click();
-          await expect(page.getByLabel('Destination', { exact: true })).toHaveValue('');
+          await expect(page.getByLabel('Destination', { exact: true })).toHaveText(
+            'All destinations',
+          );
           await expect(
             page.getByLabel('Saved opportunities only', { exact: true }),
           ).not.toBeChecked();
@@ -409,7 +406,7 @@ test.describe('private Calendar: mock Clerk sessions and local D1', () => {
       'https://example.org/fair',
     );
     await expect(retained.getByLabel('All day', { exact: true })).toBeChecked();
-    await expect(retained.getByRole('combobox').locator('option:checked')).toHaveText(
+    await expect(retained.getByRole('combobox')).toHaveText(
       'Japanese Government (MEXT) Scholarship',
     );
     const edited = page.waitForRequest(isWrite);
@@ -866,9 +863,9 @@ test.describe('private Calendar: mock Clerk sessions and local D1', () => {
 
         await search.fill('');
         await expect(page).toHaveURL((url) => !url.searchParams.get('q'));
-        await page.getByLabel('Year', { exact: true }).selectOption('2026');
-        await expect(page.getByLabel('Year', { exact: true })).toHaveValue('2026');
-        await page.getByLabel('Month', { exact: true }).selectOption('7');
+        await chooseOption(page.getByLabel('Year', { exact: true }), '2026');
+        await expect(page.getByLabel('Year', { exact: true })).toHaveText('2026');
+        await chooseOption(page.getByLabel('Month', { exact: true }), 'July');
         const checkJuly = async () => {
           await expect(page.getByRole('heading', { name: 'July 2026', exact: true })).toBeVisible();
           await expect(search).toHaveValue('');

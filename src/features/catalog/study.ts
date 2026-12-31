@@ -52,11 +52,14 @@ export function matchesStudy(
     (!filters.studyMode ||
       (option.degreeLevel === 'S2' && filters.studyMode === option.studyMode)) &&
     matchesDestination(option.destinationCountry, filters) &&
-    (!filters.subject ||
-      filters.subject === option.subject ||
-      (Object.hasOwn(fields, filters.subject) &&
-        !!option.subject &&
-        fields[filters.subject]!.includes(option.subject))) &&
+    (!filters.subject.length ||
+      filters.subject.some(
+        (subject) =>
+          subject === option.subject ||
+          (Object.hasOwn(fields, subject) &&
+            !!option.subject &&
+            fields[subject]!.includes(option.subject)),
+      )) &&
     evaluateTeachingLanguage(option.language, filters).matches &&
     (!filters.degreeProgramId || filters.degreeProgramId === option.degreeProgramId)
   );

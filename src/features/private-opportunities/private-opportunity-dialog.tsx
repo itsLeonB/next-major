@@ -1,3 +1,4 @@
+import { SelectPicker } from '../../components/select-picker';
 import { Alert } from '../../components/ui/alert';
 import { useId, useRef, useState, type ReactNode } from 'react';
 import { useMutation } from '@tanstack/react-query';
@@ -295,7 +296,11 @@ function PrivateForm({
             setError(
               'Check the marked field. Use a name, a valid date, and an HTTP/HTTPS link without spaces or credentials.',
             );
-            formRef.current?.querySelector<HTMLElement>(`[name="${field}"]`)?.focus();
+            formRef.current
+              ?.querySelector<HTMLElement>(
+                `[data-field="${field}"], [name="${field}"]:not([type="hidden"])`,
+              )
+              ?.focus();
             return;
           }
           setError(null);
@@ -349,7 +354,7 @@ function PrivateForm({
           className="block gap-0 border-0 p-0"
         >
           <FieldLegend className="sr-only">{'Opportunity information'}</FieldLegend>
-          <FieldGroup className="block [&_select]:appearance-none">
+          <FieldGroup className="block">
             {input('name', 'Scholarship or university name', 180)}
             <div className="grid grid-cols-2 gap-4 [@media(width<=540px)]:grid-cols-1 [@media(width<=540px)]:gap-0">
               <Field data-disabled={mutation.isPending} className={fieldClass}>
@@ -357,16 +362,17 @@ function PrivateForm({
                   {'Opportunity type'}
                   <span className="text-[#9a3717]"> *</span>
                 </FieldLabel>
-                <select
+                <SelectPicker
                   id={`${id}-type`}
                   name="type"
-                  className={controlClass}
+                  disabled={mutation.isPending}
                   value={draft.type}
-                  onChange={(event) => change('type', event.target.value)}
-                >
-                  <option value="scholarship">{'Scholarship'}</option>
-                  <option value="university">{'University'}</option>
-                </select>
+                  onChange={(value) => change('type', value)}
+                  options={[
+                    { id: 'scholarship', name: 'Scholarship' },
+                    { id: 'university', name: 'University' },
+                  ]}
+                />
               </Field>
               {input('provider', 'Provider · optional', 200)}
             </div>
@@ -375,47 +381,47 @@ function PrivateForm({
                 <FieldLabel className="block leading-[1.55]" htmlFor={`${id}-country`}>
                   {'Destination · optional'}
                 </FieldLabel>
-                <select
+                <SelectPicker
                   id={`${id}-country`}
                   name="country"
-                  className={controlClass}
+                  disabled={mutation.isPending}
                   value={draft.country}
-                  onChange={(event) => change('country', event.target.value)}
-                >
-                  <option value="international">{'Undecided / multiple destinations'}</option>
-                  {countryChoices
-                    .filter((country) => country.id !== 'international')
-                    .sort((a, b) => a.en.localeCompare(b.en, 'en-GB'))
-                    .map((country) => (
-                      <option key={country.id} value={country.id}>
-                        {country.en}
-                      </option>
-                    ))}
-                </select>
+                  onChange={(value) => change('country', value)}
+                  options={[
+                    { id: 'international', name: 'Undecided / multiple destinations' },
+                    ...countryChoices
+                      .filter((country) => country.id !== 'international')
+                      .sort((a, b) => a.en.localeCompare(b.en, 'en-GB'))
+                      .map((country) => ({ id: country.id, name: country.en })),
+                  ]}
+                />
               </Field>
               <Field data-disabled={mutation.isPending} className={fieldClass}>
                 <FieldLabel className="block leading-[1.55]" htmlFor={`${id}-degree`}>
                   {'Degree level · optional'}
                 </FieldLabel>
-                <select
+                <SelectPicker
                   id={`${id}-degree`}
                   name="degree"
-                  className={controlClass}
+                  disabled={mutation.isPending}
                   value={draft.degree}
-                  onChange={(event) => change('degree', event.target.value)}
-                >
-                  <option value="">{'All / undecided'}</option>
-                  {draft.degree.includes(',') && (
-                    <option value={draft.degree}>
-                      {degreeText({ levels: plan?.source.levels ?? [] })}
-                    </option>
-                  )}
-                  {(['S1', 'S2', 'S3'] as const).map((level) => (
-                    <option key={level} value={level}>
-                      {degreeText({ levels: [level] })}
-                    </option>
-                  ))}
-                </select>
+                  onChange={(value) => change('degree', value)}
+                  options={[
+                    { id: '', name: 'All / undecided' },
+                    ...(draft.degree.includes(',')
+                      ? [
+                          {
+                            id: draft.degree,
+                            name: degreeText({ levels: plan?.source.levels ?? [] }),
+                          },
+                        ]
+                      : []),
+                    ...(['S1', 'S2', 'S3'] as const).map((level) => ({
+                      id: level,
+                      name: degreeText({ levels: [level] }),
+                    })),
+                  ]}
+                />
               </Field>
             </div>
             {input('url', 'Source link · optional', 2000, 'url')}

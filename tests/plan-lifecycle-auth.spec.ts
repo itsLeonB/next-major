@@ -1,3 +1,4 @@
+import { chooseOption } from './helpers/select';
 import { setMotionCookie } from './fixtures/motion';
 import { expect, type Page, type Request } from '@playwright/test';
 import {
@@ -385,7 +386,7 @@ test.describe('Plan lifecycle features with mock Clerk sessions and local D1', (
         let form = page.getByRole('dialog');
         await form.getByRole('textbox', { name: 'Task title' }).fill('Retained linked task');
         await form.getByLabel('Due date · optional', { exact: true }).fill('2026-07-15');
-        await form.getByRole('combobox').selectOption({ label: 'Chevening Scholarship' });
+        await chooseOption(form.getByRole('combobox'), 'Chevening Scholarship');
         await form.getByRole('button', { name: 'Save task', exact: true }).click();
         await expect(form).toHaveCount(0);
         await page.goto(`/calendar?lang=${lang}&year=2026&month=7`);
@@ -394,7 +395,7 @@ test.describe('Plan lifecycle features with mock Clerk sessions and local D1', (
         form = page.getByRole('dialog');
         await form.getByRole('textbox', { name: 'Event title' }).fill('Retained linked event');
         await form.getByLabel('Start date', { exact: false }).fill('2026-07-15');
-        await form.getByRole('combobox').selectOption({ label: 'Chevening Scholarship' });
+        await chooseOption(form.getByRole('combobox'), 'Chevening Scholarship');
         await form.getByRole('button', { name: 'Save event', exact: true }).click();
         await expect(form).toHaveCount(0);
         for (const mode of ['update', 'retire', 'restore'] as const) {

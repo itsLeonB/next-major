@@ -1,3 +1,4 @@
+import { chooseOption } from './helpers/select';
 import { setMotionCookie } from './fixtures/motion';
 import type { Page, Request } from '@playwright/test';
 import { expect } from '@playwright/test';
@@ -93,7 +94,7 @@ test.describe('tasks: mock Clerk and isolated local D1', () => {
     await dialog.getByRole('textbox', { name: 'Task title' }).fill(title);
     await dialog.getByLabel('Due date · optional', { exact: true }).fill(date);
     await dialog.getByRole('textbox', { name: 'Notes · optional', exact: true }).fill(notes);
-    if (linked) await dialog.getByRole('combobox').selectOption({ label: 'Chevening Scholarship' });
+    if (linked) await chooseOption(dialog.getByRole('combobox'), 'Chevening Scholarship');
     await dialog.getByRole('button', { name: 'Save task', exact: true }).click();
     await expect(dialog).toHaveCount(0);
   }
@@ -105,6 +106,26 @@ test.describe('tasks: mock Clerk and isolated local D1', () => {
     await expect(page.getByRole('status').filter({ hasText: 'Saved.' })).toBeVisible();
     await page.getByRole('link', { name: 'Plans', exact: true }).click();
   }
+
+  test('Escape closes the plan picker without closing the task editor', async ({
+    page,
+    studentA,
+  }) => {
+    await login(page, studentA!);
+    await section(page).getByRole('button', { name: 'Add task', exact: true }).click();
+    const editor = page.getByRole('dialog').last();
+    const picker = editor.getByRole('combobox', { name: 'Link to a plan · optional', exact: true });
+    await picker.focus();
+    await picker.press('ArrowDown');
+    await expect(
+      page.getByRole('option', { name: 'Not linked to a plan', exact: true }),
+    ).toBeVisible();
+    await page.keyboard.press('Escape');
+    await expect(page.getByRole('listbox')).toHaveCount(0);
+    await expect(editor).toBeVisible();
+    await expect(picker).toBeFocused();
+    await expect(picker).toHaveAttribute('aria-expanded', 'false');
+  });
 
   for (const lang of ['en'] as const)
     for (const width of [390, 1440]) {
@@ -532,9 +553,7 @@ test.describe('tasks: mock Clerk and isolated local D1', () => {
     await expect(
       retained.getByRole('textbox', { name: 'Notes · optional', exact: true }),
     ).toHaveValue('Private A notes');
-    await expect(retained.getByRole('combobox').locator('option:checked')).toHaveText(
-      'Chevening Scholarship',
-    );
+    await expect(retained.getByRole('combobox')).toHaveText('Chevening Scholarship');
     await page.keyboard.press('Escape');
     const other = await browser.newContext();
     try {

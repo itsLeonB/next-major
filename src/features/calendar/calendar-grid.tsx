@@ -1,3 +1,4 @@
+import { SelectPicker } from '../../components/select-picker';
 import type { DatedEvent } from './calendar-model';
 import { Button } from '../../components/ui/button';
 import { cn } from '../../lib/utils';
@@ -86,33 +87,26 @@ export function CalendarGrid({
             <label htmlFor="calendarMonth" className={calendarLabel}>
               {'Month'}
             </label>
-            <select
+            <SelectPicker
               id="calendarMonth"
-              className={calendarSelect}
-              value={month}
-              onChange={(event) => onMonth(year, Number(event.target.value))}
-            >
-              {Array.from({ length: 12 }, (_, index) => (
-                <option key={index} value={index + 1}>
-                  {monthName(index + 1)}
-                </option>
-              ))}
-            </select>
+              value={String(month)}
+              onChange={(value) => onMonth(year, Number(value))}
+              options={Array.from({ length: 12 }, (_, index) => ({
+                id: String(index + 1),
+                name: monthName(index + 1),
+              }))}
+            />
           </div>
           <div className="min-w-0">
             <label htmlFor="calendarYear" className={calendarLabel}>
               {'Year'}
             </label>
-            <select
+            <SelectPicker
               id="calendarYear"
-              className={calendarSelect}
-              value={year}
-              onChange={(event) => onMonth(Number(event.target.value), month)}
-            >
-              {years.map((value) => (
-                <option key={value}>{value}</option>
-              ))}
-            </select>
+              value={String(year)}
+              onChange={(value) => onMonth(Number(value), month)}
+              options={years.map((value) => ({ id: String(value), name: String(value) }))}
+            />
           </div>
         </div>
         <button className={calendarTextButton} onClick={onToday}>

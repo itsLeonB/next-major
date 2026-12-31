@@ -1,4 +1,5 @@
 import { expect } from '@playwright/test';
+import { chooseCatalogOption } from './catalog-picker';
 import { test, catalogReady } from './fixtures/public/fixtures';
 
 test('Indonesian citizens can change interview country without proving residence or changing nationality', async ({
@@ -16,9 +17,11 @@ test('Indonesian citizens can change interview country without proving residence
   await expect(match).toContainText('Interview: in person in Indonesia');
   await page.keyboard.press('Escape');
   await filters.click();
-  await expect(location).toHaveValue('indonesia');
-  await expect(location.getByRole('option', { name: 'Kenya', exact: true })).toHaveCount(1);
-  await location.selectOption('japan');
+  await expect(page.getByRole('button', { name: 'Remove Indonesia', exact: true })).toBeVisible();
+  await location.fill('Kenya');
+  await expect(page.getByRole('option', { name: 'Kenya', exact: true })).toBeVisible();
+  await location.press('Escape');
+  await chooseCatalogOption(page, 'Apply from', 'Japan');
   await page.getByRole('button', { name: 'Apply filters' }).click();
   await award.getByRole('button', { name: 'View details' }).click();
   await expect(match).toContainText('Tokyo interview');
