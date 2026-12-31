@@ -5,6 +5,10 @@ meta:
 
 # Can HKBU AI for Business qualify through IPS?
 
+**2026-12-31 Catalog decision: the accepted conditional Likely Match supersedes this note’s pending-match recommendation.** The [HKBU scholarship Catalog record](../../assets/catalog/scholarships/hkbu-international-postgraduate-scholarship/opportunity.yaml) records the owner’s source-priority decision: use the September 2027 AIB Registry designation over the undated central omission. Its `aib-technical-track` Study Option supports Full Funding only with Likely Matches enabled. This decision does not settle the source discrepancy, fee scope or unchecked costs; it does not prove publication order or an HKBU correction. The original research below remains unchanged.
+
+## Original research outcome (superseded)
+
 **2026-12-31: research complete; AIB remains pending for matching.** HKBU’s MSc in AI for Business (AIB), Technical-oriented Track, supports English master’s and Technology findings. Its Registry and programme pages explicitly offer the International Postgraduate Scholarship (IPS), but the central award list still names five other programmes. Preserve this official conflict. Conditional low-cost funding has evidence; neither a confirmed budget nor a universal shortfall has evidence.
 
 Scope and reader: give Catalog maintainers an AIB-only decision for [issue #183](https://github.com/itsLeonB/next-major/issues/183), under [#160](https://github.com/itsLeonB/next-major/issues/160). Apply [ADR 0003](../adr/0003-catalog-management.md), [ADR 0005](../adr/0005-allow-conditional-and-qualitative-likely-matches.md) and the [Glossary](../../GLOSSARY.md). Sections below record criteria, original evidence, funding scenarios, search limits and the retained finding. No Catalog or live-result change follows from this note.
@@ -231,6 +235,10 @@ Access limits and alternatives:
 - No email/contact, private offer access, wiki, issue, app, Catalog or other research-note edit occurred. No scholarship Round, Route or deadline was created. Public evidence cannot settle unpublished award-letter terms.
 
 ## Retained Catalog finding and remaining gaps
+
+**2026-12-31 update: the [accepted Catalog decision](../../assets/catalog/scholarships/hkbu-international-postgraduate-scholarship/opportunity.yaml) supersedes the pending-match recommendation below.** AIB’s Technical-oriented Track now supports a conditional Likely Match through the low-cost funding inference, never Confirmed Full Funding. The central discrepancy, 10% fee scope, required stay and unchecked costs remain unresolved evidence, not confirmed exclusions or exemptions. Payment timing remains a cash-flow warning, not a funding failure by itself. FinTech remains conflicting; this decision covers AIB only.
+
+### Original recommendation (superseded)
 
 Retain existing Opportunity `hkbu-international-postgraduate-scholarship` and Provider `uni-ror-0145fw131`; preserve all existing IDs, historical Rounds, Routes and private Plans. Do not alter other Study Options from this AIB-only check. There is no publication proposal that would make AIB match yet.
 
