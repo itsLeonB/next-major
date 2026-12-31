@@ -1650,7 +1650,7 @@ test('SI separates city budgets and preserves historical inputs, exact residence
   expect(studyMatch(business, { ...strictSearch, fullFunding: false })).toBeUndefined();
 });
 
-test('IYT preserves nine-month funding gaps and discloses permanent residence without claiming a Full Funding match', async () => {
+test('IYT matches only its scoped PoliTO annual funding estimate and preserves broad funding gaps', async () => {
   const { entries, version } = await Bun.file(join(output, 'v1/discovery.json')).json();
   const { card } = await Bun.file(
     join(output, 'v1', version, 'invest-your-talent-italy.json'),
@@ -1662,7 +1662,7 @@ test('IYT preserves nine-month funding gaps and discloses permanent residence wi
   expect(option.degreeProgramId).toBeUndefined();
   expect(option.findings.fullFunding.confidence).toBe('unknown');
   expect(option.findings.fullFunding.gap).toContain('EUR 10,800');
-  expect(option.findings.fullFunding.gap).toContain('Remaining months are unfunded');
+  expect(option.findings.fullFunding.gap).toContain('Three months have no separate payment');
   expect(option.findings.fullFunding.sources[0].checkedAt).toBe('2026-12-30');
   const residence = card.catalog.sharedFindings.residence;
   expect(residence).toMatchObject({ confidence: 'assumed', result: 'pass' });
@@ -1675,13 +1675,59 @@ test('IYT preserves nine-month funding gaps and discloses permanent residence wi
   });
   const summaries = entries.find((entry: { id: string }) => entry.id === card.id).card
     .catalogSummary.studyOptions;
+  const polito = card.catalog.studyOptions.find(
+    (item: { id: string }) => item.id === 'polito-computer-engineering-2026',
+  );
+  expect(polito).toMatchObject({
+    roundId: '2026-27',
+    degreeProgramId: 'polito-computer-engineering-english',
+    pastTerms: { year: 2026 },
+  });
+  const funding = polito.findings.fullFunding;
+  expect(funding).toMatchObject({
+    result: 'pass',
+    confidence: 'assumed',
+    assessment: {
+      basis: 'qualitative',
+      method: 'inference',
+      knownBudget: {
+        currency: 'EUR',
+        stipend: 10800,
+        tuition: 0,
+        tuitionWaiver: 0,
+        housing: 4800,
+        livingExcludingHousing: 4952,
+        mandatoryFees: 277.46,
+        taxes: 0,
+      },
+    },
+  });
+  expect(funding.assumption).toContain('published estimates cover your ordinary costs');
+  expect(funding.assessment.scope).toContain('October 2026–September 2027 only');
+  expect(funding.assessment.limits).toContain('20 January 2027');
+  expect(
+    funding.sources.some((source: { excerpt?: string }) => source.excerpt?.includes('€70.46')),
+  ).toBe(true);
+  const budget = funding.assessment.knownBudget;
+  expect(
+    budget.stipend - budget.housing - budget.livingExcludingHousing - budget.mandatoryFees,
+  ).toBeCloseTo(770.54, 2);
+  const broad = summaries.filter((item: { id: string }) => item.id === option.id);
   for (const filters of [originalSearch, strictSearch]) {
-    expect(studyMatch(summaries, filters)).toBeUndefined();
+    expect(studyMatch(summaries, filters)).toMatchObject({
+      id: polito.id,
+      label: 'Likely Match',
+      findings: { residence, fullFunding: funding },
+    });
+    expect(studyMatch(broad, filters)).toBeUndefined();
     expect(studyMatch(summaries, { ...filters, likely: false })).toBeUndefined();
     expect(studyMatch(summaries, { ...filters, fullFunding: false })).toMatchObject({
       label: 'Likely Match',
       findings: { residence },
     });
+    expect(
+      studyMatch(summaries, { ...filters, degreeProgramId: polito.degreeProgramId }),
+    ).toMatchObject({ id: polito.id });
   }
   expect(
     studyMatch(summaries, {
