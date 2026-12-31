@@ -1046,7 +1046,7 @@ test('NUS adds scoped Engineering and ECE Cybersecurity funding inferences witho
   ).toBeUndefined();
 });
 
-test('HKBU keeps business awards separate from the disputed FinTech designation and admission interview', async () => {
+test('HKBU scopes the conditional AIB technical match without resolving FinTech or shared funding gaps', async () => {
   const { entries, version } = await Bun.file(join(output, 'v1/discovery.json')).json();
   const { card } = await Bun.file(
     join(output, 'v1', version, 'hkbu-international-postgraduate-scholarship.json'),
@@ -1054,7 +1054,7 @@ test('HKBU keeps business awards separate from the disputed FinTech designation 
   expect(card.catalog.verification).toMatchObject({
     status: 'conflicting',
     lastCheckOutcome: 'conflicting',
-    lastCheckedAt: '2026-12-30',
+    lastCheckedAt: '2026-12-31',
   });
   expect(card.catalog.verification.conflicts).toEqual([
     {
@@ -1111,11 +1111,108 @@ test('HKBU keeps business awards separate from the disputed FinTech designation 
   });
   const summaries = entries.find((entry: { id: string }) => entry.id === card.id).card
     .catalogSummary.studyOptions;
-  for (const filters of [originalSearch, strictSearch]) {
-    expect(studyMatch(summaries, filters)).toBeUndefined();
-    expect(studyMatch(summaries, { ...filters, likely: false })).toBeUndefined();
+  const aib = card.catalog.studyOptions.find(
+    (option: { id: string }) => option.id === 'aib-technical-track',
+  );
+  expect(aib).toMatchObject({
+    degreeProgramId: 'hkbu-msc-ai-for-business-technical-track',
+    degreeLevel: 'S2',
+    destinationCountry: 'hongkong',
+    studyMode: 'coursework',
+    subject: 'Information Systems',
+    teachingLanguage: 'English',
+    findings: {
+      nationality: { confidence: 'confirmed', countries: ['indonesia'] },
+      noPriorTies: { confidence: 'confirmed', result: 'pass' },
+      residence: { confidence: 'assumed', result: 'pass' },
+      attendance: {
+        confidence: 'confirmed',
+        steps: [
+          { name: 'AIB admission application', presence: 'remote' },
+          { name: 'AIB admission interview if shortlisted', presence: 'remote' },
+          { name: 'Possible IPS scholarship interview', presence: 'remote' },
+        ],
+      },
+      noDeparture: { confidence: 'assumed', terms: 'checked-silence' },
+      fullFunding: {
+        confidence: 'assumed',
+        result: 'pass',
+        assessment: { basis: 'qualitative', method: 'inference' },
+      },
+    },
+  });
+  expect(aib.roundId).toBeUndefined();
+  expect(aib.routeId).toBeUndefined();
+  const funding = aib.findings.fullFunding;
+  expect(funding.assessment.knownBudget).toBeUndefined();
+  for (const text of [
+    'HK$100,000 total',
+    'HK$8,000/month',
+    'HK$1,500',
+    'HK$2,500',
+    'actual required stay',
+    'unknown 10% administrative-fee scope',
+  ]) {
+    expect(funding.assumption).toContain(text);
   }
-  expect(studyMatch(summaries, { ...strictSearch, fullFunding: false })).toBeUndefined();
+  for (const text of [
+    'HK$18,500',
+    'HK$57,500 shortfall',
+    'HK$30,623.50 shortfall',
+    'HK$36,000',
+    'not a universal minimum or failure',
+  ]) {
+    expect(funding.assessment.limits).toContain(text);
+  }
+  expect(funding.assessment.scope).toContain('Owner-selected Registry programme source priority');
+  expect(funding.assessment.scope).toContain('FinTech remains disputed');
+  expect(funding.assessment.uncheckedCosts).toContain('remain unchecked, not zero');
+  expect(funding.gap).toContain('not a confirmed bill');
+  expect(funding.gap).toContain('cash-flow risk, not total-funding failure');
+  expect(100000 - (8000 * 12 + 1500)).toBe(2500);
+  expect(100000 - (8000 * 10 + 1500)).toBe(18500);
+  expect(360000 * 0.1).toBe(36000);
+  for (const fact of Object.values(aib.findings) as {
+    sources: { checkedAt: string; excerpt: string }[];
+  }[]) {
+    for (const source of fact.sources) {
+      expect(source.checkedAt).toBe('2026-12-31');
+      expect(source.excerpt.length).toBeGreaterThan(0);
+    }
+  }
+  const { program } = await Bun.file(
+    join(output, 'v1', version, 'programs', aib.degreeProgramId + '.json'),
+  ).json();
+  expect(program).toMatchObject({
+    name: 'Master of Science in AI for Business — Technical-oriented Track',
+    subjects: ['Information Systems'],
+    level: 'S2',
+    teachingLanguages: ['English'],
+    studyLocations: ['hongkong'],
+    universities: [{ id: 'uni-ror-0145fw131' }],
+    scholarships: [{ id: card.id }],
+  });
+  const summary = summaries.find((option: { id: string }) => option.id === aib.id);
+  expect(summary.findings.fullFunding).toEqual(funding);
+  expect(summary.findings.residence).toEqual(aib.findings.residence);
+  expect(summary.findings.noDeparture).toEqual(aib.findings.noDeparture);
+  for (const filters of [originalSearch, strictSearch]) {
+    expect(studyMatch(summaries, filters)).toMatchObject({ id: aib.id, label: 'Likely Match' });
+    expect(studyMatch(summaries, { ...filters, likely: false })).toBeUndefined();
+    expect(
+      studyMatch(
+        summaries.filter((option: { id: string }) => option.id !== aib.id),
+        filters,
+      ),
+    ).toBeUndefined();
+    expect(
+      studyMatch(summaries, { ...filters, degreeProgramId: aib.degreeProgramId }),
+    ).toMatchObject({ id: aib.id, label: 'Likely Match' });
+  }
+  expect(studyMatch(summaries, { ...strictSearch, fullFunding: false })).toMatchObject({
+    id: aib.id,
+  });
+  expect(studyMatch(summaries, { ...strictSearch, subject: 'FinTech' })).toBeUndefined();
   expect(
     studyMatch(
       summaries.filter((option: { id: string }) => option.id === 'designated-business'),
