@@ -109,7 +109,7 @@ export function CatalogCard({
             <MatchAssumptions match={match} />
           </>
         )}
-        <CatalogGeography opportunity={p} />
+        <CatalogGeography opportunity={p} showLanguages={!match} />
         {!university && <p className="mb-4 text-[14px] text-muted-foreground">{p.cardSummary}</p>}
         {reasons.length > 0 && (
           <div className="mb-4 flex items-start gap-[6px] text-[13px] text-[#5d5149] [&_.icon]:mt-[2px] [&_.icon]:size-4">

@@ -12,10 +12,10 @@ test('departure evidence stays with the applicable Route and cannot overstate pe
     await cp('tests/fixtures/degree-programs', source, { recursive: true });
     await cp('tests/fixtures/study-matches', source, { recursive: true });
     await buildCatalog(source, output);
-    const index = Bun.file(join(output, 'v1/discovery.json'));
+    const index = Bun.file(join(output, 'v2/discovery.json'));
     const published = await index.text();
     const { card } = await Bun.file(
-      join(output, 'v1', JSON.parse(published).version, 'mobility-award.json'),
+      join(output, 'v2', JSON.parse(published).version, 'mobility-award.json'),
     ).json();
     expect(card.catalog.sharedFindings.noDeparture).toMatchObject({
       terms: 'explicit',

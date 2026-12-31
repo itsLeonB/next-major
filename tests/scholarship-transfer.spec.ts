@@ -450,6 +450,7 @@ for (const width of [1440, 390]) {
       await expect(
         detail
           .getByRole('link', { name: new URL(source).hostname + ' · checked ' + checkedAt })
+          .and(detail.locator('a[href="' + source + '"]'))
           .first(),
       ).toHaveAttribute('href', source);
       await expect(

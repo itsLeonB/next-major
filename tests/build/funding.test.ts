@@ -41,17 +41,17 @@ test('publishes qualitative funding with exact scope, dated evidence and uncheck
     };
     await Bun.write(path, stringify(record));
     await buildCatalog(source, output);
-    const { version, entries } = await Bun.file(join(output, 'v1/discovery.json')).json();
+    const { version, entries } = await Bun.file(join(output, 'v2/discovery.json')).json();
     const summary = entries.find((entry: { id: string }) => entry.id === 'budget-award').card
       .catalogSummary.studyOptions[0];
     expect(summary.confidence.fullFunding).toBe('assumed');
     expect(summary.findings.fullFunding).toEqual(record.sharedFindings.fullFunding);
     expect(summary.findings.nationality).toBeUndefined();
-    const { card } = await Bun.file(join(output, 'v1', version, 'budget-award.json')).json();
+    const { card } = await Bun.file(join(output, 'v2', version, 'budget-award.json')).json();
     expect(card.catalog.sharedFindings.fullFunding).toEqual(record.sharedFindings.fullFunding);
     expect(card.catalogSummary.studyOptions[1].confidence.fullFunding).toBeUndefined();
 
-    const publication = await Bun.file(join(output, 'v1/discovery.json')).text();
+    const publication = await Bun.file(join(output, 'v2/discovery.json')).text();
     const valid = structuredClone(record.sharedFindings.fullFunding);
     const invalid = [
       { ...valid, confidence: 'confirmed' },
@@ -76,7 +76,7 @@ test('publishes qualitative funding with exact scope, dated evidence and uncheck
       record.sharedFindings.fullFunding = finding;
       await Bun.write(path, stringify(record));
       await expect(buildCatalog(source, output)).rejects.toThrow();
-      expect(await Bun.file(join(output, 'v1/discovery.json')).text()).toBe(publication);
+      expect(await Bun.file(join(output, 'v2/discovery.json')).text()).toBe(publication);
     }
     record.sharedFindings.fullFunding = {
       ...valid,
@@ -116,7 +116,7 @@ test('qualitative assumptions retain known budgets and cannot replace funding fa
         uncheckedCosts: 'Costs remain unchecked.',
       },
     };
-    const file = Bun.file(join(output, 'v1/discovery.json'));
+    const file = Bun.file(join(output, 'v2/discovery.json'));
     const published = await file.text();
     for (const shared of [
       original.sharedFindings.fullFunding,
@@ -167,7 +167,7 @@ test('qualitative assumptions retain known budgets and cannot replace funding fa
       checkedAt: '2025-05-02',
     });
     const retainedDetail = await Bun.file(
-      join(output, 'v1', (await file.json()).version, 'budget-award.json'),
+      join(output, 'v2', (await file.json()).version, 'budget-award.json'),
     ).json();
     expect(retainedDetail.card.catalog.studyOptions[0].findings.fullFunding.sources).toEqual(
       retained.sources,
@@ -190,7 +190,7 @@ test('qualitative assumptions retain known budgets and cannot replace funding fa
     expect(excluded.confidence.fullFunding).toBeUndefined();
     expect(excluded.findings.fullFunding).toBeUndefined();
     const { version } = await file.json();
-    const { card } = await Bun.file(join(output, 'v1', version, 'budget-award.json')).json();
+    const { card } = await Bun.file(join(output, 'v2', version, 'budget-award.json')).json();
     expect(card.catalog.studyOptions[0].findings.fullFunding).toMatchObject({
       confidence: 'confirmed',
       result: 'fail',
@@ -228,7 +228,7 @@ test('passing budgets need evidence for zero housing or living costs', async () 
     };
     await Bun.write(path, stringify(record));
     await buildCatalog(source, output);
-    const published = await Bun.file(join(output, 'v1/discovery.json')).text();
+    const published = await Bun.file(join(output, 'v2/discovery.json')).text();
     const documented = structuredClone(assessment);
     record.sharedFindings.fullFunding = {
       confidence: 'assumed',
@@ -250,7 +250,7 @@ test('passing budgets need evidence for zero housing or living costs', async () 
     };
     await Bun.write(path, stringify(record));
     await expect(buildCatalog(source, output)).rejects.toThrow();
-    expect(await Bun.file(join(output, 'v1/discovery.json')).text()).toBe(published);
+    expect(await Bun.file(join(output, 'v2/discovery.json')).text()).toBe(published);
   } finally {
     await rm(root, { recursive: true, force: true });
   }
@@ -264,10 +264,10 @@ test('publishes one award budget with dated evidence and the course-specific sho
     await cp('tests/fixtures/degree-programs', source, { recursive: true });
     await cp('tests/fixtures/funding', source, { recursive: true });
     await buildCatalog(source, output);
-    const index = Bun.file(join(output, 'v1/discovery.json'));
+    const index = Bun.file(join(output, 'v2/discovery.json'));
     const { version } = await index.json();
     const detail = async (id: string) =>
-      (await Bun.file(join(output, 'v1', version, id + '.json')).json()).card.catalog;
+      (await Bun.file(join(output, 'v2', version, id + '.json')).json()).card.catalog;
     const award = await detail('budget-award');
     expect(award.sharedFindings.fullFunding).toMatchObject({
       result: 'pass',

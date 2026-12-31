@@ -1,6 +1,7 @@
 import countries from '../../../assets/countries.json';
 import type { CatalogSearch } from './source';
-import type { StudyOption } from './yaml-source';
+import type { OptionSummary, StudyOption } from './yaml-source';
+import { evaluateTeachingLanguage } from './teaching-language';
 
 export const subjectGroups = {
   Technology: [
@@ -41,7 +42,10 @@ export function matchesDestination(
   );
 }
 
-export function matchesStudy(option: StudyOption, filters: CatalogSearch) {
+export function matchesStudy(
+  option: StudyOption & Pick<OptionSummary, 'language'>,
+  filters: CatalogSearch,
+) {
   const fields: Record<string, string[]> = subjectGroups;
   return (
     (!filters.degree || filters.degree === option.degreeLevel) &&
@@ -53,7 +57,7 @@ export function matchesStudy(option: StudyOption, filters: CatalogSearch) {
       (Object.hasOwn(fields, filters.subject) &&
         !!option.subject &&
         fields[filters.subject]!.includes(option.subject))) &&
-    (!filters.teachingLanguage || filters.teachingLanguage === option.teachingLanguage) &&
+    evaluateTeachingLanguage(option.language, filters).matches &&
     (!filters.degreeProgramId || filters.degreeProgramId === option.degreeProgramId)
   );
 }

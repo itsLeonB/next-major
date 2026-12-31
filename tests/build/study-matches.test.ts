@@ -21,8 +21,8 @@ async function fixture(run: (source: string, output: string) => Promise<void>) {
 
 test('publishes shared evidence and exceptions independently of record verification', () =>
   fixture(async (_, output) => {
-    const { version } = await Bun.file(join(output, 'v1/discovery.json')).json();
-    const { card } = await Bun.file(join(output, 'v1', version, 'scope-award.json')).json();
+    const { version } = await Bun.file(join(output, 'v2/discovery.json')).json();
+    const { card } = await Bun.file(join(output, 'v2', version, 'scope-award.json')).json();
     expect(card.catalog.verification.status).toBe('unconfirmed');
     expect(card.catalog.sharedFindings.degreeLevel).toMatchObject({
       confidence: 'confirmed',
@@ -44,7 +44,7 @@ test('invalid evidence and broken scopes cannot replace the published Catalog', 
   fixture(async (source, output) => {
     const file = Bun.file(join(source, 'scholarships/scope-award/opportunity.yaml'));
     const yaml = await file.text();
-    const index = Bun.file(join(output, 'v1/discovery.json'));
+    const index = Bun.file(join(output, 'v2/discovery.json'));
     const published = await index.text();
     for (const [from, to] of [
       ['id: nomination', 'id: direct'],
@@ -77,8 +77,8 @@ test('a sourced residence requirement can stay unknown without losing its rule',
     };
     await Bun.write(path, stringify(record));
     await buildCatalog(source, output);
-    const { version, entries } = await Bun.file(join(output, 'v1/discovery.json')).json();
-    const { card } = await Bun.file(join(output, 'v1', version, 'archive-award.json')).json();
+    const { version, entries } = await Bun.file(join(output, 'v2/discovery.json')).json();
+    const { card } = await Bun.file(join(output, 'v2', version, 'archive-award.json')).json();
     expect(card.catalog.sharedFindings.residence).toEqual(record.sharedFindings.residence);
     expect(
       entries.find((entry: { id: string }) => entry.id === 'archive-award').card.catalogSummary
@@ -101,14 +101,14 @@ test('publishes exact residence assumptions but never lets them replace a known 
     record.studyOptions[0].findings = { ...record.studyOptions[0].findings, residence };
     await Bun.write(path, stringify(record));
     await buildCatalog(source, output);
-    const index = Bun.file(join(output, 'v1/discovery.json'));
+    const index = Bun.file(join(output, 'v2/discovery.json'));
     const published = await index.text();
     const { entries, version } = JSON.parse(published);
     const summary = entries.find((entry: { id: string }) => entry.id === 'archive-award').card
       .catalogSummary.studyOptions[0];
     expect(summary.confidence.residence).toBe('assumed');
     expect(summary.findings.residence).toEqual(residence);
-    const detail = await Bun.file(join(output, 'v1', version, 'archive-award.json')).json();
+    const detail = await Bun.file(join(output, 'v2', version, 'archive-award.json')).json();
     expect(detail.card.catalog.studyOptions[0].findings.residence).toEqual(residence);
 
     for (const blocked of [
@@ -138,7 +138,7 @@ test('publishes exact residence assumptions but never lets them replace a known 
 
 test('publishes current course failures without filling missing descriptors from historical terms', () =>
   fixture(async (_, output) => {
-    const { entries } = await Bun.file(join(output, 'v1/discovery.json')).json();
+    const { entries } = await Bun.file(join(output, 'v2/discovery.json')).json();
     const options = entries.find((entry: { id: string }) => entry.id === 'overlap-award').card
       .catalogSummary.studyOptions;
     expect(options).toHaveLength(9);
@@ -164,8 +164,8 @@ test('publishes current course failures without filling missing descriptors from
 
 test('past terms keep their dated assumption without creating a Round or deadline', () =>
   fixture(async (_, output) => {
-    const { version } = await Bun.file(join(output, 'v1/discovery.json')).json();
-    const { card } = await Bun.file(join(output, 'v1', version, 'archive-award.json')).json();
+    const { version } = await Bun.file(join(output, 'v2/discovery.json')).json();
+    const { card } = await Bun.file(join(output, 'v2', version, 'archive-award.json')).json();
     expect(card.catalog.studyOptions[1].pastTerms).toMatchObject({
       year: 2024,
       gap: 'Current terms unavailable.',

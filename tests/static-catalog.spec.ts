@@ -5,7 +5,7 @@ for (const status of ['confirmed', 'unconfirmed', 'conflicting'] as const)
     page,
   }) => {
     await page.setViewportSize({ width: status === 'unconfirmed' ? 390 : 1440, height: 900 });
-    await page.route('**/assets/catalog/v1/*/chevening.json', async (route) => {
+    await page.route('**/assets/catalog/v2/*/chevening.json', async (route) => {
       const response = await route.fetch();
       const detail = await response.json();
       const sourceUrls = [
@@ -108,7 +108,7 @@ test('discovery, details and comparison share the built release without Catalog 
   await expect(page.getByRole('alert')).toHaveCount(0);
   await expect(card).toContainText('Foreign, Commonwealth & Development Office');
   expect(paths).toEqual([]);
-  const indexResponse = await request.get('/assets/catalog/v1/discovery.json');
+  const indexResponse = await request.get('/assets/catalog/v2/discovery.json');
   expect(indexResponse.ok()).toBe(true);
   const index = await indexResponse.json();
   expect(index.entries.map((entry: { id: string }) => entry.id)).toContain('chevening');

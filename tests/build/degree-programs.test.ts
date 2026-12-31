@@ -18,7 +18,7 @@ async function fixture(run: (source: string, output: string) => Promise<void>) {
 test('two awards share a Degree Program and two courses share one admission process, not new Plan targets', () =>
   fixture(async (source, output) => {
     await buildCatalog(source, output);
-    const { entries, version } = await Bun.file(join(output, 'v1/discovery.json')).json();
+    const { entries, version } = await Bun.file(join(output, 'v2/discovery.json')).json();
     expect(entries.map(({ id }: { id: string }) => id).sort()).toEqual([
       'example-college',
       'graduate-entry',
@@ -27,7 +27,7 @@ test('two awards share a Degree Program and two courses share one admission proc
       'sample-field-award',
       'sample-joint-award',
     ]);
-    const detail = (id: string) => Bun.file(join(output, 'v1', version, id + '.json')).json();
+    const detail = (id: string) => Bun.file(join(output, 'v2', version, id + '.json')).json();
     for (const id of ['sample-data-award', 'sample-joint-award'])
       expect((await detail(id)).card.catalog.degreePrograms).toEqual(['data-msc']);
     expect((await detail('graduate-entry')).card.catalog.degreePrograms).toEqual([
@@ -71,8 +71,8 @@ test('adding a course link preserves legacy Plan targets and Round references', 
     );
     const publish = async () => {
       await buildCatalog(source, output);
-      const { version } = await Bun.file(join(output, 'v1/discovery.json')).json();
-      return Bun.file(join(output, 'v1', version, 'sample-data-award.json')).json();
+      const { version } = await Bun.file(join(output, 'v2/discovery.json')).json();
+      return Bun.file(join(output, 'v2', version, 'sample-data-award.json')).json();
     };
     const legacy = await publish();
     expect(legacy.card.catalog.degreePrograms).toBeUndefined();
@@ -104,7 +104,7 @@ for (const [path, before, after] of [
   test('rejects invalid link without replacing publication: ' + path + ' → ' + after, () =>
     fixture(async (source, output) => {
       await buildCatalog(source, output);
-      const index = join(output, 'v1/discovery.json');
+      const index = join(output, 'v2/discovery.json');
       const original = await Bun.file(index).text();
       const file = join(source, path + '.yaml');
       await writeFile(file, (await Bun.file(file).text()).replace(before, after));

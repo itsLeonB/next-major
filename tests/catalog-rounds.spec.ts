@@ -155,7 +155,7 @@ test('evidence link names include visible facts and hostnames', async ({ page })
   expect(await sources.count()).toBeGreaterThan(0);
   expect(await claims.count()).toBeGreaterThan(0);
   for (const link of [...(await sources.all()), ...(await claims.all())]) {
-    const visible = (await link.innerText()).trim();
+    const visible = (await link.innerText()).replace(/\s+/g, ' ').trim();
     await expect
       .soft(link)
       .toHaveAccessibleName(new RegExp(visible.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')), {

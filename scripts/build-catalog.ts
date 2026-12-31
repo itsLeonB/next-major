@@ -5,6 +5,7 @@ import { parse } from 'yaml';
 import defaultCountries from '../assets/countries.json' with { type: 'json' };
 import {
   programRecord,
+  publishedTeachingLanguage,
   type DegreeProgram,
   type OptionSummary,
   type PublishedProgram,
@@ -20,6 +21,10 @@ import {
 import { sourceID } from '../src/features/catalog/source';
 import type { PublicOpportunity } from '../src/features/catalog/source';
 import { staticLogo } from './catalog-assets';
+import {
+  publishTeachingLanguages,
+  type CountryLanguages,
+} from '../src/features/catalog/teaching-language';
 
 async function records(directory: string) {
   return (await readdir(directory)).filter((name) => /\.ya?ml$/.test(name)).sort();
@@ -42,7 +47,7 @@ async function readRounds(path: string) {
 }
 
 type Support = {
-  countries?: Record<string, { en: string }>;
+  countries?: CountryLanguages;
   logos?: Record<string, { data_uri: string }>;
 };
 export async function readCatalog(
@@ -156,8 +161,7 @@ export async function readCatalog(
           !opportunity.degreePrograms?.includes(course.id) ||
           course.level !== option.degreeLevel ||
           !course.studyLocations.includes(option.destinationCountry) ||
-          (option.subject && !course.subjects.includes(option.subject)) ||
-          (option.teachingLanguage && !course.teachingLanguages.includes(option.teachingLanguage))
+          (option.subject && !course.subjects.includes(option.subject))
         )
           throw new Error('Incompatible Degree Program: ' + option.degreeProgramId);
       }
@@ -180,7 +184,33 @@ export async function readCatalog(
     ])
       if (!Object.hasOwn(countries, country)) throw new Error(`Unknown country: ${country}`);
 
-  return { providers, opportunities, programs };
+  const publication = new Map([
+    ...[...providers.values()].map(
+      (record) => [record.id, publishTeachingLanguages(record, { countries, programs })] as const,
+    ),
+    ...[...programs.values()].map(
+      (record) => [record.id, publishTeachingLanguages(record, { countries, programs })] as const,
+    ),
+    ...opportunities.map(
+      (record) => [record.id, publishTeachingLanguages(record, { countries, programs })] as const,
+    ),
+  ]);
+  const optionPublication = new Map(
+    opportunities.flatMap((opportunity) =>
+      opportunity.kind === 'scholarship'
+        ? (opportunity.studyOptions ?? []).map(
+            (option) =>
+              [
+                option,
+                publishTeachingLanguages({ option, opportunity }, { countries, programs }),
+              ] as const,
+          )
+        : [],
+    ),
+  );
+  for (const language of [...publication.values(), ...optionPublication.values()])
+    publishedTeachingLanguage.parse(language);
+  return { providers, opportunities, programs, publication, optionPublication };
 }
 
 export async function buildCatalog(
@@ -188,10 +218,14 @@ export async function buildCatalog(
   output = 'assets/catalog/generated',
   { countries = defaultCountries, logos }: Support = {},
 ) {
-  const { providers, opportunities, programs } = await readCatalog(source, { countries, logos });
+  const { providers, opportunities, programs, publication, optionPublication } = await readCatalog(
+    source,
+    { countries, logos },
+  );
   const link = (record: { id: string; name: string }) => ({ id: record.id, name: record.name });
   const courses: PublishedProgram[] = [...programs.values()].map((program) => ({
     ...program,
+    language: publication.get(program.id)!,
     universities: program.universities.map((id) => link(providers.get(id)!)),
     admissions: opportunities
       .filter((item) => item.kind === 'admission' && item.degreePrograms?.includes(program.id))
@@ -240,16 +274,19 @@ export async function buildCatalog(
       verifiedAt: opportunity.verification.lastVerifiedAt,
       catalogSummary: {
         verificationStatus: opportunity.verification.status,
+        language: publication.get(opportunity.id)!,
         discontinued: opportunity.kind === 'scholarship' ? opportunity.discontinued : undefined,
         studyOptions:
           opportunity.kind === 'scholarship'
-            ? opportunity.studyOptions?.map(({ findings, pastTerms, ...terms }) => {
+            ? opportunity.studyOptions?.map((option) => {
+                const { findings, pastTerms, ...terms } = option;
                 const confidence: OptionSummary['confidence'] = {};
                 const rules = { ...opportunity.sharedFindings, ...findings };
                 for (const [key, finding] of Object.entries(rules)) {
                   if ('result' in finding && finding.result === 'pass')
                     confidence[key as keyof typeof confidence] = finding.confidence;
                 }
+
                 const { nationality, attendance } = rules;
                 if (
                   nationality &&
@@ -264,8 +301,11 @@ export async function buildCatalog(
                     : undefined;
                 return {
                   ...terms,
+                  language: optionPublication.get(option)!,
                   findings: Object.fromEntries(
-                    Object.entries(rules).filter(([, fact]) => fact.confidence === 'assumed'),
+                    Object.entries(rules).filter(
+                      ([key, fact]) => key === 'teachingLanguage' || fact.confidence === 'assumed',
+                    ),
                   ),
                   pastTerms,
                   degreeProgramName: terms.degreeProgramId
@@ -315,7 +355,7 @@ export async function buildCatalog(
           : {}),
       },
     };
-    return { schemaVersion: 1, opportunity, providers: related, card };
+    return { schemaVersion: 2, opportunity, providers: related, card };
   });
   const universities = [...providers.values()]
     .filter((provider) => provider.university)
@@ -356,6 +396,7 @@ export async function buildCatalog(
         verifiedAt: provider.verification.lastVerifiedAt,
         catalogSummary: {
           kind: 'university',
+          language: publication.get(provider.id)!,
           verificationStatus: provider.verification.status,
           destinations: [],
           destinationsComplete: false,
@@ -377,7 +418,7 @@ export async function buildCatalog(
             .map(link),
         },
       };
-      return { schemaVersion: 1, provider, providers: [provider], card };
+      return { schemaVersion: 2, provider, providers: [provider], card };
     });
   const listings = [...details, ...universities];
   const version = createHash('sha256')
@@ -385,13 +426,13 @@ export async function buildCatalog(
     .digest('hex')
     .slice(0, 16);
   const index = {
-    schemaVersion: 1,
+    schemaVersion: 2,
     version,
     entries: listings.map((detail) => {
       const { catalog: _catalog, ...card } = detail.card;
       return {
         id: card.id,
-        detailPath: `/assets/catalog/v1/${version}/${card.id}.json`,
+        detailPath: `/assets/catalog/v2/${version}/${card.id}.json`,
         card: { ...card, requirements: [] },
       };
     }),
@@ -400,20 +441,20 @@ export async function buildCatalog(
   await mkdir(dirname(output), { recursive: true });
   const staging = await mkdtemp(output + '-');
   try {
-    await mkdir(join(staging, 'v1', version), { recursive: true });
-    await writeFile(join(staging, 'v1/discovery.json'), JSON.stringify(index) + '\n');
+    await mkdir(join(staging, 'v2', version), { recursive: true });
+    await writeFile(join(staging, 'v2/discovery.json'), JSON.stringify(index) + '\n');
     for (const detail of listings)
       await writeFile(
-        join(staging, 'v1', version, detail.card.id + '.json'),
+        join(staging, 'v2', version, detail.card.id + '.json'),
         JSON.stringify({ ...detail, version }) + '\n',
       );
     if (courses.length) {
-      const directory = join(staging, 'v1', version, 'programs');
+      const directory = join(staging, 'v2', version, 'programs');
       await mkdir(directory);
       for (const program of courses)
         await writeFile(
           join(directory, program.id + '.json'),
-          JSON.stringify({ schemaVersion: 1, version, program }) + '\n',
+          JSON.stringify({ schemaVersion: 2, version, program }) + '\n',
         );
     }
     await replacePublication(staging, output);

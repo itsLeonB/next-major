@@ -118,6 +118,13 @@ studyOptions:
     degreeLevel: S3
     destinationCountry: uk
     roundId: spring
+    findings:
+      teachingLanguage:
+        confidence: conflicting
+        gap: The course sources disagree about teaching language.
+        sources:
+          - { url: https://college.example/language-a, checkedAt: 2025-04-04 }
+          - { url: https://college.example/language-b, checkedAt: 2025-04-04 }
   - id: earlier-doctorate
     degreeLevel: S3
     destinationCountry: uk

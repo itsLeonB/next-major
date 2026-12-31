@@ -55,7 +55,7 @@ test('one course must offer the selected language at the selected campus', async
   await page.getByLabel('Master’s study').selectOption('coursework');
   await page.getByLabel('Subject or group').selectOption('Technology');
   await page.getByLabel('Teaching language').selectOption('English');
-  await page.getByLabel('Degree program').selectOption({ label: 'MSc Computing' });
+  await page.getByLabel('Degree program', { exact: true }).selectOption({ label: 'MSc Computing' });
   await chooseDestination(page, 'Africa');
   await apply.click();
   await expect(award).toContainText('MSc Computing');
@@ -106,11 +106,11 @@ test('a group rule covers a region search but not a named course or specific sub
   await expect(page.getByRole('dialog')).toContainText('Technology · English · United Kingdom');
   await page.keyboard.press('Escape');
   await open.click();
-  await page.getByLabel('Degree program').selectOption('computing-msc');
+  await page.getByLabel('Degree program', { exact: true }).selectOption('computing-msc');
   await apply.click();
   await expect(page.getByRole('status')).toHaveText('0 opportunities');
   await open.click();
-  await page.getByLabel('Degree program').selectOption('');
+  await page.getByLabel('Degree program', { exact: true }).selectOption('');
   await page.getByLabel('Subject or group').selectOption('Computer Science');
   await apply.click();
   await expect(page.getByRole('status')).toHaveText('0 opportunities');

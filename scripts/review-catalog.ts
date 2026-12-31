@@ -6,6 +6,7 @@ import { parse } from 'yaml';
 import { z } from 'zod';
 import { buildCatalog } from './build-catalog';
 import { staticLogo } from './catalog-assets';
+import { httpsURL } from '../src/features/catalog/source';
 
 type Value = null | boolean | number | string | Value[] | { [key: string]: Value };
 type Evidence = Value | undefined;
@@ -237,7 +238,14 @@ async function snapshot(revision: string, directory: string) {
       return value;
     };
     const countries = z
-      .record(z.string(), z.object({ en: z.string().min(1) }))
+      .record(
+        z.string(),
+        z.object({
+          en: z.string().min(1),
+          teachingLanguages: z.array(z.string().trim().min(1)).optional(),
+          teachingLanguageSources: z.array(httpsURL).optional(),
+        }),
+      )
       .parse(data(supportPaths[0]!));
     const registry = data(supportPaths[1]!);
     if (!object(registry)) throw new Error('Expected a logo registry object');

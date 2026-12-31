@@ -378,33 +378,34 @@ export function CatalogPage() {
                   ))}
                 </select>
               </Field>
-              {(type === 'all' || type === 'scholarship') &&
-                studyKeys
-                  .filter(
-                    (key) =>
-                      type === 'scholarship' || key === 'subject' || key === 'teachingLanguage',
-                  )
-                  .map((key) => (
-                    <Field key={key} className="block min-w-0">
-                      <label className={labelClass} htmlFor={key}>
-                        {studyFilters[key].label}
-                      </label>
-                      <select
-                        id={key}
-                        name={key}
-                        className={selectClass}
-                        value={choices[key]}
-                        onChange={(event) => changeChoice(key, event.target.value)}
-                      >
-                        <option value="">Any</option>
-                        {[...studyFilters[key].values].map(([value, label]) => (
-                          <option key={value} value={value}>
-                            {label}
-                          </option>
-                        ))}
-                      </select>
-                    </Field>
-                  ))}
+              {studyKeys
+                .filter(
+                  (key) =>
+                    key === 'teachingLanguage' ||
+                    type === 'scholarship' ||
+                    (type === 'all' && key === 'subject'),
+                )
+                .map((key) => (
+                  <Field key={key} className="block min-w-0">
+                    <label className={labelClass} htmlFor={key}>
+                      {studyFilters[key].label}
+                    </label>
+                    <select
+                      id={key}
+                      name={key}
+                      className={selectClass}
+                      value={choices[key]}
+                      onChange={(event) => changeChoice(key, event.target.value)}
+                    >
+                      <option value="">Any</option>
+                      {[...studyFilters[key].values].map(([value, label]) => (
+                        <option key={value} value={value}>
+                          {label}
+                        </option>
+                      ))}
+                    </select>
+                  </Field>
+                ))}
             </div>
             <fieldset className="min-w-0 border-t border-[#e4d9ce] pt-4">
               <legend className="float-left mb-2 w-full text-[14px] font-[650]">
@@ -494,7 +495,7 @@ export function CatalogPage() {
                 ...((type === 'all' || type === 'scholarship') &&
                 (value === 'all' || value === 'scholarship')
                   ? {}
-                  : studySearch.parse({})),
+                  : { ...studySearch.parse({}), teachingLanguage: study.teachingLanguage }),
                 page: 1,
               });
           }}

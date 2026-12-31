@@ -9,6 +9,7 @@ import {
 } from './fixtures/clerk-mock/fixtures';
 import { decodeServerFnRequest, encodeServerFnRequest } from './fixtures/server-fn-request';
 import { readServerFnError } from './fixtures/server-fn-response';
+import { catalogReady } from './fixtures/public/fixtures';
 
 const profileWrite = (request: Request) =>
   request.method() === 'POST' &&
@@ -204,7 +205,8 @@ test.describe('mock Clerk study goals with local D1', () => {
     // Destinations are bundled. Hold an actual public detail request in another tab.
     const explore = await page.context().newPage();
     await explore.goto('/explore?q=MEXT');
-    const path = '**/assets/catalog/v1/*/mext.json';
+    await catalogReady(explore);
+    const path = '**/assets/catalog/v2/*/mext.json';
     await explore.route(
       path,
       async (route) => {

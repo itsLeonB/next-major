@@ -5,6 +5,7 @@ import { isCountry } from './eligibility';
 import { subjects } from './study';
 import { consistentFunding, fundingAssessment } from './funding-assessment';
 import { assetName, httpsURL, sourceID } from './source';
+import type { PublishedTeachingLanguage } from './teaching-language';
 
 const text = z.string().trim().min(1);
 const precision = z.iso.date().or(z.string().regex(/^\d{4}(-(0[1-9]|1[0-2]))?$/));
@@ -281,7 +282,12 @@ export const roundRecord = roundFields
   }));
 export type ApplicationRound = z.infer<typeof roundRecord> & { id: string };
 
+const teachingLanguages = {
+  teachingLanguage: text.optional(),
+  teachingLanguages: z.array(text).min(1).optional(),
+};
 const providerFields = z.strictObject({
+  ...teachingLanguages,
   name: text,
   website: httpsURL,
   country: sourceID.optional(),
@@ -300,7 +306,8 @@ const programFields = z.strictObject({
   universities: z.array(sourceID).min(1),
   level,
   subjects: z.array(text).min(1),
-  teachingLanguages: z.array(text).min(1),
+  ...teachingLanguages,
+  teachingLanguageAssumption: text.optional(),
   studyLocations: z.array(sourceID).min(1),
   verification,
 });
@@ -313,8 +320,10 @@ export type PublishedProgram = Omit<DegreeProgram, 'universities'> & {
   universities: { id: string; name: string }[];
   admissions: { id: string; name: string }[];
   scholarships: { id: string; name: string }[];
+  language: PublishedTeachingLanguage;
 };
 const admission = z.strictObject({
+  ...teachingLanguages,
   degreePrograms: z.array(sourceID).optional(),
   name: text,
   primaryProvider: sourceID,
@@ -357,6 +366,29 @@ const conflicting = z.strictObject({
   ),
 });
 const finding = z.discriminatedUnion('confidence', [confirmed, assumed, unknown, conflicting]);
+export const publishedTeachingLanguage = z.strictObject({
+  locations: z.array(
+    z.strictObject({
+      country: z.string(),
+      languages: z.array(text),
+      provenance: z.enum(['own', 'program', 'country']),
+      sourceUrls: z.array(httpsURL),
+    }),
+  ),
+  historicalLanguages: z.array(text),
+  blocked: z.boolean(),
+  requiresLikely: z.boolean(),
+  confidence: z.enum(['confirmed', 'assumed', 'unverified']),
+  evidence: z.array(
+    z.strictObject({
+      scope: z.enum(['own', 'shared', 'program']),
+      ...teachingLanguages,
+      teachingLanguageAssumption: text.optional(),
+      verification: verification.optional(),
+      finding: finding.optional(),
+    }),
+  ),
+}) satisfies z.ZodType<PublishedTeachingLanguage>;
 const noDeparture = z.union([
   confirmed.extend({ terms: z.literal('explicit'), result: z.literal('pass') }),
   confirmed.extend({ terms: z.enum(['mandatory', 'deferred']), result: z.literal('fail') }),
@@ -410,7 +442,8 @@ const studyOption = z.strictObject({
   studyMode: z.enum(['coursework', 'research']).optional(),
   sourceUrl: httpsURL.optional(),
   subject: z.enum(subjects).optional(),
-  teachingLanguage: text.optional(),
+  ...teachingLanguages,
+  teachingLanguageAssumption: text.optional(),
   roundId: sourceID.optional(),
   routeId: sourceID.optional(),
   findings: findings.optional(),
@@ -480,12 +513,14 @@ export type Provider = z.infer<typeof providerRecord> & { id: string };
 export type Scholarship = z.infer<typeof scholarshipRecord> & { id: string; kind: 'scholarship' };
 export type Admission = z.infer<typeof admissionRecord> & { id: string; kind: 'admission' };
 export type OptionSummary = StudyOption & {
+  language: PublishedTeachingLanguage;
   degreeProgramName?: string;
   pastYear?: number;
   requiredPresence?: ('remote' | string[])[];
   confidence: Partial<Record<keyof NonNullable<StudyOption['findings']>, 'confirmed' | 'assumed'>>;
 };
 export type CatalogSummary = {
+  language: PublishedTeachingLanguage;
   discontinued?: boolean;
   studyOptions?: OptionSummary[];
   verificationStatus?: Verification['status'];

@@ -11,7 +11,7 @@ test('publish explicit Study Options and reject unsupported course links before 
       output = join(root, 'output');
     await cp('tests/fixtures/study-options', source, { recursive: true });
     await buildCatalog(source, output);
-    const index = Bun.file(join(output, 'v1/discovery.json'));
+    const index = Bun.file(join(output, 'v2/discovery.json'));
     const published = await index.text();
     const { entries } = JSON.parse(published);
     const award = entries.find(({ id }: { id: string }) => id === 'world-study-award');

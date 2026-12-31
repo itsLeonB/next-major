@@ -103,7 +103,8 @@ studyOptions:
     destinationCountry: uk
     studyMode: coursework
     subject: Computer Science
-    teachingLanguage: English (assumed for UK study)
+    teachingLanguage: English
+    teachingLanguageAssumption: English is assumed for UK study; course language is not verified.
     roundId: 2027-28
     routeId: indonesia
     sourceUrl: *greenwich

@@ -400,7 +400,7 @@ test.describe('Plan lifecycle features with mock Clerk sessions and local D1', (
         for (const mode of ['update', 'retire', 'restore'] as const) {
           await publish(mode);
           const name = mode === 'update' ? 'Reviewed Chevening' : 'Chevening Scholarship';
-          const index = await (await page.request.get('/assets/catalog/v1/discovery.json')).json();
+          const index = await (await page.request.get('/assets/catalog/v2/discovery.json')).json();
           const entry = index.entries.find((item: { id: string }) => item.id === 'chevening');
           if (mode === 'retire') expect(entry).toBeUndefined();
           else {

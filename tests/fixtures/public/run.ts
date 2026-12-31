@@ -87,13 +87,13 @@ await withBuildWorkspace(async (scratch) => {
       if (mode !== 'restore') await rename(output, directoryFor(mode));
       const client = join(directoryFor(mode), 'client');
       const assets = await Array.fromAsync(new Bun.Glob('**/*.json').scan(client));
-      const index = 'assets/catalog/v1/discovery.json';
+      const index = 'assets/catalog/v2/discovery.json';
       const { entries, version } = await Bun.file(join(client, index)).json();
       const programs = await Array.fromAsync(
         new Bun.Glob('programs/*.{yaml,yml}').scan(join(scratch, 'assets/catalog')),
       );
       const courses = programs.map(
-        (file) => 'assets/catalog/v1/' + version + '/' + file.replace(/\.ya?ml$/, '.json'),
+        (file) => 'assets/catalog/v2/' + version + '/' + file.replace(/\.ya?ml$/, '.json'),
       );
       assert.deepEqual(
         assets.sort(),
