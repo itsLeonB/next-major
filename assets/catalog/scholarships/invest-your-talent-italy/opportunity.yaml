@@ -5,7 +5,9 @@ destinations: [italy]
 destinationsComplete: true
 website: &portal https://investyourtalentapplication.esteri.it/SITOIYT/EN/current-call
 description: MAECI's separate work-study scholarship with ICE and Uni-Italia. The 2026–27 call covers listed English-taught master's and postgraduate courses with a compulsory internship in Italy. This is not the general MAECI Scholarship.
-funding: EUR 10,800 for nine months from October 2026, plus exemption from enrolment fees and university contributions. Regional tax, stamp duty, insurance, housing and travel remain the student's responsibility. Renewal has separate conditions; Full Funding is unverified.
+funding: EUR 10,800 for nine paid months from October 2026, plus tuition exemption. Assumed Full Funding for the low-cost PoliTO Computer Engineering scenario over October 2026–September 2027 only. The stipend can cover estimated housing, living costs, required insurance and fees; no separate housing benefit. One-off upfront fees and airfare remain applicant-paid. Renewal has separate conditions; whole-degree coverage is not confirmed.
+eligibleUniversities: [uni-ror-00bgk9508]
+degreePrograms: [polito-computer-engineering-english]
 applicationMethod: separate-application
 eligibleFields:
   [Engineering and Advanced Technologies, Architecture and Design, Economics and Management]
@@ -18,8 +20,9 @@ verification:
     - &ministry https://www.esteri.it/en/servizi-opportunita/opportunita/borse-di-studio/per-cittadini-stranieri/progetti-speciali/invest-your-talent-in-italy/
     - &regulations https://investyourtalentapplication.esteri.it/sitoiyt/en/pdf/Regulations_of_the_IYT_Scholaship.pdf
     - &faq https://investyourtalentapplication.esteri.it/sitoiyt/EN/frequently-asked-questions
+    - &politoIyt https://www.polito.it/didattica/studenti-internazionali/supporto-economico/invest-your-talent-in-italy
   officialSourceUrls: *official
-  lastCheckedAt: 2026-12-30
+  lastCheckedAt: 2026-12-31
   lastCheckOutcome: unchanged
   lastVerifiedAt: 2026-11-16
 sharedFindings:
@@ -93,7 +96,7 @@ studyOptions:
       teachingLanguage: *technology
       fullFunding:
         confidence: unknown
-        gap: The EUR 10,800 stipend for nine months from October 2026 and tuition exemption do not establish Full Funding. No same-place budget covers housing, living costs, regional tax, stamp duty and required insurance. The call excludes accommodation and travel; no supported shortfall amount is known. Payments of EUR 4,800, EUR 3,000 and EUR 3,000 depend on arrival, enrolment and progress; the first is due in December/January. Remaining months are unfunded. Renewal requires 30 credits by 20 July 2027, Italian-course attendance and internship paperwork, not guaranteed support for a whole degree.
+        gap: The EUR 10,800 stipend for nine months from October 2026 and tuition exemption do not establish Full Funding. No same-place budget covers housing, living costs, regional tax, stamp duty and required insurance. The call excludes accommodation and travel; no supported shortfall amount is known. Payments of EUR 4,800, EUR 3,000 and EUR 3,000 depend on arrival, enrolment and progress; the first is due in December/January. Three months have no separate payment; annual coverage depends on the course and local costs. Renewal requires 30 credits by 20 July 2027, Italian-course attendance and internship paperwork, not guaranteed support for a whole degree.
         sources:
           - url: https://investyourtalent.esteri.it/SitoIYT/EN/pdf/CALL_IYT_ENGLISH_2026.pdf
             checkedAt: 2026-12-30
@@ -107,3 +110,95 @@ studyOptions:
           - url: https://investyourtalent.esteri.it/SitoIYT/EN/pdf/CALL_IYT_ENGLISH_2026.pdf
             checkedAt: 2026-12-30
             excerpt: Winners of scholarships offered by the IYT programme are exempt from paying enrolment fees and university contributions, except for the following amounts
+  - id: polito-computer-engineering-2026
+    roundId: 2026-27
+    degreeProgramId: polito-computer-engineering-english
+    degreeLevel: S2
+    destinationCountry: italy
+    subject: Technology
+    teachingLanguage: English
+    sourceUrl: *politoIyt
+    pastTerms:
+      year: 2026
+      assumption: The 2026–27 call and PoliTO course listing support this historical annual scenario, not a new application round.
+      gap: Confirm later terms before applying. No new deadline or open application is inferred.
+      sources:
+        - { url: *call, checkedAt: 2026-12-31 }
+        - { url: *politoIyt, checkedAt: 2026-12-31 }
+    findings:
+      degreeProgramId:
+        result: pass
+        confidence: confirmed
+        sources:
+          - url: *politoIyt
+            checkedAt: 2026-12-31
+            excerpt: COMPUTER ENGINEERING
+          - url: &politoRequirements https://www.polito.it/sites/default/files/2025-12/A.%20Y.%2020262027%20COURSE%20SPECIFIC%20REQUIREMENTS.pdf
+            checkedAt: 2026-12-31
+            excerpt: COMPUTER ENGINEERING
+      subject: &politoCourse
+        result: pass
+        confidence: confirmed
+        sources:
+          - { url: *politoRequirements, checkedAt: 2026-12-31 }
+          - url: https://www.polito.it/sites/default/files/2026-10/Doc_Politiche_Ateneo_Programmazione_Didattica_2026_2030_def_sito.pdf
+            checkedAt: 2026-12-31
+            excerpt: erogato interamente in lingua inglese
+      teachingLanguage: *politoCourse
+      fullFunding:
+        confidence: assumed
+        result: pass
+        assumption: Assumed Full Funding for PoliTO Computer Engineering over October 2026–September 2027 if you secure a EUR 400/month room and the low-end published estimates cover your ordinary costs. This includes 12 months of living costs, two calendar-year SSN insurance payments, annual university fees and one residence permit. One-off upfront fees and airfare remain applicant-paid.
+        gap: This is an annual low-cost scenario, not guaranteed housing or whole-degree funding. Renewal requires progress, Italian-course attendance and internship paperwork. The official January/July 2027 paperwork dates remain unresolved for renewal. Payment timing and personal cash availability are separate from this funding result.
+        sources:
+          - url: https://investyourtalent.esteri.it/SitoIYT/EN/pdf/CALL_IYT_ENGLISH_2026.pdf
+            checkedAt: 2026-12-31
+            excerpt: The winner of an IYT scholarship will receive an annual scholarship of €10,800
+          - url: https://investyourtalent.esteri.it/SitoIYT/EN/pdf/CALL_IYT_ENGLISH_2026.pdf
+            checkedAt: 2026-12-31
+            excerpt: Winners of scholarships offered by the IYT programme are exempt from paying enrolment fees and university contributions, except for the following amounts
+          - url: https://investyourtalent.esteri.it/SitoIYT/EN/pdf/CALL_IYT_ENGLISH_2026.pdf
+            checkedAt: 2026-12-31
+            excerpt: The scholarship does not cover travel expenses and does not include accommodation.
+          - url: &politoCosts https://www.polito.it/en/education/international-students/practical-information/cost-of-living
+            checkedAt: 2026-12-31
+            excerpt: 400-600 euros per month for a single room
+          - url: *politoCosts
+            checkedAt: 2026-12-31
+            excerpt: The average monthly cost for food can vary between 200 and 300 euros
+          - url: *politoCosts
+            checkedAt: 2026-12-31
+            excerpt: approximately 26 euros
+          - url: *politoCosts
+            checkedAt: 2026-12-31
+            excerpt: around 70-100 euros per month
+          - url: https://www.polito.it/sites/default/files/2026-10/ENG_Regolamento%20L%20imma%2025_26%20%2B%20LM_LS.pdf
+            checkedAt: 2026-12-31
+            excerpt: Enrolment stamp duty
+          - url: https://www.polito.it/sites/default/files/2026-09/Health_Care_Guide_PoliTO.pdf
+            checkedAt: 2026-12-31
+            excerpt: SSN registration is valid on a calendar-year basis, from 1 January to 31 December.
+          - url: https://www.polito.it/en/education/international-students/practical-information/residence-permits-and-stay-requirements
+            checkedAt: 2026-12-31
+            excerpt: 'Electronic residence permit: €70.46'
+        assessment:
+          basis: qualitative
+          method: inference
+          claim: The annual IYT award can cover a low-cost 12-month Turin budget and tuition exemption for PoliTO Computer Engineering.
+          scope: One IYT award, PoliTO Computer Engineering English-taught pathway, October 2026–September 2027 only; not other courses or whole-degree coverage.
+          place: Politecnico di Torino, Turin, Italy
+          period: October 2026–September 2027, including three months without separate stipend payments
+          uncheckedCosts: Low-end room availability and actual spending are not guaranteed. Treating published estimates as covering phone, personal care, clothing, supplies and study materials is a maintainer-approved assumption, not itemized source evidence. Future prices and any additional recurring charges remain unchecked. One-off upfront fees and airfare are exceptions, not reimbursed benefits.
+          limits: Annual costs are EUR 10,029.46 against EUR 10,800, leaving EUR 770.54 under the accepted assumptions. The original EUR 9,913 scenario omitted the known EUR 116.46 residence-permit cost, retained here rather than erased. Renewal is not guaranteed; the official terms retain both 20 January 2027 internship-paperwork and 20 July 2027 renewal dates. No date is corrected or used to promise year-two coverage. Personal cash needed before payment is tracked separately in issue 193 and does not change the coverage result.
+          knownBudget:
+            place: Politecnico di Torino, Turin, Italy
+            period: 12 months, October 2026–September 2027; dated local estimates, not guaranteed future prices
+            currency: EUR
+            stipend: 10800
+            tuition: 0
+            tuitionWaiver: 0
+            housing: 4800
+            livingExcludingHousing: 4952
+            mandatoryFees: 277.46
+            taxes: 0
+            limits: Housing EUR 400/month is counted once. Other living costs are food EUR 200/month, utilities/internet EUR 70/month and transport about EUR 26/month, plus two EUR 700 calendar-year SSN payments. Fees include EUR 140 regional tax, EUR 16 enrolment stamp duty, EUR 5 accident insurance and EUR 116.46 residence permit (EUR 30 postage, EUR 70.46 permit and EUR 16 stamp). Tuition is net of the full exemption, not a claim about gross tuition. Zero taxes reflects the call's scholarship IRPEF exemption, not exemption from other charges. Ordinary costs beyond the listed rows use the accepted published-estimate assumption, not zero-cost evidence. One-off upfront fees and airfare are outside this total.

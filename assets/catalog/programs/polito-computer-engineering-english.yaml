@@ -1,0 +1,16 @@
+name: Computer Engineering (English-taught pathway)
+universities: [uni-ror-00bgk9508]
+level: S2
+subjects: [Technology]
+teachingLanguages: [English]
+studyLocations: [italy]
+verification:
+  status: confirmed
+  sourceUrls: &sources
+    - https://www.polito.it/en/education/master-s-degree-programmes/computer-engineering
+    - https://www.polito.it/sites/default/files/2025-12/A.%20Y.%2020262027%20COURSE%20SPECIFIC%20REQUIREMENTS.pdf
+    - https://www.polito.it/sites/default/files/2026-10/Doc_Politiche_Ateneo_Programmazione_Didattica_2026_2030_def_sito.pdf
+    - https://www.polito.it/didattica/studenti-internazionali/supporto-economico/invest-your-talent-in-italy
+  officialSourceUrls: *sources
+  lastCheckedAt: 2026-12-31
+  lastVerifiedAt: 2026-12-31

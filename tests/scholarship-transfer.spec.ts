@@ -9,26 +9,45 @@ test.afterAll(async () => {
   await publish('restore');
 });
 
-test('IYT discloses permanent residence but keeps its funding gap excluded', async ({ page }) => {
-  const search =
-    '/explore?type=scholarship&q=Invest&degree=S2&country=italy&applyFrom=indonesia&noPriorTies=true&subject=Technology&teachingLanguage=English&noDeparture=true';
-  const award = page.getByRole('article', { name: 'Invest Your Talent in Italy', exact: true });
-  await page.goto(search);
-  await expect(award).toHaveCount(0);
-  await page.goto(search + '&likely=true');
-  await expect(award).toContainText('permanently resident in Indonesia');
-  await expect(award).toContainText('do not prove your permanent residence');
-  await award.getByRole('button', { name: 'View details', exact: true }).click();
-  const detail = page.getByRole('dialog');
-  await expect(detail).toContainText('Residence rules: assumed');
-  await expect(detail).toContainText('Full Funding: unknown');
-  await expect(detail).toContainText('EUR 10,800');
-  await expect(detail).toContainText('Remaining months are unfunded');
-  await expect(detail).not.toContainText('No legal residence required:');
-  await page.keyboard.press('Escape');
-  await page.goto(search + '&likely=true&fullFunding=true');
-  await expect(award).toHaveCount(0);
-});
+for (const width of [1440, 390]) {
+  test(`IYT shows its scoped annual Full Funding estimate before Save: ${width}`, async ({
+    page,
+  }) => {
+    await page.setViewportSize({ width, height: 900 });
+    const search =
+      '/explore?type=scholarship&q=Invest&degree=S2&country=italy&applyFrom=indonesia&noPriorTies=true&fullFunding=true';
+    const award = page.getByRole('article', { name: 'Invest Your Talent in Italy', exact: true });
+    await page.goto(search);
+    await expect(award).toHaveCount(0);
+    await page.goto(search + '&likely=true');
+    await expect(award).toContainText('Likely Match');
+    await expect(award).toContainText('Computer Engineering (English-taught pathway)');
+    await expect(award).toContainText('published estimates cover your ordinary costs');
+    await page.goto(
+      search + '&likely=true&subject=Technology&teachingLanguage=English&noDeparture=true',
+    );
+    await expect(award).toContainText('permanently resident in Indonesia');
+    await expect(award).toContainText('do not prove your permanent residence');
+    await award.getByRole('button', { name: 'View details', exact: true }).click();
+    const detail = page.getByRole('dialog');
+    await expect(detail).toContainText('Residence rules: assumed');
+    await expect(detail).toContainText('Full Funding: qualitative assumption');
+    await expect(detail).toContainText('October 2026–September 2027 only');
+    await expect(detail).toContainText('two calendar-year SSN insurance payments');
+    await expect(detail).toContainText('Stipend: 10,800');
+    await expect(detail).toContainText('Mandatory fees: 277.46');
+    await expect(detail).toContainText('Housing: 4,800');
+    await expect(detail).toContainText('Living costs excluding housing: 4,952');
+    await expect(detail).toContainText('not guaranteed housing or whole-degree funding');
+    await expect(detail).toContainText('20 January 2027');
+    await expect(detail).not.toContainText('No legal residence required:');
+    await page.keyboard.press('Escape');
+    await page.goto(search + '&likely=true&degreeProgramId=polito-computer-engineering-english');
+    await expect(award).toContainText('Likely Match');
+    await page.goto(search + '&likely=true&degreeProgramId=eth-zurich-msc-computer-science');
+    await expect(award).toHaveCount(0);
+  });
+}
 
 for (const [program, name, subject] of [
   [
@@ -571,7 +590,6 @@ test('the original search keeps real evidence, historical terms and application 
       'return home and work there for at least two years',
     ],
     ['chevening', 'Chevening Scholarship', 'return home for at least two years'],
-    ['invest-your-talent-italy', 'Invest Your Talent in Italy', 'Full Funding: unknown'],
     [
       'daad-all-disciplines',
       'Study Scholarships – Master Studies for All Academic Disciplines',
