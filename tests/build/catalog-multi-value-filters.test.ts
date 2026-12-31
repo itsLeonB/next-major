@@ -272,6 +272,16 @@ test('empty arrays do not activate subject or language filters or hide stand-alo
   const university = { ...card, type: 'university' as const, catalogSummary: undefined };
   expect(discover(catalogSearch.parse({}), undefined, [university]).total).toBe(1);
   expect(discover(catalogSearch.parse({ applyFrom: [] }), undefined, [university]).total).toBe(1);
+  for (const applyFrom of [
+    ['indonesia', 'japan'],
+    ['japan', 'indonesia'],
+  ]) {
+    expect(discover(catalogSearch.parse({ applyFrom }), undefined, [university]).total).toBe(1);
+    expect(
+      discover(catalogSearch.parse({ applyFrom, noPriorTies: true }), undefined, [university])
+        .total,
+    ).toBe(0);
+  }
   expect(
     discover(catalogSearch.parse({ applyFrom: 'france' }), undefined, [university]).total,
   ).toBe(0);

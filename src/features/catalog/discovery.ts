@@ -67,8 +67,7 @@ export function discover(filters: CatalogSearch, profile?: Profile, catalog = st
     const options = p.catalogSummary?.studyOptions;
     if (p.catalogSummary?.discontinued) return false;
     const eligibilityFilter =
-      (filters.applyFrom.length > 0 &&
-        (filters.applyFrom.length !== 1 || filters.applyFrom[0] !== 'indonesia')) ||
+      (filters.applyFrom.length > 0 && !filters.applyFrom.includes('indonesia')) ||
       filters.noPriorTies;
     if (eligibilityFilter && !options) return false;
     if (options) {

@@ -3,7 +3,72 @@ import { catalogReady, chooseDestination, test } from './fixtures/public/fixture
 import { chooseCatalogOption } from './catalog-picker';
 import { closePicker } from './helpers/select';
 
+for (const width of [320, 390, 1440]) {
+  test(`Sort dropdown fits long options beside a compact selection: ${width}`, async ({ page }) => {
+    await page.setViewportSize({ width, height: 900 });
+    await page.emulateMedia({ reducedMotion: 'reduce' });
+    await page.goto('/explore?sort=qs');
+    await catalogReady(page);
+    const sort = page.getByRole('combobox', { name: 'Sort results', exact: true });
+    const trigger = await sort.boundingBox();
+    await sort.click();
+    const longest = page.getByRole('option', { name: 'Your preferences first', exact: true });
+    await expect(longest).toBeVisible();
+    const popup = page.getByRole('listbox').locator('..');
+    await expect(popup).not.toHaveAttribute('data-starting-style');
+    const panel = await popup.boundingBox();
+    expect(panel!.width).toBeGreaterThanOrEqual(trigger!.width);
+    expect(panel!.x).toBeGreaterThanOrEqual(0);
+    expect(panel!.x + panel!.width).toBeLessThanOrEqual(width);
+    expect((await longest.boundingBox())!.height).toBeLessThan(44);
+    await longest.click();
+    await expect(page).toHaveURL(/sort=recommended/);
+  });
+}
+
 for (const width of [1440, 390]) {
+  test(`Escape preserves selections while Clear and chip removal still work: ${width}`, async ({
+    page,
+  }) => {
+    await page.setViewportSize({ width, height: 900 });
+    await page.goto('/explore?country=japan&subject=Technology&teachingLanguage=English');
+    await catalogReady(page);
+    await page.getByRole('button', { name: 'Filters', exact: true }).click();
+    for (const [label, name, clearLabel] of [
+      ['Destination', 'Japan', 'destinations'],
+      ['Apply from', 'Indonesia', 'application countries'],
+      ['Subject or group', 'Technology', 'subjects'],
+      ['Teaching language', 'English', 'teaching languages'],
+    ]) {
+      const input = page.getByRole('combobox', { name: label, exact: true });
+      const chip = page.getByRole('button', { name: 'Remove ' + name, exact: true });
+      await input.click();
+      await expect(input).toHaveAttribute('aria-expanded', 'true');
+      await input.press('Escape');
+      await expect(input).toHaveAttribute('aria-expanded', 'false');
+      await expect(page.locator('[role="listbox"]')).toHaveCount(0);
+      await expect(chip).toBeVisible();
+      await input.press('Escape');
+      await expect(chip).toBeVisible();
+      await page.getByRole('button', { name: 'Clear ' + clearLabel, exact: true }).click();
+      await expect(chip).toHaveCount(0);
+      await input.fill(name);
+      await page.getByRole('option', { name, exact: true }).click();
+      await closePicker(input);
+      await expect(chip).toBeVisible();
+      await chip.click();
+      await expect(chip).toHaveCount(0);
+    }
+    await page.getByRole('button', { name: 'Apply filters', exact: true }).click();
+    await expect(page).toHaveURL(
+      (url) =>
+        url.searchParams.get('applyFrom') === '[]' &&
+        url.searchParams.get('subject') === '[]' &&
+        url.searchParams.get('teachingLanguage') === '[]' &&
+        url.searchParams.get('country') === '',
+    );
+  });
+
   test(`searchable filters keep multiple choices, pending drafts and explicit clears: ${width}`, async ({
     page,
   }) => {

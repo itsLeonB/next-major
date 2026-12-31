@@ -46,7 +46,9 @@ export function MultiSelectPicker({
       name={name}
       items={groups}
       value={selected}
-      onValueChange={(options) => onChange(options.map((option) => option.id))}
+      onValueChange={(options, details) => {
+        if (details.reason !== 'escape-key') onChange(options.map((option) => option.id));
+      }}
       itemToStringLabel={(option: SelectOption) => option.name}
       itemToStringValue={(option: SelectOption) => option.id}
       isItemEqualToValue={(a: SelectOption, b: SelectOption) => a.id === b.id}
@@ -100,7 +102,7 @@ export function MultiSelectPicker({
       </Combobox.InputGroup>
       <Combobox.Portal>
         <Combobox.Positioner className="z-50 outline-none" sideOffset={6}>
-          <Combobox.Popup className="w-(--anchor-width) max-w-(--available-width) origin-(--transform-origin) overflow-hidden rounded-xl border border-border bg-popover text-popover-foreground shadow-[0_12px_32px_#31353c1f,0_2px_6px_#31353c0a] transition-[scale,opacity] duration-150 ease-out motion-reduce:transition-none data-ending-style:scale-[.98] data-ending-style:opacity-0 data-starting-style:scale-[.98] data-starting-style:opacity-0">
+          <Combobox.Popup className="w-max min-w-(--anchor-width) max-w-(--available-width) origin-(--transform-origin) overflow-hidden rounded-xl border border-border bg-popover text-popover-foreground shadow-[0_12px_32px_#31353c1f,0_2px_6px_#31353c0a] transition-[scale,opacity] duration-150 ease-out motion-reduce:transition-none data-ending-style:scale-[.98] data-ending-style:opacity-0 data-starting-style:scale-[.98] data-starting-style:opacity-0">
             <Combobox.Empty>
               <p className="px-4 py-3 text-[14px] text-muted-foreground">No {label} match.</p>
             </Combobox.Empty>
@@ -190,7 +192,7 @@ export function SelectPicker({
           alignItemWithTrigger={false}
           className="z-50 outline-none"
         >
-          <Select.Popup className="w-(--anchor-width) max-w-(--available-width) origin-(--transform-origin) overflow-hidden rounded-xl border border-border bg-popover text-popover-foreground shadow-[0_12px_32px_#31353c1f,0_2px_6px_#31353c0a] transition-[scale,opacity] duration-150 ease-out motion-reduce:transition-none data-ending-style:scale-[.98] data-ending-style:opacity-0 data-starting-style:scale-[.98] data-starting-style:opacity-0">
+          <Select.Popup className="w-max min-w-(--anchor-width) max-w-(--available-width) origin-(--transform-origin) overflow-hidden rounded-xl border border-border bg-popover text-popover-foreground shadow-[0_12px_32px_#31353c1f,0_2px_6px_#31353c0a] transition-[scale,opacity] duration-150 ease-out motion-reduce:transition-none data-ending-style:scale-[.98] data-ending-style:opacity-0 data-starting-style:scale-[.98] data-starting-style:opacity-0">
             <Select.List className="max-h-[min(22rem,var(--available-height))] overflow-y-auto overscroll-contain p-1 outline-0">
               <Select.Group>
                 {options.map((option) => (
