@@ -37,10 +37,11 @@ for (const width of [1440, 390]) {
     ).toBeVisible();
     await expect(label).toContainText('A full scholarship for eligible master’s study.');
     await expect(budget).not.toContainText('costs remain unchecked');
-    await expect(budget.getByRole('link', { name: /checked 2026-10-04/ })).toHaveAttribute(
-      'href',
-      'https://study.example/conditional-terms',
-    );
+    const budgetSources = budget.getByRole('link', { name: /checked 2026-10-04/ });
+    expect(await budgetSources.count()).toBeGreaterThan(0);
+    for (const source of await budgetSources.all()) {
+      await expect(source).toHaveAttribute('href', 'https://study.example/conditional-terms');
+    }
     await label.getByRole('button', { name: 'View details', exact: true }).click();
     const detail = page.getByRole('dialog');
     await expect(detail).toContainText('You have not lived in Germany for more than 15 months.');
