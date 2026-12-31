@@ -19,6 +19,10 @@ Before editing files for a substantial task:
 - State in each worker brief who may run heavy checks. Other workers can edit or do read-only review while they wait.
 - Use focused checks during edits. Keep every required final check; a timeout under shared load needs an isolated rerun, not a pass.
 
+## Coding standards
+
+Before adding, restyling or refactoring UI, read [coding standards](docs/agents/coding-standards.md).
+
 ## Agent skills
 
 ### Issue tracker
