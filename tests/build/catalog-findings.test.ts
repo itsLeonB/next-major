@@ -1221,7 +1221,7 @@ test('HKBU scopes the conditional AIB technical match without resolving FinTech 
   ).toMatchObject({ id: 'designated-business' });
 });
 
-test('Maastricht resolves the ministry hold but its published budget cannot hide the excluded cleaning fee', async () => {
+test('Maastricht keeps upfront exceptions visible and matches only on assumed ongoing coverage', async () => {
   const { entries, version } = await Bun.file(join(output, 'v1/discovery.json')).json();
   const { card, opportunity } = await Bun.file(
     join(output, 'v1', version, 'maastricht-university-nl-high-potential.json'),
@@ -1252,16 +1252,34 @@ test('Maastricht resolves the ministry hold but its published budget cannot hide
     roundId: 'nl-high-potential-2027-28',
   });
   expect(option.findings.fullFunding).toMatchObject({
-    confidence: 'confirmed',
-    result: 'fail',
-    assessment: { stipend: 20150, mandatoryFees: 75, housing: 12480, livingExcludingHousing: 7670 },
+    confidence: 'assumed',
+    result: 'pass',
+    assessment: {
+      basis: 'qualitative',
+      method: 'provider-label',
+      knownBudget: {
+        stipend: 20150,
+        mandatoryFees: 0,
+        housing: 12480,
+        livingExcludingHousing: 7670,
+      },
+    },
   });
   expect(option.findings.fullFunding.sources[1]).toMatchObject({
     checkedAt: '2026-12-30',
     excerpt: expect.stringContaining('paid to Maastricht Housing upfront'),
   });
-  expect(option.findings.fullFunding.assessment.limits).toContain('not an award-wide failure');
+  expect(option.findings.fullFunding.assumption).toContain('pay airfare');
+  expect(option.findings.fullFunding.assumption).toContain('EUR 75 upfront cleaning');
+  expect(option.findings.fullFunding.assumption).toContain('EUR 100 handling fee');
+  expect(option.findings.fullFunding.gap).toContain('first-payout timing');
+  expect(option.findings.fullFunding.assessment.limits).toContain('EUR 155 per month');
+  expect(option.findings.fullFunding.assessment.knownBudget.limits).toContain('EUR 75 shortfall');
+  expect(option.findings.fullFunding.assessment.knownBudget.limits).toContain(
+    'not a verified exemption',
+  );
   expect(960 + 160 + 60 + 100 + 90 + 125 + 55).toBe(1550);
+  expect(20150 - 1550 * 13).toBe(0);
   expect(20150 - (1550 * 13 + 75)).toBe(-75);
   expect(option.findings.residence).toMatchObject({ confidence: 'assumed', result: 'pass' });
   expect(option.findings.residence.assumption).toContain('does not prove your history');
@@ -1269,7 +1287,9 @@ test('Maastricht resolves the ministry hold but its published budget cannot hide
   const summaries = entries.find((entry: { id: string }) => entry.id === card.id).card
     .catalogSummary.studyOptions;
   for (const filters of [originalSearch, strictSearch]) {
-    expect(studyMatch(summaries, filters)).toBeUndefined();
+    const match = studyMatch(summaries, filters)!;
+    expect(match).toMatchObject({ id: option.id, label: 'Likely Match' });
+    expect(match.findings?.fullFunding).toEqual(option.findings.fullFunding);
     expect(studyMatch(summaries, { ...filters, likely: false })).toBeUndefined();
     expect(studyMatch(summaries, { ...filters, fullFunding: false })).toMatchObject({
       id: option.id,

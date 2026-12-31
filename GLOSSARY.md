@@ -36,7 +36,7 @@ A distinct process for admission to a **University**, such as graduate admission
 A distinct offer of study funding. A **Provider** may consider a **Student** automatically through an admission application or require a separate application or nomination.
 
 **Full Funding**:
-Support from one **Scholarship Opportunity** that covers tuition, housing and ordinary living costs without personal funds. A stipend can cover more than one cost.
+Support from one **Scholarship Opportunity** that covers tuition, housing and ordinary living costs without personal funds, except for one-off upfront fees and airfare. A stipend can cover more than one cost.
 
 **Funding Assessment**:
 A finding about whether one award provides **Full Funding** at a specific place and time, based on numeric costs or qualitative funding evidence. It states the evidence, assumptions and limits of that conclusion.

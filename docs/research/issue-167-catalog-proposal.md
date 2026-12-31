@@ -1,5 +1,7 @@
 # Check the four European award proposals
 
+The Maastricht funding outcome below records the prior policy. See [the #185 reassessment](issue-185-maastricht.md) for the upfront-cost exception and current proposed outcome.
+
 This evidence record supports [#167](https://github.com/itsLeonB/next-major/issues/167) under [#160](https://github.com/itsLeonB/next-major/issues/160). Research date: 2026-12-30. Base: `2f7c99b168f952effb3fcc3190b68cc04628777a6ad264456256648595c19c6c`. Read the award reports for source attempts and excerpts. These proposals require human review; they do not change the live Catalog.
 
 ## Check each outcome

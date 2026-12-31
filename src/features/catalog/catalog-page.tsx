@@ -223,7 +223,7 @@ export function CatalogPage() {
       key: 'fullFunding',
       show: true,
       label: 'Full Funding',
-      info: 'Show only awards that cover tuition, housing and normal living costs without your own money.',
+      info: 'Show awards that cover tuition, housing and normal living costs. You may still need your own money for one-off upfront fees and airfare.',
     },
     {
       key: 'likely',
