@@ -603,6 +603,61 @@ test('validates new logo registry entries and country support at each pinned rev
     expect(raw).not.toContain('untrusted code ran');
   }));
 
+for (const [reason, defaults, error] of [
+  [
+    'HTTP source',
+    { teachingLanguages: ['English'], teachingLanguageSources: ['http://example.org/languages'] },
+    'Expected a public HTTPS URL',
+  ],
+  [
+    'source credentials',
+    {
+      teachingLanguages: ['English'],
+      teachingLanguageSources: ['https://user:password@example.org/languages'],
+    },
+    'Expected a public HTTPS URL',
+  ],
+  ['blank language', { teachingLanguages: ['   '] }, 'Too small'],
+  ['non-string language', { teachingLanguages: [42] }, 'expected string'],
+] satisfies [string, object, string][])
+  test(`rejects country teaching-language defaults with ${reason} in review and publication`, () =>
+    reviewFixture(async (root, output, source) => {
+      const base = await commit(root, 'Valid support');
+      const countries = { uk: { en: 'United Kingdom', ...defaults } };
+      await writeFile(join(root, 'assets/countries.json'), JSON.stringify(countries));
+      const head = await commit(root, 'Invalid country teaching-language defaults');
+      await expect(
+        buildCatalog(source, join(root, 'publication'), {
+          countries: countries as NonNullable<Parameters<typeof buildCatalog>[2]>['countries'],
+          logos: {},
+        }),
+      ).rejects.toThrow(error);
+      expect((await review(root, base, head, output)).code).toBe(1);
+      const report = JSON.parse(await readFile(join(output, 'report.json'), 'utf8'));
+      expect(report.validation).toMatchObject({ base: { valid: true }, head: { valid: false } });
+      expect(report.validation.head.errors.join('\n')).toContain(error);
+    }));
+
+test('accepts optional country teaching-language defaults in review', () =>
+  reviewFixture(async (root, output) => {
+    const base = await commit(root, 'Name-only country support');
+    await writeFile(
+      join(root, 'assets/countries.json'),
+      JSON.stringify({
+        uk: {
+          en: 'United Kingdom',
+          teachingLanguages: ['English'],
+          teachingLanguageSources: ['https://example.org/languages'],
+        },
+        empty: { en: 'Empty defaults', teachingLanguages: [], teachingLanguageSources: [] },
+      }),
+    );
+    const head = await commit(root, 'Add country teaching-language defaults');
+    expect(await review(root, base, head, output)).toMatchObject({ code: 0, stderr: '' });
+    const report = JSON.parse(await readFile(join(output, 'report.json'), 'utf8'));
+    expect(report.validation).toMatchObject({ base: { valid: true }, head: { valid: true } });
+  }));
+
 for (const [reason, name, data_uri] of [
   ['invalid name', '../bad.png', 'data:image/png;base64,YQ=='],
   ['a key dropped by schema parsing', '__proto__', 'data:image/png;base64,YQ=='],

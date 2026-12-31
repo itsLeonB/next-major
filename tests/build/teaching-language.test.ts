@@ -271,11 +271,15 @@ test('unknown inherits explicit linked language; conflict uses defaults; require
     });
     const publication = await publish();
     expect(publication.option.language.locations[0]?.languages).toEqual([]);
-    expect(
-      (await publication.program('software-msc')).language.locations.map(
-        (location) => location.languages,
-      ),
-    ).toEqual([[], []]);
+    const requiredProgram = await publication.program('software-msc');
+    expect(requiredProgram.language.locations.map((location) => location.languages)).toEqual([
+      [],
+      [],
+    ]);
+    for (const subject of [{ program: requiredProgram }, { option: publication.option }]) {
+      const html = renderToStaticMarkup(createElement(TeachingLanguages, subject));
+      expect(html).not.toContain('Country default');
+    }
   }));
 
 test('all listing types pair country with language; course and destination defaults do not use provider languages', () =>
@@ -309,6 +313,13 @@ test('all listing types pair country with language; course and destination defau
     expect(match('graduate-entry', 'uk', 'French')).toBe(false);
     expect(match('graduate-entry', 'france', 'English')).toBe(false);
     expect(match('sample-field-award', '', 'English')).toBe(false);
+    expect(
+      renderToStaticMarkup(
+        createElement(TeachingLanguages, {
+          listing: cards.find((card) => card.id === 'sample-field-award')!,
+        }),
+      ),
+    ).not.toContain('Country default');
     expect((await program('software-msc')).language.locations[0]?.languages).toEqual(['English']);
     const listing = cards.find((card) => card.id === 'graduate-entry')!;
     const html = renderToStaticMarkup(createElement(TeachingLanguages, { listing }));
@@ -393,6 +404,34 @@ for (const rawArray of [true, false]) {
       expect(option.language.historicalLanguages).toEqual(['German']);
       expect(option.language.locations[0]?.languages).toEqual(['English', 'French']);
       expect(studyMatch([option], { ...filters, likely: true })?.id).toBe('course');
+      expect(studyMatch(options, { ...filters, likely: true })).toBeUndefined();
+    }));
+
+  test(`a current country assumption preserves raw ${rawArray ? 'array' : 'scalar'} history and replaces old terms`, () =>
+    fixture(async ({ change, publish }) => {
+      await change('scholarships/sample-data-award/opportunity', (record) => {
+        record.studyOptions = [
+          {
+            ...record.studyOptions[0],
+            teachingLanguage: 'English',
+            findings: { teachingLanguage: pass },
+            pastTerms: { year: 2024, assumption: assumed.assumption, gap: assumed.gap, sources },
+          },
+          {
+            ...record.studyOptions[0],
+            id: 'current',
+            ...(rawArray ? { teachingLanguages: ['English'] } : { teachingLanguage: 'English' }),
+            teachingLanguageAssumption: 'Assumed from country, not verified for this course.',
+            findings: { nationality: { ...pass, result: 'fail', countries: ['indonesia'] } },
+          },
+        ];
+      });
+      const { cards } = await publish();
+      const options = cards.find((card) => card.id === 'sample-data-award')!.catalogSummary!
+        .studyOptions!;
+      expect(options[1]!.language.historicalLanguages).toEqual(['English']);
+      expect(options[1]!.language.locations[0]?.provenance).toBe('country');
+      expect(studyMatch([options[0]!], { ...filters, likely: true })?.id).toBe('course');
       expect(studyMatch(options, { ...filters, likely: true })).toBeUndefined();
     }));
 }

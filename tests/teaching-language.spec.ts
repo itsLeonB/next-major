@@ -35,6 +35,27 @@ for (const [type, name] of [
   });
 }
 
+test('language selection survives every listing-type change while incompatible study filters reset', async ({
+  page,
+}) => {
+  await page.goto(
+    '/explore?type=scholarship&teachingLanguage=English&subject=Technology&studyMode=coursework&noDeparture=true',
+  );
+  await catalogReady(page);
+  const types = page.getByRole('group', { name: 'Opportunity type', exact: true });
+  for (const type of ['University', 'Admission', 'All', 'Scholarship']) {
+    await types.getByRole('button', { name: type, exact: true }).click();
+    await expect(page).toHaveURL(/teachingLanguage=English/);
+    await expect(page).not.toHaveURL(/(?:subject|studyMode)=[^&]+|noDeparture=true/);
+    await expect(
+      page.getByRole('button', { name: 'Remove filter English', exact: true }),
+    ).toBeVisible();
+    await page.reload();
+    await catalogReady(page);
+    await expect(page).toHaveURL(/teachingLanguage=English/);
+  }
+});
+
 test('each Canadian default matches without Likely; destination and language must refer to Canada', async ({
   page,
 }) => {

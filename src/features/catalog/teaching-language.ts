@@ -87,7 +87,9 @@ export function publishTeachingLanguages(
   const blocked = !!finding && 'result' in finding && finding.result === 'fail';
   const programId = 'degreeProgramId' in subject ? subject.degreeProgramId : undefined;
   const program = programId ? programs.get(programId) : undefined;
-  const historicalLanguages = explicitLanguages(subject);
+  const historicalLanguages =
+    subject.teachingLanguages ?? (subject.teachingLanguage ? [subject.teachingLanguage] : []);
+  const ownLanguages = explicitLanguages(subject);
   const programLanguages = program ? explicitLanguages(program) : [];
   const ownOrShared = own ?? shared;
   const uncertain =
@@ -95,10 +97,10 @@ export function publishTeachingLanguages(
   if (
     !uncertain &&
     programLanguages.length &&
-    historicalLanguages.some((language) => !programLanguages.includes(language))
+    ownLanguages.some((language) => !programLanguages.includes(language))
   )
     throw new Error('Incompatible Degree Program: ' + programId);
-  let languages = uncertain || blocked ? [] : historicalLanguages;
+  let languages = uncertain || blocked ? [] : ownLanguages;
   let provenance: 'own' | 'program' | 'country' = 'own';
   if (
     !languages.length &&
@@ -192,7 +194,7 @@ export function selectTeachingLanguageDisclosure(
     locations:
       language?.locations.map(({ provenance, ...location }) => ({
         ...location,
-        countryDefault: provenance === 'country',
+        countryDefault: provenance === 'country' && location.languages.length > 0,
       })) ?? [],
     evidence:
       language?.evidence

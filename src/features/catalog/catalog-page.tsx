@@ -495,7 +495,7 @@ export function CatalogPage() {
                 ...((type === 'all' || type === 'scholarship') &&
                 (value === 'all' || value === 'scholarship')
                   ? {}
-                  : studySearch.parse({})),
+                  : { ...studySearch.parse({}), teachingLanguage: study.teachingLanguage }),
                 page: 1,
               });
           }}
