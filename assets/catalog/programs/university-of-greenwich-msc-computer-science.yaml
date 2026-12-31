@@ -2,7 +2,8 @@ name: MSc Computer Science
 universities: [uni-greenwich]
 level: S2
 subjects: [Computer Science]
-teachingLanguages: [English (assumed for UK study)]
+teachingLanguages: [English]
+teachingLanguageAssumption: English is assumed for UK study; course language is not verified.
 studyLocations: [uk]
 verification:
   status: unconfirmed

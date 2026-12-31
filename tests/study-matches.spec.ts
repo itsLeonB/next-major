@@ -49,14 +49,18 @@ test('Likely Matches require opt-in and a supported assumption on an active cond
   await expect(award).toContainText('Confirmed Match');
 });
 
-test('language evidence must belong to the same option as the degree and destination', async ({
+test('country defaults supplement missing language without mixing option-specific evidence', async ({
   page,
 }) => {
   const search = '/explore?q=Scope&country=region-asia&teachingLanguage=English';
   await page.goto(search + '&degree=S2&likely=true');
   await expect(page.getByRole('status')).toHaveText('0 opportunities');
   await page.goto('/explore?q=Scope&degree=S3&teachingLanguage=English');
-  await expect(page.getByRole('status')).toHaveText('0 opportunities');
+  await expect(page.getByRole('status')).toHaveText('1 opportunity');
+  const defaultMatch = page.getByRole('article', { name: 'Scope Award' });
+  await expect(defaultMatch).toContainText('Country default');
+  await expect(defaultMatch).toContainText('United Kingdom');
+  await expect(defaultMatch).not.toContainText('Confirmed Match');
   await page.goto('/explore?q=Scope&degree=S3&country=region-asia');
   await expect(page.getByRole('status')).toHaveText('0 opportunities');
   await page.goto(search + '&degree=S3&likely=true');

@@ -4,7 +4,7 @@ import type { CatalogSearch } from './source';
 import { countryNames } from './country-names';
 import { studyMatch, type StudyMatch } from './study-match';
 import { staticCatalog } from './static-catalog';
-import { matchesDestination, subjects } from './study';
+import { matchesDestination, matchesTeachingLanguage, subjects } from './study';
 
 const options = staticCatalog.flatMap((p) => p.catalogSummary?.studyOptions ?? []);
 export const studyFilters = {
@@ -19,8 +19,21 @@ export const studyFilters = {
   teachingLanguage: {
     label: 'Teaching language',
     values: new Map(
-      options
-        .flatMap((o) => o.teachingLanguage ?? [])
+      [
+        ...options.flatMap(
+          (o) =>
+            o.teachingLanguageLocation?.languages ??
+            o.teachingLanguages ??
+            o.teachingLanguage ??
+            [],
+        ),
+        ...staticCatalog.flatMap(
+          (p) =>
+            p.catalogSummary?.teachingLanguageLocations?.flatMap(
+              (location) => location.languages,
+            ) ?? [],
+        ),
+      ]
         .sort()
         .map((s) => [s, s]),
     ),
@@ -64,7 +77,6 @@ export function discover(filters: CatalogSearch, profile?: Profile) {
     filters.fullFunding ||
     filters.studyMode ||
     filters.subject ||
-    filters.teachingLanguage ||
     filters.degreeProgramId;
   const destination = filters.country || filters.moreCountries.length;
   function eligible(p: (typeof staticCatalog)[number]) {
@@ -79,7 +91,11 @@ export function discover(filters: CatalogSearch, profile?: Profile) {
     }
     return (
       !needsOption &&
-      (!destination || destinations(p).some((id) => matchesDestination(id, filters))) &&
+      (filters.teachingLanguage
+        ? p.catalogSummary?.teachingLanguageLocations?.some((location) =>
+            matchesTeachingLanguage(location, filters),
+          )
+        : !destination || destinations(p).some((id) => matchesDestination(id, filters))) &&
       (!filters.degree || p.levels.includes(filters.degree))
     );
   }

@@ -20,6 +20,12 @@ import {
 import { sourceID } from '../src/features/catalog/source';
 import type { PublicOpportunity } from '../src/features/catalog/source';
 import { staticLogo } from './catalog-assets';
+import {
+  explicitLanguages,
+  languageLocations,
+  optionLanguages,
+  type CountryLanguages,
+} from '../src/features/catalog/teaching-language';
 
 async function records(directory: string) {
   return (await readdir(directory)).filter((name) => /\.ya?ml$/.test(name)).sort();
@@ -42,7 +48,7 @@ async function readRounds(path: string) {
 }
 
 type Support = {
-  countries?: Record<string, { en: string }>;
+  countries?: CountryLanguages;
   logos?: Record<string, { data_uri: string }>;
 };
 export async function readCatalog(
@@ -151,13 +157,22 @@ export async function readCatalog(
         throw new Error('Unknown Study Option Route: ' + option.routeId);
       if (option.degreeProgramId) {
         const course = programs.get(option.degreeProgramId);
+        const languageFinding =
+          option.findings?.teachingLanguage ?? opportunity.sharedFindings?.teachingLanguage;
+        const unresolvedLanguage =
+          languageFinding?.confidence === 'unknown' ||
+          languageFinding?.confidence === 'conflicting';
         if (
           !course ||
           !opportunity.degreePrograms?.includes(course.id) ||
           course.level !== option.degreeLevel ||
           !course.studyLocations.includes(option.destinationCountry) ||
           (option.subject && !course.subjects.includes(option.subject)) ||
-          (option.teachingLanguage && !course.teachingLanguages.includes(option.teachingLanguage))
+          (!unresolvedLanguage &&
+            explicitLanguages(course, course.verification).length > 0 &&
+            explicitLanguages(option).some(
+              (language) => !explicitLanguages(course, course.verification).includes(language),
+            ))
         )
           throw new Error('Incompatible Degree Program: ' + option.degreeProgramId);
       }
@@ -192,6 +207,12 @@ export async function buildCatalog(
   const link = (record: { id: string; name: string }) => ({ id: record.id, name: record.name });
   const courses: PublishedProgram[] = [...programs.values()].map((program) => ({
     ...program,
+    teachingLanguageLocations: languageLocations(
+      program.studyLocations,
+      explicitLanguages(program, program.verification),
+      countries,
+      true,
+    ),
     universities: program.universities.map((id) => link(providers.get(id)!)),
     admissions: opportunities
       .filter((item) => item.kind === 'admission' && item.degreePrograms?.includes(program.id))
@@ -240,6 +261,24 @@ export async function buildCatalog(
       verifiedAt: opportunity.verification.lastVerifiedAt,
       catalogSummary: {
         verificationStatus: opportunity.verification.status,
+        teachingLanguageLocations: opportunity.destinations.map((destinationCountry) => {
+          const finding =
+            opportunity.kind === 'scholarship'
+              ? opportunity.sharedFindings?.teachingLanguage
+              : undefined;
+          return {
+            ...optionLanguages(
+              {
+                destinationCountry,
+                teachingLanguages: explicitLanguages(opportunity, opportunity.verification),
+              },
+              finding,
+              [],
+              countries,
+            ),
+            finding,
+          };
+        }),
         discontinued: opportunity.kind === 'scholarship' ? opportunity.discontinued : undefined,
         studyOptions:
           opportunity.kind === 'scholarship'
@@ -250,6 +289,22 @@ export async function buildCatalog(
                   if ('result' in finding && finding.result === 'pass')
                     confidence[key as keyof typeof confidence] = finding.confidence;
                 }
+                const course = terms.degreeProgramId
+                  ? programs.get(terms.degreeProgramId)
+                  : undefined;
+                const languageFinding =
+                  [opportunity.sharedFindings?.teachingLanguage, findings?.teachingLanguage].find(
+                    (finding) => finding && 'result' in finding && finding.result === 'fail',
+                  ) ?? rules.teachingLanguage;
+                const teachingLanguageLocation = {
+                  ...optionLanguages(
+                    terms,
+                    languageFinding,
+                    course ? explicitLanguages(course, course.verification) : [],
+                    course && course.studyLocations.length > 1 ? {} : countries,
+                  ),
+                  finding: languageFinding,
+                };
                 const { nationality, attendance } = rules;
                 if (
                   nationality &&
@@ -264,8 +319,11 @@ export async function buildCatalog(
                     : undefined;
                 return {
                   ...terms,
+                  teachingLanguageLocation,
                   findings: Object.fromEntries(
-                    Object.entries(rules).filter(([, fact]) => fact.confidence === 'assumed'),
+                    Object.entries(rules).filter(
+                      ([key, fact]) => key === 'teachingLanguage' || fact.confidence === 'assumed',
+                    ),
                   ),
                   pastTerms,
                   degreeProgramName: terms.degreeProgramId
@@ -356,6 +414,11 @@ export async function buildCatalog(
         verifiedAt: provider.verification.lastVerifiedAt,
         catalogSummary: {
           kind: 'university',
+          teachingLanguageLocations: languageLocations(
+            [countryID],
+            explicitLanguages(provider, provider.verification),
+            countries,
+          ),
           verificationStatus: provider.verification.status,
           destinations: [],
           destinationsComplete: false,

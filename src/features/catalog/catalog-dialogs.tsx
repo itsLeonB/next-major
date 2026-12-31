@@ -23,7 +23,7 @@ import { CatalogGeography, degreeText, listingType, Logo, rankings } from './cat
 
 import { MatchDetails } from './match-details';
 import { MatchAssumptions } from './match-assumptions';
-import { StudyTerms } from './catalog-display';
+import { StudyTerms, TeachingLanguages } from './catalog-display';
 import type { StudyMatch } from './study-match';
 import { catalogSearch } from './source';
 import type { PublicOpportunity } from './source';
@@ -470,7 +470,17 @@ function ProgramDetails({
       <p>
         {degreeText({ levels: [program.level] })} · {program.subjects.join(', ')}
       </p>
-      <p>Teaching languages: {program.teachingLanguages.join(', ')}</p>
+      {program.teachingLanguageLocations ? (
+        <TeachingLanguages locations={program.teachingLanguageLocations} />
+      ) : (
+        <p>
+          Teaching languages:{' '}
+          {program.teachingLanguages?.join(', ') ?? program.teachingLanguage ?? 'Unknown'}
+        </p>
+      )}
+      {program.teachingLanguageAssumption && (
+        <p>Assumption: {program.teachingLanguageAssumption}</p>
+      )}
       <p>Study locations: {countryNames(program.studyLocations)}</p>
       <RelatedLinks records={program.universities} onNavigate={onNavigate} />
       {scholarship &&
@@ -745,7 +755,13 @@ export function ComparisonDetail({
                           ) : p.catalogSummary?.studyOptions ? (
                             'No Study Option matches the current filters.'
                           ) : (
-                            'No assessed Study Option.'
+                            <>
+                              <p>No assessed Study Option.</p>
+                              <TeachingLanguages
+                                locations={p.catalogSummary?.teachingLanguageLocations}
+                                university={p.catalogSummary?.kind === 'university'}
+                              />
+                            </>
                           )}
                         </td>
                       );

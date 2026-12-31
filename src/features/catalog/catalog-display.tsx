@@ -5,6 +5,61 @@ import type { PublicOpportunity } from './source';
 
 import { degreeName } from '../goals/goals';
 import { cn } from '../../lib/utils';
+import type { LanguageLocation } from './teaching-language';
+import { FindingSources } from './verification-sources';
+
+export function TeachingLanguages({
+  locations,
+  university = false,
+}: {
+  locations?: LanguageLocation[];
+  university?: boolean;
+}) {
+  return locations
+    ?.filter((location) => location.languages.length || location.finding)
+    .map((location) => (
+      <div key={location.country} className="text-sm text-muted-foreground">
+        <p>
+          Teaching languages: {location.languages.join(', ') || 'Unknown'} ·{' '}
+          {countryNames([location.country])}
+        </p>
+        {location.countryDefault && (
+          <>
+            <p>
+              Country default — {university ? 'university teaching languages' : 'course language'}{' '}
+              not verified
+            </p>
+            {location.sourceUrls?.map((url, index) => (
+              <a
+                key={url}
+                href={url}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="mr-2 text-primary underline"
+              >
+                {countryNames([location.country])} language source {index + 1}:{' '}
+                {new URL(url).hostname}
+                <span className="sr-only"> (opens in a new tab)</span>
+              </a>
+            ))}
+          </>
+        )}
+        {location.finding && (
+          <div>
+            <p>
+              Original language finding:{' '}
+              {'result' in location.finding && location.finding.result === 'fail'
+                ? 'not eligible'
+                : location.finding.confidence}
+            </p>
+            {'assumption' in location.finding && <p>Assumption: {location.finding.assumption}</p>}
+            {'gap' in location.finding && <p>Still to check: {location.finding.gap}</p>}
+            {location.finding.sources && <FindingSources sources={location.finding.sources} />}
+          </div>
+        )}
+      </div>
+    ));
+}
 
 export function StudyTerms({ option }: { option: OptionSummary }) {
   return (
@@ -20,10 +75,23 @@ export function StudyTerms({ option }: { option: OptionSummary }) {
         {degreeName(option.degreeLevel)} {option.studyMode}
       </p>
       <p>
-        {[option.subject, option.teachingLanguage, countryNames([option.destinationCountry])]
+        {[
+          option.subject,
+          (
+            option.teachingLanguageLocation?.languages ??
+            option.teachingLanguages ??
+            (option.teachingLanguage ? [option.teachingLanguage] : [])
+          ).join(', '),
+          countryNames([option.destinationCountry]),
+        ]
           .filter(Boolean)
           .join(' · ')}
       </p>
+      {(option.teachingLanguageLocation?.countryDefault ||
+        option.teachingLanguageLocation?.finding?.confidence === 'unknown' ||
+        option.teachingLanguageLocation?.finding?.confidence === 'conflicting') && (
+        <TeachingLanguages locations={[option.teachingLanguageLocation]} />
+      )}
       {option.sourceUrl && (
         <a
           href={option.sourceUrl}
@@ -51,11 +119,25 @@ export function listingType(p: PublicOpportunity) {
       ? 'University'
       : 'Scholarship';
 }
-export function CatalogGeography({ opportunity: p }: { opportunity: PublicOpportunity }) {
+export function CatalogGeography({
+  opportunity: p,
+  showLanguages = true,
+}: {
+  opportunity: PublicOpportunity;
+  showLanguages?: boolean;
+}) {
   const summary = p.catalogSummary;
-  if (!summary || summary.kind === 'university') return null;
+  if (!summary) return null;
+  const languages = showLanguages && (
+    <TeachingLanguages
+      locations={summary.teachingLanguageLocations}
+      university={summary.kind === 'university'}
+    />
+  );
+  if (summary.kind === 'university') return languages;
   return (
     <div className="my-3 grid gap-2 text-sm text-muted-foreground">
+      {languages}
       <p>Study destinations: {countryNames(summary.destinations)}</p>
       {!summary.destinationsComplete && (
         <p>Destination list may be incomplete; other destinations are not ruled out.</p>

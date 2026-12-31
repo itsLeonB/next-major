@@ -44,11 +44,17 @@ A finding about whether one award provides **Full Funding** at a specific place 
 **Study Option**:
 One combination of study and funding terms that can apply together. It can cover a named **Degree Program** or a group of eligible courses.
 
+**Country Teaching-Language Default**:
+A country’s usual university teaching languages, used when a record lacks a clear teaching language. This is a discovery aid, not verified course evidence.
+
+**Match**:
+A **Study Option** that meets selected conditions but uses a recorded course language or **Country Teaching-Language Default** instead of a confirmed language finding.
+
 **Confirmed Match**:
 A **Study Option** for which evidence confirms every condition a **Student** selected.
 
 **Likely Match**:
-A **Study Option** that meets all selected conditions only if one or more stated assumptions hold, including a personal residence condition or a qualitative **Funding Assessment**. An assumption needs a stated evidence basis; an unsupported gap or unresolved conflict does not support a match.
+A **Study Option** that meets selected conditions only if stated, evidence-backed assumptions hold, including a residence condition or qualitative **Funding Assessment**. Unsupported gaps and unresolved conflicts cannot support a match, except teaching language may use a **Country Teaching-Language Default**.
 
 ## Applications
 

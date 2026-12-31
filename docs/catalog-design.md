@@ -1,6 +1,6 @@
 # How NextMajor maintains the Catalog
 
-This design describes the target, not the current implementation. See the [glossary](../GLOSSARY.md) for terms, [ADR 0003](adr/0003-catalog-management.md) for publication, [ADR 0005](adr/0005-allow-conditional-and-qualitative-likely-matches.md) for the accepted Likely Match evidence policy, and [ADR 0006](adr/0006-allow-upfront-fees-and-airfare-exceptions.md) for Full Funding cost exceptions. The [research and implementation spec](https://github.com/itsLeonB/next-major/issues/160) defines the pending work.
+This design describes the target, not the current implementation. See the [glossary](../GLOSSARY.md) for terms, [ADR 0003](adr/0003-catalog-management.md) for publication, [ADR 0005](adr/0005-allow-conditional-and-qualitative-likely-matches.md) for the accepted Likely Match evidence policy, and [ADR 0006](adr/0006-allow-upfront-fees-and-airfare-exceptions.md) for Full Funding cost exceptions. [ADR 0007](adr/0007-use-country-teaching-language-defaults.md) explains the teaching-language exception. The [research and implementation spec](https://github.com/itsLeonB/next-major/issues/160) defines the pending work.
 
 ## Records and relationships
 
@@ -29,11 +29,25 @@ Show a scholarship only if one Study Option meets all selected conditions togeth
 - Assess one award against tuition, housing and ordinary living costs for the same place and period. One-off upfront fees and airfare may use personal funds without failing Full Funding. Disclose these exceptions, known amounts, refund terms and cash-timing gaps before Save. Do not exempt recurring fees, tuition or ongoing housing and living costs merely because payment falls before arrival. Numeric assessments cite a budget, count costs once, label estimates and retain known amounts, currencies and periods. Keep exempt costs visible in the assessment limits, outside the ongoing-cost total; an exception is not a waiver or reimbursement. Reassess existing findings only with evidence for their scope, not a blanket conversion of failed or unknown awards. Qualitative assessments record the applicable Provider claim and its scope, assumptions and unchecked costs. An applicable “full scholarship” claim can support assumed Full Funding without a numeric budget, but never override an explicit failure or unresolved conflict. Do not invent missing amounts or replace them with zeros. A tuition waiver alone does not establish Full Funding. The researcher records the Funding Assessment; the app filters on it instead of recalculating it.
 - “No scholarship requirement to leave” excludes mandatory departure even if it comes later. It says nothing about immigration or work rights.
 
-Show Confirmed Matches by default. Let Students include Likely Matches. Explain each match-causing assumption on the result card, with sources and limits in details and comparison before saving. Mark qualitative Provider-label funding as assumed and warn that costs remain unchecked. Conditional residence and qualitative funding findings cannot produce Confirmed Matches. For example, finding no departure clause after checking the terms supports at most a Likely Match. Unsupported gaps and unresolved disputes cannot satisfy a filter.
+Show Confirmed Matches and country-default Matches by default. Let Students include Likely Matches. Explain each match-causing assumption on the result card, with sources and limits in details and comparison before saving. Mark qualitative Provider-label funding as assumed and warn that costs remain unchecked. Conditional residence and qualitative funding findings cannot produce Confirmed Matches. For example, finding no departure clause after checking the terms supports at most a Likely Match. Unsupported gaps and unresolved disputes cannot satisfy a filter, except through the teaching-language defaults below.
 
 Expose teaching language, Subject Group and no-departure controls under both All and Scholarship in the existing Filters form. Preserve compatible selections when Students switch between those views, along with URL state and applied summaries. Keep defaults unchanged. No departure requirement refers to award terms, not immigration or work permission.
 
 If current terms are unavailable, show the year of the latest applicable past terms. Use them only for Likely Matches, never to infer an open Round or deadline. Exclude discontinued awards from current matches.
+
+## Teaching-language defaults
+
+Use language names as filter values. Keep assumptions and evidence separate; “English (assumed for UK study)” is English, not another language.
+
+Record each country’s usual university teaching languages with source links. Do not copy all official or spoken languages. A missing country default gives no language match; “international” has no default.
+
+- Use a Study Option’s clear language first, then its linked Degree Program’s explicit languages, then its study country’s defaults. Do not inherit university-wide languages into a course.
+- Use a University’s own languages or its country defaults for its listing. Use study destinations, not the funder’s country, for Opportunities. Use study locations for Degree Programs.
+- Allow defaults for missing, unknown or conflicting language data. Keep original findings, source links and conflict notes. A clear negative finding blocks the match.
+- Match any listed default without requiring Likely Matches. Keep all other evidence and eligibility checks unchanged. Label default-only results “Match”, not “Confirmed Match”. Show “Country default” and warn that the course language is not verified before Save.
+- For alternative destinations, match country and language at the same study location. Required multi-country study needs explicit language data; do not combine country defaults across a required route.
+
+This exception supports discovery, not proof that a course teaches in every default language. A country default can satisfy the language filter without changing the underlying finding to confirmed.
 
 ## Rounds, Routes and Milestones
 
