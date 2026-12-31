@@ -1,0 +1,14 @@
+name: Master of Science in AI for Business — Technical-oriented Track
+universities: [uni-ror-0145fw131]
+level: S2
+subjects: [Information Systems]
+teachingLanguages: [English]
+studyLocations: [hongkong]
+verification:
+  status: confirmed
+  sourceUrls: &sources
+    - https://ar.hkbu.edu.hk/tpg-admissions/programmes/master-of-science-msc-in-ai-for-business
+    - https://mscaib.hkbu.edu.hk/curriculum/Curriculum.html
+  officialSourceUrls: *sources
+  lastCheckedAt: 2026-12-31
+  lastVerifiedAt: 2026-12-31

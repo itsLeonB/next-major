@@ -3,6 +3,7 @@ primaryProvider: uni-ror-0145fw131
 destinations: [hongkong]
 destinationsComplete: true
 levels: [S2]
+degreePrograms: [hkbu-msc-ai-for-business-technical-track]
 eligibleUniversities: [uni-ror-0145fw131]
 eligibleUniversitiesComplete: true
 applicationMethod: automatic-consideration
@@ -14,7 +15,12 @@ description: &description >-
   The central list names Business Management, Applied Accounting & Finance, Applied Economics, Corporate Governance and Directorship, and Accountancy.
   FinTech eligibility remains disputed. For September 2027 admission, the registry gives 28 February, but the programme lists non-local deadlines through 7 June.
   Neither confirms a scholarship deadline.
-funding: Full tuition waiver and HK$100,000 living allowance. HKBU lists no separate housing benefit or fixed quota.
+funding: >-
+  Full tuition waiver and HK$100,000 total living allowance, not a monthly payment. No separate housing benefit.
+  For September 2027 AIB Technical-oriented Track only, the owner selected the explicit Registry IPS designation,
+  corroborated by the AIB award page, over the undated central list omission. This scoped source-priority decision
+  does not prove publication order or an HKBU correction; the central discrepancy remains visible and does not resolve FinTech.
+  AIB has only a conditional low-cost funding inference, not confirmed Full Funding. The 10% administrative-fee scope remains unknown.
 verification:
   status: conflicting
   sourceUrls: &sources
@@ -23,6 +29,11 @@ verification:
     - &fintech https://mscfinance-fintech.hkbu.edu.hk/admission/scholarships-financial-subsidy.html
     - &registry https://ar.hkbu.edu.hk/tpg-admissions/programmes/master-of-science-msc-in-finance-fintech-and-financial-analytics
     - &summary https://mscfinance-fintech.hkbu.edu.hk/programme-summary.html
+    - &aibRegistry https://ar.hkbu.edu.hk/tpg-admissions/programmes/master-of-science-msc-in-ai-for-business
+    - &aibAwards https://mscaib.hkbu.edu.hk/Admission/Scholarship-and-Awards.html
+    - &aibCurriculum https://mscaib.hkbu.edu.hk/curriculum/Curriculum.html
+    - &aibRequirements https://mscaib.hkbu.edu.hk/Admission/Admission-Requirement.html
+    - &aibFaq https://mscaib.hkbu.edu.hk/Admission/FAQ.html
   officialSourceUrls: *sources
   conflicts:
     - field: description
@@ -33,7 +44,7 @@ verification:
         - sourceUrl: *fintech
           value: IPS applies to eligible international applicants to MSc Finance (FinTech and Financial Analytics).
   lastCheckOutcome: conflicting
-  lastCheckedAt: 2026-12-30
+  lastCheckedAt: 2026-12-31
 sharedFindings:
   degreeLevel: &scope
     result: pass
@@ -153,6 +164,166 @@ studyOptions:
         confidence: conflicting
         gap: The programme quotes the same waiver and HK$100,000 but HKBU has not resolved whether FinTech qualifies.
         sources: *conflict
+  - id: aib-technical-track
+    degreeProgramId: hkbu-msc-ai-for-business-technical-track
+    degreeLevel: S2
+    destinationCountry: hongkong
+    studyMode: coursework
+    subject: Information Systems
+    teachingLanguage: English
+    sourceUrl: *aibRegistry
+    findings:
+      degreeProgramId:
+        result: pass
+        confidence: confirmed
+        sources:
+          - &aibOffer
+            url: *aibRegistry
+            checkedAt: 2026-12-31
+            excerpt: International Postgraduate Scholarship which is competitive with limited quota, is offered to outstanding international students. Scholarship recipients will get full tuition waiver plus HK$100,000 living allowance (Approx. US$12,820).
+          - &aibAward
+            url: *aibAwards
+            checkedAt: 2026-12-31
+            excerpt: Eligible international applicants from countries/ regions outside the Chinese mainland, Macau and Hong Kong will be automatically considered for the scholarship based on their all-round record and interview performance.
+      degreeLevel: &aibStudy
+        result: pass
+        confidence: confirmed
+        sources:
+          - url: *aibRegistry
+            checkedAt: 2026-12-31
+            excerpt: Master of Science (MSc) in AI for Business
+          - url: *aibRegistry
+            checkedAt: 2026-12-31
+            excerpt: 'Full-time: 1 year'
+          - url: *aibRegistry
+            checkedAt: 2026-12-31
+            excerpt: Year of Entry 2027 September
+      destinationCountry: *aibStudy
+      studyMode: *aibStudy
+      teachingLanguage:
+        result: pass
+        confidence: confirmed
+        sources:
+          - url: *aibRegistry
+            checkedAt: 2026-12-31
+            excerpt: English
+      subject:
+        result: pass
+        confidence: confirmed
+        sources:
+          - url: *aibCurriculum
+            checkedAt: 2026-12-31
+            excerpt: In Scenario 2, If students want to pursue degree with technical-oriented track, to fulfil the requirements, students must earn a total of 30 credits, which includes 21 credits from the seven core courses and 9 credits from three electives within the technical-oriented track.
+          - url: *aibCurriculum
+            checkedAt: 2026-12-31
+            excerpt: Advanced System Analysis and Design
+          - url: *aibCurriculum
+            checkedAt: 2026-12-31
+            excerpt: Management Support and Business Intelligence Systems
+      nationality:
+        result: pass
+        confidence: confirmed
+        countries: [indonesia]
+        sources: [*aibAward]
+      residence:
+        result: pass
+        confidence: assumed
+        rule: AIB specifies countries/regions outside mainland China, Macau and Hong Kong, not residence abroad.
+        assumption: An Indonesian applicant can meet the published AIB criteria while living in Indonesia.
+        gap: Personal academic/language eligibility and visa decisions remain separate; check offer-specific residence terms.
+        sources: [*aibAward]
+      noPriorTies:
+        result: pass
+        confidence: confirmed
+        rule: AIB requires a bachelor's degree in any discipline and relevant quantitative/IT/IS knowledge, not foreign citizenship, residence or study.
+        sources:
+          - url: *aibRequirements
+            checkedAt: 2026-12-31
+            excerpt: A bachelor’s degree in any discipline (business, engineering, social sciences, etc.). Non-STEM applicants must demonstrate quantitative proficiency via coursework, and have intermediate-level knowledge in IT/IS or business, demonstrated by completing relevant undergraduate courses or having related work experience.
+      attendance:
+        result: pass
+        confidence: confirmed
+        steps:
+          - { name: AIB admission application, presence: remote }
+          - { name: AIB admission interview if shortlisted, presence: remote }
+          - { name: Possible IPS scholarship interview, presence: remote }
+        sources:
+          - &aibOnline
+            url: *school
+            checkedAt: 2026-12-31
+            excerpt: Submit your application online to one of the designated full-time postgraduate programmes offering the IPS.
+          - url: *aibFaq
+            checkedAt: 2026-12-31
+            excerpt: Yes, shortlisted candidates will be invited to attend admission interviews online.
+          - url: *school
+            checkedAt: 2026-12-31
+            excerpt: Shortlisted candidates may be invited for an online interview.
+      noDeparture:
+        result: pass
+        confidence: assumed
+        terms: checked-silence
+        assumption: The checked AIB Registry, award, prospectus and School IPS terms state no duty to leave Hong Kong; this is not a work or immigration right.
+        gap: No complete AIB IPS contract was available. Check the actual award letter for departure or service duties.
+        sources:
+          - *aibOffer
+          - *aibAward
+          - *aibOnline
+          - url: https://mscaib.hkbu.edu.hk/content/dam/mscaib-assets/HKBU%20MScAIB%20prospectus.pdf
+            checkedAt: 2026-12-31
+            excerpt: Tuition waiver+ HK$100,000 living allowance
+      fullFunding:
+        result: pass
+        confidence: assumed
+        assumption: >-
+          AIB Technical-oriented Track only: tuition waiver plus HK$100,000 total allowance may cover a low-cost shared flat.
+          HKBU EGM's HK$8,000/month estimate includes rent; a 12-month comparison plus HK$1,500 known fees leaves HK$2,500 before unchecked costs.
+          This works only if the actual required stay, obtainable housing, ordinary spending, fees and all uncovered costs fit HK$100,000,
+          including resolution of the unknown 10% administrative-fee scope. No fee exemption, room or stay duration is guaranteed.
+        gap: >-
+          Confirm 2027/28 costs, required stay, housing, all uncovered costs and the 10% fee's scope/base/waiver.
+          If 10% applies to gross HK$360,000 without waiver, HK$36,000 would break the low-cost cases; it is not a confirmed bill.
+          Check offer-specific administration, tuition-waiver billing and payment dates; timing is a cash-flow risk, not total-funding failure.
+        assessment:
+          basis: qualitative
+          method: inference
+          claim: Full tuition waiver plus total HK$100,000 can cover only the supported shared-flat low-cost scenario if all stated conditions hold; not confirmed Full Funding.
+          scope: September 2027 full-time one-year AIB Technical-oriented Track IPS recipient at HKBU, Hong Kong; normal completion, no other award or employment income. Owner-selected Registry programme source priority over the undated central omission applies only to AIB; no HKBU correction or last-modified ordering is proved, and FinTech remains disputed.
+          place: Hong Kong, shared-flat low-cost comparison
+          period: September 2027 course compared with undated EGM city costs and 2026/27 fees; 10 and 12 months are scenarios, not required stays or paid periods
+          limits: >-
+            EGM's undated HK$8,000–13,000/month headline includes shared rent, basic food and public transport; components reach HK$16,000 at the high end.
+            At HK$8,000, 12 months costs HK$96,000 plus application 450, visa/courier 600 and net registration/graduation 450 = HK$97,500, leaving HK$2,500.
+            A 10-month comparison leaves HK$18,500; neither establishes actual residence duration. Count the deposit/graduation offset once.
+            At the headline high end, 12 months plus these fees has a HK$57,500 shortfall.
+            Conditional NTTIH 2026/27 double rent HK$68,023.50 plus HKU 2025/26 ordinary living HK$6,100/month for ten months and HK$1,600 fees has a HK$30,623.50 shortfall;
+            this is not a universal minimum or failure. NTTIH is not guaranteed; refundable HK$3,000 caution is separate cash, not normal net expense.
+            Unknown 10% fee sensitivity is HK$36,000 only if charged on gross tuition without waiver, producing shortfalls HK$17,500/33,500 in the 10/12-month low cases.
+            No 2027/28 housing quote, guaranteed room, monthly award or actual stay/allowance dates are established. Do not borrow other awards' benefits.
+          uncheckedCosts: >-
+            10% administrative-fee applicability, base and IPS waiver; additional admission administration, required stay and 2027/28 prices;
+            travel, insurance, medical use, materials, rental deposits/utilities, summer housing, exchange-rate/channel costs and deposit deductions remain unchecked, not zero.
+            Payment dates and Hong Kong bank details can require bridging cash; no allowance schedule or automatic payment deferral is promised.
+        sources:
+          - *aibOffer
+          - *aibAward
+          - url: https://mscegm.hkbu.edu.hk/admission/faq.html
+            checkedAt: 2026-12-31
+            excerpt: It costs around HKD8,000-13,000 (approximately USD 1,000-1,700) per month to live in Hong Kong including the rental of a shared flat (HKD5,000-10,000), basic food (HKD2,000-4,000) and public transportation (HKD1,000-2,000).
+          - url: https://handbook.ar.hkbu.edu.hk/2026-2027/fees-and-charges/other-fees
+            checkedAt: 2026-12-31
+            excerpt: International students (other than study abroad programmes)
+          - url: https://handbook.ar.hkbu.edu.hk/2026-2027/fees-and-charges/other-fees
+            checkedAt: 2026-12-31
+            excerpt: 10% of tuition fee
+          - url: https://handbook.ar.hkbu.edu.hk/2026-2027/fees-and-charges/other-fees
+            checkedAt: 2026-12-31
+            excerpt: the full amount or the balance of the deposit paid on first registration will be used to set off against the graduation fee.
+          - url: https://sa.hkbu.edu.hk/en/accm/on-campus-accommodation/apply-for-pg-accommodation/non-local-taught-postgraduate-students.html
+            checkedAt: 2026-12-31
+            excerpt: Dr Ng Tor Tai International House 2026/27 (For Full-time Non-local Taught Postgraduates)
+          - url: https://www.cedars.hku.hk/nonlocal/publication/glimpse2526.pdf
+            checkedAt: 2026-12-31
+            excerpt: Around $6,100 per month up (depending on your lifestyles and if you go grocery shopping around the campus)
   - id: accountancy
     degreeLevel: S2
     destinationCountry: hongkong

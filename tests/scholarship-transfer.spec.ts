@@ -586,29 +586,33 @@ test('the original search keeps real evidence, historical terms and application 
 });
 
 test('unresolved Asian award criteria stay out of Full Funding searches', async ({ page }) => {
-  for (const [id, name, query, gap] of [
+  for (const [id, name, query, gap, scope] of [
     [
       'tokyo-global-partner',
       'Tokyo Global Partner Scholarship Program',
       'Tokyo+Global',
       'completion of selection from Indonesia',
+      '',
     ],
     [
       'hkbu-international-postgraduate-scholarship',
       'HKBU International Postgraduate Scholarships',
       'HKBU+International',
       'possible online scholarship interview does not prove this separate step is remote',
+      '&subject=FinTech',
     ],
   ] as const) {
     const original =
       '/explore?type=scholarship&q=' +
       query +
-      '&degree=S2&applyFrom=indonesia&noPriorTies=true&fullFunding=true';
+      '&degree=S2&applyFrom=indonesia&noPriorTies=true&fullFunding=true' +
+      scope;
     const award = page.getByRole('article', { name, exact: true });
     for (const filters of [
       '',
       '&likely=true',
-      '&likely=true&subject=Technology&teachingLanguage=English&noDeparture=true',
+      '&likely=true&teachingLanguage=English&noDeparture=true' +
+        (scope ? '' : '&subject=Technology'),
     ]) {
       await page.goto(original + filters);
       await expect(award).toHaveCount(0);
@@ -625,6 +629,90 @@ test('unresolved Asian award criteria stay out of Full Funding searches', async 
     await expect(award).toHaveCount(0);
   }
 });
+
+for (const width of [1440, 390]) {
+  test(`HKBU AIB shows its low-cost conditions before Save, not a confirmed award: ${width}`, async ({
+    page,
+  }) => {
+    await page.setViewportSize({ width, height: 900 });
+    const original =
+      '/explore?type=scholarship&q=HKBU+International&degree=S2&applyFrom=indonesia&noPriorTies=true&fullFunding=true';
+    const award = page.getByRole('article', {
+      name: 'HKBU International Postgraduate Scholarships',
+      exact: true,
+    });
+    const track = 'Master of Science in AI for Business — Technical-oriented Track';
+    const conditions = [
+      'HK$100,000 total allowance',
+      'HK$8,000/month estimate includes rent',
+      'HK$1,500 known fees leaves HK$2,500 before unchecked costs',
+      'actual required stay, obtainable housing, ordinary spending, fees and all uncovered costs fit HK$100,000',
+      'unknown 10% administrative-fee scope',
+      'No fee exemption, room or stay duration is guaranteed',
+    ];
+    await page.goto(original);
+    await expect(award).toHaveCount(0);
+    for (const extra of ['', '&subject=Technology&teachingLanguage=English&noDeparture=true']) {
+      await page.goto(original + extra);
+      await expect(award).toHaveCount(0);
+      await page.goto(original + extra + '&likely=true');
+      await expect(award).toContainText('Likely Match');
+      await expect(award).toContainText(track);
+      await expect(award).toContainText('Funding coverage is assumed; costs remain unchecked.');
+      for (const condition of conditions) await expect(award).toContainText(condition);
+    }
+    await page.reload();
+    await expect(award).toContainText(track);
+    await award.getByRole('button', { name: 'View details', exact: true }).click();
+    const detail = page.getByRole('dialog');
+    const match = detail.getByRole('region', { name: 'Likely Match', exact: true });
+    await expect(match).toContainText(track);
+    await expect(match).toContainText('Full Funding: qualitative assumption');
+    for (const condition of conditions) await expect(match).toContainText(condition);
+    await expect(match).toContainText(
+      'HK$36,000 would break the low-cost cases; it is not a confirmed bill',
+    );
+    await expect(match).toContainText('HK$57,500 shortfall');
+    await expect(match).toContainText('HK$30,623.50 shortfall');
+    await expect(match).toContainText('Owner-selected Registry programme source priority');
+    await expect(match).toContainText('FinTech remains disputed');
+    await expect(match).toContainText('AIB admission interview if shortlisted: remote');
+    await expect(match).toContainText('Possible IPS scholarship interview: remote');
+    await expect(match).toContainText(
+      'Check immigration rules, employment conditions and work rights separately.',
+    );
+    await expect(
+      match.getByRole('link', { name: 'ar.hkbu.edu.hk · checked 2026-12-31' }).first(),
+    ).toHaveAttribute(
+      'href',
+      'https://ar.hkbu.edu.hk/tpg-admissions/programmes/master-of-science-msc-in-ai-for-business',
+    );
+    await expect(
+      detail.getByRole('button', { name: 'Save & start a plan', exact: true }),
+    ).toBeVisible();
+    await page.keyboard.press('Escape');
+    await award.getByRole('checkbox').check();
+    await page.getByRole('searchbox').fill('Clarendon');
+    await page
+      .getByRole('article', { name: 'Clarendon Scholarships', exact: true })
+      .getByRole('checkbox')
+      .check();
+    await page.getByRole('button', { name: 'Compare (2)', exact: true }).click();
+    const comparison = page.getByRole('dialog');
+    const assumptions = comparison
+      .getByRole('row')
+      .filter({ has: page.getByRole('rowheader', { name: 'Match and assumptions', exact: true }) });
+    await expect(assumptions).toContainText(track);
+    await expect(assumptions).toContainText('Funding coverage is assumed; costs remain unchecked.');
+    for (const condition of conditions) await expect(assumptions).toContainText(condition);
+    await expect(
+      comparison.getByRole('button', { name: 'Save choices & continue', exact: true }),
+    ).toBeVisible();
+    expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(
+      true,
+    );
+  });
+}
 
 test('NUS distinguishes its ECE Cybersecurity match from the broad Engineering option', async ({
   page,
