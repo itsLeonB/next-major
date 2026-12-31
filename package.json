@@ -19,6 +19,7 @@
     "build": "bun run assets && vite build",
     "preview": "vite preview",
     "deploy": "wrangler d1 migrations apply DB --remote && wrangler deploy",
+    "deploy:preview": "wrangler d1 migrations apply DB --remote --config wrangler.preview-migrations.json && wrangler preview",
     "typecheck": "bun run assets && wrangler types && tsc --noEmit",
     "db:generate": "drizzle-kit generate",
     "db:migrate": "wrangler d1 migrations apply DB --local --force",
