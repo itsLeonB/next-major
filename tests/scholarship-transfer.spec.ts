@@ -789,36 +789,64 @@ test('MEXT keeps its Kyoto funding evidence separate from unresolved course acce
   await expect(award).toContainText('NAIST Information Science');
 });
 
-test('Maastricht retains its co-funder and fee shortfall instead of matching a broad full-scholarship label', async ({
-  page,
-}) => {
-  const search =
-    '/explore?type=scholarship&q=Maastricht&degree=S2&country=region-europe&applyFrom=indonesia&noPriorTies=true&likely=true';
-  const award = page.getByRole('article', {
-    name: 'Maastricht University NL-High Potential Scholarship',
-    exact: true,
+for (const width of [1440, 390]) {
+  test(`Maastricht discloses applicant-paid exceptions before Save: ${width}`, async ({ page }) => {
+    await page.setViewportSize({ width, height: 900 });
+    const search =
+      '/explore?type=scholarship&q=Maastricht&degree=S2&country=region-europe&applyFrom=indonesia&noPriorTies=true&fullFunding=true';
+    const award = page.getByRole('article', {
+      name: 'Maastricht University NL-High Potential Scholarship',
+      exact: true,
+    });
+    for (const filters of ['', '&subject=Technology&teachingLanguage=English&noDeparture=true']) {
+      await page.goto(search + filters);
+      await expect(award).toHaveCount(0);
+      await page.goto(search + filters + '&likely=true');
+      await expect(award).toContainText('Likely Match');
+      await expect(award).toContainText('Funding coverage is assumed; costs remain unchecked.');
+      await expect(award).toContainText('pay airfare');
+      await expect(award).toContainText('EUR 75 upfront cleaning');
+      await expect(award).toContainText('EUR 100 handling fee');
+      await expect(award).toContainText('first-payout timing');
+    }
+    await award.getByRole('button', { name: 'View details', exact: true }).click();
+    const detail = page.getByRole('dialog');
+    await expect(detail).toContainText('Ministry of Education, Culture and Science');
+    await expect(detail).toContainText('Maastricht University Scholarship Fund');
+    await expect(detail).toContainText('MSc Health and Digital Transformation');
+    await expect(detail).toContainText('Full Funding: qualitative assumption');
+    await expect(detail).toContainText('EUR 75 shortfall');
+    await expect(detail).toContainText('before 10 December 2026');
+    await expect(detail).toContainText('SEPA account');
+    await expect(detail).toContainText('not a verified exemption');
+    await expect(detail.getByRole('link', { name: 'www.government.nl' }).first()).toHaveAttribute(
+      'href',
+      'https://www.government.nl/ministries/ministry-of-education-culture-and-science',
+    );
+    await expect(
+      detail.getByRole('button', { name: 'Save & start a plan', exact: true }),
+    ).toBeVisible();
+    await page.keyboard.press('Escape');
+    await award.getByRole('checkbox').check();
+    await page.getByRole('searchbox').fill('Clarendon');
+    await page
+      .getByRole('article', { name: 'Clarendon Scholarships', exact: true })
+      .getByRole('checkbox')
+      .check();
+    await page.getByRole('button', { name: 'Compare (2)', exact: true }).click();
+    const comparison = page.getByRole('dialog');
+    const conditions = comparison.getByRole('row').filter({
+      has: page.getByRole('rowheader', { name: 'Match and assumptions', exact: true }),
+    });
+    await expect(conditions).toContainText('EUR 75 upfront cleaning');
+    await expect(conditions).toContainText('EUR 100 handling fee');
+    await expect(conditions).toContainText('pay airfare');
+    await expect(conditions).toContainText('first-payout timing');
+    await expect(
+      comparison.getByRole('button', { name: 'Save choices & continue', exact: true }),
+    ).toBeVisible();
   });
-  for (const filters of ['', '&subject=Technology&teachingLanguage=English&noDeparture=true']) {
-    await page.goto(search + '&fullFunding=true' + filters);
-    await expect(award).toHaveCount(0);
-  }
-  await page.goto(search + '&fullFunding=true&detail=maastricht-university-nl-high-potential');
-  const detail = page.getByRole('dialog');
-  await expect(detail).toContainText('Ministry of Education, Culture and Science');
-  await expect(detail).toContainText('Maastricht University Scholarship Fund');
-  await expect(detail).toContainText('EUR 75 shortfall');
-  await expect(detail).toContainText('before 10 December 2026');
-  await expect(detail).toContainText('not an award-wide failure');
-  await expect(detail.getByRole('link', { name: 'www.government.nl' }).first()).toHaveAttribute(
-    'href',
-    'https://www.government.nl/ministries/ministry-of-education-culture-and-science',
-  );
-  await page.keyboard.press('Escape');
-  await page.goto(search + '&subject=Technology&teachingLanguage=English&noDeparture=true');
-  await expect(award).toContainText('Likely Match');
-  await award.getByRole('button', { name: 'View details', exact: true }).click();
-  await expect(detail).toContainText('MSc Health and Digital Transformation');
-});
+}
 
 test('EPOS exposes historical low-rent, residence and country-of-origin assumptions', async ({
   page,

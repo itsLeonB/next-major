@@ -1,5 +1,7 @@
 # Issue #167 — Maastricht NL-High Potential
 
+The Maastricht funding outcome below records the prior policy. See [the #185 reassessment](issue-185-maastricht.md) for the upfront-cost exception and current proposed outcome.
+
 **Checked:** 2026-12-30 (`date -I`). **Decision:** retain held Opportunity `maastricht-university-nl-high-potential`; source research now resolves the ministry Provider website and confirms a joint UM/NL package. Do not split out an NL Scholarship or infer a separate NL selection. The confirmed 2027–28 Round has an eligible one-year, full-time English Technology course: MSc Health and Digital Transformation. Finding year-two housing is not itself evidence of a funding shortfall. The final Catalog assessment instead excludes the published one-year budget from Full Funding: it uses the whole allowance before the excluded EUR 75 cleaning fee. See the [final funding decision](issue-167-catalog-proposal.md#review-the-final-maastricht-funding-decision). UM also confirms the 2028–29 Round exists: it publishes that year's eligible-programmes list and says applications open 1 October 2027. Do not add that Round here.
 
 ## Existing records and holds

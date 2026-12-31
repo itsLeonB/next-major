@@ -9,7 +9,7 @@ eligibleUniversities: [uni-ror-02jz4aj89]
 eligibleUniversitiesComplete: true
 website: &award https://www.maastrichtuniversity.nl/studeren/toelating-inschrijving/financing-your-studies/scholarships/maastricht-university-nl-high
 description: One joint package combines the High Potential Scholarship, funded by the Maastricht University Scholarship Fund, and the NL Scholarship, financed by the Dutch Ministry of Education, Culture and Science with Dutch institutions. There is no separately selected NL component here. Applicants need eligible full-time master's admission, no prior Dutch degree-seeking study, no EU/EEA or Swiss dual nationality, GPA at least 7.5 out of 10 and age no more than 35 on 1 September 2027. Exchange study in the Netherlands is allowed. The admission file was due before 10 December 2026; the later scholarship deadline does not let new applicants bypass it. Ambassador activity applies during and after study.
-funding: Tuition at cost and living allowance of EUR 20,150 for 13 months or EUR 38,750 for 25 months, plus arranged health/liability insurance, visa and pre-academic training. The published monthly budget uses the full EUR 1,550 allowance. Airfare, approximately EUR 75 upfront housing cleaning fee and any course handling fee are excluded. Arranging year-two housing does not itself prove a funding shortfall. The published one-year budget plus cleaning fee has a EUR 75 shortfall; actual lower spending is not verified.
+funding: Tuition at cost and living allowance of EUR 20,150 for 13 months or EUR 38,750 for 25 months, plus arranged health/liability insurance, visa and pre-academic training. Assumed Full Funding only for the one-year MSc Health and Digital Transformation using UM's published EUR 1,550 monthly budget, with no margin. Applicant-paid exceptions are airfare, approximately EUR 75 upfront cleaning and any admission handling fee; the EUR 100 handling fee for non-EU/EEA-curriculum diplomas is refundable after study starts to a SEPA account, excluding bank costs. Tax, possible housing registration charges and first-payout timing remain unchecked. Arranging year-two housing does not itself prove a shortfall; this assessment does not cover a two-year course.
 applicationMethod: separate-application
 verification:
   status: confirmed
@@ -18,8 +18,8 @@ verification:
     - &list https://www.maastrichtuniversity.nl/file/um-hhpstudieprogrammas-2027-2028pdf-1
     - &course https://www.maastrichtuniversity.nl/education/master/programmes/health-and-digital-transformation
   officialSourceUrls: *sources
-  lastCheckOutcome: verified
-  lastCheckedAt: 2026-12-30
+  lastCheckOutcome: unchanged
+  lastCheckedAt: 2026-12-31
   lastVerifiedAt: 2026-12-30
 studyOptions:
   - id: health-digital-transformation-published-budget
@@ -118,8 +118,10 @@ studyOptions:
         gap: Check the signed award agreement. This finding grants no immigration or work rights.
         sources: [{ url: *award, checkedAt: 2026-12-30 }]
       fullFunding:
-        confidence: confirmed
-        result: fail
+        confidence: assumed
+        result: pass
+        assumption: Assumed Full Funding for the one-year MSc Health and Digital Transformation if UM's EUR 1,550 monthly budget covers your ongoing costs. You must pay airfare, approximately EUR 75 upfront cleaning and any EUR 100 handling fee yourself under the upfront-fee exception; the handling fee is refundable after study starts to a SEPA account, excluding bank costs.
+        gap: The published budget leaves no margin. Tax treatment, any recurring municipal charges, possible EUR 35 housing registration fee and first-payout timing remain unchecked. You need upfront cash; this finding does not prove that you can start with no personal funds or that a two-year course is covered.
         sources:
           - url: *award
             checkedAt: 2026-12-30
@@ -127,15 +129,39 @@ studyOptions:
           - url: *award
             checkedAt: 2026-12-30
             excerpt: Cleaning fee (approx. € 75) is not included in the Scholarship and has to be paid to Maastricht Housing upfront.
+          - url: *award
+            checkedAt: 2026-12-31
+            excerpt: The Maastricht University (UM) NL-High Potential Scholarship programme offers 18 full scholarships, including tuition fee waiver and monthly stipend
+          - url: https://www.maastrichtuniversity.nl/study/admission-enrolment/aanmelden-bij-universiteit-maastricht/handling-fee
+            checkedAt: 2026-12-31
+            excerpt: Once you have started your studies at UM, the handling fee will be refunded to you (excl. bank costs). The refund of the handling fee (excl. bank costs) can only be transferred to a SEPA bank account.
+          - url: https://www.maastrichtuniversity.nl/studeren/studentenleven/cost-studying-financial-assistance
+            checkedAt: 2026-12-31
+            excerpt: The following table shows figures from the 2024 Nibud national student survey
+          - url: https://www.maastrichtuniversity.nl/studeren/studentenleven/housing-maastricht
+            checkedAt: 2026-12-31
+            excerpt: Registering with Maastricht Housing costs €35 (one-time fee).
+          - url: https://www.maastrichtuniversity.nl/studeren/studentenleven/budgeting-your-studies/councils-and-water-boards-tax-bsgw
+            checkedAt: 2026-12-31
+            excerpt: For some student houses, the estimated taxes are included in the rent.
         assessment:
-          place: Maastricht, one-year full-time MSc Health and Digital Transformation
-          period: Published 13-month 2027–28 living allowance and itemized monthly budget
-          currency: EUR
-          stipend: 20150
-          tuition: 0
-          tuitionWaiver: 0
-          mandatoryFees: 75
-          taxes: 0
-          housing: 12480
-          livingExcludingHousing: 7670
-          limits: The published monthly items total EUR 1,550 exactly, including EUR 960 housing and EUR 590 other living costs. Over 13 months that uses EUR 20,150; the expressly excluded approximate EUR 75 upfront cleaning fee creates a EUR 75 shortfall in this published-budget scenario. Tuition is net of the explicit at-cost coverage; insurance and visa are separately arranged and paid, not extra cash. Unknown tax, airfare and any course handling fee are not set to zero as exemptions; they remain outside this minimum comparison and cannot remove the shortfall. Actual lower spending might change affordability but has not been evidenced. This is not an award-wide failure, and arranging second-year housing is not the reason for exclusion. The broad full-scholarship label cannot override this scoped known extra cost.
+          basis: qualitative
+          method: provider-label
+          claim: 18 full scholarships, including tuition fee waiver and monthly stipend
+          scope: One joint UM High Potential/NL award, one-year full-time MSc Health and Digital Transformation, single student, 2027–28
+          place: Maastricht
+          period: 13 months, 2027–28
+          uncheckedCosts: Tax treatment, municipal/water charges, possible EUR 35 housing registration fee, bank charges and first-payout timing remain unchecked. Airfare, approximately EUR 75 upfront cleaning and any EUR 100 handling fee require personal cash; they are policy exceptions, not award coverage. The handling fee refund needs study commencement and a SEPA account.
+          limits: Conditional on ongoing costs fitting UM's published budget and no additional ongoing shortfall. The separate Nibud 2024 average-cost scenario would exceed the stipend by EUR 155 per month after replacing rent with EUR 960 and removing separately covered insurance; those averages are not minimum costs or the award's own budget. No lower spending is invented. Housing is mandatory and allocated until 16 July 2028; refusal cancels the award. This is not a two-year funding assessment or proof of housing access for all 13 months. The admission file was due before 10 December 2026; only applicants who met that prerequisite can use the later 1 February 2027 scholarship deadline.
+          knownBudget:
+            place: Maastricht, one-year full-time MSc Health and Digital Transformation
+            period: Published 13-month 2027–28 living allowance and itemized ongoing budget, excluding one-off upfront fees and airfare
+            currency: EUR
+            stipend: 20150
+            tuition: 0
+            tuitionWaiver: 0
+            mandatoryFees: 0
+            taxes: 0
+            housing: 12480
+            livingExcludingHousing: 7670
+            limits: UM's monthly items total EUR 1,550, including EUR 960 housing and EUR 590 other living costs; EUR 20,150 over 13 months leaves no margin. The previous all-cost comparison was EUR 20,225 including approximately EUR 75 cleaning, a EUR 75 shortfall; ADR 0006 now excludes that one-off upfront fee, not an ongoing cost. Mandatory fees here means non-exempt ongoing fees, not a claim that no fees exist. Tuition is net of at-cost coverage; insurance, visa and training are separately paid, not extra cash. Zero taxes records no quantified tax in this comparison, not a verified exemption. Unknown ongoing costs remain unchecked and the finding is assumed, never confirmed.
