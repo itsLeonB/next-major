@@ -6,8 +6,8 @@ for (const width of [390, 1440]) {
     request,
   }) => {
     await page.setViewportSize({ width, height: 900 });
-    const index = await (await request.get('/assets/catalog/v1/discovery.json')).json();
-    const path = `/assets/catalog/v1/${index.version}/chevening.json`;
+    const index = await (await request.get('/assets/catalog/v2/discovery.json')).json();
+    const path = `/assets/catalog/v2/${index.version}/chevening.json`;
     const current = await (await request.get(path)).json();
     expect(current.version).toBe(index.version);
     await page.goto('/explore');

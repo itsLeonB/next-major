@@ -4,7 +4,8 @@ import type { CatalogSearch } from './source';
 import { countryNames } from './country-names';
 import { studyMatch, type StudyMatch } from './study-match';
 import { staticCatalog } from './static-catalog';
-import { matchesDestination, matchesTeachingLanguage, subjects } from './study';
+import { matchesDestination, subjects } from './study';
+import { evaluateTeachingLanguage } from './teaching-language';
 
 const options = staticCatalog.flatMap((p) => p.catalogSummary?.studyOptions ?? []);
 export const studyFilters = {
@@ -20,18 +21,10 @@ export const studyFilters = {
     label: 'Teaching language',
     values: new Map(
       [
-        ...options.flatMap(
-          (o) =>
-            o.teachingLanguageLocation?.languages ??
-            o.teachingLanguages ??
-            o.teachingLanguage ??
-            [],
-        ),
+        ...options.flatMap((o) => o.language.locations.flatMap((location) => location.languages)),
         ...staticCatalog.flatMap(
           (p) =>
-            p.catalogSummary?.teachingLanguageLocations?.flatMap(
-              (location) => location.languages,
-            ) ?? [],
+            p.catalogSummary?.language.locations.flatMap((location) => location.languages) ?? [],
         ),
       ]
         .sort()
@@ -57,16 +50,7 @@ function destinations(p: (typeof staticCatalog)[number]) {
     : [p.countryID];
 }
 
-const activeCountries = Object.entries(countries)
-  .filter(([id]) => staticCatalog.some((p) => destinations(p).includes(id)))
-  .map(([id, source]) => ({
-    id,
-    name: source.en,
-    alt: source.altEn || source.en,
-    count: staticCatalog.filter((p) => destinations(p).includes(id)).length,
-  }));
-
-export function discover(filters: CatalogSearch, profile?: Profile) {
+export function discover(filters: CatalogSearch, profile?: Profile, catalog = staticCatalog) {
   const locale = 'en-GB';
   const query = filters.q.toLocaleLowerCase(locale).trim();
   const key =
@@ -92,14 +76,12 @@ export function discover(filters: CatalogSearch, profile?: Profile) {
     return (
       !needsOption &&
       (filters.teachingLanguage
-        ? p.catalogSummary?.teachingLanguageLocations?.some((location) =>
-            matchesTeachingLanguage(location, filters),
-          )
+        ? !!p.catalogSummary && evaluateTeachingLanguage(p.catalogSummary.language, filters).matches
         : !destination || destinations(p).some((id) => matchesDestination(id, filters))) &&
       (!filters.degree || p.levels.includes(filters.degree))
     );
   }
-  const matched = staticCatalog
+  const matched = catalog
     .filter(
       (p) =>
         eligible(p) &&
@@ -143,9 +125,16 @@ export function discover(filters: CatalogSearch, profile?: Profile) {
     total: matched.length,
     page,
     pages,
-    countries: activeCountries,
-    scholarships: staticCatalog.filter((p) => p.type === 'scholarship').length,
-    universities: staticCatalog.filter(
+    countries: Object.entries(countries)
+      .filter(([id]) => catalog.some((p) => destinations(p).includes(id)))
+      .map(([id, source]) => ({
+        id,
+        name: source.en,
+        alt: source.altEn || source.en,
+        count: catalog.filter((p) => destinations(p).includes(id)).length,
+      })),
+    scholarships: catalog.filter((p) => p.type === 'scholarship').length,
+    universities: catalog.filter(
       (p) => p.type === 'university' && p.catalogSummary?.kind !== 'admission',
     ).length,
   };

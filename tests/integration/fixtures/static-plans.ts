@@ -1,6 +1,6 @@
 import { saveCatalogPlans as save, selectPlans as list } from '../../../src/db/plans.store.server';
 import type { CatalogLookup } from '../../../src/features/plans/catalog-target';
-import index from '../../../assets/catalog/generated/v1/discovery.json';
+import index from '../../../assets/catalog/generated/v2/discovery.json';
 
 export const lookup: CatalogLookup = async (id) => {
   const entry = index.entries.find((item) => item.id === id);

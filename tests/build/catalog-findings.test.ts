@@ -38,9 +38,9 @@ const strictSearch = {
 };
 
 test('MOFA assumed nationality does not resolve mission attendance or scoped funding gaps', async () => {
-  const { entries, version } = await Bun.file(join(output, 'v1/discovery.json')).json();
+  const { entries, version } = await Bun.file(join(output, 'v2/discovery.json')).json();
   const { card } = await Bun.file(
-    join(output, 'v1', version, 'mofa-taiwan-scholarship.json'),
+    join(output, 'v2', version, 'mofa-taiwan-scholarship.json'),
   ).json();
   const shared = card.catalog.sharedFindings;
   for (const key of ['attendance', 'noPriorTies']) {
@@ -93,8 +93,8 @@ test('MOFA assumed nationality does not resolve mission attendance or scoped fun
 });
 
 test('DAAD STEM publishes only a dated conditional low-cost match with the exact residence rule', async () => {
-  const { entries, version } = await Bun.file(join(output, 'v1/discovery.json')).json();
-  const { card } = await Bun.file(join(output, 'v1', version, 'daad-stem-scholarship.json')).json();
+  const { entries, version } = await Bun.file(join(output, 'v2/discovery.json')).json();
+  const { card } = await Bun.file(join(output, 'v2', version, 'daad-stem-scholarship.json')).json();
   const option = card.catalog.studyOptions[0];
   expect(option.id).toBe('computer-science');
   expect(option.roundId).toBe('stem-2027-28');
@@ -154,8 +154,8 @@ test('DAAD STEM publishes only a dated conditional low-cost match with the exact
 });
 
 test('DAAD All Disciplines retains the access conflict independently of residence and departure', async () => {
-  const { entries, version } = await Bun.file(join(output, 'v1/discovery.json')).json();
-  const { card } = await Bun.file(join(output, 'v1', version, 'daad-all-disciplines.json')).json();
+  const { entries, version } = await Bun.file(join(output, 'v2/discovery.json')).json();
+  const { card } = await Bun.file(join(output, 'v2', version, 'daad-all-disciplines.json')).json();
   const findings = card.catalog.studyOptions[0].findings;
   expect(card.url).toBe('https://www.daad.de/go/en/stipa50026200');
   expect(findings.nationality.confidence).toBe('conflicting');
@@ -187,9 +187,9 @@ test('DAAD All Disciplines retains the access conflict independently of residenc
 });
 
 test('HKUST publishes the real BXAI provider and only the assessed maximum-award MPhil match', async () => {
-  const { entries, version } = await Bun.file(join(output, 'v1/discovery.json')).json();
+  const { entries, version } = await Bun.file(join(output, 'v2/discovery.json')).json();
   const { card } = await Bun.file(
-    join(output, 'v1', version, 'hkust-asian-future-leaders.json'),
+    join(output, 'v2', version, 'hkust-asian-future-leaders.json'),
   ).json();
   expect(card.catalog.providers[0]).toMatchObject({
     id: 'bai-xian-asia',
@@ -259,9 +259,9 @@ test('HKUST publishes the real BXAI provider and only the assessed maximum-award
 });
 
 test('Ulsan publishes its lab-label assumption without hiding fees, duration or English-track gaps', async () => {
-  const { entries, version } = await Bun.file(join(output, 'v1/discovery.json')).json();
+  const { entries, version } = await Bun.file(join(output, 'v2/discovery.json')).json();
   const { card } = await Bun.file(
-    join(output, 'v1', version, 'ulsan-mcsl-research-funding.json'),
+    join(output, 'v2', version, 'ulsan-mcsl-research-funding.json'),
   ).json();
   expect(card.catalog.rounds).toBeUndefined();
   expect(card.catalog.verification).toMatchObject({
@@ -326,9 +326,9 @@ test('Ulsan publishes its lab-label assumption without hiding fees, duration or 
 });
 
 test('PKU Beijing Type A keeps the English tuition gap without inheriting another package', async () => {
-  const { entries, version } = await Bun.file(join(output, 'v1/discovery.json')).json();
+  const { entries, version } = await Bun.file(join(output, 'v2/discovery.json')).json();
   const { card } = await Bun.file(
-    join(output, 'v1', version, 'pku-beijing-government-scholarship.json'),
+    join(output, 'v2', version, 'pku-beijing-government-scholarship.json'),
   ).json();
   expect(card.catalog.verification).toMatchObject({
     lastCheckedAt: '2026-12-29',
@@ -359,9 +359,9 @@ test('PKU Beijing Type A keeps the English tuition gap without inheriting anothe
 });
 
 test('CSC matches only the assessed CSU package without bypassing departure or other Route gaps', async () => {
-  const { entries, version } = await Bun.file(join(output, 'v1/discovery.json')).json();
+  const { entries, version } = await Bun.file(join(output, 'v2/discovery.json')).json();
   const { card } = await Bun.file(
-    join(output, 'v1', version, 'chinese-government-scholarship.json'),
+    join(output, 'v2', version, 'chinese-government-scholarship.json'),
   ).json();
   expect(card.catalog.verification.lastVerifiedAt).toBe('2026-11-29');
   expect(card.catalog.rounds.map((round: { id: string }) => round.id).sort()).toEqual([
@@ -433,9 +433,9 @@ test('CSC matches only the assessed CSU package without bypassing departure or o
 });
 
 test('Xiamen retains its historical package without passing unresolved local or Technology rules', async () => {
-  const { entries, version } = await Bun.file(join(output, 'v1/discovery.json')).json();
+  const { entries, version } = await Bun.file(join(output, 'v2/discovery.json')).json();
   const { card } = await Bun.file(
-    join(output, 'v1', version, 'xiamen-mofcom-scholarship-csc.json'),
+    join(output, 'v2', version, 'xiamen-mofcom-scholarship-csc.json'),
   ).json();
   const [masters, doctorate] = card.catalog.studyOptions;
   expect(masters).toMatchObject({
@@ -486,9 +486,9 @@ test('Xiamen retains its historical package without passing unresolved local or 
 });
 
 test('POSTECH AIM uses the latest dated general package only as an explicit MS funding inference', async () => {
-  const { entries, version } = await Bun.file(join(output, 'v1/discovery.json')).json();
+  const { entries, version } = await Bun.file(join(output, 'v2/discovery.json')).json();
   const { card } = await Bun.file(
-    join(output, 'v1', version, 'postech-aim-research-assistantship.json'),
+    join(output, 'v2', version, 'postech-aim-research-assistantship.json'),
   ).json();
   expect(card.catalog.rounds).toBeUndefined();
   expect(card.catalog.verification.lastCheckedAt).toBe('2026-12-30');
@@ -538,9 +538,9 @@ test('POSTECH AIM uses the latest dated general package only as an explicit MS f
 });
 
 test('POSCO permits disclosed assumed access without mixing POSTECH and KDI terms', async () => {
-  const { entries, version } = await Bun.file(join(output, 'v1/discovery.json')).json();
+  const { entries, version } = await Bun.file(join(output, 'v2/discovery.json')).json();
   const { card } = await Bun.file(
-    join(output, 'v1', version, 'posco-global-scholarship.json'),
+    join(output, 'v2', version, 'posco-global-scholarship.json'),
   ).json();
   expect(card.catalog.verification).toMatchObject({
     lastCheckedAt: '2026-12-30',
@@ -624,9 +624,9 @@ test('POSCO permits disclosed assumed access without mixing POSTECH and KDI term
 });
 
 test('KAIST publishes a scoped Data Science Likely Match with dated campus-budget limits', async () => {
-  const { entries, version } = await Bun.file(join(output, 'v1/discovery.json')).json();
+  const { entries, version } = await Bun.file(join(output, 'v2/discovery.json')).json();
   const { card } = await Bun.file(
-    join(output, 'v1', version, 'kaist-global-presidential-scholarship.json'),
+    join(output, 'v2', version, 'kaist-global-presidential-scholarship.json'),
   ).json();
   expect(card.catalog.rounds).toBeUndefined();
   const [option] = card.catalog.studyOptions;
@@ -671,7 +671,7 @@ test('KAIST publishes a scoped Data Science Likely Match with dated campus-budge
 });
 
 test('publishes standard subjects and their own evidence on supported named courses', async () => {
-  const { entries, version } = await Bun.file(join(output, 'v1/discovery.json')).json();
+  const { entries, version } = await Bun.file(join(output, 'v2/discovery.json')).json();
   for (const [award, program, subject, confidence] of [
     ['eth-esop', 'eth-zurich-msc-cyber-security', 'Cybersecurity', 'confirmed'],
     [
@@ -693,7 +693,7 @@ test('publishes standard subjects and their own evidence on supported named cour
       'confirmed',
     ],
   ]) {
-    const { card } = await Bun.file(join(output, 'v1', version, award + '.json')).json();
+    const { card } = await Bun.file(join(output, 'v2', version, award + '.json')).json();
     const option = card.catalog.studyOptions.find(
       (item: { degreeProgramId?: string }) => item.degreeProgramId === program,
     );
@@ -706,15 +706,15 @@ test('publishes standard subjects and their own evidence on supported named cour
     expect(summary.subject).toBe(subject);
     expect(summary.confidence.subject).toBe(confidence);
     const published = await Bun.file(
-      join(output, 'v1', version, 'programs', program + '.json'),
+      join(output, 'v2', version, 'programs', program + '.json'),
     ).json();
     expect(published.program.subjects).toContain(subject);
   }
 });
 
 test('Tokyo retains its dated route and blocks unsupported English teaching and remote selection', async () => {
-  const { entries, version } = await Bun.file(join(output, 'v1/discovery.json')).json();
-  const { card } = await Bun.file(join(output, 'v1', version, 'tokyo-global-partner.json')).json();
+  const { entries, version } = await Bun.file(join(output, 'v2/discovery.json')).json();
+  const { card } = await Bun.file(join(output, 'v2', version, 'tokyo-global-partner.json')).json();
   expect(card.catalog.verification).toMatchObject({
     lastCheckOutcome: 'unchanged',
     lastCheckedAt: '2026-12-30',
@@ -775,8 +775,8 @@ test('Tokyo retains its dated route and blocks unsupported English teaching and 
 });
 
 test('MEXT separates regular master’s benefits from preparation and keeps its funding gap blocking', async () => {
-  const { entries, version } = await Bun.file(join(output, 'v1/discovery.json')).json();
-  const { card } = await Bun.file(join(output, 'v1', version, 'mext.json')).json();
+  const { entries, version } = await Bun.file(join(output, 'v2/discovery.json')).json();
+  const { card } = await Bun.file(join(output, 'v2', version, 'mext.json')).json();
   expect(card.catalog.verification).toMatchObject({
     lastCheckOutcome: 'failed',
     lastCheckedAt: '2026-12-30',
@@ -862,8 +862,8 @@ test('MEXT separates regular master’s benefits from preparation and keeps its 
 });
 
 test('NAIST publishes a historical MEXT computing match without borrowing embassy or standalone-award terms', async () => {
-  const { entries, version } = await Bun.file(join(output, 'v1/discovery.json')).json();
-  const { card } = await Bun.file(join(output, 'v1', version, 'mext.json')).json();
+  const { entries, version } = await Bun.file(join(output, 'v2/discovery.json')).json();
+  const { card } = await Bun.file(join(output, 'v2', version, 'mext.json')).json();
   const option = card.catalog.studyOptions.find(
     (item: { id: string }) => item.id === 'naist-information-science-2027',
   );
@@ -931,9 +931,9 @@ test('NAIST publishes a historical MEXT computing match without borrowing embass
 });
 
 test('NUS adds scoped Engineering and ECE Cybersecurity funding inferences without promoting broad unknowns', async () => {
-  const { entries, version } = await Bun.file(join(output, 'v1/discovery.json')).json();
+  const { entries, version } = await Bun.file(join(output, 'v2/discovery.json')).json();
   const { card } = await Bun.file(
-    join(output, 'v1', version, 'nus-research-scholarship.json'),
+    join(output, 'v2', version, 'nus-research-scholarship.json'),
   ).json();
   expect(card.catalog.verification).toMatchObject({
     lastCheckedAt: '2026-12-30',
@@ -1047,9 +1047,9 @@ test('NUS adds scoped Engineering and ECE Cybersecurity funding inferences witho
 });
 
 test('HKBU scopes the conditional AIB technical match without resolving FinTech or shared funding gaps', async () => {
-  const { entries, version } = await Bun.file(join(output, 'v1/discovery.json')).json();
+  const { entries, version } = await Bun.file(join(output, 'v2/discovery.json')).json();
   const { card } = await Bun.file(
-    join(output, 'v1', version, 'hkbu-international-postgraduate-scholarship.json'),
+    join(output, 'v2', version, 'hkbu-international-postgraduate-scholarship.json'),
   ).json();
   expect(card.catalog.verification).toMatchObject({
     status: 'conflicting',
@@ -1181,7 +1181,7 @@ test('HKBU scopes the conditional AIB technical match without resolving FinTech 
     }
   }
   const { program } = await Bun.file(
-    join(output, 'v1', version, 'programs', aib.degreeProgramId + '.json'),
+    join(output, 'v2', version, 'programs', aib.degreeProgramId + '.json'),
   ).json();
   expect(program).toMatchObject({
     name: 'Master of Science in AI for Business — Technical-oriented Track',
@@ -1222,9 +1222,9 @@ test('HKBU scopes the conditional AIB technical match without resolving FinTech 
 });
 
 test('Maastricht keeps upfront exceptions visible and matches only on assumed ongoing coverage', async () => {
-  const { entries, version } = await Bun.file(join(output, 'v1/discovery.json')).json();
+  const { entries, version } = await Bun.file(join(output, 'v2/discovery.json')).json();
   const { card, opportunity } = await Bun.file(
-    join(output, 'v1', version, 'maastricht-university-nl-high-potential.json'),
+    join(output, 'v2', version, 'maastricht-university-nl-high-potential.json'),
   ).json();
   expect(card.catalog.providers[0].id).toBe('uni-ror-02jz4aj89');
   expect(card.catalog.providers).toContainEqual(
@@ -1299,8 +1299,8 @@ test('Maastricht keeps upfront exceptions visible and matches only on assumed on
 });
 
 test('EPOS preserves its Round and country-list gap while separating low and high rent', async () => {
-  const { entries, version } = await Bun.file(join(output, 'v1/discovery.json')).json();
-  const { card } = await Bun.file(join(output, 'v1', version, 'daad-epos.json')).json();
+  const { entries, version } = await Bun.file(join(output, 'v2/discovery.json')).json();
+  const { card } = await Bun.file(join(output, 'v2', version, 'daad-epos.json')).json();
   const [low, high] = card.catalog.studyOptions;
   expect(card.catalog.rounds[0]).toMatchObject({
     id: 'courses-2027-28',
@@ -1354,9 +1354,9 @@ test('EPOS preserves its Round and country-list gap while separating low and hig
 });
 
 test('Copenhagen permits a broad historical conditional match without inventing selected Technology courses', async () => {
-  const { entries, version } = await Bun.file(join(output, 'v1/discovery.json')).json();
+  const { entries, version } = await Bun.file(join(output, 'v2/discovery.json')).json();
   const { card } = await Bun.file(
-    join(output, 'v1', version, 'danish-government-copenhagen.json'),
+    join(output, 'v2', version, 'danish-government-copenhagen.json'),
   ).json();
   const option = card.catalog.studyOptions[0];
   expect(option).toMatchObject({ id: 'selected-masters', pastTerms: { year: 2026 } });
@@ -1398,15 +1398,15 @@ test('Copenhagen permits a broad historical conditional match without inventing 
     }),
   ).toBeUndefined();
   const { program } = await Bun.file(
-    join(output, 'v1', version, 'programs/university-of-copenhagen-msc-computer-science.json'),
+    join(output, 'v2', version, 'programs/university-of-copenhagen-msc-computer-science.json'),
   ).json();
   expect(program.scholarships.some((award: { id: string }) => award.id === card.id)).toBe(false);
 });
 
 test('Aalborg keeps 2026 terms and publishes only a conditional 2027 low-cost option', async () => {
-  const { entries, version } = await Bun.file(join(output, 'v1/discovery.json')).json();
+  const { entries, version } = await Bun.file(join(output, 'v2/discovery.json')).json();
   const { card } = await Bun.file(
-    join(output, 'v1', version, 'danish-government-aalborg-university.json'),
+    join(output, 'v2', version, 'danish-government-aalborg-university.json'),
   ).json();
   const historical = card.catalog.studyOptions.find(
     (option: { id: string }) => option.id === 'masters-computer-science',
@@ -1458,14 +1458,14 @@ test('Aalborg keeps 2026 terms and publishes only a conditional 2027 low-cost op
 });
 
 test('residence restrictions never publish a pass from citizenship or application location', async () => {
-  const { entries, version } = await Bun.file(join(output, 'v1/discovery.json')).json();
+  const { entries, version } = await Bun.file(join(output, 'v2/discovery.json')).json();
   for (const id of [
     'australia-awards',
     'ares-international-training-scholarship',
     'knight-hennessy',
     'tokyo-global-partner',
   ]) {
-    const { card } = await Bun.file(join(output, 'v1', version, id + '.json')).json();
+    const { card } = await Bun.file(join(output, 'v2', version, id + '.json')).json();
     expect(
       card.catalog.studyOptions.some(
         (option: { findings?: { residence?: unknown } }) =>
@@ -1486,7 +1486,7 @@ test('residence restrictions never publish a pass from citizenship or applicatio
       ).toBeUndefined();
     }
   }
-  const { card } = await Bun.file(join(output, 'v1', version, 'sparck-ai.json')).json();
+  const { card } = await Bun.file(join(output, 'v2', version, 'sparck-ai.json')).json();
   expect(
     card.catalog.studyOptions.find((option: { id: string }) => option.id === 'newcastle-ai-2026')
       .findings.residence,
@@ -1495,7 +1495,7 @@ test('residence restrictions never publish a pass from citizenship or applicatio
     rule: 'Applicants must be domiciled in one of the listed countries, including Indonesia, at application.',
   });
   const ares = await Bun.file(
-    join(output, 'v1', version, 'ares-international-training-scholarship.json'),
+    join(output, 'v2', version, 'ares-international-training-scholarship.json'),
   ).json();
   expect(ares.card.catalog.sharedFindings.noPriorTies).toMatchObject({
     confidence: 'confirmed',
@@ -1504,8 +1504,8 @@ test('residence restrictions never publish a pass from citizenship or applicatio
 });
 
 test('ETH ESOP uses only a disclosed Provider funding assumption for existing ETH-entry options', async () => {
-  const { entries, version } = await Bun.file(join(output, 'v1/discovery.json')).json();
-  const { card } = await Bun.file(join(output, 'v1', version, 'eth-esop.json')).json();
+  const { entries, version } = await Bun.file(join(output, 'v2/discovery.json')).json();
+  const { card } = await Bun.file(join(output, 'v2', version, 'eth-esop.json')).json();
   const funding = card.catalog.sharedFindings.fullFunding;
   expect(funding).toMatchObject({
     confidence: 'assumed',
@@ -1547,8 +1547,8 @@ test('ETH ESOP uses only a disclosed Provider funding assumption for existing ET
 });
 
 test('Gates keeps the nine-month MPhil and different-year funding amounts only as Likely Matches', async () => {
-  const { entries, version } = await Bun.file(join(output, 'v1/discovery.json')).json();
-  const { card } = await Bun.file(join(output, 'v1', version, 'gates-cambridge.json')).json();
+  const { entries, version } = await Bun.file(join(output, 'v2/discovery.json')).json();
+  const { card } = await Bun.file(join(output, 'v2', version, 'gates-cambridge.json')).json();
   const option = card.catalog.studyOptions.find(
     (option: { id: string }) => option.id === 'computer-science-2027',
   );
@@ -1587,9 +1587,9 @@ test('Gates keeps the nine-month MPhil and different-year funding amounts only a
 });
 
 test('SI separates city budgets and preserves historical inputs, exact residence rules and unresolved cutoffs', async () => {
-  const { entries, version } = await Bun.file(join(output, 'v1/discovery.json')).json();
+  const { entries, version } = await Bun.file(join(output, 'v2/discovery.json')).json();
   const { card } = await Bun.file(
-    join(output, 'v1', version, 'si-global-professionals.json'),
+    join(output, 'v2', version, 'si-global-professionals.json'),
   ).json();
   expect(card.catalog.verification.lastVerifiedAt).toBe('2026-11-26');
   expect(card.catalog.rounds.map((round: { id: string }) => round.id)).toEqual(['2027']);
@@ -1651,9 +1651,9 @@ test('SI separates city budgets and preserves historical inputs, exact residence
 });
 
 test('IYT matches only its scoped PoliTO annual funding estimate and preserves broad funding gaps', async () => {
-  const { entries, version } = await Bun.file(join(output, 'v1/discovery.json')).json();
+  const { entries, version } = await Bun.file(join(output, 'v2/discovery.json')).json();
   const { card } = await Bun.file(
-    join(output, 'v1', version, 'invest-your-talent-italy.json'),
+    join(output, 'v2', version, 'invest-your-talent-italy.json'),
   ).json();
   expect(card.catalog.verification.lastVerifiedAt).toBe('2026-11-16');
   expect(card.catalog.rounds.map((round: { id: string }) => round.id)).toEqual(['2026-27']);

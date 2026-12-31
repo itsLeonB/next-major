@@ -165,7 +165,7 @@ test(
         stderr: '',
       });
       const published = await files(output);
-      const index = JSON.parse(published['v1/discovery.json']!);
+      const index = JSON.parse(published['v2/discovery.json']!);
       const publishedUniversities = index.entries.filter(
         (entry: { card: { catalogSummary: { kind: string } } }) =>
           entry.card.catalogSummary.kind === 'university',
@@ -241,7 +241,7 @@ test(
         code: 0,
         stderr: '',
       });
-      const index = JSON.parse(await readFile(join(output, 'v1/discovery.json'), 'utf8'));
+      const index = JSON.parse(await readFile(join(output, 'v2/discovery.json'), 'utf8'));
       expect(
         index.entries.filter((entry: { card: { name: string } }) => entry.card.name === mit.name),
       ).toHaveLength(1);

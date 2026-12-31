@@ -28,7 +28,7 @@ for (const width of [1440, 390])
         dialog.getByRole('img', { name: 'University of Oxford', exact: true }),
       ).toHaveCount(2);
       await expect(dialog).toContainText('Unconfirmed');
-      const index = await (await request.get('/assets/catalog/v1/discovery.json')).json();
+      const index = await (await request.get('/assets/catalog/v2/discovery.json')).json();
       const entry = index.entries.find((value: { id: string }) => value.id === 'oxford-university');
       const detail = await (await request.get(entry.detailPath)).json();
       expect(detail.provider.id).toBe('oxford-university');
@@ -77,7 +77,7 @@ test('two scholarships show their shared Provider and distinguish primary from a
 }) => {
   await page.goto('/explore?q=Foreign%2C%20Commonwealth');
   await catalogReady(page);
-  const index = await (await request.get('/assets/catalog/v1/discovery.json')).json();
+  const index = await (await request.get('/assets/catalog/v2/discovery.json')).json();
   for (const name of ['Chevening Scholarship', 'Commonwealth Master’s Scholarships']) {
     const card = page.getByRole('article', { name, exact: true });
     if (name === 'Chevening Scholarship') {

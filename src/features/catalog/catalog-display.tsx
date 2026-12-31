@@ -5,60 +5,74 @@ import type { PublicOpportunity } from './source';
 
 import { degreeName } from '../goals/goals';
 import { cn } from '../../lib/utils';
-import type { LanguageLocation } from './teaching-language';
-import { FindingSources } from './verification-sources';
+import { selectTeachingLanguageDisclosure } from './teaching-language';
+import { FindingSources, VerificationSources } from './verification-sources';
 
-export function TeachingLanguages({
-  locations,
-  university = false,
-}: {
-  locations?: LanguageLocation[];
-  university?: boolean;
-}) {
-  return locations
-    ?.filter((location) => location.languages.length || location.finding)
-    .map((location) => (
-      <div key={location.country} className="text-sm text-muted-foreground">
-        <p>
-          Teaching languages: {location.languages.join(', ') || 'Unknown'} ·{' '}
-          {countryNames([location.country])}
-        </p>
-        {location.countryDefault && (
-          <>
+export function TeachingLanguages(subject: Parameters<typeof selectTeachingLanguageDisclosure>[0]) {
+  const { locations, evidence, university } = selectTeachingLanguageDisclosure(subject);
+  return (
+    <>
+      {locations.map((location) => (
+        <div key={location.country} className="text-sm text-muted-foreground">
+          <p>
+            Teaching languages: {location.languages.join(', ') || 'Unknown'} ·{' '}
+            {countryNames([location.country])}
+          </p>
+          {location.countryDefault && (
+            <>
+              <p>
+                Country default — {university ? 'university teaching languages' : 'course language'}{' '}
+                not verified
+              </p>
+              {location.sourceUrls?.map((url, index) => (
+                <a
+                  key={url}
+                  href={url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="mr-2 text-primary underline"
+                >
+                  {countryNames([location.country])} language source {index + 1}:{' '}
+                  {new URL(url).hostname}
+                  <span className="sr-only"> (opens in a new tab)</span>
+                </a>
+              ))}
+            </>
+          )}
+        </div>
+      ))}
+      {evidence.map((fact, index) => (
+        <div key={index} className="text-sm text-muted-foreground">
+          {(fact.teachingLanguages || fact.teachingLanguage) && (
             <p>
-              Country default — {university ? 'university teaching languages' : 'course language'}{' '}
-              not verified
+              Recorded teaching languages:{' '}
+              {fact.teachingLanguages?.join(', ') ?? fact.teachingLanguage}
             </p>
-            {location.sourceUrls?.map((url, index) => (
-              <a
-                key={url}
-                href={url}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="mr-2 text-primary underline"
-              >
-                {countryNames([location.country])} language source {index + 1}:{' '}
-                {new URL(url).hostname}
-                <span className="sr-only"> (opens in a new tab)</span>
-              </a>
-            ))}
-          </>
-        )}
-        {location.finding && (
-          <div>
-            <p>
-              Original language finding:{' '}
-              {'result' in location.finding && location.finding.result === 'fail'
-                ? 'not eligible'
-                : location.finding.confidence}
-            </p>
-            {'assumption' in location.finding && <p>Assumption: {location.finding.assumption}</p>}
-            {'gap' in location.finding && <p>Still to check: {location.finding.gap}</p>}
-            {location.finding.sources && <FindingSources sources={location.finding.sources} />}
-          </div>
-        )}
-      </div>
-    ));
+          )}
+          {fact.teachingLanguageAssumption && <p>Assumption: {fact.teachingLanguageAssumption}</p>}
+          {fact.finding && (
+            <>
+              <p>
+                Original language finding:{' '}
+                {'result' in fact.finding && fact.finding.result === 'fail'
+                  ? 'not eligible'
+                  : fact.finding.confidence}
+              </p>
+              {'assumption' in fact.finding && <p>Assumption: {fact.finding.assumption}</p>}
+              {'gap' in fact.finding && <p>Still to check: {fact.finding.gap}</p>}
+              {fact.finding.sources && <FindingSources sources={fact.finding.sources} />}
+            </>
+          )}
+          {fact.verification && (
+            <VerificationSources
+              value={fact.verification}
+              label={fact.scope === 'program' ? 'Degree Program language' : 'Teaching language'}
+            />
+          )}
+        </div>
+      ))}
+    </>
+  );
 }
 
 export function StudyTerms({ option }: { option: OptionSummary }) {
@@ -77,21 +91,13 @@ export function StudyTerms({ option }: { option: OptionSummary }) {
       <p>
         {[
           option.subject,
-          (
-            option.teachingLanguageLocation?.languages ??
-            option.teachingLanguages ??
-            (option.teachingLanguage ? [option.teachingLanguage] : [])
-          ).join(', '),
+          option.language.locations.flatMap((location) => location.languages).join(', '),
           countryNames([option.destinationCountry]),
         ]
           .filter(Boolean)
           .join(' · ')}
       </p>
-      {(option.teachingLanguageLocation?.countryDefault ||
-        option.teachingLanguageLocation?.finding?.confidence === 'unknown' ||
-        option.teachingLanguageLocation?.finding?.confidence === 'conflicting') && (
-        <TeachingLanguages locations={[option.teachingLanguageLocation]} />
-      )}
+      <TeachingLanguages option={option} />
       {option.sourceUrl && (
         <a
           href={option.sourceUrl}
@@ -128,12 +134,7 @@ export function CatalogGeography({
 }) {
   const summary = p.catalogSummary;
   if (!summary) return null;
-  const languages = showLanguages && (
-    <TeachingLanguages
-      locations={summary.teachingLanguageLocations}
-      university={summary.kind === 'university'}
-    />
-  );
+  const languages = showLanguages && <TeachingLanguages listing={p} />;
   if (summary.kind === 'university') return languages;
   return (
     <div className="my-3 grid gap-2 text-sm text-muted-foreground">

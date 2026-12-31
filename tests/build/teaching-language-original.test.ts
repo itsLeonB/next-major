@@ -21,8 +21,8 @@ test('Chevening/Greenwich plain English uses country provenance without a langua
         },
       },
     });
-    const { entries, version } = await Bun.file(join(output, 'v1/discovery.json')).json();
-    const detail = await Bun.file(join(output, 'v1', version, 'chevening.json')).json();
+    const { entries, version } = await Bun.file(join(output, 'v2/discovery.json')).json();
+    const detail = await Bun.file(join(output, 'v2', version, 'chevening.json')).json();
     const original = detail.card.catalog.studyOptions.find(
       (option: { degreeProgramId?: string }) =>
         option.degreeProgramId === 'university-of-greenwich-msc-computer-science',
@@ -39,10 +39,10 @@ test('Chevening/Greenwich plain English uses country provenance without a langua
     });
     expect(summary.findings?.teachingLanguage).toEqual(original.findings.teachingLanguage);
     expect(summary.confidence.teachingLanguage).toBe('assumed');
-    expect(summary.teachingLanguageLocation).toMatchObject({
+    expect(summary.language.locations[0]).toMatchObject({
       country: 'uk',
       languages: ['English'],
-      countryDefault: true,
+      provenance: 'country',
     });
     // Isolate language from Chevening's separate unknown residence/attendance conditions.
     const eligible: OptionSummary = {
@@ -65,14 +65,14 @@ test('Chevening/Greenwich plain English uses country provenance without a langua
         ?.label,
     ).toBe('Likely Match');
     const { program } = await Bun.file(
-      join(output, 'v1', version, 'programs/university-of-greenwich-msc-computer-science.json'),
+      join(output, 'v2', version, 'programs/university-of-greenwich-msc-computer-science.json'),
     ).json();
     expect(program.teachingLanguages).toEqual(['English']);
     expect(program.teachingLanguageAssumption).toContain('assumed for UK study');
-    expect(program.teachingLanguageLocations[0]).toMatchObject({
+    expect(program.language.locations[0]).toMatchObject({
       country: 'uk',
       languages: ['English'],
-      countryDefault: true,
+      provenance: 'country',
     });
   } finally {
     await rm(output, { recursive: true, force: true });

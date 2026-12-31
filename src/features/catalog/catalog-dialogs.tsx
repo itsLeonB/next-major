@@ -174,7 +174,7 @@ export function OpportunityDetail({
             </Alert>
           )}
           <p className="mb-5 text-[16px] text-[#4b5d6a]">{p.summary}</p>
-          <CatalogGeography opportunity={p} />
+          <CatalogGeography opportunity={p} showLanguages={!match} />
           {p.catalog && (
             <MatchDetails
               options={p.catalogSummary?.studyOptions}
@@ -470,17 +470,7 @@ function ProgramDetails({
       <p>
         {degreeText({ levels: [program.level] })} · {program.subjects.join(', ')}
       </p>
-      {program.teachingLanguageLocations ? (
-        <TeachingLanguages locations={program.teachingLanguageLocations} />
-      ) : (
-        <p>
-          Teaching languages:{' '}
-          {program.teachingLanguages?.join(', ') ?? program.teachingLanguage ?? 'Unknown'}
-        </p>
-      )}
-      {program.teachingLanguageAssumption && (
-        <p>Assumption: {program.teachingLanguageAssumption}</p>
-      )}
+      <TeachingLanguages program={program} />
       <p>Study locations: {countryNames(program.studyLocations)}</p>
       <RelatedLinks records={program.universities} onNavigate={onNavigate} />
       {scholarship &&
@@ -757,10 +747,7 @@ export function ComparisonDetail({
                           ) : (
                             <>
                               <p>No assessed Study Option.</p>
-                              <TeachingLanguages
-                                locations={p.catalogSummary?.teachingLanguageLocations}
-                                university={p.catalogSummary?.kind === 'university'}
-                              />
+                              <TeachingLanguages listing={p} />
                             </>
                           )}
                         </td>

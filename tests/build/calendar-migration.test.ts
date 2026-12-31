@@ -57,10 +57,10 @@ test(
       const scheme = Bun.YAML.parse(await opportunity.text()) as Record<string, unknown>;
       await Bun.write(opportunity, Bun.YAML.stringify({ ...scheme, studyOptions: options }));
       const output = join(root, 'published');
-      const index = Bun.file(join(output, 'v1/discovery.json'));
+      const index = Bun.file(join(output, 'v2/discovery.json'));
       const detail = async (id: string) => {
         const { version } = await index.json();
-        return (await Bun.file(join(output, 'v1', version, id + '.json')).json()).card.catalog
+        return (await Bun.file(join(output, 'v2', version, id + '.json')).json()).card.catalog
           .rounds;
       };
       await buildCatalog(catalog, output);
@@ -149,7 +149,7 @@ test(
           [...ids].sort(),
         );
       }
-      const published = await Bun.file(join(output, 'v1', version, csc + '.json')).json();
+      const published = await Bun.file(join(output, 'v2', version, csc + '.json')).json();
       expect(published.card.catalog.studyOptions).toEqual(options);
       const [si] = await detail('si-global-professionals');
       expect(si).toMatchObject({
@@ -236,11 +236,11 @@ test(
       expect(review.at(-1).review).toContain('Unresolved');
       const output = join(root, 'published');
       await buildCatalog(catalog, output);
-      const { version } = await Bun.file(join(output, 'v1/discovery.json')).json();
-      const estimate = await Bun.file(join(output, 'v1', version, csc + '.json')).json();
+      const { version } = await Bun.file(join(output, 'v2/discovery.json')).json();
+      const estimate = await Bun.file(join(output, 'v2', version, csc + '.json')).json();
       expect(estimate.card.catalog.rounds).toBeUndefined();
       expect(
-        (await Bun.file(join(output, 'v1', version, 'lpdp.json')).json()).opportunity.rounds,
+        (await Bun.file(join(output, 'v2', version, 'lpdp.json')).json()).opportunity.rounds,
       ).toBeUndefined();
       const clarendon = Bun.file(join(catalog, 'scholarships/clarendon/opportunity.yaml'));
       await Bun.write(

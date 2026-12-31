@@ -4,6 +4,7 @@ import { FindingSources } from './verification-sources';
 
 export function MatchAssumptions({ match }: { match: StudyMatch }) {
   const assumptions = match.activeConditions.flatMap((key) => {
+    if (key === 'teachingLanguage') return [];
     const fact = match.findings?.[key];
     return fact?.confidence === 'assumed' ? [{ key, fact }] : [];
   });

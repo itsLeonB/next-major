@@ -74,7 +74,7 @@ test('all archived scholarship listings convert repeatedly into distinct discove
       ),
     ).toBe(true);
     run('scripts/build-catalog.ts', catalog, output);
-    const discovery = JSON.parse(await readFile(join(output, 'v1/discovery.json'), 'utf8'));
+    const discovery = JSON.parse(await readFile(join(output, 'v2/discovery.json'), 'utf8'));
     const entries = discovery.entries.filter(
       (row: { card: { type: string } }) => row.card.type === 'scholarship',
     );

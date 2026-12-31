@@ -2,7 +2,7 @@ import { canAttend } from './eligibility';
 import type { CatalogSearch } from './source';
 import { matchesStudy } from './study';
 import type { OptionSummary } from './yaml-source';
-import { explicitLanguages } from './teaching-language';
+import { evaluateTeachingLanguage } from './teaching-language';
 
 export type StudyMatch = OptionSummary & {
   label: 'Confirmed Match' | 'Likely Match' | 'Match';
@@ -31,8 +31,8 @@ export function studyMatch(
   for (const option of options) {
     // Compare terms before eligibility: a newer failure still replaces older terms in the same scope.
     const superseded = options.some((newer) => {
-      const oldLanguages = explicitLanguages(option),
-        newLanguages = explicitLanguages(newer);
+      const oldLanguages = option.language.historicalLanguages,
+        newLanguages = newer.language.historicalLanguages;
       return (
         (newer.pastYear ?? Infinity) > (option.pastYear ?? Infinity) &&
         (['degreeProgramId', 'degreeLevel', 'destinationCountry'] as const).every(
@@ -53,20 +53,15 @@ export function studyMatch(
     });
     if (superseded || !matchesStudy(option, filters)) continue;
     if (!canAttend(option, filters.applyFrom)) continue;
-    const languageDefault = option.teachingLanguageLocation?.countryDefault;
-    const inheritedLanguage =
-      option.teachingLanguageLocation?.fromDegreeProgram ||
-      (option.teachingLanguageLocation &&
-        !option.findings?.teachingLanguage &&
-        !option.confidence.teachingLanguage);
-    const conditions = active.filter(
-      (key) => key !== 'teachingLanguage' || (!languageDefault && !inheritedLanguage),
-    );
+    const language = evaluateTeachingLanguage(option.language, filters);
+    const conditions = active.filter((key) => key !== 'teachingLanguage');
     if (!conditions.every((key) => option.confidence[key])) continue;
-    if (!option.pastYear && conditions.every((key) => option.confidence[key] === 'confirmed')) {
-      const unverifiedLanguage =
-        filters.teachingLanguage &&
-        (option.teachingLanguageLocation?.countryDefault || !option.confidence.teachingLanguage);
+    if (
+      !option.pastYear &&
+      language.confidence !== 'assumed' &&
+      conditions.every((key) => option.confidence[key] === 'confirmed')
+    ) {
+      const unverifiedLanguage = language.confidence === 'unverified';
       return {
         ...option,
         label: unverifiedLanguage ? 'Match' : 'Confirmed Match',

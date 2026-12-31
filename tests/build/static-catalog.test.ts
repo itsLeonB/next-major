@@ -160,7 +160,7 @@ async function expectSourceListings(
 test('the deployed Catalog covers each reconciled identity once and only contains matched public assets', () =>
   fixture(async (_, output) => {
     expect((await build('assets/catalog', output)).code).toBe(0);
-    const index = await Bun.file(join(output, 'v1/discovery.json')).json();
+    const index = await Bun.file(join(output, 'v2/discovery.json')).json();
     const ids = new Set(index.entries.map((entry: { id: string }) => entry.id));
     expect(ids.size).toBe(index.entries.length);
     await expectSourceListings('assets/catalog', index.entries);
@@ -170,14 +170,14 @@ test('the deployed Catalog covers each reconciled identity once and only contain
       ).json();
       for (const { target } of mappings) expect(ids.has(target)).toBe(true);
     }
-    expect(await readdir(output)).toEqual(['v1']);
-    expect((await readdir(join(output, 'v1'))).sort()).toEqual(
+    expect(await readdir(output)).toEqual(['v2']);
+    expect((await readdir(join(output, 'v2'))).sort()).toEqual(
       [index.version, 'discovery.json'].sort(),
     );
     const programFiles = await Array.fromAsync(
       new Bun.Glob('programs/*.{yaml,yml}').scan('assets/catalog'),
     );
-    const release = join(output, 'v1', index.version);
+    const release = join(output, 'v2', index.version);
     expect(await readdir(release)).toHaveLength(ids.size + (programFiles.length ? 1 : 0));
     const privateData =
       /"(studentId|initiatingSessionId|notes|targetDate|tasks|plans|awards|history|research|unexplainedLoss)":|pdf-csc-feb|manual-private/;
@@ -197,8 +197,8 @@ test('the deployed Catalog covers each reconciled identity once and only contain
     }
     for (const { id, detailPath, card } of index.entries) {
       expect(card.catalog).toBeUndefined();
-      expect(detailPath).toBe('/assets/catalog/v1/' + index.version + '/' + id + '.json');
-      const bytes = await readFile(join(output, 'v1', index.version, id + '.json'), 'utf8');
+      expect(detailPath).toBe('/assets/catalog/v2/' + index.version + '/' + id + '.json');
+      const bytes = await readFile(join(output, 'v2', index.version, id + '.json'), 'utf8');
       expect(bytes).not.toMatch(privateData);
       expect(JSON.parse(bytes)).toMatchObject({
         schemaVersion: index.schemaVersion,
@@ -211,8 +211,8 @@ test('the deployed Catalog covers each reconciled identity once and only contain
 test('KAIST Data Science links supported awards and retains failed and disputed screenings', () =>
   fixture(async (_, output) => {
     await buildCatalog('assets/catalog', output);
-    const { version } = await Bun.file(join(output, 'v1/discovery.json')).json();
-    const detail = (id: string) => Bun.file(join(output, 'v1', version, id + '.json')).json();
+    const { version } = await Bun.file(join(output, 'v2/discovery.json')).json();
+    const detail = (id: string) => Bun.file(join(output, 'v2', version, id + '.json')).json();
     const { program } = await detail('programs/kaist-msc-data-science');
     expect(program.universities).toMatchObject([{ id: 'uni-kaist' }]);
     expect(program.scholarships).toMatchObject([
@@ -244,9 +244,9 @@ test('KAIST Data Science links supported awards and retains failed and disputed 
 test('a misplaced YAML record blocks replacement of both discovery and detail assets', () =>
   fixture(async (source, output) => {
     expect((await build(source, output)).code).toBe(0);
-    const index = join(output, 'v1/discovery.json');
+    const index = join(output, 'v2/discovery.json');
     const before = await readFile(index, 'utf8');
-    const detail = join(output, 'v1', JSON.parse(before).version, 'chevening.json');
+    const detail = join(output, 'v2', JSON.parse(before).version, 'chevening.json');
     const original = await readFile(detail, 'utf8');
     await writeFile(
       join(source, 'providers/fcdo.yaml'),
@@ -267,7 +267,7 @@ test('a misplaced YAML record blocks replacement of both discovery and detail as
     await buildCatalog(source, output);
     const retired = JSON.parse(await readFile(index, 'utf8'));
     expect(retired.entries.map((entry: { id: string }) => entry.id)).toEqual(['replacement']);
-    expect(await Bun.file(join(output, 'v1', corrected.version, 'chevening.json')).exists()).toBe(
+    expect(await Bun.file(join(output, 'v2', corrected.version, 'chevening.json')).exists()).toBe(
       false,
     );
   }));
@@ -1470,11 +1470,11 @@ async function addRoundFixtures(source: string) {
 async function publishRounds(source: string, output: string) {
   await buildCatalog(source, output);
   const published = await files(output);
-  expect(published['v1/discovery.json']).not.toContain('"rounds"');
-  const { version } = JSON.parse(published['v1/discovery.json']!);
+  expect(published['v2/discovery.json']).not.toContain('"rounds"');
+  const { version } = JSON.parse(published['v2/discovery.json']!);
   return {
     version,
-    rounds: (id: string) => JSON.parse(published[`v1/${version}/${id}.json`]!).card.catalog.rounds,
+    rounds: (id: string) => JSON.parse(published[`v2/${version}/${id}.json`]!).card.catalog.rounds,
   };
 }
 
@@ -1757,8 +1757,8 @@ test('publishes a separate Provider and stable directory ID with matching discov
   fixture(async (source, output) => {
     expect(await build(source, output)).toEqual({ code: 0, stderr: '' });
     const first = await files(output);
-    const index = JSON.parse(first['v1/discovery.json']!);
-    expect(index.schemaVersion).toBe(1);
+    const index = JSON.parse(first['v2/discovery.json']!);
+    expect(index.schemaVersion).toBe(2);
     expect(index.entries.map((entry: { id: string }) => entry.id)).toEqual(['chevening']);
     const entry = index.entries[0];
     expect(entry.card.name).toBe('Chevening Scholarship');
@@ -1908,7 +1908,7 @@ test('conflicting evidence needs two distinct source URLs', () =>
     const distinct = ['https://www.CHEVENING.org:443', opportunity.website];
     expect((await publish(distinct)).code).toBe(0);
     const previous = await files(output);
-    const [entry] = JSON.parse(previous['v1/discovery.json']!).entries;
+    const [entry] = JSON.parse(previous['v2/discovery.json']!).entries;
     const detail = JSON.parse(previous[entry.detailPath.replace('/assets/catalog/', '')]!);
     expect(detail.opportunity.verification.sourceUrls).toEqual(distinct);
     for (const sourceUrls of [
@@ -1932,7 +1932,7 @@ test('never confirms an Opportunity from its Provider or secondary evidence', ()
     await writeFile(path, JSON.stringify({ ...opportunity, verification }));
     expect((await build(source, output)).code).toBe(0);
     const published = await files(output);
-    const [entry] = JSON.parse(published['v1/discovery.json']!).entries;
+    const [entry] = JSON.parse(published['v2/discovery.json']!).entries;
     const detail = JSON.parse(published[entry.detailPath.replace('/assets/catalog/', '')]!);
     expect(entry.card.catalogSummary.verificationStatus).toBe('unconfirmed');
     expect(detail.card.catalog.verification.status).toBe('unconfirmed');
@@ -2389,7 +2389,7 @@ test('publishes conflicting claims and the retained prior fact without choosing 
     );
     expect(await build(source, output)).toEqual({ code: 0, stderr: '' });
     const published = await files(output);
-    const [entry] = JSON.parse(published['v1/discovery.json']!).entries;
+    const [entry] = JSON.parse(published['v2/discovery.json']!).entries;
     const detail = JSON.parse(published[entry.detailPath.replace('/assets/catalog/', '')]!);
     expect(detail.card.funding).toBe('Full funding');
     expect(detail.card.catalog.verification.conflicts).toEqual(conflicts);
@@ -2417,7 +2417,7 @@ test('publishes unchanged, failed and successful checks separately from old offi
       );
       expect(await build(source, output)).toEqual({ code: 0, stderr: '' });
       const published = await files(output);
-      const [entry] = JSON.parse(published['v1/discovery.json']!).entries;
+      const [entry] = JSON.parse(published['v2/discovery.json']!).entries;
       const detail = JSON.parse(published[entry.detailPath.replace('/assets/catalog/', '')]!);
       expect(detail.card.funding).toBe('Full funding');
       expect(detail.card.catalog.verification).toMatchObject({
@@ -2575,7 +2575,7 @@ test('publishes a standalone University without inventing admissions, even witho
     );
     expect(await build(source, output)).toEqual({ code: 0, stderr: '' });
     const published = await files(output);
-    const index = JSON.parse(published['v1/discovery.json']!);
+    const index = JSON.parse(published['v2/discovery.json']!);
     expect(index.entries.map((entry: { id: string }) => entry.id)).toEqual(['example-university']);
     const detail = JSON.parse(
       published[index.entries[0].detailPath.replace('/assets/catalog/', '')]!,
@@ -2624,8 +2624,8 @@ test('rebuilds every listing when a shared primary or additional Provider change
     );
     expect(await build(source, output)).toEqual({ code: 0, stderr: '' });
     const published = await files(output);
-    const index = JSON.parse(published['v1/discovery.json']!);
-    expect(index.version).not.toBe(JSON.parse(first['v1/discovery.json']!).version);
+    const index = JSON.parse(published['v2/discovery.json']!);
+    expect(index.version).not.toBe(JSON.parse(first['v2/discovery.json']!).version);
     expect(index.entries).toHaveLength(2);
     for (const entry of index.entries) {
       expect(entry.card.provider).toContain('Updated shared Provider');
@@ -2652,7 +2652,7 @@ test('publishes a University with only a name, official website, type and eviden
     );
     expect((await build(source, output)).code).toBe(0);
     const published = await files(output);
-    const entry = JSON.parse(published['v1/discovery.json']!).entries.find(
+    const entry = JSON.parse(published['v2/discovery.json']!).entries.find(
       (value: { id: string }) => value.id === 'minimal',
     );
     expect(entry.card).toMatchObject({
@@ -2731,7 +2731,7 @@ for (const applicationMethod of [
       );
       expect((await build(source, output)).code).toBe(0);
       const published = await files(output);
-      const [entry] = JSON.parse(published['v1/discovery.json']!).entries;
+      const [entry] = JSON.parse(published['v2/discovery.json']!).entries;
       expect(entry.card.catalogSummary.applicationMethod).toBe(applicationMethod);
       const detail = JSON.parse(published[entry.detailPath.replace('/assets/catalog/', '')]!);
       expect(detail.opportunity.applicationMethod).toBe(applicationMethod);
@@ -2820,7 +2820,7 @@ test('publishes admission processes and linked automatic funding as distinct Opp
     );
     expect(await build(source, output)).toEqual({ code: 0, stderr: '' });
     const published = await files(output);
-    const index = JSON.parse(published['v1/discovery.json']!);
+    const index = JSON.parse(published['v2/discovery.json']!);
     expect(index.entries.map((entry: { id: string }) => entry.id).sort()).toEqual([
       'chevening',
       'graduate',

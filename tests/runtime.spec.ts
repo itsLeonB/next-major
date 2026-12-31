@@ -41,7 +41,7 @@ test('a missing detail does not lose discovery; retry reads the deployed asset',
 }) => {
   await page.goto('/explore?q=MEXT');
   await catalogReady(page);
-  await page.route('**/assets/catalog/v1/*/mext.json', (route) => route.fulfill({ status: 404 }), {
+  await page.route('**/assets/catalog/v2/*/mext.json', (route) => route.fulfill({ status: 404 }), {
     times: 1,
   });
   const trigger = page

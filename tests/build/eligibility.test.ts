@@ -16,10 +16,10 @@ test('unknown optional Provider country does not remove identity, website or req
     delete provider.country;
     await Bun.write(path, stringify(provider));
     await buildCatalog(source, output);
-    const index = Bun.file(join(output, 'v1/discovery.json'));
+    const index = Bun.file(join(output, 'v2/discovery.json'));
     const publication = await index.text();
     const { version } = JSON.parse(publication);
-    const detail = await Bun.file(join(output, 'v1', version, 'example-college.json')).json();
+    const detail = await Bun.file(join(output, 'v2', version, 'example-college.json')).json();
     expect(detail.provider).toMatchObject({
       id: 'example-college',
       name: 'Example College',
@@ -57,8 +57,8 @@ test('publishes Provider rules and Route exceptions but rejects unknown intervie
     await cp('tests/fixtures/degree-programs', source, { recursive: true });
     await cp('tests/fixtures/study-matches', source, { recursive: true });
     await buildCatalog(source, output);
-    const { version } = await Bun.file(join(output, 'v1/discovery.json')).json();
-    const { card } = await Bun.file(join(output, 'v1', version, 'bridge-award.json')).json();
+    const { version } = await Bun.file(join(output, 'v2/discovery.json')).json();
+    const { card } = await Bun.file(join(output, 'v2', version, 'bridge-award.json')).json();
     expect(card.catalog.sharedFindings.nationality.countries).toEqual(['indonesia', 'malaysia']);
     expect(card.catalog.studyOptions).toContainEqual(
       expect.objectContaining({

@@ -101,8 +101,8 @@ test('static update and retirement retain the original snapshot, linked work and
     );
     await buildCatalog(source, output);
     const updated = async (id: string) => {
-      const index = await Bun.file(join(output, 'v1/discovery.json')).json();
-      const detail = await Bun.file(join(output, 'v1', index.version, id + '.json')).json();
+      const index = await Bun.file(join(output, 'v2/discovery.json')).json();
+      const detail = await Bun.file(join(output, 'v2', index.version, id + '.json')).json();
       expect(detail.version).toBe(index.version);
       return detail.card;
     };

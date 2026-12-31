@@ -35,7 +35,7 @@ for (const width of [1440, 390])
       await expect(
         page.getByRole('searchbox', { name: 'Search opportunities', exact: true }),
       ).toBeFocused();
-      const index = await (await request.get('/assets/catalog/v1/discovery.json')).json();
+      const index = await (await request.get('/assets/catalog/v2/discovery.json')).json();
       const entries = index.entries.filter((entry: { id: string }) =>
         ['oxford-graduate', 'clarendon'].includes(entry.id),
       );

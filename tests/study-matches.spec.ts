@@ -68,7 +68,7 @@ test('country defaults supplement missing language without mixing option-specifi
   await expect(award).toContainText('Likely Match');
   await award.getByRole('button', { name: 'View details' }).click();
   const match = page.getByRole('region', { name: 'Likely Match' });
-  await expect(match).toContainText('Teaching language: assumed');
+  await expect(match).toContainText('Original language finding: assumed');
   await expect(match).toContainText('The doctoral handbook lists English.');
   await expect(match.getByRole('link', { name: /2025-04-03/ })).toHaveAttribute(
     'href',

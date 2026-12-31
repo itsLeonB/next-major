@@ -34,11 +34,11 @@ beforeAll(async () => {
   await cp('assets/catalog', source, { recursive: true });
   await cp('tests/fixtures/catalog-rounds', source, { recursive: true });
   await buildCatalog(source, join(source, 'generated'));
-  const index = await Bun.file(join(source, 'generated/v1/discovery.json')).json();
+  const index = await Bun.file(join(source, 'generated/v2/discovery.json')).json();
   for (const { id } of index.entries)
     catalog.set(
       id,
-      (await Bun.file(join(source, 'generated/v1', index.version, id + '.json')).json()).card,
+      (await Bun.file(join(source, 'generated/v2', index.version, id + '.json')).json()).card,
     );
 }, 60_000);
 afterAll(async () => {

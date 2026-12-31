@@ -1,7 +1,7 @@
 import countries from '../../../assets/countries.json';
 import type { CatalogSearch } from './source';
 import type { OptionSummary, StudyOption } from './yaml-source';
-import type { LanguageLocation } from './teaching-language';
+import { evaluateTeachingLanguage } from './teaching-language';
 
 export const subjectGroups = {
   Technology: [
@@ -42,18 +42,8 @@ export function matchesDestination(
   );
 }
 
-export function matchesTeachingLanguage(location: LanguageLocation, filters: CatalogSearch) {
-  const finding = location.finding;
-  return (
-    matchesDestination(location.country, filters) &&
-    (!finding || !('result' in finding) || finding.result !== 'fail') &&
-    location.languages.includes(filters.teachingLanguage) &&
-    (location.countryDefault || finding?.confidence !== 'assumed' || filters.likely)
-  );
-}
-
 export function matchesStudy(
-  option: StudyOption & Pick<OptionSummary, 'teachingLanguageLocation'>,
+  option: StudyOption & Pick<OptionSummary, 'language'>,
   filters: CatalogSearch,
 ) {
   const fields: Record<string, string[]> = subjectGroups;
@@ -67,15 +57,7 @@ export function matchesStudy(
       (Object.hasOwn(fields, filters.subject) &&
         !!option.subject &&
         fields[filters.subject]!.includes(option.subject))) &&
-    (!filters.teachingLanguage ||
-      matchesTeachingLanguage(
-        option.teachingLanguageLocation ?? {
-          country: option.destinationCountry,
-          languages:
-            option.teachingLanguages ?? (option.teachingLanguage ? [option.teachingLanguage] : []),
-        },
-        filters,
-      )) &&
+    evaluateTeachingLanguage(option.language, filters).matches &&
     (!filters.degreeProgramId || filters.degreeProgramId === option.degreeProgramId)
   );
 }

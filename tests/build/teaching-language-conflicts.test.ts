@@ -53,17 +53,19 @@ for (const confidence of ['unknown', 'conflicting'] as const) {
           },
         },
       });
-      const { entries } = await Bun.file(join(output, 'v1/discovery.json')).json();
+      const { entries } = await Bun.file(join(output, 'v2/discovery.json')).json();
       const option = entries.find((entry: { id: string }) => entry.id === 'sample-data-award').card
         .catalogSummary.studyOptions[0];
       expect(option.teachingLanguage).toBe('German');
       expect(option.findings.teachingLanguage).toEqual(finding);
-      expect(option.teachingLanguageLocation.finding).toEqual(finding);
-      expect(option.teachingLanguageLocation.languages).toEqual(
+      expect(
+        option.language.evidence.find((fact: { scope: string }) => fact.scope === 'own').finding,
+      ).toEqual(finding);
+      expect(option.language.locations[0].languages).toEqual(
         confidence === 'unknown' ? ['English'] : ['English', 'French'],
       );
-      expect(option.teachingLanguageLocation.countryDefault).toBe(
-        confidence === 'conflicting' ? true : undefined,
+      expect(option.language.locations[0].provenance).toBe(
+        confidence === 'conflicting' ? 'country' : 'program',
       );
       expect(option.confidence.teachingLanguage).toBeUndefined();
       const html = renderToStaticMarkup(createElement(StudyTerms, { option }));

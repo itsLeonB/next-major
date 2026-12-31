@@ -86,40 +86,42 @@ function OptionDetails({
           {fullFunding.sources && <Sources sources={fullFunding.sources} />}
         </div>
       )}
-      {Object.entries(findings).map(([key, fact]) => (
-        <div key={key}>
-          <strong>
-            {labels[key as keyof typeof labels]}:{' '}
-            {key !== 'noDeparture' && 'result' in fact && fact.result === 'fail'
-              ? key === 'noPriorTies'
-                ? 'no (confirmed)'
-                : 'not eligible'
-              : fact.confidence}
-          </strong>
-          {'countries' in fact && (
-            <p>Eligible nationalities: {countryNames(fact.countries) || 'All nationalities'}</p>
-          )}
-          {'rule' in fact && <p>{fact.rule}</p>}
-          {'steps' in fact &&
-            fact.steps.map(({ name, presence }, i) => (
-              <p key={i}>
-                {name}:{' '}
-                {presence === 'remote'
-                  ? 'remote'
-                  : 'in person in ' + countryNames(presence, ' or ')}
-              </p>
-            ))}
-          {key === 'noDeparture' && (
-            <>
-              {'terms' in fact && <p>{departureTerms[fact.terms]}</p>}
-              <p>Check immigration rules, employment conditions and work rights separately.</p>
-            </>
-          )}
-          {'assumption' in fact && <p>Assumption: {fact.assumption}</p>}
-          {'gap' in fact && fact.gap && <p>Still to check: {fact.gap}</p>}
-          {fact.sources && <Sources sources={fact.sources} />}
-        </div>
-      ))}
+      {Object.entries(findings)
+        .filter(([key]) => key !== 'teachingLanguage')
+        .map(([key, fact]) => (
+          <div key={key}>
+            <strong>
+              {labels[key as keyof typeof labels]}:{' '}
+              {key !== 'noDeparture' && 'result' in fact && fact.result === 'fail'
+                ? key === 'noPriorTies'
+                  ? 'no (confirmed)'
+                  : 'not eligible'
+                : fact.confidence}
+            </strong>
+            {'countries' in fact && (
+              <p>Eligible nationalities: {countryNames(fact.countries) || 'All nationalities'}</p>
+            )}
+            {'rule' in fact && <p>{fact.rule}</p>}
+            {'steps' in fact &&
+              fact.steps.map(({ name, presence }, i) => (
+                <p key={i}>
+                  {name}:{' '}
+                  {presence === 'remote'
+                    ? 'remote'
+                    : 'in person in ' + countryNames(presence, ' or ')}
+                </p>
+              ))}
+            {key === 'noDeparture' && (
+              <>
+                {'terms' in fact && <p>{departureTerms[fact.terms]}</p>}
+                <p>Check immigration rules, employment conditions and work rights separately.</p>
+              </>
+            )}
+            {'assumption' in fact && <p>Assumption: {fact.assumption}</p>}
+            {'gap' in fact && fact.gap && <p>Still to check: {fact.gap}</p>}
+            {fact.sources && <Sources sources={fact.sources} />}
+          </div>
+        ))}
     </section>
   );
 }
